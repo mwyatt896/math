@@ -1,0 +1,9 @@
+Weighted parity comparisons: 420 YES: 365 NO: 55
+Negative 30-variable example with a rank-two obstruction passed
+Exact-width CNF comparisons: 256
+Width-128 conditional search, empty cases and input validation passed
+Simultaneous rank and outside-frequency tests: 200
+Full matrix (16 vertices), largest eigenvalue: 8
+Subgroup (4 vertices), certified eigenvalue: 4
+Separating map (8 vertices), largest eigenvalue: 4
+Colliding map (4 vertices), largest eigenvalue: 2

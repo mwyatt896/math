@@ -1,0 +1,566 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in,top=1.03in,bottom=1.08in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{19262D}
+\definecolor{accent}{HTML}{086258}
+\definecolor{midgray}{HTML}{566568}
+\hypersetup{colorlinks=true,allcolors=accent,pdftitle={When Partial SAT Solutions Agree},
+  pdfauthor={mwyatt896/math},pdfsubject={Mathematics research draft, 14 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{midgray}When Partial SAT Solutions Agree}
+\fancyhead[R]{\small\color{midgray}14 December 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\abstractname}{\color{accent}Abstract}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \noindent{\footnotesize\sffamily\bfseries\color{accent}RESEARCH DRAFT\quad / \quad 002}\hfill
+  {\small\color{midgray}14 December 2026}\par
+  \vspace{-4pt}\noindent{\color{accent}\rule{\linewidth}{0.75pt}}\par
+  \vspace{1.4em}
+  {\centering\fontsize{21}{25}\selectfont\bfseries\color{ink}\@title\par}
+  \vspace{.65em}
+  {\centering\large\itshape\color{midgray}What one more discovery would have to accomplish\par}
+  \vspace{.9em}
+  {\centering\small\href{https://github.com/mwyatt896/math/tree/main/preprints/When-partial-SAT-solutions-agree-December-14-2026}{mwyatt896/math}\par}
+  \vspace{.6em}}
+\makeatother
+\title{When Partial SAT Solutions Agree}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Suppose we already know how to satisfy every formula obtained by deleting
+one clause. How much agreement among those assignments lets us solve the
+original problem? We prove that Hamming diameter three suffices for
+polynomial time. At diameter four the decision problem is NP-complete,
+even when every supplied assignment sets at most two bits to one.
+
+For clauses of width at most three the picture changes. A deterministic
+local search succeeds below a radius of roughly \(\log_2 M\), where
+\(M\) counts clauses. A reduction with radius at most \(\log_2 M+O(1)\)
+shows that the leading coefficient is sharp for the transition to
+NP-hardness. The two bounds differ by an additive term of order
+\(\log\log M\).
+
+Finally we ask whether a succession of better solvers forces
+\(\mathrm{P}=\mathrm{NP}\). For a nested sequence of universal searches,
+indefinitely many strict gains on infinite sets of inputs actually
+follow from \(\mathrm{P}\ne\mathrm{NP}\). A stronger speedup condition,
+even on a single generated example per active length with the two-bit
+promise, is equivalent to \(\mathrm{P}=\mathrm{NP}\). We do not establish
+that condition.
+\end{abstract}
+
+\subsection*{An example with three clauses}
+
+Each row below satisfies every clause except the one named. Hamming
+distance counts the coordinates on which two assignments disagree.
+The greatest such distance here is two.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Deleted clause & \(x\) & \(y\) & \(z\) & What remains true \\
+\midrule
+\(x\lor y\lor z\) & 0 & 0 & 0 & Both prohibitions \\
+\(\neg x\) & 1 & 0 & 0 & First clause and prohibition on \(y\) \\
+\(\neg y\) & 0 & 1 & 0 & First clause and prohibition on \(x\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The unique full solution is \(001\). The last bit is zero in every row.
+Even unanimity can be misleading. The useful information is how many
+positions can disagree outside a small set of variables.
+Section~\ref{sec:three} turns that information into an algorithm.
+
+\paragraph{Scope.}
+The assignments are part of the input.
+Sections~\ref{sec:three}--\ref{sec:grid} quantify what that help buys.
+Sections~\ref{sec:stages}--\ref{sec:speedup} study the cost of
+discovering further improvements. The proofs are offered for review.
+We make no claim of priority or resolution of the P versus NP problem
+as stated in~\cite{cook}.
+
+\section{Three differences suffice}\label{sec:three}
+
+Write \(G\) as a conjunction of \(M\) clauses \(C_i\), each a disjunction
+of literals. We receive one assignment \(w_i\) satisfying every clause
+except possibly \(C_i\). Check these promises and return a full solution
+immediately if any row works. Otherwise every row is \emph{strict},
+meaning it violates its own clause. The empty formula is immediate.
+Throughout, \(N\) denotes total encoded input length including the table.
+
+\begin{theorem}\label{thm:three}
+Let \(D\) be the largest pairwise distance among the rows. For
+\(D\le 3\), deciding satisfiability and returning a solution when one
+exists take deterministic polynomial time.
+\end{theorem}
+
+\begin{proof}
+Choose rows \(a,b\) at maximum distance. Allow the same row twice if
+necessary. Let \(B\) consist of the \(D\) positions on which they differ.
+For any row \(t\), let \(E(t)\) be the positions outside \(B\) where
+\(t\) differs from \(a\). The two distances add coordinate by coordinate
+to give
+\begin{equation}\label{eq:projection}
+ D+2|E(t)|=d(a,t)+d(b,t)\le 2D.
+\end{equation}
+Indeed each position in \(B\) contributes one, while outside \(B\) it
+contributes two or zero. Thus at most one exterior bit of each row
+differs from \(a\) when \(D\le 3\). Complement variables as needed so
+\(a\) is zero, reversing occurrences of their literals as well.
+
+Each clause is false at its own row. Every negative literal in that
+clause therefore requires a one in the row. Consequently, outside
+\(B\) each clause contains at most one distinct negative literal. Try
+all at most eight assignments to \(B\). Simplify and remove repeated
+literals. Each remaining formula is dual-Horn.
+
+Start all remaining bits at one. If a violated clause has a negative
+literal, its variable must become zero, because every positive literal
+in the clause is already fixed at zero. If no negative literal remains,
+reject this branch. By induction every zero is forced for the branch.
+Each change fixes a new bit. A branch with no violated clause supplies
+a solution. This is a strong backdoor into a tractable class in the
+terminology of~\cite{gottlob}.
+\end{proof}
+
+\subsection*{At diameter four the same algorithm gives a parameter}
+
+Now each \(E(t)\) has size at most two. Greedily form a maximal
+collection of \(q\) disjoint pairs among the size-two sets. Add their
+endpoints to \(B\). Maximality ensures every other pair meets an added
+endpoint. The proof above now costs at most
+\begin{equation}\label{eq:parameter}
+ 2^{4+2q}\operatorname{poly}(N).
+\end{equation}
+This is polynomial for \(q=O(\log N)\). Rows corresponding to disjoint
+pairs already differ at four exterior positions and so agree on the
+original \(B\). Large collections of such pairs cannot always be
+avoided, even by choosing better strict rows for the same formula.
+
+\section{Four differences can encode arbitrary SAT}\label{sec:four}
+
+\begin{theorem}\label{thm:four}
+Deciding whether \(G\) is satisfiable is NP-complete when each supplied
+row strictly violates only its own clause and has at most two ones. In
+particular the diameter is at most four. Clause width is unrestricted.
+\end{theorem}
+
+\begin{proof}
+Reduce from CNF satisfiability. Given a source formula \(F\) with
+clauses indexed by \(i=1,\ldots,m\), make a graph with a vertex for
+each signed variable and a selector vertex \(t_i\) per clause. Join
+opposite signs of each variable, join every pair of selectors and join
+\(t_i\) to the set \(L_i\) of signs appearing in clause \(i\). Write
+\(V\) for the vertices and \(H(v)\) for the neighbors of \(v\). Use a
+bit per vertex and one extra bit \(z\).
+
+For a set \(S\) of vertices write \(O(S)\) for the disjunction of its
+bits, false on the empty set. Use the following four kinds of clauses.
+Each display on the right lists the entire set of ones in the deletion
+witness. Let \(T_i\) be the set of all selectors except \(t_i\). Include
+one \(E_{uv}\) for each edge, one \(I_v\) for each vertex and one
+\(G_i\) for each source clause.
+\begin{align}
+ A      &=z\lor O(V)                         & \text{witness }&\varnothing, \label{eq:all}\\
+ E_{uv} &=\neg u\lor\neg v                   & \text{witness }&\{u,v\}, \label{eq:edge}\\
+ I_v    &=\neg v\lor z\lor O(H(v))           & \text{witness }&\{v\}, \label{eq:neighbor}\\
+ G_i    &=\neg z\lor O(L_i)\lor O(T_i)       & \text{witness }&\{z,t_i\}. \label{eq:selector}
+\end{align}
+
+At \(z=0\) the empty set fails only \(A\). A singleton vertex fails
+only its own \(I\) clause. The endpoints of one edge supply each other
+with a neighbor and fail only that edge. At \(z=1\) with just selector
+\(t_i\) chosen, every other \(G\) clause holds because it contains that
+selector. The named \(G\) clause fails.
+
+In a full solution \(z=0\) is impossible. Clause \(A\) would choose a
+vertex, its \(I\) clause would choose a neighbor and their edge would
+fail. At \(z=1\) no selector \(t_i\) can be chosen, since its edges
+would then rule out every possible way to satisfy \(G_i\). The chosen
+signs are consistent and meet every source clause. Complete any missing
+variables arbitrarily. Conversely, choose all true signs from a
+satisfying assignment, no selectors and \(z=1\). The formula and table
+have polynomial size and are efficiently checkable.
+\end{proof}
+
+\subsection*{Changing the strict witnesses cannot undo the obstruction}
+
+Suppose we delete a set \(B\) of coordinates so every remaining row
+lies within distance one of a common center. The strict row for \(A\)
+must be zero, so the center has at most one nonzero bit. For every
+pair of selectors, the strict row for their edge must set both to one.
+At most one surviving selector can lie outside the support of the
+center. Thus \(|B|\ge m-2\) for \emph{any} strict table.
+By~\eqref{eq:projection}, if \(m\ge 6\) no strict table of diameter
+three or less exists. A table containing an actual solution would
+already answer the search question.
+
+\section{Short clauses allow more disagreement}\label{sec:walk}
+
+Suppose each clause has at most three literals and we are given a
+center \(c\) within Hamming distance \(r\) of every deletion witness.
+We may take \(r\) equal to the largest actual distance. With \(r=0\),
+the center satisfies every clause if \(M\ge 2\), and we can solve one
+clause directly.
+
+\begin{theorem}\label{thm:walk}
+For \(r\ge 1\), a full solution exists and can be found in polynomial
+time whenever
+\begin{equation}\label{eq:radius}
+ M>e(1+3r/2)2^r.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The hypothesis implies \(M\ge 2\), so each clause is satisfied by
+another row and is nonempty. Use the following potential on assignments,
+starting at \(x=c\).
+\begin{equation}\label{eq:potential}
+ q=\frac{r}{2(r+1)},\qquad
+ V(x)=\sum_i q^{d(x,w_i)},\qquad
+ a=\frac{1/q+2q}{3}>1.
+\end{equation}
+Choose any currently violated clause \(C_j\). Imagine flipping one of
+its distinct variables uniformly. For every \(i\ne j\), row \(w_i\)
+satisfies that clause. Thus with probability at least \(1/3\) the
+change moves one step closer to that row. Its potential term is
+multiplied by at least \(a\) in expectation. Even the term indexed by
+\(j\) retains a factor of at least \(q\). Since this term was at most
+one, the new point \(x'\) obeys
+\begin{equation}\label{eq:drift}
+ \mathbb{E}[V(x')]\ge aV(x)-(a-q).
+\end{equation}
+Evaluate the at most three possible moves and choose the one maximizing
+\(V\). Its value is at least the average. Subtracting the fixed point
+\(T\) yields
+\begin{equation}\label{eq:gain}
+ V(x')-T\ge a(V(x)-T),\qquad
+ T=\frac{a-q}{a-1}=1+\frac{3r}{2}.
+\end{equation}
+Initially \(V(c)\ge Mq^r>T\) by~\eqref{eq:radius} and
+\((1+1/r)^r<e\). The positive difference grows by a factor at least
+\(a\) on every step, whereas \(V\le M\). A full solution must therefore
+be reached.
+\end{proof}
+
+\subsection*{Exact arithmetic and termination}
+
+For \(n\) variables a common denominator is \([2(r+1)]^n\). A positive
+initial difference is at least the reciprocal of twice this denominator.
+Also \(a-1=(1-q)(1-2q)/(3q)\ge 1/(3(r+1))\). Taking logarithms
+in~\eqref{eq:gain} bounds the number of moves by
+\(O((r+1)(\log M+n\log(r+1)))\). Each comparison uses polynomially
+many bits. Testing \(V(c)>T\) directly avoids any need to approximate
+\(e\).
+
+For each fixed \(\varepsilon>0\), condition~\eqref{eq:radius} holds for
+all sufficiently large \(M\) when
+\(r\le (1-\varepsilon)\log_2 M\). More precisely, a radius up to
+\(\log_2 M-\log_2\log_2 M-3\) suffices for large \(M\). The argument
+uses the same one-clause move as a random walk for 3-SAT~\cite{schoning},
+with a sum over all supplied rows.
+
+\section{An encoding near the logarithmic radius}\label{sec:grid}
+
+\begin{theorem}\label{thm:grid}
+Even for exactly three distinct variables per clause, deciding SAT
+with strict deletion witnesses within radius \(\log_2 M+O(1)\) of
+zero is NP-complete.
+\end{theorem}
+
+\begin{proof}
+Start with \(m\ge 2\) source clauses on three distinct variables each.
+Set \(k=\lceil\sqrt m\rceil\), \(h=\lceil\log_2 k\rceil\). Fill a
+\(k\) by \(k\) grid with the clauses, repeating as needed. Introduce
+row bits \(a_i\), column bits \(b_j\) and a mode bit \(g\). Require
+some row, and if \(g=1\) require some column.
+
+For each requirement use a balanced binary tree of height at most
+\(h\) with the corresponding bits as leaves. At each nonroot internal
+node require that its bit implies the disjunction of its children.
+Require the disjunction of the two root children outright for rows
+and conditional on \(g\) for columns. Pad the row root to width three
+by adjoining a fresh bit to one copy and its negation to a second
+copy. Setting a path uses at most \(h\) bits.
+
+On the cycle \(a_1,b_1,\ldots,a_k,b_k\) include
+\(\neg v\lor\operatorname{next}(v)\lor g\) at every vertex.
+In cell \((i,j)\) with original literals \(L_1,L_2,L_3\), introduce
+fresh \(d,u\) and six clauses
+\begin{equation}\label{eq:cell}
+ (\neg a_i\lor\neg b_j\lor d),\quad
+ (\neg d\lor L_1\lor u),\quad
+ (\neg u\lor L_2\lor L_3),
+\end{equation}
+\begin{equation}\label{eq:forbid}
+ (\neg d\lor\neg g\lor\neg L_s)\qquad\text{for }s=1,2,3.
+\end{equation}
+At \(g=1\) a selected row and column force one cell to demand its
+source clause and simultaneously forbid all three literals. At \(g=0\)
+one row forces the whole cycle, hence every \(d\) and every original
+clause. Conversely a satisfying source assignment extends by setting
+\(g=0\), a row path, the whole cycle, all \(d\) bits and each \(u\)
+exactly when its first literal is false.
+
+\subsection*{A strict witness for every deletion}
+
+\emph{Tree.}
+Set only the prefix ending at the failed node. For the row tree use
+\(g=0\) and, if the root copy failed, falsify its added literal.
+For the column tree use \(g=1\) and a single row path. All unspecified
+bits here and below are zero.
+
+\emph{Cycle.}
+Use \(g=0\) and the row path to \(a_i\) for a missing edge out of
+\(a_i\). For a missing edge out of \(b_i\) also set \(b_i\), the
+diagonal \(d\) and make its first literal true. Only that cell is active.
+
+\emph{Cell.}
+Use \(g=1\) and just the two paths to this cell. If its first clause
+is missing leave \(d=0\). Otherwise set \(d=1\). For either missing
+split clause in~\eqref{eq:cell}, make the three literals false and take
+\(u=0\) or \(1\) respectively. For a missing clause in~\eqref{eq:forbid},
+make only its named literal true and set \(u\) exactly if needed.
+Distinct variables permit each prescription.
+
+The result has \(M=6k^2+4k-1\) clauses and \(2k^2+4k-2\) fresh bits.
+The heaviest row uses at most two paths, \(g,d,u\) and three source
+bits, hence \(2h+6\le\log_2 M+O(1)\). The full table is polynomial
+in the source size. A full assignment and the table can be checked in
+polynomial time.
+\end{proof}
+
+\section{If every stage can be improved}\label{sec:stages}
+
+Fix a deterministic machine model and an ordinary encoding of CNF. At
+stage \(j\ge 1\), on input length \(n\ge 2\), run every program of
+length at most \(\lfloor j\log_2 n\rfloor\) for at most \(n^j\)
+simulated steps each. Accept only a verified satisfying assignment.
+Denote this search by \(U_j\). At most \(2n^j\) programs are tried.
+Simulation and checking have polynomial overhead. Any fixed stage is
+a single polynomial-time algorithm. The sets of successful inputs are
+nested.
+
+\begin{theorem}\label{thm:stages}
+\(\mathrm{P}\ne\mathrm{NP}\) holds if and only if for every fixed
+stage some later fixed stage solves infinitely many satisfiable
+formulas missed at the earlier stage.
+\end{theorem}
+
+\begin{proof}
+If \(\mathrm{P}=\mathrm{NP}\), repeatedly testing satisfiability after
+fixing the next bit gives a single polynomial-time witness finder.
+Its code fits and its running time is covered at some fixed stage on
+all sufficiently long inputs. Only finitely many missed formulas
+remain.
+
+Conversely, assume \(\mathrm{P}\ne\mathrm{NP}\). Fix \(j\). The
+search \(U_j\) misses infinitely many satisfiable formulas, since a
+finite exception list could be hardcoded. By Bogdanov, Talwar and
+Wan~\cite[Theorem~1]{bogdanov} there is a deterministic polynomial-time
+generator on unary input \(1^n\) which can produce a missed formula of
+length \(n\) and a satisfying assignment at infinitely many lengths.
+Check outputs and emit nothing on failure. The exponent of this
+generator may depend on \(j\).
+
+A single program can rerun the generator on the input length, compare
+the resulting formula with its input, and return the generated
+assignment on equality. Some later stage covers this fixed program
+on all sufficiently large lengths. Every sufficiently large active
+length then gives a gain over \(U_j\).
+\end{proof}
+
+\subsection*{Why the generator exists for each fixed stage}
+
+Here is a direct proof of the special case used above. Build a
+Cook--Levin formula \(R_n\) asking for a length-\(n\) CNF and a
+satisfying assignment on which \(U_j\) fails to find any solution.
+Encode the verifier with its guessed input bits exposed, so a
+successful guess can also be extended to a full computation tableau
+efficiently. Pad the formula to length strictly above \(n\), still
+polynomial in \(n\).
+
+If \(U_j\) solves infinitely many of these formulas, run it on \(R_n\)
+and extract the requested missed pair whenever it succeeds. Otherwise
+fix a missed pair at length beyond the last successful index. From a
+missed pair at length \(s\) generate the next pair consisting of \(R_s\)
+and its accepting tableau. This pair is missed again. Lengths strictly
+increase. Replay from the fixed seed until reaching or crossing \(n\),
+emitting a pair only on equality. There are at most \(n\) steps and
+even the last costs polynomial time in \(n\).
+
+This last proof is existential for each fixed stage. It requires no
+algorithm deciding which case holds. Theorem~\ref{thm:stages} concerns
+gains on infinitely many inputs. It gives no lower bound on their
+density or on the ratio of successive running times.
+
+\section{A speedup that would suffice}\label{sec:speedup}
+
+Call the formula and the strict table of Theorem~\ref{thm:four} a
+\emph{packet}. More generally allow any CNF with a strict deletion
+table whose rows have at most two ones. Include a self-delimiting
+length and allow trailing padding. A generator, on unary input
+\(1^N\), either abstains or produces one packet of length \(N\)
+together with a full solution. Require polynomial running time and
+infinitely many active lengths. The solver sees only the packet and
+may be specialized to the generator.
+
+\subsection*{The proposed law}
+
+There is an integer \(C\ge 1\) independent of the generator with the
+following property. For every such generator and integer \(d>C\), if
+a deterministic solver running in \(O(N^d)\) succeeds on all active
+packets, then some deterministic solver running in \(O(N^{d-1})\)
+succeeds on infinitely many active packets. Running times bound all
+inputs. Success requires a full satisfying assignment.
+
+\begin{theorem}\label{thm:speedup}
+The proposed law is equivalent to \(\mathrm{P}=\mathrm{NP}\).
+\end{theorem}
+
+\begin{proof}
+If \(\mathrm{P}=\mathrm{NP}\), a universal polynomial-time SAT search
+suffices. Take \(C\) large enough to read the packet and run that
+search. This even works on every active length.
+
+Conversely, suppose the law holds with constant \(C\) and
+\(\mathrm{P}\ne\mathrm{NP}\). Choose a sufficiently large fixed \(j\)
+as specified below. Apply the generator of Section~\ref{sec:stages}
+to \(U_j\). For each missed pair \((F,w)\) of length \(n=|F|\),
+encode \(F\) by Theorem~\ref{thm:four}, supply its table and pad to
+exactly
+\begin{equation}\label{eq:padding}
+ N=(n+2)^a\qquad\text{for one fixed integer \(a\) independent of \(j\).}
+\end{equation}
+The full solution lifts from \(w\) separately. An integer \(a\) large
+enough exists by polynomial size. On unary input of length \(N\)
+invert~\eqref{eq:padding} and abstain when there is no integer preimage.
+This defines a valid generator, possibly of high polynomial degree.
+
+No fixed \(O(N^C)\) solver can succeed infinitely often on this family.
+Otherwise, given \(F\) alone, build its padded packet, run the solver
+and project its answer. No generator is called. The degree of this
+computation is bounded in terms of \(a,C\) and the fixed encoding and
+simulation overhead. Choose \(j\) strictly larger than this bound.
+Any such compiled program fits the stage-\(j\) code and time budgets
+for all sufficiently large \(n\), contradicting the choice of \(F\)
+whenever it succeeds.
+
+Yet replaying this generator on the packet length gives a solver on
+every active input in some \(O(N^d)\). Apply the law if \(d>C\).
+Filter the generator to lengths where the faster solver succeeds,
+using direct verification. The filtered generator is still polynomial
+time and still active infinitely often. The faster solver now works
+everywhere on this subfamily. Starting with \(d\ge C\), repeat at most
+\(d-C\) times to contradict the preceding paragraph.
+\end{proof}
+
+\enlargethispage{2\baselineskip}
+The unproved part is the law itself. At diameter three
+Theorem~\ref{thm:three} supplies a universal exponent. At diameter four
+the contradiction requires a reason that another improvement must
+exist even for these highly selected families. Moving to a larger
+simulation budget in Theorem~\ref{thm:stages} does not give that saving.
+
+\section{Checks, context and references}\label{sec:checks}
+
+\subsection*{What these arguments test}
+
+A stored table gives direct access to solutions of all one-clause
+deletions. Burjons and coauthors~\cite{burjons} already proved
+hardness with this help for 3-CNF. Theorems~\ref{thm:three}--\ref{thm:grid}
+ask how \emph{close} those solutions can be. For unrestricted width,
+a single extra bit of pairwise disagreement suffices to encode the
+original search. For width three, the available radius grows with
+the number of clauses.
+
+Theorem~\ref{thm:speedup} uses that encoding to isolate the discovery
+question. It is enough to derive a speedup on infinitely many cases in
+a family for which a slower solution procedure is known. The same
+upper bound on the final exponent must work across all families.
+Allowing the bound to depend on the generator makes replay sufficient
+and removes the conclusion.
+
+\subsection*{Verification in the repository}
+
+The diameter implementation was checked on \(1{,}800\) generated tables
+over diameters zero through four. The graph construction was checked
+on \(256\) source families, with \(9{,}463\) deletion witnesses and
+\(73{,}730\) assignments examined for projection. The grid tests
+covered \(726\) reductions, \(37{,}823\) deletion witnesses, \(5{,}600\)
+lift and extension checks and \(12{,}582{,}912\) full assignments in
+the small exhaustive cases. A separate local search test verified
+\(26\) greedy moves in \(13\) trials with \(137\) to \(2{,}149\) clauses.
+
+Lean checks the distance identity and its projection consequences,
+the selector counting obstruction, the graph construction at the
+level of an independent set meeting specified subsets, and the
+abstract induction for descent under filtering. The latter takes
+the speedup property as a hypothesis. The encoding and time analyses,
+search algorithms, potential proof, grid construction and application
+of~\cite{bogdanov} are written arguments. Finite tests do not certify
+their asymptotic claims.
+
+\begin{thebibliography}{9}
+\bibitem{bogdanov}
+A.~Bogdanov, K.~Talwar and A.~Wan.
+\href{https://www.andrejb.net/pubs/quasicrypto-ics.pdf}{\emph{Hard
+Instances for Satisfiability and Quasi-One-Way Functions}}.
+Theorem~1 on deterministic generation of missed instances with
+witnesses. See also Section~3 on simultaneous hardness.
+
+\bibitem{gottlob}
+G.~Gottlob and S.~Szeider.
+\href{https://doi.org/10.1093/comjnl/bxm056}{\emph{Fixed-Parameter
+Algorithms for Artificial Intelligence, Constraint Satisfaction and
+Database Problems}}.
+\emph{The Computer Journal} 51 (2008), 303--325.
+Background on SAT backdoors.
+
+\bibitem{burjons}
+E.~Burjons, F.~Frei, E.~Hemaspaandra, D.~Komm and D.~Wehner.
+\href{https://doi.org/10.1007/s00453-023-01204-1}{\emph{Finding
+Optimal Solutions with Neighborly Help}}.
+\emph{Algorithmica} 86 (2024), 1921--1947.
+Theorem~2 and Corollary~3 treat clause deletions without a distance
+bound.
+
+\bibitem{schoning}
+U.~Sch\"oning.
+\href{https://doi.org/10.1109/SFFCS.1999.814612}{\emph{A Probabilistic
+Algorithm for \(k\)-SAT and Constraint Satisfaction Problems}}.
+FOCS 1999, 410--414. Background for the choice of move in
+Section~\ref{sec:walk}.
+
+\bibitem{cook}
+S.~Cook.
+\href{https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf}{%
+\emph{The P versus NP Problem}}.
+Official problem description. Definitions and the role of
+NP-completeness.
+\end{thebibliography}
+
+\end{document}

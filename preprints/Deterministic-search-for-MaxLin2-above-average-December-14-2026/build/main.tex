@@ -1,0 +1,635 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in,top=1.03in,bottom=1.08in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,microtype}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{19262D}
+\definecolor{accent}{HTML}{086258}
+\definecolor{midgray}{HTML}{566568}
+\hypersetup{colorlinks=true,allcolors=accent,pdftitle={Deterministic Search for MaxLin2 Above Average},
+  pdfauthor={mwyatt896/math},pdfsubject={Mathematics research draft, 14 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{midgray}Deterministic Search for MaxLin2 Above Average}
+\fancyhead[R]{\small\color{midgray}14 December 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\abstractname}{\color{accent}Abstract}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \noindent{\footnotesize\sffamily\bfseries\color{accent}RESEARCH DRAFT\quad / \quad 001}\hfill
+  {\small\color{midgray}14 December 2026}\par
+  \vspace{-4pt}\noindent{\color{accent}\rule{\linewidth}{0.75pt}}\par
+  \vspace{1.4em}
+  {\centering\fontsize{21}{25}\selectfont\bfseries\color{ink}\@title\par}
+  \vspace{.65em}
+  {\centering\large\itshape\color{midgray}Preserving the average over an unknown affine subspace\par}
+  \vspace{.9em}
+  {\centering\small\href{https://github.com/mwyatt896/math/tree/main/preprints/Deterministic-search-for-MaxLin2-above-average-December-14-2026}{mwyatt896/math}\par}
+  \vspace{.6em}}
+\makeatother
+\title{Deterministic Search for\\MaxLin2 Above Average}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a weighted system of binary parity equations, we seek an assignment
+whose satisfied weight exceeds half the total by at least an integer
+\(k\). We give a deterministic algorithm using \(16^k\) times polynomial
+work. A refinement gives \(2^{2k+o(k)}\) times polynomial work. Both
+algorithms return a witness on every YES instance.
+
+The elementary algorithm evaluates binary polynomials over an extension
+field. We show that one evaluation preserves the average score on a useful
+affine subspace, even though we never compute that subspace. A second
+construction reduces the number of evaluations using a linear condenser
+after reducing the ambient dimension.
+
+In the variable-count convention of Datta, De and Sanyal~\cite{dds},
+the elementary algorithm yields a deterministic kernel with \(O(k^2)\)
+variables using the theorem of Crowston and coauthors~\cite{crowston}.
+Random projection gives a one-sided randomized kernel with at most
+\(3k+2\) variables for \(k\ge 1\). A second deterministic kernel uses
+\(O(k)\) variables at the cost of an increased target parameter. These
+arguments address questions in Section~7 of~\cite{dds}. The proofs are
+offered for independent review.
+\end{abstract}
+
+\subsection*{The point of the construction}
+
+A satisfying assignment might tell us which equations to keep. Using
+that assignment as input would defeat the purpose of a search algorithm.
+Instead, we build a list of assignments guaranteed to include a successful
+one whenever any exists. The list depends only on the dimensions and the
+target.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Method & Work beyond polynomial factors \\
+\midrule
+Direct field evaluation, implemented & \(16^k\) \\
+Two stages of rank preservation & \(2^{2k+o(k)}\) \\
+Stored rank maps, nonuniform & \(4^k\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two constructions include the work of building the maps.
+The third illustrates what can be done if a polynomial-size family of
+maps is supplied in advance.
+
+This is a parameterized result. Section~\ref{sec:sat} applies it to SAT
+and proves a limitation of the route to \(\mathrm{P}=\mathrm{NP}\).
+The full paper has not been machine verified. No priority claim is made.
+
+\section{From a witness to a subspace}\label{sec:subspace}
+
+Write \(x\) for a vector of \(n\) bits. Each input equation has a nonzero
+binary row \(s\), right side \(b\) and positive integer weight \(w\).
+Inner products are taken modulo two. Write
+\(\chi_s(x)=(-1)^{s\cdot x}\). Subtract unsatisfied weight from satisfied
+weight and combine like terms.
+\begin{equation}\label{eq:score}
+  f(x)=\sum_{s\in S} c_s\chi_s(x),
+  \qquad c_s=\sum_{\text{rows with mask }s}w(-1)^b.
+\end{equation}
+Drop zero coefficients and let \(m=|S|\). The mean is zero.
+An excess of \(k\) over half the total weight is equivalent to
+\(f(x)\ge K\) for \(K=2k\). We prove the search bound for every
+positive integer \(K\) and arbitrary signed integer coefficients.
+The polynomial factor includes the full input bit length. If \(m=0\)
+the answer is NO.
+
+\begin{lemma}\label{lem:mean}
+If \(f(x_*)\ge K\), an affine subspace containing \(x_*\) of
+codimension at most \(K\) has average score at least \(K\).
+\end{lemma}
+
+\begin{proof}
+Start on the entire cube. On a current affine space \(A=x_*+V\), put
+\(U=V^\perp\). A character indexed by \(U\) is constant there.
+Any other character has mean zero by translation by a vector in \(V\)
+flipping its sign. Rows in the same coset of \(U\) give identical or
+opposite signs on \(A\). Group them, keeping one representative per
+nonconstant coset. This gives
+\begin{equation}\label{eq:regroup}
+  f(x)=\mu+\sum_t a_t\chi_t(x)\quad\text{on } A,
+  \qquad \mu=\mathbb{E}_{x\in A} f(x).
+\end{equation}
+All coefficients and \(\mu\) are integers. If \(\mu<K\), some term has
+\(a_t\chi_t(x_*)\ge 1\). Restrict to the half of \(A\) where that
+character agrees with \(x_*\). Its contribution becomes constant.
+All other representatives remain balanced because none belongs to the
+enlarged span \(U+\operatorname{span}\{t\}\). The new mean rises by
+at least one. The space still contains \(x_*\), so the argument can be
+repeated. At most \(K\) restrictions suffice.
+\end{proof}
+
+\subsection*{What the proof has given us}
+
+The hidden information consists of at most \(K\) independent parity
+values. The dimension of the normal space \(U\) counts them.
+The argument is related to the marking and elimination
+method~\cite{dds,crowston}. It makes no algorithmic assumption about
+how to choose these particular parities.
+
+For \(K\ge n\), exhaustive search takes at most \(2^K\) evaluations.
+We can therefore assume \(1\le K<n\) where convenient. For a
+nonpositive target, sequential conditional expectation achieves at
+least the initial mean.
+
+\section{Exact preservation without finding the subspace}\label{sec:preserve}
+
+Consider a binary linear map \(P\) from \(n\) bits to \(r\) bits,
+applied to row vectors viewed as columns. Its transpose maps candidate
+assignments back to \(n\) bits. Our candidates are \(P^{\mathsf T}y\)
+for all \(r\)-bit words \(y\).
+
+\begin{lemma}\label{lem:preserve}
+Let \(U\) be the normal space from Lemma~\ref{lem:mean}. A candidate
+has score at least \(K\) if both conditions below hold.
+\begin{equation}\label{eq:conditions}
+ P\text{ is injective on }U,
+ \qquad P(s)\notin P(U)\quad\text{for each }s\in S\setminus U.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the equations \(P(u)\cdot y=u\cdot x_*\) for all \(u\in U\).
+They are consistent because the images of a basis of \(U\) are
+independent. Average over the solutions \(y\). On them
+\(\chi_s(P^{\mathsf T}y)\) agrees with the original constant value
+for every \(s\in U\). For \(s\) outside \(U\) in the support, the
+corresponding character is balanced by~\eqref{eq:conditions}. Thus the
+average is exactly the mean of \(f\) on \(A\). Some candidate attains
+it. Collisions among outside rows are harmless.
+
+Equivalently, expand the indicator of \(A\) as the product of
+\((1+\chi_u(x_*)\chi_u(x))/2\) over a basis of \(U\). Its product
+with \(f-K+1\) uses only frequencies in \(U\) and cosets \(s+U\).
+Condition~\eqref{eq:conditions} keeps every nonzero frequency here
+nonzero. Its positive mean is preserved. Multiplying through by
+the size of \(U\) clears the indicator denominators.
+\end{proof}
+
+\subsection*{One example of the second condition}
+
+Take \(f(x)=\chi_{10}(x)-\chi_{01}(x)\), normal space spanned by
+\(10\), and restrict to first bit zero. The mean is one. Mapping
+both \(10\) and \(01\) to the same nonzero bit preserves rank on
+the normal space, yet every lifted candidate has equal coordinates
+and score zero. The second condition prevents this cancellation.
+
+\begin{theorem}\label{thm:direct}
+There is a deterministic search algorithm with running time \(4^K\)
+times a polynomial in the input length.
+\end{theorem}
+
+\begin{proof}
+Identify \(v\) with the polynomial
+\(p_v(X)=\sum_{i=0}^{n-1}v_iX^i\). Use the smallest power of two
+\(q\ge 2\) strictly greater than \((n-1)(m+1)2^K\). For each \(b\)
+in the field with \(q\) elements take \(P_b(v)=p_v(b)\) in binary
+coordinates.
+
+Avoid the nonzero polynomials indexed by \(U\) and all polynomials
+from \(s+U\) for each outside row \(s\). At most \((m+1)2^K\)
+polynomials each forbid at most \(n-1\) values of \(b\). Some \(b\)
+avoids all roots, giving~\eqref{eq:conditions}. Enumerate all \(q\)
+choices of \(b\) and all \(q\) binary vectors \(y\) for each map.
+Evaluate~\eqref{eq:score} and return the first success, or NO after
+exhaustion.
+
+A field of size \(q=2^r\) can be built by testing all monic degree-\(r\)
+binary polynomials for divisors of degrees up to \(r/2\). Existence of
+irreducibles in each degree and elementary polynomial division give
+cost \(O(q^{3/2}\operatorname{poly}(r))\). All field operations have
+polynomial bit cost. The \(q^2\) tests dominate.
+\end{proof}
+
+\section{Kernel size and the storage tradeoff}\label{sec:kernels}
+
+Use \(K=2k\) with \(k\ge 1\). A variable kernel is polynomial-time
+preprocessing to an equivalent instance with the stated number of
+variables and an equation count bounded by a function of \(k\).
+Weight encodings are charged in the running time. We give no polynomial
+bound in \(k\) on the total output bits. This is the convention
+of~\cite[the remark following Theorem~2]{dds}.
+
+\subsection*{Reduce before measuring}
+
+Merge equal rows as in~\eqref{eq:score}, expressing each nonzero
+coefficient as a single equation of weight equal to its absolute value.
+Keep a basis of columns in the coefficient matrix. The set of attainable
+vectors of left sides is unchanged. A reduced solution lifts by setting
+omitted variables to zero. Denote the remaining rank by \(n\) and row
+count by \(m\). The reduced system is irreducible and \(n\le m\).
+
+Also solve immediately if a merged coefficient has absolute value at
+least \(2k\). Fix that parity in its favorable direction. All other
+distinct nonzero rows are balanced there, so conditional expectation
+gives the required score. Gaussian elimination followed by fixing free
+bits one by one implements this in polynomial time. Hence remaining
+weights are below \(2k\), bounding the output bit length by a function
+of \(k\) whenever the row and variable counts are bounded.
+
+\begin{theorem}\label{thm:quadratic}
+There is a deterministic \(O(k^2)\)-variable kernel.
+\end{theorem}
+
+\begin{proof}
+If \(m\ge 2^k\), Theorem~\ref{thm:direct} takes polynomial time
+because \(16^k\le m^4\). Return a fixed instance with the resulting
+answer. If \(m<2k\), keep the reduced instance. Otherwise
+\(2k\le m<2^k\). The constructive theorem
+in~\cite[Theorems~5--6]{crowston}, also stated
+in~\cite[Theorem~12]{dds}, gives a polynomial-time YES solution when
+\begin{equation}\label{eq:rank}
+  m+2\le 2^{n/(2k-1)}.
+\end{equation}
+In the remaining case
+\(n<(2k-1)\log_2(m+2)\le (2k-1)(k+1)\).
+Keep the reduced instance. Tests with large binary \(k\) use bit
+lengths first. Evaluating~\eqref{eq:rank} can use the equivalent
+comparison \((m+2)^{2k-1}\le 2^n\) in the branch where \(2k\le m\).
+\end{proof}
+
+\begin{theorem}\label{thm:random}
+With one-sided error at most \(1/4\), a randomized kernel uses at
+most \(3k+2\) variables.
+\end{theorem}
+
+\begin{proof}
+Again solve exactly if \(m\ge 2^k\). For \(m<2^k\) keep the reduced
+instance if \(n\le 3k+2\). Otherwise \(k<n\), so the dimensions of
+the following matrix are polynomial in the input length. Choose a
+uniform binary matrix \(P\) with \(n\) columns and
+\(r=2k+\lceil\log_2(m+1)\rceil+2\) rows. Replace each row \(s\)
+by \(P(s)\) with its right side and weight. If any becomes zero,
+output a fixed NO instance. A projected solution always lifts via
+\(P^{\mathsf T}\).
+
+On YES inputs fix one \(U\) from Lemma~\ref{lem:mean} before
+sampling. Each nonzero vector tested in Theorem~\ref{thm:direct}
+maps to zero with probability \(2^{-r}\). A union bound gives
+failure probability at most \((m+1)2^{2k-r}\le 1/4\). Otherwise
+no row vanishes and Lemma~\ref{lem:preserve} applies. NO inputs
+never become YES. The size bound follows from \(m+1\le 2^k\).
+\end{proof}
+
+For fixed terminal instances at parameter \(1\), a single equation
+of weight \(2\) is YES and one of weight \(1\) is NO. When a solution
+is requested, retain the solution computed in any directly solved
+YES branch.
+
+\section{Compressing a space of known dimension}\label{sec:compress}
+
+We give the special case of the Guruswami--Umans--Vadhan
+condenser~\cite[Appendix~A]{ci} needed for a faster search.
+The proof by interpolation lets the parameters vary with the
+dimension. Take a binary vector of length \(N\) as the coefficients
+of a polynomial \(F\) of degree below \(N\) over a field of size
+\(q\), a power of two. Fix an irreducible polynomial \(g\) of degree
+\(N\) over that field.
+
+\begin{lemma}\label{lem:condenser}
+Fix integers \(1\le D\le N\), \(L\ge 1\) and a real number
+\(0<\delta<1\). Put \(u=2^L\) and \(\ell=\lceil D/L\rceil\).
+Take the smallest power of two \(q>4Nu\ell/\delta\).
+Define the binary linear map with seed \(b\) in the field by
+\begin{equation}\label{eq:condenser}
+  P_b(F)=\bigl(F_0(b),\ldots,F_{\ell-1}(b)\bigr),
+  \qquad F_i=F^{u^i}\bmod g.
+\end{equation}
+On each fixed binary subspace of dimension at most \(D\), fewer
+than a fraction \(\delta\) of the seeds lose rank. Each map outputs
+\(\ell\log_2 q\) bits.
+\end{lemma}
+
+\begin{proof}
+Linearity holds because raising to powers of two is additive in
+characteristic two. Extend the space to dimension \(D\) and call
+its set of coefficient polynomials \(T\). If at least \(\delta q\)
+seeds lose rank, each of those gives at most half as many distinct
+images as inputs. Counting all distinct pairs of seed and image
+yields at most \(q(1-\delta/2)2^D\) pairs.
+
+For \(0\le j<2^D\), write \(j\) in base \(u\) with \(\ell\) digits,
+least significant first. Use these digits as exponents of
+\(Y_0,\ldots,Y_{\ell-1}\) in a monomial \(M_j\). Seek a polynomial
+\begin{equation}\label{eq:interpolation}
+  H(X,Y)=\sum_j h_j(X)M_j(Y),
+  \qquad \deg h_j\le \lfloor q(1-\delta/2)\rfloor,
+\end{equation}
+vanishing at every such pair. There are strictly more unknown
+coefficients than homogeneous linear conditions. Choose a nonzero
+solution. For every \(F\) in \(T\), substitute the polynomials
+in~\eqref{eq:condenser} for \(Y\). The resulting polynomial in
+\(X\) vanishes at all \(q\) points and has degree at most
+\[
+  \lfloor q(1-\delta/2)\rfloor+\ell(u-1)(N-1)<q.
+\]
+It therefore vanishes identically. Divide the coefficients \(h_j\)
+by their largest common power of \(g\). All the identities persist.
+Reduce modulo \(g\) in the extension field. Substituting
+\(Y_i=Z^{u^i}\) now turns \(M_j\) into \(Z^j\). At least one
+reduced coefficient is nonzero. The result is a nonzero polynomial
+of degree below \(2^D\) with every \(F\bmod g\) from \(T\) as a root.
+These \(2^D\) residues are distinct by the degree bound, a contradiction.
+\end{proof}
+
+The interpolation polynomial is used only in the proof. The algorithm
+constructs the maps in~\eqref{eq:condenser} and never lists a basis
+of the hidden space or the pairs used for interpolation.
+
+\section{Approaching the randomized exponent}\label{sec:faster}
+
+\begin{theorem}\label{thm:faster}
+Uniform deterministic search takes \(2^{K+O(\sqrt{K\log(K+2)})}\)
+times polynomial work. For the original parameter \(k\) this is
+\(4^{k+o(k)}\) times polynomial.
+\end{theorem}
+
+\begin{proof}
+If \(n\le K\), enumerate the cube. When \(\max(m,n)\ge 2^K\),
+Theorem~\ref{thm:direct} already takes polynomial time. Assume
+\(K<n\) and \(\max(m,n)<2^K\). Extend the hidden \(U\) to a space
+of dimension \(K\).
+
+\subsection*{First reduce the ambient dimension}
+
+Identify the \(n\)-bit vectors with polynomials \(p\) of degree
+below \(n\). Take a field of size \(Q\) the least power of two above
+\(2Kn+1\) and a generator \(\gamma\) of its multiplicative group.
+For every field element \(b\) try the map with entries
+\(p(\gamma^i b)\), \(0\le i<K\). Its output has
+\(K\log_2 Q=O(K^2)\) bits.
+
+Some map preserves the dimension. Choose a basis of polynomials with
+distinct leading degrees by elimination. The determinant of their
+evaluation columns is a polynomial in \(b\) of degree at most
+\(K(n-1)\). Its leading coefficient is the product of the leading
+coefficients times a Vandermonde determinant in distinct powers of
+\(\gamma\). Hence it is nonzero at some seed. This is the folded
+Wronskian argument~\cite{fg}. Finding the field and generator by
+enumeration costs polynomial time in \(Q\).
+
+\subsection*{Then reduce the number of output bits}
+
+Pad the outputs with zeros to the next power of two \(N\). Apply
+Lemma~\ref{lem:condenser} with \(D=K\), \(\delta=1/2\) and
+\(L=\lceil\sqrt{K\log_2(K+2)}\rceil\). Enumerate all \(q\) seeds.
+One composition keeps the rank. Since \(\log_2 q=L+O(\log K)\),
+the output length is at most \(K+O(\sqrt{K\log(K+2)})\) bits.
+
+For any such composition injective on \(U\), each outside row
+colliding with its image of \(U\) collides with a unique \(u\)
+in \(U\). Append a single polynomial evaluation on the
+\emph{original} coordinates in a field of size the least power
+of two above \(m(n-1)\). Some seed separates all at most \(m\)
+nonzero differences \(s+u\) by root counting. Try all these seeds,
+then all transpose assignments. Lemma~\ref{lem:preserve} applies.
+The first and last seed counts and the extra assignment factor from
+this last evaluation are polynomial. The middle seed count \(q\)
+fits the stated overhead.
+
+\subsection*{Uniform field construction}
+
+For~\eqref{eq:condenser} the field of size \(q\) costs
+\(\operatorname{poly}(q)\) by trial division. To get \(g\), double
+the extension degree until it reaches \(N\). At each step find a
+basis element \(a\) of absolute trace one and adjoin a root of
+\(X^2+X+a\). The trace is nonzero as a linear map by its polynomial
+degree, and \(x^2+x\) always has trace zero. Each extension thus
+doubles the degree. The final root lies outside the preceding
+field, which contains all proper intermediate fields since \(N\)
+is a power of two. Compute its minimal polynomial by linear
+algebra. For \(N=1\) use \(X\). Tower arithmetic and repeated
+squaring cost \(\operatorname{poly}(N,\log q)\) per map.
+\end{proof}
+
+\subsection*{What storing the maps would buy}
+
+A random binary \(K\) by \(n\) map is injective on any fixed
+\(K\)-space with probability
+\(\prod_{i=1}^K(1-2^{-i})\ge 1/4\). After the first factor,
+use one minus the sum of the remaining deficits. A union bound
+over at most \(2^{nK}\) spaces gives a list of \(O(nK+1)\) maps
+covering all of them. With that list supplied as advice, the
+outside-row step alone would give \(2^K\) times polynomial work.
+Constructing the list is the additional issue in a uniform algorithm.
+
+\section{Fewer variables at the cost of a larger target}\label{sec:selector}
+
+\begin{theorem}\label{thm:linear}
+Under the kernel convention that permits the new parameter to be
+bounded by a computable function of the old one~\cite[Definition~6]{dds},
+a deterministic kernel has \(O(k)\) variables, \(2^{O(k)}\) equations
+and target parameter at most \(2^{O(k)}\).
+\end{theorem}
+
+\begin{proof}
+Use the preprocessing in Section~\ref{sec:kernels}, including the
+large-coefficient test. Solve directly when \(m\ge 2^k\). Otherwise
+\(n\le m<2^k\). Keep the instance if \(n\le 2k+1\).
+We describe the remaining case.
+
+\subsection*{A polynomial list of possible projections}
+
+Pad the \(n\) bits to the next power of two \(N\).
+In Lemma~\ref{lem:condenser} take \(D=2k+1\),
+\(\delta=1/(2(m+1))\) and \(L=\lceil\log_2(ND/\delta)\rceil\).
+This gives \(B=q=2^d\) maps with \(d=O(\log(ND/\delta))\) and
+\(r=\lceil D/L\rceil d=O(D+L)\) output bits. The seeds are the
+\(d\)-bit words. Here \(B\) is polynomial in \(n,m,k\) and
+\(L=O(k)\). Construction uses the field argument in
+Section~\ref{sec:faster}.
+
+On a YES input fix \(U\) from Lemma~\ref{lem:mean}. Demand
+injectivity on \(U\) and on each space spanned by \(U\) with
+one outside row. Each has dimension at most \(D\). The fraction
+of unsuitable seeds is less than \((m+1)\delta=1/2\) by a union
+bound. Some seed therefore satisfies~\eqref{eq:conditions} and
+kills no row.
+
+\subsection*{Encode the choice of map}
+
+For seed \(j\) let \(f_j(y)=f(P_j^{\mathsf T}y)\). Replace it by
+zero if the map kills any row. No retained expression contains a
+constant frequency. Use \(d\) selector bits \(z\) and output the
+integer parity score
+\begin{equation}\label{eq:selector}
+  G(z,y)=\sum_j\sum_{v\in\{0,1\}^d}
+             (-1)^{v\cdot(z+j)}f_j(y)=B f_z(y).
+\end{equation}
+The inner sign sum vanishes unless \(z=j\). Every term has an
+ordinary nonzero mask because its \(y\) part is nonzero. Translate
+signed coefficients into weighted equations and use parameter
+\(k'=Bk\). The new target is reached precisely when some retained
+projection reaches the original target, which is equivalent to
+the original YES condition. Return fixed NO if all terms cancel.
+
+There are at most \(B^2m\) terms and \(r+d=O(k)\) variables.
+Since \(B\) is polynomial in \(n,m,k\) in this branch, the
+construction time is polynomial and its output size is
+\(2^{O(k)}\) bits.
+\end{proof}
+
+Theorem~\ref{thm:quadratic} keeps the original target in every
+nonterminal case. Theorem~\ref{thm:linear} allows it to grow.
+
+\section{SAT, the cost of discovery, and a counterexample}\label{sec:sat}
+
+\subsection*{An exact application to CNF}
+
+Let \(M\) clauses each use exactly \(w\) distinct variables and
+have no tautology. Write \(g(x)\) for the number of clauses
+violated. The indicator of one violation is a product of \(w\)
+factors \((1\pm\chi_i(x))/2\). The following score has mean zero
+and integral coefficients after expansion.
+\begin{equation}\label{eq:cnf}
+  f(x)=M-2^w g(x),\qquad K=M-2^w+1.
+\end{equation}
+If \(M<2^w\), the expected loss is below one. Conditional
+expectation finds a satisfying assignment directly. Otherwise
+the expansion uses at most \(M^2\) terms, and \(f(x)\ge K\)
+holds precisely when \(g(x)=0\). Thus the elementary deterministic
+search is polynomial whenever \(M-2^w=O(\log M)\). For typical
+3-CNF inputs the parameter in~\eqref{eq:cnf} grows linearly with
+the clause count.
+
+\subsection*{Why the same proof cannot immediately settle SAT}
+
+In Lemma~\ref{lem:preserve} we only needed an affine subspace whose
+mean reaches the target. Suppose it has codimension \(d\). We could
+then use \(d\) in the field-size bound in place of \(K\). Can every
+satisfiable formula be brought into range this way, in its original
+assignment coordinates?
+
+\begin{proposition}\label{prop:disjoint}
+For~\eqref{eq:cnf}, a set of \(q\) variable-disjoint width-three
+clauses forces \(d\ge q-7\) whenever the affine mean reaches the target.
+\end{proposition}
+
+\begin{proof}
+The conditional mean of \(g\) is below one. Any clause whose three
+coordinates still project onto the full cube contributes exactly \(1/8\),
+by uniformity of linear fibers. At most seven can do so. Each remaining
+triple has a nonzero parity constant on the subspace, a member of its
+normal space supported on that triple. Disjoint supports imply
+independence. A conjunction of disjoint triples already realizes
+the obstruction and is easy by direct assignment.
+\end{proof}
+
+\subsection*{A limitation independent of coefficient sizes}
+
+On a good subspace subtract the mean from the score to obtain \(h\).
+If nonconstant, it has at most \(m\) nonconstant characters after
+merging. Orthogonality and Cauchy--Schwarz give
+\(\max |h|^2\le m\mathbb{E}[h^2]\). In turn
+\[
+  \mathbb{E}[h^2]\le \max |h|\,\mathbb{E}|h|
+     \le 2(\max |h|)^2\Pr[h>0],
+\]
+using mean zero. Hence at least \(2^{-d}/(2m)\) of the cube
+reaches the target. The constant case is immediate for \(m\ge 1\).
+
+A unique solution on \(n\) bits therefore requires
+\(d+\log_2(2m)\ge n\) in any score representation with exactly
+that one accepting assignment. A bijection of assignments cannot
+change this count. A decoder allowing many encodings of one
+solution is a different case.
+
+\section{Verification and related work}\label{sec:verification}
+
+\subsection*{What to check independently}
+
+The direct algorithm needs only Sections~\ref{sec:subspace}
+and~\ref{sec:preserve}. Its main sensitivity is whether outside
+rows can become constant in the projected search.
+Lemma~\ref{lem:preserve} and the sets \(s+U\) address precisely
+this issue. The faster bound also requires a uniform time bound
+for field construction and interpolation-based maps. The
+deterministic linear-variable kernel reuses the maps with different
+parameters and changes the target.
+
+The accompanying program tests the direct method. It agreed with
+exhaustive search on 420 weighted systems and 256 clause sets.
+In 200 separate tests it found an evaluation preserving a
+prescribed span and excluding all designated outside rows.
+The tests also include a negative 30-variable example, cancellation
+of equal masks and the conditional-expectation branch.
+
+The Lean files check conditional mean growth given regrouped
+expansions, a polynomial-root avoidance theorem, and transfer of
+a positive average given a sum whose component means are preserved.
+Constructing the affine expansions, identifying the binary
+transpose maps, the runtime bounds, all three kernel arguments
+and the refinement in Sections~\ref{sec:compress}
+and~\ref{sec:faster} remain written proofs.
+
+\begin{thebibliography}{9}
+
+\bibitem{dds}
+S.~Datta, K.~De and S.~Sanyal.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2026.25}{\emph{A Simple
+Randomised Algorithm for MaxLin2 Parameterised Above Average}}.
+FSTTCS 2026. Theorems~1--2, the remark following Theorem~2,
+Definition~6 and Section~7 give the comparison and questions.
+Their randomized algorithm has a \(4^k\) factor.
+
+\bibitem{crowston}
+R.~Crowston and coauthors.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2011.229}{\emph{Simultaneously
+Satisfying Linear Equations Over \(\mathbb{F}_2\). MaxLin2 and
+Max-\(r\)-Lin2 Parameterized Above Average}}.
+FSTTCS 2011. Theorems~5--6 give the constructive rank criterion
+and the earlier kernel argument.
+
+\bibitem{alon}
+N.~Alon, O.~Goldreich, J.~H{\aa}stad and R.~Peralta.
+\href{https://www.wisdom.weizmann.ac.il/~oded/p_aghp.html}{\emph{Simple
+Constructions of Almost \(k\)-wise Independent Random Variables}}.
+Background on explicit finite sample spaces.
+Section~\ref{sec:preserve} uses exact separation by evaluation.
+
+\bibitem{fg}
+M.~A.~Forbes and V.~Guruswami.
+\href{https://eccc.weizmann.ac.il/report/2014/162/}{\emph{Dimension
+Expanders via Rank Condensers}}. The folded Wronskian method.
+The short determinant proof in Section~\ref{sec:faster} is included
+for completeness.
+
+\bibitem{gg}
+R.~Goyal and V.~Guruswami.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2026.34}{\emph{Exponentially
+Improved Explicit Lossless Rank Dispersers over Small Fields}}.
+FSTTCS 2026. Related context for uniform constructions over small fields.
+
+\bibitem{ci}
+M.~Cheraghchi and P.~Indyk.
+\href{https://arxiv.org/abs/1504.07648}{\emph{Nearly Optimal
+Deterministic Algorithm for Sparse Walsh--Hadamard Transform}}.
+Lemma~8, Theorem~12 and Appendix~A, Theorem~37 and Corollary~38.
+Lemma~\ref{lem:condenser} gives a direct proof of the rank property
+used here.
+
+\end{thebibliography}
+
+\end{document}

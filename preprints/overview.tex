@@ -1,0 +1,78 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs}
+\usepackage[margin=1.02in,top=0.94in,bottom=0.98in]{geometry}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{19262D}
+\definecolor{accent}{HTML}{086258}
+\definecolor{grey}{HTML}{52656C}
+\hypersetup{colorlinks=true,allcolors=accent,pdftitle={Computation and information},
+  pdfauthor={mwyatt896/math},pdfsubject={Manuscript overview, 14 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\repo}{https://github.com/mwyatt896/math}
+\newcommand{\parity}{preprints/Deterministic-search-for-MaxLin2-above-average-December-14-2026}
+\newcommand{\sat}{preprints/When-partial-SAT-solutions-agree-December-14-2026}
+\newcommand{\labeltext}[1]{{\color{accent}\sffamily\bfseries\footnotesize #1}}
+\newcommand{\smalllink}[2]{{\sffamily\small\href{#1}{#2}}}
+\begin{document}\color{ink}
+\labeltext{MATHEMATICS\quad / \quad MANUSCRIPT OVERVIEW}\hfill
+{\color{grey}14 December 2026}\par
+\vspace{-10pt}\textcolor{accent}{\rule{\linewidth}{0.8pt}}\par
+\vspace{10pt}
+{\fontsize{26}{30}\selectfont\bfseries Computation and information\par}
+{\large\itshape How much can we forget and still recognize a solution?\par}
+\vspace{18pt}
+
+\labeltext{001\quad / \quad PARITY SEARCH}\par
+{\fontsize{15.3}{19}\selectfont\bfseries Deterministic Search for MaxLin2 Above Average\par}
+A random assignment satisfies half the total weight of a system of parity checks on average.
+To beat that baseline by $k$, the paper shows how to preserve a high conditional
+mean without identifying the particular measurements that certify it.
+
+{\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+Construction & Time beyond polynomial factors & Evidence\\
+\midrule
+Direct field evaluation & $16^k$ & Proof and code\\
+Two stages of rank preservation & $4^{k+o(k)}$ & Written proof\\
+\bottomrule
+\end{tabular*}}\par
+\smalllink{\repo/blob/main/\parity/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/\parity/spectrum.md}{Try the four-bit example}\quad
+\smalllink{\repo/tree/main/\parity}{Source and citation}
+\vfill
+
+\labeltext{002\quad / \quad SATISFIABILITY}\par
+{\fontsize{15.3}{19}\selectfont\bfseries When Partial SAT Solutions Agree\par}
+Suppose we have a satisfying assignment for every formula obtained by deleting one clause.
+How much agreement among those assignments lets us solve the full formula?
+The answer changes sharply with their maximum pairwise distance.
+
+{\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+Pairwise differences & Decision problem & Method\\
+\midrule
+At most three bits & Polynomial time & At most eight dual-Horn calls\\
+At most four bits & NP-complete & Reduction from SAT\\
+\bottomrule
+\end{tabular*}}\par
+\smalllink{\repo/blob/main/\sat/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/tree/main/\sat/code}{Run the examples}\quad
+\smalllink{\repo/tree/main/\sat}{Source and citation}
+\vfill
+
+\textcolor{grey}{\rule{\linewidth}{0.45pt}}\par
+{\small Both manuscripts are research drafts prepared with AI assistance. Selected
+lemmas have been checked in Lean. The running-time bounds are written arguments.
+The general P versus NP question remains open.\par}
+\smalllink{\repo}{mwyatt896/math}\hfill
+\smalllink{\repo/blob/main/CONTENTS.md}{Manuscript map}\quad
+\smalllink{\repo/blob/main/history.md}{History}\quad
+\smalllink{\repo/tree/main/lean}{Lean proofs}
+\end{document}

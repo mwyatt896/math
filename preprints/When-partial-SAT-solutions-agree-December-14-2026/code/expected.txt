@@ -1,0 +1,16 @@
+Grid reductions checked: 726
+Single-deletion witnesses: 37823
+Lifts and independent extension checks: 5600
+Exhaustively evaluated full assignments: 12582912
+Largest witness weight in these tests: 14
+Source families checked: 256 YES: 255 NO: 1
+Radius-two deletion witnesses: 9463
+Full assignments checked for projection: 73730
+Independent solver tests by diameter 0 to 4: [282, 173, 232, 264, 849]
+All neighborhood checks passed
+Strict instance: clauses=137 radius=3 flips=1 trials=5
+Strict instance: clauses=327 radius=4 flips=2 trials=4
+Strict instance: clauses=783 radius=5 flips=3 trials=3
+Strict instance: clauses=2149 radius=6 flips=4 trials=1
+Strict trials: 13 verified greedy moves: 26
+Exact threshold, inapplicable cases and boundary tests passed.
