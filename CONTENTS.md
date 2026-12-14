@@ -34,3 +34,19 @@ The input includes a table of solutions to one-clause deletions of a Boolean for
 | Sections 5–6 | How does repeated progress under growing time budgets differ from a uniform decrease in the time exponent? |
 
 [Edition, source and citation](preprints/When-partial-SAT-solutions-agree-December-14-2026/) · [Implementations](preprints/When-partial-SAT-solutions-agree-December-14-2026/code/) · [Formalized lemmas](lean/README.md#partial-solutions)
+
+## Family 003
+
+### [Bounded Storage for Ethereum Wallets](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/paper.pdf)
+
+*Research note · Information-theoretic cryptography · 14 December 2026*
+
+A relay sees a stream and may learn something about a wallet’s request. What can it recover later from the information it keeps?
+
+| Where to start | Question |
+| --- | --- |
+| Page 1 | What could remain private after the original seed is disclosed? |
+| Page 2 | How does a partial hint change the best one-bit summary of three random bits? |
+| Page 3 | What proof and measurements would justify a wallet privacy claim? |
+
+[Edition, source and citation](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/) · [Exact finite calculation](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/code/one_bit.py) · [Expected output](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/code/expected.txt)

@@ -12,20 +12,21 @@
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4pt}
 \newcommand{\repo}{https://github.com/mwyatt896/math}
 \newcommand{\parity}{preprints/Deterministic-search-for-MaxLin2-above-average-December-14-2026}
 \newcommand{\sat}{preprints/When-partial-SAT-solutions-agree-December-14-2026}
+\newcommand{\bsm}{preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026}
 \newcommand{\labeltext}[1]{{\color{accent}\sffamily\bfseries\footnotesize #1}}
 \newcommand{\smalllink}[2]{{\sffamily\small\href{#1}{#2}}}
 \begin{document}\color{ink}
 \labeltext{MATHEMATICS\quad / \quad MANUSCRIPT OVERVIEW}\hfill
 {\color{grey}14 December 2026}\par
 \vspace{-10pt}\textcolor{accent}{\rule{\linewidth}{0.8pt}}\par
-\vspace{10pt}
+\vspace{5pt}
 {\fontsize{26}{30}\selectfont\bfseries Computation and information\par}
-{\large\itshape How much can we forget and still recognize a solution?\par}
-\vspace{18pt}
+{\large\itshape How much must we remember to answer a question later?\par}
+\vspace{8pt}
 
 \labeltext{001\quad / \quad PARITY SEARCH}\par
 {\fontsize{15.3}{19}\selectfont\bfseries Deterministic Search for MaxLin2 Above Average\par}
@@ -67,10 +68,20 @@ At most four bits & NP-complete & Reduction from SAT\\
 \smalllink{\repo/tree/main/\sat}{Source and citation}
 \vfill
 
+\labeltext{003\quad / \quad BOUNDED STORAGE}\par
+{\fontsize{15.3}{19}\selectfont\bfseries Bounded Storage for Ethereum Wallets\par}
+A relay sees three random bits and can store a one-bit summary.
+With no hint it can recover the requested bit 75\% of the time.
+Knowing whether the wallet picked the first position raises this to $5/6$.
+The note proposes a test of request privacy for two wallets.\par
+\smalllink{\repo/blob/main/\bsm/paper.pdf}{Read the note}\quad
+\smalllink{\repo/blob/main/\bsm/code/one_bit.py}{Try the three-bit example}\quad
+\smalllink{\repo/tree/main/\bsm}{Source and citation}
+\vfill
+
 \textcolor{grey}{\rule{\linewidth}{0.45pt}}\par
-{\small Both manuscripts are research drafts prepared with AI assistance. Selected
-lemmas have been checked in Lean. The running-time bounds are written arguments.
-The general P versus NP question remains open.\par}
+{\small These research drafts were prepared with AI assistance. Lean checks selected lemmas
+from the two search papers. The wallet experiment is proposed. P versus NP remains open.\par}
 \smalllink{\repo}{mwyatt896/math}\hfill
 \smalllink{\repo/blob/main/CONTENTS.md}{Manuscript map}\quad
 \smalllink{\repo/blob/main/history.md}{History}\quad

@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[margin=1in,top=1.0in,bottom=1.04in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{19262D}
+\definecolor{accent}{HTML}{086258}
+\definecolor{midgray}{HTML}{52656C}
+\hypersetup{colorlinks=true,allcolors=accent,pdftitle={Bounded Storage for Ethereum Wallets},
+  pdfauthor={Matt Wyatt},pdfsubject={Research note on bounded storage and selective access}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{accent}COMPUTATION AND INFORMATION\quad / \quad RESEARCH NOTE 003}
+\fancyhead[R]{\small\color{midgray}14 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{midgray}Matt Wyatt\quad / \quad \href{\REPO}{mwyatt896/math}}
+\fancyfoot[R]{\sffamily\footnotesize\color{midgray}\thepage\quad / \quad 3}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\REPO}{https://github.com/mwyatt896/math}
+\newcommand{\folder}{preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026}
+\newcommand{\codeurl}{\REPO/blob/main/\folder/code/one_bit.py}
+\newcommand{\vadhan}{https://people.seas.harvard.edu/~salil/research/localext.pdf}
+\newcommand{\rac}{https://arxiv.org/abs/0810.2937}
+\newcommand{\da}{https://ethereum.org/developers/docs/data-availability/}
+\newcommand{\titleline}[1]{{\fontsize{22.5}{26}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\subhead}[1]{\par\vspace{5pt}{\large\bfseries\color{accent}#1\par}\nopagebreak}
+\newcommand{\smallnote}[1]{\par\vspace{2pt}\textcolor{accent}{\rule{\linewidth}{.5pt}}\par
+{\small\color{midgray}#1\par}}
+\begin{document}\color{ink}
+\titleline{Bounded Storage for Ethereum Wallets}
+{\large\itshape If P = NP were proved tomorrow, what could a wallet still keep private?\par}
+
+Someone who saves an encrypted payment memo today gets to try tomorrow's
+algorithms on it. AI could accelerate the discovery of those algorithms even
+if P versus NP stays open. A proof of equality alone would tell us little
+about the cost of reading a particular memo.
+
+The \href{\vadhan}{bounded-storage model} (BSM) lets us ask a stronger
+question. Give the observer unlimited computing power after a deadline.
+How much information did they have to keep before it passed?
+
+\subhead{How I got here}
+When I worked on private note scanning, I wanted a wallet to find its
+payments without handing a server its viewing key. This year I used AI to revisit
+some old ideas about multilinear maps and computing on encrypted data.
+I started wondering whether a mathematical shortcut that helped the wallet
+might also help the observer.
+
+The \href{\REPO/blob/main/history.md\#december-14-2026}{search problems in this collection}
+ask how much information a solver can discard and still find a solution.
+Here the observer chooses what to keep \emph{before learning which part
+will matter}. A useful shortcut might be a better summary of the data.
+
+\subhead{A wallet experiment}
+Consider two phones with a shared random seed, secure endpoints and an
+authenticated channel. The proposed experiment uses a single 1~KiB synthetic
+payment memo sent offchain.
+
+\textbf{1.\ Sample.} The wallets privately select the same small sample of a
+temporary public stream of fresh randomness. They use a bounded-storage
+key derivation procedure to turn the sample into a one-time pad.
+
+\textbf{2.\ Retain.} The observer can process the entire stream and save
+any summary within a stated bit budget shared across cooperating providers.
+Record what relays learn from the requests and which external archives
+remain accessible.
+
+\textbf{3.\ Reveal.} Once the storage limit has taken effect, release the
+ciphertext and the original seed. Give the observer unlimited time and
+computation. Can they distinguish two possible memos of the same length?
+
+\subhead{Why test this with Ethereum?}
+A phone can ask a relay for a few pieces of a large stream. That saves
+bandwidth, but the request itself may tell the relay which pieces to keep.
+The question is whether a wallet can afford to sample privately enough
+to preserve the storage advantage. The experiment would use a dedicated
+random source. Ordinary transaction data need not have the required entropy.
+
+\vfill
+\smallnote{This is an open feasibility question. Page 2 solves a small example of what an observer can retain. Page 3 specifies the test for a wallet. The example supplies no security guarantee for Ethereum.}
+
+\newpage
+\titleline{One saved bit, three possible requests}
+Let $X_1,X_2,X_3$ be independent fair bits. A wallet privately selects a
+uniform random index $I$ independent of $X$. Before the observer saves a
+single bit $Z$, a relay may reveal a hint $H$ about $I$. The hint depends
+only on $I$ and independent randomness. Both $H$ and the later disclosure
+of $I$ are free side information. The goal is to guess $X_I$ from $(Z,H,I)$.
+
+\subhead{Which bit is worth saving?}
+With no hint, copying $X_1$ succeeds with probability
+$1/3+(2/3)(1/2)=2/3$. Saving the majority does better. On 000 and 111 the
+majority answers every request correctly. On the other six words it answers
+two out of three. That gives $18/24=3/4$.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+What the relay reveals early & One optimal summary & Success\\
+\midrule
+Nothing & Majority & $3/4$\\
+Whether $I=1$ & $X_1$ if yes, $X_2$ otherwise & $5/6$\\
+The exact position & $X_I$ & $1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In the middle row, the observer is always correct if the hint says yes.
+Otherwise two positions remain equally likely and the best success is
+$3/4$. Averaging gives $1/3+(2/3)(3/4)=5/6$.
+
+\subhead{A bound for every hint of this kind}
+Fix a possible hint $h$ and put $q_i=\Pr(I=i\mid H=h)$. The best success
+probability conditional on $h$ is
+\[
+  \max\left\{\,\frac34,\ \frac{1+\max_i q_i}{2}\,\right\}.
+\]
+\textbf{Proof.} Fix any encoder. For each requested position a decoder can
+copy $Z$, flip it or return a constant. A constant succeeds half the time.
+At least one of copying and flipping does as well. Thus the two possible
+values of $Z$ can be taken to predict complementary three-bit words.
+
+Flip coordinates so those predictions become 000 and 111. This preserves
+the uniform source. For each input the encoder should select the word
+agreeing with the larger total weight of positions. If some $q_i>1/2$,
+copying that position wins and gives $(1+q_i)/2$. Otherwise ordinary
+majority wins, ties allowed. Its accuracy on each coordinate is $3/4$.
+Randomization cannot improve the optimum since fixing the coins gives a
+deterministic strategy. \hfill$\square$
+
+\vfill
+\smallnote{The no-hint case is a classical random access code. See
+\href{\rac}{Ambainis et al., Theorem 2}. The \href{\codeurl}{executable check}
+enumerates all 256 one-bit summaries per hint. The storage limit here concerns
+the state retained at the deadline. Working memory during capture is unrestricted.}
+
+\newpage
+\titleline{What would count as wallet privacy?}
+The three-bit example is deliberately insecure. If the encrypted bit is
+$C=M\oplus X_I$, a guess for $X_I$ immediately gives a guess for $M$.
+Even with no relay hint, the observer can identify an equally likely message
+bit with probability $3/4$. A useful protocol must drive that advantage
+close to zero.
+
+\subhead{The security target}
+Let $X$ be the stream, $S$ the independent shared seed, $K$ the derived
+pad and $V$ the observer's view before seeing the ciphertext. Include in $V$
+the retained summary, all public transcripts, request leakage, any accessible
+archives and, after the cutoff, $S$ itself. For this single use, the stream,
+sampling and other public traffic must be independent of the message.
+Assume no endpoint compromise beyond disclosure of $S$.
+
+For an agreed storage budget $b$, seek a bound valid for every allowed
+observer. Its retained state has at most $2^b$ possible values and can
+depend on the entire stream and everything it learned during capture.
+\[
+   \Delta\big((K,V),(U_{8192},V)\big)\leq\varepsilon,
+   \qquad \Delta(P,Q)=\tfrac12\sum_x |P(x)-Q(x)|.
+\]
+Here $U_{8192}$ is an independent uniform pad for the 1~KiB memo. With
+$C=M\oplus K$, replacing $K$ by $U_{8192}$ gives perfect secrecy in the
+ideal experiment. Consequently the best success in distinguishing two
+equally likely candidate memos is at most $1/2+\varepsilon$.
+Key agreement between the phones must be checked separately.
+
+\subhead{Does shared infrastructure help?}
+Compare a plain broadcast with Ethereum-style data availability sampling
+over the same fresh source. Measure the wallet's bandwidth and latency,
+how often the phones agree, and usable secret bits per second at a fixed
+error target. Price the observer's cheapest known way to capture one
+targeted interval as well as the cost of continuous archiving.
+
+\textbf{Check the accounting.} Specify in advance which logs and archives
+are independently available to everyone. Count all private information
+the coalition carries across the deadline against its combined budget.
+If an outside archive preserves the whole stream, the observer can recover
+the pad even with no private storage.
+
+\textbf{Try to defeat the bound.} Give a relay the request log. Let providers
+pool their archives. Try a stream that can be regenerated from a short seed.
+If any of these observations recovers the selected sample, the revealed
+setup seed lets the observer replay key derivation. A protocol's
+\href{\da}{data availability window} cannot guarantee deletion of
+third-party copies.
+
+\vfill
+\smallnote{A benchmark can expose an inexpensive way to recover a memo.
+A positive claim also needs a proof covering all permitted summaries and
+a defensible entropy model for the source. The wallet experiment has yet
+to be run. \href{\vadhan}{Background on local extraction and bounded storage}
+\quad\href{\REPO/tree/main/\folder}{Source and checks}}
+
+\end{document}

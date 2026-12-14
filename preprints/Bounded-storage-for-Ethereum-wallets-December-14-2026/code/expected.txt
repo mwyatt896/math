@@ -1,0 +1,6 @@
+One-bit encoders per hint: 256
+Copy the first bit, no hint: 2/3
+Optimal, no hint: 3/4
+Optimal, first position versus the other two: 5/6
+Optimal, exact position known before storage: 1
+Integer weight triples checked: 454
