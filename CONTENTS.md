@@ -51,6 +51,18 @@ A relay sees a stream and may learn something about a wallet’s request. What c
 
 [Edition, source and citation](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/) · [Exact finite calculation](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/code/one_bit.py) · [Expected output](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/code/expected.txt)
 
+### [003A · Early disclosure of parity requests in a bounded-storage wallet](notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf)
+
+*Bounded storage · 15 December 2026*
+
+A relay that knows the sum of two request masks can save one parity and recover the sum of the two outputs. Each request mask can still look uniform on its own.
+
+The source is uniform and independent of the masks and early hint. This classical model gives no assessment of a deployed wallet.
+
+[Proposition 2.1](notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=2) · [Theorem 3.1](notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=3) · [Corollary 4.1](notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=4) · [§5](notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=5)
+
+[Source, citation and checks](notes/Early-disclosure-of-parity-requests-December-15-2026/)
+
 ## Family 004
 
 ### [Reading One Coefficient: Representation Width and Selective Access](preprints/Reading-one-coefficient-December-14-2026/paper.pdf)
@@ -62,6 +74,18 @@ Private wallet note discovery motivates a precise question: when can a compact a
 Sections 2–3: symmetric coefficient queries and signed local edits. Sections 4–6: fixed-matrix hardness, exact trellis width and read-once tree lower bounds. Sections 7–8: alternative readers, limitations and open directions.
 
 [Edition, source and citation](preprints/Reading-one-coefficient-December-14-2026/) · [Experiments](preprints/Reading-one-coefficient-December-14-2026/experiments/) · [Targeted review](reviews/Computational-information-geometry-December-14-2026.md)
+
+### [004A · Witnesses in binary archives with signed edits](notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf)
+
+*Selective access · 15 December 2026*
+
+A client can retrieve a match by its rank without listing earlier matches. Deciding insertions first and then retiring one vertex at a time adds at most two to the auxiliary width.
+
+The algorithm needs a supplied signed decomposition and order, or the specific path promise in 004. Its cost is exponential in the supplied width.
+
+[Proposition 1.1](notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=1) · [Theorem 2.1](notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=2) · [Corollary 3.1](notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=3)
+
+[Source, citation and checks](notes/Witnesses-in-binary-archives-December-15-2026/)
 
 ## Family 005
 
@@ -75,6 +99,18 @@ Sections 2–5: finite-ring interpolation, valuation layers, deterministic and r
 
 [Edition, source and citation](preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/) · [Experiments](preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/experiments/) · [Targeted review](reviews/Computational-information-geometry-December-14-2026.md)
 
+### [005A · Exact division and local layouts in tensor trees](notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf)
+
+*Tensor algorithms · 15 December 2026*
+
+A deterministic test finds a discrepancy even when the number of different whole trees grows. It suffices to bound the number of local layouts within each shared cluster.
+
+The input supplies explicit tensor programs and common clusters over integers modulo a power of two. Arbitrary arithmetic circuits remain outside the result.
+
+[Theorem 2.1](notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=2) · [Theorem 3.1](notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=3) · [§4](notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=4)
+
+[Source, citation and checks](notes/Exact-division-and-local-layouts-December-15-2026/)
+
 ## Family 006
 
 ### [Exact Information-Access Geometry for Linear and Quadratic Boolean Observations](preprints/Exact-information-access-geometry-December-14-2026/paper.pdf)
@@ -86,6 +122,18 @@ Lightweight private clients motivate separating retained data, source acquisitio
 Sections 2–3: weighted coordinate access and quadratic parity-query frontiers. Sections 4–6: isotropic fibers, intrinsic charts and affine transport. Sections 7–8: scope, reproducibility and open directions.
 
 [Edition, source and citation](preprints/Exact-information-access-geometry-December-14-2026/) · [Experiments](preprints/Exact-information-access-geometry-December-14-2026/experiments/) · [Targeted review](reviews/Computational-information-geometry-December-14-2026.md)
+
+### [006A · Prediction with restricted reads](notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf)
+
+*Query complexity · 15 December 2026*
+
+With two reads, one saved bit suffices to recover every parity of a four-bit record. Requiring one read from each of two equal banks raises the minimum to two saved bits.
+
+The separation allows adaptive reads and nonlinear summaries. The optimum for general bank sizes remains open.
+
+[Theorem 1](notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=1) · [Proposition 2](notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=2) · [Proposition 3](notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=3)
+
+[Source, citation and checks](notes/Prediction-with-restricted-reads-December-15-2026/)
 
 ## Family 007
 
@@ -158,6 +206,104 @@ Agents can agree on how often to review a case and still ask for entirely differ
 [Section 1](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=2) compares two ways to divide a 1% review budget. [Theorem 4.1](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=7) gives the recursion. [Sections 7–8](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=9) distinguish protecting a proposal from resolving more cases and propose a test using failures with known causes.
 
 [Edition and build instructions](preprints/Agent-disagreement-under-review-constraints-December-15-2026/) · [Source](preprints/Agent-disagreement-under-review-constraints-December-15-2026/main.tex) · [Citation](preprints/Agent-disagreement-under-review-constraints-December-15-2026/CITATION.bib) · [Checks](preprints/Agent-disagreement-under-review-constraints-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Routing.lean)
+
+## Family 013
+
+### [One-layer recovery for registered Hat tilings](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf)
+
+*Aperiodic tilings · 15 December 2026*
+
+One exterior layer determines every missing symbol in a finite hole on a registered Hat tiling. In the example, 48 observed sites determine 169 erased ones.
+
+The decoder uses a known grid. For arbitrary holes the search can be exponential. The Spectre statement assumes a classification of the full tiling space.
+
+[Theorem 1.1](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=2) · [Theorem 1.2](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=2) · [Corollary 5.2](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=7) · [Theorem 6.1](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=8) · [§9](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=13)
+
+[Source, citation and checks](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/) · [Lean scope](lean/README.md#recovery-and-counting)
+
+## Family 014
+
+### [Recovering submodules from linear image sizes](preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf)
+
+*Finite rings · 15 December 2026*
+
+To recover a hidden submodule in two coordinates modulo 256, ten adaptive queries suffice. Choosing every query in advance costs 384, even if only the size is wanted.
+
+The oracle reports the size of an entire linear image. Intermediate round budgets remain open.
+
+[Theorem 1.1](preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=2) · [Lemma 3.2](preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=4) · [Theorem 6.1](preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=7) · [§8](preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=11)
+
+[Source, citation and checks](preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/) · [Lean scope](lean/README.md#recovery-and-counting)
+
+## Family 015
+
+### [Robust local repair on the cubic tree](preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf)
+
+*Codes on graphs · 15 December 2026*
+
+On the cubic tree, recovery from a two-layer boundary tolerates one faulty helper. For all finite windows the optimal rate lies between 7/10 and 11/15.
+
+The lower bound permits growing alphabets. The fast fixed decoder has rate 2/3. Restricting the scored windows changes the optimum.
+
+[Theorem 1.1](preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=2) · [Proposition 2.1](preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=3) · [Proposition 4.3](preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=7) · [Lemma 7.1](preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=12)
+
+[Source, citation and checks](preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/)
+
+## Family 016
+
+### [Read costs at capacity for square erasures](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf)
+
+*Array codes · 15 December 2026*
+
+At maximum storage rate, a code can attain the minimum number of reads at every square erasure exactly when the side divides the ring width. For side two and width one, at most 4/9 of starts cost five reads.
+
+The read bound assumes a compatible torus, a clean ring and deterministic exact recovery. The mean optimum in the nondivisible case remains open.
+
+[Theorem 1.1](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=2) · [Theorem 3.2](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=5) · [Proposition 4.1](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=6) · [§7](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=9)
+
+[Source, citation and checks](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/)
+
+## Family 017
+
+### [Strict marginal thresholds in bipartite graphs and cubic exact-one systems](preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf)
+
+*Computational complexity · 15 December 2026*
+
+Can a variable occur in fewer than 1% or more than 99% of solutions? Distinguishing the promised cases in deterministic polynomial time for all covered cubic exact-one systems is equivalent to P = NP.
+
+The graph-derived subclass has an efficient test. The general equivalence assumes a supplied cover. A random evaluation checks a proposed identity and leaves discovery of the prover data open.
+
+[Theorem 1.1](preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=1) · [Theorem 1.3](preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=3) · [Corollary 5.1](preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=9) · [Corollary 6.4](preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=12) · [Proposition 7.1](preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=13)
+
+[Source, citation and checks](preprints/Strict-marginal-thresholds-December-15-2026/) · [Lean scope](lean/README.md#recovery-and-counting)
+
+## Family 018
+
+### [The lower packing spectrum of four lifted residues](preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf)
+
+*Discrete packing · 15 December 2026*
+
+Moving representatives without changing the residue histogram can alter how densely a pattern packs. Only four optimal covered fractions in this family fall below 4/9.
+
+The classification is for four specified lifts at prime scales. It uses a known result on four speeds. Tiling all integers and the general Lonely Runner conjecture are separate problems.
+
+[Theorem 1.1](preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=2) · [§2](preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=3) · [Corollary 5.2](preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=8) · [§7](preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=10)
+
+[Source, citation and checks](preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/)
+
+## Family 019
+
+### [The central fiber and golden-ratio scaling of the CAP tiling](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf)
+
+*Aperiodic dynamics · 15 December 2026*
+
+At the central phase of the CAP tiling, twelve configurations admit just 24 ordered limits under golden-ratio scaling. Each configuration has two possible partners.
+
+The classification uses the stated rotation-generated digits and the model-set hypotheses of §2. Other singular phase orbits remain to be analyzed.
+
+[Theorem 1.1](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=2) · [Corollary 1.2](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=2) · [§5](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=6) · [§8](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=10)
+
+[Source, citation and checks](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/)
 
 ## Companion notes
 

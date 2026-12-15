@@ -1,0 +1,370 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Read costs at capacity for square erasures},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Read costs at capacity for square erasures}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\sref}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+
+
+\newcommand{\trans}{\mathsf T}
+\setlength{\emergencystretch}{1.3em}
+\widowpenalty=10000 \clubpenalty=10000
+\linespread{1.075}\raggedbottom
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}MATHEMATICS\enspace / \enspace 016}
+  \fancyhead[R]{\small\itshape\color{muted}Array codes and local repair}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\renewcommand{\abstractname}{\color{teal}Abstract}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries Read costs at capacity for square erasures\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Independent research preprint\par}
+\end{center}
+
+\begin{abstract}
+An erased $L\times L$ square must be reconstructed from its clean surrounding ring of width $w$. How much of the ring must the decoder actually read? Write $b=L+w$. On an $N\times N$ torus with $b\mid N$ and $N\ge 2b$, the maximum rate is $1-L^2/b^2$ over every finite alphabet. At this rate, every deterministic exact decoder reads at least $b^2-L^2$ distinct sites on each input, even with adaptive queries. A single code attains this bound everywhere if and only if $L$ divides $w$. Otherwise we bound the fraction of starts attaining the minimum, sharply when $L$ and $w$ are coprime. The proof compares two decoder transcripts through all translations of a periodic packing. We also give the exact storage capacity of finite arrays with complete rings and extend the constructions to boxes in arbitrary dimension.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\paragraph{An example.}
+Suppose an archive stores a coded bit plane on a $160\times160$ torus and must recover any missing $16\times16$ tile, including one that crosses block boundaries. A ring sixteen cells wide contains $2{,}048$ surviving bits. At the maximum payload fraction of $75\%$, exactly $768$ reads suffice for every tile. With a four-cell ring the payload fraction falls to $36\%$. At this rate, $144$ reads suffice at some starts. On every word at most $25/289$ of all starts attain this minimum. The difference comes from fitting the checks for overlapping erasures into their allowed rings.
+
+\newpage
+\section{Model and main results}\label{sec:model}
+Write $[m]=\{0,\ldots,m-1\}$. Fix integers $L,w\ge1$, let $b=L+w$ and let $\Sigma$ have size $q\ge2$. A code is a nonempty set $\CC\subseteq\Sigma^V$ on a grid $V$. For a start $u$ define
+\[
+ E_u=u+[L]^2,\qquad E_u^+=u+\{-w,\ldots,L+w-1\}^2,\qquad
+ R_u=E_u^+\setminus E_u .
+\]
+For every eligible $u$, a deterministic decoder must recover $x|_{E_u}$ for every $x\in\CC$. It knows $u$, the code and the coordinates, including any block alignment. Its only information about $x$ comes from querying sites in $R_u$. All answers are correct. Queries and the decision to stop may depend on earlier answers. Let $d_u(x)$ count the distinct sites read before the decoder stops.
+
+On a finite grid the rate is $\log_q|\CC|/|V|$. On the plane it is the limsup of the rates of the restrictions to $[N]^2$ as $N\to\infty$. Capacity is the supremum over codes admitting such decoders. Call $(\ZZ/N\ZZ)^2$ a \emph{compatible torus} if $b\mid N$ and $N\ge2b$. Its intervals are cyclic.
+
+\begin{theorem}[Read cost at capacity]\label{th:reads}
+On a compatible torus require recovery at every start. Suppose
+\[
+             |\CC|=q^{N^2(1-L^2/b^2)},\qquad d_*=b^2-L^2.
+\]
+Every choice of exact decoders satisfies $d_u(x)\ge d_*$ for every $x\in\CC$ and every $u$. A code of this size with equality for all $x,u$ exists if and only if $L\mid w$.
+
+More precisely, let $h=L-\gcd(L,w)$. For every $x$ and each horizontal or vertical line $\ell$ of starts, at least $\lceil Nh/(w+1+h)\rceil$ starts on $\ell$ require more than $d_*$ reads. In particular,
+\[
+                 \frac1N\sum_{u\in\ell}d_u(x)
+                     \ \ge\ d_*+\frac{h}{w+1+h}.
+\]
+\end{theorem}
+
+\begin{theorem}[Storage capacity]\label{th:main}
+On the plane and on a compatible torus, with every start eligible, capacity is $1-L^2/b^2$. On $[N]^2$ require recovery only when $E_u^+\subseteq[N]^2$. If $N\ge L+2w$, write $N-2w=ab+r$, $0\le r<b$. The largest code satisfies
+\[
+              \log_q|\CC|=N^2-\big(aL+\min\{L,r\}\big)^2.
+\]
+For smaller $N$ every site is free. Systematic codes over $\ZZ/q\ZZ$ attain each optimum.
+\end{theorem}
+
+\noindent
+Sections~\ref{sec:leaf}--\ref{sec:line} prove the read theorem. Section~\ref{sec:example} computes exact costs for one family. Sections~\ref{sec:pack}--\ref{sec:boxes} complete the storage proof and extend it to boxes.
+
+\newpage
+\section{What a single transcript determines}\label{sec:leaf}
+For each shift $s\in(\ZZ/b\ZZ)^2$, mark the periodic set
+\[
+ S_s=\{v\in V:v\bmod b\in s+[L]^2\},\qquad C_s=V\setminus S_s .
+\]
+The marked squares have pairwise distance at least $w+1$ in the cyclic maximum norm. Hence the ring around each lies entirely in $C_s$. Knowledge of $x|_{C_s}$ recovers every marked square, so projection onto $C_s$ is injective. Since $|C_s|=N^2(1-L^2/b^2)$, this proves the torus upper bound of Theorem~\ref{th:main}.
+
+At the size in Theorem~\ref{th:reads} every such projection is a bijection onto $\Sigma^{C_s}$. If $X$ is a uniform codeword, all symbols in $C_s$ are independent and uniform for each fixed $s$. This auxiliary distribution will allow us to study an individual execution of the decoder.
+
+\begin{lemma}[Transcript events]\label{lem:leaf}
+Fix a start $u$ and a transcript reached on some codeword $x$. Let $A$ be the event that $X$ gives this complete transcript, including the stopping decision. Write $D$ for the distinct sites read, $d=|D|$ and $Z=D\cup E_u$. Then
+\[
+           \Pr(A)=q^{-d},\qquad d\ge |C_s\cap Z| \quad\text{for all }s .
+\]
+In particular $d\ge d_*$. If $d=d_*$, then $|Z|=b^2$ and, for every $s$,
+\begin{equation}\label{eq:leaf}
+ |S_s\cap Z|=L^2,\qquad
+ A=\{X|_{C_s\cap Z}=x|_{C_s\cap Z}\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $s=u\bmod b$ the erasure itself is marked and $D\subseteq R_u\subseteq C_s$. Agreement with $x$ on $D$ forces the same first reply, hence the same second query if any, and inductively the same path to termination. Repeated queries impose no further condition. Independence on this particular $C_s$ gives the claimed probability.
+
+The output on that path fixes all erased values by correctness. Thus $A$ fixes $X$ on $Z$. For every shift, the event on the right of~\eqref{eq:leaf} contains $A$ and has probability $q^{-|C_s\cap Z|}$. Comparing probabilities gives the inequality. Each site is marked in exactly $L^2$ of the $b^2$ shifts, so
+\[
+ d\ \ge\ \frac1{b^2}\sum_s |C_s\cap Z|
+     =\left(1-\frac{L^2}{b^2}\right)(d+L^2).
+\]
+Rearrangement gives $d\ge b^2-L^2$. Equality forces $|C_s\cap Z|=d$ for every shift. The two events then have equal probability, and every codeword has positive mass. This proves~\eqref{eq:leaf}.
+\end{proof}
+
+\paragraph{Coprime sides.}
+If $\gcd(L,w)=1$ and $d=d_*$, then $Z$ contains one site of each residue pair modulo $b$. Subtract one from each entry of the $b\times b$ array of residue counts. By~\eqref{eq:leaf} every cyclic $L\times L$ sum now vanishes. On one axis the length-$L$ sum operator is injective over $\mathbb Q$. Indeed, vanishing sums imply period $L$ by subtraction, then constancy by coprimality, then zero. Applying injectivity along each axis proves the claim.
+
+\newpage
+\section{Equality along a line of starts}\label{sec:line}
+Fix a codeword $x$. Call a start \emph{tight} if $d_u(x)=d_*$. Its set $Z$ consists of the erasure and the sites queried on this particular input.
+
+\begin{lemma}\label{lem:overlap}
+Put $g=\gcd(L,w)$ and $h=L-g$. If two tight starts differ by at most $h$ steps along one axis, their sets $Z$ and $Z'$ coincide.
+\end{lemma}
+\begin{proof}
+Both transcript events $A,A'$ contain $x$. For each $s$, their prescriptions in~\eqref{eq:leaf} agree on the overlap. Independence gives
+\[
+           \Pr(A\cap A')=q^{-|C_s\cap(Z\cup Z')|}.
+\]
+The exponent is independent of $s$. By inclusion--exclusion, $|C_s\cap F|$ is constant for $F=Z\cap Z'$, and hence so is $|S_s\cap F|=c\le L^2$.
+
+Assume vertical separation. The erased squares share $L$ columns and at least $g$ consecutive rows. Fix the $L$ column residues of these columns modulo $b$. For $j\in\ZZ/b\ZZ$ let $a_j$ count all points of $F$ with those column residues and row residue $j$, counting different points separately. Varying the row shift gives
+\[
+               \sum_{t=0}^{L-1}a_{j+t}=c \quad\text{for every }j .
+\]
+Subtract consecutive equations to obtain $a_{j+L}=a_j$. Since $\gcd(L,b)=g$, the sequence has period $g$. The overlap gives $g$ consecutive terms at least $L$, so every term is at least $L$. Thus $c=L^2$. Averaging over both shifts gives $c=L^2|F|/b^2$, whence $|F|=b^2=|Z|=|Z'|$. Interchanging axes proves the horizontal case.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:reads}]
+Suppose $h>0$. Follow tight starts forward along a cyclic line, taking steps of length at most $h$. By Lemma~\ref{lem:overlap}, every erasure on this path lies in the first expanded square. A length-$L$ interval fits inside that expansion only at displacements in $[-w,w]$ modulo $N$, since $L+2w<N$. Starting at zero, the cumulative forward displacement stays at most $w$. Indeed, a jump from $[0,w]$ to $[N-w,N)$ requires at least $N-2w\ge2L>h$ steps.
+
+Thus the path cannot wind once around the line. If there are tight starts, break their cyclic list at every gap longer than $h$. Each resulting run contains at most $w+1$ tight starts and is followed by at least $h$ nontight starts. With $k$ runs and $m$ nontight starts, $N-m\le k(w+1)$ and $m\ge kh$. Thus $m/N\ge h/(w+1+h)$, also valid if $m=N$. Each such start costs at least $d_*+1$.
+
+If $h=0$, write $b=mL$. In each aligned $b\times b$ block impose one zero sum modulo $q$ per pair of residues modulo $L$. These $L^2$ disjoint groups give the required rate. Each erasure hits any group at most once since its $L^2$ residue pairs are distinct. Every other member lies within distance $(m-1)L=w$ of the missing site. Reading them costs $L^2(m^2-1)=d_*$.
+\end{proof}
+
+\newpage
+\subsection{How often can a repair attain the minimum?}\label{sec:tight}
+A line of starts gives one bound on the frequency of tight repairs. Controlling the two coordinates together gives a stronger estimate. Fix one codeword throughout.
+
+\begin{theorem}[Frequency of tight starts]\label{th:frequency}
+Under the hypotheses of Theorem~\ref{th:reads}, put $g=\gcd(L,w)$ and $h=L-g$. Then
+\[
+ \frac{|\{u:d_u(x)=d_*\}|}{N^2}
+ \ \le\ \left(\frac{w+1}{w+1+h}\right)^2 .
+\]
+Equality is attainable whenever $g=1$ or $L\mid w$.
+\end{theorem}
+\begin{proof}
+\emph{Overlap in both coordinates.}
+Suppose the cyclic distances between two tight starts are at most $h$ on each axis. Put $F=Z\cap Z'$ as in Lemma~\ref{lem:overlap}. The first paragraph of that proof applies to any two tight starts on this word. Thus every cyclic $L\times L$ sum in the array of residue counts of $F$ modulo $b$ has the same value.
+
+Partition this residue torus into $g\times g$ blocks at an arbitrary offset. On the resulting grid, every square of side $L/g$ has the same sum of block counts. The cyclic window operator of length $L/g$ on a line of length $b/g$ is invertible over $\mathbb Q$. Indeed a vector in its kernel has period $L/g$ by subtraction, hence is constant by coprimality and therefore zero. Invert along both axes. All block counts must be equal to $g^2|F|/b^2$. The two erasures share a $g\times g$ square. Align a block with it, so that its count is at least $g^2$. Hence $|F|\ge b^2$, forcing $Z=Z'$.
+
+\emph{Counting groups.}
+Group the tight starts by their common set $Z$, and write $T$ for one nonempty group. All erasures in the group lie in the first start's expanded square, of side $L+2w<N$. Cut each cyclic axis outside this square. For $0\le a<L$, the expansion $T+[a+1]^2$ lies in the square and satisfies
+\[
+       |T+[a+1]^2|\ \ge\ (\sqrt{|T|}+a)^2.
+\]
+If $T$ meets $r$ rows and $s$ columns, horizontal expansion adds at least $ar$ sites. Vertical expansion then adds at least $a(s+a)$, and $rs\ge|T|$.
+
+At $a=L-1$ the expansion is contained in $Z$, giving $\sqrt{|T|}\le w+1$. At $a=h$ the expansions of different groups are disjoint by the overlap argument. Thus $N^2\ge\sum_T |T|(1+h/(w+1))^2$.
+
+\emph{Attainment.}
+In the code of \sref{sec:construct}, $(w+1)^2$ starts per $b\times b$ block have erasures wholly in that block. Its other $d_*$ sites lie in the ring and suffice. For $g=1$ this meets the bound. When $L\mid w$, Theorem~\ref{th:reads} gives equality everywhere.
+\end{proof}
+For $L=2,w=1$ at most $4/9$ of starts cost five reads. The rest cost at least six, so the mean is at least $50/9$. The exact optimal mean is open. The script \texttt{code/tight.py} checks 262,140 set expansions and 128 five-read decodings.
+
+
+\newpage
+\section{Exact costs for one code with a unit ring}\label{sec:example}
+Set $w=1$, so $b=L+1$. In each aligned $b\times b$ block take all binary arrays of the form
+\[
+                   X_{ij}=a_i+c_j \pmod 2 .
+\]
+Choose the labels separately in each block. Adding one to every label in a block leaves the array unchanged. Fixing $c_0=0$ gives a unique representation, so each block stores $2b-1=b^2-L^2$ bits. The following calculation gives both a decoder and the cost of any best decoder for this particular code.
+
+\begin{proposition}\label{prop:unit}
+Suppose the erasure meets $p$ block rows and $r$ block columns, where $p,r\in\{1,2\}$. The minimum number of distinct reads on each input is
+\[
+                       L(p+r)+pr .
+\]
+\end{proposition}
+\begin{proof}
+Consider a piece $I\times J$ of the erasure inside one block. Let $t=|I|$ and $v=|J|$. Choose a row $i_0$ in this block adjacent to $I$ and outside it, and likewise a column $j_0$ adjacent to $J$ and outside it. Both exist since $t,v<b$. The identity
+\[
+              X_{ij}=X_{i j_0}+X_{i_0 j}+X_{i_0 j_0}\pmod 2
+\]
+recovers the entire piece with $t+v+1$ reads, all in the ring.
+
+For the converse fix a transcript. In this block make a bipartite graph with vertices the row and column labels and edges the queried entries. If any erased edge had endpoints in different components, flipping all labels in one component would preserve every reply and change that entry. The changed array belongs to the code and induces the same transcript, contradicting correctness.
+
+All $t+v$ vertices of the erased rectangle therefore belong to one component. Since no erased edge is queried, the component also contains at least one outside column adjacent to an erased row and one outside row adjacent to an erased column. It has at least $t+v+2$ vertices and hence at least $t+v+1$ edges. Summing over blocks counts each missing row $r$ times, each missing column $p$ times and one extra read per piece.
+\end{proof}
+
+\paragraph{Nine offsets.}
+For $L=2$ and $N=6$, the bound in Theorem~\ref{th:reads} is five, with at least two starts per line costing six or more. The exact costs for this code, arranged by row and column starts modulo three, are
+\[
+                     \begin{pmatrix}5&5&8\\5&5&8\\8&8&12\end{pmatrix}.
+\]
+The mean over all starts is $64/9$. Theorem~\ref{th:frequency} puts the best mean over all such codes between $50/9$ and $64/9$.
+
+\newpage
+\section{An ordered packing at the boundary}\label{sec:pack}
+The periodic packing in \sref{sec:leaf} proves the storage upper bound on a torus. A finite boundary can leave a final interval shorter than the erased side. One can still count its marked sites by recovering them last. This is an ordered version of the acyclic-set argument in \cite[Theorem~2.1]{grid}.
+
+\paragraph{An ordinary finite box.}
+Only sites in the interior $(w,w)+[M]^2$ can be erased. Here $M=N-2w\ge L$. Work in interior coordinates. Partition each axis into successive intervals of length $b$ with a last interval of length $r$ if $r>0$. In each interval mark its first $L$ sites, or every site when its length is smaller. Denote the marked runs, ordered from left to right, by $A_i$. Each axis has $aL+\min(L,r)$ marked sites.
+
+For a run starting at $s_i$, take the full length-$L$ cover
+\[
+           B_i=\min(s_i,M-L)+[L].
+\]
+It contains $A_i$ and lies in the interior. Its $w$-expansion misses every $A_j$ with $j>i$, since $s_j\ge s_i+L+w$. The final shortened run can require a cover starting \emph{earlier} than the run. Its ring may therefore see marks to its left.
+
+Mark the products $A_i\times A_j$. Given the complement, reconstruct them in lexicographic order by calling the stipulated decoder for $B_i\times B_j$. Its ring avoids the current product. For any later product, at least one coordinate has a larger index and hence misses the expanded cover. Every marked position read by this call has already been recovered. This proves injectivity onto the complement and gives the asserted finite bound. Any restriction of a plane code to $[N]^2$ obeys the finite rule. Dividing by $N^2$ and taking the limit yields the plane upper bound.
+
+\begin{center}
+\includegraphics[width=.84\linewidth]{regions.pdf}\par
+\small\raggedright
+\textbf{Figure 1.} For $L=3,w=2$, (a) shows a loss split into four pieces by block boundaries. In (b), $N=16$ gives an interior of side 12. The marked runs have lengths $3,3,2$. The last cover reaches back to include the final $2\times2$ product. Its ring can use earlier marks.
+\end{center}
+
+\newpage
+\section{Cyclic bases with short row supports}\label{sec:band}
+An integer square matrix is unimodular if its determinant is $1$ or $-1$. Such a matrix has an integer inverse and therefore remains invertible modulo every $q$. Write $G_S$ for the columns of $G$ indexed by $S$ in the indicated order.
+
+Hollmann and Tolhuizen \cite[Theorem~2.6]{ht} give a binary matrix whose cyclic windows are bases over every field. Each required determinant is therefore an integer unit, since no prime divides it. We give a recursion that also fixes a convenient final basis.
+
+\begin{lemma}[Cyclic windows]\label{lem:cyclic}
+For $1\le k\le n$ there is an integer $k\times n$ matrix $G$ whose last $k$ columns form $I_k$ and whose every cyclic run of $k$ columns is unimodular.
+\end{lemma}
+\begin{proof}
+We use the duplication and duality operations in \cite[Section~2]{ht} over the integers. Induct on $(n,k)$ in lexicographic order. For $n=k$ take $I_k$. For $n\ge 2k$, prepend $I_k$ to the matrix for $(k,n-k)$. A window crossing from the added copy into the old matrix reproduces an old cyclic window, since the old matrix ended in $I_k$. At the other seam, two copies of $I_k$ meet, so any crossing window is a permutation of a basis.
+
+If $k<n<2k$, put $h=n-k<k$ and use the matrix for $(h,n)$. Multiply on the left by the integral inverse of its first $h$ columns to write it as $A=[I_h\ P]$. Set $G=[-P^\trans\ I_k]$. Then $G^\trans$ maps $\ZZ^k$ bijectively onto the integer kernel of $A$. For any cyclic $k$-window $S$ its complement $T$ is a cyclic $h$-window, up to reordering. Prescribing $x_S$ gives the unique integral completion $x_T=-A_T^{-1}A_Sx_S$ in this kernel. Thus $G_S^\trans$ is an automorphism of $\ZZ^k$.
+\end{proof}
+
+\begin{lemma}[Banded basis]\label{lem:band}
+Let $v=n-k$. One can choose a $k\times n$ integer matrix $H$ with the same cyclic window property, with row $i$ supported in $[i,i+v]$ and with entries of absolute value one at both endpoints, for $0\le i<k$.
+\end{lemma}
+\begin{proof}
+For row $i$ take the columns of $G$ outside $[i,i+v]$, followed by column $i$. This is a cyclic $k$-window up to order. The last row of its inverse is an integral linear functional vanishing on the outside columns and equal to one on column $i$. Apply it to $G$ to obtain row $i$ of $H$. Replacing column $i$ by column $i+v$ also gives a cyclic basis up to order. The value there is the ratio of the two determinants, hence is $\pm1$.
+
+Write $H=UG$. Its first $k$ columns are upper triangular with diagonal one. Since the first $k$ columns of $G$ are unimodular, so is $U$. All cyclic windows of $H$ therefore remain unimodular.
+\end{proof}
+
+\paragraph{Truncated intervals.}
+The first $t$ rows restricted to the first $t$ columns are upper triangular for every $1\le t\le k$. The last $t$ rows restricted to the last $t$ columns are lower triangular with unit diagonal entries up to sign. Thus an end piece can be solved with rows whose supports extend at most $v$ positions past that piece.
+
+A direct alternative starts with $G$. Enlarge an erased prefix of length $t$ by appending the opposite suffix of length $k-t$ to the set of columns. These columns form a cyclic basis. Normalize it to the identity and take the rows for the erased prefix. They vanish on the opposite suffix, leaving only the prefix and at most $v$ further columns. The suffix case is symmetric. Lemma~\ref{lem:band} fixes one row basis for all such repairs.
+
+\newpage
+\section{Encoding and local repair}\label{sec:construct}
+Identify the alphabet with $\ZZ/q\ZZ$. On the plane or a compatible torus, take disjoint $b\times b$ blocks with a public origin. Let $H$ be the matrix of Lemma~\ref{lem:band} for $k=L,n=b$. In each block impose the tensor product of the two check matrices \cite{wolf}, written as
+\begin{equation}\label{eq:parity}
+                           H X H^\trans=0 .
+\end{equation}
+Prescribe all entries outside the first $L$ rows crossed with the first $L$ columns. Put zeros in this corner to obtain $X_0$. If $P$ is the first $L$ columns of $H$, the missing corner is uniquely
+\[
+                   -P^{-1} H X_0 H^\trans (P^{-1})^\trans.
+\]
+So the block stores $b^2-L^2$ freely chosen symbols. On the plane the number of complete blocks in $[N]^2$ is $(N/b)^2+O(N)$ for fixed $b$. Freedom in these blocks suffices for the lower bound.
+
+\paragraph{Repair across boundaries.}
+The square meets at most four blocks. In each, the missing set is a rectangle $I\times J$. In one axis a length-$L$ intersection uses all $L$ checks. If it is a shorter prefix or suffix of length $t$, use the first or last $t$ checks, respectively. In every case the selected rows restrict to an invertible matrix on the missing interval. Their supports stay inside its $w$-expansion. For the full run this follows because the entire length-$b$ block lies within that expansion.
+
+Write $F,B$ for the selected row matrices for $I,J$ and $U=F_I$, $V=B_J$. Form $Y$ using the observed entries in the block's part of the ring, with zero everywhere else. The only unread entries contributing to $F X B^\trans$ lie in $I\times J$. Equation~\eqref{eq:parity} therefore gives
+\begin{equation}\label{eq:recovery}
+                   X_{I,J}=-U^{-1} F Y B^\trans(V^{-1})^\trans.
+\end{equation}
+Each piece is recovered independently. This proves torus and plane achievability in Theorem~\ref{th:main}.
+
+\paragraph{A seam calculation.}
+Take $L=3,w=2$ over the binary field. A valid matrix and the restrictions for a suffix of length two and a prefix of length one are
+\[
+ H=\begin{pmatrix}
+  1&1&1&0&0\\0&1&1&1&0\\0&0&1&1&1
+ \end{pmatrix},
+ \qquad H_{\rm suff}=\begin{pmatrix}1&0\\1&1\end{pmatrix},
+ \qquad H_{\rm pref}=(1).
+\]
+The loss $\{3,4,5\}^2$ in Figure~1(a) splits into pieces of sizes $2\times2$, $2\times1$, $1\times2$ and $1\times1$. For the last piece, the first row in each axis of the next block gives a $3\times3$ even-parity check. The missing symbol at $(5,5)$ is the XOR of the other eight symbols of $\{5,6,7\}^2$, all within the ring. Each $5\times5$ block carries 16 free bits.
+
+\newpage
+\section{Finite boundaries and higher-dimensional boxes}\label{sec:boxes}
+The last block on a finite axis can have any length from one to $b$. We choose the number of checks to match the number of sites marked in that block.
+
+\paragraph{Finite construction.}
+Leave every site outside the eligible interior unconstrained. Partition the two interior axes as in \sref{sec:pack}. On an interval of length $n$ put $k=\min(L,n)$ and take the check matrix of Lemma~\ref{lem:band} with these parameters. Since $n\le b$, the support width parameter $n-k$ is at most $w$. In a rectangular block, use the two corresponding matrices $H_1,H_2$ and impose $H_1 X H_2^\trans=0$.
+
+The same corner solve as in \sref{sec:construct} uses exactly $k_1k_2$ redundant symbols, precisely the marked positions of this block. When $n\ge L$ the previous decoder works with the reduced support width. When $n<L$, the matrix is the identity. A complete overlap uses all its rows, and a partial overlap uses just the rows of the overlap. Thus \eqref{eq:recovery} still reads only the permitted ring. Summing the redundancy over pairs of intervals gives $(aL+\min(L,r))^2$, completing the proof of Theorem~\ref{th:main}.
+
+In Figure~1(b) the $16\times16$ array has $8^2=64$ redundant symbols, 80 free symbols in the interior and 112 free boundary symbols. This rate of $192/256$ concerns complete rings only. A missing square that reaches the outer boundary has no repair guarantee.
+
+\begin{corollary}[Boxes]\label{co:boxes}
+In $d$ dimensions, let axis $i$ have erasure length $L_i$, two-sided expansion $w_i$ and period $b_i=L_i+w_i$. The ring is the expanded box minus the erasure. On the lattice and on tori with side lengths $N_i$ divisible by $b_i$ and at least $2b_i$, capacity is
+\[
+                      1-\prod_{i=1}^d \frac{L_i}{b_i} .
+\]
+For a finite box requiring complete rings, if $M_i=N_i-2w_i\ge L_i$ in every axis, the optimal redundancy in $q$-ary symbols is
+\[
+       \prod_{i=1}^d \left(L_i\lfloor M_i/b_i\rfloor +\min(L_i,M_i\bmod b_i)\right).
+\]
+Otherwise it is zero.
+\end{corollary}
+\begin{proof}
+Use products of the marked runs and their covers in lexicographic order. A later product is excluded by at least one coordinate, as before. On each block the check matrix is the Kronecker product of the axis matrices, with coordinates in product order. Its restrictions to the corner, or to a missing rectangle after row selection, are products of the corresponding invertible matrices. Their inverses are the products of the inverses. Supports lie in the expanded box. Counting the products gives the formulas, taking growing cubes for the lattice.
+\end{proof}
+
+\newpage
+\section{Related work and finite checks}\label{sec:checks}
+Elishco and Barg \cite[Definition~I.1 and Lemma~II.5]{eb} study contiguous losses on a line with a common local rule. Here a decoder can depend on the start. For $L=1$, the planar capacity specializes to the maximum-norm grid formula of Barg et al.\ \cite[Theorem~5.2]{grid}. Cooperative local repair \cite[Corollary~1]{rawat} requires recovery of every subset of a prescribed size. Our erasures are translates of a square, with a geometric restriction on available helpers. Theorem~\ref{th:reads} uses this restriction in comparing transcripts for neighboring starts.
+
+Sections~\ref{sec:band}--\ref{sec:construct} use cyclic bases \cite{ht} and tensor checks \cite{wolf}. Vaddi and Rajan \cite[Theorem~1]{air} use adjacent independent rows in index coding.
+
+\paragraph{Numerical checks.}
+\texttt{code/square.py} verifies 32,361 binary repairs for 149 pairs $(L,w)$. The table gives free bits per block and read ranges for the decoder in \sref{sec:construct}.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & $w$ & Payload & Ring size & Distinct reads\\
+\midrule
+16 & 1 & 33 & 68 & 33--68\\
+16 & 4 & 144 & 320 & 144--320\\
+16 & 8 & 320 & 768 & 320--768\\
+16 & 16 & 768 & 2048 & 768\\
+16 & 32 & 2048 & 6144 & 2048\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The script \texttt{code/finite.py} verifies 136 integral band matrices, 666 finite axes, 128 exhaustive binary repairs and 1,908 seeded rectangular repairs. The script \texttt{code/square\_check.py} checks Proposition~\ref{prop:unit} independently by binary linear algebra for $1\le L\le5$. It also tests divisible cases and the cyclic counting argument of \sref{sec:line}.
+
+\paragraph{Acknowledgment.}
+This paper develops the author's earlier notes on square recovery. AI assistance contributed to the derivations, writing and computational checks.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{grid} A. Barg, O. Elishco, R. Gabrys, G. Wang and E. Yaakobi.
+Storage codes and recoverable systems on lines and grids. \href{https://arxiv.org/abs/2308.14558}{arXiv:2308.14558}, 2023.
+\bibitem{eb} O. Elishco and A. Barg. \href{https://doi.org/10.1109/TIT.2022.3153330}{Recoverable systems}.
+\emph{IEEE Trans. Inf. Theory}, 2022. \href{https://arxiv.org/abs/2010.00589v2}{Preprint}.
+\bibitem{ht} H. D. L. Hollmann and L. M. G. M. Tolhuizen. \href{https://doi.org/10.1109/TIT.2008.928287}{Optimal codes for correcting a single (wrap-around) burst of erasures}. \emph{IEEE Trans. Inf. Theory} 54 (2008), 4361--4364. \href{https://arxiv.org/pdf/0712.2182}{Preprint}.
+\bibitem{rawat} A. S. Rawat, A. Mazumdar and S. Vishwanath. \href{https://doi.org/10.1186/s13634-015-0292-0}{Cooperative local repair in distributed storage}. \emph{EURASIP J. Adv. Signal Process.} 2015, article 107.
+\bibitem{air} M. B. Vaddi and B. S. Rajan. Optimal scalar linear index codes for one-sided neighboring side-information problems. \href{https://arxiv.org/abs/1605.08998}{arXiv:1605.08998}, 2016.
+\bibitem{wolf} J. K. Wolf. \href{https://doi.org/10.1109/TIT.1965.1053771}{On codes derivable from the tensor product of check matrices}. \emph{IEEE Trans. Inf. Theory} 11 (1965), 281--284.
+\end{thebibliography}
+\end{document}

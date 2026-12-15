@@ -1,0 +1,20 @@
+Band matrices checked through length 16: 136
+Finite one-axis cases checked: 666
+Small binary interior, all 32 messages, total repairs: 128
+Axes (12, 3, 2) (12, 3, 2) free interior symbols 80 repairs 600
+Axes (8, 3, 2) (9, 2, 3) free interior symbols 48 repairs 288
+Axes (9, 4, 1) (11, 5, 2) free interior symbols 27 repairs 252
+Axes (13, 3, 2) (7, 2, 2) free interior symbols 55 repairs 396
+Axes (7, 2, 1) (10, 4, 2) free interior symbols 30 repairs 252
+Axes (5, 1, 2) (6, 3, 1) free interior symbols 20 repairs 120
+Seeded rectangular repairs: 1908
+L = 1 w = 1, minimum read distributions per period [(3, 4)]
+L = 2 w = 1, minimum read distributions per period [(5, 4), (8, 4), (12, 1)]
+L = 3 w = 1, minimum read distributions per period [(7, 4), (11, 8), (16, 4)]
+L = 4 w = 1, minimum read distributions per period [(9, 4), (14, 12), (20, 9)]
+L = 5 w = 1, minimum read distributions per period [(11, 4), (17, 16), (24, 16)]
+Divisible examples, offsets checked 1595
+Over-dense cyclic patterns rejected 174492
+Planar expansion tests: 262140
+Contained starts per 3-by-3 period: 4 of 9
+Unique five-read recoveries checked: 128

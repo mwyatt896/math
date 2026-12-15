@@ -1,0 +1,12 @@
+10 x 5 torus: 24 normalized patterns, 384 signed permutations, 768 physical checks
+k=1, witnesses with 1,2,3 centers and residual: [192, 148, 20, 24]
+k=2, witnesses with 1,2,3 centers and residual: [192, 164, 28, 0]
+k=3, witnesses with 1,2,3 centers and residual: [300, 68, 16, 0]
+k=4, witnesses with 1,2,3 centers and residual: [312, 64, 8, 0]
+k=5, witnesses with 1,2,3 centers and residual: [88, 236, 60, 0]
+k=6, witnesses with 1,2,3 centers and residual: [200, 112, 72, 0]
+Affine schedules: 528 prime-pattern pairs through 101, 39 replacements
+Replacements by prime: [(5, 15), (7, 10), (11, 8), (13, 3), (17, 1), (19, 1), (23, 1)]
+U and V gap bounds and disjoint periodic schedules checked through prime 101
+Earliest-start schedules at r=11: both periods verified
+All finite checks passed.

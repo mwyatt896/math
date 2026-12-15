@@ -1,0 +1,37 @@
+574 systems, 521 satisfiable, 3417 marked coordinates passed.
+Unique solution 100001 raw 0, reduced 1/16
+Unique solution 010001 raw 0, reduced -1/32
+Pins, AND and both nine-bit tables verified by exhaustive enumeration.
+n=1: 4 truth tables, 40 lifted witnesses, 8064 physical bit labels, 1 strict positive signs.
+n=2: 16 truth tables, 208 lifted witnesses, 44352 physical bit labels, 5 strict positive signs.
+All checks passed.
+Poset arithmetic and clone sign comparisons: 121 pairs, including 21 original ties. Largest h: 11.
+Largest bipartite clone graph: 572 vertices.
+Exact threshold intervals checked: 32896 (all D from 1 to 256).
+All 512 labeled bipartite graphs on fixed parts of size 3+3 passed.
+Simulated sign calls: 6924. Largest query graph: 50 vertices.
+Local truth tables passed (2 x 512 and 32 settings).
+All local controls of lengths 2 to 5 enumerated.
+Y=0: N0=144, k=150, N=1950, three covering solutions, minority fraction < 2^(-150).
+Y=1: N0=108, k=114, N=1482, three covering solutions, minority fraction < 2^(-114).
+Y=2: N0=144, k=150, N=1950, three covering solutions, minority fraction < 2^(-150).
+Y=3: N0=180, k=186, N=2418, three covering solutions, minority fraction < 2^(-186).
+All bias checks passed.
+Double interpolation: recovered 40 independence polynomial coefficients.
+The two marked slots detect existence on four source systems.
+Sharp constant-estimator examples verified by enumeration for d = 3, 4, 5, 6.
+Rational comparisons: 340 tests, 17 reduced thresholds.
+Two-edge path: 320 marked graphs by direct enumeration.
+Scrambled lifts checked: 50
+Largest physical variable count: 648
+Trials with nontrivial progression equalities: 46
+Flat assignments compared in each variant: 794
+Both cover variants and all coordinate bounds passed.
+Control-block counts and cover colors verified.
+N=9 mark=0 (C0,C1)=(8, 1) exact sign variance=111
+N=9 mark=1 (C0,C1)=(5, 4) exact sign variance=75
+N=12 mark=0 (C0,C1)=(16, 1) exact sign variance=1668
+N=12 mark=1 (C0,C1)=(9, 8) exact sign variance=664
+N=69 mark=0 (C0,C1)=(8192, 1048576) p=128/129 peak trellis states=20
+N=69 mark=1 (C0,C1)=(1052672, 4096) p=1/258 peak trellis states=26
+Token, quotient, sign-moment and trellis checks passed.

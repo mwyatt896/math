@@ -11,6 +11,19 @@ import Flows
 import Cones
 import Lookup
 import Routing
+import Collar
+import Components
+import Frozen
+import HatRepair
+import Information
+import OneLayer
+import Redundancy
+import Prefix
+import Scan
+import Gates
+import Margin
+import PhaseLift
+import Threshold
 
 #print axioms SignedSwap.swap
 #print axioms SignedSwap.every_label

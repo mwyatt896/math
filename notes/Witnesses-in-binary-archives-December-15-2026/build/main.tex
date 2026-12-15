@@ -1,0 +1,98 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{075D59}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\hypersetup{pdftitle={Witnesses in binary archives with signed edits},pdfauthor={Matt Wyatt},pdfsubject={Supplement to Reading One Coefficient, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Witnesses in binary archives}
+\fancyhead[R]{\small Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead[L]{\footnotesize\sffamily\bfseries\color{sea}MATHEMATICS\quad /\quad SUPPLEMENT TO 004}\fancyhead[R]{\small\itshape Exact counting and coding theory}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sharpP}{\#\mathsf{P}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries Witnesses in binary archives with signed edits\par}
+\vspace{8pt}
+{\large Matt Wyatt\par}\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Research note for review\par}
+\end{center}
+\begin{abstract}
+A count of compatible record sets tells a client whether a proposed reconciliation is possible. How can the client retrieve a particular set? For a complete graph with signed edits, we order the decisions so that every remaining count has auxiliary trellis width at most two above the original bound. This gives exact ranking and unranking in $2^{w+2}$ times polynomial bit time, including a polynomial algorithm for hidden path edits. We also give a rank bound for arbitrary prescribed records and state the counting consequence of the matching construction in \emph{Reading One Coefficient}.
+\end{abstract}
+
+\section{Counting after prescribed choices}
+Consider $m\ge2$ vertices with binary edge tags $e_x+e_y$, where $e_x$ is the unit vector at $x$. From the complete graph $C$, delete a set $D$ of edges and insert a list $E$ of binary tags in the same ambient space. The resulting archive $A$ has $n$ labeled positions. A witness for $(b,k)$ is a selection of $k$ positions whose tags sum to $b$ over $\mathbb F_2$. Equal tags at different positions still give different choices.
+
+Let $S_c$ denote the star of edges at vertex $c$. Assume the decomposition and an order of the auxiliary columns $[S_c\mid D\mid E]$ are supplied. At each cut take the dimension of the intersection of the prefix and suffix spans. The maximum is the width $w$ of the order. Equivalently each cut costs the sum of its two ranks minus the full rank. The signed reader of \cite[Theorem~3.1]{main} counts witnesses in $2^w\poly(L)$ bit time, with $L$ the explicit input length. Copies of the same vector in different lists keep separate labels.
+
+\begin{proposition}\label{pins}
+Prescribe inclusion or exclusion at any set of positions. If the prescribed ordinary edge tags have rank $\rho$, the conditioned count takes $2^{w+\rho}\poly(L)$ bit time.
+\end{proposition}
+\begin{proof}
+Subtract the number of inclusions from $k$ and add their tags to $b$. Impossible sizes give zero. Drop the prescribed insertions from $E$ and move the prescribed ordinary edges to $D$, irrespective of their inclusion bits. Deleting columns can only shrink the two spans at corresponding cuts. Append the new deletion columns last. At old cuts the suffix rank increases by at most $\rho$ and full rank cannot decrease. At later cuts the suffix has rank at most $\rho$. Apply the signed reader to this residual archive.
+\end{proof}
+For $t$ prescribed positions, $\rho\le t$. Repeating this bound for a long sequence could cost exponentially much. A choice of decision order avoids this loss.
+
+\paragraph{Example.}
+On $K_4$, delete $12$ and $34$, then insert their sum. For the all-ones target and $k=2$ the witnesses are $\{13,24\}$ and $\{14,23\}$. The insertion alone hits the target but has the wrong size. With the insertion first and ordinary edges ordered $13,14,23,24$, the two selection words in increasing order are $00110$ and $01001$. The next section explains how to retrieve either word without listing both.
+\newpage
+\section{An order that preserves small width}
+\begin{theorem}\label{witness}
+Given the data of Section~1, one can construct an order of the $n$ decision bits in polynomial time such that every prefix leaves a count with auxiliary width at most $w+2$. In this order one can rank any witness or return the witness of any valid zero-based rank in $2^{w+2}\poly(L)$ bit time. An empty solution set or an invalid rank can be detected within the same bound.
+\end{theorem}
+
+\begin{proof}
+First decide the insertions in list order. Each decided insertion disappears from the auxiliary order. A selected tag also changes the residual size and target as in Proposition~\ref{pins}. The width so far never exceeds $w$.
+
+Next fix any ordering of the vertices. For each vertex $v$ in turn, decide all remaining ordinary edges from $v$ to later vertices, in order of their other endpoints. Then retire $v$. At any point in this phase let $R$ consist of the current and later vertices. The undecided ordinary edges form the complete graph on $R$ with two sets of omissions.
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item the original deletions having both endpoints in $R$, and
+\item the already decided edges from the current vertex $v$ into $R$.
+\end{itemize}
+All residual targets outside the span of the complete graph on $R$ have count zero. A graph with fewer than two vertices has just the empty selection. In every other case construct a fresh auxiliary order from the \emph{original} one, with $E$ removed.
+
+\emph{Change the center.} If $c\ne v$, keep the star column $u=e_c+e_v$. Replace each other star column $e_c+e_x$ by its sum with $u$, namely $e_v+e_x$. Leave every deletion column unchanged. At each cut the side containing the retained occurrence of $u$ has exactly the same span as before. The other side lies in its former span plus $\langle u\rangle$. The full span is unchanged. Thus the width rises by at most one. If $c=v$ this step is unnecessary. The construction uses the full original vertex set even when $c$ has already retired.
+
+\emph{Restrict and duplicate.} Drop all columns incident to retired vertices. This leaves precisely the star at $v$ on $R$ and the surviving original deletions. For each already decided edge from $v$ into $R$, insert a deletion column immediately after the matching star column. Cuts outside these pairs keep the same spans as their old counterparts. Inside a pair, compare with the old cut just before the star column. The suffix still contains that vector and the prefix gains at most one dimension. Hence all these duplications together add at most one to the width. The bound is $w+2$ at every stage because each construction starts from the original order.
+
+\emph{Use the counts.} Count all witnesses first. In lexicographic order with $0<1$, let $q$ be the number of completions if the next bit is zero. For residual rank $j<q$ take zero. Otherwise take one and replace $j$ by $j-q$. This maintains a valid residual rank until a unique word remains. Conversely, sum $q$ at each one bit of a verified witness to obtain its rank \cite{cover}. There are at most $n+1$ calls, each with the width bound just proved. Every count and valid rank uses at most $n+1$ bits.
+\end{proof}
+\newpage
+\section{What the two archive families permit}
+
+\paragraph{Path edits.}
+Delete $d\ge1$ disjoint edges $D_1,\ldots,D_d$ and insert $D_i+D_{i+1}$ for $1\le i<d$. When $m\ge 2d+6$, Theorem~3.2 of \cite{main} recovers the core and an auxiliary order of width at most two, even under shuffling and a common injective linear recoding. Use a fixed tie rule in recovery. Work in the recovered coordinates, keeping the correspondence to the original positions. A target outside the recovered span gives count zero. Theorem~\ref{witness} needs width at most four at each count, so ranking and unranking are polynomial in the explicit input length. In particular, rank zero returns a witness whenever one exists.
+
+\paragraph{Matching edits.}
+For contrast, let $B_r$ be the dense matching archive $A_r^{\rm match}$ of \cite[Theorem~1.1]{main} and set $k_r=4r^3-2r$. Write $C_A(b,k)$ for the number of witnesses. The published bijection gives a counting consequence in addition to its positivity result.
+
+\begin{corollary}
+The function $(1^r,b)\mapsto C_{B_r}(b,k_r)$, for $r\ge2$, is $\sharpP$-complete under parsimonious polynomial-time reductions. Both the archive and the weight depend only on $r$.
+\end{corollary}
+\begin{proof}
+Counting perfect three-dimensional matchings is $\sharpP$-hard by the parsimonious reductions in \cite[Lemma~2.1 and Theorem~2.2]{bos}. Forced disjoint triples allow padding to $r\ge2$. Encode the enabled triples in the syndrome as in \cite[Section~4]{main}. By its Theorem~4.2 each matching selects a unique switch pattern and uniquely determines the link choices. Duplicating the first-part rows and padding the target leaves exactly those selections. The embedded target has weight $4k_r$, so saturation excludes every weight-two core edge from a valid selection. The count is therefore preserved in both directions. Conversely, the unary size permits polynomial-time construction. Guess one bit per labeled position and check size and sum. Reject malformed inputs. Each valid subset of positions contributes exactly one accepting path.
+\end{proof}
+
+\paragraph{Scope and checks.}
+Theorem~\ref{witness} controls a chosen order. For arbitrary prescribed positions our bound depends on their rank. No general procedure for finding a small auxiliary order follows. The supplied Python check recovers all 6,344 indexed witnesses over 65 small archives and tests 2,426 further residual widths. These finite tests supplement the proof. The author used ChatGPT and Codex in preparing this note. The arguments and their priority await independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{main} M. Wyatt. \href{https://github.com/mwyatt896/math/blob/855f79c3b617aa107b3f8a4d69e4cbd1833f664d/preprints/Reading-one-coefficient-December-14-2026/paper.pdf}{Reading one coefficient: representation width and selective access}. Preprint, 14 December 2026.
+\bibitem{cover} T. M. Cover. \href{https://doi.org/10.1109/TIT.1973.1054929}{Enumerative source encoding}. IEEE Trans. Inf. Theory 19 (1973), 73--77.
+\bibitem{bos} J. Bosboom, E. D. Demaine, M. L. Demaine, A. Hesterberg, R. Kimball and J. Kopinsky. \href{https://erikdemaine.org/papers/PathPuzzles_GC/paper.pdf}{Path puzzles: discrete tomography with a path constraint is hard}. Graphs Combin. 36 (2020), 251--267.
+\end{thebibliography}
+\end{document}

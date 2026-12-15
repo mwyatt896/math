@@ -14,6 +14,12 @@ roots = ["Shifts", "Entropy", "Flows", "Cones", "Lookup", "Routing"]
 leanOptions = { warningAsError = true }
 
 [[lean_lib]]
+name = "RecoveryCompanions"
+srcDir = "Recovery"
+roots = ["Collar", "Components", "Frozen", "HatRepair", "Information", "OneLayer", "Redundancy", "Prefix", "Scan", "Gates", "Margin", "PhaseLift", "Threshold"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
 name = "Evidence"
 roots = ["Evidence", "ParitySearch", "PartialSolutions"]
 globs = ["Evidence", "ParitySearch.+", "PartialSolutions.+"]

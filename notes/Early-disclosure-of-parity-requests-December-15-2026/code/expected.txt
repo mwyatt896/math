@@ -1,0 +1,11 @@
+none maximum TV 369/1024 grouped 3/4 separate 3/4
+low bit maximum TV 385/1024 grouped 7/8 separate 1
+one row maximum TV 9/16 grouped 3/2 separate 5/2
+XOR maximum TV 9/16 grouped 3/2 separate 5/2
+both rows maximum TV 75/128 grouped 27/16 separate 6
+Finite-field mask counts and parameter example passed
+none 369/1024 3/8
+one coordinate 385/1024 1/2
+one row 9/16 5/4
+row sum 9/16 5/4
+both rows 75/128 3

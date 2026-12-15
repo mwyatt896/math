@@ -1,0 +1,4 @@
+Encoder and read-family comparisons 4864
+Eight-point fibers ruled out 12870
+Record and mask pairs for both four-bit designs 256
+Syndromes covered by banks of three and seven 32

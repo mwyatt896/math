@@ -1,0 +1,207 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Early disclosure of parity requests in a bounded-storage wallet},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Early disclosure of parity requests}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\NP}{\mathsf{NP}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000\clubpenalty=10000
+\linespread{1.05}\raggedbottom
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}MATHEMATICS\enspace / \enspace 003A}
+  \fancyhead[R]{\small\itshape\color{muted}Information-theoretic cryptography}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\renewcommand{\abstractname}{\color{teal}Abstract}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries Early disclosure of parity requests\\in a bounded-storage wallet\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Companion to Paper 003\par}
+\end{center}
+\begin{abstract}
+An observer learns the sum of two requested masks. Each mask can still be individually uniform, yet a single saved bit reveals the sum of the two outputs. This follow-up to \emph{Bounded Storage for Ethereum Wallets} analyzes the effect of early information on several parity requests from a temporary uniform source. Grouping equal masks in a Fourier estimate gives a bound in terms of conditional row spaces. For a family constructed by finite-field multiplication, this avoids paying separately for every output parity. We compare two limits on what a short seed can certify and compute exact distances in a three-bit example.
+\end{abstract}
+\tableofcontents
+
+\section{What the observer knows}
+Two clients share a choice of $k$ parity masks, the rows of a binary $k\times n$ matrix $A$. Each sees the same temporary stream $X$ and computes $K=AX$. A relay may learn something about the requests before it decides what to keep. We study a single use, in three steps.
+\begin{enumerate}
+\item Draw $X$ uniformly on $\F_2^n$, independently of the pair $(A,H)$, where $H$ is a finite hint. The observer sees $H$ and $X$.
+\item At the deadline the stream disappears. The observer keeps $H$ and a classical state $Z$ with at most $2^b$ values per hint. The conditional law of $Z$ given $X,H,A$ depends only on $X,H$.
+\item Reveal $A$. Compare the output to fresh uniform bits given $V=(A,H,Z)$.
+\end{enumerate}
+All source information surviving the deadline must be included in $Z$. An archive or a reproducible stream would change the experiment. Our starting point is the coordinate request in Family 003 of \cite{wallet}. A vector output poses a further problem because a hint may identify a combination of rows while leaving each row unpredictable.
+
+\newpage
+\section{A coordinate request and one saved bit}
+Let $X=(X_1,\ldots,X_n)$ have independent, fair bits. Let $(I,H)$ be independent of $X$, with $I\in[n]$. A relay announces $H$ before the observer stores $Z=E_H(X)\in\{0,1\}$. The observer then learns $I$ and predicts $X_I$. No other state derived from $X$ survives.
+
+Conditioning on the hint gives a biased classical random access code. The following formula specializes the weighted majority calculation of Pereira Alves, Gigena and Kaniewski \cite[Lemma 2 and (16)]{rac}.
+
+\begin{proposition}
+Conditional on a particular hint $h$ of positive probability, put $p_i=\Pr(I=i\mid H=h)$. For independent uniform signs $\varepsilon_i$ the exact optimal success probability is
+\begin{equation}\label{one}
+ \frac12+\frac12\mathbb E\left|\sum_{i=1}^n p_i\varepsilon_i\right|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix coins and the encoder. For each requested bit a decoder can output a constant, copy the stored bit, or flip it. One of copying and flipping is at least as good as a constant, since their success probabilities sum to one and a constant succeeds half the time. Thus the two storage values can correspond to predicting complementary words. For a fixed complementary pair, choose the word agreeing with the greater total request weight on each source realization. Writing agreement as a sign gives \eqref{one}, since flips preserve the uniform source. This encoder is attainable. Mixing fixed strategies cannot improve the maximum.
+\end{proof}
+
+For $n=3$, if $\max_i p_i>1/2$ the heaviest position decides the weighted majority. Otherwise ordinary majority is optimal, including ties. The answer is $\max\{3/4,(1+\max_i p_i)/2\}$. For a uniformly chosen position this gives
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Early disclosure & A best recording & Success\\
+\midrule
+None & Majority & $3/4$\\
+Whether $I=1$ & $X_1$ if yes, otherwise $X_2$ & $5/6$\\
+$I$ & $X_I$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the best one-bit summary can outperform copying one raw bit. With no hint, copying $X_1$ succeeds only with probability $2/3$. The three-bit example is unsuitable as an encryption scheme in every row of the table.
+
+\paragraph{Two masks.}
+Now let the two rows $a_1,a_2$ be independent uniform vectors and announce $H=a_1+a_2$. Given $H$, each individual row remains uniform. An observer recording $H\cdot X$ learns $K_1+K_2$ exactly. In an experiment with an independent uniform output, the same equality holds only half the time. Thus the statistical distance is at least $1/2$.
+
+More generally, if the hint specifies $r$ linearly independent output masks $u$ and their corresponding $A^\top u$, $b\ge r$ allows the observer to save those $r$ parities. Agreement of all $r$ bits has probability one in the real experiment and $2^{-r}$ with independent outputs. This gives an actual lower bound of $1-2^{-r}$ on the worst-case distance.
+
+\newpage
+\section{Counting the masks of all output parities}\label{multi}
+Write $\Delta=\frac12\sum_{y,v}|\Pr(K=y,V=v)-2^{-k}\Pr(V=v)|$. For a hint of positive probability define
+\[
+ W_h(a)=\sum_{0\ne u\in\F_2^k}\Pr(A^\top u=a\mid H=h),\qquad
+ \gamma_u=\mathbb E_H\max_a\Pr(A^\top u=a\mid H).
+\]
+The first quantity counts the expected multiplicity of a mask. The second measures how well one fixed combination can be guessed before storage. We use the squared-bias argument of Dodis et al.\ \cite[\S3.1]{dodis} and the connection between row spaces and dual universal hashing \cite{ht}.
+
+\begin{theorem}\label{bound}
+For $n,k\ge1$ and the experiment of Section 1,
+\begin{align}
+ 4\Delta^2 &\le \mathbb E_H\left[W_H(0)+(2^b-1)\max_{a\ne0}W_H(a)\right]\label{group}\\
+ &\le 2^b\sum_{u\ne0}\gamma_u.\label{tv}
+\end{align}
+\end{theorem}
+\begin{proof}
+Fix independent coins realizing the conditional law of the encoder. A bound uniform in the coins extends to their mixture by convexity of distance. Given $h,z$, the source is uniform on a nonempty fiber $F=\{x:E_h(x)=z\}$ and independent of $A$, which retains its law given $h$. Put
+\[
+ \beta_F(a)=\frac1{|F|}\sum_{x\in F}(-1)^{a\cdot x}.
+\]
+For $v=(A,h,z)$ put $p_v(y)=\Pr(K=y\mid V=v)$. The bias of $u\cdot K$ given $v$ is $\beta_F(A^\top u)$. Jensen's inequality, Cauchy--Schwarz and Parseval give
+\[
+ 4\Delta^2\le \mathbb E_v\,2^k\sum_y(p_v(y)-2^{-k})^2
+ =\mathbb E_v\sum_{u\ne0}\beta_F(A^\top u)^2 .
+\]
+First average over $A$ at fixed $h,z$. Grouping equal masks gives
+\[
+ \sum_a W_h(a)\beta_F(a)^2
+ \le W_h(0)+\max_{a\ne0}W_h(a)\left(\frac{2^n}{|F|}-1\right),
+\]
+since $\beta_F(0)=1$ and $\sum_a\beta_F(a)^2=2^n/|F|$ by orthogonality. Averaging the parenthesis over $z$ with weights $|F|/2^n$ gives the number of nonempty fibers minus one, at most $2^b-1$. Average over $h$ to obtain \eqref{group}. Each $W_h(a)$ is bounded by the sum of the separate conditional maxima, giving \eqref{tv}.
+\end{proof}
+
+\paragraph{Full row rank.}
+If $A$ always has rank $k$, then $W_h(0)=0$ and, for $a\ne0$, $W_h(a)=\Pr(a\in\operatorname{row} A\mid H=h)$. Each mask in this space has a unique preimage. For deficient rank, $W_h(0)$ counts unavoidable zero combinations.
+
+\newpage
+\section{What a short seed can certify}
+\begin{corollary}[Accounting for a short transcript]\label{budget}
+If $H$ takes at most $2^\ell$ values and $A$ is uniform over all binary matrices, then
+\[
+ \Delta\le\tfrac12\sqrt{(2^k-1)2^{b+\ell-n}}.
+\]
+More generally, if its rows are independent and each uniform among masks of weight $w$, one may replace $2^n$ in the denominator by $\binom nw$.
+\end{corollary}
+\begin{proof}
+For any mask-valued variable $Y$,
+$\sum_h\max_a\Pr(Y=a,H=h)\le 2^\ell\max_a\Pr(Y=a)$.
+An unconditioned nonempty XOR of independent uniform rows is uniform. For fixed-weight rows, condition on all but one summand. Its translate has maximum atom $1/\binom nw$, a bound preserved under averaging. Apply Theorem~\ref{bound}.
+\end{proof}
+
+\paragraph{A limit of the separate estimate.}
+Suppose a $d$-bit seed $S$ determines $A$. Conditional on any hint, each $A^\top u$ has at most $2^d$ possible values. Hence $\gamma_u\ge2^{-d}$. For \eqref{tv} to certify $\Delta\le2^{-\lambda}$ it is necessary that
+\begin{equation}\label{limit}
+ d\ge b+\log_2(2^k-1)+2\lambda-2 .
+\end{equation}
+This condition concerns the numerical upper bound. It gives no lower bound on $\Delta$. For full row rank and $b\ge1$, the maximum in \eqref{group} is at least $2^{-d}$ by taking any nonzero mask in the most likely matrix's row space. The analogous necessary condition for \eqref{group} is $d\ge\log_2(2^b-1)+2\lambda-2$.
+
+\paragraph{A family attaining the smaller concentration.}
+Let $d\ge k$. Fix a binary linear injection $j:\F_2^k\to\F_{2^d}$ and a basis for the field. For $n=k+d$ and uniform seed $S\in\F_{2^d}$ define the transpose by
+\[
+                    A_S^\top u=(u,Sj(u)).
+\]
+The first block gives full rank. Every nonzero mask in a row space identifies the seed uniquely by division by $j(u)$. Conversely each seed has a nonzero mask. Thus, with $p=\mathbb E_H\max_s\Pr(S=s\mid H)$,
+\[
+ \mathbb E_H\max_{a\ne0}W_H(a)=p,\qquad
+ \sum_{u\ne0}\gamma_u=(2^k-1)p .
+\]
+The dependence on $p$ parallels the weak-seed estimate in \cite[Theorem 7 and (114)]{ht}. For a hint with at most $2^\ell$ values, $p\le 2^{\ell-d}$, with equality upon revealing $\ell\le d$ fixed seed bits.
+
+For example, take $(k,d,b,\ell)=(128,144,16,2)$ and reveal two seed bits. The grouped estimate gives $4\Delta^2\le(2^{16}-1)2^{-142}<2^{-126}$, hence $\Delta<2^{-64}$. The separate bound is $\sqrt{1-2^{-128}}$. This example spends 144 shared random bits for 128 output bits. Local extraction and short shared keys pose further design questions \cite[Corollary 8.6]{vadhan}.
+
+\newpage
+\section{A finite check of the leakage bound}
+Take $n=3$, $k=2$, $b=1$ with independent uniform masks $a_1,a_2\in\F_2^3$. For each possible hint value, enumerate the 256 Boolean functions of the three source bits. For each such encoder compute the exact conditional distance by summing the absolute differences of the joint probabilities of the pad, recording and rows from the corresponding probabilities for an independent pad. Maximize this sum over the encoder \emph{after} averaging over all row pairs with the same hint, then average over hints. This order permits the observer to use every early disclosure, but no information it will learn only later.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Early hint & Maximum $\Delta$ & RHS of \eqref{group} & RHS of \eqref{tv}\\
+\midrule
+Constant & $369/1024$ & $3/4$ & $3/4$\\
+First coordinate of $a_1$ & $385/1024$ & $7/8$ & $1$\\
+Entire first row $a_1$ & $9/16$ & $3/2$ & $5/2$\\
+Row sum $a_1+a_2$ & $9/16$ & $3/2$ & $5/2$\\
+Both rows & $75/128$ & $27/16$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two columns bound $4\Delta^2$. The equal optima for revealing one row and revealing the row sum follow by an invertible change of output basis. In the absence of hints, either estimate gives $\Delta\le\sqrt{3}/4$. With both rows revealed the grouped estimate gives $\sqrt{27}/8$, still above $75/128$. Two accompanying programs independently compute all five optima with exact arithmetic.
+
+\paragraph{Meaning for a memo.}
+If two equiprobable candidate messages are independent of this experiment, masking the selected message by $K$ gives guessing success at most $1/2+\Delta$ given the masked message and $V$. This follows by replacing $K$ with independent uniform bits and using contraction of statistical distance. The calculation assumes a single use and honest endpoints. A log depending jointly on requests and source data can violate the model. The calculation covers neither authentication nor quantum storage. This note was prepared with AI assistance.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{wallet} M. Wyatt. \href{https://github.com/mwyatt896/math/tree/main/preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026}{Bounded storage for Ethereum wallets}. Research note, 2026.
+\bibitem{rac} G. Pereira Alves, N. Gigena and J. Kaniewski. \href{https://arxiv.org/abs/2302.08494}{Biased random access codes}. Physical Review A 108, 042608, 2023.
+\bibitem{dodis} Y. Dodis, A. Elbaz, R. Oliveira and R. Raz. \href{https://cs.nyu.edu/~dodis/ps/2-ext.pdf}{Improved randomness extraction from two independent sources}. RANDOM, 2004.
+\bibitem{ht} M. Hayashi and T. Tsurumaru. \href{https://arxiv.org/abs/1311.5322}{More efficient privacy amplification with less random seeds via dual universal hash function}. IEEE Transactions on Information Theory 62, 2016.
+\bibitem{vadhan} S. P. Vadhan. \href{https://people.seas.harvard.edu/~salil/research/localext.pdf}{On constructing locally computable extractors and cryptosystems in the bounded storage model}. Journal of Cryptology 17, 2004.
+\end{thebibliography}\endgroup
+\end{document}
+

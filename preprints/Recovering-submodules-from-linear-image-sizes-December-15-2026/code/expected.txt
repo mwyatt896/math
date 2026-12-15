@@ -1,0 +1,9 @@
+rings.py matched results.json
+Cardinality-only decision depth verified in all 46 settings.
+subspace.py matched subspace.json
+Z 3 2 kernels 27 adaptive 6 fixed 12 rank bounds [3, 6, 6]
+Z 3 3 kernels 129 adaptive 10 fixed 28 rank bounds [7, 10, 9, 7]
+Z 4 3 kernels 318 adaptive 15 fixed 56 rank bounds [7, 14, 15, 14]
+T 3 2 kernels 27 adaptive 6 fixed 12 rank bounds [3, 6, 6]
+T 3 3 kernels 129 adaptive 10 fixed 28 rank bounds [7, 10, 9, 7]
+T 4 3 kernels 318 adaptive 15 fixed 56 rank bounds [7, 14, 15, 14]

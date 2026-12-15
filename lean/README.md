@@ -2,7 +2,7 @@
 
 [Manuscript map](../CONTENTS.md) · [Edition history](../history.md)
 
-The project checks selected lemmas from eight manuscripts. The full arguments remain in the papers.
+The project checks selected lemmas from eleven manuscripts. The full arguments remain in the papers.
 
 ## Rebuild
 
@@ -13,7 +13,17 @@ lake exe cache get
 lake build
 ```
 
-The first command fetches the compiled mathlib cache. The [toolchain](lean-toolchain), [project](lakefile.toml) and [manifest](lake-manifest.json) pin Lean and dependencies. [Evidence.lean](Evidence.lean) imports all thirteen modules. Warnings in the project are errors. The 56 `#print axioms` reports use only propositional extensionality, classical choice and quotient soundness, or no axioms at all.
+The first command fetches the compiled mathlib cache. The [toolchain](lean-toolchain), [project](lakefile.toml) and [manifest](lake-manifest.json) pin Lean and dependencies. [Evidence.lean](Evidence.lean) imports all 26 modules. Warnings in the project are errors. The 90 `#print axioms` reports use only propositional extensionality, classical choice and quotient soundness, or no axioms at all.
+
+## Recovery and counting
+
+The repository build includes the following thirteen modules. The [manuscript map](../CONTENTS.md) links the written proofs and computations.
+
+| Paper | Formal statements | Remaining inputs |
+| --- | --- | --- |
+| [013 · Hat recovery](../CONTENTS.md#family-013) | [Frozen](Recovery/Frozen.lean) and [Components](Recovery/Components.lean) give conditional rigidity. [Collar](Recovery/Collar.lean), [HatRepair](Recovery/HatRepair.lean) and [OneLayer](Recovery/OneLayer.lean) give recovery and error bounds. [Information](Recovery/Information.lean) and [Redundancy](Recovery/Redundancy.lean) control disagreement and disjoint observations. | The tiling classifications, triangle enumeration, geometric path hypothesis and Spectre application remain outside Lean. |
+| [014 · Submodule queries](../CONTENTS.md#family-014) | [Prefix](Recovery/Prefix.lean) checks the hidden prefix bound. [Scan](Recovery/Scan.lean) checks conditional query accounting. | The algebraic reconstruction and subspace analysis are written proofs. |
+| [017 · Strict thresholds](../CONTENTS.md#family-017) | [PhaseLift](Recovery/PhaseLift.lean) proves a lift classification and margin invariance under its connectivity assumptions. [Gates](Recovery/Gates.lean), [Margin](Recovery/Margin.lean) and [Threshold](Recovery/Threshold.lean) check gates, bias and threshold arithmetic. | Complexity reductions, graph reconstruction, running times and polynomial verification are outside these proofs. |
 
 ## December 15 companions
 

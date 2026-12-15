@@ -1,0 +1,4 @@
+Exhaustive archives: 65
+Witnesses checked at their exact lexicographic indices: 6344
+Additional random archives with fixed seed: 100
+Additional residual widths checked: 2426

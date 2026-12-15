@@ -1,0 +1,465 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Robust local repair on the cubic tree},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Robust local repair on the cubic tree}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bd}{\partial_2}
+\newcommand{\C}{\mathsf C}
+\setlength{\emergencystretch}{1.3em}
+\setcounter{tocdepth}{1}
+\widowpenalty=10000 \clubpenalty=10000
+\linespread{1.075}\raggedbottom
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}MATHEMATICS\enspace / \enspace 015}
+  \fancyhead[R]{\small\itshape\color{muted}Codes on graphs}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\renewcommand{\abstractname}{\color{teal}Abstract}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries Robust local repair on the cubic tree\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Independent research preprint\par}
+\end{center}
+\begin{abstract}
+On the infinite $3$-regular tree, a finite set of sites is erased and one surviving site may return an arbitrary wrong symbol. We require recovery from the first two exterior layers. We measure rate by the infimum, over finite windows, of the normalized logarithm of the number of patterns that extend globally. We prove that the supremum over finite alphabets and codes lies between $7/10$ and $11/15$. The upper bound uses a chain of $15$-site blocks. In particular, $47$ sites determine a connected window of $63$ sites. A single binary code attains the upper count on every window of this chain. The lower bound combines two constructions in one code. Linear equations exploit gaps in a window, while sums in side branches let occupied sites help recover nearby symbols. An auxiliary code protects the choice of local rules. The capacity when only balls are scored is exactly $3/4$.
+\end{abstract}
+\tableofcontents
+
+\section{A failure model and its rates}\label{sec:intro}
+Suppose a cluster of storage nodes goes offline in a branching network. A repair service can contact the surviving nodes within two hops of the outage. One of them may return a stale packet, including stale control information. If the failed nodes form a large ball, the outer two levels of that ball occupy almost three quarters of it. Can the system support the corresponding information density in \emph{every} part of the network?
+
+The question requires a choice of rate. A window shaped like a long branch with short side arms may expose dependencies hidden by the ball count. We study the number of distinct globally extendible patterns in a window. This measures local diversity. Extending two different patterns can require different values arbitrarily far away. In fact, the repair requirement forbids changing only finitely many sites of a legal configuration to obtain another.
+
+\subsection{Definitions and main results}
+Let $T$ be the infinite $3$-regular tree. We identify $T$ with its vertex set and use graph distance. A code is any nonempty $X\subseteq \mathcal A^T$ over an alphabet of size $Q\ge2$. For finite nonempty $F\subset T$, write
+\[
+  \bd F=\{v\notin F:1\le d(v,F)\le 2\}.
+\]
+A code is \emph{admissible} if, for each $F$, the restriction $x|_F$ of every $x\in X$ can be recovered from $x|_{\bd F}$ after at most one arbitrary site substitution. The decoder knows $F$ and $X$. Neither $F$ nor a scored window $W$ needs to be connected. We impose no invariance, linearity or computational restriction. Set
+\[
+  R(X)=\inf_{0<|W|<\infty}\frac{\log_Q|\pr_W X|}{|W|},
+  \qquad
+  \C=\sup_{\mathcal A,X} R(X),
+\]
+where the supremum is over finite alphabets and admissible codes. For a collection $\mathcal W$ define $\C(\mathcal W)$ by restricting the infimum to $\mathcal W$, retaining the repair condition for every finite $F$.
+
+\begin{theorem}\label{thm:main}
+For the infinite cubic tree,
+\[
+   \frac{7}{10}\ \le\ \C\ \le\ \frac{11}{15}.
+\]
+For the family of all balls the capacity is $3/4$. For the explicit sequence of connected windows $(W_n)_{n\ge1}$ in Section~\ref{sec:chain} it is $11/15$.
+\end{theorem}
+
+The upper bound holds even if the required holes are restricted to singletons and adjacent pairs. For the lower bound, let $p=65537$. For every integer $r\ge1$ we give one code on an alphabet of size $p^{3r}3^{36}$ with
+\begin{equation}\label{eq:rate}
+ R(X_r)\ \ge\ \frac{7}{10}\left(1+\frac{12\log 3}{r\log p}\right)^{-1}.
+\end{equation}
+The same code works simultaneously on all finite windows. Different subfamilies of it certify the counts for different windows. No decoder receives a free indication of the subfamily used.
+
+\paragraph{Related questions.}
+On a line, Elishco and Barg~\cite{EB} study recovery of missing blocks. Barg et al.~\cite{BEGWY} develop graph determining sets. Mazumdar~\cite[\S V-A]{Maz} studies cooperative recovery up to a fixed failure size with clean helpers. The external neighborhood in the square of $T$ gives our two layers, but we allow any finite failure and one erroneous helper. The distance test below has the same confusability threshold as erroneous side information in index coding~\cite[Theorem~1]{KN}.
+
+Petersen and Salama~\cite{PS} count patterns on finite rooted trees. If $X$ is a closed invariant shift on the Cayley tree of $C_2*C_2*C_2$, our rate is Burton's naive entropy for the single-coordinate cover~\cite[Definition~2.4]{Bur}, in base $Q$. Indeed, its translates joined over $W$ partition $X$ into exactly $|\pr_W X|$ nonempty cylinders. We fix this cover throughout, and the codes considered here need not be invariant.
+
+\subsection{A criterion for two competing explanations}
+For $x,x'\in X$ let $D=\{v:x_v\ne x'_v\}$. We call each member of $D\cap\bd K$ a \emph{witness} for $K$.
+
+\begin{lemma}\label{lem:distance}
+A code is admissible if and only if for every pair of words,
+\begin{equation}\label{eq:witness}
+   \varnothing\ne K\subseteq D,\quad |K|<\infty
+   \quad\Longrightarrow\quad |D\cap\bd K|\ge 3.
+\end{equation}
+In particular, at most two disagreements on $\bd F$ force agreement on $F$.
+\end{lemma}
+\begin{proof}
+If two restrictions to a collar disagree at most twice, there exists a report within one substitution of both. When there are two discrepancies take one value from each candidate. Unique recovery implies agreement in the hole. Taking $F=K$ proves necessity. Conversely, if two words differ in $F$, apply \eqref{eq:witness} to $K=F\cap D$. Its witnesses are outside $F$ and within distance two of $F$. By the triangle inequality no single report is consistent with both words.
+\end{proof}
+
+\section{A chain of windows with small projections}\label{sec:chain}
+Choose a bi-infinite path with consecutive vertices
+$\ldots,R_{i-1},A_i,B_i,R_i,A_{i+1},\ldots$.
+Use the unused directions to attach the branches in Figure~\ref{fig:block}. Within a block the edges are
+\[
+ AB,\ BR,\ RL,\ BC,\ CD,\ CE,\ EF,\ EG,\ AU,\ UV,\ DP,\ PQ,\ DS,\ ST.
+\]
+The additional edges $R_i A_{i+1}$ join successive blocks. This prescription embeds in the cubic tree because it is acyclic and has maximum degree three. Each unused direction starts an infinite binary tree.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{block.pdf}
+\caption{One block between the dashed lines. For a chain of $n$ blocks, add just $R_0,L_0$ on the left and $A_{n+1}$ on the right. The four filled vertices per block are omitted in the determining set.}\label{fig:block}
+\end{figure}
+
+Let $W_n$ consist of blocks $1$ through $n$ and the three indicated end sites. Delete $A_i,B_i,C_i,D_i$ in each full block to obtain $I_n$. Then
+\[
+ |W_n|=15n+3,\qquad |I_n|=11n+3.
+\]
+\begin{proposition}\label{prop:chain}
+Restriction to $I_n$ is injective on $\pr_{W_n} X$ for every admissible code $X$.
+\end{proposition}
+\begin{proof}
+Take two global words agreeing on $I_n$ and process blocks from right to left. In block $i$ we know agreement at $A_{i+1}$, initially an end site. Omit the index $i$ on the remaining vertices.
+\begin{enumerate}
+\item The collar of $\{B,C\}$ consists of
+$A,D,R,E,U,R_{i-1},A_{i+1},L,P,S,F,G$.
+Only $A,D$ might differ. Lemma~\ref{lem:distance} gives agreement at $B,C$.
+\item At $D$ the only possible disagreements in its collar are the two neighbors outside the block attached to $P$ and $S$, one at each. Thus $D$ agrees.
+\item At $A$ the only possible disagreements in its collar are the outside neighbor of $U$ and $B_{i-1}$. In particular $R_{i-1}$ and $L_{i-1}$ are retained also when $i=1$. Thus $A$ agrees, as needed for the induction.
+\end{enumerate}
+Every omitted coordinate now agrees.
+\end{proof}
+
+At $n=4$ the count satisfies $|\pr_{W_4} X|\le Q^{47}<Q^{3\cdot 63/4}$. More generally,
+\[
+  R(X)\le\inf_{n\ge1}\frac{11n+3}{15n+3}=\frac{11}{15}.
+\]
+Section~\ref{sec:sharp} gives a binary code attaining the count at every $n$.
+
+\section{Combining local rules in a single alphabet}\label{sec:tags}
+A site of $X_r$ carries a payload in $(\F_p^3)^r$ and a tag $(u,v)\in(\F_3^{18})^2$. A \emph{label} is the vector $u+v$, interpreted by a fixed injective encoding of the instructions below. A substitution may change both payload and tag.
+
+Choose an end of the tree, orient each vertex toward its unique parent in that direction and order its two children $\ell,t$. Impose
+\begin{equation}\label{eq:tags}
+ u(s)=u(\ell)+u(t),\qquad v(s)=v(\ell)-v(t)
+\end{equation}
+at every vertex $s$.
+
+\begin{lemma}\label{lem:tags}
+Every prescribed label field admits compatible tags. Tags satisfying \eqref{eq:tags} obey the distance criterion \eqref{eq:witness} by themselves.
+\end{lemma}
+\begin{proof}
+Given the parent tag and the two prescribed child labels $\lambda_\ell,\lambda_t$, the sum of the child $u$ values must equal $u(s)$ and their difference must equal $\lambda_\ell-\lambda_t-v(s)$. This uniquely specifies both because $2$ is invertible modulo $3$. Any finite list of constraints can be solved from a common ancestor downward, starting with any tag realizing its label. Compactness of the product of finite tag spaces gives a global solution.
+
+A tag difference forces a difference at some child. Start with a finite nonempty set of tag differences. If it contains two incomparable vertices, follow differing children from each. After the last member of the set on each path the next two vertices give four distinct witnesses. If the set is a chain, there are two differences below the deepest member. At the shallowest member, either its parent or its sibling must differ by \eqref{eq:tags}. This supplies a third witness.
+\end{proof}
+
+We take the union of the following payload families with all their compatible tags.
+\begin{itemize}
+\item In the \emph{linear family}, each label records four scales from a three-element set, at the site and its three neighbors in a fixed edge order. We include every scale field and all payloads satisfying the equations of Section~\ref{sec:linear}.
+\item In a \emph{copy layout}, a site can be fixed to zero. Otherwise its label lists the designated equalities with sites at distance one or two, and the designated three-site sum equations in which it participates. Every equation has the form $a+b=c$ on a path of length two. Record it at all three vertices. Use the layouts constructed in Sections~\ref{sec:copies} and~\ref{sec:grouping} for all finite windows, with every choice of free payloads.
+\end{itemize}
+There are nine other sites within distance two of a given site and nine unoriented paths of length two containing it, three through the center and six with the site at one end. At most one sum is prescribed per path. The total number of labels is thus at most
+\[
+   3^4+1+2^9 4^9 <3^{18}.
+\]
+The two families have disjoint label sets. For two words and $K$ as in \eqref{eq:witness}, if any tag differs in $K$, apply Lemma~\ref{lem:tags} to the subset of tag differences in $K$. The resulting witnesses cannot lie in $K$. Otherwise all labels agree on $K$. In this case any equation recorded at a site of $K$ holds in both words, even if the labels outside $K$ differ. This is the only rule agreement used below.
+
+\subsection{Window notation}
+For $N=|W|\ge2$, let $H$ be the minimal subtree spanning $W$. We call vertices in $W$ observed. All $e$ leaves of $H$ are observed. There are $e-2$ vertices of degree three in $H$, called junctions. Write $b$ for the number of observed vertices of degree two in $H$ and $h$ for the number of unobserved junctions. Thus
+\begin{equation}\label{eq:n}
+  N=2e+b-h-2.
+\end{equation}
+For at least two junctions, form a tree $S$ on them, joining consecutive junctions by \emph{links}. Each link represents the entire physical path in $H$. The remaining paths from junctions out to leaves are \emph{arms}. An arm or link is \emph{blocked} if one or more internal sites belong to $W$. Distances always count physical edges of $T$.
+
+
+\section{Linear checks and the contribution of gaps}\label{sec:linear}
+Color the edges by $1,2,3$, using every color exactly once at each site. Such a coloring is obtained recursively from a root. If $s_i$ is the neighbor of $s$ in color $i$, write $X_s=(x_s,y_s,z_s)^\top$ for a payload triple. Choose $\lambda_s\in\{4,5,6\}$ at each site, shared by all $r$ triples. Impose
+\begin{equation}\label{eq:star}
+ \lambda_s P X_s+\sum_{i=1}^{3} M_i X_{s_i}=0,\qquad
+ P=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix},\qquad
+ M_i=\begin{pmatrix}0&0&1\\1&i&0\end{pmatrix}.
+\end{equation}
+Among neighbor coordinates the first row reads only $z$. A vanishing branch forces $z_s=0$. These two features give a short proof for paths of arbitrary length.
+
+\begin{lemma}\label{lem:lineardistance}
+The tagged linear family satisfies \eqref{eq:witness}.
+\end{lemma}
+\begin{proof}
+By Section~\ref{sec:tags}, assume agreement of tags on $K$. Choose a triple differing somewhere on $K$, take its difference and replace $K$ by the nonempty subset on which that triple differs. Three exterior differences for the triple suffice since none can lie in the original $K$. Denote the difference triple again by $X_s$. Equations~\eqref{eq:star} hold for these differences at $K$ and its immediate neighbors, since the original labels at $K$ prescribe all those scales.
+
+Suppose there are at most two exterior differences for this triple. Call a branch of color $c$ from $s\in K$ clean if the neighbor in that direction and its two further neighbors vanish. The equation at the neighbor gives
+\[
+ M_c X_s=0,\qquad X_s=y_s(-c,1,0)^\top.
+\]
+Two clean branches would force $X_s=0$. If $|K|\ge2$, each leaf of its spanning subtree is in $K$ and needs a difference in its two outward branches within two steps. These pairs of branches are disjoint for distinct leaves. Thus the subtree is a path with exactly one exterior difference used at each end. Each end has a clean outward branch. Any changed interior path site must belong to $K$ if within two steps of $K$, since both exterior differences are already accounted for. Every interior site in $K$ has a clean side branch.
+
+At a path endpoint with clean color $c$, or at a singleton with some clean color $c$, let $I$ denote the other outward directions with a nonzero immediate neighbor. For a singleton, both other branches must contain a difference, leaving at most one per branch. In either case, when $i\in I$, the two further neighbors vanish. Equation~\eqref{eq:star} at $s_i$ gives
+\[
+   x_{s_i}=0,\qquad y_{s_i}=-(i-c)y_s/\lambda_{s_i}.
+\]
+The second equation at $s$ therefore has endpoint coefficient
+\[
+   H_s=\lambda_s-\sum_{i\in I}\frac{i(i-c)}{\lambda_{s_i}}
+\]
+on $y_s$, plus the contribution of the path neighbor if present.
+
+For a singleton the equation is $H_s y_s=0$. Viewed first over the rationals, $|i(i-c)|\le6$ and $\lambda\ge4$ give $1\le H_s\le9$. Clearing at most two denominators produces an integer in $[1,324]$, hence a nonzero residue modulo $p$. This is impossible since $y_s\ne0$.
+
+For a path of one edge, let $a$ be the edge color and $c,f$ the two clean colors at $s,t$. The second equations at the ends have determinant
+\[
+    H_s H_t-(a-c)(a-f).
+\]
+Now $5/2\le H_s,H_t\le15/2$ over the rationals. The determinant lies between $25/4-4$ and $225/4+4$. Clearing at most two denominators gives a positive integer at most $2169<p$. Again both endpoint scalars must vanish.
+
+For a longer path take its first three vertices $s,t,u$. Both $z_s$ and $z_u$ vanish, by a clean branch if changed, trivially otherwise. The side neighbor of $t$ vanishes as it is within two steps of $s$ and is neither of the exterior differences. The first equation at $t$ gives $\lambda_t x_t=0$. If $t$ were changed, its clean side color $j$ would force $x_t=-j y_t\ne0$. Thus $X_t=0$. Now $H_s y_s=0$ gives the final contradiction.
+\end{proof}
+
+\begin{lemma}[Projection dimension]\label{lem:rank}
+Root $S$ arbitrarily. Select $d$ unblocked links of length at least two whose child junctions are observed. When $S$ is absent take $d=0$. For some scale field the dimension of the projection of one triple to $W$ is at least
+\begin{equation}\label{eq:dimension}
+   2N+b+h+2d+2.
+\end{equation}
+This statement applies to $N\ge2$. A singleton has all three coordinates free.
+\end{lemma}
+\begin{proof}
+On $H$ it suffices to impose the equations at its junctions. Any assignment satisfying these extends to a global solution. At every remaining vertex in $H$, at least one neighbor is outside $H$. Choose values at all but one of the free neighbors and solve for the last, using $\rk M_i=2$. Continue into each exterior branch. No choices conflict since the graph is a tree. The singleton case follows by the same extension.
+
+Let $B$ be the matrix of the $2(e-2)$ junction rows restricted to unobserved columns. The dimension on the observed coordinates is at least $3N-2(e-2)+\rk B$, since an observed assignment need satisfy the rows only modulo the image of $B$.
+
+For each selected link take the two rows of its child junction and two columns at the adjacent unobserved degree-two vertex on that link, with invertible $M_i$ minor. Ordered from root to leaves, these form an invertible block upper triangular minor. The chosen vertex touches no other junction except possibly the parent of its assigned junction.
+
+Add the two rows and the first two columns of each unobserved junction, successively. After eliminating the old minor, the new diagonal block is $\lambda_s I_2+C$ with $C$ independent of $\lambda_s$, since that scale occurs only in the new rows. Its determinant is monic quadratic, so one of the three scales works. Previously selected minors remain unchanged. Thus $\rk B\ge2d+2h$. Substitution of \eqref{eq:n} proves \eqref{eq:dimension}.
+\end{proof}
+
+\subsection{An exact comparison for completable star tests}
+The distinction between one local rule family and a union of layouts has a measurable effect. A \emph{completable star system} consists of all global solutions of tests on a center and its three neighbors, possibly different at each center. Every assignment at the center and any two neighbors must admit some completion at the third.
+
+\begin{proposition}\label{prop:star}
+The supremum of $R(X)$ among admissible completable star systems is $2/3$.
+\end{proposition}
+\begin{proof}
+For achievability use one triple in \eqref{eq:star} with constant scale $4$, without tags. The proof of Lemma~\ref{lem:lineardistance} applies and each neighbor matrix has full row rank. To bound the projection, orient the tree toward an end. The only relevant rows are those at the junctions of $H$ by the extension argument. Consider linear combinations of them supported on $W$. Record the coefficient pair at every junction whose two children lie in $W$. The record is injective. Indeed, at a deepest vertex with a nonzero pair both child columns receive nonzero contributions by full row rank, with no contributions from deeper checks. Thus both children lie in $W$. The recorded child pairs are disjoint. There are at most $N$ scalar entries in this record, hence at most $N$ independent constraints on $3N$ coordinates. This gives $2/3$.
+
+Conversely, take three successive centers $z,v,u$ on a path and their neighbors, eight sites in all. Assume two legal patches agree except possibly at $v,u$. At the off-path neighbor of $v$ choose one new neighbor identically in the two patches and complete the other separately. Both patches extend globally by recursively completing each unchecked star outward. In $\bd\{v\}$ at most $u$ and that one new completion can differ, so $v$ agrees. At each of the two neighbors of $u$ away from $v$, choose one new neighbor in common and complete the other separately. There are now at most two possible discrepancies in $\bd\{u\}$, so $u$ agrees as well.
+
+Take $3m$ consecutive centers and their neighbors, $6m+2$ sites altogether. Keep the first center of each successive triple, all off-path neighbors and both end continuations. The $4m+2$ retained sites determine everything, by the preceding argument from left to right. Letting $m$ increase gives the upper bound.
+\end{proof}
+
+
+
+
+\section{Copying and sharing symbols on branches}\label{sec:copies}
+We give a second way to support large projections, using repeated payloads and sums. Its advantage is greatest when many junctions and few intervening sites are observed.
+
+\subsection{Three ways to use an arm}
+Use a separate free payload at every leaf and every observed degree-two site of $H$. Outside $H$ the first two layers can be set independently. Every site farther out repeats the value of its grandparent toward $H$. Thus each site outside $H$ has four outward grandchildren holding its value. Set any unused initial positions to a designated zero. Record equalities with all sites at distance at most two prescribed to repeat the same payload or the same sum, including all four outward grandchildren of an exterior site.
+
+A base junction may carry a payload $z$ used for a group of sites called its \emph{core}. We reserve witnesses for such a core on arms as follows. Figure~\ref{fig:arms} shows all three cases.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{arms.pdf}
+\caption{A filled vertex carries the core payload $z$. The next site on the arm is a leaf, an unobserved intermediate site, or an observed intermediate site. The independent payload $b$ survives even when its site also helps protect $z$.}\label{fig:arms}
+\end{figure}
+\begin{enumerate}
+\item If the first site is a leaf with payload $b$, put $z$ on both exterior neighbors beyond it and $b$ on its four outward grandchildren. This gives two witnesses to the base.
+\item If the first site is an unobserved degree-two site, put $z$ there, at its off-arm neighbor and at both children of that neighbor. This relay gives two witnesses to the base, counting the relay itself and its side neighbor.
+\item If the first site is an observed degree-two site with payload $b$, put $b+z$ at its outside neighbor and $b$ at the two children of this neighbor. This gives at least one witness to the base, as explained below.
+\end{enumerate}
+Every unblocked arm can supply two witnesses. A blocked arm supplies at least one. Every leaf sends its own payload to its four outward grandchildren, including leaves at the ends of longer used arms. Each unshared observed degree-two site sends its own payload to its exterior neighbor and both children there. All remaining unused sites in $H$ are fixed to zero.
+
+\subsection{Why the witnesses suffice}
+The next lemma is also useful when a blocked link supplies one reserved witness from its first intermediate site by rule 2 or 3. Only one end of such a link will use this option.
+
+\begin{lemma}\label{lem:core}
+Suppose the core sets are disjoint and their assigned witness sites use disjoint branches. Within each core, one common payload is repeated and the prescribed equalities include all pairs at distance at most two. Each of the following core types is sufficient for \eqref{eq:witness}.
+\begin{enumerate}
+\item A singleton with at least three reserved witnesses.
+\item Two sites at distance at most two, each with at least two reserved witnesses.
+\item A finite connected subtree with at least three distinct marked vertices, including all its leaves. Each mark has at least one reserved witness.
+\end{enumerate}
+The statement holds for competing copy layouts whose labels agree on $K$.
+\end{lemma}
+\begin{proof}
+Consider the first word's layout. A copy or sum used at a site of $K$ is specified by its common label. Consequently we can compare the two payloads using that equation even when a participating exterior site has different labels in the two words. If $K$ contains any exterior site, choose one deepest outside $H$. Its four grandchildren differ and lie outside $K$. Henceforth $K\subseteq H$. Likewise a changed leaf, relay or ordinary observed degree-two site in $K$ immediately gives at least three exterior copies. A designated zero cannot differ on $K$.
+
+For a shared site as in rule 3, its sum equation is recorded at each of the three participating sites. If its base in $K$ changes, either the shared site or the sum changes. In case the shared site itself is in $K$, we can use one of its two exterior copies as the reserved witness. This copy is within two steps of $K$. If $K$ meets no core, it can now consist only of shared sites. Any such changed site has two changed copies and either a changed base or a changed sum outside $K$.
+
+Otherwise intersect $K$ with a core it meets and denote the intersection by $J$. Each other site of this core within two steps of $J$ differs, by the equalities recorded at $J$ itself. The witnesses from the branches of $J$ are distinct from all of these and from one another. Types 1 and 2 follow immediately.
+
+For type 3, adjoin one formal pendant edge at each mark for its witness. Every original vertex now has degree at least two. If the induced subtree on $J$ has $c$ components, at least $2|J|-2(|J|-c)=2c$ edges leave it. Contract the components and keep just these edges. The resulting forest has at least $c+1$ distinct exterior endpoints, giving that many witnesses. The formal endpoints stand for the disjoint branch witnesses just proved.
+
+If this counts only two witnesses, $J$ is connected and every augmented degree on it is two. Hence $J$ is a path, and any mark in it is a leaf of the original core. Some immediate core neighbor outside $J$ must be a nonleaf. Otherwise the entire core, including the possible exterior leaves, would have at most two marks. Continue one step past that neighbor. This produces a third exterior difference by the equality at distance two recorded at the incident vertex of $J$.
+\end{proof}
+
+\subsection{A sharp binary example for the chain}\label{sec:sharp}
+Take all the blocks of Figure~\ref{fig:block} along the bi-infinite path. In each block give $A,B,C,D,R$ the same bit $z$ and each of the other ten sites its own free bit. Make all eleven choices independently from block to block. Use rule 3 at $U,P,S$ with the respective independent bits and $z$. At $V,Q,T$ fill both outgoing branches with their own bits. Beyond $L$ place $z$ on its two children and its own bit on its four grandchildren. Beyond $F,G$ place the bit of $E$ on their children and their separate bits on their grandchildren. Repeat to grandchildren thereafter.
+
+There is only one prescribed layout, so tags are unnecessary. The bit at $E$ has four copies within two steps. The five-site core has marks at $A,D,R$ with at least one, two and two witnesses respectively, including every leaf of the core. Lemma~\ref{lem:core} applies verbatim with the infinite union of the blocks in place of $H$, since a finite $K$ reaching any exterior branch still has a deepest exterior member.
+
+Every $W_n$ exposes $11n$ independent bits of the complete blocks and three more from the end sites. Thus $|\pr_{W_n}X|=2^{11n+3}$, proving sharpness for this sequence by Proposition~\ref{prop:chain}. The same binary code has $R(X)=0$, since an arbitrarily large window beyond $V$ carries only one bit.
+
+\section{Grouping junctions in an arbitrary window}\label{sec:grouping}
+We now specify the finite layouts used in the tagged code. If $H$ has fewer than two junctions the linear family already suffices. With no junctions all payloads extend freely. With one junction there are at most two constraints per triple and $N\ge3$, giving $(3N-2)/(3N)\ge7/9$. Assume henceforth that $S$ exists and has at least two vertices.
+
+\subsection{Classifying the available branches}
+Call vertices of degrees $1,2,3$ in $S$ tips, intermediate junctions and forks respectively. They have two, one and zero arms. Use Table~\ref{tab:marks} to mark vertices. A strong mark has two reserved witnesses, a weak mark one. A free tip immediately gets its own independent payload using three witnesses. Unobserved tips have two arms but we need only one witness there.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Type in $S$ & Observation and arm condition & Use & Count\\
+\midrule
+Tip & Observed, at most one blocked & Free tip & $a$\\
+Tip & Observed, both blocked & Strong & $f$\\
+Tip & Unobserved & Weak & $u$\\
+Intermediate & Observed, unblocked & Strong & $m$\\
+Intermediate & Observed, blocked & Weak & $w$\\
+Intermediate & Unobserved & Unmarked & $v$\\
+Fork & Unobserved & Unmarked & $y$\\
+Fork & Observed & Unmarked & $L-2-y$\\
+\bottomrule
+\end{tabular}
+\caption{The $L$ tips and $L-2$ forks are counted in the junction tree. An unmarked vertex may still serve as part of a connecting subtree.}\label{tab:marks}
+\end{table}
+
+The counts satisfy
+\begin{equation}\label{eq:counts}
+ L=a+f+u,\qquad e=2L+m+w+v,\qquad h=u+v+y.
+\end{equation}
+Root $S$ at any tip. Delete blocked links, retaining the orientation in each component. Write $s$ for the number of components. The $2f+w$ blocked arms and each deleted link use distinct observed degree-two sites, giving
+\begin{equation}\label{eq:s}
+ s\le1+b-2f-w.
+\end{equation}
+Call a retained link \emph{long} if it has physical length at least two and neither endpoint is an unobserved tip. Of the $k$ long links let $d$ have observed child junctions. Distinct child junctions on the others give
+\begin{equation}\label{eq:k}
+   k\le d+v+y.
+\end{equation}
+These $d$ links are admissible choices in Lemma~\ref{lem:rank}.
+
+\subsection{A bottom-up construction}
+Within each component process the vertices from the bottom up. At a vertex gather all pending marks from its children and add the vertex itself if marked. If the list consists of two strong marks at physical distance at most two, close them as a pair of type 2 in Lemma~\ref{lem:core}. For three or four marks take the entire smallest physical subtree joining them, of type 3. In either case pass no marks upward. In all other cases pass the list upward. This exhausts the possibilities. Each child passes at most two marks, there are at most two children, and a marked vertex has at most one child.
+
+A closed group is contained in a processed subtree from which no marks pass upward. Later joining paths cannot enter it. All intermediate sites on retained links are unobserved. The only free tips are leaves of $S$, so they cannot be needed as internal sites of such paths. Discard a closed group if its whole core misses $W$. Give an independent payload to every other closed group.
+
+\paragraph{The last pair in a component.}
+Give a strong mark accounting weight three and a weak mark weight one. These weights are distinct from witness counts. At the original root leave any final list unused. For any other component, only a final pair with at least one strong mark needs further action. Its component root has an incoming deleted link. The first interior site on that link can supply an additional witness by the relay or sum rule. No other component uses that link.
+\begin{enumerate}
+\item If the root is strong, it belongs to the list. Give it the extra witness and a separate singleton payload. Discard the other pending mark.
+\item If the root is weak, it must be an observed intermediate junction, since a noninitial tip has no children. Upgrade it to two witnesses. If the other mark is within two steps, close the pair. Otherwise leave the pair unused.
+\item If the root is unmarked, use its new witness to mark it. Join the two pending marks and the root as a type 3 core. It contains an observed strong mark.
+\end{enumerate}
+Unused marks are fixed to zero unless used as part of a prescribed core. Denote by $g$ the number of visible groups, including the extra groups from this final step. Besides the $a$ free tips and the independent leaf and degree-two choices, each such group has an observed site storing its payload directly. Hence the number of independent payloads visible on $W$ is at least
+\begin{equation}\label{eq:R}
+    R_0=e+b+a+g.
+\end{equation}
+All placements are consistent by disjointness of the cores and their side resources. Lemma~\ref{lem:core} gives the repair guarantee.
+
+
+\section{Counting the groups and proving the lower bound}\label{sec:count}
+The cost of failing to close a pair is paid partly by the linear construction. Two far-apart marks have vertices between them, and an unobserved intermediate site can free coordinates in the projection of the linear system.
+
+\begin{lemma}\label{lem:count}
+Let $T_0=L-2+v+2k$. Then
+\begin{equation}\label{eq:count}
+    3(m+f)+w+u\ \le\ 7g+T_0+3s+1+3y.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The left side is total mark weight. In $T_0$ count one unit per fork, one per unobserved intermediate junction and up to two internal sites per long link.
+
+Whenever two strong marks are passed upward together they are at least three edges apart. At their first meeting their joining path contains at least two internal sites, all unmarked. No earlier closed group is on this path, and any additional pending mark on it would have caused closure. An internal junction on the path is therefore a fork or an unobserved intermediate junction. Each link on the path of length at least two is long, since an unobserved tip cannot be an endpoint or an internal site of the path. Hence even with the cap of two units per long link the path supplies two units of $T_0$. The same conclusion holds for the far pair left at a weak noninitial root, since the weak endpoint is observed there. We charge such a pair only once, within the group that uses it or as a final remainder.
+
+\paragraph{Visible groups.}
+A pair has weight at most six. A triple contains a pair passed together by a child, since a marked vertex has at most one child. The triple weighs at most seven unless all three marks are strong. In that case the two units for the pending pair suffice. A quadruple merges two pending pairs at an unmarked fork. Each pair weighs at most four plus the two allowed units if both are strong. Charge one further unit for the fork itself. It belongs to neither child path. Thus every visible group costs at most seven plus its disjoint charges to $T_0$. A group produced at the final step can cover the full weight of both original pending marks, at most six, even when only the root is used.
+
+\paragraph{Invisible groups.}
+All their marks are unobserved tips. No pair is invisible since closing a pair requires observed marks. A group of $j=3$ or $4$ invisible marks has at least $j-2$ unobserved forks in its joining tree, because its $j$ tips are leaves. Its weight $j$ is at most $3(j-2)$. These charges use the additional $3y$ term.
+
+\paragraph{Remainders.}
+Allow three units per component and one extra at the original root. A remaining singleton or two weak marks fit. At the original root only two strong marks exceed four, and their path supplies two more units. At a noninitial root only the far pair left at a weak root can exceed three. Its weight is four and its path supplies two units. Charged paths in distinct groups or remainders are disjoint by the bottom-up construction. Two child paths within a quadruple also lie in disjoint subtrees. This proves \eqref{eq:count}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the linear family choose scales as in Lemma~\ref{lem:rank}, writing the projected dimension per triple as $2N+\delta$. Put $E_0=3R_0-2N$ for the copy construction. We have
+\begin{align*}
+ \delta &\ge b+h+2d+2,\\
+ 7g &\ge 3m+8f+4w-a-3v-2d-5y-3b-2.
+\end{align*}
+The second inequality follows from \eqref{eq:count} using \eqref{eq:counts}--\eqref{eq:k}. By \eqref{eq:n} and \eqref{eq:R},
+\begin{align*}
+ 7E_0-N
+   &= -9e+6b+21a+21g+15h+30\\
+   &\ge 24-3(b+h+2d)+6f+3w+3y.
+\end{align*}
+Consequently $7E_0+3\delta\ge N+30$, and in particular $\max\{E_0,\delta\}\ge N/10$. For either family, compatible tags exist by Lemma~\ref{lem:tags} and may be fixed as the free payloads vary. Thus
+\[
+  \log_p|\pr_W X_r|
+  \ \ge\ r\max\{3R_0,2N+\delta\}\ \ge\ \tfrac{21}{10}rN.
+\]
+The cases with fewer than two junctions were treated in Section~\ref{sec:grouping}. Normalizing by $N\log_p(p^{3r}3^{36})$ proves \eqref{eq:rate}. Sending $r$ to infinity after taking the infimum over windows gives $\C\ge7/10$. Proposition~\ref{prop:chain} and Section~\ref{sec:sharp} give the universal upper bound and the exact chain capacity.
+
+For a ball of radius $j\ge2$, the outer two levels determine the remainder by clean repair. Their fraction of the $3\cdot2^j-2$ sites tends to $3/4$ from above. Conversely, in the copy layout all the leaves and their parents carry independent payloads, since those parents are free tips. The fractions for radii zero and one are at least $3/4$ by the linear construction. Letting the tag overhead vanish proves the ball assertion.
+\end{proof}
+
+\section{What the bounds leave open}
+The unrestricted interval has length $1/30$. The upper proof uses only singletons and adjacent pairs. Larger holes could strengthen the upper bound. The lower proof selects the larger of two projection counts window by window. A single system exploiting both kinds of freedom in the same window could improve that count. An exact answer for a fixed small alphabet is a separate question.
+
+\paragraph{Decoding the fixed linear system.}
+The code attaining $2/3$ in Proposition~\ref{prop:star} admits an explicit repair algorithm. Given the induced radius-two neighborhood of $F$ with its edge colors, one can recover all $m=|F|$ triples in $O(m^3)$ field operations, or $O(m^2)$ per report after preprocessing the same hole.
+
+Indeed, form the checks \eqref{eq:star} centered on $F$ and its neighbors at fixed scale $4$. They have the form
+\[
+ A x+B y=0
+\]
+on erased and exterior coordinates $x,y$. Both dimensions are $O(m)$ since $|\bd F|\le 9m$. The proof of Lemma~\ref{lem:lineardistance} uses only these checks. In particular any two solutions with at most two exterior discrepancies agree on $F$, even if neither has been extended beyond this neighborhood. Taking identical exterior values shows that $A$ has full column rank.
+
+Eliminate $A$ once by row operations to obtain
+\[
+  x+B_1 y=0,\qquad B_2 y=0.
+\]
+For a received report $y'$, compute $B_1y'$ and $B_2 y'$. At each possible faulty site $j$ solve $B_{2,j}d=-B_2y'$ using the three columns of $B_2$ at $j$. At least one choice works, including $d=0$ on a clean report. Return $-B_1y'-B_{1,j}d$ at the first solution. The two-discrepancy property gives uniqueness. Each three-column test costs $O(m)$, proving the stated complexity. No comparable runtime bound is claimed for the tagged union.
+
+\paragraph{How expensive are the tags?}
+The rate bound in \eqref{eq:rate} charges all $36$ trits at each site. To beat the $2/3$ guarantee of Proposition~\ref{prop:star} by that bound alone, we need
+\[
+  r\log p>240\log 3.
+\]
+In fact $p^{23}<3^{240}<p^{24}$. At $r=24$ the guarantee is about $0.66697$, for an alphabet requiring $1{,}210$ bits per site with a fixed-length binary representation. At $r=64$ it is about $0.68724$, requiring $3{,}130$ bits. These numbers measure a genuine overhead in this construction. A smaller lower bound on the rate of a fixed rule can still be useful when a short packet or a fast decoder matters.
+
+In a finite tree experiment one could compare the fixed-scale decoder with replication on the same erasures. Count the symbols read, dimensions of the boundary data and operations for the first and repeated repairs of a given hole. A finite tree has leaves, so an experiment must also specify how it supplies the missing branches at its boundary.
+
+\newpage
+\paragraph{Reproducibility.}
+The proofs above are analytic. The accompanying standard-library Python scripts check the matrix equations by direct row reduction in $5{,}508$ local cases, the window accounting on $37{,}346$ leaf-containing windows on representatives of subcubic hulls through twelve sites, and $1{,}300$ larger samples. A separate script tests all $65{,}535$ nonempty subsets of the sixteen omitted positions in $W_4$. For the binary construction it examines $1{,}946{,}569$ nonempty subsets of changed block sites over the $2{,}047$ nonzero input differences. The fixed-scale decoder passes $40$ clean trials and $1{,}158$ trials with all three coordinates of one site corrupted. The arguments for arbitrary windows and the infinite tree do not rely on these checks.
+
+\paragraph{Preparation.}
+This research draft was developed with AI assistance in the mathematical arguments, exposition and computational checks. It has not undergone independent peer review. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Maz} A.~Mazumdar.
+\href{https://doi.org/10.1109/TIT.2015.2472521}{Storage capacity of repairable networks}.
+IEEE Trans. Inform. Theory, 2015. See \href{https://arxiv.org/abs/1408.4862}{the preprint}, \S V-A.
+\bibitem{KN} J.-W.~Kim and J.-S.~No.
+\href{https://doi.org/10.1109/TIT.2017.2756663}{Index coding with erroneous side information}.
+IEEE Trans. Inform. Theory. See \href{https://arxiv.org/abs/1703.09361}{the preprint}, Theorem~1.
+\bibitem{Bur} P.~Burton.
+\href{https://arxiv.org/abs/1503.06360}{Naive entropy of dynamical systems}, Definition~2.4.
+\bibitem{EB} O.~Elishco and A.~Barg.
+Recoverable systems.
+\href{https://arxiv.org/abs/2010.00589}{arXiv:2010.00589}, 2020.
+\bibitem{BEGWY} A.~Barg, O.~Elishco, R.~Gabrys, G.~Wang and E.~Yaakobi.
+Storage codes and recoverable systems on lines and grids.
+\href{https://arxiv.org/abs/2308.14558}{arXiv:2308.14558}, 2023.
+\bibitem{PS} K.~Petersen and I.~Salama.
+Entropy on regular trees.
+\href{https://doi.org/10.3934/dcds.2020186}{Discrete and Continuous Dynamical Systems}, 2020,
+\href{https://arxiv.org/abs/1909.05153}{arXiv:1909.05153}.
+\end{thebibliography}
+\end{document}
+

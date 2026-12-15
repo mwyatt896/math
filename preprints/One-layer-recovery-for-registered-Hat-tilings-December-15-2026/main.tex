@@ -1,0 +1,366 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={One-layer recovery for registered Hat tilings},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape One-layer recovery for registered Hat tilings}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Ur}{\mathcal U}
+\newcommand{\lang}{\mathcal L}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sref}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\setlength{\emergencystretch}{1.3em}
+\widowpenalty=10000 \clubpenalty=10000
+\linespread{1.075}\raggedbottom
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}MATHEMATICS\enspace / \enspace 013}
+  \fancyhead[R]{\small\itshape\color{muted}Aperiodic order and error correction}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\renewcommand{\abstractname}{\color{teal}Abstract}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries One-layer recovery for registered Hat tilings\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Independent research preprint\par}
+\end{center}
+\begin{abstract}
+A registered Hat tiling records an empty site or one of twelve tile poses at each point of a triangular lattice. We prove that the nearest exterior neighbors of any finite erased set $F$ determine all its symbols. This width is sharp. A computer-assisted characterization by elementary triangles gives a decoder with at most $13^{|F|}$ candidate fillings. The triangle constraints admit exactly one additional plane configuration, the empty one. For a forest of erased sites, five-neighbor lookup gives linear work. With $e$ wrong readings and $s$ flagged omissions, $2e+s+1$ exterior layers suffice. The uniqueness argument uses the full registered Hat shift's decomposition into two minimal components. We also give a geometric criterion for bounded replacements and state its application to the Spectre under a full-space hypothesis.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\paragraph{What a scanner must record.}
+Suppose a scratch destroys part of a placement map. The grid is still known. A second scan can read the poses and empty sites along the edge of the damage. How far out must it go? In a hexagonal ball of radius seven, $169$ sites are missing and just $48$ surround them. The same local tests that restore this example apply to disconnected scratches and to holes with islands of known sites.
+
+\newpage
+\section{Recovery from the first exterior layer}
+Fix an origin and an oriented basis of unit steps at $60^\circ$ on the triangular lattice of six-valent kite vertices. A Hat is anchored at the vertex where it uses four of the six incident kites. The alphabet $A=\{0,\pm1,\ldots,\pm6\}$ specifies absence of an anchor or a pose, including handedness. An empty site can be covered by tiles anchored elsewhere. Section~\ref{quant} gives the coordinates.
+
+Let $X$ consist of the records of \emph{all} whole-plane Hat tilings on this grid. Write $d$ for nearest-neighbor graph distance, $F[r]=\{p:d(p,F)\le r\}$ and $\partial F=F[1]\setminus F$.
+
+\begin{theorem}[One-layer recovery]\label{width}
+For every nonempty finite $F\subset\ZZ^2$ and every $x\in X$, the reading $x|_{\partial F}$ determines $x|_F$. Width zero fails for each such $F$. For clean readings a decoder checks at most $13^{|F|}$ fillings. With at most $e$ wrong exterior symbols and $s$ flagged omissions, width $2e+s+1$ suffices.
+\end{theorem}
+
+Width $w$ means reading $F[w]\setminus F$. The input promises a fixed registration and an underlying plane tiling. For clean data even the worst-case search uses only $O(|F|)$ triangle tests per filling. Recognizing a grid in an image and deciding global extendibility are separate problems. Two steps prove the theorem. First, a legal change at finitely many sites must be trivial. Second, a triangle test makes every passing filling into a legal finite change of the unknown tiling. Section~\ref{one} proves this second step, including the exceptional empty configuration.
+
+\paragraph{The geometric question.}
+Li and Boyle \cite{LB} use uniqueness outside a bounded erasure in their Penrose quantum code. Batle and Bednorz \cite[Theorem~7, Conjecture~8 and \S5(i)]{BB} prove Hat uniqueness when at least one tiling is nonsingular and ask about the remaining pairs and a Spectre analogue. At a singular phase a lattice point lies on an acceptance-window boundary. We compare actual placements, so no choice at such a boundary is built into the argument.
+
+\begin{theorem}[Bounded defects]\label{main}
+Use the full-space hypotheses of \sref{inputs} for the tile in question. Let $\Tr,\Ur$ be two Hat tilings allowing reflections, or two Spectre tilings of the same hand. If every tile of $\Tr\mathbin{\triangle}\Ur$ lies in a common bounded region, then $\Tr=\Ur$.
+\end{theorem}
+
+In particular, a finite patch of whole tiles cut from such a plane tiling has a unique filling with the same support. For the Hat, the symbolic rigidity also follows from an existing theorem on asymptotic pairs (\sref{symbolic}). The quantitative question asks how little of the exterior certifies this uniqueness.
+
+\newpage
+\section{Why an alternative filling cannot recur}\label{proof}
+Fix a finite set of oriented prototiles, each compact and the closure of its interior, of positive area and bounded diameter. Use all shape-legal tilings in that frame. Finite local complexity means that for each radius there are finitely many patches of that size up to translation, with the position fixed by one of their tiles. Write $\lang(\Tr)$ for all finite subpatches of $\Tr$ up to translation. A rotation can change the language.
+
+\begin{lemma}[Uniform occurrence]\label{rec}
+Suppose the family has finite local complexity and no two of its patch languages are strictly nested. If $P\in\lang(\Tr)$, some $R$ has the following property. In every tiling with language $\lang(\Tr)$, every disk of radius $R$ contains a translate of $P$. Two tilings agreeing off a bounded set have the same language.
+\end{lemma}
+\begin{proof}
+If no such radius exists, center successively larger $P$-free disks at the origin and translate a tile meeting the origin to a fixed position. This changes the center by a bounded amount. Pass to a subsequence with that same oriented tile and then diagonalize on integer-radius patches about it. Finite local complexity gives exact stabilization at each radius. The limit covers the plane and has no interior overlaps, hence belongs to the full family. Its language is contained in $\lang(\Tr)$ and omits $P$, a contradiction. For the second assertion, each finite patch of either tiling occurs arbitrarily far from the difference set and so occurs in the other.
+\end{proof}
+
+\begin{proposition}[Replacement]\label{replacement}
+In the setting of Lemma~\ref{rec}, two tilings that agree off a bounded set coincide.
+\end{proposition}
+\begin{proof}
+Otherwise put $P=\Tr\setminus\Ur$ and $Q=\Ur\setminus\Tr$. Both are finite since each tile contains an open disk of a fixed positive radius and the interiors are disjoint. Their supports coincide. Indeed, away from tile boundaries, points covered by $P$ cannot lie in common tiles and must lie in $Q$. Take closures and reverse the roles. Thus an occurrence of $P$ can be replaced by the corresponding translate of $Q$ wherever it occurs, preserving the tiling condition.
+
+Order placements by the lexicographic coordinates of a chosen interior point of each oriented tile, with ties broken by the tile type. This order is translation invariant. Compare finite alternatives at the first placement on which their indicator functions differ, taking $0<1$. Exchange $P,Q$ and the tilings if necessary so that $P$ is larger.
+
+Choose a closed disk of the radius supplied by Lemma~\ref{rec} for $P$. Fix every tile of $\Tr$ that extends outside this disk. Only completions by tiles contained in this disk are considered. There are finitely many. A fixed exterior tile pins the translation of a patch large enough to contain that tile and the disk, so finite local complexity applies. We can compare all completions on the finite ordered union of their possible placements. Choose a least completion. It has the original language by Lemma~\ref{rec}. Thus it contains a translate of $P$ inside the disk. Replacing that copy by $Q$ strictly decreases the completion and preserves every fixed tile, a contradiction.
+\end{proof}
+\newpage
+\section{The two geometric inputs}\label{inputs}
+The family in Lemma~\ref{rec} must include the limit of every sequence used there and the result of every shape-legal replacement. A description of a single substitution orbit closure could miss exceptional tilings. We specify the scope of the input separately for each shape.
+
+\subsection{The Hat}
+By Smith, Myers, Kaplan and Goodman-Strauss \cite[Lemma~A.6]{Hat}, every Hat tiling is aligned to a kite grid. In a putative bounded pair, a common exterior Hat fixes the same frame in both tilings. Its asymmetric shape fixes the placement of the reference polykite, and one elementary kite fixes the grid by continuation. The triangular lattice of six-valent vertices supports twelve possible Hat orientations at an anchor, or an empty site \cite[\S1]{LS}. This gives finite local complexity.
+
+We use the statement in \cite[\S4.2, preceding Theorem~4.3]{LS} that the \emph{entire} registered Hat shift is a union of two minimal components. See also \cite[\S1 and Lemma~7]{BGS} for the two classes and border forcing. Minimality implies that any finite word of one configuration occurs in every configuration of its component. If one language were contained in the other, every centered patch of the first tiling would occur in the second. Matching larger and larger patches places the first in the orbit closure of the second. Minimality then gives equality of their orbit closures and languages. One can make the same argument with registered words, since a tile fixes its grid and an enlarged patch records any desired finite set of empty sites.
+
+\subsection{The Spectre}
+A common exterior tile fixes the hand and the frame. We work with one handedness throughout. Mixed reflections of the undecorated polygon are excluded. Smith et al. \cite[\S2, Lemma~2.1 and \S3]{Spec} describe the correspondence with chiral tilings by $\mathrm{Tile}(1,1)$ using the same placement isometries. The polygonal model is vertex-to-vertex after the long side is subdivided and uses twelve orientations in a fixed frame. It has finite local complexity. Indeed, a bounded connected patch uses a bounded number of tiles by area and diameter, and abutting tiles have finitely many relative placements. The correspondence transfers this finiteness to Spectre patches.
+
+The precise second input is the two-class statement of Baake, G\"ahler, Maz\'a\v{c} and Sadun \cite[\S1]{BGMS}. For a fixed palette of twelve orientations there are two translational local-indistinguishability classes, exchanged by a $30^\circ$ rotation $\rho$. The Spectre conclusion is conditional on this classification covering every shape-legal tiling of the specified hand and frame, including any singular ones. Under this hypothesis the two languages have the form $L$ and $\rho L$. A strict inclusion $L\subsetneq\rho L$ would iterate to $L\subsetneq\rho^{12}L=L$. The reverse inclusion is equally impossible.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In each fixed frame the family satisfies Lemma~\ref{rec}. The replacement in Proposition~\ref{replacement} uses the very same oriented tiles as the two alleged completions. No rule beyond geometric tiling has to survive the replacement. The proposition now applies in both cases.
+\end{proof}
+
+\newpage
+\section{How much exterior data suffice?}\label{quant}
+A physical hole and a set of missing anchor symbols give different observation models. We first record a geometric consequence that works for either tile.
+
+\begin{corollary}[Geometric collar]\label{physical}
+Under Theorem~\ref{main}'s hypotheses let the tile diameter be $D$. Erase all whole tiles meeting a nonempty bounded closed set $K$. The surviving tile placements meeting $K_D=\{x:\operatorname{dist}(x,K)\le D\}$ determine every erased tile.
+\end{corollary}
+\begin{proof}
+Take the tiles meeting $K$ from the first completion and those missing $K$ from the second. Within $K_D$ all surviving tiles that can interact with the first group are common. Outside $K_D$ no erased tile reaches. Thus the mixture is a tiling and agrees with the second away from a bounded set. Apply Theorem~\ref{main}.
+\end{proof}
+
+\subsection{Registered Hat symbols}
+Use the triangular anchor grid of \cite{LS}. The graph norm is $H(a,b)=\max(|a|,|b|,|a+b|)$. In fine coordinates the grid basis vectors are $(2,2)$ and $(-2,4)$. For pose $\pm k$, reflect the reference Hat about the first grid axis if the sign is negative, then rotate by $(k-1)60^\circ$ counterclockwise. Two Hats cannot share an anchor since each uses four of the six incident kites.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{collars.pdf}
+
+\parbox{.96\linewidth}{\small\textbf{Figure 1.} The four kites at $A$ and two each at $B,C$ form one Hat. On the right the dark sites form $F$. Each color marks a separate pair of layers, numbered by distance from $F$. Any one intact pair suffices.}
+\end{center}
+
+\begin{lemma}[Interaction range]\label{span}
+The anchors of any two placements covering the same elementary kite are at graph distance at most two.
+\end{lemma}
+\begin{proof}
+In fine coordinates with basis $1,e^{i\pi/3}$, set $A=(0,0)$, $B=(2,2)$ and $C=(4,-2)$. A reference kite has vertices $A,(-1,-1),(0,-2),(1,-2)$. Index its rotations by multiples of $60^\circ$ about $A$. The reference Hat consists of sectors $0,1,2,3$ at $A$, $0,5$ at $B$ and $3,4$ at $C$ (Figure~1). Both $B$ and $C$ are neighbors of $A$ on the anchor grid. Hence every possible covering anchor lies within a step of the kite's six-valent vertex. This proves the claim. In particular exact coverage of each kite by the indicated poses is a finite local presentation of $X$.
+\end{proof}
+
+\newpage
+\subsection{Recovery with missing or incorrect exterior symbols}
+\begin{theorem}[Two-layer recovery]\label{repair}
+Let $x$ be a registered whole-plane Hat tiling. For every finite nonempty set $F$ the symbols on $F[2]\setminus F$ determine $x|_F$. With at most $e$ arbitrarily incorrect symbols and $s$ flagged erasures in the observed exterior, a sufficient width is
+\[
+                     w=2(2e+s+1).
+\]
+\end{theorem}
+\begin{proof}
+Take two records in $X$ agreeing on the indicated two layers. Use the first on $F$ and the second elsewhere. Test that each elementary kite is covered exactly once. If a test has a possible covering anchor in $F$, every possible anchor for that test lies in $F[2]$ by Lemma~\ref{span}. It therefore sees the first tiling. Every other test sees the second. The mixture is legal and differs from the second tiling on only finitely many sites. Theorem~\ref{main} gives equality.
+
+For the noisy case take $m=2e+s+1$ disjoint rings
+\[
+             S_j=F[2j+2]\setminus F[2j],\qquad 0\le j<m .
+\]
+The clean result for $F[2j]$ shows that each ring alone determines the original target. Here $(F[r])[t]=F[r+t]$ by shortest paths. Discard any ring with a flagged erasure. At least $2e+1$ remain and at most $e$ of them can contain errors. Decode each retained ring separately, using an arbitrary output for inconsistent data. A strict majority gives the correct restriction to $F$.
+\end{proof}
+
+\paragraph{From coordinates to code.}
+In the grid basis a positive turn sends $(a,b,j)$ to $(-b,a+b,j+1)$ for a kite of sector $j$. Reflection about the first grid axis sends it to $(a+b,-b,5-j)$, with indices taken modulo six. Indeed that axis has fine angle $30^\circ$ and the sector bisector has angle $-120^\circ+60^\circ j$. The program \texttt{code/triangles.py} also cancels opposite directed edges of the eight kites to check the reference outline.
+
+\paragraph{A finite decoder.} Given an intact ring, enumerate assignments to the enclosed sites and enforce exact coverage on every kite with a candidate anchor inside. This finite test is sufficient. The true exterior witnesses existence, and splicing forces the true interior. For a corrupted ring the same procedure may return no answer or an incorrect one, as allowed in the majority argument. Running time can grow with the area of the hole.
+
+\paragraph{A constraint on disagreements.} Join two differing sites of two records in $X$ whenever they appear together in a candidate-anchor test. This graph has no nonempty finite component. Otherwise change just the component in one code to the values in the other. Every affected test sees the second code at all differing arguments. This produces a forbidden finite change. In particular, from any disagreement one can follow a path of disagreements to arbitrarily large distances, with each step of length at most two.
+
+\paragraph{One erroneous reading.} Take $e=1$, $s=0$. The rings at distances $1$--$2$, $3$--$4$ and $5$--$6$ in Figure~1 may report three candidate fillings. At least two agree on all of $F$. With one flag and no error, two rings suffice. These widths use geometric splicing. Section~\ref{one} halves them using triangle constraints.
+\newpage
+\section{Local enumeration and linear recovery on forests}\label{star}
+The seven sites consisting of the center and its neighbors form a \emph{star}. A catalogue of stars gives a fast rule for thin holes and supplies the initial data for \sref{one}.
+
+\begin{proposition}[Computer-assisted local rule]\label{five}
+In a registered Hat tiling, any five of the six nearest-neighbor symbols determine the symbol at the center.
+\end{proposition}
+\begin{proof}
+Take the seven grid points consisting of the center and its six neighbors. The target consists of all $42$ elementary kites based at these sites. Each placement meeting the target has one of $19$ possible anchors within two steps of the center. Generate the twelve poses at each such anchor using Lemma~\ref{span}'s eight-kite description. To cover an uncovered target kite, branch over every placement containing it that is disjoint from all selected footprints. Disjointness is checked on all eight kites of each placement, including any outside the target. Recurse until all targets are covered or no continuation exists.
+
+Record the symbols at the seven sites, writing zero when no tile is anchored there. This is sound because any tile anchored at a recorded site necessarily meets the target. Every plane tiling gives one of the recorded words by taking exactly its placements that meet the target. We do not require the converse.
+
+The accompanying script \texttt{code/local\_star.py} finds 948 distinct words. For a fixed set $I$ of observed neighbors it counts the distinct readings $N_I$ and the distinct pairs of readings and center symbols $M_I$. The table gives the counts for each subset of the indicated type. Separation is circular distance around the six neighbors.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Omitted neighbors & Subsets & $N_I$ & $M_I$\\
+\midrule
+None & 1 & 948 & 948\\
+One & 6 & 778 & 778\\
+Two, separation 1 & 6 & 532 & 538\\
+Two, separation 2 & 6 & 603 & 634\\
+Two, separation 3 & 3 & 596 & 648\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every five-subset the surjection from pairs to readings is a bijection, proving the claim. The four-subset discrepancies concern a finite relaxation. They need not occur in a whole-plane tiling.
+\end{proof}
+
+\begin{corollary}\label{forest}
+If the nearest-neighbor graph induced by $F$ is a forest, one clean exterior layer suffices. Given the table, decoding takes $O(|F|)$ local operations.
+\end{corollary}
+\begin{proof}
+Queue the vertices of degree at most one. Any such site has at least five known neighbors. Fill it by the table and delete it from the remaining graph, updating neighboring degrees. Every nonempty finite forest has such a site. Each site has at most six neighbors, so the number of table lookups and updates is linear.
+\end{proof}
+
+\newpage
+\section{A triangle rule for arbitrary finite holes}\label{one}
+Every two vertices of an elementary triangle are neighbors. Consequently any test on one triangle meeting $F$ uses only $F$ and $\partial F$. We now construct such tests with a single spurious global solution.
+
+\paragraph{The tables.}
+Index the neighbors of the origin cyclically by
+\[
+ (n_1,\ldots,n_6)=((1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)).
+\]
+Let $S=(0,n_1,\ldots,n_6)$, with $0$ the origin. A word on $S$ has entries $w_0,\ldots,w_6$. Set $n_7=n_1$ and $w_7=w_1$. For a dictionary $D$ keep a word $w\in D$ if, for every $i=1,\ldots,6$, some word of $D$ on $n_i+S$ agrees with $w$ on the four common sites. All directions use the same old dictionary. Repeat to stability. Starting with the $948$ words in Proposition~\ref{five}, call the result $W$ and put
+\[
+ T_i=\{(w_0,w_i,w_{i+1}): w\in W\}.
+\]
+
+\begin{theorem}[Triangle characterization, computer-assisted]\label{tri}
+Each $T_i$ has $109$ triples. An assignment $z\in A^{\ZZ^2}$ satisfies
+\[
+ (z(v),z(v+n_i),z(v+n_{i+1}))\in T_i
+ \quad\text{for every }v\in\ZZ^2,\quad 1\le i\le6
+\]
+if and only if $z\in X$ or $z$ is identically zero.
+\end{theorem}
+\begin{proof}
+Every plane tiling survives every round, since its adjacent stars witness the required agreements. Thus all its triangles pass. The computation below verifies $(0,0,0)\in T_i$ for every $i$. For the converse, form all stars passing the six tests centered at the origin. Start with $T_1$, append $a_{i+1}$ to $(c,a_1,\ldots,a_i)$ when $(c,a_i,a_{i+1})\in T_i$ for $i=2,\ldots,5$, then require $(c,a_6,a_1)\in T_6$. Filter this dictionary to stability by the same procedure, calling the result $U$. In any plane solution every star belongs to $U$.
+
+The counts below and the six table sizes are checked by \texttt{code/triangles.py}. An extension of a star chooses words at its six neighbors, agreeing on \emph{every} common site with the center and each other. Joining them one at a time tests precisely these agreements and fills the $19$ sites of the radius-two ball. Write $o=0^7$.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}@{}lr@{}}
+\toprule
+Dictionary or extension test & Counts\\
+\midrule
+Exact covers, then parallel rounds to $W$ & $948\to500\to368\to320\to320$\\
+Triangle stars, then parallel rounds to $U$ & $637\to441\to345\to345$\\
+Stars in $U\setminus(W\cup\{o\})$ extending with neighbors in $U$ & $0$ of $24$\\
+Extensions of $o$ with neighbors in $W\cup\{o\}$ & $1$ (all zeros)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\newpage
+The inclusion $W\cup\{o\}\subset U$ follows since $W$ already has witnesses in $W$ and $o$ is its own witness. The first extension test therefore leaves just $W\cup\{o\}$ as possibilities in a plane solution. The second shows that an occurrence of $o$ forces all six adjacent stars to be $o$. Connectivity propagates this to the whole lattice.
+
+Otherwise every star lies in $W$. Each such word covers every kite at its center exactly once. Indeed all possible covering anchors lie in that star and the initial exact cover contains precisely one supplier for each kite. The checker also verifies these six sums directly. Applying this at every center proves exact coverage and hence membership in $X$.
+\end{proof}
+
+\subsection{Decoding and the noise bound}
+\begin{proof}[Proof of Theorem~\ref{width}]
+Keep the observed first layer fixed and enumerate assignments to $F$ alone. Check every ordered triangle of Theorem~\ref{tri} with at least one vertex in $F$, including those centered outside it. The true filling passes. For any passing filling, splice it into the true exterior. Tests meeting $F$ pass by construction and all other tests remain unchanged. The exterior contains occupied anchors arbitrarily far away, so the splice cannot be the empty configuration. By Theorem~\ref{tri} it represents a tiling. Only finitely many anchors changed, so the difference in placements is bounded. Theorem~\ref{main} forces equality with the original tiling.
+
+There are at most $13^{|F|}$ assignments and at most $18|F|$ ordered tests per assignment, counting each possible position of a missing site in a triple. With zero readings even a specified site of $F$ is ambiguous. A plane tiling exists \cite{Hat} and its record cannot be constant. All zeros leave every kite uncovered. With a fixed nonzero pose everywhere, each site receives four central and four incoming kite contributions. Exact coverage requires six. Translations can bring two distinct symbols to the specified site.
+
+For noise take the $2e+s+1$ separate layers $F[j+1]\setminus F[j]$ starting at $j=0$. Each is the first exterior layer of $F[j]$. Discard every layer containing a flagged omission. Decode each remaining layer on its own and retain its vote for $F$ alone, substituting an arbitrary vote if decoding fails. At least $2e+1$ votes remain and at most $e$ can be incorrect. A strict majority recovers the full pattern.
+\end{proof}
+
+\paragraph{Implementation.}
+The decoder in \texttt{code/triangles.py} removes each symbol lacking support at some incident test, then branches on an unresolved site with the fewest choices. A solution in the current branch witnesses support at every deletion. The code recovers all $169$ symbols of a radius-seven ball from $48$ readings in \texttt{example.json} and handles all $127$ nonempty subsets of the central star. For a seven-site hole the voting routine also passes all $16$ choices of layers for one error and one flagged omission among four layers. Optimality for noisy readings remains open.
+
+\newpage
+\section{An independent proof by paths of disagreements}\label{pathsec}
+For a kite $k$ with six-valent vertex $v$, write $a_x(k)$ for the anchor of the tile covering it in $x$. Let $B_r(v)$ be the closed grid ball of radius $r$. For two assignments $x,y$ write $\Delta(x,y)=\{p:x(p)\ne y(p)\}$.
+
+\begin{lemma}[Computer-assisted connectivity]\label{path}
+If $a_x(k)\ne a_y(k)$, these anchors are joined by a nearest-neighbor path of at most six edges inside $\Delta(x,y)\cap B_2(v)$. It suffices that each word on $B_2(v)$ be induced by disjoint placements covering all kites based in $B_2(v)$.
+\end{lemma}
+\begin{proof}
+Translate $v$ to the origin. We give the finite verification in \texttt{code/independent.py}. There are 19 sites in $B_2(0)$, hence 114 target kites. By Lemma~\ref{span}, candidate anchors lie among the 37 sites of $B_3(0)$. Generate all twelve poses there. Keep their full footprints, including overhangs in $B_4(0)$. Each kite is indexed by the sum of its four vertices in fine coordinates. Dividing by four gives an interior point, so distinct kites have distinct indices.
+
+Branch on an uncovered target kite, trying every placement containing it that misses the occupied kites. At a leaf covering the target, record the 19 symbols. Every placement anchored at a recorded site covers a target kite. Thus an absent anchor is empty. Conversely every covering in the hypothesis occurs along a branch, after ignoring placements disjoint from the target. Deduplication leaves 6,408 words.
+
+Fix one of the six central kites. Partition the words according to the supplying anchor, which belongs to $B_1(0)$. The five group sizes are $297,297,951,951,3912$. Compare unordered pairs from distinct groups. Both supplying anchors must differ in symbol between the words, since a fixed symbol fixes its footprint. Adjacent anchors are already joined. For each remaining pair use breadth-first search on just the differing sites. For each of the six central kites separately the counts are
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Distance & 1 & 2 & 3 & 4 & 5 & 6 & Unreachable\\
+\midrule
+Pairs & 11,233,647 & 641,270 & 6,889 & 3,784 & 0 & 1,160 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These account for all 11,886,750 cross-group pairs per kite. In particular, no extension to a full tiling is needed to certify the paths.
+\end{proof}
+
+\paragraph{Second check.}
+The program \texttt{code/one\_layer.py} instead starts with the 948 seven-site words. It updates after each direction, so the intermediate counts differ from the parallel rounds in \sref{one}. Every actual word survives. Among the 320 survivors, only 24 unordered pairs require looking beyond the first star. All 2,376 pairs of their compatible radius-two extensions pass the connectivity test. This check needs no bound on path length.
+
+\newpage
+\subsection{Splicing along the observed layer}
+\begin{proof}[Alternative proof of clean recovery]
+Let $x$ and $y$ agree on the first exterior layer. Put $x$ on $F$ and $y$ elsewhere. Consider an elementary kite $k$. If $a_x(k)=a_y(k)$, either choice at this common site covers $k$ and no other site can do so. Otherwise Lemma~\ref{path} puts the two covering anchors on a path of differences. One cannot be in $F$ and the other outside it. The first step out would visit the layer where $x$ and $y$ agree. Thus we choose both sites from the same tiling and exactly one covers $k$. All tests pass. The mixture agrees with $y$ off $F$, so Theorem~\ref{main} gives equality on $F$.
+\end{proof}
+
+\begin{corollary}
+Every connected component of the disagreement set of two distinct registered Hat tilings is infinite in the nearest-neighbor graph.
+\end{corollary}
+\begin{proof}
+A finite component would have an entire first layer of agreement, contradicting Theorem~\ref{width}.
+\end{proof}
+
+\paragraph{A finite algorithm using only the first layer.}
+Form the list $\mathcal W$ of 6,408 words in Lemma~\ref{path}. Enumerate assignments on $F[3]$ extending the observed first layer, requiring
+\[
+                (z(v+u))_{u\in B_2(0)}\in\mathcal W
+                \qquad\text{for every }v\in F[1].
+\]
+Only the first layer is measured. The other sites are variables. Return the restriction to $F$ of any surviving assignment. The true tiling gives at least one.
+
+To justify this stopping rule, compare a survivor $z$ with the true tiling $y$. Every kite whose coverage could involve $F$ has its six-valent vertex $v$ in $F[1]$. At this vertex, the two radius-two words satisfy the finite hypotheses of Lemma~\ref{path}. Their covering anchors therefore cannot straddle $F$ by the same path argument. Splicing the candidate interior into $y$ is legal, even though the entire candidate may fail to extend to the plane. This proves correctness. This procedure introduces unknown sites in $F[3]\setminus F[1]$. The triangle rule eliminates every such variable.
+
+\paragraph{Implementation.} The decoder \texttt{code/decode.py} intersects compatible lists of radius-two words. On the accompanying example, a radius-four hole contains 61 sites. From the 30 neighboring symbols the decoder restores all 61, including their poses or empty status. The code also exercises a seven-site hole with one error placed in each of the three successive layers in separate trials.
+
+\paragraph{Testing the two decoders.}
+For the forest procedure, \texttt{code/forest.py} joins pairs of adjacent seven-symbol words whenever they agree on their overlap. Both missing symbols are recovered in all $14{,}052$ ordered tests across six directions. These joins need no global extension. The path decoder uses labels $6+k$ for pose $-k$. The triangle checker verifies the conversion for all twelve poses by comparing eight-kite footprints.
+
+\newpage
+\section{Symbolic rigidity and formal verification}\label{symbolic}
+\paragraph{Relation to prior rigidity results.}
+The finite ordering argument of \sref{proof} adapts Quas and Trow's block replacement \cite[Lemma~2.2]{QT}. Callard \cite[Propositions~8.11 and 8.13]{Callard} treats patterns with the same set of legal exteriors. Barbieri, Garc\'ia-Ramos and Li \cite[Theorem~5.1 and Proposition~5.4]{BGL} give the relevant dynamical result. In particular Proposition~5.4 excludes distinct asymptotic pairs when one orbit closure is minimal, the action has finitely many minimal subsystems and it has the uniform topological Markov property. They credit an argument of Ville Salo.
+
+For the registered Hat shift every orbit closure is minimal and there are two minimal components by \sref{inputs}. Finite-type constraints give the uniform topological Markov property, since a fixed collar contains every test crossing a boundary. Agreement off a finite set gives an asymptotic pair, as translates of any finite window eventually avoid that set. Thus Proposition~5.4 already supplies the rigidity used in Theorem~\ref{width}. It leaves the width of a sufficient collar in these coordinates to be determined.
+
+\paragraph{Finite windows.}
+Here is the particular symbolic argument checked in Lean. Let $X\subset A^{\ZZ^2}$ be a nonempty compact shift space on a finite alphabet. Assume its members have the same language and that membership is tested on every translate of a finite stencil $D$. If $x,y\in X$ differ precisely on a nonempty finite set $F$, write
+\[
+ K=F\cup(F-D+D),\qquad
+ F-D+D=\{u-d+d':u\in F,\ d,d'\in D\}.
+\]
+Every check touching $F$ is contained in $K$. Wherever $x|_K$ occurs, replacing the corresponding copy of $x|_F$ by $y|_F$ passes all checks. Order sites lexicographically and order the alphabet arbitrarily. Exchange $x$ and $y$ so that this replacement decreases the first changed symbol.
+
+The open cylinders specifying an occurrence of $x|_K$ cover $X$. Compactness selects finitely many possible offsets $B$. Choose $z\in X$ with least restriction to $W=\bigcup_{g\in B}(g+F)$. Some occurrence in $z$ has offset $g\in B$. Its replacement stays in $X$ and strictly decreases the restriction to $W$, a contradiction. Across two such components, every stencil in the second configuration recurs beyond the finite difference, so it passes the tests for the first component. This reduces to the single-component case.
+
+\paragraph{What is checked.}
+The Lean development proves this implication and its specialization to the two thirteen-symbol components, assuming compactness, common language within each component and finite-type membership. The latter is given in \cite[\S4.2, proof of Theorem~4.4]{LS} and by reflection. The formal version of Theorem~\ref{repair} takes a local presentation of span two. For Theorem~\ref{width}, \texttt{OneLayer.lean} assumes exact coverage, a path of disagreements joining changed anchors, and distance changing by at most one per edge. It checks the splice and the bound $2e+s+1$. The geometric inputs, the Spectre proof, the zero-width obstruction, the triangle characterization and all enumerations remain outside Lean.
+
+\newpage
+\linespread{1}\selectfont
+\section{Consequences and open questions}
+\paragraph{Connection to quantum codes.}
+Within the assumptions of Batle and Bednorz, Theorem~\ref{main} supplies the geometric premise for the all-tilings clauses of their Theorems~10(i) and~13(i) \cite{BB}. The issue was that erasing a bounded region could make two distinct tilings coincide on its complement. The geometric premise rules out this ambiguity, including at singular parameters. Local indistinguishability, orbit-state conventions and the choice of symmetry group are separate inputs to the code construction. All decoders here act on classical records. A quantum recovery operation requires a separate construction.
+
+\paragraph{Further questions.}
+The triangle constraints give a finite search on the missing sites. Can arbitrary holes be decoded with the linear work proved here for forests? When readings can be wrong, a lower bound on the required width would need pairs of tilings differing on the target with sufficiently few disagreements in the observation region. The clean width obstruction alone leaves that question open.
+
+\smallskip
+\noindent{\small\emph{Acknowledgment.} This independent draft was prepared with assistance from ChatGPT and Codex.}
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2.4pt}
+\bibitem{LB} Z. Li and L. Boyle. \emph{The Penrose tiling is a quantum error-correcting code}. \href{https://arxiv.org/abs/2311.13040}{arXiv:2311.13040}.
+\bibitem{BB} J. Batle and A. Bednorz. \emph{Quantum error-correcting codes from aperiodic monotiles: the Hat and the Spectre}. \href{https://arxiv.org/abs/2607.15326v2}{arXiv:2607.15326v2}, 2026.
+\bibitem{Hat} D. Smith, J. S. Myers, C. S. Kaplan and C. Goodman-Strauss. \emph{An aperiodic monotile}. \href{https://doi.org/10.5070/C64163843}{Combinatorial Theory 4(1), 6}, 2024.
+\bibitem{LS} S. Labb\'e and P. Selinger. \emph{A construction of the hat tilings by a Markov partition}. \href{https://arxiv.org/abs/2604.20964}{arXiv:2604.20964}, 2026.
+\bibitem{BGS} M. Baake, F. G\"ahler and L. Sadun. \emph{Dynamics and topology of the Hat family of tilings}. \href{https://doi.org/10.1007/s11856-025-2780-8}{Israel J. Math. 270, 449--485}, 2025.
+\bibitem{Spec} D. Smith, J. S. Myers, C. S. Kaplan and C. Goodman-Strauss. \emph{A chiral aperiodic monotile}. \href{https://doi.org/10.5070/C64264241}{Combinatorial Theory 4(2), 13}, 2024.
+\bibitem{BGMS} M. Baake, F. G\"ahler, J. Maz\'a\v{c} and L. Sadun. \emph{On the long-range order of the Spectre tilings}. \href{https://doi.org/10.1007/s00454-025-00756-z}{Discrete Comput. Geom. 76, 739--762}, 2026. See also \href{https://arxiv.org/abs/2411.15503v3}{arXiv:2411.15503v3}.
+\bibitem{QT} A. N. Quas and P. B. Trow. \emph{Subshifts of multi-dimensional shifts of finite type}. \href{https://doi.org/10.1017/S0143385700000468}{Ergodic Theory Dynam. Systems 20, 859--874}, 2000.
+\bibitem{Callard} A. Callard. \emph{Soficity of multidimensional subshifts}. \href{https://www.acallard.net/publications/thesis.pdf}{Doctoral thesis, Universit\'e de Caen Normandie}, 2025.
+\bibitem{BGL} S. Barbieri, F. Garc\'ia-Ramos and H. Li. \emph{Markovian properties of continuous group actions: algebraic actions, entropy and the homoclinic group}. \href{https://doi.org/10.1016/j.aim.2022.108196}{Adv. Math. 397, 108196}, 2022.
+\end{thebibliography}
+\endgroup
+\end{document}
+

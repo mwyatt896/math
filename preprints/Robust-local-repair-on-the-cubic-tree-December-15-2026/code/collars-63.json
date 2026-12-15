@@ -1,0 +1,218 @@
+[
+  {
+    "block": 4,
+    "hole": "BC",
+    "exceptions": [
+      "A_4",
+      "D_4"
+    ],
+    "forced_helpers": [
+      "A_5",
+      "E_4",
+      "F_4",
+      "G_4",
+      "L_4",
+      "P_4",
+      "R_3",
+      "R_4",
+      "S_4",
+      "U_4"
+    ]
+  },
+  {
+    "block": 4,
+    "hole": "D",
+    "exceptions": [
+      "P.2_4",
+      "S.2_4"
+    ],
+    "forced_helpers": [
+      "B_4",
+      "C_4",
+      "E_4",
+      "P_4",
+      "Q_4",
+      "S_4",
+      "T_4"
+    ]
+  },
+  {
+    "block": 4,
+    "hole": "A",
+    "exceptions": [
+      "B_3",
+      "U.2_4"
+    ],
+    "forced_helpers": [
+      "B_4",
+      "C_4",
+      "L_3",
+      "R_3",
+      "R_4",
+      "U_4",
+      "V_4"
+    ]
+  },
+  {
+    "block": 3,
+    "hole": "BC",
+    "exceptions": [
+      "A_3",
+      "D_3"
+    ],
+    "forced_helpers": [
+      "A_4",
+      "E_3",
+      "F_3",
+      "G_3",
+      "L_3",
+      "P_3",
+      "R_2",
+      "R_3",
+      "S_3",
+      "U_3"
+    ]
+  },
+  {
+    "block": 3,
+    "hole": "D",
+    "exceptions": [
+      "P.2_3",
+      "S.2_3"
+    ],
+    "forced_helpers": [
+      "B_3",
+      "C_3",
+      "E_3",
+      "P_3",
+      "Q_3",
+      "S_3",
+      "T_3"
+    ]
+  },
+  {
+    "block": 3,
+    "hole": "A",
+    "exceptions": [
+      "B_2",
+      "U.2_3"
+    ],
+    "forced_helpers": [
+      "B_3",
+      "C_3",
+      "L_2",
+      "R_2",
+      "R_3",
+      "U_3",
+      "V_3"
+    ]
+  },
+  {
+    "block": 2,
+    "hole": "BC",
+    "exceptions": [
+      "A_2",
+      "D_2"
+    ],
+    "forced_helpers": [
+      "A_3",
+      "E_2",
+      "F_2",
+      "G_2",
+      "L_2",
+      "P_2",
+      "R_1",
+      "R_2",
+      "S_2",
+      "U_2"
+    ]
+  },
+  {
+    "block": 2,
+    "hole": "D",
+    "exceptions": [
+      "P.2_2",
+      "S.2_2"
+    ],
+    "forced_helpers": [
+      "B_2",
+      "C_2",
+      "E_2",
+      "P_2",
+      "Q_2",
+      "S_2",
+      "T_2"
+    ]
+  },
+  {
+    "block": 2,
+    "hole": "A",
+    "exceptions": [
+      "B_1",
+      "U.2_2"
+    ],
+    "forced_helpers": [
+      "B_2",
+      "C_2",
+      "L_1",
+      "R_1",
+      "R_2",
+      "U_2",
+      "V_2"
+    ]
+  },
+  {
+    "block": 1,
+    "hole": "BC",
+    "exceptions": [
+      "A_1",
+      "D_1"
+    ],
+    "forced_helpers": [
+      "A_2",
+      "E_1",
+      "F_1",
+      "G_1",
+      "L_1",
+      "P_1",
+      "R_0",
+      "R_1",
+      "S_1",
+      "U_1"
+    ]
+  },
+  {
+    "block": 1,
+    "hole": "D",
+    "exceptions": [
+      "P.2_1",
+      "S.2_1"
+    ],
+    "forced_helpers": [
+      "B_1",
+      "C_1",
+      "E_1",
+      "P_1",
+      "Q_1",
+      "S_1",
+      "T_1"
+    ]
+  },
+  {
+    "block": 1,
+    "hole": "A",
+    "exceptions": [
+      "R.2_0",
+      "U.2_1"
+    ],
+    "forced_helpers": [
+      "B_1",
+      "C_1",
+      "L_0",
+      "R_0",
+      "R_1",
+      "U_1",
+      "V_1"
+    ]
+  }
+]

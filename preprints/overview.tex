@@ -23,7 +23,7 @@
 \begin{document}\color{ink}
 \newcommand{\pageheading}[2]{%
 \labeltext{MATHEMATICS\quad / \quad MANUSCRIPT OVERVIEW}\hfill
-{\color{grey}15 December 2026\quad / \quad \thepage\ of 4}\par
+{\color{grey}15 December 2026\quad / \quad \thepage\ of 7}\par
 \vspace{-10pt}\textcolor{accent}{\rule{\linewidth}{0.8pt}}\par
 \vspace{5pt}
 {\fontsize{26}{30}\selectfont\bfseries #1\par}
@@ -199,4 +199,79 @@ The paper gives a sharp bound for one decision and an optimal rule for a known d
 \vfill
 
 \pagefoot{The release audit is hypothetical. The proposed experiment would measure which objections survive discussion, which receive review and which investigations resolve the problem.}
+\newpage
+\pageheading{Recovery from missing data}{How much information must survive a local failure?}
+\entry{013}{HAT TILINGS}{One-layer recovery for registered Hat tilings}
+An erased site has thirteen possible labels. The first exterior layer fixes every label inside a finite hole. In one example, 48 readings restore 169 sites. A forest of missing sites admits a linear-time decoder. The general decoder can still take exponential time.\par
+\smalllink{\repo/blob/main/preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026}{Source and citation}
+\vfill
+\entry{014}{FINITE RINGS}{Recovering submodules from linear image sizes}
+An observer learns only the number of distinct values of a chosen linear form on a hidden submodule. In two coordinates modulo 256, ten adaptive questions recover the entire submodule. A fixed list needs 384 questions even to determine its size.\par
+\smalllink{\repo/blob/main/preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026}{Source and citation}
+\vfill
+\entry{015}{CODES ON GRAPHS}{Robust local repair on the cubic tree}
+A missing region in the cubic tree must be restored from its first two exterior layers, with one unreliable helper. Scoring every finite region gives an optimal rate between $7/10$ and $11/15$. Scoring balls alone gives $3/4$.\par
+\smalllink{\repo/blob/main/preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026}{Source and citation}
+\vfill
+\entry{016}{ARRAY CODES}{Read costs at capacity for square erasures}
+At maximum storage rate on a compatible torus, an erased square can always be repaired at minimum read cost precisely when its side divides the clean ring width. With side two and width one, five reads suffice at most $4/9$ of the time over all starting positions.\par
+\smalllink{\repo/blob/main/preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026}{Source and citation}
+\vfill
+\pagefoot{The boundary and error models differ. These results do not give a constant-query decoder under a constant fraction of arbitrary errors.}
+\newpage
+\pageheading{Counting and scaling}{Which distinctions survive a change of representation?}
+\entry{017}{COMPLEXITY}{Strict marginal thresholds in bipartite graphs and cubic exact-one systems}
+Three supplied solutions show that a bit can be zero or one. Can we tell whether fewer than 1\% or more than 99\% of solutions set it to one? A fast deterministic test for all covered cubic exact-one systems would be equivalent to P = NP. A promised graph construction allows an efficient test.\par
+\smalllink{\repo/blob/main/preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Strict-marginal-thresholds-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Strict-marginal-thresholds-December-15-2026}{Source and citation}
+\vfill
+\entry{018}{DISCRETE PACKING}{The lower packing spectrum of four lifted residues}
+Four changes in height preserve the count at every residue but alter how tightly copies fit on the line. For the specified prime family, the only optimal covered fractions below $4/9$ are $3/7$, $28/65$, $44/101$ and $52/119$.\par
+\smalllink{\repo/blob/main/preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026}{Source and citation}
+\vfill
+\entry{019}{TILING DYNAMICS}{The central fiber and golden-ratio scaling of the CAP tiling}
+The central phase in the stated CAP tiling model has twelve configurations. When a phase and its golden-ratio multiple approach the center together, exactly 24 ordered pairs can occur. Each central configuration has two possible partners.\par
+\smalllink{\repo/blob/main/preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026}{Source and citation}
+\vfill
+\pagefoot{Paper 017 distinguishes checking a fixed polynomial identity from computing the counts needed to supply that identity. The general complexity questions remain open.}
+\newpage
+\pageheading{Companions to earlier papers}{What changes when the client can ask a more specific question?}
+\entry{003A}{BOUNDED STORAGE}{Early disclosure of parity requests in a bounded-storage wallet}
+Each of two requests can look uniform, yet an early hint can reveal their sum. Saving a single parity of the stream then exposes the sum of the two answers. The bound tracks the combinations of masks the relay can predict.\par
+\smalllink{\repo/blob/main/notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/notes/Early-disclosure-of-parity-requests-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/notes/Early-disclosure-of-parity-requests-December-15-2026}{Source and citation}
+\vfill
+\entry{004A}{BINARY ARCHIVES}{Witnesses in binary archives with signed edits}
+A client can retrieve the match of a given rank without listing the matches before it. For a supplied signed decomposition and order, processing edits before ordinary edges increases the auxiliary width by at most two.\par
+\smalllink{\repo/blob/main/notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/notes/Witnesses-in-binary-archives-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/notes/Witnesses-in-binary-archives-December-15-2026}{Source and citation}
+\vfill
+\entry{005A}{TENSOR TREES}{Exact division and local layouts in tensor trees}
+Dividing out a common power of two preserves all minimal edge dimensions at the remaining precision. A separate comparison test allows many global layouts when each shared cluster has few local layouts.\par
+\smalllink{\repo/blob/main/notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/notes/Exact-division-and-local-layouts-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/notes/Exact-division-and-local-layouts-December-15-2026}{Source and citation}
+\vfill
+\entry{006A}{MEMORY BANKS}{Prediction with restricted reads}
+On four bits, one saved parity and two unrestricted reads answer any parity query. Requiring one read from each of two equal banks raises the storage cost to two bits, even for nonlinear summaries.\par
+\smalllink{\repo/blob/main/notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/notes/Prediction-with-restricted-reads-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/notes/Prediction-with-restricted-reads-December-15-2026}{Source and citation}
+\vfill
+\pagefoot{Each supplement has a separate citation and uses the family number of its December 14 parent. The original papers retain their own links, hypotheses and examples.}
 \end{document}

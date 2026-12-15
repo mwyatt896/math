@@ -132,6 +132,256 @@
         }
       ],
       "scope": "The optimal rule assumes a known finite decision tree. The guarantee under limited lookahead remains open. The examples use synthetic proposals."
+    },
+    {
+      "id": "013",
+      "title": "One-layer recovery for registered Hat tilings",
+      "date": "2026-12-15",
+      "pdf": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf",
+      "directory": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/README.md",
+      "summary": "One exterior layer determines every missing symbol in a finite hole on a registered Hat tiling. In the example, 48 observed sites determine 169 erased ones.",
+      "aliases": [
+        "Hat monotile",
+        "aperiodic tilings",
+        "bounded defects",
+        "singular pairs",
+        "local recovery",
+        "quantum error correction",
+        "QECC"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 1.2",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Corollary 5.2",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "Theorem 6.1",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=8"
+        },
+        {
+          "label": "§9",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=13"
+        }
+      ],
+      "scope": "The decoder uses a known grid. For arbitrary holes the search can be exponential. The Spectre statement assumes a classification of the full tiling space."
+    },
+    {
+      "id": "014",
+      "title": "Recovering submodules from linear image sizes",
+      "date": "2026-12-15",
+      "pdf": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf",
+      "directory": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/README.md",
+      "summary": "To recover a hidden submodule in two coordinates modulo 256, ten adaptive queries suffice. Choosing every query in advance costs 384, even if only the size is wanted.",
+      "aliases": [
+        "finite chain rings",
+        "submodule reconstruction",
+        "linear image cardinality",
+        "adaptive query complexity"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Lemma 3.2",
+          "url": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=4"
+        },
+        {
+          "label": "Theorem 6.1",
+          "url": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "§8",
+          "url": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=11"
+        }
+      ],
+      "scope": "The oracle reports the size of an entire linear image. Intermediate round budgets remain open."
+    },
+    {
+      "id": "015",
+      "title": "Robust local repair on the cubic tree",
+      "date": "2026-12-15",
+      "pdf": "preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf",
+      "directory": "preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/README.md",
+      "summary": "On the cubic tree, recovery from a two-layer boundary tolerates one faulty helper. For all finite windows the optimal rate lies between 7/10 and 11/15.",
+      "aliases": [
+        "cubic tree",
+        "robust local repair",
+        "projection capacity",
+        "one erroneous helper"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Proposition 2.1",
+          "url": "preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Proposition 4.3",
+          "url": "preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "Lemma 7.1",
+          "url": "preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=12"
+        }
+      ],
+      "scope": "The lower bound permits growing alphabets. The fast fixed decoder has rate 2/3. Restricting the scored windows changes the optimum."
+    },
+    {
+      "id": "016",
+      "title": "Read costs at capacity for square erasures",
+      "date": "2026-12-15",
+      "pdf": "preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf",
+      "directory": "preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/README.md",
+      "summary": "At maximum storage rate, a code can attain the minimum number of reads at every square erasure exactly when the side divides the ring width. For side two and width one, at most 4/9 of starts cost five reads.",
+      "aliases": [
+        "square erasures",
+        "array codes",
+        "read complexity",
+        "toroidal codes"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 3.2",
+          "url": "preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Proposition 4.1",
+          "url": "preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "§7",
+          "url": "preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=9"
+        }
+      ],
+      "scope": "The read bound assumes a compatible torus, a clean ring and deterministic exact recovery. The mean optimum in the nondivisible case remains open."
+    },
+    {
+      "id": "017",
+      "title": "Strict marginal thresholds in bipartite graphs and cubic exact-one systems",
+      "date": "2026-12-15",
+      "pdf": "preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf",
+      "directory": "preprints/Strict-marginal-thresholds-December-15-2026/README.md",
+      "summary": "Can a variable occur in fewer than 1% or more than 99% of solutions? Distinguishing the promised cases in deterministic polynomial time for all covered cubic exact-one systems is equivalent to P = NP.",
+      "aliases": [
+        "exact-one SAT",
+        "positive 1-in-3 SAT",
+        "bipartite independent sets",
+        "marginal probability",
+        "PP-completeness",
+        "vanishing polynomials",
+        "1% versus 99%",
+        "unique cover",
+        "PP-completeness",
+        "P versus NP"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Theorem 1.3",
+          "url": "preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Corollary 5.1",
+          "url": "preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=9"
+        },
+        {
+          "label": "Corollary 6.4",
+          "url": "preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=12"
+        },
+        {
+          "label": "Proposition 7.1",
+          "url": "preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=13"
+        }
+      ],
+      "scope": "The graph-derived subclass has an efficient test. The general equivalence assumes a supplied cover. A random evaluation checks a proposed identity and leaves discovery of the prover data open."
+    },
+    {
+      "id": "018",
+      "title": "The lower packing spectrum of four lifted residues",
+      "date": "2026-12-15",
+      "pdf": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf",
+      "directory": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/README.md",
+      "summary": "Moving representatives without changing the residue histogram can alter how densely a pattern packs. Only four optimal covered fractions in this family fall below 4/9.",
+      "aliases": [
+        "integer tilings",
+        "translational packing",
+        "residue classes",
+        "four speeds",
+        "distance graphs"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "§2",
+          "url": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Corollary 5.2",
+          "url": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=8"
+        },
+        {
+          "label": "§7",
+          "url": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=10"
+        }
+      ],
+      "scope": "The classification is for four specified lifts at prime scales. It uses a known result on four speeds. Tiling all integers and the general Lonely Runner conjecture are separate problems."
+    },
+    {
+      "id": "019",
+      "title": "The central fiber and golden-ratio scaling of the CAP tiling",
+      "date": "2026-12-15",
+      "pdf": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf",
+      "directory": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/README.md",
+      "summary": "At the central phase of the CAP tiling, twelve configurations admit just 24 ordered limits under golden-ratio scaling. Each configuration has two possible partners.",
+      "aliases": [
+        "CAP tiling",
+        "golden ratio",
+        "model sets",
+        "central fiber",
+        "aperiodic order"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Corollary 1.2",
+          "url": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "§5",
+          "url": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "§8",
+          "url": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=10"
+        }
+      ],
+      "scope": "The classification uses the stated rotation-generated digits and the model-set hypotheses of §2. Other singular phase orbits remain to be analyzed."
     }
   ],
   "problems": [
@@ -216,6 +466,18 @@
       "source": "https://www.proofatlas.ai/open-problems/#:~:text=Polynomial%2DTime%20Decidability%20of%20Semidefinite%20Programming%20Feasibility"
     },
     {
+      "rank": 186,
+      "problem_id": "problem.constant-query-locally-decodable-codes-polynomial-length",
+      "name": "Constant-Query Locally Decodable Codes with Polynomial Blocklength",
+      "aliases": [
+        "LDC",
+        "LDCs",
+        "local decoding",
+        "locally decodable codes"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Constant%2DQuery%20Locally%20Decodable%20Codes%20with%20Polynomial%20Blocklength"
+    },
+    {
       "rank": 305,
       "problem_id": "problem.fourier-entropy-influence-conjecture",
       "name": "Fourier Entropy-Influence Conjecture",
@@ -253,6 +515,29 @@
       "source": "https://www.proofatlas.ai/open-problems/#:~:text=Tutte%27s%204%2DFlow%20Conjecture%20for%20Petersen%2DMinor%2DFree%20Graphs"
     },
     {
+      "rank": 404,
+      "problem_id": "problem.top500-omission-w050054-covenmeyerowitz-tiling-conjecture-for-finite-sets-of-integers",
+      "name": "Coven–Meyerowitz Tiling Conjecture for Finite Sets of Integers",
+      "aliases": [
+        "Coven-Meyerowitz conjecture",
+        "condition T2",
+        "integer tilings",
+        "cyclotomic divisibility"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Coven%E2%80%93Meyerowitz%20Tiling%20Conjecture%20for%20Finite%20Sets%20of%20Integers"
+    },
+    {
+      "rank": 409,
+      "problem_id": "problem.lonely-runner-conjecture",
+      "name": "Lonely Runner Conjecture",
+      "aliases": [
+        "LRC",
+        "lonely runner problem",
+        "simultaneous Diophantine approximation"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Lonely%20Runner%20Conjecture"
+    },
+    {
       "rank": null,
       "problem_id": null,
       "name": "Mansour’s conjecture for DNFs",
@@ -275,6 +560,49 @@
         "minimax routing"
       ],
       "source": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=11"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "How much storage do memory banks require?",
+      "aliases": [
+        "banked memory",
+        "parity queries",
+        "adaptive reads"
+      ],
+      "source": "notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=3"
+    },
+    {
+      "rank": null,
+      "problem_id": "arXiv:2607.15326v2:conjecture-8",
+      "name": "Can two Hat tilings differ only in a bounded region?",
+      "aliases": [
+        "Batle–Bednorz Conjecture 8",
+        "singular Hat tilings",
+        "bounded defects"
+      ],
+      "source": "https://arxiv.org/pdf/2607.15326v2#page=8"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "What is the query cost with a fixed number of adaptive rounds?",
+      "aliases": [
+        "adaptive rounds",
+        "submodule learning"
+      ],
+      "source": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=11"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "Which singular CAP phases admit a finite local description?",
+      "aliases": [
+        "CAP tiling",
+        "singular fiber",
+        "sector description"
+      ],
+      "source": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=10"
     }
   ],
   "connections": [
@@ -323,6 +651,25 @@
       "finding_and_significance": "Matrix size, rank and column weights alone cannot predict lookup cost. Two families match on all three, yet one permits fast exact counting and the other makes even deciding whether a match exists NP-complete."
     },
     {
+      "paper_id": "004",
+      "problem": "P versus NP",
+      "rank": 1,
+      "relevance": "Restricted search",
+      "contribution": "Theorem 2.1 assumes an ordered decomposition. Corollary 3.1 explains why unrestricted counting can still be hard.",
+      "references": [
+        {
+          "label": "Theorem 2.1",
+          "url": "notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Corollary 3.1",
+          "url": "notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=3"
+        }
+      ],
+      "finding_and_significance": "A client can retrieve a match by its rank without listing earlier matches. Deciding insertions first and then retiring one vertex at a time adds at most two to the auxiliary width.",
+      "supplement_id": "004A"
+    },
+    {
       "paper_id": "006",
       "problem": "P versus NP",
       "rank": 1,
@@ -345,6 +692,24 @@
       "finding_and_significance": "When logarithmically many parity tests can turn the paper’s 3-SAT encoding into linear systems, the algorithm finds them and solves the instance in polynomial time. It needs no advance list of tests."
     },
     {
+      "paper_id": "017",
+      "problem": "P versus NP",
+      "rank": 1,
+      "relevance": "Equivalence",
+      "contribution": "Corollary 6.4 proves the gap even with a unique cover up to permutation. Proposition 7.1 identifies what a random check can verify.",
+      "references": [
+        {
+          "label": "Corollary 6.4",
+          "url": "preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=12"
+        },
+        {
+          "label": "Proposition 7.1",
+          "url": "preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=13"
+        }
+      ],
+      "finding_and_significance": "For covered cubic exact-one systems, a deterministic polynomial-time test for whether a variable occurs in under 1% or over 99% of solutions would be equivalent to P = NP. The test is efficient on one graph-derived subclass."
+    },
+    {
       "paper_id": "003",
       "problem": "Existence of one-way functions",
       "rank": 6,
@@ -365,6 +730,25 @@
         }
       ],
       "finding_and_significance": "With one bit of storage, an early hint about which of three bits will be requested raises the best recovery rate from 3/4 to 5/6. Security estimates must account for when hints arrive."
+    },
+    {
+      "paper_id": "003",
+      "problem": "Existence of one-way functions",
+      "rank": 6,
+      "relevance": "Motivation only",
+      "contribution": "Theorem 3.1 groups repeated masks. Corollary 4.1 bounds the effect of hints in a classical storage model. Neither establishes one-wayness.",
+      "references": [
+        {
+          "label": "Theorem 3.1",
+          "url": "notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Corollary 4.1",
+          "url": "notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=4"
+        }
+      ],
+      "finding_and_significance": "A relay that knows the sum of two request masks can save one parity and recover the sum of the two outputs. Each request mask can still look uniform on its own.",
+      "supplement_id": "003A"
     },
     {
       "paper_id": "004",
@@ -425,6 +809,25 @@
       "finding_and_significance": "The test detects when differently arranged tensor trees cancel. If they don’t, it finds a nonzero coefficient without expanding a table that could be exponentially large."
     },
     {
+      "paper_id": "005",
+      "problem": "Polynomial identity testing",
+      "rank": 52,
+      "relevance": "Restricted case",
+      "contribution": "Theorem 3.1 tests sums on a common hierarchy modulo a power of two. Theorem 2.1 handles exact division on one tree.",
+      "references": [
+        {
+          "label": "Theorem 2.1",
+          "url": "notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 3.1",
+          "url": "notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=3"
+        }
+      ],
+      "finding_and_significance": "A deterministic test finds a discrepancy even when the number of different whole trees grows. It suffices to bound the number of local layouts within each shared cluster.",
+      "supplement_id": "005A"
+    },
+    {
       "paper_id": "006",
       "problem": "Log-rank conjecture",
       "rank": 110,
@@ -467,6 +870,60 @@
         }
       ],
       "finding_and_significance": "The algorithm distinguishes an exact solution from points that come arbitrarily close and checks whether a finite optimum is reached. Numerical tolerances can hide both distinctions."
+    },
+    {
+      "paper_id": "013",
+      "problem": "Constant-query locally decodable codes",
+      "rank": 186,
+      "relevance": "Related model",
+      "contribution": "Theorem 1.1 assumes a registered grid. Theorem 6.1 gives local tests. The number of boundary reads grows with the hole.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 6.1",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=8"
+        }
+      ],
+      "finding_and_significance": "One exterior layer determines every missing symbol in a finite hole on a registered Hat tiling. In the example, 48 observed sites determine 169 erased ones."
+    },
+    {
+      "paper_id": "015",
+      "problem": "Constant-query locally decodable codes",
+      "rank": 186,
+      "relevance": "Related model",
+      "contribution": "Theorem 1.1 distinguishes arbitrary windows from balls. Proposition 4.3 gives a separate rate-2/3 decoder. The model allows one faulty helper.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Proposition 4.3",
+          "url": "preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=7"
+        }
+      ],
+      "finding_and_significance": "On the cubic tree, recovery from a two-layer boundary tolerates one faulty helper. For all finite windows the optimal rate lies between 7/10 and 11/15."
+    },
+    {
+      "paper_id": "016",
+      "problem": "Constant-query locally decodable codes",
+      "rank": 186,
+      "relevance": "Related model",
+      "contribution": "Theorem 1.1 bounds exact reads on a clean ring. Theorem 3.2 proves the frequency bound. The model assumes a compatible torus.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 3.2",
+          "url": "preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=5"
+        }
+      ],
+      "finding_and_significance": "At maximum storage rate, a code can attain the minimum number of reads at every square erasure exactly when the side divides the ring width. For side two and width one, at most 4/9 of starts cost five reads."
     },
     {
       "paper_id": "008",
@@ -549,6 +1006,61 @@
       "finding_and_significance": "Tutte’s conjecture holds for bridgeless graphs admitting a flow modulo three with at most two zero edges. This narrows the search for counterexamples to graphs where every such flow has at least three zeros."
     },
     {
+      "paper_id": "018",
+      "problem": "Coven–Meyerowitz tiling conjecture",
+      "rank": 404,
+      "relevance": "Related method",
+      "contribution": "Theorem 1.1 classifies the low values. §7 compares schedules. Packing disjoint copies leaves the tiling conjecture open.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "§7",
+          "url": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=10"
+        }
+      ],
+      "finding_and_significance": "Moving representatives without changing the residue histogram can alter how densely a pattern packs. Only four optimal covered fractions in this family fall below 4/9."
+    },
+    {
+      "paper_id": "018",
+      "problem": "Lonely Runner conjecture",
+      "rank": 409,
+      "relevance": "Uses a known case",
+      "contribution": "§2 applies a four-speed bound. Theorem 1.1 gives the resulting classification for the stated lift family.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "§2",
+          "url": "preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=3"
+        }
+      ],
+      "finding_and_significance": "A known theorem on four speeds rules out whole families of sparse packings. The argument leaves arbitrary numbers of speeds open."
+    },
+    {
+      "paper_id": "006",
+      "problem": "How much storage do memory banks require?",
+      "rank": null,
+      "relevance": "Exact example",
+      "contribution": "Theorem 1 gives a prediction bound. Proposition 3 proves the two-bank minimum even with adaptive reads. General bank sizes remain open.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Proposition 3",
+          "url": "notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=3"
+        }
+      ],
+      "finding_and_significance": "With two reads, one saved bit suffices to recover every parity of a four-bit record. Requiring one read from each of two equal banks raises the minimum to two saved bits.",
+      "supplement_id": "006A"
+    },
+    {
       "paper_id": "008",
       "problem": "Mansour’s conjecture for DNFs",
       "rank": null,
@@ -591,6 +1103,188 @@
         }
       ],
       "finding_and_significance": "In a two-stage example with a 60% review cap, planning for later disagreement raises the guaranteed share of each path’s maximum probability from 50% to 60%. The full-tree optimum gives a benchmark for teams that can see only a few decisions ahead."
+    },
+    {
+      "paper_id": "013",
+      "problem": "Can two Hat tilings differ only in a bounded region?",
+      "rank": null,
+      "relevance": "Proposed proof",
+      "contribution": "Theorem 1.2 uses the full-space inputs in §3. §9 explains the application to quantum codes and the remaining assumptions.",
+      "references": [
+        {
+          "label": "Theorem 1.2",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "§9",
+          "url": "preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=13"
+        }
+      ],
+      "finding_and_significance": "Under the stated tiling-space hypotheses, two Hat tilings agreeing outside a bounded set coincide. This rules out a source of ambiguity when a patch is erased."
+    },
+    {
+      "paper_id": "014",
+      "problem": "What is the query cost with a fixed number of adaptive rounds?",
+      "rank": null,
+      "relevance": "Exact endpoints",
+      "contribution": "Theorem 1.1 gives the worst-case optima over finite chain rings. §8 asks about intermediate round limits.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "§8",
+          "url": "preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=11"
+        }
+      ],
+      "finding_and_significance": "To recover a hidden submodule in two coordinates modulo 256, ten adaptive queries suffice. Choosing every query in advance costs 384, even if only the size is wanted."
+    },
+    {
+      "paper_id": "019",
+      "problem": "Which singular CAP phases admit a finite local description?",
+      "rank": null,
+      "relevance": "Central phase",
+      "contribution": "Theorem 1.1 gives the central classification. §8 specifies the digit convention and asks about other phases.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "§8",
+          "url": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=10"
+        }
+      ],
+      "finding_and_significance": "At the central phase of the CAP tiling, twelve configurations admit just 24 ordered limits under golden-ratio scaling. Each configuration has two possible partners."
+    }
+  ],
+  "supplements": [
+    {
+      "id": "003A",
+      "title": "Early disclosure of parity requests in a bounded-storage wallet",
+      "date": "2026-12-15",
+      "pdf": "notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf",
+      "directory": "notes/Early-disclosure-of-parity-requests-December-15-2026/README.md",
+      "summary": "A relay that knows the sum of two request masks can save one parity and recover the sum of the two outputs. Each request mask can still look uniform on its own.",
+      "aliases": [
+        "bounded-storage model",
+        "BSM",
+        "wallet privacy",
+        "parity masks",
+        "side information",
+        "information-theoretic cryptography"
+      ],
+      "references": [
+        {
+          "label": "Proposition 2.1",
+          "url": "notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 3.1",
+          "url": "notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Corollary 4.1",
+          "url": "notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=4"
+        },
+        {
+          "label": "§5",
+          "url": "notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=5"
+        }
+      ],
+      "scope": "The source is uniform and independent of the masks and early hint. This classical model gives no assessment of a deployed wallet.",
+      "parent_id": "003"
+    },
+    {
+      "id": "004A",
+      "title": "Witnesses in binary archives with signed edits",
+      "date": "2026-12-15",
+      "pdf": "notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf",
+      "directory": "notes/Witnesses-in-binary-archives-December-15-2026/README.md",
+      "summary": "A client can retrieve a match by its rank without listing earlier matches. Deciding insertions first and then retiring one vertex at a time adds at most two to the auxiliary width.",
+      "aliases": [
+        "witness unranking",
+        "signed edits",
+        "binary archives",
+        "trellis width"
+      ],
+      "references": [
+        {
+          "label": "Proposition 1.1",
+          "url": "notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Theorem 2.1",
+          "url": "notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Corollary 3.1",
+          "url": "notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=3"
+        }
+      ],
+      "scope": "The algorithm needs a supplied signed decomposition and order, or the specific path promise in 004. Its cost is exponential in the supplied width.",
+      "parent_id": "004"
+    },
+    {
+      "id": "005A",
+      "title": "Exact division and local layouts in tensor trees",
+      "date": "2026-12-15",
+      "pdf": "notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf",
+      "directory": "notes/Exact-division-and-local-layouts-December-15-2026/README.md",
+      "summary": "A deterministic test finds a discrepancy even when the number of different whole trees grows. It suffices to bound the number of local layouts within each shared cluster.",
+      "aliases": [
+        "tensor networks",
+        "local layouts",
+        "polynomial identity testing",
+        "exact division"
+      ],
+      "references": [
+        {
+          "label": "Theorem 2.1",
+          "url": "notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 3.1",
+          "url": "notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "§4",
+          "url": "notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=4"
+        }
+      ],
+      "scope": "The input supplies explicit tensor programs and common clusters over integers modulo a power of two. Arbitrary arithmetic circuits remain outside the result.",
+      "parent_id": "005"
+    },
+    {
+      "id": "006A",
+      "title": "Prediction with restricted reads",
+      "date": "2026-12-15",
+      "pdf": "notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf",
+      "directory": "notes/Prediction-with-restricted-reads-December-15-2026/README.md",
+      "summary": "With two reads, one saved bit suffices to recover every parity of a four-bit record. Requiring one read from each of two equal banks raises the minimum to two saved bits.",
+      "aliases": [
+        "banked memory",
+        "parity prediction",
+        "restricted reads",
+        "syndrome covering"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Proposition 2",
+          "url": "notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Proposition 3",
+          "url": "notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=3"
+        }
+      ],
+      "scope": "The separation allows adaptive reads and nonlinear summaries. The optimum for general bank sizes remains open.",
+      "parent_id": "006"
     }
   ]
 }

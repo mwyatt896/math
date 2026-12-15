@@ -1,0 +1,365 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Recovering submodules from linear image sizes},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Recovering submodules from linear image sizes}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ad}{Q_{\rm ad}}
+\newcommand{\fix}{Q_{\rm fix}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\laa}{\Lambda}
+\newcommand{\sref}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{1.3em}
+\widowpenalty=10000 \clubpenalty=10000
+\linespread{1.075}\raggedbottom
+\setcounter{tocdepth}{1}
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}MATHEMATICS\enspace / \enspace 014}
+  \fancyhead[R]{\small\itshape\color{muted}Finite rings and oracle complexity}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\renewcommand{\abstractname}{\color{teal}Abstract}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries Recovering submodules from linear image sizes\par}
+\vspace{5pt}
+{\large Adaptive and fixed queries over finite chain rings\par}
+\vspace{12pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Independent research preprint\par}
+\end{center}
+\begin{abstract}
+An aggregate reporting service may disclose the number of distinct values of a linear combination while withholding all individual records. What joint constraints can these counts reveal? Let $D\le R^h$ be an unknown submodule over a finite commutative chain ring of length $m$ with residue field of order $q$. A query specifies a row $x$ and returns $|xD|$. Write $P(h)=(q^h-1)/(q-1)$ and $b=q^{h-1}$. We show that the exact deterministic worst-case number of queries to recover $D$ is
+\[
+  P(h)+(m-1)(b-1)\quad\text{adaptively},\qquad
+  P(h)b^{m-1}\quad\text{in advance}.
+\]
+The same bounds hold for computing only $|D|$, without any rank or freeness assumption. The adaptive algorithm reuses each successful row at the next precision. The lower bound reduces recovery of the size to learning the stopping depth of a hidden path. At length two, if all residue relations lie in a prescribed subspace, an affine blocking argument gives the exact cost in every dimension. We also treat bounded $p$-adic lattice norms.
+\end{abstract}
+\tableofcontents
+
+\newpage
+\section{Introduction and main theorem}\label{intro}
+A service reports exact distinct counts for arithmetic expressions in a table. Suppose the table contains precisely the allowed pairs of two eight-bit counters. For the rule $y=3x$ modulo $256$, each counter separately assumes all $256$ values. The rule $y=5x$ gives the same individual counts. Yet $y-3x$ has one possible value on the first table and $128$ on the second. One count can distinguish two relations when the coefficients of the measurement are known.
+
+We study this disclosure problem for a table whose support is a submodule. The oracle returns the number of \emph{distinct} outputs over the entire support. A sampled output, an approximate count or a count on an incomplete log need separate models. We count calls to the oracle, allowing free computation and comparisons. A fixed list can be issued in one batch. An adaptive procedure can use earlier answers to select new rows.
+
+\paragraph{Model.}
+Let $R$ be a finite commutative chain ring with identity, maximal ideal $(\pi)$, and length $m\ge1$. Thus $\pi^m=0\ne\pi^{m-1}$, with $\pi=0$ in a field. The residue field $k=R/(\pi)$ has order $q$. Let $D$ be an unknown submodule of the column module $R^h$, $h\ge1$. Each query chooses a row $x$ in the row module $M=R^{1\times h}$ and receives the cardinality of $xD=\{xy:y\in D\}$. Write
+\[
+  P(j)=\frac{q^j-1}{q-1}\quad(j\ge0),\qquad b=q^{h-1}.
+\]
+
+\begin{theorem}[Exact query counts]\label{main}
+Suppose the first $d$ coordinates jointly project $D$ onto $R^d$ and each of the next $e$ coordinates separately projects $D$ onto $R$, where $d,e\ge0$ and $d+e\le h$. Put $A=P(h)-P(d)-e$. If $A>0$, the optimal deterministic worst-case query counts for exact reconstruction of $D$ are
+\begin{equation}\label{counts}
+\boxed{\ad=A+(m-1)(b-1),\qquad \fix=A b^{m-1}.}
+\end{equation}
+Both optima are unchanged for the task of determining $|D|$ alone. If $A=0$, the promises force $D=R^h$ and neither task needs any query.
+\end{theorem}
+
+Taking $d=e=0$ removes all promises. In dimension two over $\ZZ/256\ZZ$, the unrestricted counts are $10$ and $384$. If both individual ranges are full, they fall to $8$ and $128$. For fixed $q$ and $h>1$, adaptivity replaces exponential growth in the precision $m$ by linear growth.
+
+\paragraph{Prior work.}
+Duan and Wu~\cite{DW} give a one-level projective count for a longest vector problem and show that unrestricted orthogonalization has no dimension-only bound. Fromonot, Haiech and Vaccon~\cite{FHV} use residue descent to recover a norm through an orthogonal basis and its values. Here we fix the precision and optimize the exact cost, even when only the size is requested. We compare the two scans in \sref{norms}.
+
+\newpage
+\section{Relations, precision and fixed queries}\label{fixed}
+The ideals of $R$ are $\pi^jR$ for $0\le j\le m$. Indeed every nonzero element is a power of $\pi$ times a unit, and picking the least such exponent in a nonzero ideal gives a generator. Each factor $\pi^jR/\pi^{j+1}R$ for $j<m$ is one-dimensional over $k$. Thus $|\pi^jR|=q^{m-j}$. In particular the count determines
+\begin{equation}\label{depth}
+\delta(x)=m-\log_q|xD|=\max\{s\le m:xD\subseteq\pi^sR\}.
+\end{equation}
+The relation module $K=D^\perp$ is $\{x:\delta(x)=m\}$.
+
+\begin{lemma}[Duality and reduction]\label{dual}
+We have $K^\perp=D$, $|D||K|=q^{mh}$ and
+\begin{equation}\label{ann}
+ \delta(x)\ge s\quad\Longleftrightarrow\quad \pi^{m-s}x\in K,\qquad 0\le s\le m.
+\end{equation}
+A coordinate projection is onto if and only if its reduction modulo $\pi$ is onto.
+\end{lemma}
+\begin{proof}
+For the special case of finite-ring duality \cite{W} needed here, diagonalize a generator matrix of $D$. Bring an entry of smallest exponent to the top left, multiply by a unit to obtain a power of $\pi$, and clear its row and column by subtraction, since it divides all entries. Repeat on the remaining submatrix. Ambient basis changes act by the inverse on the paired rows. Each diagonal ideal $\pi^aR$, including a zero factor with $a=m$, has annihilator $\pi^{m-a}R$. This proves the duality assertions and gives \eqref{ann}. The same diagonalization on a projected module shows that it is full exactly when all diagonal exponents are zero, also the criterion after reduction.
+\end{proof}
+
+\paragraph{Primitive directions.}
+Every nonzero row has the form $\pi^j x$ with $x$ primitive, meaning that some entry is a unit. Since $\delta(\pi^j x)=\min(m,j+\delta(x))$, querying primitive rows suffices even for adaptive strategies. Unit multiples give identical answers. At precision $s$, the primitive rows modulo $\pi^s$, taken up to unit scaling, are the points of the corresponding projective Hjelmslev space \cite{H}. Reducing them by one digit defines the edges of a rooted tree. Its first level consists of the $P(h)$ lines in $k^h$. Normalizing the first unit entry to one leaves $h-1$ free digits at each lift, hence $b$ children for every nonterminal direction.
+
+\paragraph{The fixed upper bound.}
+The rows modulo $\pi$ with $\delta(x)\ge1$ form the relation space of $D$ modulo $\pi$. By Lemma~\ref{dual}, the promises exclude precisely the lines supported on the first $d$ coordinates and the next $e$ axes as possible nonzero relations. There are $P(d)+e$ such lines. Every primitive row above them has depth zero. If $A=0$ the reduction is full. Otherwise, query one representative of every remaining leaf. The $A b^{m-1}$ answers determine every depth, hence $K$ and $D$.
+
+\newpage
+\section{Lower bounds from hidden stopping depths}\label{lower}
+Take the subtree above the $A>0$ allowed first lines, including the root. For a direction at depth $t\ge1$, choose any primitive full lift $v$ and put
+\[
+ K(v,t)=\pi^{m-t}Rv,\qquad D(v,t)=K(v,t)^\perp.
+\]
+Changing the lift or multiplying by a unit leaves $K(v,t)$ unchanged. Use $K=0$ at the root, of depth zero. A unit coordinate of $v$ gives $|K(v,t)|=q^t$, so the desired cardinality $|D(v,t)|=q^{mh-t}$ determines the hidden depth $t$.
+
+\begin{lemma}\label{lcp}
+For the target $D(v,t)$, a primitive row $x$ returns the length of the common prefix of its path and the path to the hidden vertex, when expressed as $\delta(x)$.
+\end{lemma}
+\begin{proof}
+By \eqref{ann}, the depth is at least $s\ge1$ exactly if $\pi^{m-s}x=\pi^{m-t}cv$ for some $c\in R$. The least exponent among the left coordinates is $m-s$. On the right, primitivity of $v$ forces $s\le t$ and $c=\pi^{t-s}u$ for a unit $u$. Cancelling $\pi^{m-s}$ modulo its annihilator gives $x\equiv uv\pmod{\pi^s}$. Conversely this congruence for $s\le t$ implies the equation. At the root all answers have depth zero.
+\end{proof}
+
+In particular the only residue line of relations at a nonroot target is its first line, so every constructed target obeys the promises. A leaf and its parent give different target sizes and agree on all primitive queries except at that leaf. A fixed list must therefore contain every allowed leaf, proving the fixed lower bound even for the size task.
+
+\begin{lemma}[Hidden depth]\label{decision}
+Suppose a root has $a\ge1$ children, all other internal vertices have $b\ge2$ children, and the leaves have depth $1+n$. A hidden vertex can lie anywhere in this tree. Using common-prefix answers, determining only its depth requires at least $a+n(b-1)$ queries in the deterministic worst case.
+\end{lemma}
+\begin{proof}
+Maintain a possible center and $c\ge1$ complete child subtrees of height $j$. We claim a remaining cost of at least $c+j(b-1)$. The algorithm must ask another question since the center and its children have different depths. A query gives the center's answer throughout all but at most one of these subtrees.
+
+If $c\ge2$, answer at the center and retain $c-1$ child subtrees. If $c=1$ and $j>0$, first move the center into the sole child. All $b$ of its child subtrees are available. Answer at the new center and retain $b-1$ of them at height $j-1$. In either case the claimed cost decreases by exactly one. The case $c=1$, $j=0$ needs one test. Starting with $(c,j)=(a,n)$ proves the claim.
+\end{proof}
+
+Taking $a=A$ and $n=m-1$ proves the adaptive lower bound for $h\ge2$. For $h=1$ and $A>0$, distinguishing the zero module from $R$ requires one query.
+
+\newpage
+\section{Adaptive recovery by lifting successful rows}\label{algorithm}
+We reconstruct the relations using successively finer tests. For $0\le s\le m$ let $\Lambda_s=\{x:\delta(x)\ge s\}$. Then $\Lambda_0=M$, $\Lambda_m=K$, and $\pi\Lambda_{s-1}\subseteq\Lambda_s$. For $1\le s\le m$ define
+\[
+ V_s=\Lambda_{s-1}/\pi\Lambda_{s-1},\qquad
+ U_s=\Lambda_s/\pi\Lambda_{s-1}\subseteq V_s,\qquad r_s=\dim_k U_s.
+\]
+Set $r_0=h$. Since $\Lambda_{s-1}$ contains $\pi^{s-1}M$, every diagonal ideal in its decomposition is nonzero. Each contributes one residue dimension, so $\dim_k V_s=h$ throughout. Membership in $U_s$ is tested by $\delta(x)\ge s$ on any representative in $\Lambda_{s-1}$.
+
+\begin{lemma}[Passing a basis forward]\label{next}
+Let $G$ be representatives in $\Lambda_s$ for a basis of $U_s$ and $N$ representatives for a complementary basis in $V_s$. Then $G\cup\pi N$ generates $\Lambda_s$. If $s<m$, their classes form a basis of $V_{s+1}$, and $\Span_k(\pi N)$ in this space meets $U_{s+1}$ only in zero.
+\end{lemma}
+\begin{proof}
+Residue basis representatives generate a module, by repeatedly subtracting combinations that leave a remainder in the next power of $\pi$ until $\pi^m=0$. Thus $G\cup N$ generates $\Lambda_{s-1}$. Since $\Lambda_s$ is generated by $G$ and $\pi\Lambda_{s-1}$, the first claim follows. For $s<m$ we have $h$ generators in a residue space of dimension $h$. Finally, if $n$ is a combination of $N$ and $\pi n\in\Lambda_{s+1}$, then $\delta(n)\ge s$ by the scaling rule. Independence modulo $U_s$ forces all its coefficients to vanish in $k$.
+\end{proof}
+
+\paragraph{The scan.}
+Start at $s=1$ with an empty list $N$ and the $h$ coordinate rows in order as active representatives. At subsequent levels take $\pi N$ from the preceding level as the initial list $N$ and use the preceding successful rows as the active list. Start each level with an empty list $G$.
+
+For each active row $v$, put $j=|N|$. Choose fixed digit lifts with $\widetilde 0=0$ and inspect the candidates below beginning with $c=0$.
+\[
+   x=v+\sum_{i=1}^j\widetilde{c_i}N_i,\qquad c\in k^j .
+\]
+Use the promises for known first-level failures. At each later level the exact depth of $v$ is already on record, so the first candidate is free. Otherwise query the row as needed. At the first success append the actual $x$ and its depth to $G$ and advance to the next row. If all candidates fail, append $v$ to $N$.
+
+\paragraph{Invariant.}
+In $V_s$ the processed space is the direct sum of the spans of $G$ and $N$, with intersection with $U_s$ exactly $\Span_k G$. This holds initially by Lemma~\ref{next}. Any new relation can be scaled to have coefficient one on $v$. Subtracting its $G$ part leaves a tested candidate. Two successes would differ by a nonzero vector in $\Span_k N\cap U_s$. Thus a success extends $G$ by one basis vector and total failure extends the complement. At level $m$ return the common kernel of $G\cup\pi N$ by Lemmas~\ref{dual} and~\ref{next}.
+
+\newpage
+\section{Amortized cost and an eight-bit example}\label{cost}
+At level $s$ put $r=r_{s-1}$ and $t=r_s$. The initial complement has dimension $h-r$, and the final one has dimension $h-t$. Each failure increases this dimension by one. A step at dimension $j$ considers at most $q^j$ candidates. Hence the total raw number of candidates is bounded by
+\[
+ P(h-t)-P(h-r)+tq^{h-t},
+\]
+where the first two terms pay for failures and the last pays for successes. At each $s\ge2$ we save one test on each of the $r$ active rows by retaining its exact earlier depth. At level one the first $d$ coordinate steps are forced failures, saving $P(d)$ tests, and each of the next $e$ steps saves its first test.
+
+Summing and setting $u=r_m$ gives the following bound on the number paid:
+\begin{equation}\label{sum}
+ P(h-u)+u q^{h-u} -P(d)-e
+   +\sum_{s=1}^{m-1} r_s\big(q^{h-r_s}-1\big).
+\end{equation}
+The first two terms total at most $P(h)$ because the last $u$ terms of $P(h)$ are each at least $q^{h-u}$. For $1\le r\le h$, we have $r\le2^{r-1}\le q^{r-1}$ and hence
+\[
+   r(q^{h-r}-1)\le q^{h-1}-r\le b-1 .
+\]
+The bound $b-1$ holds also for $r=0$. Substitution into \eqref{sum} proves the adaptive upper bound and completes Theorem~\ref{main}. The bound applies to the whole run. An individual level at which many relations disappear can cost more than $b-1$.
+
+\paragraph{An example.}
+Over $R=\ZZ/256\ZZ$ promise both individual projections are full. The hidden module is generated by $(1,173)$ and $(0,128)$, so $y\equiv173x\bmod128$. On a query $(a,1)$ the image ideal is generated by $a+173$ and $128$. The following are all paid queries of the scan.
+
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}@{}rcrrr@{}}
+\toprule
+Level & Row & Image size & $\log_2|xD|$ & Depth $\delta$\\
+\midrule
+1 & $(1,1)$ & 128 & 7 & 1\\
+2 & $(3,1)$ & 16 & 4 & 4\\
+5 & $(19,1)$ & 4 & 2 & 6\\
+7 & $(83,1)$ & 2 & 1 & 7\\
+8 & $(211,1)$ & 2 & 1 & 7\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The answer at level two also settles levels three and four. At level eight both the retained $(83,1)$ and its alternative fail. The nonzero output generator of $K$ is $(166,2)$, giving $166x+2y=0\bmod256$, or $y\equiv45x\bmod128$, exactly the hidden rule. This run takes five queries against the worst-case guarantee of eight.
+
+\newpage
+\section{When the geometry of the promises changes}\label{promise}
+In Theorem~\ref{main} we exclude a collection of first lines for which the ordered scan has known failures. Suppose instead we specify a subspace containing all first relations. The dimension of the unknown relation space now governs two competing costs. We have to locate the space and then distinguish the lifts of its lines.
+
+\begin{theorem}[A subspace of allowed residue relations]\label{subspace}
+Let $m=2$. Suppose $U_1\subseteq W$ for a given subspace $W\le k^h$ of dimension $t$, where $0\le t\le h$. Equivalently, every primitive row reducing outside $W$ has full image. For recovery of $D$ or of $|D|$ alone, the exact deterministic worst-case counts are
+\begin{align}
+ \ad &= \max_{0\le r\le t}\left\{
+    \big(1+r(q-1)\big)P(t-r)+P(r)q^{h-r}\right\},\label{rankmax}\\
+ \fix &=P(t)q^{h-1}.\notag
+\end{align}
+\end{theorem}
+
+\paragraph{Lifts above a known relation space.}
+Multiplication by $\pi$ identifies $k^h$ with $\pi M$ via $z\mapsto\pi\widetilde z$, independently of lifts. Write $\pi U$ for the image of $U=U_1$ under this identification. Equation~\eqref{ann} gives $K\cap\pi M=\pi U$. Put $r=\dim U$. For a line of $U$, choose a nonzero vector on it and a lift $v$. Membership of $v+\pi\widetilde z$ in $K$ depends only on $z+U$ in $k^h/U$. A query tests membership by the answer $\delta=2$. Unit scaling handles every nonzero residue vector on this line. Thus the $P(r)q^{h-r}$ tests across all lines, together with $\pi U$, determine $K$.
+
+\paragraph{Upper bound.}
+Use the scan of \sref{algorithm} over $k$, on a basis of $W$, to find $U$. Query a primitive lift for each candidate residue, using $\delta\ge1$ as the membership test. When a new complementary vector is added at current complement dimension $j$, the scan has used $q^j$ negative tests. These cost $P(t-r)$ in total. Each of the $r$ successful steps encounters at most $q^{t-r}-1$ negatives. The $r$ positive tests concern independent residues, so each already pays for one of the lift classes above. Adding the lift cost gives
+\[
+ P(t-r)+r(q^{t-r}-1)+P(r)q^{h-r},
+\]
+as claimed. The fixed-list bound follows in both directions from the leaf tests and leaf-parent witnesses of Sections~\ref{fixed}--\ref{lower}, restricting first lines to $W$.
+
+\newpage
+\subsection*{Why finding the size still costs as much}
+The following affine blocking bound is due independently to Jamison and to Brouwer and Schrijver~\cite{BS}. We recall the polynomial argument to show where the factor $1+r(q-1)$ comes from.
+
+\begin{lemma}\label{block}
+A subset $B\subseteq k^r$ meeting every affine hyperplane, $r\ge1$, has at least $1+r(q-1)$ points.
+\end{lemma}
+\begin{proof}
+Translate $B$ so that $0\in B$. The polynomial $\prod_{x\in B}(1-x\cdot Y)$ equals one at zero and vanishes at every other $Y$, since $B$ meets $x\cdot Y=1$. Reduce by $Y_i^q=Y_i$ in each variable. The reduced representative of this function is $\prod_i(1-Y_i^{q-1})$, uniquely by successive univariate interpolation. Reduction never increases degree. The original product has degree at most $|B|-1$, giving the claim.
+\end{proof}
+
+\begin{proof}[Lower bound for Theorem~\ref{subspace}]
+When $r=0$, the baseline $K=0$ must be distinguished from $\pi L$ for every line $L\le W$. Each primitive test can cover just one such line. This costs $P(t)$.
+
+Fix $1\le r\le t$. Maintain as possibilities all $r$-spaces $U\le W$, with baseline annihilator $K_U=\pi U$. On a primitive query answer $\delta=0$ if any remaining space avoids its residue and discard the spaces containing it. Otherwise answer $\delta=1$. Thus each positive residue lies in \emph{every} space surviving at that time. We may restrict attention to primitive queries by \sref{fixed}.
+
+At termination take any surviving $U$. For each line of $U$ use the lift $v$ above. For every $z+U$ the alternative
+\[
+             K_U+R(v+\pi\widetilde z)
+\]
+is larger by a factor $q$ and has the same intersection with $\pi M$, since a scalar taking the generator into $\pi M$ lies in $\pi R$. It changes the required size. It differs from the baseline on precisely one class of primitive tests, obtained by normalizing the residue to the chosen vector on the line. Normalizations differ by a factor in $1+\pi R$, hence by an additive term in $\pi U$ on the row. Thus at least $P(r)q^{h-r}$ positive tests are necessary. Their residues span $U$, forcing it to be the sole survivor.
+
+Consequently the negative residues in $W$ meet every other $r$-space in $W$. For a line of $W/U$ choose a representative $a\in W\setminus U$. Normalize negatives over this line to $a+u$ with $u\in U$. For every hyperplane $H\le U$ and $c\in U$, the $r$-space $H+k(a+c)$ must have been hit. The normalized $u$'s therefore meet each affine hyperplane $c+H$. Lemma~\ref{block} charges $1+r(q-1)$ negatives to each of the $P(t-r)$ disjoint quotient directions. Adding the positives and maximizing over $r$ proves \eqref{rankmax}.
+\end{proof}
+
+\newpage
+\subsection*{Which rank is hardest?}
+\begin{corollary}\label{rank}
+One maximizing rank in \eqref{rankmax} is $r_*=\min\{t,1+P(h-t)\}$.
+\end{corollary}
+\begin{proof}
+Write $B(r)$ for the expression in braces. For $0\le r<t$,
+\[
+ B(r+1)-B(r)=q^{t-r-1}\big(q^{h-t}-r(q-1)\big)-1 .
+\]
+Since $q^{h-t}=1+(q-1)P(h-t)$, the difference is nonnegative through $r=P(h-t)$ and negative after that. This also accounts for a possible tie at the last step.
+\end{proof}
+
+The number of unused ambient dimensions thus determines when the largest possible rank ceases to be the hardest. For example, in codimension one the maximizing rank is at most two, independently of $q$ and $h$. At $t=h\ge1$, rank one maximizes the expression, giving $P(h)+q^{h-1}-1$ as in Theorem~\ref{main}.
+
+\paragraph{The low-dimensional regime.}
+If $t\le\lceil h/2\rceil$, then $1+P(h-t)\ge1+h-t\ge t$. Substitution at $r=t$ gives the simple formula $\ad=P(t)q^{h-t}$. With $q=2$, $h=4$ and $t=2$, the three allowed lines require twelve adaptive tests. Substituting $A=3$ in \eqref{counts} would predict only ten.
+
+For larger $t$, it can be strictly harder to handle a smaller space of relations. For $q=2$, $h=4$ and $t=3$, each rank in the maximum contributes the following costs.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$ & Negative tests & Lift classes & Total\\
+\midrule
+0 & 7 & 0 & 7\\
+1 & 6 & 8 & 14\\
+2 & 3 & 12 & 15\\
+3 & 0 & 14 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $r=2$ is the most expensive rank. The adaptive optimum is $15$ and the fixed optimum is $56$.
+
+\newpage
+\section{Lattices, entropy and measurement cost}\label{norms}
+\begin{corollary}[A bounded class of lattice norms]\label{padic}
+Let $p$ be prime. An unknown lattice $L$ satisfies
+$p^m\ZZ_p^h\subseteq L\subseteq\ZZ_p^h$.
+Given exact evaluations of
+\[
+ N_L(x)=\max_{v\in L}|xv|_p,\qquad x\in\mathbb Q_p^{1\times h},
+\]
+the deterministic worst-case counts for reconstructing $L$, or just its index in $\ZZ_p^h$, are \eqref{counts} with $q=p$ and $d=e=0$.
+\end{corollary}
+\begin{proof}
+Use $D=L/p^m\ZZ_p^h$ over $\ZZ/p^m\ZZ$. For primitive integral $x$, the ideal $xL$ contains $p^m\ZZ_p$ and lies in $\ZZ_p$, so it is $p^s\ZZ_p$ for some $0\le s\le m$. Thus $N_L(x)=p^{-s}$ and
+\[
+ \log_p|xD|=m+\log_p N_L(x).
+\]
+A primitive row in the finite ring has a primitive integral lift, and the scaling rule covers other rows. Conversely normalize any nonzero $p$-adic row by a known power of $p$ to be primitive, reduce modulo $p^m$, and use the finite answer and homogeneity. A zero row needs no query. Both simulations preserve fixed lists and adaptivity. The inverse image of $D$ is $L$ and the index is $p^{mh}/|D|$.
+\end{proof}
+
+\paragraph{Comparison with residue descent.}
+We can specialize the descent of Fromonot, Haiech and Vaccon~\cite[Algorithm~2 and Proposition~4.4]{FHV} to this precision window. Cache the $h$ starting coordinate norms. Rescale the $j$ previous orthogonal vectors to the current norm $\rho$. Any improving subtraction must have norm $\rho$, so its coefficients are integral with at least one unit. Taking their residues changes the subtraction by norm less than $\rho$, preserving improvement. Each pass thus tests at most $p^j-1$ nonzero digit combinations. The current vector has an untouched coordinate equal to one, since previous vectors are combinations of earlier coordinate choices. Testing $p^m e_i\in L$ at this coordinate $i$ gives a floor of $p^{-m}$, and the starting norm is at most one. Each success reduces the norm by at least a factor $p$. Stop on reaching the floor or after a failed pass, so at most $m$ passes suffice per coordinate. This gives the comparison bound
+\[
+  h+m(P(h)-h).
+\]
+It coincides with our adaptive count when $m=1$ or $h\le2$. For $h\ge3$ its excess over \eqref{counts} is $(m-1)\sum_{j=1}^{h-2}(p^j-1)$. The comparison counts oracle calls and allows exact local arithmetic.
+
+\paragraph{Entropy as an equivalent readout.}
+Let $X$ be uniform on $D$. Fibers of the homomorphism $y\mapsto xy$ on $D$ are cosets of its kernel, so every attainable output has equal probability and
+\[
+ H(xX)=\log_2|xD|=(m-\delta(x))\log_2 q.
+\]
+Exact entropy measurements thus give identical query counts. For the wider context of projection entropy on lattices over valued fields see El Maazouz \cite{EM}. An entropy estimate from sampled records need not distinguish adjacent image sizes.
+
+\paragraph{Operational interpretation.}
+A disclosure audit must first verify that the service accepts arbitrary rows, returns exact distinct counts and uses a fixed support. Compare the elapsed times of one batch of $384$ fixed queries and ten dependent calls.
+
+\newpage
+\linespread{1.01}\selectfont
+\section{Verification and open questions}\label{checks}
+\paragraph{Finite tests.}
+Adjoining generators one at a time yields $529$ modules in eleven ambient spaces. Including the promises gives $1{,}134$ recoveries over $46$ settings, each checked by direct annihilation. Selected unrestricted results follow.
+
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}@{}lrrrr@{}}
+\toprule
+Ring & $h$ & Modules & Adaptive & Fixed\\
+\midrule
+$\FF_2$ & 3 & 16 & 7 & 7\\
+$\ZZ/4\ZZ$ & 3 & 129 & 10 & 28\\
+$\FF_2[T]/(T^2)$ & 3 & 129 & 10 & 28\\
+$\ZZ/16\ZZ$ & 2 & 83 & 6 & 24\\
+$\FF_4[T]/(T^2)$ & 2 & 33 & 8 & 20\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Decision-tree searches independently confirm both adaptive optima in all $46$ settings. The cost is zero when all remaining outputs agree. Otherwise we minimize one plus the largest recursive cost of an answer class over queries that split the targets. We also check the fixed-list witnesses of \sref{lower}.
+
+For Theorem~\ref{subspace}, the script \texttt{code/subspace.py} tests all $57$ admissible annihilators over each of $\ZZ/4\ZZ$ and $\FF_2[T]/(T^2)$ with $(h,t)=(4,2)$. A second program, \texttt{code/promise.py}, checks the scan and its disjoint alternatives at $(3,2),(3,3),(4,3)$, with $27,129,318$ annihilators per ring. It computes every used answer from the corresponding primal module and exhaustively minimizes the number of negative lines separating each nonzero relation space from all others of that dimension.
+
+\paragraph{Scope of formal checks.}
+Lean checks Lemma~\ref{decision} and the numerical bound given the scan accounting assumptions. The ring reductions, the scan itself and Theorem~\ref{subspace} rely on the written proofs.
+
+\paragraph{Questions.}
+Which sets of allowed residue lines admit the count in \eqref{counts}? What is the optimum under a fixed limit on the number of adaptive rounds?
+
+\medskip\noindent{\small\emph{Acknowledgment.} This independent research draft was developed with assistance from ChatGPT and Codex.}
+
+\begingroup
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{BS} A.~E. Brouwer and A. Schrijver. \emph{The blocking number of an affine space}. \href{https://ir.cwi.nl/pub/9858/9858D.pdf}{J. Combin. Theory Ser. A 24, 251--253}, 1978. See also R.~E. Jamison, \emph{Covering finite fields with cosets of subspaces}, ibid. 22, 253--266, 1977.
+\bibitem{DW} Z. Duan and H. Wu. \emph{Norm-query complexity of algorithmic problems in finite-dimensional $p$-adic normed spaces}. \href{https://arxiv.org/abs/2608.22084}{arXiv:2608.22084}, 2026.
+\bibitem{FHV} P. Fromonot, M. Haiech and T. Vaccon. \emph{On the complexity of computing with $p$-adic lattices}. \href{https://arxiv.org/abs/2610.38535}{arXiv:2610.38535}, 2026.
+\bibitem{W} J. A. Wood. \emph{Duality for modules over finite rings and applications to coding theory}. \href{https://doi.org/10.1353/ajm.1999.0024}{Amer. J. Math. 121, 555--575}, 1999.
+\bibitem{H} M. Holzer. \emph{Finite chain rings, finitely generated modules over finite chain rings and projective Hjelmslev geometries}. \href{https://www.math.uzh.ch/d.php/pMa/2035}{Master's thesis, University of Zurich}, 2015.
+\bibitem{EM} Y. El Maazouz. \emph{The Gaussian entropy map in valued fields}. \href{https://doi.org/10.2140/astat.2022.13.1}{Algebraic Statistics 13, 1--18}, 2022.
+\end{thebibliography}
+\endgroup
+\end{document}
+

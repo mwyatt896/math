@@ -1,0 +1,487 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Strict marginal thresholds in bipartite graphs and cubic exact-one systems},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Strict marginal thresholds}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PP}{\mathsf{PP}}
+\newcommand{\PT}{\mathsf{P}}
+\newcommand{\Sol}{\mathrm{Sol}}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathbb F}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.3em}
+\widowpenalty=10000 \clubpenalty=10000
+\linespread{1.075}\raggedbottom
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}MATHEMATICS\enspace / \enspace 017}
+  \fancyhead[R]{\small\itshape\color{muted}Computational complexity}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\renewcommand{\abstractname}{\color{teal}Abstract}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries Strict marginal thresholds in bipartite graphs\\[2pt]and cubic exact-one systems\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Independent research preprint\par}
+\end{center}
+\begin{abstract}
+
+For each fixed rational $\alpha\in(0,1/2)$, deciding whether a given vertex belongs to more than an $\alpha$ fraction of the independent sets of an unweighted bipartite graph is $\PP$-complete under polynomial-time many-one reductions. We encode a strict majority in the difference of two ideal counts and preserve its sign at one vertex. For cubic positive exact-one systems supplied with three solutions partitioning the variables, we obtain the corresponding result for every rational $\alpha\in(0,1)$. On the graph-derived subfamily one can recover the hidden graph, optimize linear objectives and distinguish frequencies below $1\%$ from those above $99\%$ in polynomial time. On the full family, joint feasibility of two selections is $\NP$-complete and the promised frequency test admits a deterministic polynomial-time algorithm if and only if $\PT=\NP$, even with a unique partition. We give a related equivalence for additive estimation and identify what a vanishing-polynomial check requires from a prover.
+\end{abstract}
+
+\begingroup
+\small
+\tableofcontents
+\endgroup
+
+\section{A single marginal and two choices}\label{intro}
+Suppose the vertices of a graph represent jobs and an edge forbids running two jobs together. If feasible batches are sampled uniformly, how often will a given job run? Even if the conflict graph is bipartite and a maximum-weight batch is easy to find, deciding whether this frequency exceeds a service target can be hard.
+
+\begin{theorem}[One marked vertex]\label{bis}
+Fix a rational $0<\alpha<1/2$. Given a finite simple unweighted bipartite graph $G$ and a vertex $u$, deciding whether $\Pr[u\in S]>\alpha$ for $S$ uniform in $\ind(G)$ is $\PP$-complete under polynomial-time many-one reductions. Here $\ind(G)$ contains all independent sets, including the empty set.
+\end{theorem}
+Deleting $u$ injects sets containing it into sets omitting it, so the strict test always fails for $\alpha\ge1/2$. Section~\ref{graph} proves the theorem by making a strict majority survive the contribution of all smaller independent sets to the marked probability.
+
+\paragraph{Exact coverage.}
+Suppose instead that each job covers three shifts, each shift has three eligible jobs, and each shift must be covered once. A scheduler already has three feasible rosters that together use every job exactly once. Any one request to include or exclude a job can be met. Can two jobs be included together? Do these three certificates help in computing frequencies under uniform sampling?
+
+\paragraph{Model.}
+Write $R(x,y,z)$ for $x+y+z=1$ on three distinct Boolean variables. A positive exact-one system $F$ is a list of these rows with no negated entries. Every variable occurs. Connectivity refers to the incidence graph between variables and rows. A system is \emph{cubic} if every variable occurs three times. A \emph{cover} is an ordered triple of supplied solutions whose supports partition the variables. Each row contains one member of each support. We call such an input a covered system. For a designated coordinate $i$ let
+\[
+ C_b=\#\{x\in\Sol(F):x_i=b\},\qquad p_i=\frac{C_1}{C_0+C_1}.
+\]
+Both counts are positive in a covered system. Every cubic system on $N$ variables has $N$ rows by counting incidences. Summing the rows shows that every solution has exactly $N/3$ ones. Thus $1/3$ is the average of the marginals over all coordinates.
+
+\paragraph{An example with twelve variables.}
+With subscripts modulo four, impose
+\[
+ R(z_{j+t},u_j,v_j),\qquad j=0,1,2,3,\quad t=0,1,2 .
+\]
+The assignments selecting all $z$'s, all $u$'s, or all $v$'s give a cover. Overlapping rows force all the $z$'s equal. When they equal one the solution is unique. Otherwise each pair $(u_j,v_j)$ has two choices. Thus $p_{z_0}=1/17$ and $p_{u_1}=8/17$. Although $z_0$ and $u_1$ never occur in a common row, they cannot both equal one.
+
+\begin{theorem}[Joint feasibility and marginal thresholds]\label{main}
+For connected covered cubic systems, the following hold under polynomial-time many-one reductions.
+\begin{enumerate}
+\item Deciding whether two distinct specified coordinates can both be one is $\NP$-complete, even when they share no row.
+\item For each fixed rational $\alpha\in(0,1)$, deciding $p_i>\alpha$ is $\PP$-complete.
+\item Part 2 holds on an explicitly represented subfamily on which every rational linear objective on the variables can be optimized in polynomial time.
+\end{enumerate}
+\end{theorem}
+The representation in part 3 includes a bipartite graph and a checkable record of the construction in Section~\ref{easy}. Under the promise that the rows arose from this construction, Corollary~\ref{recover} also recovers the graph without the record. On this family joint feasibility is easy by optimizing $x_i+x_j$. The $\NP$-hardness in part 1 concerns the larger family. We reject malformed instances, including invalid covers, in polynomial time. All hardness constructions have distinct rows.
+
+\begin{theorem}[Coarse estimation]\label{coarse}
+There is a deterministic polynomial-time algorithm returning a rational $\widehat p_i$ with
+\[
+ |\widehat p_i-p_i|\le \tfrac12-2^{-N/13}
+\]
+for every covered cubic system on $N\ge39$ variables if and only if $\PT=\NP$. Requiring the guarantee only on connected inputs gives the same equivalence.
+\end{theorem}
+
+Theorem~\ref{coarse} concerns a guarantee uniform in the input size. Returning $1/2$ already achieves error at most $1/2-1/(2^{N/3}+1)$, and we give matching examples. Section~\ref{approx} also replaces $13$ by any fixed rational greater than $12$ with a corresponding size cutoff.
+
+\paragraph{Related work.}
+Provan and Ball \cite{PB} establish counting hardness for bipartite vertex covers and poset antichains. Dyer, Goldberg, Greenhill and Jerrum \cite[Theorem~3 and Lemmas~14--15]{DGGJ} use independent copies of vertices and approximation-preserving reductions between counting all and counting maximum independent sets in bipartite graphs. We use the binary construction of posets with prescribed ideal counts described by Ragnarsson and Tenner \cite[Proposition~3.3]{RT}. To obtain Theorem~\ref{bis}, we combine the signed interpolation coefficients inside one graph and bound the error in the comparison for one particular copy of a vertex. This permits an exponentially small gap in probability.
+
+Moore and Robson \cite{MR} prove satisfiability hardness for planar cubic monotone one-in-three instances. Bosboom et al.\ \cite[Lemma~2.1]{Bos} give counting hardness for positive one-in-three satisfiability. Jackson \cite[Theorem~6.2]{Jackson} and Ham and Jackson \cite{HJ} study promises separating unsatisfiable instances from ones where many partial assignments extend. Here both yes and no instances come with a cover. The pair problem asks about a single named assignment, and we impose no planarity condition.
+
+\section{Supplying three solutions with a known count shift}\label{construction}
+Let $F$ be a connected positive exact-one system with $m\ge1$ rows. We construct a connected covered cubic system $L(F)$ on $36m$ variables. A physical variable of $L(F)$ represents a specified slot of an original variable.
+
+\begin{lemma}[Three slots]\label{phase}
+Give each variable $x$ three slots $x_0,x_1,x_2$. Replace each row $R(x,y,z)$ by the six rows $R(x_i,y_j,z_k)$ for $(i,j,k)$ a permutation of $(0,1,2)$. The new solutions are precisely the following disjoint families.
+\begin{enumerate}
+\item Each old solution gives the \emph{flat} assignment $x_0=x_1=x_2=x$ for all $x$.
+\item For each $i$ there is one \emph{phase} in which slot $i$ is one and the other two are zero at every variable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Exchange the two subscripts $i,j$ in two positions of a row and subtract. This gives $x_i-x_j=y_i-y_j$ for any two variables in that row and any two distinct slots. Connectivity makes each slot difference independent of the variable. If every difference is zero, the original rows hold on the common values. Otherwise some ordered difference is one, fixing those two slots globally to one and zero. For each variable a permutation places it in the remaining slot while a different variable contributes the known one. Thus the remaining slot is zero throughout. The displayed assignments all work and no phase is flat.
+\end{proof}
+
+\begin{lemma}[Degree repair]\label{cubic}
+The six-row expansion of Lemma~\ref{phase} admits a connected cubic realization by copying slots, with a unique extension of every solution and a projection recovering it.
+\end{lemma}
+\begin{proof}
+For each expanded row give each role $A,B,C$ three fresh local copies numbered $0,1,2$. Use $ijk$ for the row $R(A_i,B_j,C_k)$. Insert the six rows
+\[
+ 022,\quad 111,\quad 120,\quad 202,\quad 212,\quad 221 .
+\]
+Rows four and five give $B_0=B_1$. Subtracting rows two and three, and rows five and six, gives
+\[
+ C_1-C_0=B_2-B_1=C_2-C_1 .
+\]
+Three Boolean terms in arithmetic progression are constant. Hence the $C$ copies agree, so do the $B$ copies, and all $A$ copies then agree. The common values satisfy the expanded row, and conversely they determine all nine copies.
+
+For each role, the local copies have respective degrees $1,2,3$. Order the occurrences of each slot cyclically. Identify copy 0 of each occurrence with copy 1 of its successor. Every such pair has total degree three and each copy 2 already has degree three. Equality within a role propagates around the cycle. Every slot has at least two occurrences after the six-row expansion, so different local copies in a block remain distinct. Each row except $111$ includes a copy 2 private to its block. The three copy-1 representatives in $111$ are unique to its block among rows of that code. Hence all rows are distinct.
+
+Each local block connects its nine bits, and the six permutations connect the three groups of slots of an original row. The cyclic identifications therefore preserve connectivity. There are $6\cdot 6m$ final rows and equally many variables.
+\end{proof}
+
+The three phases give the supplied cover of $L(F)$. For a physical copy of any slot of $i$, the branch counts become
+\begin{equation}\label{shift}
+ (C'_0,C'_1)=(C_0+2,C_1+1),\qquad
+ b C'_1-a(C'_0+C'_1)= b C_1-a(C_0+C_1)+(b-3a).
+\end{equation}
+In particular the margin $2C_1-C_0$ survives unchanged. The three extra solutions contribute the correction $b-3a$ at a general threshold $a/b$.
+
+
+\section{Two prescribed selections and the one-third test}\label{direct}
+We use circuit satisfiability and strict circuit majority. The latter asks whether a Boolean circuit on $n\ge1$ inputs accepts $Y>2^{n-1}$ strings. Recall that $\PP$ uses a polynomial-time random-bit computation accepting with probability strictly above one half on members and at most one half on nonmembers \cite{Gill}. Compiling a polynomial-time verification procedure with its instance fixed into a circuit on witness bits gives the first complete problem. Doing the same on the random bits of a $\PP$ computation gives the second. An unused input bit may be added to ensure $n\ge1$.
+
+\begin{lemma}[Circuit encoding]\label{circuit}
+In polynomial time one can encode a circuit in a connected positive exact-one system with precisely one solution for each accepting input. It has variables $T,F_0$ forced to one and zero, respectively, in every solution.
+\end{lemma}
+\begin{proof}
+Use $T,F_0,g,h$ as distinct variable names. The rows
+\[
+ R(T,F_0,g),\quad R(T,g,h),\quad R(T,h,F_0)
+\]
+give $F_0=g=h$ and $T+2F_0=1$. Introduce a pair $x,\bar x$ with $R(x,\bar x,F_0)$ for each input and each AND output. Negation exchanges the pair and the constants use $T,F_0$. All symbols in a row are positive variables. For $z=x\wedge y$, take fresh $p,q,r$ and use
+\[
+ R(\bar x,z,p),\qquad R(\bar y,z,q),\qquad R(p,q,r).
+\]
+The first two rows give $p=x-z$ and $q=y-z$. The last requires $p+q\le1$. Thus $z$ equals the conjunction and all auxiliaries are unique. This also works for repeated inputs, since they occur in different rows. Copy the final signal into a fresh AND output $o$ using $o=x\wedge x$ and enforce $R(o,F_0,g)$. Every input pair, including an unused one, is connected to $F_0$, and every auxiliary is connected to an output or a pin.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{main}, part 1.}
+Apply $L$ to the system from Lemma~\ref{circuit} and prescribe a copy of slot 0 and a copy of slot 1 of $T$. They share no row, since every row projects to three distinct original variables. No phase sets both to one and every flat assignment does. This reduces circuit satisfiability. A solution certifies a yes answer in $\NP$. \hfill$\square$
+
+\paragraph{Membership for every threshold.}
+For $\alpha=a/b$, $0<a<b$, take a power of two $M\ge b$. Sample a uniform assignment and one of $2M$ equally likely codes. Accept on $M$ codes for a nonsolution, $M+b-a$ codes for a solution with $x_i=1$, and $M-a$ codes for a solution with $x_i=0$. The excess number of accepting paths over half is $bC_1-a(C_0+C_1)$. This proves $\PP$ membership, also for a subfamily with a polynomial-time check of its representation.
+
+\paragraph{A direct reduction for one third.}
+Add a switch $s$ and a two-bit tag to the majority circuit. For $s=1$, accept tag $00$ on every accepting input and tag $01$ on the all-zero input. For $s=0$, accept tag $00$ on every input and any of the other three tags on the all-zero input. The new circuit has $Y+1$ accepting inputs in branch one and $2^n+3$ in branch zero. Apply Lemma~\ref{circuit} and the lift $L$, marking a copy of a slot of $s$. The signed margin is
+\[
+ 2(Y+1)-(2^n+3)=2Y-2^n-1 .
+\]
+For $n\ge1$ it is positive precisely for a strict majority. This proves part 2 at $\alpha=1/3$.
+
+\paragraph{Why one third appears in polynomial evaluation.}
+Let $P$ be the unique multilinear extension over $\mathbb Q$ of the solution indicator on the Boolean cube. Multilinear interpolation at the other $N-1$ midpoints averages over all choices there. Linearity in coordinate $i$ then gives
+\[
+ 2^{N-1}P(x_i=t,\ x_{j\ne i}=1/2)=(1-t)C_0+t C_1 .
+\]
+At $t=2$ the sign tests exactly the preceding margin. On any satisfiable system choosing one for positive sign and zero otherwise leaves a completion. On a covered system either choice already works, yet testing the sign remains $\PP$-complete. Evaluating the raw product of the individual multilinear row indicators would give zero at this point, because each incident row contributes $(2-t)/4$. Boolean multilinear reduction matters away from the cube. This question was motivated by an off-grid evaluation argument for a different finite relation \cite{Pacific}.
+
+\section{A strict threshold at one bipartite vertex}\label{graph}
+To prove Theorem~\ref{bis}, we first express a signed majority as a difference of counts. We then realize its sign at the requested cutoff. For a finite poset $P$ let $j(P)$ count its ideals, including the empty ideal. An ideal is a downward-closed subset.
+
+\begin{lemma}[Comparing ideal counts]\label{ideal}
+From a circuit with $n\ge1$ inputs and $Y$ accepting strings, one can construct in polynomial time two finite posets $P,Q$ whose ideal counts $A=j(P)$ and $B=j(Q)$ satisfy
+\[
+ B-A=D(2Y-2^n-1)
+\]
+for some positive integer $D$. In particular, $A$ and $B$ are distinct.
+\end{lemma}
+\begin{proof}
+Let the circuit encoding of Lemma~\ref{circuit} have $m$ rows. Form a graph $H$ with a clique of three vertices per row, one for each allowed local assignment. Join vertices in different cliques when their assignments disagree on a shared variable. Independent sets of size $m$ choose one consistent assignment per row. Since every variable occurs, they correspond bijectively to the accepting inputs. Thus $Y$ is the coefficient of degree $m$ in
+\[
+ I_H(z)=\sum_{S\in\ind(H)} z^{|S|},
+\]
+where each clique contributes at most one vertex.
+
+\emph{Two interpolations.}
+For $r=1,\ldots,|V(H)|+1$, replace every vertex by an independent group of $r$ twins. Put all edges between groups of adjacent vertices. Each occupied group has $2^r-1$ choices, so the resulting graph $J_r$ has $I_H(2^r-1)$ independent sets. For each $J_r$ form a bipartite graph with its vertices on the left and $t$ copies of each edge on the right. Each copy is adjacent to its two endpoints. An arbitrary chosen subset $S$ of the left side leaves all copies of each edge disjoint from $S$ available. The number of independent sets is therefore $\Phi_r(2^t)$, where
+\[
+ \Phi_r(z)=\sum_{S\subseteq V(J_r)} z^{|\{e\in E(J_r):e\cap S=\varnothing\}|}.
+\]
+The constant coefficient counts vertex covers of $J_r$, hence independent sets of $J_r$ by complementation. Use Lagrange interpolation for $t=1,\ldots,|E(J_r)|+1$ to express this coefficient as a rational linear combination of bipartite counts. Interpolate $I_H$ at the outer points $2^r-1$ to express $Y$ as another such combination.
+
+These calculations construct the graphs and coefficients without querying any counts. Both degrees and the number of points are polynomial in $m$. The points have polynomial bit length. Each Lagrange denominator is a product of polynomially many differences. The numerator coefficients arise from polynomially many linear factors and their bit lengths are bounded by the sum of the bit lengths of the factors' coefficient norms. Two interpolation stages and a common product of all positive denominators therefore cost polynomial bit time.
+
+\emph{Poset arithmetic.}
+For a bipartite graph take its left side as a lower level, its right side as an upper level, and the edges as strict comparisons. Complementing the lower part of an independent set gives a bijection to ideals \cite{PB}. Disjoint union multiplies ideal counts. Placing $P_1$ below a separator below $P_2$ adds their counts, since ideals missing the separator lie in $P_1$, and including it forces every element of $P_1$. The empty poset realizes one. A singleton realizes two. Binary doubling and incrementing \cite[Proposition~3.3]{RT} realize any positive integer $w$ using $O(1+\log w)$ elements.
+
+Clear denominators in the linear combination for $2Y-2^n-1$, taking a common positive factor $D$. Build $Q$ from positive terms and $P$ from the absolute values of negative terms, including the constant in this bookkeeping. Use the above products for coefficients and sums for addition. Add one to both sides to handle an empty sum. The resulting posets have polynomial size and the claimed difference.
+\end{proof}
+
+\begin{lemma}[A single vertex]\label{vertex}
+Fix integers $0<2c<b$. From posets with distinct ideal counts $A,B$ one can construct in polynomial time a bipartite graph $G$ and a vertex $u$ such that, for $Z=|\ind(G)|$ and $M=|\{S\in\ind(G):u\in S\}|$,
+\[
+ \operatorname{sgn}(bM-cZ)=\operatorname{sgn}(B-A), \qquad |bM-cZ|>2b .
+\]
+\end{lemma}
+\begin{proof}
+Make a poset $R$ by placing a poset with $(b-2c)A$ ideals below a new element $s$ and a poset with $2cB$ ideals above it. The multipliers use disjoint products as above. Denote $|R|$ by $h$. Exactly $(b-2c)A$ ideals exclude $s$ and $2cB$ include it.
+
+Use graph vertices $x_L,x_R$ for every $x\in R$ and an edge $x_Ly_R$ whenever $y\le x$. Diagonal edges form a perfect matching. Independent sets of size $h$ select one endpoint of each diagonal, with their left selections forming precisely the ideals. Indeed, if $x_L$ is selected, each $y\le x$ must also have its left endpoint selected. Conversely an ideal and the right endpoints of its complement are independent.
+
+Replace every vertex by a group of $k=2h+2\lceil\log_2 b\rceil+4$ independent twins, with complete joins along former edges. Put $W=2^k-1$ and mark one particular twin $u$ of $s_L$. An independent set in the expanded graph has as support the groups from which at least one twin was chosen. Each occupied group gives $W$ choices, of which $(W+1)/2$ contain a specified twin. The supports of size $h$ contribute
+\[
+ Z_h=((b-2c)A+2cB)W^h,\qquad M_h=cB(W+1)W^{h-1}.
+\]
+In particular
+\[
+ bM_h-cZ_h=c(b-2c)(B-A)W^h+bcB W^{h-1}.
+\]
+There are at most $4^h$ supports of smaller size, each contributing at most $bW^{h-1}$ in absolute value to the signed comparison. As $B\le 2^h$, the error relative to the leading term is at most $(b^2 2^h+b4^h)W^{h-1}$. The chosen $k$ gives $W>b^2 2^h+b4^h+2b$. The nonzero integral leading coefficient has absolute value at least one. This proves both assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bis}]
+Write $\alpha=c/b$ in lowest terms. In the path-weighting procedure of Section~\ref{direct}, sample a subset of vertices, use independence as the feasibility test and mark membership of $u$. The excess of accepting paths over half is $bM-cZ$, so a tie is rejected.
+
+For hardness, map a circuit to the posets of Lemma~\ref{ideal}, then to $(G,u)$ by Lemma~\ref{vertex}. For $n\ge1$ the integer $2Y-2^n-1$ is odd. A tied circuit gives $-1$, and the smallest strict majority gives $1$. Hence
+\[
+  Y>2^{n-1}\ \Longleftrightarrow\ B>A
+  \ \Longleftrightarrow\ bM-cZ>0
+  \ \Longleftrightarrow\ \Pr[u\in S]>\alpha .
+\]
+The interpolation coefficients are encoded in the posets. The reduction computes no ideal counts and outputs just one unweighted graph and one vertex. Its size and construction time are polynomial in the circuit description.
+\end{proof}
+
+\section{All rational thresholds with easy linear optimization}\label{easy}
+For a bipartite graph $G$, use the four pins from Lemma~\ref{circuit}, a row $R(x_v,y_v,F_0)$ for each vertex, and $R(x_v,x_w,d_{vw})$ for each edge $vw$. Call this system $F_G$. Its solutions correspond bijectively to independent sets, since
+\begin{equation}\label{slack}
+ y_v=1-x_v,\qquad d_{vw}=1-x_v-x_w .
+\end{equation}
+The graph can be disconnected. All rows of $F_G$ are connected through the pin structure. Our subfamily consists of $L(F_G)$ supplied with $G$, its bipartition, the cyclic occurrence orders and the correspondence of physical variables and rows to the construction. One can validate the representation by rebuilding and comparing.
+
+\begin{proof}[Proof of Theorem~\ref{main}, parts 2 and 3]
+Write $\alpha=a/b$ in lowest terms. For a marked logical bit, let $C$ count all solutions of $F_G$ and $T_1$ those containing the bit. By~\eqref{shift}, the required sign is that of $bT_1-aC+(b-3a)$. The last correction has absolute value less than $2b$. We use the count margin in Lemma~\ref{vertex} to absorb this correction. Let $P,Q$ come from Lemma~\ref{ideal}, so $B>A$ precisely for a strict majority.
+
+\paragraph{Below one half.}
+Apply Lemma~\ref{vertex} with $c=a$ and use $x_u$. Here $(C,T_1)=(Z,M)$. The guaranteed margin exceeds the possible correction.
+
+\paragraph{Above one half.}
+Swap $P,Q$ and apply Lemma~\ref{vertex} with $c=b-a$. Mark $y_u$. Now $bT_1-aC=b(Z-M)-aZ=-(bM-cZ)$. This reverses the swap, again with room for the correction.
+
+\paragraph{At one half.}
+Swap $P,Q$ and apply Lemma~\ref{vertex} with $c=1$ and denominator $3$. Extend the resulting graph by a path $u,v,w$ with $v,w$ new. Mark the edge variable $d_{uv}$ from~\eqref{slack}. If $u$ belongs to the original set, $v$ must be absent and $w$ is free. Otherwise the new edge $vw$ has three allowed settings, two of which give $d_{uv}=1$. Thus
+\[
+ C=2M+3(Z-M)=3Z-M,\qquad T_1=2(Z-M),
+ \qquad 2T_1-C=Z-3M .
+\]
+This has the required sign and absolute value greater than six. The shift for $1/2$ adds $-1$. In each case output the lifted system, the three phases, the marked physical copy and the construction record. Forgetting the record gives the same answer on the full covered family.
+
+\paragraph{Optimization.}
+Evaluate the objective on the three phases. On flat solutions, replace each physical copy by its logical value and substitute the pins and~\eqref{slack}. The result is a constant plus a weighted sum over an independent set. Negate the objective if necessary to maximize it. Discard vertices with nonpositive gain, since deleting a vertex preserves independence. Retain the induced graph on the remaining vertices. A maximum-weight independent set complements a minimum-weight vertex cover.
+
+For completeness, direct arcs from a source to left vertices and from right vertices to a sink, of capacities equal to their gains. Direct each graph edge left to right with capacity strictly greater than the sum of all gains. A minimum cut avoids such arcs. Its left vertices on the sink side and right vertices on the source side cover every edge. Conversely any cover gives a cut of that cost. Rational capacities can be scaled to integers with polynomial bit length and minimum cut is polynomial-time computable \cite{EK}. Recover the flat assignment and compare it with the phases. This proves the optimization claim on the entire annotated family.
+\end{proof}
+
+This argument uses exact comparisons. The margins in Lemma~\ref{vertex} are counts, and dividing by $Z$ may leave exponentially small probability gaps. The next argument for additive approximation uses the larger covered family.
+
+
+\subsection{Recovering the graph from unordered rows}
+\begin{corollary}[Recovery under a construction promise]\label{recover}
+Given only the physical triples of a relabeling of $L(F_G)$ for some finite simple bipartite graph $G$, one can recover $G$ up to isomorphism, find the three phases and optimize rational linear objectives in deterministic polynomial time.
+\end{corollary}
+\begin{proof}
+\emph{Find copies.}
+Solve the physical equations over $\mathbb Q$, expressing each coordinate as an affine function of free parameters. For every identity $a+c=2b$ among these functions, add the equalities $a=b=c$ on the corresponding coordinates. Solve the enlarged system once. This preserves all Boolean solutions. The progression in Lemma~\ref{cubic} holds in every hidden block before the extra equations are added. Thus one pass identifies all three $C$ copies in each block. The rows then identify the $B$ and $A$ copies, and cyclic gluing identifies all copies of each slot.
+
+\emph{Find slots.}
+Write $V$ for the set of distinct resulting functions. The subtraction in Lemma~\ref{phase} holds over the rationals, so changing from one slot to another translates every logical variable's function by the same offset. Each function evaluates on the three phases to a unit vector giving its slot.
+
+Fix $a\in V$. Try $b,c\in V$, put $s=b-a$, $t=c-a$ and form $U=\{u\in V:u+s\in V\}$. Accept if $U,U+s,U+t$ partition $V$ and every physical row meets all three parts. Taking $b,c$ from the other slots of the logical variable underlying $a$ works. Indeed, adding the difference of two distinct unit vectors to a unit vector can give another unit vector only from the intended starting slot. Thus $U$ contains exactly the functions of that slot. Conversely each accepted partition gives three solutions with disjoint supports. Every flat solution intersects every phase and every other flat solution on copies of $T$. Hence any accepted partition gives precisely the three phases.
+
+\emph{Read the graph.}
+Subtract from each function the mean of the distinct functions in its part. This aligns the translated sets. Within one part the three false pins coincide by subtraction of the permuted pin rows. All other logical roles remain distinct. Indeed the empty and singleton independent sets separate the different affine forms
+\[
+ 1,\quad 0,\quad x_v,\quad 1-x_v,\quad 1-x_v-x_w\ \ (vw\in E(G))
+\]
+on flat solutions. Here we use simplicity of $G$. Project the physical rows to the centered classes, ignoring duplicate rows but retaining repeated entries within a row. The only type with a repeated entry is $(T,F,F)$, where $F$ is the merged false pin. Each other row through $F$ identifies one vertex pair. Every remaining row joins two pairs at their $x$ coordinates and identifies their edge variable. Either orientation of an isolated pair describes the same family of flat assignments. This suffices for the preceding optimization algorithm.
+
+All searches have polynomial size. Both linear systems have bounded integer entries, so exact elimination has polynomial bit cost. The same proof works over a prime field of order greater than $N$, since the slot means exist and the Boolean and unit-vector tests still hold.
+\end{proof}
+
+\paragraph{A decision from the recovered role.}
+Let $Z=|\ind(G)|$. A logical bit selected on $A$ flat solutions has physical marginal $(A+1)/(Z+3)$. For $x_v$ and false pins, $A\le Z/2$ by deletion. For $y_v$ and $T$, $A\ge Z/2$. For $d_{vw}$, an independent set after deleting $v,w$ has at most three extensions, one omitting both endpoints. Hence $A\ge Z/3$. Thus $x_v$ and false pins have marginal at most $1/2$, and all remaining roles have marginal at least $1/3$. Under the promise $p_i<1/100$ or $p_i>99/100$, the first group is low and the second high. Neither orientation of an isolated pair can meet this promise. The construction promise is separate from the frequency promise. The recovery algorithm need not recognize arbitrary inputs as graph lifts.
+
+\section{The cost of a coarse estimate}\label{approx}
+We prove Theorem~\ref{coarse} in both directions. In one direction we need to change how many extensions a solution has while maintaining the three supplied certificates.
+
+\subsection{Building a large bias}
+\begin{lemma}\label{amp}
+In a covered cubic system, a control coordinate $z$ can be replaced with a construction adding $3\ell$ variables for any integer $\ell\ge2$. Each old solution has $2^\ell$ extensions if $z=0$ and exactly one if $z=1$. Cubicity, coverage and connectivity of connected inputs are preserved.
+\end{lemma}
+\begin{proof}
+Replace $z$ by clones $z_0,\ldots,z_\ell$ indexed modulo $\ell+1$. Distribute the three old occurrences among clones $0,1,2$, one each. For each $j=1,\ldots,\ell$ take a fresh pair $u_j,v_j$ and insert
+\[
+ R(z_{j+t},u_j,v_j),\qquad t=0,1,2.
+\]
+These rows force each consecutive triple equal and overlaps connect all clones. Using all cyclic starts would give every clone degree three. Omitting start zero leaves precisely the three incidences supplied by the original rows. Each fresh variable occurs three times. The net number of new bits is $\ell+2\ell$.
+
+For $z=0$ each pair independently chooses one of $10,01$. For $z=1$ all pairs are $00$. In the two covering solutions with $z=0$ choose opposite words on every pair. The three extended assignments then cover all coordinates.
+\end{proof}
+
+\begin{proof}[Hardness direction of Theorem~\ref{coarse}]
+Take a circuit with $Y$ accepting strings. Apply Lemma~\ref{circuit} and the lift $L$ to obtain a system with $N_0$ physical bits. Mark a copy of slot 0 of $T$. Choose one physical copy from each of the three slots of the false pin $F_0$. Apply Lemma~\ref{amp} to these three distinct controls with lengths $2k,k+1,k+1$ respectively. Take $k=N_0+6$ and $K=2^k$. The resulting size is
+\[
+ N=N_0+12k+6=13k .
+\]
+In a flat solution all three controls are zero. In phase $i$ only control $i$ is one. Dividing all counts by $2^{2k+2}$ gives the following table.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Base solution & Marked value & Scaled number of extensions\\
+\midrule
+Phase 0 & 1 & $1$\\
+Phase 1 & 0 & $K/2$\\
+Phase 2 & 0 & $K/2$\\
+All flat solutions combined & 1 & $K^2Y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence $C_0:C_1=K:(1+K^2Y)$. When $Y=0$, $p_i=1/(K+1)<1/K$. When $Y\ge1$, $1-p_i=K/(K+1+K^2Y)<1/K$. Since $1/K=2^{-N/13}$, comparing the proposed estimate with $1/2$ separates the two cases strictly. The size increase is polynomial. This decides circuit satisfiability, giving $\PT=\NP$.
+\end{proof}
+
+\subsection{A deterministic estimate under the collapse}
+\begin{proof}[Converse direction of Theorem~\ref{coarse}]
+Assume $\PT=\NP$. We use a covering argument in the spirit of approximate counting by hashing \cite{Stockmeyer}. For each branch let $S$ be the set of its full solutions. It is nonempty by the cover. Set $r=16N$, $L_0=Nr$ and $D=|S|^r$. For $m=0,\ldots,L_0$ ask if there are $m+1$ affine maps $\F_2^{L_0}\to\F_2^m$ whose images of $S^r$ together cover the codomain.
+
+The question has an existential block for the maps, a universal block for the target, then an existential block for a map index and a tuple in $S^r$ hitting the target. All descriptions have polynomial length and the predicate is checkable in polynomial time. Under the assumption, solve the innermost existential problem in polynomial time, use complementation to handle the universal problem, then solve the outer existential one.
+
+An affirmative answer implies $(m+1)D\ge2^m$. Conversely, suppose $D\ge2^{m+1}$. A uniformly random affine map sends any two distinct inputs to independent uniform images, since their nonzero difference has uniform linear image and the translation is independent. For a fixed target the number of preimages in $S^r$ has mean $D/2^m$ and variance at most that mean. Chebyshev's inequality bounds the miss probability by $1/2$. For $m+1$ independent maps, a union bound over $2^m$ targets bounds the probability of any miss by $1/2$. A cover exists.
+
+Take the largest successful $m$ for each branch. Zero always succeeds. Failure at $m+1$, or $D\le2^{L_0}$ at the endpoint, gives
+\[
+ \frac{2^m}{m+1}\le D<4\cdot2^m .
+\]
+Choose a branch with the larger successful $m$, breaking ties arbitrarily. Its count is at least half the other count, since their $r$th powers have ratio at least $1/(4(L_0+1))>2^{-r}$. Report $2/3$ if branch one was chosen and $1/3$ otherwise. The error is at most $1/3$, sufficient for $N\ge39$.
+\end{proof}
+
+\begin{corollary}\label{epsilon}
+For every fixed rational $\eta>0$, the same equivalence holds with guaranteed error $1/2-2^{-N/(12+\eta)}$ on sizes $N\ge3(12+\eta)$.
+\end{corollary}
+\begin{proof}
+Take $k=\max\{3,\lceil(N_0+6)/\eta\rceil\}$ in the hardness construction, increasing it by a fixed constant if necessary to meet the size cutoff. Then $N\le(12+\eta)k$, so $1/K\le2^{-N/(12+\eta)}$. The converse still has error at most $1/3$.
+\end{proof}
+
+\subsection{How well does the constant one half perform?}
+\begin{proposition}\label{sharp}
+For $N=3d$ with $d\ge3$, the largest possible absolute error of reporting $1/2$ on covered cubic systems of size $N$ is
+\[
+ \frac12-\frac{1}{2^d+1}.
+\]
+A connected system attains the bound.
+\end{proposition}
+\begin{proof}
+The component containing the marked bit has $3e$ variables for some $e\le d$, by the incidence calculation. Each of its solutions has $e$ ones, and other components cancel from the ratio defining $p_i$.
+
+Fix the marked bit to $b$. Process the first row in a fixed order meeting both assigned and unassigned variables. Connectivity supplies such a row until all variables have been reached. If the row contains a one, its fresh variables must be zero. Otherwise exactly one fresh variable must be one, giving at most two options. Reject any contradiction and check all rows at the end. Each binary branch consumes a new one, so successful paths use at most $e-b$ binary decisions. Their decision words are prefix-free because the intervening steps are deterministic. Thus at most $2^{e-b}$ component solutions have marked value $b$. The cover supplies at least one solution in either branch. It follows that $\min(p_i,1-p_i)\ge1/(1+2^d)$.
+
+For equality use $d$ clones and $d$ pairs as in the example of Section~\ref{intro}, now taking every cyclic start modulo $d$. All clones agree. There are $2^d$ solutions with a marked clone zero and one with it one. The three solutions selecting each type of variable in turn give a cover.
+\end{proof}
+
+
+
+\subsection{The one-percent promise}
+\begin{corollary}[Extreme frequencies]\label{gap}
+On connected covered cubic systems, distinguishing $p_i<1/100$ from $p_i>99/100$ in deterministic polynomial time is equivalent to $\PT=\NP$. The equivalence persists when the supplied cover is unique up to permutation.
+\end{corollary}
+\begin{proof}
+Under $\PT=\NP$, use the error-$1/3$ estimate in the converse proof of Theorem~\ref{coarse} and compare with $1/2$. Small sizes can also be enumerated. Conversely, the hardness construction already separates the two cases for $K>100$. To ensure uniqueness we modify its amplification.
+
+As before, lift the circuit encoding, mark a copy of slot zero of $T$ and use one copy of each slot of $F_0$ as controls $z_0,z_1,z_2$. The phases are the only cover up to permutation, by the true-pin argument in Corollary~\ref{recover}. For each of $(z_0,z_1)$ and $(z_0,z_2)$ attach $k$ blocks. A block with controls $\alpha,\beta$ and fresh bits $u_0,u_1,v_0,v_1$ uses six rows before the controls are split.
+\[
+ R(\alpha,u_0,v_1)\ \text{twice},\quad R(\alpha,u_0,v_0),\quad
+ R(\beta,u_1,v_0)\ \text{twice},\quad R(\beta,u_1,v_1).
+\]
+For a control with $t$ uses, take copies $w_0,\ldots,w_t$. Assign the three original occurrences to $w_0,w_0,w_t$. In use $j=1,\ldots,t$, use $w_{j-1},w_j$ on the repeated row and $w_j$ on the single row. All rows are now distinct, each variable occurs three times and the system remains connected. Each repeated pair forces equality of successive copies, including equality of their colors in a cover.
+
+Every block forces $v_0=v_1$. It admits two extensions when both controls vanish and one otherwise. Any cover therefore projects to the original cover. Its controls in each block have distinct colors, so both $v$'s take the remaining color and the $u$'s are forced. This gives the unique extension of the cover. Flat solutions gain $2^{2k}$ extensions apiece. Phase zero has one extension and each other phase has $2^k$. Thus
+\[
+ C_0=2^{k+1},\qquad C_1=1+2^{2k}Y .
+\]
+At $k=8$ the marginal is $1/513$ for $Y=0$ and at least $65537/66049$ otherwise. The two cases meet the strict promise.
+\end{proof}
+
+\section{What a vanishing polynomial verifies}\label{vanishing}
+For the promise of Corollary~\ref{gap}, exact counts permit the integer comparison $C_0>99C_1$ or $C_1>99C_0$. Can a verifier's random evaluation supply these counts? The following encoding isolates the information needed before the evaluation.
+
+\begin{proposition}[A coefficient of a remainder]\label{quotient}
+Number the rows from $0$ to $N-1$, set $D=2^N$, $d=N/3$ and write $a_j=\sum_{r:\,j\in r}2^r$. Over the integers let
+\[
+ F_b(X)=X[u^d]\,(uX^{a_i})^b\prod_{j\ne i}(1+uX^{a_j}).
+\]
+Then $\deg F_b<3D$ and the constant term of the remainder modulo $X^D-1$ equals $C_b$.
+\end{proposition}
+\begin{proof}
+A size-$d$ choice satisfying the marked bit contributes $X^{1+s}$ where $s$ is a sum of $3d=N$ powers of two, one per chosen incidence. Each row occurs at most three times, so $1+s\le 3D-2$. A contribution to the constant term requires $s\equiv-1\bmod D$. The low $N$ bits of $s$ must then all be one. Every binary carry strictly reduces the number of powers in the sum. Since $N$ powers are already needed for the low bits, there are no carries and each row occurs once. Conversely every solution gives $s=D-1$.
+\end{proof}
+
+\paragraph{One random check.}
+Over a prime field of order $p>3D$, an integer claim $0\le c\le D$ equals $C_b$ exactly when there exist polynomials satisfying
+\[
+ F_b-c=(X^D-1)Q+XR,\qquad \deg Q<2D,\qquad \deg R<D-1 .
+\]
+This follows from unique division and the range of $c$. For fixed degree-bounded $Q,R$, a false claim passes at a uniform field point with probability at most $(3D-1)/p$ by the univariate root bound. One can evaluate $F_b$ there in $O(N^2)$ field operations by repeated squaring and multiplication truncated to degree $d$ in $u$. The identity itself works whether or not $X^D-1$ splits over the field.
+
+The quotient check is motivated by polynomial proof systems such as PLONK~\cite{plonk}. Here the true quotient satisfies $Q(0)=C_b$, since $F_b(0)=0$. Computing that evaluation already gives the count. If replies are allowed to depend freely on a nonzero challenge $z$, the values $Q(z)=0$ and $R(z)=(F_b(z)-c)/z$ pass for any claim. The root bound assumes fixed polynomials. It supplies neither a binding commitment nor a zero-knowledge guarantee, and explicitly listing the polynomials can require exponential space.
+
+\paragraph{When the counts are accessible.}
+Let $H$ be the binary incidence matrix. For a Boolean vector of weight $d$, the equation $Hx=\mathbf 1$ over $\F_2$ suffices for exact coverage. Each integer row sum is positive and the total is $3d=N$. Fix the marked bit to $b$, remove its column $h_i$ and use target $t=\mathbf 1+b h_i$ and remaining weight $d-b$. For a given order of the remaining columns let $U_j,V_j$ be their prefix and suffix spans at cut $j$ and put $w=\max_j\dim(U_j\cap V_j)$.
+
+Use a syndrome trellis as in coding theory~\cite{trellis}, tracking weight as well. Start with one empty choice. For each next column branch on including it, updating syndrome and weight, and sum counts for identical states. Discard weights above $d-b$ and syndromes outside $t+V_j$. The surviving syndromes lie in $U_j\cap(t+V_j)$, empty or a translate of $U_j\cap V_j$. Thus at most $(d+1)2^w$ states survive at a cut. At the end read the count at $(t,d-b)$. The integers have $O(N)$ bits and span tests use elimination, giving $2^w\operatorname{poly}(N)$ bit time. A supplied order of logarithmic width suffices for polynomial time.
+
+\paragraph{Two marks in one instance.}
+Start with the cyclic example of Proposition~\ref{sharp} at $d=3$. Apply Lemma~\ref{amp} with length ten to $u_0$ and $v_0$. The resulting system has $69$ variables. When all the $z$'s are one, both controls vanish, giving $2^{20}$ extensions. Otherwise each of eight base assignments has $2^{10}$ extensions and half have $u_0=1$. Hence $p_{z_0}=128/129$ and a copy of $u_0$ has marginal $1/258$. The implementation recorded at most $26$ states per cut on these four counts. This example uses a particular order.
+
+\section{Scope and verification}\label{scope}
+In the roster model, a supplied cover certifies every single request. Combining selections from different rosters requires a separate compatibility test. For the represented systems of Section~\ref{easy} one can perform that test by optimization, even though the exact frequency comparison remains $\PP$-complete. Theorem~\ref{coarse} concerns the full covered family. Corollary~\ref{recover} answers the reconstruction question under the graph promise, while Corollary~\ref{gap} shows that uniqueness of a cover alone still permits hard frequency decisions. Can one close the gap between Proposition~\ref{sharp} and Corollary~\ref{epsilon}? Can one identify broader classes admitting efficient frequency decisions without computing the counts?
+
+\newpage\paragraph{Reproducibility.}
+The script \texttt{code/check.sh} builds the Lean project and runs eight Python checks. Lean verifies the phase classification, injectivity, local gates and arithmetic. The wiring, reductions and complexity bounds rely on the written proofs.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Check & Scope\\
+\midrule
+Multilinear evaluation & 574 systems, 3,417 marked coordinates\\
+Circuit reduction & 20 truth tables on one or two input bits\\
+Two interpolation stages & 40 independence polynomial coefficients\\
+Rational thresholds & 340 comparisons at 17 distinct cutoffs\\
+Two-edge path & 320 marked graphs by enumeration\\
+Bias and constant estimates & Four source counts, four cyclic examples\\
+Graph recovery & 50 relabelings with and without supplied covers\\
+Remainders and trellises & Systems on 9, 12 and 69 variables\\
+\bottomrule
+\end{tabular}
+\end{center}
+The larger cases use exact weights on supports, local product formulas or trellis counts. The check of Corollary~\ref{gap} enumerates the local control block on bits and on all three colors. The proof that the blocks fit together is given in Section~\ref{approx}.
+
+\par\smallskip
+\noindent{\small\emph{Acknowledgment.} The author used ChatGPT and Codex in preparing this manuscript.}
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt}
+\bibitem{PB} J. S. Provan and M. O. Ball. \emph{The complexity of counting cuts and of computing the probability that a graph is connected}. \href{https://doi.org/10.1137/0212053}{SIAM J. Comput. 12(4)}, 1983.
+\bibitem{DGGJ} M. Dyer, L. A. Goldberg, C. Greenhill and M. Jerrum. \emph{On the relative complexity of approximate counting problems}. \href{https://wrap.warwick.ac.uk/id/eprint/61130/7/WRAP_cs-rr-370.pdf}{Warwick report CS-RR-370}, 2000.
+\bibitem{RT} K. Ragnarsson and B. E. Tenner. \emph{Obtainable sizes of topologies on finite sets}. \href{https://arxiv.org/abs/0802.2550v4}{arXiv:0802.2550v4}, 2009.
+\bibitem{MR} C. Moore and J. M. Robson. \emph{Hard tiling problems with simple tiles}. \href{https://doi.org/10.1007/s00454-001-0047-6}{Discrete Comput. Geom. 26}, 2001. \href{https://arxiv.org/abs/math/0003039}{arXiv:math/0003039}.
+\bibitem{Bos} J. Bosboom, E. D. Demaine, M. L. Demaine, A. Hesterberg, R. Kimball and J. Kopinsky. \emph{Path puzzles: discrete tomography with a path constraint is hard}. \href{https://arxiv.org/abs/1803.01176v2}{arXiv:1803.01176v2}, 2019.
+\bibitem{Jackson} M. Jackson. \emph{Flexible constraint satisfiability and a problem in semigroup theory}. \href{https://arxiv.org/abs/1512.03127}{arXiv:1512.03127}, 2015.
+\bibitem{HJ} L. Ham and M. Jackson. \emph{All or nothing: toward a promise problem dichotomy for constraint problems}. \href{https://arxiv.org/abs/1611.00886v3}{arXiv:1611.00886v3}, 2017.
+\bibitem{Gill} J. Gill. \emph{Computational complexity of probabilistic Turing machines}. \href{https://doi.org/10.1137/0206049}{SIAM J. Comput. 6(4)}, 1977.
+\bibitem{Pacific} \texttt{tuxxy/math}. \emph{Compiled relation selectors and off-grid extraction}. \href{https://github.com/tuxxy/math/blob/main/algebraic-complexity/semaev-last-fall/scope/semaev-selector-rank.md}{Research note}, accessed December 14, 2026.
+\bibitem{EK} J. Edmonds and R. M. Karp. \emph{Theoretical improvements in algorithmic efficiency for network flow problems}. \href{https://web.eecs.umich.edu/~pettie/matching/Edmonds-Karp-network-flow.pdf}{J. ACM 19(2)}, 1972.
+\bibitem{Stockmeyer} L. Stockmeyer. \emph{On approximation algorithms for \#P}. \href{https://doi.org/10.1137/0214060}{SIAM J. Comput. 14(4)}, 1985.
+\bibitem{plonk} A. Gabizon, Z. J. Williamson and O. Ciobotaru. \emph{PLONK: Permutations over Lagrange-bases for Oecumenical Noninteractive arguments of Knowledge}. \href{https://eprint.iacr.org/2019/953}{IACR Cryptology ePrint Archive, Report 2019/953}.
+\bibitem{trellis} N. Kashyap. \emph{Matroid pathwidth and code trellis complexity}. \href{https://doi.org/10.1137/070691152}{SIAM J. Discrete Math. 22(1)}, 2008. \href{https://arxiv.org/abs/0705.1384}{arXiv:0705.1384}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,231 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Exact division and local layouts in tensor trees},pdfauthor={Matt Wyatt},pdfsubject={Supplement to Selective tensor readout over finite rings, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Exact division and local layouts in tensor trees}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{R_h}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000\clubpenalty=10000
+\linespread{1.04}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Exact division and local layouts in tensor trees\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small December 15, 2026\quad $\cdot$\quad Supplement to \href{https://github.com/mwyatt896/math/tree/main/preprints/Selective-tensor-readout-over-finite-rings-December-14-2026}{Selective tensor readout over finite rings}\par}
+\end{center}
+
+\begin{abstract}
+A difference table can vanish modulo two even when its entries disagree at higher
+precision. Given one binary tensor tree modulo $2^h$, we divide out a common
+power of two and retain the entire quotient at the remaining precision. We
+construct a tree of minimum dimension at every cut simultaneously and prove
+that exact division preserves those dimensions. For a sum of trees, we give a
+deterministic polynomial-time test that finds a disagreement whenever one
+exists, provided the number of distinct layouts within each common cluster
+is bounded. The number of distinct full layouts can grow with the input.
+\end{abstract}
+
+\section{What survives division?}
+Consider two implementations of a lookup table. Suppose their difference,
+with the first bit indexing columns, is
+\[
+ G=\begin{pmatrix}2&0\\0&4\end{pmatrix}\pmod 8,\qquad
+ G/2=\begin{pmatrix}1&0\\0&2\end{pmatrix}\pmod 4.
+\]
+The first binary layer of the quotient detects only the upper left entry.
+The whole quotient retains both disagreements. Each displayed matrix needs
+two generators for its column module even though $\det G=0$ modulo eight.
+This difference matters when comparing implementations at several precisions.
+
+Write $\R=\mathbb Z/2^h\mathbb Z$, $h\ge1$. Each leaf of a rooted binary tree
+reads one Boolean variable and supplies one of two vectors. Every variable
+appears once. Each internal node applies a bilinear map over $\R$ to its child
+vectors. A linear functional at the root gives $g(x)$. All coefficients and
+labels are explicit. We count bit operations in the description size and $h$.
+The vectors lie in free modules. A node of dimension zero makes the whole program zero by bilinearity. We retain its declared layout and handle its value separately.
+
+The first-layer algorithm of \cite[Theorem 3.1]{wyatt} treats matrix products.
+Here we use the full column module at each cut of an arbitrary fixed tree.
+This approach draws on the use of matricizations in hierarchical tensor
+representations \cite{ht} and generators in weighted tree automata \cite{em}.
+Section~3 treats a separate question from \cite[\S10.1(i)]{wyatt} about
+comparing many layouts when they share parts of their trees.
+
+\clearpage
+\section{Exact division and simultaneous compression}
+
+For a node $v$ let $A_v$ be its leaf set and let $F_v$ have columns indexed
+by assignments $a$ to $A_v$, rows indexed by assignments $y$ outside it,
+and entries $g(a,y)$. Put $M_v=\im F_v$ and
+$r_v=\dim_{\F}(M_v/2M_v)$. These matrices can be exponentially large.
+
+\begin{theorem}\label{division}
+In polynomial bit time one can construct a tree on the same layout with
+dimensions $r_v$, simultaneously minimal at all nodes. For $0\le m<h$ one
+can also decide if all outputs lie in $2^m\R$. If so, the quotient $g/2^m$
+over $R_{h-m}$ has the same minimum dimensions and a tree attaining them
+is constructible in polynomial bit time.
+\end{theorem}
+
+\begin{proof}
+\emph{Generators and lower bounds.}
+For a matrix over $\R$, move an entry of least valuation to the corner,
+remove its odd unit factor and clear its row and column by subtraction.
+The pivot divides all remaining entries. Iteration gives a diagonal form by
+invertible operations. Each nonzero ideal $2^j\R$ contributes one dimension
+modulo its double. Thus any submodule $M\subseteq\R^d$ has at most $d$
+generators. To select a minimum sublist from given generators, take a basis
+of their classes in $M/2M$. Its span $N$ satisfies $M=N+2M$, hence
+$M=N+2^hM=N$. Diagonalization also solves for expansions in this sublist.
+All operations have polynomial bit cost. At node $v$ the table factors
+through its free module of dimension $d_v$. The reachable vectors generate
+a submodule with at most $d_v$ generators, so $r_v\le d_v$.
+
+\emph{Short columns.}
+Write $p_v(a)$ for the vector at $v$ and $c_v(y)$ for the row functional
+such that $g(a,y)=c_v(y)p_v(a)$. First compute generating lists of actual
+$p_v$'s from the leaves up, using both bits at a leaf and all pairs of retained
+child vectors at a parent. Bilinearity gives the span. Then compute generating
+lists of actual $c_v$'s from the root down. For the left child of a gate $B$,
+use $z\mapsto c_v(y) B(z,p_{\rm right}(t))$ on retained pairs and compress
+again. Reverse the arguments for the right child. Restricting $F_v$ to these
+rows is injective on its column module, since they generate all outside rows.
+
+\emph{Rebuilding the tree.}
+Make one more upward pass, retaining assignments by the minimum generator
+test on these short columns. Each child relation holds for all assignments
+outside that child. Substituting first one child and then the other shows that
+the paired candidates span every parent column. Use their expansion
+coefficients as the bilinear map on basis pairs, and the leaf expansions as
+the two input vectors. With sampled values $g(u)$ as root weights, the
+successive substitutions recover every value. All lists and pair sets have
+polynomial size.
+
+\emph{Division.}
+The sampled root values generate the output ideal. Test their divisibility,
+divide these weights and reduce all other coefficients modulo $2^{h-m}$.
+This is exact since multiplication by $2^m$ identifies $R_{h-m}$ with
+$2^m\R$ as $\R$-modules. It likewise identifies the column modules at
+each cut and their doubles, preserving every $r_v$.
+\end{proof}
+
+\clearpage
+\section{Comparing many layouts}
+
+A layout records the binary tree and its leaf labels. For a sum of explicit
+trees on the same $n$ bits, intersect their lists of subtree leaf sets.
+The resulting \emph{common clusters} include all singletons and the full
+set. They form a hierarchy by inclusion. At each nonsingleton cluster $B$,
+contract its maximal proper common clusters to labeled leaves. Each
+program then induces a \emph{local layout} at $B$. Write $k$ for the
+largest number of distinct local layouts at any cluster, taking $k=1$
+for a single bit.
+
+\begin{theorem}\label{many}
+For fixed $k$, a deterministic algorithm in polynomial bit time decides
+whether the sum is identically zero and otherwise returns a nonzero address.
+The number of programs and the depth of the hierarchy are unrestricted.
+\end{theorem}
+\begin{proof}
+At $B$ concatenate the vectors of \emph{all} programs on a common
+assignment to $B$, before applying any output functional. Let $s_B$ be the
+total dimension. We retain actual assignments whose concatenations generate
+the span of all such vectors. At a singleton try both bits. At an internal
+cluster, the Cartesian product of child lists spans the parent outputs
+by multilinearity in each child block. Concatenation ensures the expansion
+coefficients work for every program at once. Bounded branching allows direct
+enumeration. For large products we proceed as follows.
+
+Start with $L=0$ inside $\R^{s_B}$. Diagonalize the current generators to
+obtain a generating list of linear forms vanishing on $L$. These forms
+detect every vector outside $L$. Indeed in diagonal coordinates the ideal
+$2^j\R$ has annihilator $2^{h-j}\R$, and taking the annihilator twice
+recovers the original ideal, including the two endpoints.
+
+For each form test the scalar combination of the program outputs over the
+child lists. Encode each nonempty list by binary indices, mapping unused
+indices to its first entry. A common binary tree of one-hot partial indices
+implements each lookup followed by a linear map to the required vector.
+This uses polynomial size, since a list of length $b$ needs at most $2b$
+codes using $\max(1,\lceil\log_2 b\rceil)$ bits. An empty generating list
+means that all programs vanish on that block and hence at the root.
+
+Group equal local layouts by direct sums, with only matching blocks combined.
+There are at most $k$ layouts after the common index trees are inserted.
+Apply the fixed-layout test of \cite[Theorem 1.1]{wyatt} to each form.
+A witness yields a real assignment outside $L$, so adjoin its vector.
+There are at most $hs_B$ strict enlargements because the ambient group has
+size $2^{hs_B}$. If every form vanishes, $L$ spans all outputs. Retain at
+most $s_B$ actual generators by the procedure in Section~2.
+
+There are at most $2n-1$ clusters. Each local test uses explicit child
+vectors and never expands previously solved subtrees. Consequently the
+total cost is polynomial for fixed $k$. At the root, evaluate the summed
+output functional on the final list to find a witness or certify zero.
+\end{proof}
+
+\clearpage
+\section{A family with many distinct layouts}
+
+Take $m=2^t$ triples of bits, $t\ge1$, under one outer binary tree. Label
+triples by $j\in\F^t$ and programs by $a\in\F^t$. In triple $j$, choose
+between $((u,v),w)$ and $(u,(v,w))$ according to $a\cdot j$. For different
+$a,b$, the nonzero linear form $(a+b)\cdot j$ equals one on exactly half
+the triples. Thus there are $m$ different full layouts. At each triple
+there are at most two choices and all outer splits agree. Theorem~\ref{many}
+applies with $k\le2$.
+
+For a numerical example let $z$ be the first $t$ input bits and let program
+$a$ compute $(-1)^{a\cdot z}$, a product of scalar leaf values. Pair terms
+differing in one coordinate where $z$ is nonzero. This gives
+\[
+  \sum_{a\in\F^t}(-1)^{a\cdot z}
+     =\begin{cases}2^t & z=0,\\0&z\ne0.\end{cases}
+\]
+The entire sum vanishes modulo $2^t$, while modulo $2^{t+1}$ every word
+with $z=0$ witnesses disagreement. These characters admit other layouts.
+The example distinguishes the structural parameters of the supplied input
+and gives no lower bound on rearranging its functions.
+
+\paragraph{Reproducibility.}
+The accompanying Python checks compare quotient trees against direct
+evaluation, test cut dimensions by finite enumeration, and check the
+character sum at both precisions. They exercise small cases of the
+constructions and leave the general proofs to mathematical review.
+
+\paragraph{Conclusion.}
+Full-precision division preserves the information required at each edge
+of a fixed layout. A shared hierarchy permits exact comparison across
+many layouts by keeping a common list of assignments at each cluster.
+The local tests use a finite-ring version of the restricted parse-tree
+method of Lagarde, Limaye and Srinivasan \cite{lls,wyatt}. Finding
+a useful hierarchy after rewriting the input, or obtaining a deterministic
+polynomial bound for arbitrary local layouts, remains open here. This
+draft was prepared with AI assistance.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{em} Z. \'Esik and A. Maletti. \href{https://www.ims.uni-stuttgart.de/documents/team/maletti/pub/esimal11.pdf}{The category of simulations for weighted tree automata}. 2011.
+\bibitem{ht} W. Hackbusch and S. K\"uhn. \href{https://doi.org/10.1007/s00041-009-9094-9}{A new scheme for the tensor representation}. J. Fourier Anal. Appl. 15 (2009), 706--722.
+\bibitem{lls} G. Lagarde, N. Limaye and S. Srinivasan. \href{https://eccc.weizmann.ac.il/report/2017/077/download/}{Lower bounds and PIT for non-commutative arithmetic circuits with restricted parse trees}. ECCC TR17-077, 2017, \S6.2.
+\bibitem{wyatt} M. Wyatt. \href{https://github.com/mwyatt896/math/tree/main/preprints/Selective-tensor-readout-over-finite-rings-December-14-2026}{Selective tensor readout over finite rings and cancellation across different layouts}. Preprint, December 14, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

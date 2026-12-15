@@ -1,0 +1,22 @@
+[
+  {
+    "disjoint_witness_sets": 12,
+    "kernels": 57,
+    "kind": "Z",
+    "lengths": {
+      "3": 1,
+      "10": 27,
+      "12": 29
+    }
+  },
+  {
+    "disjoint_witness_sets": 12,
+    "kernels": 57,
+    "kind": "T",
+    "lengths": {
+      "3": 1,
+      "10": 27,
+      "12": 29
+    }
+  }
+]

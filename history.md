@@ -6,7 +6,27 @@ Each date identifies an edition. A revision receives its own directory and links
 
 ## December 15, 2026
 
-Six new research drafts cover symbolic dynamics, Boolean Fourier analysis, graph flows, conic optimization, prediction and multi-agent governance. The [open-problems table](README.md#open-problems-and-related-work) and [searchable index](OPEN_PROBLEMS.json) connect papers 001–011 to the December 13 ProofAtlas ranking and to Mansour’s conjecture.
+### Recovery, search and information access
+
+Seven manuscripts study reconstruction, local repair, marginal counts, packing and tiling dynamics. Four supplements extend the December 14 editions. Each has its own PDF, citation and examples. The earlier editions retain their original files and links.
+
+- [013 · One-layer recovery for registered Hat tilings](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf) · [Family 013](CONTENTS.md#family-013) · [Source and checks](preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/)
+- [014 · Recovering submodules from linear image sizes](preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf) · [Family 014](CONTENTS.md#family-014) · [Source and checks](preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/)
+- [015 · Robust local repair on the cubic tree](preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf) · [Family 015](CONTENTS.md#family-015) · [Source and checks](preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/)
+- [016 · Read costs at capacity for square erasures](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf) · [Family 016](CONTENTS.md#family-016) · [Source and checks](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/)
+- [017 · Strict marginal thresholds in bipartite graphs and cubic exact-one systems](preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf) · [Family 017](CONTENTS.md#family-017) · [Source and checks](preprints/Strict-marginal-thresholds-December-15-2026/)
+- [018 · The lower packing spectrum of four lifted residues](preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf) · [Family 018](CONTENTS.md#family-018) · [Source and checks](preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/)
+- [019 · The central fiber and golden-ratio scaling of the CAP tiling](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf) · [Family 019](CONTENTS.md#family-019) · [Source and checks](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/)
+- [003A · Early disclosure of parity requests in a bounded-storage wallet](notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf) · [Family 003](CONTENTS.md#family-003) · [Source and checks](notes/Early-disclosure-of-parity-requests-December-15-2026/)
+- [004A · Witnesses in binary archives with signed edits](notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf) · [Family 004](CONTENTS.md#family-004) · [Source and checks](notes/Witnesses-in-binary-archives-December-15-2026/)
+- [005A · Exact division and local layouts in tensor trees](notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf) · [Family 005](CONTENTS.md#family-005) · [Source and checks](notes/Exact-division-and-local-layouts-December-15-2026/)
+- [006A · Prediction with restricted reads](notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf) · [Family 006](CONTENTS.md#family-006) · [Source and checks](notes/Prediction-with-restricted-reads-December-15-2026/)
+
+Paper 016 includes the two-dimensional frequency bound. Paper 017 incorporates the graph recovery argument, the 1% versus 99% promise and the polynomial verification example. The [proof catalogue](lean/README.md#recovery-and-counting) records the scope of the additional Lean work.
+
+### Six other manuscripts
+
+Six research drafts cover symbolic dynamics, Boolean Fourier analysis, graph flows, conic optimization, prediction and multi-agent governance. The [open-problems table](README.md#open-problems-and-related-work) and [searchable index](OPEN_PROBLEMS.json) connect these papers to the December 13 ProofAtlas ranking and to unranked questions.
 
 - [Strong Shift Equivalence for Two Families of Positive Two-by-Two Matrices](preprints/Strong-shift-equivalence-December-15-2026/paper.pdf) · [Family 007](CONTENTS.md#family-007) · [Source and checks](preprints/Strong-shift-equivalence-December-15-2026/)
 - [Fourier Entropy of Wide DNFs and Constant-Error Concentration](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf) · [Family 008](CONTENTS.md#family-008) · [Source and checks](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/)

@@ -1,0 +1,13 @@
+mod 4: 256 matrices, 56 triples (10 zero, 17 reached one tree), 433 quotient tables
+mod 8: 4096 matrices, 56 triples (8 zero, 13 reached one tree), 580 quotient tables
+Compressed three-bit tables: 256 modulo 4, 64 modulo 8
+Annihilator checks modulo 4: 256
+Random tests, exhaustive addresses, vanishing sums: 64 18432 30
+XOR matchings, trees, exhaustive addresses (both cases): 3 128
+XOR matchings, trees, exhaustive addresses (both cases): 7 4096
+Walsh: 4 trees, 12 bits, mod 4 zero: True max arity, max retained, candidates: (3, 3, 41)
+Walsh: 4 trees, 12 bits, mod 8 zero: False max arity, max retained, candidates: (3, 4, 44)
+Walsh: 16 trees, 48 bits, mod 16 zero: True max arity, max retained, candidates: (3, 15, 196)
+Walsh: 16 trees, 48 bits, mod 32 zero: False max arity, max retained, candidates: (3, 16, 199)
+Walsh: 64 trees, 192 bits, mod 64 zero: True max arity, max retained, candidates: (3, 63, 902)
+Walsh: 64 trees, 192 bits, mod 128 zero: False max arity, max retained, candidates: (3, 64, 907)

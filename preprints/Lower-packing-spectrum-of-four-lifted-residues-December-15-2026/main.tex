@@ -1,0 +1,453 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={The lower packing spectrum of four lifted residues},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape The lower packing spectrum of four lifted residues}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Ur}{\mathcal U}
+\newcommand{\lang}{\mathcal L}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sref}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\setlength{\emergencystretch}{1.3em}
+\widowpenalty=10000 \clubpenalty=10000
+\linespread{1.075}\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\den}{d^{*}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathbf u}
+\newcommand{\V}{\mathbf v}
+\newcommand{\A}{A_{r,\ell}}
+\newcommand{\cdist}[1]{\left\|#1\right\|}
+\setcounter{tocdepth}{1}
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}MATHEMATICS\enspace / \enspace 018}
+  \fancyhead[R]{\small\itshape\color{muted}Discrete packing}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\renewcommand{\abstractname}{\color{teal}Abstract}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries The lower packing spectrum of four lifted residues\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Independent research preprint\par}
+\end{center}
+
+\begin{abstract}
+For each prime $r\ge5$, delete four prescribed sites from an interval of $6r$ integers and add a second representative of each of four other residues modulo $6r$. The histogram modulo $6r$ is independent of the four signed lifts. We classify all lifts for which the optimal fraction of the line covered by disjoint translates is below $4/9$. The only such optima are $3/7$, $28/65$, $44/101$ and $52/119$. Across all primes and lifts the least accumulation point is $4/9$. In the minimizing family the unique periodic optimizer up to translation has gap $14r$. For periodic packings whose fraction of gaps different from $14r$ tends to $\theta$, the sharp limiting coverage is $6r/(14r+3\theta)$. The proof combines a four-speed theorem of Yi, Gill, Kim and Bu with a common packing on a $10\times5$ torus, finite placements and sharp bounds on adjacent gaps.
+\end{abstract}
+
+{\small\tableofcontents}
+
+\section{Fixed offsets and the main theorem}\label{intro}
+A job launched at $t$ reserves the slots $t+A$ on one machine. Slots between operations may be used by other copies. If only the numbers of requests in each phase of a cycle are known, what do they tell us about the best achievable utilization? We study this question for identical jobs with unlimited demand and no setup delays. Translating $A$ removes negative offsets without affecting any packing.
+ 
+For $E\subseteq\Z$ write
+\[
+ \den(E)=\limsup_{N\to\infty}\ \sup_{a\in\Z}
+     \frac{|E\cap[a,a+N)|}{N}.
+\]
+A packing of a finite nonempty template $A$ is a set $C\subseteq\Z$ for which the addition map $C\times A\to\Z$ is injective. Its center density is $\den(C)$ and its covered fraction is $\den(C+A)=|A|\den(C)$. For each $a\in A$, shifting a counting interval by $a$ changes the count by at most $2|a|$. Sum over $a$ and use disjointness. Define
+$\rho(A)=\sup_C \den(C+A)$ over such packings. We call the set of all values of $\rho$ on a family its \emph{packing spectrum}.
+
+For the rest of the paper, $r\ge5$ is prime, $m=6r$, and $I=\{0,\ldots,m-1\}$. Take the ordered list of positions $p$ and set of holes $H$ given by
+\[
+ p=(0,2r+6,3r+6,5r),\qquad H=\{6,2r,3r,(5r+6)\bmod m\}.
+\]
+For $\ell=(\ell_0,\ldots,\ell_3)\in(\Z\setminus\{0\})^4$ set
+\begin{equation}\label{template}
+  \A=(I\setminus H)\ \cup\ \{p_i+m\ell_i:0\le i<4\}.
+\end{equation}
+We call $\ell_i$ the layer of the $i$th lift. The four $p_i$ are distinct elements of $I\setminus H$. Indeed, for $a\in\{0,\dots,5\}$ and $b\in\{0,1\}$ the residues $ar+6b\bmod m$ are distinct, as one sees by first reducing modulo $r$. In particular $|\A|=m$. At $r=5$ the last hole wraps around to position $1$. Both the order and signs of the layers matter. The original sites $p_i$ remain in the interval.
+
+\begin{theorem}[Lower spectrum]\label{main}
+Put $\U=(-1,4,3,2)$ and $\V=(-1,3,-4,2)$. All parameters for which $\rho(\A)<4/9$ are in the following table. The final column lists the successive center gaps in a periodic optimizer.
+\begin{center}
+\begin{tabular}{@{}lccr@{}}
+\toprule
+Layers & Prime $r$ & $\rho(\A)$ & Repeating gaps\\
+\midrule
+$\U$ & $r\ge11$ & $3/7$ & $14r$\\
+$\V$ & $7$ & $28/65$ & $48,147$\\
+$\V$ & $11$ & $44/101$ & $72,231$\\
+$\V$ & $13$ & $52/119$ & $84,273$\\
+\bottomrule
+\end{tabular}
+\end{center}
+As $r$ and $\ell$ vary, the least accumulation point of the spectrum is $4/9$. In fact,
+\[
+ \rho(A_{r,\V})=\frac{12r}{27r-6}\qquad\text{for every prime }r\ge19.
+\]
+For $\ell=\U$ and $r\ge11$, among periodic packings with a proportion $f$ of gaps unequal to $14r$ the coverage is at most $6r/(14r+3f)$. For every $0\le\theta\le1$ this bound is sharp in the limit $f\to\theta$ (Corollary~\ref{stability}).
+\end{theorem}
+
+\paragraph{What the histogram misses.}
+The full histogram modulo $m$ has multiplicity zero on $H$, two on the $p_i$ and one elsewhere. Relative to $I$ its generating polynomial modulo $X^m-1$ is
+\[
+ (1-X^{3r})(1-X^{2r})(1-X^6).
+\]
+Each proper divisor $q$ of $m$ divides at least one of the three exponents. Reduction modulo $X^q-1$ therefore gives the histogram of $I$. Scheduling with period $m$ makes multiplicity errors on only $8/m$ of the slots, a fraction tending to zero. Still, for $\U$ the best disjoint utilization is $3/7$ for all $r\ge11$. At $r=11$ both $\U$ and $\V$ reserve 66 slots with identical phase counts. Their optimal utilizations are $66/154$ and $132/303$, respectively. The first two values in the spectrum differ by $1/455$.
+
+\paragraph{Relation to earlier results.}
+The product is a cuboid in the sense of {\L}aba and Londner \cite[Definition~5.4]{LL}. A packing is an independent set in the integer distance graph with forbidden distances $(A-A)\cap\Z_{>0}$. Carraher et al.\ \cite[Theorem~1]{CGHRS} give periodic attainment for finite distance sets. Their density convention gives the same optimum here. Indeed, periodically copying the centers in a length-$N$ interval with a buffer of $\max A-\min A$ empty slots costs a vanishing fraction of the interval as $N\to\infty$. Natalchenko and Sagdeev \cite[Theorems~2--3]{NS} treat sets with two nonmixed gap lengths.
+
+The circle bound in Section~\ref{circle} uses only the absolute layers. For the surviving shapes every packing on $3r\Z$ has coverage at most $2/5$. Sections~\ref{torus}--\ref{finite} use the signed placements on finer grids to reach $4/9$ except at two ordered vectors. Sections~\ref{minimum}--\ref{limit} determine their optima by bounding successive gaps on the full line.
+
+\section{A reduction to four consecutive speeds}\label{circle}
+
+Call a positive center difference \emph{legal} if it lies outside $A-A$.
+
+\begin{lemma}[Periodic test]\label{periodic}
+Let $T>0$ be an integer and $C_0\subseteq\{0,\ldots,T-1\}$. The centers $C_0+T\Z$ form a packing precisely when
+\begin{equation}\label{test}
+  |\{(a+c)\bmod T:a\in A,\ c\in C_0\}|=|A|\,|C_0|.
+\end{equation}
+In this case the covered fraction is $|A|\,|C_0|/T$.
+\end{lemma}
+\begin{proof}
+Any equality between distinct pairs modulo $T$ becomes a collision by shifting one center by a multiple of $T$. Conversely, every collision reduces to such an equality. Counting residues gives the formula.
+\end{proof}
+
+Consider potential centers $3rn$, where $n\in\Z$. A forbidden positive difference between indices belongs to
+\begin{equation}\label{speeds}
+ \{1\}\ \cup\ \{2|\ell_i|:0\le i<4\}.
+\end{equation}
+An even difference corresponds to a multiple of $m$, so it can only come from two representatives of the same residue. For an odd difference greater than one, the spacing exceeds the diameter of the base $I\setminus H$. A lift cannot participate either, since adding $3r$ to any $p_i$ modulo $m$ gives a hole.
+
+We apply the classical circle bound for distance graphs \cite[Eq.~(1.2)]{Liu}. The choice between two halves of the circle parameter handles the extra distance $1$ in \eqref{speeds}.
+
+\begin{lemma}[Circle construction]\label{arc}
+Let $0<\alpha\le 1/4$ be rational. If there is an $s\in\RR$ such that $\cdist{s\ell_i}\ge\alpha$ for all $i$, where $\cdist{x}$ is distance to the nearest integer, then $\rho(\A)\ge 2\alpha$.
+\end{lemma}
+\begin{proof}
+We may take $s$ rational since the constraints on $[0,1]$ cut out finitely many closed intervals with rational endpoints, allowing singletons. Choose $t=s/2$ or $(s+1)/2$ with $\cdist{t}\ge1/4$. Each forbidden difference in \eqref{speeds} has displacement at least $\alpha$ on multiplication by $t$ modulo one. Select every $n$ with $nt\bmod 1$ in a fixed half-open arc of length $\alpha$. Two selected points have circular distance strictly below $\alpha$, hence the centers are legal. The selection is periodic. Averaging over the position of the arc gives a placement selecting at least a fraction $\alpha$ of the indices. Multiplication by $|A|/(3r)=2$ gives the claim.
+\end{proof}
+
+\begin{proposition}\label{reduce}
+Unless $\ell=k d$ for some $k\ge1$ and signed permutation $d$ of $(1,2,3,4)$, there is a periodic packing of covered fraction at least $4/9$.
+\end{proposition}
+\begin{proof}
+For four distinct positive integers, divide by their common gcd. By \cite[Corollary~1.3(ii)--(iii), \S8]{YGKB}, the primitive speed sets with maximum simultaneous distance below $2/9$ are $\{1,2,3,4\}$ and $\{1,3,4,7\}$. Yi et al.\ credit Chen \cite{Chen} for identifying the two tight sets. Their gap theorem supplies the threshold $2/9$ for every other primitive set. A common factor merely reparametrizes the circle. If fewer than four distinct absolute layers occur, add new distinct speeds to reach four, taking the largest more than seven times the smallest. This avoids both exceptional shapes. Thus Lemma~\ref{arc} applies with $\alpha=2/9$ except for the stated two shapes.
+
+For absolute layers $k\{1,3,4,7\}$ write $n=2kq+b$, $0\le b<2k$. For even $b$ choose $q\bmod8$ in $\{0,2\}$, and for odd $b$ choose it in $\{4,6\}$. Consecutive indices cannot both be chosen, including at the wrap where $q$ changes parity. For fixed $b$, two selected $q$'s differ by $0$ or $\pm2$ modulo 8. The even forbidden differences in \eqref{speeds} would require a $q$-difference in $\{\pm1,\pm3,\pm4,\pm7\}$, which is impossible. The chosen fraction is $1/4$ of the indices, giving coverage $1/2$.
+\end{proof}
+
+For $\ell=kd$ with consecutive absolute speeds, each fixed $b$ instead allows at most one of every five consecutive $q$'s. The centers on $3r\Z$ thus give at most $2/5$ coverage. With all centers in a single coset of this lattice the same obstruction holds. We pass to the finer grid $r\Z$.
+
+
+\section{A common packing on a small torus}\label{torus}
+Assume $\ell=kd$ as above. For centers $rn$ the residues of template positions modulo $r$ stay fixed. Write a position as $b+rz$, $0\le b<r$, and call its set of possible $z$'s a fiber. Up to translation, the fibers are
+\begin{align*}
+ F_* &= \{0,1,2,3,4,5\},\\
+ F_0 &= \{0,1,4,5,6kd_0,5+6kd_3\},\\
+ F_6 &= \{1,2,3,4,2+6kd_1,3+6kd_2\}.
+\end{align*}
+Here $F_0$ and $F_6$ come from residues 0 and $6\bmod r$. At $r=5$ the latter fiber is $F_6+1$. This follows by inserting the four lifts in \eqref{template} and deleting the corresponding holes. Thus $n$ index centers modulo $L$ give a packing of fraction $6n/L$ if and only if \eqref{test} holds for each fiber separately using the same centers modulo $L$.
+
+Write each entry of a fiber as $x+6ky$, with $0\le x\le5$. Denote the three sets of pairs $(x,y)$ by $\widehat F_*,\widehat F_0,\widehat F_6$, respectively. For example,
+\[
+ \widehat F_0=\{(0,0),(1,0),(4,0),(5,0),(0,d_0),(5,d_3)\}.
+\]
+\begin{lemma}[Four centers]\label{four}
+On $G=\Z/10\Z\times\Z/5\Z$ there is a common set $W$ of four centers such that $|W+\widehat F|=24$ for each of the three pair sets.
+\end{lemma}
+\begin{proof}
+Multiply the second coordinate by $d_0^{-1}$ modulo 5. Encode the normalized tuple $d_0^{-1}d$ as four digits. In $d$ modulo 5 there are two entries in $\{\pm1\}$ and two in $\{\pm2\}$. This property survives normalization. Since the first digit is 1, there are at most $3\cdot 2^3=24$ patterns. The table covers all of them. The origin belongs to every witness.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Normalized tuples & Other centers in normalized coordinates\\
+\midrule
+1123, 1133, 1221, 1231, 1234, 1243, 1321, 1331, 1343 & $(2,1),(4,2),(6,3)$\\
+1122, 1312, 1313, 1342, 1422, 1423 & $(2,3),(4,1),(6,4)$\\
+1132, 1242 & $(2,1),(4,3),(6,4)$\\
+1212, 1432 & $(2,4),(4,3),(6,2)$\\
+1213, 1433 & $(2,2),(4,1),(6,3)$\\
+1224, 1324, 1334 & $(1,1),(3,2),(4,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each listed tuple, adding the four centers to each six-point set gives 24 distinct pairs after reduction modulo $(10,5)$. These 72 cardinality checks are also reproduced in \texttt{code/check.py}. Multiply the second coordinates of the centers by $d_0$ modulo 5 to undo normalization.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{torus.pdf}
+\caption{For $d=(1,2,3,4)$ the same four centers fit all three fibers on the torus. A label $j$ marks the six sites occupied by the translate at $(2j,j)$. No two labels share a site.}
+\label{image}
+\end{figure}
+
+\begin{proposition}\label{large}
+For every signed permutation $d$ and $k\ge7$, one has $\rho(A_{r,kd})\ge4/9$.
+\end{proposition}
+\begin{proof}
+Represent $W$ by pairs $0\le i<10$, $0\le j<5$. Take all index centers
+\begin{equation}\label{strip}
+ C_0=\{u+6kj:0\le u\le6k-6,\ (u\bmod10,j)\in W\}
+ \qquad\bmod 30k .
+\end{equation}
+For an added point $x+6ky$ we have $0\le u+x<6k$. A collision therefore forces equality of $u+x$ over the integers and equality of $j+y$ modulo 5. Reducing the first equality modulo 10 gives a collision in $G$. By Lemma~\ref{four} the two contributing torus centers and the two original fiber points coincide. The first equality then forces the same $u$. This proves injectivity.
+
+The possible first coordinates in $W$ are $\{0,2,4,6\}$ or $\{0,1,3,4\}$, each occurring once. Hence the smaller count is
+\[
+ M(k)=|\{u\in[0,6k-6]\cap\Z:u\bmod10\in\{0,2,4,6\}\}|.
+\]
+For $k=7,8,9,10,11$ these counts are $16,18,20,23,25$. As $M(k+5)=M(k)+12$, the inequality $9M(k)\ge20k$ persists for every $k\ge7$. The coverage is at least $6M(k)/(30k)\ge4/9$.
+\end{proof}
+
+
+\section{A finite check at six small scales}\label{finite}
+The remaining lower bounds use two finite calculations. We spell out the loop ranges and acceptance tests so that they can be checked without a search library.
+
+\begin{lemma}\label{small}
+For $1\le k\le6$, every signed permutation $d$ except the 24 cases listed below at $k=1$ admits a packing of coverage at least $4/9$ on $r\Z$.
+\end{lemma}
+\begin{proof}[Proof by finite enumeration]
+For each of the $6\cdot4!\cdot2^4=2304$ inputs, try $n=1,2,3$ in order. For each integer $6n\le L\le\lfloor27n/2\rfloor$, take 0 and every increasing list of $n-1$ elements of $[6,L-6]$. Accept a list if \eqref{test} holds for $F_*, F_0,F_6$ with $T=L$. For $n=1$ the additional list is empty. A success gives $6n/L\ge4/9$. The verifier groups the witnesses by first successful $n$. A failed search supplies no upper bound.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$&$n=1$&$n=2$&$n=3$&Residual\\
+\midrule
+1&192&148&20&24\\
+2&192&164&28&0\\
+3&300&68&16&0\\
+4&312&64&8&0\\
+5&88&236&60&0\\
+6&200&112&72&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This yields 2,280 witnesses. The verifier checks that the residual list consists exactly of $\U,\V$ and the 22 tuples in Table~\ref{affine}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Physical periods $T$ for each of 22 layer tuples at $k=1$. Use the center 0 and, where specified, the second center $c$. The displayed formulas apply for $r\ge101$.}
+\label{affine}
+\begin{tabular}{@{}rrr@{\hspace{.35in}}rrr@{}}
+\toprule
+$d$ & $T$ & $c$ & $d$ & $T$ & $c$ \\
+\midrule
+$(-4,-1,-2,-3)$ & $11r-6$ & --- & $(-1,-2,-3,-4)$ & $13r-6$ & ---\\
+$(-4,1,-2,3)$ & $12r-6$ & --- & $(-1,3,2,-4)$ & $13r+6$ & ---\\
+$(-4,2,-1,3)$ & $23r+1$ & $8r$ & $(-1,4,-3,2)$ & $27r-6$ & $9r$\\
+$(-4,2,1,-3)$ & $11r+6$ & --- & $(1,-4,3,-2)$ & $7r+6$ & ---\\
+$(-3,1,-2,4)$ & $26r$ & $8r+7$ & $(1,-3,4,-2)$ & $21r$ & $6r+7$\\
+$(-3,2,-1,4)$ & $27r$ & $11r+6$ & $(2,-4,3,-1)$ & $21r+7$ & $9r$\\
+$(-2,-3,-4,1)$ & $12r-3$ & --- & $(2,-3,4,-1)$ & $12r+3$ & ---\\
+$(-2,3,-4,1)$ & $12r-3$ & --- & $(3,-1,-2,4)$ & $11r-6$ & ---\\
+$(-2,4,-3,1)$ & $23r+6$ & $11r+7$ & $(3,2,1,4)$ & $11r+6$ & ---\\
+$(-2,4,3,1)$ & $19r+6$ & $8r$ & $(4,-2,-3,1)$ & $13r-6$ & ---\\
+$(-1,-3,-4,2)$ & $27r-6$ & $8r$ & $(4,3,2,1)$ & $12r+6$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{aff}
+For each tuple in Table~\ref{affine}, $\rho(A_{r,d})\ge4/9$ at every prime $r\ge5$.
+\end{lemma}
+\begin{proof}
+For $5\le r\le101$ check the table directly by \eqref{test} on $A_{r,d}$ and check $54rn\ge4T$ for $n$ centers. For the 39 of 528 pairs where a test fails, try $n=1,2$ and all integers $6rn\le T\le\lfloor27rn/2\rfloor$. Use $\{0\}$ if $n=1$ or $\{0,c\}$ for $1\le c\le\lfloor T/2\rfloor$ otherwise. The replacement counts at $r=5,7,11,13,17,19,23$ are respectively $15,10,8,3,1,1,1$. All checks pass after replacement. No other prime through 101 needs a change.
+
+To justify the infinite range, write $T=jr+b$, $c=ar+e$. Here $7\le j\le27$, $0\le a\le11$ and $|b|,|e|\le7$. At $r=101$ the full translated integer intervals are disjoint modulo $T$, as verified by cyclic center spacings at least $6r$. The spacing inequalities persist since each comparison is affine with integral slope and absolute constant below 101.
+
+A collision involving a lift is a test of two lifted sites for equality or of a lifted site against a base interval with four holes, allowing a shift by $hT$. All unwrapped sites lie within $[-24r-7,40r+13]$. For $r\ge101$, $11(7r-7)>64r+20$, so $|h|\le10$ suffices. Every comparison now has integral slope and absolute constant at most $2\cdot13+10\cdot7+1<101$. Its sign, including equality, is constant on $r\ge101$. Thus the verified injectivity at 101 persists. Finally $54n\ge4j$ in every row, so $54rn\ge4T$ persists as well.
+\end{proof}
+
+
+\section{The minimum and a stability bound}\label{minimum}
+For three consecutive centers, the two gaps $u,v$ and their sum must all be legal. If $u+v\ge L$ for every such pair, the alternating subsequences of any finite list of centers have spacing at least $L$. An interval of length $N$ holds at most $2N/L+2$ centers. Thus
+\begin{equation}\label{gap}
+  \rho(A)\le 2|A|/L.
+\end{equation}
+In a nonempty periodic packing the mean of the sums of adjacent gaps is twice the mean gap. Equality in \eqref{gap} forces every such sum to equal $L$.
+
+\begin{proposition}\label{extreme}
+For $r\ge11$ the template $A_{r,\U}$ has optimal covered fraction $3/7$. Its periodic optimizers are precisely the translates of $14r\Z$. If center gaps of $14r$ are excluded, the optimal fraction is $6r/(14r+3)$.
+\end{proposition}
+\begin{proof}
+The four lifts are $-6r,17r,21r+6,26r+6$. We claim that for $u\le v$ with $u,v,u+v$ legal and $u+v<29r$, the only possibilities are
+\begin{equation}\label{two}
+ (u,v)=(14r,14r)\quad\text{or}\quad(9r,19r+6).
+\end{equation}
+For $r=11,13$ this follows by forming $D=\{a-b:a,b\in A_{r,\U},\,a>b\}$ and enumerating the unordered pairs in $[1,29r-1]\setminus D$ whose sum is also in this set. The resulting lists are $(154,154),(99,215)$ and $(182,182),(117,253)$.
+
+Suppose $r\ge17$. Every spacing below $6r$ occurs among base points. For $1\le t\le6r-9$ there are at least nine pairs in $I$ separated by $t$, and four deletions remove at most eight. Each $6r-8\le t<6r$ is itself retained along with 0. The following bands are the distances between each lifted site and the full base interval. Each band is forbidden apart from the four deletions shown.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Site & Band & Exceptions within that band\\
+\midrule
+$-6r$ & $[6r,12r-1]$ & $6r+6,8r,9r,11r+6$\\
+$17r$ & $[11r+1,17r]$ & $12r-6,14r,15r,17r-6$\\
+$21r+6$ & $[15r+7,21r+6]$ & $16r,18r+6,19r+6,21r$\\
+$26r+6$ & $[20r+7,26r+6]$ & $21r,23r+6,24r+6,26r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both gaps must be below $23r$, since the other is at least $6r$. Keeping only exceptions that survive every band gives
+\[
+ 6r+6,\ 8r,\ 9r,\ 14r,\ 15r,\ 18r+6,\ 19r+6,\ 21r .
+\]
+The sums below $29r$ from this list are
+\[
+\begin{gathered}
+12r+12,\ 14r+6,\ 15r+6,\ 16r,\ 17r,\ 18r,\ 20r+6,\ 21r+6,\ 22r,\\
+23r,\ 24r,\ 24r+12,\ 25r+12,\ 26r+6,\ 27r+6,\ 28r,\ 28r+6 .
+\end{gathered}
+\]
+The first fourteen are forbidden by the bands, and $27r+6=(21r+6)-(-6r)$. The last two come only from \eqref{two}, proving the claim.
+
+To see that both patterns are feasible, take centers $14r\Z$ or $\{0,9r\}+(28r+6)\Z$. Up to the diameter $32r+6$ the possible separations are respectively $14r,28r$ and $9r,19r+6,28r+6$. They avoid the base and band differences. They also avoid the six positive lift differences
+$4r+6,5r,9r+6,23r,27r+6,32r+6$. At $r=11,13$ one may check the two periods directly by \eqref{test}. Equation~\eqref{gap} with $L=28r$ now gives the optimum and periodic uniqueness. If $14r$ is excluded, take $L=28r+6$.
+\end{proof}
+
+For the two smaller primes, use centers $\{0,31,101\}$ modulo $171$ at $r=5$ and $\{0,41,139\}$ modulo $237$ at $r=7$. They give $90$ and $126$ distinct residues respectively, more than $4/9$ of each period.
+
+\begin{corollary}\label{stability}
+Fix $r\ge11$ and layers $\U$. In a nonempty periodic packing let $f$ be the fraction of gaps different from $14r$ and $\tau$ the fraction of cyclic adjacencies where precisely one gap is $14r$. Its covered fraction is at most
+\[
+ \frac{6r}{14r+3f+(r-3)\tau/2}.
+\]
+The largest limiting covered fraction for a sequence of periodic packings with $f\to\theta$ equals $6r/(14r+3\theta)$ for every $0\le\theta\le1$.
+\end{corollary}
+\begin{proof}
+Let $e(u)=\mathbf{1}_{u\ne14r}$. By \eqref{two},
+\[
+ u+v\ge28r+3(e(u)+e(v))+(r-3)|e(u)-e(v)|.
+\]
+Average around a period. For sharpness, concatenate long strings of $14r$ gaps and alternating $9r,19r+6$ gaps, in the desired proportions by number of gaps. Insert a $40r$ gap at each of the two cyclic joins. Each separation crossing a join exceeds the diameter. The joins have vanishing frequency, and the mean gap tends to $14r+3\theta$. The two pure cases use the schedules in Proposition~\ref{extreme}.
+\end{proof}
+
+
+\section{The other low values and the accumulation point}\label{limit}
+The lifts for $\V$ are $-6r,20r+6,-21r+6,17r$. The diameter is $41r$.
+
+\begin{proposition}\label{vopt}
+For $A_{r,\V}$ the optimum is $12r/L$, where
+\[
+L=
+\begin{cases}
+131 & r=5,\\
+27r+6 & r\in\{7,11,13\},\\
+455 & r=17,\\
+27r-6 & r\ge19 .
+\end{cases}
+\]
+\end{proposition}
+\begin{proof}
+For the five small primes the following table lists every unordered pair $u,v$ with $u,v,u+v$ legal and $u+v\le L$. Subtract all pairs of sites of the explicit template, remove the positive differences from $[1,L]$, and test sums as in Proposition~\ref{extreme}.
+\begin{center}\small
+\begin{tabular}{@{}rrllc@{}}
+\toprule
+$r$ & $L$ & First pair & Second pair & $12r/L$\\
+\midrule
+5 & 131 & $(31,100)$ & $(40,91)$ & $60/131$\\
+7 & 195 & $(48,147)$ & $(63,132)$ & $28/65$\\
+11 & 303 & $(72,231)$ & $(99,204)$ & $44/101$\\
+13 & 357 & $(84,273)$ & $(117,240)$ & $52/119$\\
+17 & 455 & $(108,347)$ & --- & $204/455$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair sums to $L$ and each gives $12r$ distinct residues for centers $\{0,u\}$ modulo $L$, by \eqref{test}. The upper bound is \eqref{gap}. For each $r=7,11,13$ there are exactly two periodic optimizers up to translation, since equality forces alternation of one of the two displayed pairs.
+
+Let $r\ge19$. As before, the base forbids every distance in $[1,6r-1]$. The first two bands of Proposition~\ref{extreme} still apply. The other two bands now read
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Site & Band & Exceptions within that band\\
+\midrule
+$20r+6$ & $[14r+7,20r+6]$ & $15r,17r+6,18r+6,20r$\\
+$-21r+6$ & $[21r-6,27r-7]$ & $21r,23r-6,24r-6,26r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Suppose $u+v<27r-6$. Then both gaps are below $21r-6$. If either exceeds $20r+6$, the sum lies between $26r+7$ and $27r-7$, inclusive. This interval is entirely forbidden by the last band. Otherwise both belong to
+\[
+ 6r+6,\ 8r,\ 9r,\ 14r,\ 15r,\ 17r+6,\ 18r+6,\ 20r.
+\]
+The possible sums below $27r-6$ are
+\[
+\begin{gathered}
+12r+12,\ 14r+6,\ 15r+6,\ 16r,\ 17r,\ 18r,\ 20r+6,\ 21r+6,\\
+22r,\ 23r,\ 23r+12,\ 24r,\ 24r+12,\ 25r+6,\ 26r+6.
+\end{gathered}
+\]
+All are covered by the four forbidden bands after the indicated exceptions. This proves the upper bound.
+
+For equality take centers $\{0,6r+6\}$ modulo $27r-6$. The positive separations through the diameter are
+\[
+ 6r+6,\quad 21r-12,\quad 27r-6,\quad 33r.
+\]
+The first uses a hole, the second lies strictly between $20r+6$ and $21r-6$, and the last two exceed all four bands. None is a lift difference, since those are $26r+6,15r-6,23r,41r,3r+6,38r-6$. Hence this periodic packing has the required density.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Propositions~\ref{reduce} and~\ref{large} and Lemmas~\ref{small} and~\ref{aff} leave only $\U$ and $\V$. Proposition~\ref{extreme} and the two smaller-prime schedules settle $\U$. Proposition~\ref{vopt} gives the three remaining values below $4/9$ and, as $r$ runs through the primes at least 19, a strictly decreasing sequence of optima tending to $4/9$ from above. Only four distinct smaller values exist, so there is no smaller accumulation point.
+\end{proof}
+
+\section{Scope and reproducibility}\label{scope}
+
+\paragraph{A scheduling example.} Consider two templates with $r=11$. Starting at 0, repeatedly launch a job at the first later time whose occupied slots avoid all previous reservations. The rule accepts the following first five starts.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Layers & Earliest feasible starts & Greedy utilization & Optimal utilization\\
+\midrule
+$\U$ & $0,72,331,403,662$ & $132/331$ & $3/7$\\
+$\V$ & $0,72,303,375,606$ & $132/303$ & $132/303$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the table, reject a candidate whenever its distance from a previous start belongs to the positive differences of the template. Only earlier starts within the diameter can affect the next decision. In each row their distances, including the current start at distance zero, are identical after the third and fifth starts. Thus both sequences repeat their first two gaps. The two jobs have identical phase counts and first two starts. The greedy policy is optimal only for $\V$.
+
+\paragraph{Limitations.} The classification assumes exactly the holes, retained sites and ordered lifts in \eqref{template}. The utilization is a long-run optimum with no deadlines or queueing constraints.
+
+\paragraph{Verification.} The integer verifier \texttt{code/check.py} checks the torus table, both enumerations in Section~\ref{finite}, the finite gap lists and the periodic placements. The option \texttt{--repairs} lists all 39 replacements. It also expands 768 full schedules at $k=7$ for $r=5,11$ and checks the sharp gap estimates through prime 101. Only Proposition~\ref{reduce} needs the four-speed theorem. Signed consecutive layers at arbitrary scale give the same lower spectrum without it.
+
+\paragraph{Further questions.} Which templates attain $4/9$ exactly? More broadly, which other perturbations of an interval have a discrete spectrum below a first accumulation point that can be determined from a small list of local gap inequalities?
+
+\smallskip
+\noindent{\small\emph{Acknowledgment.} This draft was prepared with assistance from ChatGPT and Codex.}
+\begingroup
+\small
+\begin{thebibliography}{6}\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{CGHRS} J. M. Carraher, D. Galvin, S. G. Hartke, A. J. Radcliffe and D. Stolee.
+\emph{On the independence ratio of distance graphs}.
+\href{https://doi.org/10.1016/j.disc.2016.05.018}{Discrete Math. 339, 3058--3072}, 2016.
+\bibitem{Chen} Y. G. Chen. \emph{On a conjecture in Diophantine approximations, II}. J. Number Theory 37, 181--198, 1991.
+\bibitem{LL} I. {\L}aba and I. Londner. \emph{Combinatorial and harmonic-analytic methods for integer tilings}.
+\href{https://arxiv.org/abs/2106.14042v3}{arXiv:2106.14042v3}, 2022.
+\bibitem{Liu} D. D.-F. Liu. \emph{From rainbow to the lonely runner: A survey on coloring parameters of distance graphs}. \href{https://doi.org/10.11650/twjm/1500404981}{Taiwanese J. Math. 12, 851--871}, 2008.
+\bibitem{NS} A. Natalchenko and A. Sagdeev.
+\emph{Packing density of sets with only two nonmixed gaps}.
+\href{https://doi.org/10.1002/jgt.23269}{J. Graph Theory 110, 263--271}, 2025.
+\bibitem{YGKB} H. Yi, K. Gill, R. Kim and B. Bu. \emph{Barely lonely runners: four to seven speeds and short odd relations}.
+\href{https://arxiv.org/abs/2610.40694v3}{arXiv:2610.40694v3}, 2026. See Corollary~1.3 and Section~8.
+\end{thebibliography}
+\endgroup
+\end{document}
+

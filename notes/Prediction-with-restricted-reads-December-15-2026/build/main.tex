@@ -1,0 +1,133 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.02in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Prediction with restricted reads},pdfauthor={Matt Wyatt},pdfsubject={Addendum to Family 006, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Prediction with restricted reads}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}MATHEMATICS\enspace / \enspace ADDENDUM TO FAMILY 006}
+  \fancyhead[R]{\small\itshape\color{muted}Query complexity}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\parentpaper}{https://github.com/mwyatt896/math/tree/main/preprints/Exact-information-access-geometry-December-14-2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\abstractname}{\color{teal}Abstract}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000\clubpenalty=10000
+\linespread{1.04}\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries Prediction with restricted reads\par}
+\vspace{8pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small 15 December 2026\quad $\cdot$\quad Research addendum\par}
+\end{center}
+\begin{abstract}
+A client saves a summary of a binary record before it knows which parity it will need. Two reads of a four-bit record suffice with one saved bit if the client can read any pair. Restricting it to one read in each of two equal memory banks raises the minimum storage to two bits, even for nonlinear summaries and adaptive reads. We prove this separation and bound average prediction success for any downward-closed family of permitted read sets.
+\end{abstract}
+
+\section{Why the location of a read matters}
+Consider a memory controller that can serve one request per bank in a round. If two requested bits share a bank, caching one summary can change which reads the client needs. We isolate the storage cost of the bank restriction. We allow adaptive reads, so a lower bound here applies also when all reads must be issued in parallel.
+
+Let $x\in\F^n$ be the record. The client retains $s$ bits $E(x)$, then receives a mask $a\in\F^n$ and predicts $a\cdot x$ over $\F$. Every path must read a set of coordinates in the same nonempty family $\A\subseteq 2^{[n]}$, closed under taking subsets. Computation is free. The encoder may be nonlinear. Any shared or private randomness is independent of the record and mask.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Rule on four bits & Allowed sets & Storage bound & Exact storage\\
+\midrule
+Any two reads & 11 & 1 bit & 1 bit\\
+One per two-bit bank & 9 & 1 bit & 2 bits\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Prediction bound]\label{th:prediction}
+For independent uniform $x,a\in\F^n$,
+\[
+  \Pr[\text{correct}]\le \frac12+\frac12\sqrt{2^{s-n}|\A|}.
+\]
+Exact recovery of every parity on every record requires
+$s\ge n-\lfloor\log_2 |\A|\rfloor$.
+\end{theorem}
+
+For at most $q$ unrestricted reads, $|\A|=\sum_{j=0}^{\min(q,n)}\binom nj$. This recovers the exact-recovery lower bound in \cite[Theorem 1.1(2)]{parent}. In the first row of the table, save the parity of all four bits. Read the requested subset if it has size at most two. Otherwise read the complement and add the stored bit. Proposition~\ref{th:gap} proves the second row.
+
+For a prediction example, let $n=8$ and $s=1$, with one read per four-bit bank. Each bank offers five choices including no read, so $|\A|=25$. Theorem~\ref{th:prediction} bounds average success by $1/2+5/(16\sqrt{2})$, about $72.1\%$.
+
+\newpage
+\section{Prediction and exact recovery}
+\begin{proof}[Proof of Theorem~\ref{th:prediction}]
+Fix the random coins. With $N=2^n$, write $G_{a,x}$ for the sign $(-1)^{\text{predicted bit}}$ and $M_{a,x}=(-1)^{a\cdot x}$ for the correct sign. We use the relation between the rank of a matrix and its agreement with a Hadamard matrix \cite[\S2]{dewolf}.
+
+Fix a stored message $z$. On the fiber $E(x)=z$, the indicator of any reachable leaf that reads $x_i=t_i$ on $I$ is
+\[
+ \prod_{i\in I}\frac{1+(-1)^{x_i+t_i}}2.
+\]
+Each distinct coordinate contributes one factor. Expanding the product uses characters on subsets of $I$. By downward closure, all such subsets belong to $\A$. Summing over leaves with the corresponding output signs, then combining the fibers, puts every row of $G$ in the span of the same functions of $x$,
+\[
+  {\bf1}_{\{E(x)=z\}}\,(-1)^{\sum_{i\in J}x_i},
+  \qquad z\in\{0,1\}^s,\quad J\in\A.
+\]
+Let $P$ project orthogonally onto this real span. Then $G=GP$ and $\operatorname{rank}P\le 2^s|\A|$. Since $M^\top M=NI$, the squared Frobenius norm of $MP$ equals $N\operatorname{rank}P$. Thus
+\[
+ 2\Pr[\text{correct}]-1
+ =\frac{\langle G,MP\rangle_F}{N^2}
+ \le \frac{\|G\|_F\|MP\|_F}{N^2}
+ \le \sqrt{2^s|\A|/N}.
+\]
+Average over the coins. For exact recovery, set the success probability to one and use integrality of $s$.
+\end{proof}
+
+\begin{proposition}[A sufficient condition for equality]\label{th:design}
+Identify sets with their indicator vectors. If a $t\times n$ binary matrix $H$ maps $\A$ onto $\F^t$, then $n-t$ stored bits suffice for exact recovery. This is optimal when $t=\lfloor\log_2 |\A|\rfloor$.
+\end{proposition}
+\begin{proof}
+Store the parities of a basis of $\ker H$. For a request $a$, choose $u\in\A$ with $Hu=Ha$. The stored parities supply $(a+u)\cdot x$, and reading the support of $u$ supplies $u\cdot x$. Apply Theorem~\ref{th:prediction} for optimality.
+\end{proof}
+
+This extends the covering-code syndrome criterion \cite[\S IV, Proposition 1]{zye} from a Hamming ball to the permitted sets. For a bank of $2^{t_j}-1$ bits allowing one read, take each nonzero $t_j$-bit column once. Put these matrices in disjoint diagonal blocks. The allowed masks fill all syndromes, and $|\A|=2^{\sum_j t_j}$. Hence the optimum is $n-\sum_j t_j$ saved bits. For example, banks of three and seven bits require five saved bits. When only $k$ singletons and the empty set are allowed, use all nonzero columns of length $\lfloor\log_2(k+1)\rfloor$ on eligible positions, filling any remaining columns with zeros.
+
+\newpage
+\section{An exact separation for two banks}
+\begin{proposition}[Two banks of two bits]\label{th:gap}
+With at most one coordinate read in each bank, recovering every parity of a four-bit record requires exactly two stored bits.
+\end{proposition}
+\begin{proof}
+Save the XOR of each bank. In a bank where both bits are requested, use the summary. In any other bank, read the single requested bit, if any. Suppose one bit works. For zero error we can fix coins correct on all finitely many inputs. Choose a fiber with at least eight records. Represent it as a bipartite graph whose edges are the records, with row and column labels the two bank words in $\F^2$.
+
+\emph{The graph is 2-regular.} Fix a column and request the row XOR. The column supplies no information once fixed. On any three row words, the XOR separates them differently from either coordinate, so one row read cannot suffice. Each column has degree at most two, and the same holds for rows. The chosen fiber thus has exactly eight edges and all degrees equal two.
+
+\emph{The graph splits into two complete $2\times 2$ rectangles.} If a decoder for the row XOR starts with a column bit, each branch has two columns and at most one row read left. Their combined neighborhood contains at most two rows by the preceding argument. The columns have identical neighborhoods, forcing the split. The same reasoning holds with the banks interchanged.
+
+Suppose no split exists. The row XOR decoder must start with a row bit $i$. The two rows in either branch have opposite XORs. Their neighborhoods must be disjoint, so each column meets one row of each $i$-value. The column XOR decoder must start with a column bit. Each branch then has two columns of opposite XORs that must be distinguished by a single row read. The two neighbors of each column must agree on that row bit, necessarily the bit other than $i$. This partitions the columns by that other bit into two pairs with identical neighbors, forcing the split after all.
+
+\emph{A split cannot answer all requests.} Each pair of two-bit words is an affine line, with the complementary pair parallel to it. The fiber is therefore an affine hyperplane with normal $w=(w_1,w_2)$, both blocks nonzero. Along a path reading $I$, every displacement orthogonal to $w$ and zero on $I$ preserves the path. Correctness forces the target mask to annihilate all such displacements, hence to lie in $\operatorname{span}(w, e_i:i\in I)$. Every target must therefore belong to $\A\cup(\A+w)$, where $\A=\{00,01,10\}^2$. Each three-element factor intersects its nonzero translate in two points. The union has size $18-4=14$, short of sixteen.
+\end{proof}
+
+\noindent\textbf{Scope and checks.} The argument leaves open the optimum for general bank sizes. The code checks all $\binom{16}{8}=12{,}870$ candidate fibers and all 256 one-bit summaries against all 19 nonempty downward-closed families on three bits. This AI-assisted addendum concerns acquisition cost. Request privacy requires a separate analysis.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{parent} M. Wyatt. \href{\parentpaper}{Exact information-access geometry for linear and quadratic Boolean observations}. Family 006, 14 December 2026.
+\bibitem{dewolf} R. de Wolf. \href{https://homepages.cwi.nl/~rdewolf/publ/qc/qrigid.pdf}{Lower bounds on matrix rigidity via a quantum argument}.
+\bibitem{zye} Y. Zhang, E. Yaakobi and T. Etzion. \href{https://yaakobi.net.technion.ac.il/files/2020/07/100_FPIR_ISIT19.pdf}{Bounds on the length of functional PIR and batch codes}. ISIT, 2019.
+\end{thebibliography}
+\endgroup
+\end{document}

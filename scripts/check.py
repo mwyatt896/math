@@ -64,7 +64,7 @@ def main():
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or later.")
     pages = [*ROOT.glob("*.md"), *ROOT.glob("preprints/*/*.md"),
-             *ROOT.glob("lean/*.md"), *ROOT.glob(".github/*.md")]
+             *ROOT.glob("notes/*/*.md"), *ROOT.glob("lean/*.md"), *ROOT.glob(".github/*.md")]
     for page in pages:
         check_links(page)
     papers = sorted(p for p in (ROOT / "preprints").iterdir() if p.is_dir())
@@ -72,7 +72,11 @@ def main():
         raise SystemExit("Empty catalogue")
     for paper in papers:
         check_paper(paper)
-    print(f"OK. Checked {len(papers)} manuscript directories and {len(pages)} Markdown files.")
+    supplements = sorted(p.parent for p in (ROOT / "notes").glob("*/paper.pdf"))
+    for supplement in supplements:
+        check_paper(supplement)
+    print(f"OK. Checked {len(papers)} manuscript directories, "
+          f"{len(supplements)} supplements and {len(pages)} Markdown files.")
 
 
 if __name__ == "__main__":

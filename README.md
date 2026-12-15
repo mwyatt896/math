@@ -51,33 +51,55 @@ That’s taken me into a few areas of mathematics.
 
 ## Open problems and related work
 
-**12 papers · 10 ranked problems · 2 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
+**19 papers · 4 supplements · 13 ranked problems · 6 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
 
-Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 12 papers appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
+Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 19 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
 
-Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The final two rows cover Mansour’s conjecture and the limited-lookahead question posed in Paper 012.
+Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The six unranked questions include conjectures and questions raised in the manuscripts. A letter after a paper number links to a supplement in that family.
 
-These are independent, AI-assisted drafts awaiting review. The unrestricted problems remain open in this work. **DNF** means *disjunctive normal form*, an OR of ANDs. Each AND is a term, and its width counts the variables it tests.
+These are independent, AI-assisted drafts awaiting review. The ranked problems remain open in this work. Paper 013 proposes a proof of an unranked Hat tiling conjecture under the stated geometric hypotheses. **DNF** means *disjunctive normal form*, an OR of ANDs. Each AND is a term, and its width counts the variables it tests.
 
 | Rank | Open problem | Research paper | Relevance | Finding and why it matters | Relevant contributions |
 | --- | --- | --- | --- | --- | --- |
 | **#1** | [P versus NP][q1] | [002 · Partial SAT solutions][p2] | **Sharp threshold** | Given one solution per single-clause deletion, we can decide SAT in polynomial time if the supplied solutions differ pairwise in at most three bits. Allowing four makes the problem NP-complete. | [Three-bit algorithm][s1] and [four-bit hardness proof][sat4]. [Burjons et al.][burjons] study the case without an agreement bound. |
 | **#1** | [P versus NP][q1] | [004 · Reading one coefficient][p4] | **Equivalence** | Matrix size, rank and column weights alone cannot predict lookup cost. Two families match on all three, yet one permits fast exact counting and the other makes even deciding whether a match exists NP-complete. | [Theorem 1.1][s3] compares the families. For the hard [fixed-weight XOR query][fixed], polynomial [build and query times][s2] are possible exactly if P = NP. |
+| **#1** | [P versus NP][q1] | [004A · Retrieving witnesses][doc004A] | **Restricted search** | A client can retrieve a match by its rank without listing earlier matches. Deciding insertions first and then retiring one vertex at a time adds at most two to the auxiliary width. | [Theorem 2.1][doc004Ar1] assumes an ordered decomposition. [Corollary 3.1][doc004Ar2] explains why unrestricted counting can still be hard. |
 | **#1** | [P versus NP][q1] | [006 · Information access][p6] | **Restricted case** | When logarithmically many parity tests can turn the paper’s 3-SAT encoding into linear systems, the algorithm finds them and solves the instance in polynomial time. It needs no advance list of tests. | [Theorems 4.1][s5] and [4.2][algs] cover discovery and search. See [Bei et al.][bei] on the underlying subspace problem. |
+| **#1** | [P versus NP][q1] | [017 · Marginal thresholds][doc017] | **Equivalence** | For covered cubic exact-one systems, a deterministic polynomial-time test for whether a variable occurs in under 1% or over 99% of solutions would be equivalent to P = NP. The test is efficient on one graph-derived subclass. | [Corollary 6.4][doc017r3] proves the gap even with a unique cover up to permutation. [Proposition 7.1][doc017r4] identifies what a random check can verify. |
 | **#6** | [Existence of one-way functions][q6] | [003 · Wallet storage][p3] | **Motivation only** | With one bit of storage, an early hint about which of three bits will be requested raises the best recovery rate from 3/4 to 5/6. Security estimates must account for when hints arrive. | [Optimal recovery][hint] with [unlimited computation][s8] in a [random access code][ambainis]. The calculation gives no one-wayness guarantee. |
+| **#6** | [Existence of one-way functions][q6] | [003A · Parity requests][doc003A] | **Motivation only** | A relay that knows the sum of two request masks can save one parity and recover the sum of the two outputs. Each request mask can still look uniform on its own. | [Theorem 3.1][doc003Ar1] groups repeated masks. [Corollary 4.1][doc003Ar2] bounds the effect of hints in a classical storage model. Neither establishes one-wayness. |
 | **#8** | [NP versus P/poly][q8] | [004 · Reading one coefficient][p4] | **Equivalence** | With unlimited preparation time, a small, fast index for fixed-weight XOR queries exists exactly if NP ⊆ P/poly. This separates the cost of using an index from the cost of building it. | [Section 4.2][s2] requires polynomial storage and query time for every target of a given size. See [Bruck and Naor][bruck] on preprocessing. |
 | **#19** | [P versus BPP][q19] | [001 · MaxLin2 above average][p1] | **Related technique** | The algorithm finds an assignment that beats the average score on parity equations by at least k whenever one exists. It removes randomness from both preprocessing and search. | [Search][s6] takes $4^{k+o(k)}$ times a polynomial in input size. [Preprocessing][s13] leaves $O(k^2)$ variables. See [Datta, De and Sanyal, §7][dds]. |
 | **#52** | [Polynomial identity testing][q52] | [005 · Tensor readout][p5] | **Restricted case** | The test detects when differently arranged tensor trees cancel. If they don’t, it finds a nonzero coefficient without expanding a table that could be exponentially large. | [Theorem 1.1][s4] gives a deterministic polynomial-time test for a fixed number of explicit trees modulo $2^h$, adapting [Gurjar et al.][gurjar]. |
+| **#52** | [Polynomial identity testing][q52] | [005A · Local tree layouts][doc005A] | **Restricted case** | A deterministic test finds a discrepancy even when the number of different whole trees grows. It suffices to bound the number of local layouts within each shared cluster. | [Theorem 3.1][doc005Ar1] tests sums on a common hierarchy modulo a power of two. [Theorem 2.1][doc005Ar0] handles exact division on one tree. |
 | **#110** | [Log-rank conjecture][q110] | [006 · Information access][p6] | **Related model** | For quadratic Boolean functions, the paper calculates the fewest parity questions needed after storing some parity answers in advance. It pinpoints when extra storage saves a later query. | [Theorem 1.1(3)][price] gives the tradeoff. [Mande and Sanyal][mande] relate parity queries to communication on XOR inputs. [Section 8][s7] explains the limits. |
 | **#183** | [Exact semidefinite feasibility][q183] | [010 · Exact conic feasibility][p10] | **Restricted case** | The algorithm distinguishes an exact solution from points that come arbitrarily close and checks whether a finite optimum is reached. Numerical tolerances can hide both distinctions. | [Feasibility][t10] and [attainment][v10] take polynomial time for rational inputs of $N$ bits, bounded matrix orders and $O(\log N)$ measured or designated coordinates carrying the nonlinear tests. See [Grigoriev and Pasechnik][gp]. |
+| **#186** | [Constant-query locally decodable codes][q186] | [013 · Hat recovery][doc013] | **Related model** | One exterior layer determines every missing symbol in a finite hole on a registered Hat tiling. In the example, 48 observed sites determine 169 erased ones. | [Theorem 1.1][doc013r0] assumes a registered grid. [Theorem 6.1][doc013r3] gives local tests. The number of boundary reads grows with the hole. |
+| **#186** | [Constant-query locally decodable codes][q186] | [015 · Cubic tree repair][doc015] | **Related model** | On the cubic tree, recovery from a two-layer boundary tolerates one faulty helper. For all finite windows the optimal rate lies between 7/10 and 11/15. | [Theorem 1.1][doc015r0] distinguishes arbitrary windows from balls. [Proposition 4.3][doc015r2] gives a separate rate-2/3 decoder. The model allows one faulty helper. |
+| **#186** | [Constant-query locally decodable codes][q186] | [016 · Square erasures][doc016] | **Related model** | At maximum storage rate, a code can attain the minimum number of reads at every square erasure exactly when the side divides the ring width. For side two and width one, at most 4/9 of starts cost five reads. | [Theorem 1.1][doc016r0] bounds exact reads on a clean ring. [Theorem 3.2][doc016r1] proves the frequency bound. The model assumes a compatible torus. |
 | **#305** | [Fourier entropy–influence][q305] | [008 · Wide DNFs][p8] | **Restricted case** | For DNFs with sufficiently wide terms, the average number of input bits that can flip the answer limits how widely the Fourier mass spreads. This bounds how many coefficients suffice for an approximation. | [Theorem 1.1][t8] bounds Fourier entropy by a universal constant times total influence for minimum width $C\log d\cdot\log(2+\log d)$, where $d\ge 2$ bounds occurrences per variable. Compare [Shmalo][shmalo]. |
 | **#305** | [Fourier entropy–influence][q305] | [011 · Polynomial lookup][p11] | **Related model** | In this lookup model, combining one more past hit cuts optimal expected log loss from quadratic to linear in the row count. Even a known pattern can be costly to encode under restrictive prediction rules. | For [this Fourier distribution][law11], [Corollary 5.4][jump11] compares $r$ and $r+1$ hits at fixed $r$ with clipped nonnegative updates and unit budget. See [Wan, Wright and Wu][www]. |
 | **#386** | [Conjugacy for shifts of finite type][q386] | [007 · Shift equivalence][p7] | **Restricted case** | A finite arithmetic test decides whether two graphs in the studied families describe the same dynamics up to a reversible change of coding. It avoids a search through arbitrarily long chains of graph transformations. | [Theorem 1.1][t7] covers positive 2 × 2 integer matrices with positive determinant and rational eigenvalues, or negative determinant and constant row sums. [Corollary 9.2][c7] covers second eigenvalue −1. See [Brix and Bruce][bb]. |
 | **#400** | [Tutte’s four-flow conjecture][q400] | [009 · Petersen minors][p9] | **Restricted case** | Tutte’s conjecture holds for bridgeless graphs admitting a flow modulo three with at most two zero edges. This narrows the search for counterexamples to graphs where every such flow has at least three zeros. | [Theorem 1.1][t9] forces a Petersen minor if a nowhere-zero four-flow fails in this class. Compare [Pintér][pinter] on a different excluded minor. |
+| **#404** | [Coven–Meyerowitz tiling conjecture][q404] | [018 · Four lifted residues][doc018] | **Related method** | Moving representatives without changing the residue histogram can alter how densely a pattern packs. Only four optimal covered fractions in this family fall below 4/9. | [Theorem 1.1][doc018r0] classifies the low values. [§7][doc018r3] compares schedules. Packing disjoint copies leaves the tiling conjecture open. |
+| **#409** | [Lonely Runner conjecture][q409] | [018 · Four lifted residues][doc018] | **Uses a known case** | A known theorem on four speeds rules out whole families of sparse packings. The argument leaves arbitrary numbers of speeds open. | [§2][doc018r1] applies a four-speed bound. [Theorem 1.1][doc018r0] gives the resulting classification for the stated lift family. |
+| — | [How much storage do memory banks require?][question006A] | [006A · Restricted reads][doc006A] | **Exact example** | With two reads, one saved bit suffices to recover every parity of a four-bit record. Requiring one read from each of two equal banks raises the minimum to two saved bits. | [Theorem 1][doc006Ar0] gives a prediction bound. [Proposition 3][doc006Ar2] proves the two-bank minimum even with adaptive reads. General bank sizes remain open. |
 | — | [Mansour’s conjecture for DNFs][qx] | [008 · Wide DNFs][p8] | **Equivalence for the weak form** | Capturing a fixed positive share of every DNF’s Fourier mass with polynomially many coefficients would imply weak Mansour. A single uniform guarantee would then cover every fixed error tolerance. | [Theorem 1.2][eq8] also shows equivalence to lowering the width threshold to $C\log d$. See [Mansour][man] and [Lecomte and Tan][lt]. |
 | — | [How much lookahead do agents need to allocate reviews?][q12] | [012 · Agent disagreement][p12] | **Optimal policy on a known tree** | In a two-stage example with a 60% review cap, planning for later disagreement raises the guaranteed share of each path’s maximum probability from 50% to 60%. The full-tree optimum gives a benchmark for teams that can see only a few decisions ahead. | [Theorem 4.1][t12] computes the optimal policy on a known tree. [Example 4.2][ex12] compares it with a rule that optimizes one step at a time. [§8.1][q12] asks how close limited lookahead can get. |
+| — | [Can two Hat tilings differ only in a bounded region?][question013] | [013 · Hat recovery][doc013] | **Proposed proof** | Under the stated tiling-space hypotheses, two Hat tilings agreeing outside a bounded set coincide. This rules out a source of ambiguity when a patch is erased. | [Theorem 1.2][doc013r1] uses the full-space inputs in §3. [§9][doc013r4] explains the application to quantum codes and the remaining assumptions. |
+| — | [What is the query cost with a fixed number of adaptive rounds?][question014] | [014 · Submodule queries][doc014] | **Exact endpoints** | To recover a hidden submodule in two coordinates modulo 256, ten adaptive queries suffice. Choosing every query in advance costs 384, even if only the size is wanted. | [Theorem 1.1][doc014r0] gives the worst-case optima over finite chain rings. [§8][doc014r3] asks about intermediate round limits. |
+| — | [Which singular CAP phases admit a finite local description?][question019] | [019 · CAP tiling][doc019] | **Central phase** | At the central phase of the CAP tiling, twelve configurations admit just 24 ordered limits under golden-ratio scaling. Each configuration has two possible partners. | [Theorem 1.1][doc019r0] gives the central classification. [§8][doc019r3] specifies the digit convention and asks about other phases. |
 
 ## Examples and open questions
+
+<details>
+<summary>Why doesn’t checking a polynomial at a random point already solve the 1% versus 99% problem?</summary>
+
+Pick a solution uniformly at random. In one example with 69 variables, the first marked bit is one with probability 128/129. The second is one with probability 1/258. Three supplied solutions already show that each bit can take either value. The question is how many completions each choice has.
+
+[Corollary 6.4][doc017r3] connects this promise problem to P versus NP. [Proposition 7.1][doc017r4] encodes counts in a polynomial remainder. Random evaluation can expose an incorrect identity once the prover has fixed the degree-bounded polynomials. Constructing them efficiently on every instance is a separate problem. The [example and checks](preprints/Strict-marginal-thresholds-December-15-2026/code/vanishing.py) compute the counts using a small set of intermediate states.
+
+</details>
 
 <a name="multi-agent-decisions"></a>
 <details>
@@ -196,7 +218,7 @@ That’s part of the fun.
 
 The [manuscript map](https://github.com/mwyatt896/math/blob/main/CONTENTS.md) and [history](https://github.com/mwyatt896/math/blob/main/history.md) track dated editions. The [searchable index](OPEN_PROBLEMS.json) includes full titles, summaries, aliases, result locations, source links and the scope of each connection.
 
-Run `python3 scripts/check.py` from the repository root for the original checks. For the [computational information geometry papers][cig], follow each paper’s experiment instructions. The December 15 papers include a `code/check.py` script in each directory. Run it with Python 3.10 or later and assertions enabled.
+Run `python3 scripts/check.py` from the repository root for the standard-library checks. For the [computational information geometry papers][cig], follow each paper’s experiment instructions. For the additional NumPy simulation see [Paper 016](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/README.md). Each December 15 paper includes a Python test driver. Run it with Python 3.10 or later and assertions enabled.
 
 The Python programs check examples and finite cases. The [Lean catalogue](https://github.com/mwyatt896/math/blob/main/lean/README.md) and [December 15 proof notes](lean/December-15-2026/README.md) describe which lemmas have been formalized.
 
@@ -280,3 +302,47 @@ Corrections and pointers to prior work are welcome through [issues](https://gith
 [atlas]: https://www.proofatlas.ai/open-problems/
 [snapshot]: https://www.proofatlas.ai/data/open-problems/top500-v36-status-5.json
 [cig]: https://github.com/mwyatt896/math/blob/main/reviews/Computational-information-geometry-December-14-2026.md
+
+[doc004A]: notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf
+[doc004Ar1]: notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=2
+[doc004Ar2]: notes/Witnesses-in-binary-archives-December-15-2026/paper.pdf#page=3
+[doc017]: preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf
+[doc017r3]: preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=12
+[doc017r4]: preprints/Strict-marginal-thresholds-December-15-2026/paper.pdf#page=13
+[doc003A]: notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf
+[doc003Ar1]: notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=3
+[doc003Ar2]: notes/Early-disclosure-of-parity-requests-December-15-2026/paper.pdf#page=4
+[doc005A]: notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf
+[doc005Ar0]: notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=2
+[doc005Ar1]: notes/Exact-division-and-local-layouts-December-15-2026/paper.pdf#page=3
+[q186]: https://www.proofatlas.ai/open-problems/#:~:text=Constant%2DQuery%20Locally%20Decodable%20Codes%20with%20Polynomial%20Blocklength
+[doc013]: preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf
+[doc013r0]: preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=2
+[doc013r3]: preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=8
+[doc015]: preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf
+[doc015r0]: preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=2
+[doc015r2]: preprints/Robust-local-repair-on-the-cubic-tree-December-15-2026/paper.pdf#page=7
+[doc016]: preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf
+[doc016r0]: preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=2
+[doc016r1]: preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/paper.pdf#page=5
+[q404]: https://www.proofatlas.ai/open-problems/#:~:text=Coven%E2%80%93Meyerowitz%20Tiling%20Conjecture%20for%20Finite%20Sets%20of%20Integers
+[doc018]: preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf
+[doc018r0]: preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=2
+[doc018r3]: preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=10
+[q409]: https://www.proofatlas.ai/open-problems/#:~:text=Lonely%20Runner%20Conjecture
+[doc018r1]: preprints/Lower-packing-spectrum-of-four-lifted-residues-December-15-2026/paper.pdf#page=3
+[question006A]: notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=3
+[doc006A]: notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf
+[doc006Ar0]: notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=1
+[doc006Ar2]: notes/Prediction-with-restricted-reads-December-15-2026/paper.pdf#page=3
+[question013]: https://arxiv.org/pdf/2607.15326v2#page=8
+[doc013r1]: preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=2
+[doc013r4]: preprints/One-layer-recovery-for-registered-Hat-tilings-December-15-2026/paper.pdf#page=13
+[question014]: preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=11
+[doc014]: preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf
+[doc014r0]: preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=2
+[doc014r3]: preprints/Recovering-submodules-from-linear-image-sizes-December-15-2026/paper.pdf#page=11
+[question019]: preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=10
+[doc019]: preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf
+[doc019r0]: preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=2
+[doc019r3]: preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=10

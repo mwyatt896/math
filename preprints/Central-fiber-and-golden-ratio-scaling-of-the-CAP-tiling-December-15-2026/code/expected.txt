@@ -1,0 +1,25 @@
+Support recursion: 792 branch inequalities, 144 maxima. F0 corner and D checked.
+Source: 22/22 reference placements match, 130/132 printed rotated entries match.
+F0 self-loop uniquely exposes its vertex, truncation depth 3
+Physical core: 67 sites, 96 live colored sites, 18 singleton cycles. Origin: H or P in six turns.
+marker: 4576 carry states, max length-8 count 3353379, below 6.85^8.
+zoom: 3769 carry states, max length-8 count 2742131, below 6.85^8.
+Positive regular germ witness: 11 180 / 5003 H5 H2
+Positive regular germ witness: -589 677 / 5003 H0 P1
+Positive regular germ witness: -483 -616 / 5003 P0 H5
+Positive regular germ witness: -317 -179 / 5003 P0 P3
+Contacts: 47 states, 173 affine identities. Exactly two returns of length 2 at 33.
+rotation 54 50 exponent 1 offset ('-5/2', '1', '1/2', '-1/2')
+rotation 5454 5054 exponent 1 offset ('-5/2', '1', '1/2', '-1/2')
+First-lift coefficient at level 2 in 1,eta,pi,eta*pi basis (2, 0, 0, 2)
+second 5500 5204 exponent 0 offset ('13', '-5', '-5', '2')
+half 5305 5419 exponent 3 offset ('10', '-3', '9', '-4')
+neither 5305 5204 exponent 0 offset ('34', '-13', '8', '-3')
+Precision 1 sign 1 sheets 6 equalizers [2, 2, 3, 2, 0]
+Precision 1 sign -1 sheets 6 equalizers [2, 2, 3, 2, 0]
+Precision 2 sign 1 sheets 18 equalizers [2, 2, 0, 2, 0]
+Precision 2 sign -1 sheets 54 equalizers [0, 0, 9, 6, 0]
+Precision 3 sign 1 sheets 162 equalizers [6, 6, 0, 6, 0]
+Precision 3 sign -1 sheets 486 equalizers [0, 0, 27, 18, 0]
+Precision 4 sign 1 sheets 486 equalizers [6, 6, 0, 6, 0]
+Precision 4 sign -1 sheets 1458 equalizers [0, 0, 81, 18, 0]
