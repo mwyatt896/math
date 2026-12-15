@@ -10,6 +10,7 @@ import Entropy
 import Flows
 import Cones
 import Lookup
+import Routing
 
 #print axioms SignedSwap.swap
 #print axioms SignedSwap.every_label
@@ -29,3 +30,12 @@ import Lookup
 #print axioms HiddenCone.chain
 #print axioms HiddenCone.chain_sharp
 #print axioms Lookup.adaptive_bound
+#print axioms Routing.lower_bound
+#print axioms Routing.feasible
+#print axioms Routing.threshold
+#print axioms Routing.disjoint_exits
+#print axioms Routing.uncapped_root
+#print axioms Routing.capped_root
+#print axioms Routing.two_stage
+#print axioms Routing.three_leaves
+#print axioms Routing.fair_root

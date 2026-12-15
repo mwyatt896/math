@@ -10,7 +10,7 @@ rev = "5eec30bc56ed5a23be2e27c544a949ba0bceddeb"
 [[lean_lib]]
 name = "DecemberCompanions"
 srcDir = "December-15-2026"
-roots = ["Shifts", "Entropy", "Flows", "Cones", "Lookup"]
+roots = ["Shifts", "Entropy", "Flows", "Cones", "Lookup", "Routing"]
 leanOptions = { warningAsError = true }
 
 [[lean_lib]]

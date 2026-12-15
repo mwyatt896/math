@@ -23,7 +23,7 @@
 \begin{document}\color{ink}
 \newcommand{\pageheading}[2]{%
 \labeltext{MATHEMATICS\quad / \quad MANUSCRIPT OVERVIEW}\hfill
-{\color{grey}15 December 2026\quad / \quad \thepage\ of 3}\par
+{\color{grey}15 December 2026\quad / \quad \thepage\ of 4}\par
 \vspace{-10pt}\textcolor{accent}{\rule{\linewidth}{0.8pt}}\par
 \vspace{5pt}
 {\fontsize{26}{30}\selectfont\bfseries #1\par}
@@ -151,12 +151,52 @@ A numerical tolerance can obscure the difference between reaching an optimum and
 \smalllink{\repo/blob/main/preprints/Exact-conic-feasibility-December-15-2026/README.md}{Source and notes}
 \vfill
 
+\pagefoot{These research drafts are open for review. The numerical examples and Lean files check particular cases and lemmas. The manuscripts give the full arguments and state their hypotheses.}
+
+\newpage
+\pageheading{Prediction and review}{What changes when a decision can use one more piece of information?}
+
 \entry{011}{PREDICTION}{Forecasting Sparse Hits in Polynomial Lookup Tables}
 Each row has one hit, placed by a random polynomial of fixed degree $r$. Letting a forecast combine $r+1$ previous hits instead of $r$ cuts optimal expected log loss from quadratic to linear in the row count. This result assumes clipped, nonnegative updates and a unit budget.\par
 \smalllink{\repo/blob/main/preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf}{Read the paper}\quad
 \smalllink{\repo/blob/main/preprints/Forecasting-sparse-hits-December-15-2026/code/check.py}{Check the examples}\quad
 \smalllink{\repo/blob/main/preprints/Forecasting-sparse-hits-December-15-2026/README.md}{Source and notes}
+\medskip
+
+{\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\toprule
+Four-row example in Paper 011 & Description length \\
+\midrule
+Forecast every position with probability $1/4$ & 16.98 bits \\
+Combine pairs of hits at unit budget in a fixed order & 12.49 bits \\
+Send the line and four address bits directly & 8.00 bits \\
+\bottomrule
+\end{tabular*}}\par
+{\small These are three descriptions of one mask. The asymptotic result compares a fixed interaction degree with the next degree at the same budget.}\par
 \vfill
 
-\pagefoot{These research drafts are open for review. The numerical examples and Lean files check particular cases and lemmas. The manuscripts give the full arguments and state their hypotheses.}
+\entry{012}{MULTI-AGENT GOVERNANCE}{Agent Disagreement Under Review Constraints}
+Seven agents read the same failure report and ask to rerun the test.
+An eighth spots a build mismatch in the log. If only 1\% of cases
+receive optional review, how often should the team compare build identifiers?
+
+{\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+Share of reviews in Paper 012 & Rerun test & Compare builds \\
+\midrule
+Average all eight proposals & 87.5\% & 12.5\% \\
+Maximize the minimum fraction retained & 50\% & 50\% \\
+\bottomrule
+\end{tabular*}}\par
+The dissenting check receives four times as many reviews at the same total rate.
+Whether that helps depends on how often each check alone would resolve the case.
+The paper gives a sharp bound for one decision and an optimal rule for a known decision tree.\par
+\smalllink{\repo/blob/main/preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Agent-disagreement-under-review-constraints-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Agent-disagreement-under-review-constraints-December-15-2026}{Source and citation}
+\vfill
+
+\pagefoot{The release audit is hypothetical. The proposed experiment would measure which objections survive discussion, which receive review and which investigations resolve the problem.}
 \end{document}

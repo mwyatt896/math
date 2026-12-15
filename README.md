@@ -1,6 +1,6 @@
 # Mathematics
 
-[Open problems](#open-problems-and-related-work) · [Overview](https://github.com/mwyatt896/math/blob/main/overview.pdf) · [Manuscript map](https://github.com/mwyatt896/math/blob/main/CONTENTS.md) · [History](https://github.com/mwyatt896/math/blob/main/history.md) · [Lean proofs](https://github.com/mwyatt896/math/blob/main/lean/README.md) · [Agent disagreement](notes/agent-disagreement.md)
+[Open problems](#open-problems-and-related-work) · [Overview](https://github.com/mwyatt896/math/blob/main/overview.pdf) · [Manuscript map](https://github.com/mwyatt896/math/blob/main/CONTENTS.md) · [History](https://github.com/mwyatt896/math/blob/main/history.md) · [Lean proofs](https://github.com/mwyatt896/math/blob/main/lean/README.md) · [Agent disagreement](preprints/Agent-disagreement-under-review-constraints-December-15-2026/)
 
 Some fun weekend vibe proving with AI in areas of mathematics I've become interested in over the past several years working across cryptography, distributed consensus, post-quantum and AI security, zero-knowledge proofs, wallet software, information theory, computational complexity, query intelligence, etc., etc., etc.
 
@@ -51,9 +51,9 @@ That’s taken me into a few areas of mathematics.
 
 ## Open problems and related work
 
-**11 papers · 10 ranked problems · 1 additional conjecture** · [Searchable index](OPEN_PROBLEMS.json)
+**12 papers · 10 ranked problems · 1 additional conjecture** · [Searchable index](OPEN_PROBLEMS.json)
 
-Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. Rows follow ProofAtlas rank, then paper number within each rank. Papers appear under every question they address.
+Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. Rows follow ProofAtlas rank, then paper number within each rank. The table covers papers 001–011. [Paper 012](#multi-agent-decisions) studies a separate question in multi-agent governance.
 
 Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. Mansour’s conjecture has no separate entry in that edition.
 
@@ -78,7 +78,11 @@ These are independent, AI-assisted drafts awaiting review. The unrestricted prob
 
 ## Multi-agent decisions
 
-**How much weight should one dissenting agent keep?** Seven specialists prefer reviewer A and one prefers B. At the same 1% probability of optional review, a rule that protects each proposal from the largest proportional loss gives B four times the probability it gets under averaging. A gives up the difference. The [research note](notes/agent-disagreement.md) explains the tradeoff and the [runnable benchmark](experiments/agent-disagreement/) tests all nine splits of the panel on synthetic inputs.
+**[012 · Agent Disagreement Under Review Constraints](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf)** · [Source and checks](preprints/Agent-disagreement-under-review-constraints-December-15-2026/) · [Lean proofs](lean/December-15-2026/Routing.lean)
+
+Seven agents ask to rerun a test. One spots a build mismatch. If the team reviews only 1% of cases, should it spend one eighth or half of those reviews checking the build? In this [worked example](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=2), protecting each distinct request gives the dissenting check four times the share it receives under averaging. Each extra log comparison takes the place of a rerun.
+
+[Theorem 1.1](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=3) gives the best guarantee a team can make under a shared review limit. [Section 7](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=9) shows when the change would resolve more cases. The [original note](notes/agent-disagreement.md) and [synthetic benchmark](experiments/agent-disagreement/) cover all nine ways to split the panel. A live-agent evaluation remains open.
 
 ## Examples and open questions
 

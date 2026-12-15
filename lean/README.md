@@ -2,7 +2,7 @@
 
 [Manuscript map](../CONTENTS.md) · [Edition history](../history.md)
 
-The project checks selected lemmas from seven manuscripts. The full arguments remain in the papers.
+The project checks selected lemmas from eight manuscripts. The full arguments remain in the papers.
 
 ## Rebuild
 
@@ -13,11 +13,11 @@ lake exe cache get
 lake build
 ```
 
-The first command fetches the compiled mathlib cache. The [toolchain](lean-toolchain), [project](lakefile.toml) and [manifest](lake-manifest.json) pin Lean and dependencies. [Evidence.lean](Evidence.lean) imports all twelve modules. Warnings in the project are errors. The 47 `#print axioms` reports use only propositional extensionality, classical choice and quotient soundness, or no axioms at all.
+The first command fetches the compiled mathlib cache. The [toolchain](lean-toolchain), [project](lakefile.toml) and [manifest](lake-manifest.json) pin Lean and dependencies. [Evidence.lean](Evidence.lean) imports all thirteen modules. Warnings in the project are errors. The 56 `#print axioms` reports use only propositional extensionality, classical choice and quotient soundness, or no axioms at all.
 
 ## December 15 companions
 
-The [standalone instructions](December-15-2026/README.md) explain how to check these five modules with Lean and its standard library alone. The default Lake build checks them alongside the earlier modules.
+The [standalone instructions](December-15-2026/README.md) explain how to check these six modules with Lean and its standard library alone. The default Lake build checks them alongside the earlier modules.
 
 | Paper | Checked statement | Hypotheses and scope |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ The [standalone instructions](December-15-2026/README.md) explain how to check t
 | [009 · Petersen minors](../preprints/Four-flows-and-Petersen-minors-December-15-2026/paper.pdf) | [Flows](December-15-2026/Flows.lean) derives the cut test and characterizes its four failing cases. | The arithmetic requires a conserved lift or the stated modular balance and at most three distinguished crossings. The graph reductions and choice of orientation remain in the paper. |
 | [010 · Exact conic feasibility](../preprints/Exact-conic-feasibility-December-15-2026/paper.pdf) | [Cones](December-15-2026/Cones.lean) checks a projection, a sharp trace bound and a repeated-squaring example. | The examples use rational two-by-two positive semidefinite matrices. The trace bound fixes the off-diagonal entry at one. The real optimization algorithm and bit bounds remain in the paper. |
 | [011 · Polynomial lookup](../preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf) | [Lookup](December-15-2026/Lookup.lean) bounds the sum of forecasts at hits. | The bound assumes nonnegative weights, marginal and joint incidence bounds, column budgets and a pointwise forecast bound. Interpolation and the conversion to log loss remain in the paper. |
+| [012 · Agent disagreement](../preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf) | [Routing](December-15-2026/Routing.lean) proves the exact threshold for a binary choice and its composition on a three-leaf tree. | The weights are nonnegative rationals and the review limit is positive. The general recursion, rank bound and tail estimate remain written proofs. |
 
 ## Parity search
 

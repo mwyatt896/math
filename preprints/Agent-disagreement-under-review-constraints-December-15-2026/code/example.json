@@ -1,0 +1,11 @@
+[
+  {
+    "actions": ["routine", "ask_data_team", "ask_ops_team"],
+    "proposals": {
+      "analyst": {"routine": "0.99", "ask_data_team": "0.01", "ask_ops_team": "0"},
+      "reviewer": {"routine": "0.99", "ask_data_team": "0", "ask_ops_team": "0.01"}
+    },
+    "caps": [{"group": ["ask_data_team", "ask_ops_team"], "limit": "0.01"}],
+    "fallback": "routine"
+  }
+]

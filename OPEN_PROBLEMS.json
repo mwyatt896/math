@@ -94,6 +94,44 @@
       "pdf": "preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf",
       "directory": "preprints/Forecasting-sparse-hits-December-15-2026/README.md",
       "summary": "In this lookup model, combining one more past hit cuts optimal expected log loss from quadratic to linear in the row count. Even a known pattern can be costly to encode under restrictive prediction rules."
+    },
+    {
+      "id": "012",
+      "title": "Agent Disagreement Under Review Constraints",
+      "date": "2026-12-15",
+      "pdf": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf",
+      "directory": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/README.md",
+      "summary": "Software agents can agree on the review rate and still request different checks. A sharp bound quantifies the probability each proposal can keep under a shared limit. A paired test asks whether the extra investigations would resolve more cases.",
+      "aliases": [
+        "multi-agent governance",
+        "review routing",
+        "total variation",
+        "sequential prediction",
+        "minimax allocation"
+      ],
+      "references": [
+        {
+          "label": "Release audit",
+          "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Theorem 4.1",
+          "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "Equation (9)",
+          "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=9"
+        },
+        {
+          "label": "Proposed evaluation",
+          "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=11"
+        }
+      ],
+      "scope": "Standalone research question outside the ranked table. The examples use synthetic proposals."
     }
   ],
   "problems": [

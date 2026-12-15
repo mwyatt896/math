@@ -1,0 +1,825 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Agent Disagreement Under Review Constraints},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Agent disagreement under review constraints}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Prob}{\mathbb P}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000\clubpenalty=10000
+\linespread{1.05}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Agent Disagreement Under Review Constraints\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small December 15, 2026\quad $\cdot$\quad Research draft\par}
+\end{center}
+
+\begin{abstract}
+Software agents can agree on how often to review a case and disagree
+on every check they would run. When several agents repeat one report,
+how much of a limited review budget can a team reserve for competing
+requests? We study this question in multi-agent governance using
+resource allocation and sequential prediction. We determine the largest
+fraction of each requested probability that a team can guarantee.
+As the review limit falls, two proposals can become arbitrarily
+close in total variation even when no rule can preserve more than
+half of both requests. We give a sharp bound in terms of the rank
+of the proposal matrix, disagreement, the number of checks and the
+review limit. On a known decision tree we compute the optimal rule by
+backward recursion. In a hypothetical release audit, replacing averaging
+with our rule raises a dissenting check's share of reviews from one
+eighth to one half at the same review rate.
+We identify the outcomes needed to test whether that change would
+resolve more cases.
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+
+\paragraph{Motivation.}
+An agent's log showed messages from a user who denied sending them.
+The agent compared its history with a second log and discovered that
+it had generated the messages itself. Wang, Favaro and Clark report
+this incident at Anthropic~\cite[p.~20]{Wang}.
+
+Such checks compete for resources. In October 2026, about a third
+of the output tokens of Anthropic's agents went to checking their own
+work or that of other agents~\cite{Wang}. If a team largely agrees
+on one account, how often should it investigate conflicting evidence?
+
+\clearpage
+\subsection{From a shared report to a review decision}
+
+Hall et al.~\cite[Fig.~8]{Hall} studied how agents learn from one
+another. They gave the first four agents in a sequence misleading
+test results. Later agents saw their own results. When Opus~5.5 agents
+could post conclusions on a shared board, the early error persisted.
+When they could share only the test results, later agents were more
+likely to recover. A team can thus lose an objection during discussion.
+We study a second point of failure. Even if the objection survives,
+the team may rarely investigate it.
+
+\paragraph{A release audit.}
+Suppose seven agents read the same failure report and ask to rerun
+a test on a clean machine (A). An eighth spots a different build
+identifier in the deployment log. It asks whether the test ran on
+the released version (B). After the required checks, each agent proposes
+its preferred investigation with probability $0.01$ and routine handling
+otherwise. The team may run at most one optional check, with total
+probability at most $0.01$. The panel and rate are hypothetical.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.96\linewidth]{panel.pdf}
+\caption{Allocation of optional reviews in the release audit. Averaging
+assigns B to 0.125\% of all cases. The minimax rule assigns it to 0.5\%.
+The total stays at 1\%, so each additional log comparison costs one rerun.}
+\label{fig:split}
+\end{figure}
+
+Averaging gives B one eighth of the reviews. Additional copies of
+the same report can drive that share toward zero. A different goal is
+to retain for every action at least a fraction $\alpha$ of the
+probability its strongest advocate requested. Here both checks have
+an advocate asking for the full allowance. Hence $2\alpha\le1$.
+An equal split attains $\alpha=1/2$ and gives B four times as many
+opportunities. Section~\ref{sec:checks} asks when this trade improves outcomes.
+
+A classical rule from universal coding~\cite{Shtarkov} normalizes
+the largest request for each action. Here it would send
+$0.02/1.01\approx1.98\%$ of cases to review, nearly twice the limit.
+Our problem is to preserve as much of each request as the limit allows,
+including after earlier decisions have changed the available checks.
+
+\paragraph{What the limit represents.}
+OpenAI reports sampling 5\% of traffic that its initial probes leave
+unflagged on workloads using that stage~\cite{Williams}. Sampling
+illustrates the type of limit we study. A hard quota poses a different
+problem. On one day Anthropic's agents exhausted a shared GitHub
+allowance in 23 of 24 hours~\cite[Fig.~1]{Hall}. Enforcing such a quota
+requires tracking how many requests remain. Here a rule called the
+\emph{router} chooses among submitted proposals subject to a probability
+limit at each decision. Mandatory reviews remain outside its discretion.
+
+\clearpage
+\subsection{The question and the main result}
+
+Let $k\ge1$ agents propose probability distributions $p_1,\ldots,p_k$
+on one routine action $0$ and $s\ge1$ review queues. Put
+$R=\{1,\ldots,s\}$ and write $p(R)=\sum_{a\in R}p(a)$.
+The proposals and the router $q$ must all satisfy the same review
+limit $p_i(R),q(R)\le\rho$, where $0<\rho\le1$. The smallest
+admissible factor $K$ is defined by
+\begin{equation}\label{eq:objective}
+ K^*(P)=\min\{K\ge1:\ \exists q,\ p_i(a)\le Kq(a)\text{ for all }i,a,\
+                             q(R)\le\rho\}.
+\end{equation}
+The variable $q$ ranges over probability distributions on the menu. The rows of $P$ are the proposals. We measure their
+disagreement by the largest pairwise total variation distance,
+where $\TV(p,p')=\tfrac12\sum_a|p(a)-p'(a)|$. For several decisions
+we compare the probabilities of each complete path. The path factor
+is the least $K$ for which every comparison policy assigns each path
+at most $K$ times the router's probability.
+
+\begin{theorem}[Sharp review bound]\label{thm:main}
+Fix $1\le r\le k$ and $0\le\epsilon\le 1$. Consider all panels $P$
+of real rank at most $r$ with pairwise distances at most $\epsilon$
+and review masses at most $\rho$. Put $\delta=\min(\epsilon,\rho)$.
+Then
+\begin{align}
+ \max_P K^*(P)&=\max\{A,B\},\label{eq:main}\\
+ A&=1+(\min(r,s+1)-1)\delta,\nonumber\\
+ B&=1+(\min(r,s)-1)\delta/\rho.\nonumber
+\end{align}
+On full trees of depth $d$ with these conditions at each history,
+the largest optimal path factor against agents allowed to switch
+at each decision is $\max\{A,B\}^d$.
+\end{theorem}
+
+The two terms measure different constraints. The first comes from
+the total probability available for all actions. The second comes
+from the smaller amount available to the review queues. Taking $r=k$
+removes the rank restriction. With just one review queue $B=1$,
+so the limit cannot increase the worst-case factor beyond $1+\delta$.
+With two or more queues it can matter even when the agents agree
+on the total need for review.
+
+
+\paragraph{Why count distinct checks?}
+The following panels all have eight agents. Each agent puts 1\% on
+one check and the rest on routine handling. We allow the same total
+review probability for the team. The last column gives the largest
+common fraction of each proposed probability the team can retain.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Requests by queue & Max. TV distance & Rank & Retained fraction \\
+\midrule
+Eight for A & 0 & 1 & $1$ \\
+Seven for A, one for B & 0.01 & 2 & $1/2$ \\
+Four for A, four for B & 0.01 & 2 & $1/2$ \\
+Eight distinct checks & 0.01 & 8 & $1/8$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+With $j$ distinct requests, a fraction $\alpha$ needs $j\alpha$
+times the entire review budget. Splitting equally attains $1/j$.
+Adding copies of a request changes the vote count but leaves this
+guarantee unchanged. With eight distinct requests the guaranteed
+share falls fourfold, even though the largest distance stays at $0.01$.
+
+\clearpage
+\section{Probability coverage and prior work}\label{sec:coverage}
+
+We first allow an arbitrary finite action set $S$. All agents use
+the same meanings for the actions and condition on the same history.
+For each action keep its largest proposed mass,
+\[
+ M_a=\max_i p_i(a),\qquad M(T)=\sum_{a\in T}M_a,\qquad Z=M(S).
+\]
+The vector $M$ need not be a distribution. Two agents who always
+choose different actions give $Z=2$. Identical proposals give $Z=1$,
+including when every agent chooses the wrong action.
+
+\begin{proposition}[One decision]\label{prop:local}
+Impose limits $q(G)\le\rho_G$ for groups $G$ in a finite family
+$\mathcal G$, with $0<\rho_G\le1$. Suppose there is a permitted
+action $f$ outside every group. The optimal factor is
+\begin{equation}\label{eq:local}
+ K^*=\max\left\{ Z,\ \max_{G\in\mathcal G}\frac{M(G)}{\rho_G}\right\}.
+\end{equation}
+For an empty family only $Z$ remains. In that case $q(a)=M_a/Z$
+is the unique minimizer.
+\end{proposition}
+
+\begin{proof}
+A factor $K$ requires $q(a)\ge M_a/K$. Sum over $S$ and then over
+each $G$ to get the lower bounds. At the displayed maximum set
+$q(a)=M_a/K^*$ and add $1-Z/K^*$ to $q(f)$. The extra mass belongs
+to no constrained group. When $K^*=Z$ the lower bounds already sum
+to one, so no coordinate can increase.
+\end{proof}
+
+For Figure~\ref{fig:split}, the maxima are $(0.99,0.01,0.01)$.
+The total gives $1.01$ and the review constraint gives
+$0.02/0.01=2$. If all eight agents request different checks, the
+same calculation gives $1.07$ and $8$. Normalizing without the cap
+then allocates $8/107\approx7.48\%$ to review. The constrained
+optimum in that case coincides with averaging.
+
+\subsection{Three interpretations of the objective}
+
+\paragraph{Universal coding.}
+For actions with $M_a>0$, taking logarithms in
+\eqref{eq:objective} gives worst-case excess log loss relative to the
+best proposal for the realized action. The unconstrained solution is
+Shtarkov's normalized maximum likelihood rule~\cite{Shtarkov}.
+The normalization $Z$ is the max-Doeblin coefficient of the channel
+from agent index to action~\cite[Eq.~(7)]{Makur}. For two agents the
+identity $2\max(x,y)=x+y+|x-y|$ gives $Z=1+\TV(p_1,p_2)$.
+
+\paragraph{Resource allocation.}
+The same unrestricted rule appears as the MAX rule in portioning
+with cardinal preferences~\cite[Sec.~2.2.1, author version]{Elkind}. The quantity
+$1/K^*$ is the largest simultaneous fraction of every requested
+share that the router can honor. This explains why duplicating a
+proposal leaves the rule unchanged. An average does count duplicates.
+Which behavior is desirable depends on how the proposals arose.
+
+\paragraph{Sequential prediction.}
+With no limits, one can apply normalized maximum likelihood directly
+to complete paths. Related contextual minimax results appear in
+Liu, Attias and Roy~\cite{Liu}. Here a limit may apply after every
+history, including histories rarely visited. Sections~\ref{sec:tree}
+and~\ref{sec:tail} separate this pathwise problem from the question
+of how often the limiting paths occur.
+
+
+\section{Rank and the review limit}\label{sec:rank}
+
+The rank restriction counts independent directions of disagreement.
+Since all rows have mass one, their affine dimension is
+$\rank(P)-1$. In particular, an arbitrarily large panel of mixtures
+of two fixed distributions has rank at most two.
+
+\begin{lemma}[Maxima on a finite menu]\label{lem:rank}
+For a stochastic matrix $P$ of real rank $t$ and row diameter $\eta$
+in total variation,
+\[
+ Z\le 1+(t-1)\eta.
+\]
+\end{lemma}
+
+\begin{proof}
+Assign each column $a$ to a row attaining $M_a$ and let $D$ be the
+zero-one matrix encoding that assignment, with one $1$ in each row.
+Thus $C=PD$ is a $k\times k$ stochastic matrix with
+$\tr C=Z$ and $\rank C\le t$. Its rows have diameter at most $\eta$,
+since summing coordinates in groups cannot increase total variation.
+
+On the space $U$ of real row vectors of sum zero, right multiplication
+by $C$ contracts the $\ell_1$ norm by a factor at most $\eta$.
+Indeed, write $x\ne0$ in $U$ as
+$x=(\|x\|_1/2)(u-v)$ by normalizing its positive and negative parts.
+The distributions $uC$ and $vC$ are convex combinations of the rows
+of $C$. Taking the product of the two systems of mixing weights
+bounds their distance by the largest pairwise distance. Hence
+$\|xC\|_1\le\eta\|x\|_1$.
+
+On the one-dimensional quotient by $U$ the induced map is the identity
+because row mass is preserved. Its restriction to $U$ therefore has
+rank at most $t-1$. By the spectral radius bound, each eigenvalue of
+the restriction has modulus at most $\eta$. At most $t-1$ of them are
+nonzero, counted with algebraic multiplicity. Adding their real parts
+to the quotient trace of one proves the claim.
+\end{proof}
+
+This proof combines the maximum-trace interpretation of
+$Z$~\cite{Makur} with the classical contraction coefficient for
+stochastic matrices~\cite{Ipsen}. The endpoint $Z\le\rank(P)$ also
+appears in transposed notation in~\cite[Thm.~4.3]{Riazanov}.
+
+\begin{lemma}[A subset of actions]\label{lem:subset}
+For nonempty $T\subseteq S$, suppose $p_i(T)\le b$ for every row.
+Then
+\[
+ M(T)\le b+(\min(t,|T|)-1)\eta.
+\]
+\end{lemma}
+\begin{proof}
+Choose one maximizing row for each column in $T$. Of the distinct
+chosen rows, use any one as a reference. The sum of the positive
+increments of each other row over it is at most $\eta$. This gives
+$b+(|T|-1)\eta$. For the rank bound, merge all columns outside $T$
+into one. The resulting matrix has rank at most $t$ and diameter
+at most $\eta$. Its sum of maxima is $M(T)+1-\min_i p_i(T)$.
+Apply Lemma~\ref{lem:rank} and take the smaller bound.
+\end{proof}
+
+For the full menu the first argument also gives
+$Z\le 1+(\min(k,|S|)-1)\eta$. This cardinality estimate follows as
+well from Guntuboyina's Bayes-risk inequality~\cite[Ex.~II.7]{Guntu}.
+After retaining $n$ distinct maximizing rows, the uniform-prior
+probability of a correct classification is $Z/n$. Comparing the
+rows with one retained row in that inequality gives the same bound.
+
+\subsection{Sharpness for a single review limit}
+
+\begin{proof}[Proof of the one-decision assertion of Theorem~\ref{thm:main}]
+Any two rows have mass at least $1-\rho$ in common on the routine
+action. Their distance is at most $\rho$, so the actual diameter
+is at most $\delta$. Lemma~\ref{lem:subset} on the full menu gives
+$Z\le A$. On $R$ it gives $M(R)\le \rho B$. Proposition~\ref{prop:local}
+proves the upper bound.
+
+Write $e_a$ for a unit point mass. To attain $A$ as the total mass of
+the maxima, take $n=\min(r,s+1)$ rows
+\[
+ p_j=(1-\delta)e_0+\delta e_j,\qquad 0\le j<n.
+\]
+Include copies of the first row to reach $k$ rows. Each row respects
+the cap, their rank is at most $n$, and their diameter is at most
+$\delta$. The routine maximum is one and $n-1$ other maxima equal
+$\delta$.
+
+For $B$, take $l=\min(r,s)$ distinct indices and form
+\[
+ p_j=(1-\rho)e_0+(\rho-\delta)e_1+\delta e_j,
+ \qquad 1\le j\le l .
+\]
+Again duplicate a row if necessary. The same rank and diameter
+bounds hold with $l$ in place of $n$. The sum of the review maxima
+is $\rho+(l-1)\delta$. The two constructions may differ. Choosing the
+one corresponding to the larger term proves equality.
+\end{proof}
+
+\begin{example}[Agreement on the total]\label{ex:queues}
+Let $s=k$, and let agent $i$ use queue $i$ with probability $\rho$
+and routine handling otherwise. All review totals are identical.
+Distinct rows have distance $\rho$ and the optimal factor is $k$.
+The only way to keep a $1/k$ share of every request is to allocate
+$\rho/k$ to each queue. Reducing $\rho$ makes the rows arbitrarily
+close without reducing this factor.
+\end{example}
+
+\paragraph{More than one group.}
+For overlapping caps with a common fallback, merge the complement
+of each group into one action and let $t_G,\eta_G$ denote the rank
+and diameter after merging. The proof of Lemma~\ref{lem:subset} gives
+$M(G)\le\min_i p_i(G)+(t_G-1)\eta_G$. If each proposal respects
+the cap, $(t_G-1)\eta_G\le\rho_G/d$ suffices for that group's term
+to be at most $1+1/d$. Applying the same test to the full menu with
+limit one controls the total term too.
+
+
+\section{Optimal routing on a finite tree}\label{sec:tree}
+
+A local rule maximizes the share retained at one decision. A complete
+path may require more protection on a branch where the agents will
+disagree later. We now allow the router to know the whole tree.
+
+Each internal history $h$ has a finite menu $S_h$, proposals
+$p_i(\cdot\mid h)$ and a family of local review limits as in
+Proposition~\ref{prop:local}. The child reached by action $a$ is
+$ha$. The tree, proposals and limits are fixed independently of the
+router's choices of probability. The router specifies a feasible
+distribution at every history. A comparison policy $\sigma$ chooses
+one agent at each history, then samples from that agent's distribution.
+For any leaf $\pi$ the resulting path probabilities satisfy
+\begin{equation}\label{eq:path}
+ Q(\pi)=\prod_{(h,a)\in\pi}q_h(a),\qquad
+ \max_\sigma P_\sigma(\pi)=\prod_{(h,a)\in\pi}M_h(a).
+\end{equation}
+Indeed, for this leaf one can choose a maximizing agent at each
+history on its path and complete the policy arbitrarily elsewhere.
+A different leaf can have a different maximizing policy. The right
+side need not sum to one over the leaves.
+
+Let $V(h)$ be the least factor for which some feasible router below
+$h$ satisfies $P_\sigma(\pi\mid h)\le V(h) Q(\pi\mid h)$ for every
+continuation and every $\sigma$. Conditional laws here mean restarting
+at $h$, even if a particular router never reaches it. A leaf has
+value one.
+
+\begin{theorem}[Backward recursion]\label{thm:backward}
+Write $w_a=M_h(a)V(ha)$ and $w(T)=\sum_{a\in T}w_a$. At an internal
+node with a permitted fallback outside all groups,
+\begin{equation}\label{eq:back}
+ V(h)=\max\left\{ w(S_h),\ \max_{G\in\mathcal G_h}
+                              \frac{w(G)}{\rho_{h,G}}\right\}.
+\end{equation}
+An optimal router assigns $w_a/V(h)$ to each action and sends the
+remaining probability to the fallback.
+\end{theorem}
+
+\begin{proof}
+Induct on the height of the subtree. For a candidate factor $K$ and
+$M_h(a)>0$, the comparator may choose a maximizing agent for action
+$a$ and any policy after $a$. The router must give $a$ positive
+probability. Dividing the path inequalities by $M_h(a)$ shows that
+its child policy must cover the subtree with factor at most
+$Kq_h(a)/M_h(a)$. Thus $Kq_h(a)\ge w_a$. This inequality also holds
+if $M_h(a)=0$. Summing gives both lower bounds in \eqref{eq:back}.
+
+For the reverse direction, use the displayed allocation and optimal
+child policies given by induction. At each action the inequality
+$M_h(a)V(ha)\le V(h)q_h(a)$ covers every continuation by multiplication.
+The fallback creates no violation of a cap. All values are finite
+since the tree is finite and the limits are positive.
+\end{proof}
+
+In the absence of limits, expanding the recursion sums the products
+in \eqref{eq:path} over all leaves. This recovers the Shtarkov sum
+on the family of switching policies. With the limits in place, the
+recursion costs one traversal of the explicit tree, with work at each
+node linear in its proposal entries and group memberships, counting
+arithmetic operations. A succinct representation can describe an
+exponentially large tree. This observation gives no efficient way to
+enumerate that tree.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{tree.pdf}
+\caption{Both agents request review with probability $1/2$.
+Conditional on review, one requests a rerun and the other a log comparison. Labels give
+the two agents' probabilities along each edge. Each of the three
+leaves has maximum probability $1/2$.}
+\label{fig:tree}
+\end{figure}
+
+\begin{example}[Agreement now, disagreement later]\label{ex:tree}
+In Figure~\ref{fig:tree} local normalization leaves the root at
+$1/2$ and splits review equally. The leaf masses are
+$(1/2,1/4,1/4)$, so the worst factor is $2$.
+The review subtree has value $2$ and the routine branch value $1$.
+The root weights are therefore $1/2$ and $1$. With a root limit
+$\rho$ on review and no downstream constraint, the optimum is
+\[
+ V(\varnothing)=\max\{3/2,1/\rho\}.
+\]
+Without a binding limit the router gives review probability $2/3$,
+making all three leaves equiprobable. With $\rho=3/5$ the router
+gives them masses $(2/5,3/10,3/10)$ and attains factor $5/3$.
+Both agents respect this cap individually.
+\end{example}
+
+\subsection{When no common fallback exists}
+
+For a node with finite child weights, replace \eqref{eq:back} by the
+linear program
+\begin{equation}\label{eq:lp}
+ \min_x\ \sum_{a\in S_h}x_a
+ \quad\text{subject to}\quad x_a\ge w_a,\qquad
+ \sum_{a\in G}x_a\le\rho_{h,G}\sum_{a\in S_h}x_a
+ \quad(G\in\mathcal G_h).
+\end{equation}
+The substitution $x_a=Kq_h(a)$ proves equivalence in both directions,
+since $w(S_h)\ge1$. Infeasibility means that no finite factor suffices.
+For example, on $\{a,b,c\}$ put limits $1/2$ on both $\{a,b\}$ and
+$\{b,c\}$. Adding the inequalities forces $q(b)=0$. If an agent
+proposes $b$ with probability one, the simple maximum in
+\eqref{eq:local} would give two, but the true factor is infinite.
+This example relaxes the requirement that the agents themselves obey
+the caps. When every proposal is feasible, their average is feasible
+and covers each of the $k$ proposals with factor at most $k$.
+
+
+\section{Repeated decisions and the scale of disagreement}\label{sec:depth}
+
+For any policy that covers each step with factor $K_h$, multiplication
+along a path gives
+\[
+ P_\sigma(\pi)\le Q(\pi)\prod_{h\in\pi} K_h .
+\]
+Here the product runs over the internal histories on the path.
+Consequently $\sum_{h\in\pi}\log K_h\le1$ is sufficient for a factor
+of $e$ on this path. A bound on a recorded trace covers only that
+trace. Applying this sufficient test uniformly means checking it on
+every relevant path.
+
+\begin{proof}[Proof of the depth assertion of Theorem~\ref{thm:main}]
+Let $C=\max\{A,B\}$. Using the one-step optimum at every history gives
+the upper bound $C^d$. For equality, take a panel attaining $C$ and
+repeat it at every internal node of a full tree with $d$ decisions.
+All children of a node at the same depth have the same continuation
+value. The recursion in \eqref{eq:back} is positively homogeneous in
+the weights, so moving up one level multiplies that value by $C$.
+Starting at one proves the result even for routers that know the
+entire tree.
+\end{proof}
+
+\begin{corollary}[A constant factor]\label{cor:scale}
+For fixed $r,s\ge2$, the worst path factor remains bounded as
+$d\to\infty$ exactly when $\epsilon/\rho=O(1/d)$, allowing
+$\epsilon$ and $\rho$ to depend on $d$. When $s=1$ and $r\ge2$,
+the corresponding condition is $\min(\epsilon,\rho)=O(1/d)$.
+\end{corollary}
+\begin{proof}
+In the first case $C-1$ lies between $\delta/\rho$ and
+$r\delta/\rho$. Since $C$ is bounded, $C^d$ is bounded exactly when
+$C-1=O(1/d)$. Then $\delta/\rho<1$ eventually, giving
+$\delta=\epsilon$. In the second case $C=1+\delta$.
+\end{proof}
+
+\paragraph{Why the binary guarantee holds.}
+For a genuine binary choice, $\epsilon\le1/d$ gives at most
+$(1+1/d)^d\le e$, independently of how many agents make proposals.
+Without review constraints this conclusion holds on a menu of
+\emph{any} size when the proposals lie on a common affine line, by
+Lemma~\ref{lem:rank}. Replacing a many-way choice with a binary tree
+introduces new conditional distributions. They have to satisfy the
+distance requirement too.
+
+\paragraph{Why it can fail.}
+Return to Example~\ref{ex:queues} with $k\ge2$ and take
+$\rho=\epsilon=1/d$. Even two agents suffice for a factor $2^d$
+when they request distinct review queues. The corresponding
+unconstrained two-agent factor is at most $e$. The difference is that
+the constrained router cannot increase the total probability of
+review to accommodate the two requests.
+
+\section{What happens on paths with few reviews?}\label{sec:tail}
+
+A large probability ratio on a rare path can convey very little about
+ordinary performance. In Example~\ref{ex:queues}, use the equal split
+at every decision. On every path of positive router probability with $b$ reviews,
+the maximum probability ratio is $k^b$. For $k\ge2$, attaining $k^d$ requires review at every step, an event
+of probability $\rho^d$ under each comparison policy. This observation
+extends to panels that vary with the history.
+
+\begin{theorem}[Review count bound]\label{thm:tail}
+Under Theorem~\ref{thm:main}, use the local rule of
+Proposition~\ref{prop:local} with routine handling as fallback.
+Let $N$ count reviews and $C=\max\{A,B\}$. For every policy $\sigma$,
+each path of length $d$ with $N\le b$ satisfies
+\begin{equation}\label{eq:small}
+ P_\sigma(\pi)\le A^{d-b}C^b Q(\pi),\qquad 0\le b\le d.
+\end{equation}
+For any set $E$ of paths and any integer $0\le b\le d$,
+\begin{equation}\label{eq:event}
+ P_\sigma(E)\le A^{d-b}C^b Q(E)+\Prob\{\Bin(d,\rho)>b\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+A review action has factor at most $C$. If the unconstrained rule is
+feasible, the routine action has factor at most $Z\le A$.
+Otherwise the local rule uses the full review limit, so
+$q(0)=1-\rho$. In this case $\rho<1$ and
+$M(R)>\rho Z$. Hence $M_0=Z-M(R)<(1-\rho)Z$, proving the same
+routine bound. Multiplication gives \eqref{eq:small} since $C\ge A$.
+
+Under any comparison policy the conditional chance of review is at
+most $\rho$ given the past. At each step use a fresh independent
+uniform random variable on $[0,1]$ to decide review by thresholding
+at that conditional chance. Use further randomness for the queue.
+Thresholding the same uniforms at $\rho$ dominates each indicator
+and yields a binomial sum. Split $E$ according to $N\le b$, sum
+\eqref{eq:small} on the first part and bound the rest by that tail.
+\end{proof}
+
+\begin{example}
+For eight distinct queues in Example~\ref{ex:queues}, set $d=100$
+and $\rho=0.01$. The review count is exactly binomial, with mean one.
+The probability of more than four reviews is $0.00343232$ to eight
+decimal places. On the remaining paths the exact example-specific
+ratio is at most $8^4=4096$, since routine actions have factor one.
+The full worst ratio is $8^{100}$. The two figures describe different sets of paths. Neither measures
+an increase in computational work.
+\end{example}
+
+\section{When does protecting dissent resolve more cases?}\label{sec:checks}
+
+Consider cases with the seven-to-one proposals in Figure~\ref{fig:split}.
+Fix the review probability $\rho$ and draw the check independently of
+its outcome. Let $u$ be the fraction of cases that only a rerun
+would resolve and $v$ the fraction that only a log comparison would
+resolve. On the
+remaining cases both checks work or both fail. Keep routine handling
+unchanged.
+
+Moving from averaging to the equal split transfers $3\rho/8$ of
+all cases from A to B. The team gains that probability on each case
+only B resolves and loses it on each case only A resolves. Where the
+two checks agree, the transfer has no effect. Thus the change in the
+expected fraction of all cases resolved is
+\begin{equation}\label{eq:utility}
+ \Delta=\frac{3\rho}{8}(v-u).
+\end{equation}
+If exactly one check always works, then $u=1-v$ and the equal split
+helps precisely when $v>1/2$. In general only the two exclusive
+success rates matter.
+
+\paragraph{The value of a second source.}
+For illustration, let $\rho=0.01$, $u=0.10$ and $v=0.30$. Per
+100,000 eligible cases, either policy runs 1,000 reviews in expectation.
+The equal split replaces 375 reruns with log comparisons. It gains
+$375(0.30)=112.5$ resolutions and loses $375(0.10)=37.5$, for a net
+gain of 75 in expectation. Reversing the two rates costs 75 resolutions
+with the same coverage guarantee. These rates are hypothetical.
+
+\paragraph{What an audit can establish.}
+The panel itself suffices to check the coverage guarantee. Auditing
+the improvement in \eqref{eq:utility} also requires evidence about
+the check the team passed over. For example, a log of successful
+reruns alone tells us little about how many failures a build comparison
+would have explained. A paired evaluation can recover those outcomes.
+
+There is also a limit to what the submitted panel reveals. If the
+eighth agent withdraws B during discussion, the router owes B no
+positive share. A record of the final choice alone cannot tell us
+whether B was dropped during discussion or passed over at allocation.
+Section~\ref{sec:conclude} proposes a test that separates these effects.
+
+\subsection{Reproducible checks}
+
+The accompanying \texttt{code/check.py} reproduces the original
+\href{https://github.com/mwyatt896/math/tree/e4635a5b2b0bae6388a8df7d781592de66381271/experiments/agent-disagreement}{public benchmark}
+and checks the extensions in this paper. The original suite includes
+all nine splits between two queues on an eight-agent panel.
+The additional checks use rational arithmetic for probabilities,
+with rounded decimals only for presentation.
+
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Cases\\
+\midrule
+Panels on the quarter grid, paired with feasible caps & 5,084\\
+Parameter choices with an exhaustive maximum & 180\\
+Pairs of extremal constructions & 960\\
+Two-level binary trees with a root limit & 648\\
+Repeated panels on complete trees & 24\\
+Paired outcomes on a ten-case grid, at three review rates & 858\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the quarter grid there are two review queues and two to four
+agents. We enumerate multisets of proposals, compute ranks by exact
+elimination, and check all rank limits $1,\ldots,k$, the four
+positive quarter-grid caps and five diameter bounds from zero to one.
+The tree checks compare the recursion to a direct calculation from
+leaf masses when only the root is constrained. For \eqref{eq:utility} we
+compare the two allocations directly for all 286 ways to divide ten cases
+among the four pairs of outcomes, at review rates of 1\%, 10\% and 100\%.
+
+The Lean companion \texttt{Routing.lean} proves the weighted binary
+optimization step over the rationals and its composition on a
+three-leaf tree. It verifies the thresholds $2$, $3/2$ and $5/3$
+in Example~\ref{ex:tree}. It does not formalize the rank lemma,
+the arbitrary-tree induction or the binomial comparison. The finite
+checks illustrate the results and do not replace their proofs.
+
+\clearpage
+\section{Conclusion and future work}\label{sec:conclude}
+
+\paragraph{What agreement tells us.}
+Can a team rely on a high rate of agreement to protect a dissenting
+request for review? Even two agents can agree on the review rate and
+devote all of it to different checks. Theorem~\ref{thm:main} gives the
+largest fraction a team can guarantee across all panels of bounded
+rank and disagreement. In the release audit, seven copies of the rerun request
+leave the best guarantee unchanged. A third distinct check asking
+for the full allowance would reduce the guaranteed fraction from
+one half to one third. This gives an allocation rule a designer can
+audit without deciding which report is correct.
+
+\paragraph{Implications for sequential prediction.}
+For two unconstrained agents, a distance of $1/d$ at each of $d$
+decisions permits a path factor of at most $e$. If review is also
+limited to $1/d$ and the agents want different checks, the optimal
+factor can reach $2^d$. Corollary~\ref{cor:scale} identifies the scale
+that restores a bounded worst-case factor. For fixed rank bound and
+number of checks, both at least two, the distance bound must shrink
+as $O(\rho/d)$. A designer can use Theorem~\ref{thm:tail} to report how
+often paths with many reviews could occur alongside the worst ratio.
+
+\subsection{Three questions for further work}
+
+\paragraph{Which disagreements warrant a second check?}
+Adapt the communication experiment of Hall et al.~\cite[Fig.~8]{Hall}
+to software failures with known causes. Give teams either copies of
+one report or independently obtained reports. Within each group,
+randomize whether agents see previous conclusions, only observations
+or neither. Record their proposed probabilities before and after
+discussion. One sampled action cannot identify a distribution.
+
+Run both checks on separate copies of each case. Compare the two
+rules on identical submitted proposals at the same review rate.
+Report how often B disappears, how often it is selected when available,
+and how many cases each rule resolves. For seven-to-one panels,
+estimate $v-u$ from paired outcomes and use \eqref{eq:utility} to
+predict the change. Keeping the evidence with the decision would
+make individual cases open to inspection~\cite{Chen}. This experiment
+remains to be run.
+
+\paragraph{When can a team combine requests?}
+Exact duplicates cost no extra coverage. Small sampling errors can
+raise the rank of an estimated proposal matrix. Can one group nearly
+identical proposals while bounding the loss on a rare check requested
+by only one agent? A useful bound would specify how many samples are
+needed relative to the review rate.
+
+\paragraph{How far ahead must a team plan?}
+Theorem~\ref{thm:backward} assumes a known tree. For a team that sees only
+the next few decisions, can observable bounds on future disagreement
+certify how closely a limited lookahead rule approaches the optimum?
+
+\medskip
+\noindent
+In the opening incident, checking a second log exposed the error.
+A team can reserve a share of its reviews for such a check even as
+votes for the first account accumulate. The practical test is whether
+the second source exposes more errors than the displaced checks
+would have caught.%
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+\footnote{This work grew out of a broader question. \emph{Can intelligence
+be defined mathematically as the ability to discover increasingly succinct,
+computationally accessible representations of a problem?} A companion
+paper on this question is in preparation.}%
+\endgroup
+
+\clearpage
+\noindent{\small\textit{Acknowledgments.} This independent research
+draft was prepared with AI assistance. The paper develops the
+\href{https://github.com/mwyatt896/math/blob/e4635a5b2b0bae6388a8df7d781592de66381271/notes/agent-disagreement.md}{earlier note}
+on agent disagreement. The arguments await independent review.}
+
+\medskip
+\begingroup\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+
+\bibitem{Chen}
+K.~Chen and OpenAI.
+\href{https://openai.com/index/preserving-human-understanding/}{Preserving human understanding in the age of superintelligence}.
+OpenAI, December 14, 2026.
+
+\bibitem{Elkind}
+E.~Elkind, M.~Greger, P.~Lederer, W.~Suksompong and N.~Teh.
+\href{https://doi.org/10.1016/j.artint.2026.104487}{Settling the score: Portioning with cardinal preferences}.
+\emph{Artificial Intelligence} \textbf{352} (2026), 104487.
+\href{https://staff.science.uva.nl/p.lederer/research/portioning.pdf}{Author version}.
+
+\bibitem{Guntu}
+A.~Guntuboyina.
+\href{https://arxiv.org/abs/1002.0042}{Lower bounds for the minimax risk using $f$-divergences, and applications}.
+\emph{IEEE Transactions on Information Theory} \textbf{57} (2011), 2386--2399.
+
+\bibitem{Hall}
+A.~Hall, H.~Wang, C.~Zou, M.~McCain and D.~Ganguli.
+\href{https://www.anthropic.com/research/multi-agent-governance}{The political economy of multi-agent governance}.
+Anthropic, December 9, 2026.
+
+\bibitem{Ipsen}
+I.~C.~F. Ipsen and T.~M. Selee.
+\href{https://doi.org/10.1137/090752948}{Ergodicity coefficients defined by vector norms}.
+\emph{SIAM Journal on Matrix Analysis and Applications}
+\textbf{32} (2011), 153--200.
+
+\bibitem{Liu}
+Z.~Liu, I.~Attias and D.~M. Roy.
+\href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/19a94fdf9e1c5b387830e4c4fef6972a-Abstract-Conference.html}{Sequential probability assignment with contexts: Minimax regret, contextual Shtarkov sums, and contextual normalized maximum likelihood}.
+\emph{Advances in Neural Information Processing Systems} \textbf{37} (2024).
+
+\bibitem{Makur}
+A.~Makur and J.~Singh.
+\href{https://arxiv.org/abs/2309.08475}{Doeblin coefficients and related measures}.
+\emph{IEEE Transactions on Information Theory} \textbf{70} (2024), 4667--4692.
+
+\bibitem{Riazanov}
+A.~Riazanov and M.~Vyalyi.
+\href{https://arxiv.org/abs/1704.06507}{Exploring the bounds on the positive semidefinite rank}.
+arXiv:1704.06507 (2017).
+
+\bibitem{Shtarkov}
+Y.~M. Shtarkov.
+\href{https://www.mathnet.ru/eng/ppi811}{Universal sequential coding of single messages}.
+\emph{Problems of Information Transmission} \textbf{23} (1987), 175--186.
+
+\bibitem{Wang}
+Z.~Wang, M.~Favaro and J.~Clark.
+\href{https://www.anthropic.com/institute/scaling-agents}{Evidence from scaling agents at Anthropic}.
+The Anthropic Institute, December 15, 2026.
+
+\bibitem{Williams}
+M.~Williams, P.~Guo, D.~Oks, D.~Bemis, K.~Staley, W.~Wong,
+A.~Spyra, S.~Jain, I.~Kivlichan and M.~Carroll.
+\href{https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/}{How we detect frontier model misalignment}.
+OpenAI, October 29, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

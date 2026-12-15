@@ -1,0 +1,9 @@
+Public benchmark: 10 tests, 3 recorded outputs reproduced
+Sharp bound: 5084 panel/cap pairs, 180 parameter cells
+Two extremal constructions: 960 parameter choices
+Two-stage example: cap 1, local 2, optimal 3/2
+Two-stage example: cap 3/5, local 2, optimal 5/3
+Two-level trees with root cap: 648 exact checks
+Repeated disjoint review queues: 24 full trees
+100 decisions, 1% review, Pr(N > 4) = 0.0034323216
+Paired outcome comparisons: 858 exact checks

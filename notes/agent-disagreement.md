@@ -2,7 +2,7 @@
 
 *Matthew Wyatt · 15 December 2026 · Independent, AI-assisted research note*
 
-[Runnable benchmark](../experiments/agent-disagreement/) · [All nine panel splits](../experiments/agent-disagreement/split-review.csv) · [Manuscript map](../CONTENTS.md)
+[Paper 012](../preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf) · [Proofs and checks](../preprints/Agent-disagreement-under-review-constraints-December-15-2026/) · [Runnable benchmark](../experiments/agent-disagreement/) · [All nine panel splits](../experiments/agent-disagreement/split-review.csv) · [Manuscript map](../CONTENTS.md)
 
 Eight agents agree that a case should receive optional review with probability 1%. Seven prefer one reviewer and the eighth prefers another. Should the minority reviewer receive one eighth of the review opportunities, or half?
 

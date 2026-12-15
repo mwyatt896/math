@@ -147,6 +147,18 @@ Sections 2–3 give the source and adaptive bounds. Section 4 works through a fo
 
 [Edition and build instructions](preprints/Forecasting-sparse-hits-December-15-2026/) · [Source](preprints/Forecasting-sparse-hits-December-15-2026/main.tex) · [Citation](preprints/Forecasting-sparse-hits-December-15-2026/CITATION.bib) · [Checks](preprints/Forecasting-sparse-hits-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Lookup.lean)
 
+## Family 012
+
+### [Agent Disagreement Under Review Constraints](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf)
+
+*Multi-agent governance · Resource allocation · Sequential prediction · 15 December 2026*
+
+Agents can agree on how often to review a case and still ask for entirely different checks. The paper gives a sharp bound on how much probability each request can retain and computes an optimal policy on a known decision tree.
+
+[Section 1](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=2) compares two ways to divide a 1% review budget. [Theorem 4.1](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=7) gives the recursion. [Sections 7–8](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=9) distinguish protecting a proposal from resolving more cases and propose a test using failures with known causes.
+
+[Edition and build instructions](preprints/Agent-disagreement-under-review-constraints-December-15-2026/) · [Source](preprints/Agent-disagreement-under-review-constraints-December-15-2026/main.tex) · [Citation](preprints/Agent-disagreement-under-review-constraints-December-15-2026/CITATION.bib) · [Checks](preprints/Agent-disagreement-under-review-constraints-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Routing.lean)
+
 ## Companion notes
 
 ### [How much probability survives a disagreement?](notes/agent-disagreement.md)
@@ -155,4 +167,4 @@ Sections 2–3 give the source and adaptive bounds. Section 4 works through a fo
 
 How does the number of distinct actions affect the probability lost when a router combines several agents' proposals? The note gives a sharp bound from pairwise total variation, derives the exact factor under optional review limits and shows what changes over repeated decisions.
 
-[Benchmark and instructions](experiments/agent-disagreement/) · [Matched review rates](experiments/agent-disagreement/split-review.csv) · [Repeated decisions](experiments/agent-disagreement/results.csv)
+[Full paper](#family-012) · [Benchmark and instructions](experiments/agent-disagreement/) · [Matched review rates](experiments/agent-disagreement/split-review.csv) · [Repeated decisions](experiments/agent-disagreement/results.csv)

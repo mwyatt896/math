@@ -1,6 +1,6 @@
 # Agent disagreement
 
-[Mathematical note](https://github.com/mwyatt896/math/blob/main/notes/agent-disagreement.md) · [Matched review rates](split-review.csv) · [Repeated decisions](results.csv) · [Example input](example.json)
+[Paper 012](../../preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf) · [Extended checks](../../preprints/Agent-disagreement-under-review-constraints-December-15-2026/code/check.py) · [Mathematical note](https://github.com/mwyatt896/math/blob/main/notes/agent-disagreement.md) · [Matched review rates](split-review.csv) · [Repeated decisions](results.csv) · [Example input](example.json)
 
 **How much probability should one dissenting specialist keep when seven others disagree?** This offline benchmark compares routing rules on a shared set of permitted actions. The examples use exact, synthetic distributions. No model calls or external actions are involved.
 
