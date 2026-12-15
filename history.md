@@ -4,6 +4,18 @@
 
 Each date identifies an edition. A revision receives its own directory and links back to the earlier version. If a claim is withdrawn, the entry for the affected edition will identify the gap.
 
+## December 15, 2026
+
+Five new research drafts cover symbolic dynamics, Boolean Fourier analysis, graph flows, conic optimization and prediction. The [open-problems table](README.md#open-problems-and-related-work) and [searchable index](OPEN_PROBLEMS.json) connect all eleven papers to the December 13 ProofAtlas ranking and to Mansour’s conjecture.
+
+- [Strong Shift Equivalence for Two Families of Positive Two-by-Two Matrices](preprints/Strong-shift-equivalence-December-15-2026/paper.pdf) · [Family 007](CONTENTS.md#family-007) · [Source and checks](preprints/Strong-shift-equivalence-December-15-2026/)
+- [Fourier Entropy of Wide DNFs and Constant-Error Concentration](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf) · [Family 008](CONTENTS.md#family-008) · [Source and checks](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/)
+- [Four-Flows and Petersen Minors from Two Zeros Modulo Three](preprints/Four-flows-and-Petersen-minors-December-15-2026/paper.pdf) · [Family 009](CONTENTS.md#family-009) · [Source and checks](preprints/Four-flows-and-Petersen-minors-December-15-2026/)
+- [Exact Conic Feasibility from Few Linear Measurements](preprints/Exact-conic-feasibility-December-15-2026/paper.pdf) · [Family 010](CONTENTS.md#family-010) · [Source and checks](preprints/Exact-conic-feasibility-December-15-2026/)
+- [Forecasting Sparse Hits in Polynomial Lookup Tables](preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf) · [Family 011](CONTENTS.md#family-011) · [Source and checks](preprints/Forecasting-sparse-hits-December-15-2026/)
+
+The [Lean notes](lean/December-15-2026/README.md) identify the lemmas checked formally. The Python programs check finite examples and identities. The full arguments await independent review. The drafts claim no solution to any unrestricted problem in the table.
+
 ## December 14, 2026
 
 ### Two papers on search

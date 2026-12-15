@@ -2,7 +2,7 @@
 
 [Manuscript map](../CONTENTS.md) · [Edition history](../history.md)
 
-The project checks selected lemmas used in the two manuscripts. Neither manuscript has an end-to-end formal proof.
+The project checks selected lemmas from seven manuscripts. The full arguments remain in the papers.
 
 ## Rebuild
 
@@ -13,7 +13,19 @@ lake exe cache get
 lake build
 ```
 
-The first command fetches the compiled mathlib cache. The [toolchain](lean-toolchain), [project](lakefile.toml) and [manifest](lake-manifest.json) pin Lean and dependencies. [Evidence.lean](Evidence.lean) imports all seven modules. Warnings in the project are errors. The 29 `#print axioms` reports use only propositional extensionality, classical choice and quotient soundness, or no axioms at all.
+The first command fetches the compiled mathlib cache. The [toolchain](lean-toolchain), [project](lakefile.toml) and [manifest](lake-manifest.json) pin Lean and dependencies. [Evidence.lean](Evidence.lean) imports all twelve modules. Warnings in the project are errors. The 47 `#print axioms` reports use only propositional extensionality, classical choice and quotient soundness, or no axioms at all.
+
+## December 15 companions
+
+The [standalone instructions](December-15-2026/README.md) explain how to check these five modules with Lean and its standard library alone. The default Lake build checks them alongside the earlier modules.
+
+| Paper | Checked statement | Hypotheses and scope |
+| --- | --- | --- |
+| [007 · Shift equivalence](../preprints/Strong-shift-equivalence-December-15-2026/paper.pdf) | [Shifts](December-15-2026/Shifts.lean) constructs nonnegative integer factors for both signs and checks the new label and congruence. | The factorization has `m = p h` with `p > 1` and an admissible input label. The extension to shift conjugacy remains in the paper. |
+| [008 · Wide DNFs](../preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf) | [Entropy](December-15-2026/Entropy.lean) checks recovery after two bit flips and a second-moment inequality. | Recovery uses valid certificates. The inequality assumes a width bound, edge balance and an aggregate pair estimate. The counting and Fourier arguments remain in the paper. |
+| [009 · Petersen minors](../preprints/Four-flows-and-Petersen-minors-December-15-2026/paper.pdf) | [Flows](December-15-2026/Flows.lean) derives the cut test and characterizes its four failing cases. | The arithmetic requires a conserved lift or the stated modular balance and at most three distinguished crossings. The graph reductions and choice of orientation remain in the paper. |
+| [010 · Exact conic feasibility](../preprints/Exact-conic-feasibility-December-15-2026/paper.pdf) | [Cones](December-15-2026/Cones.lean) checks a projection, a sharp trace bound and a repeated-squaring example. | The examples use rational two-by-two positive semidefinite matrices. The trace bound fixes the off-diagonal entry at one. The real optimization algorithm and bit bounds remain in the paper. |
+| [011 · Polynomial lookup](../preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf) | [Lookup](December-15-2026/Lookup.lean) bounds the sum of forecasts at hits. | The bound assumes nonnegative weights, marginal and joint incidence bounds, column budgets and a pointwise forecast bound. Interpolation and the conversion to log loss remain in the paper. |
 
 ## Parity search
 

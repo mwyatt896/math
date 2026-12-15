@@ -1,0 +1,4 @@
+SSE tail cases: direct and auxiliary pairs, cell maps, guarded reversals 138 227 957 11457
+SSE refined label pairs and track shifts 26656 3676
+Signed extension: factor swaps, weighted identities, even-modulus cases, periodic completions 31173 18816 4396 12180
+Normal forms and vertex permutations tested 904 including unequal row sums in the signed case 154

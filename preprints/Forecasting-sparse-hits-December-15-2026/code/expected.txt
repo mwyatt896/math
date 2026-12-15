@@ -1,0 +1,3 @@
+Polynomial lookup: addresses, orders 1 to 3 69696
+Adaptive lookup: parameter and budget choices 228
+GF(4) lookup, full truth table 1048576 frequencies 256 entropy 8 bits, influence 6

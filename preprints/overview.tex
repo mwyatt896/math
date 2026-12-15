@@ -7,7 +7,7 @@
 \definecolor{accent}{HTML}{086258}
 \definecolor{grey}{HTML}{52656C}
 \hypersetup{colorlinks=true,allcolors=accent,pdftitle={Computation and information},
-  pdfauthor={mwyatt896/math},pdfsubject={Manuscript overview, 14 December 2026}}
+  pdfauthor={mwyatt896/math},pdfsubject={Manuscript overview, 15 December 2026}}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \pagestyle{empty}
@@ -17,16 +17,29 @@
 \newcommand{\parity}{preprints/Deterministic-search-for-MaxLin2-above-average-December-14-2026}
 \newcommand{\sat}{preprints/When-partial-SAT-solutions-agree-December-14-2026}
 \newcommand{\bsm}{preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026}
+\newcommand{\pinned}{46db33e93413858458b9eabc470682b373ee860f}
 \newcommand{\labeltext}[1]{{\color{accent}\sffamily\bfseries\footnotesize #1}}
 \newcommand{\smalllink}[2]{{\sffamily\small\href{#1}{#2}}}
 \begin{document}\color{ink}
+\newcommand{\pageheading}[2]{%
 \labeltext{MATHEMATICS\quad / \quad MANUSCRIPT OVERVIEW}\hfill
-{\color{grey}14 December 2026}\par
+{\color{grey}15 December 2026\quad / \quad \thepage\ of 3}\par
 \vspace{-10pt}\textcolor{accent}{\rule{\linewidth}{0.8pt}}\par
 \vspace{5pt}
-{\fontsize{26}{30}\selectfont\bfseries Computation and information\par}
-{\large\itshape How much must we remember to answer a question later?\par}
-\vspace{8pt}
+{\fontsize{26}{30}\selectfont\bfseries #1\par}
+{\large\itshape #2\par}
+\vspace{8pt}}
+\newcommand{\pagefoot}[1]{%
+\textcolor{grey}{\rule{\linewidth}{0.45pt}}\par
+{\small #1\par}
+\smalllink{\repo}{mwyatt896/math}\hfill
+\smalllink{\repo/blob/main/CONTENTS.md}{Manuscript map}\quad
+\smalllink{\repo/blob/main/history.md}{History}\quad
+\smalllink{\repo/tree/main/lean}{Lean proofs}}
+\newcommand{\entry}[3]{%
+\labeltext{#1\quad / \quad #2}\par
+{\fontsize{14.5}{17.5}\selectfont\bfseries\raggedright #3\par}}
+\pageheading{Computation and information}{How much must we remember to answer a question later?}
 
 \labeltext{001\quad / \quad PARITY SEARCH}\par
 {\fontsize{15.3}{19}\selectfont\bfseries Deterministic Search for MaxLin2 Above Average\par}
@@ -43,9 +56,9 @@ Direct field evaluation & $16^k$ & Proof and code\\
 Two stages of rank preservation & $4^{k+o(k)}$ & Written proof\\
 \bottomrule
 \end{tabular*}}\par
-\smalllink{\repo/blob/main/\parity/paper.pdf}{Read the paper}\quad
-\smalllink{\repo/blob/main/\parity/spectrum.md}{Try the four-bit example}\quad
-\smalllink{\repo/tree/main/\parity}{Source and citation}
+\smalllink{\repo/blob/\pinned/\parity/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/\pinned/\parity/spectrum.md}{Try the four-bit example}\quad
+\smalllink{\repo/tree/\pinned/\parity}{Source and citation}
 \vfill
 
 \labeltext{002\quad / \quad SATISFIABILITY}\par
@@ -63,9 +76,9 @@ At most three bits & Polynomial time & At most eight dual-Horn calls\\
 At most four bits & NP-complete & Reduction from SAT\\
 \bottomrule
 \end{tabular*}}\par
-\smalllink{\repo/blob/main/\sat/paper.pdf}{Read the paper}\quad
-\smalllink{\repo/tree/main/\sat/code}{Run the examples}\quad
-\smalllink{\repo/tree/main/\sat}{Source and citation}
+\smalllink{\repo/blob/\pinned/\sat/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/tree/\pinned/\sat/code}{Run the examples}\quad
+\smalllink{\repo/tree/\pinned/\sat}{Source and citation}
 \vfill
 
 \labeltext{003\quad / \quad BOUNDED STORAGE}\par
@@ -74,16 +87,76 @@ A relay sees three random bits and can store a one-bit summary.
 With no hint it can recover the requested bit 75\% of the time.
 Knowing whether the wallet picked the first position raises this to $5/6$.
 The note proposes a test of request privacy for two wallets.\par
-\smalllink{\repo/blob/main/\bsm/paper.pdf}{Read the note}\quad
-\smalllink{\repo/blob/main/\bsm/code/one_bit.py}{Try the three-bit example}\quad
-\smalllink{\repo/tree/main/\bsm}{Source and citation}
+\smalllink{\repo/blob/\pinned/\bsm/paper.pdf}{Read the note}\quad
+\smalllink{\repo/blob/\pinned/\bsm/code/one_bit.py}{Try the three-bit example}\quad
+\smalllink{\repo/tree/\pinned/\bsm}{Source and citation}
 \vfill
 
-\textcolor{grey}{\rule{\linewidth}{0.45pt}}\par
-{\small These research drafts were prepared with AI assistance. Lean checks selected lemmas
-from the two search papers. The wallet experiment is proposed. P versus NP remains open.\par}
-\smalllink{\repo}{mwyatt896/math}\hfill
-\smalllink{\repo/blob/main/CONTENTS.md}{Manuscript map}\quad
-\smalllink{\repo/blob/main/history.md}{History}\quad
-\smalllink{\repo/tree/main/lean}{Lean proofs}
+\pagefoot{These AI-assisted research drafts include Lean checks of selected lemmas in the two search papers. The wallet experiment is a proposal. The general P versus NP question remains open.}
+
+\newpage
+\pageheading{Representation and access}{When does the way we describe a problem change the cost of solving it?}
+
+\entry{004}{INDEXING}{Reading One Coefficient:\\Representation Width and Selective Access}
+Two matrix families match in size, rank and column weights yet differ in the cost of fixed-weight XOR queries. For the hard family, polynomial build and query times are possible exactly if $\mathrm{P}=\mathrm{NP}$. With unlimited build time, a polynomial-size index with polynomial query time exists exactly if $\mathrm{NP}\subseteq\mathrm{P/poly}$.\par
+\smalllink{\repo/blob/\pinned/preprints/Reading-one-coefficient-December-14-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/tree/\pinned/preprints/Reading-one-coefficient-December-14-2026/experiments}{Experiments}\quad
+\smalllink{\repo/tree/\pinned/preprints/Reading-one-coefficient-December-14-2026/}{Source and notes}
+\vfill
+
+\entry{005}{IDENTITY TESTING}{Selective Tensor Readout over Finite Rings\\and Cancellation across Different Layouts}
+Different tree layouts can encode tensors that cancel exactly. For a fixed number of explicit trees modulo $2^h$, the algorithm tests cancellation in polynomial time. If the sum is nonzero, it finds a nonzero coefficient without expanding the full table.\par
+\smalllink{\repo/blob/\pinned/preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/tree/\pinned/preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/experiments}{Experiments}\quad
+\smalllink{\repo/tree/\pinned/preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/}{Source and notes}
+\vfill
+
+\entry{006}{PARITY QUERIES}{Exact Information-Access Geometry for Linear\\and Quadratic Boolean Observations}
+For quadratic Boolean functions, the paper gives the exact tradeoff between stored parities and later queries. If logarithmically many parity tests suffice to linearize its 3-SAT encoding, the algorithm finds the tests and solves the instance in polynomial time.\par
+\smalllink{\repo/blob/\pinned/preprints/Exact-information-access-geometry-December-14-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/tree/\pinned/preprints/Exact-information-access-geometry-December-14-2026/experiments}{Experiments}\quad
+\smalllink{\repo/tree/\pinned/preprints/Exact-information-access-geometry-December-14-2026/}{Source and notes}
+\vfill
+
+\entry{007}{SYMBOLIC DYNAMICS}{Strong Shift Equivalence for Two Families of\\Positive Two-by-Two Matrices}
+A finite arithmetic test decides whether two graphs describe the same dynamics up to a reversible change of coding. It covers two families of positive integer matrices with either positive determinant and rational eigenvalues or negative determinant and constant row sums.\par
+\smalllink{\repo/blob/main/preprints/Strong-shift-equivalence-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Strong-shift-equivalence-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/blob/main/preprints/Strong-shift-equivalence-December-15-2026/README.md}{Source and notes}
+\vfill
+
+\pagefoot{The indexing equivalences leave both complexity questions open. The tensor algorithm takes the trees as input. The final two results apply to the stated classes of functions and matrices.}
+
+\newpage
+\pageheading{Bounds and obstructions}{What can a small change in a hypothesis tell us about an open problem?}
+
+\entry{008}{BOOLEAN FOURIER ANALYSIS}{Fourier Entropy of Wide DNFs and Constant-Error Concentration}
+A DNF is an OR of AND terms. If each variable occurs in at most $d\geq 2$ terms and every term tests at least $C\log d\,\log(2+\log d)$ variables, Fourier entropy is at most a universal constant times total influence. Lowering that threshold to $C\log d$ would settle weak Mansour's conjecture.\par
+\smalllink{\repo/blob/main/preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/blob/main/preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/README.md}{Source and notes}
+\vfill
+
+\entry{009}{GRAPH THEORY}{Four-Flows and Petersen Minors from Two Zeros Modulo Three}
+Suppose a bridgeless graph admits a flow modulo three with at most two zero edges. If the graph has no nowhere-zero four-flow, it must contain a Petersen minor. A counterexample to Tutte's conjecture would therefore need at least three zero edges in every flow modulo three.\par
+\smalllink{\repo/blob/main/preprints/Four-flows-and-Petersen-minors-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Four-flows-and-Petersen-minors-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/blob/main/preprints/Four-flows-and-Petersen-minors-December-15-2026/README.md}{Source and notes}
+\vfill
+
+\entry{010}{OPTIMIZATION}{Exact Conic Feasibility from Few Linear Measurements}
+A numerical tolerance can obscure the difference between reaching an optimum and getting arbitrarily close. The algorithm decides feasibility and attainment in polynomial time for rational inputs of $N$ bits when matrix orders are bounded and the nonlinear tests use $O(\log N)$ measured or designated coordinates.\par
+\smalllink{\repo/blob/main/preprints/Exact-conic-feasibility-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Exact-conic-feasibility-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/blob/main/preprints/Exact-conic-feasibility-December-15-2026/README.md}{Source and notes}
+\vfill
+
+\entry{011}{PREDICTION}{Forecasting Sparse Hits in Polynomial Lookup Tables}
+Each row has one hit, placed by a random polynomial of fixed degree $r$. Letting a forecast combine $r+1$ previous hits instead of $r$ cuts optimal expected log loss from quadratic to linear in the row count. This result assumes clipped, nonnegative updates and a unit budget.\par
+\smalllink{\repo/blob/main/preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Forecasting-sparse-hits-December-15-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/blob/main/preprints/Forecasting-sparse-hits-December-15-2026/README.md}{Source and notes}
+\vfill
+
+\pagefoot{These research drafts are open for review. The numerical examples and Lean files check particular cases and lemmas. The manuscripts give the full arguments and state their hypotheses.}
 \end{document}

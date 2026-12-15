@@ -40,9 +40,14 @@ def check_paper(paper):
     if not code.exists():
         return
     output = []
-    for program in sorted(code.glob("*.py")):
+    # A check.py driver imports and tests its sibling modules, including
+    # command-line tools that otherwise require arguments.
+    driver = code / "check.py"
+    programs = [driver] if driver.is_file() else sorted(code.glob("*.py"))
+    for program in programs:
         print("Running", program.relative_to(ROOT), flush=True)
-        result = subprocess.run([sys.executable, "-I", program.name], cwd=code,
+        flags = ["-E", "-s", "-B"] if program == driver else ["-I"]
+        result = subprocess.run([sys.executable, *flags, program.name], cwd=code,
                                 stdout=subprocess.PIPE,
                                 check=True, text=True, timeout=180)
         output.append(result.stdout)

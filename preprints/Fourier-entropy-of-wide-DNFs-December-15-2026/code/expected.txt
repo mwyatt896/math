@@ -1,0 +1,2 @@
+Wide DNF: 256 truth tables, 96 signed formulas, restrictions, product decompositions 25434 42
+Tribes layers, weighted support tests, discarded subcubes 13 100 44

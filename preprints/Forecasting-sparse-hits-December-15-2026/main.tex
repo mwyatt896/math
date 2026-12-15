@@ -1,0 +1,752 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Forecasting Sparse Hits in Polynomial Lookup Tables},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Forecasting sparse hits}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\NP}{\mathsf{NP}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000\clubpenalty=10000
+\linespread{1.05}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Forecasting Sparse Hits in Polynomial Lookup Tables\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small December 15, 2026\quad $\cdot$\quad Research draft\par}
+\end{center}
+\begin{abstract}
+We study binary forecasts for a table with one hit per row, at the
+values of a random polynomial of degree at most $r$ over a field of
+size $Q=2^h$. A forecast can increase by fixed nonnegative increments
+activated by sets of at most $d$ previous hits. A set can contribute at
+most $B\ge1$ in total across its targets. For $k=(r+1)h\le Q$ rows and
+fixed $1\le d\le r$, the optimal adaptive log loss in bits is
+$k[h-\log_2 B-(d-1)\log_2 k]_++O_d(k)$, including an independent
+$k$-bit mask. At fixed $r$ and unit budget the cost drops from
+quadratic to linear when $d$ increases from $r$ to $r+1$. With a fixed
+order the optimal cost is $kh+O_d(k)$ even with unlimited weights at
+$d\le r$. The source is a Boolean Fourier distribution of
+entropy $2k$ and total influence $3k/2$.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+
+Imagine sending a sparse table of flags to another machine. Every row has
+one flagged position. Reading the flags in a few rows determines every
+remaining position. A decoder that can interpolate the positions may still
+have a restricted interface for assigning probabilities to individual flags.
+How much does the description cost if an update can combine only a few
+previously seen flags? How much can a clever order of transmission save?
+
+We study this distinction between access to individual observations and the
+ability to combine them using a specific source. Its rows are evaluations of a
+random polynomial over a finite field. A second part of the message is an
+independent string of fair bits. The full message occurs naturally as the
+random Fourier set of a Boolean lookup function.
+
+The main result measures two resources. The \emph{interaction degree} $d$
+limits how many earlier hits may appear together in one positive increment
+to a forecast. The \emph{budget} $B$ limits how much a given set of hits
+can raise forecasts across all targets. A separate scheduler may use the
+entire history to choose the next query. In particular, it can perform exact
+interpolation even when the probability rule has low degree.
+
+With $k$ rows of $Q=2^h$ positions and a polynomial of degree at most $r$,
+we take $k=(r+1)h$. For fixed $1\le d\le r$ the optimal adaptive cost,
+to additive order $k$, is
+\[
+ k\,[h-\log B-(d-1)\log k]_+ .
+\]
+Here and below $\log$ is base two and $[x]_+=\max(0,x)$. At unit budget
+and fixed $r$, allowing $r+1$ hits together instead of $r$ lowers the cost
+from quadratic to linear in $k$. In a fixed order, even unlimited weights
+at degree $r$ leave a quadratic cost. Two tools give this last result,
+a comparison of clipped expectations under limited independence and
+a bound on unions of lines in coefficient space.
+
+\paragraph{Relation to earlier work.}
+The sequences of row positions are evaluation words of Reed--Solomon
+codes \cite{RS}. The relevant coding fact is interpolation on an
+information set. Here the observations are exact, and our cost is the
+cumulative logarithmic loss of individual binary forecasts in the sense
+of sequential prediction \cite[Ch.~9]{CBL}. The law and all coefficients
+are available in advance. The task includes neither estimating the source
+from training examples nor minimizing regret against a competing predictor.
+
+The Fourier entropy--influence conjecture asks for an absolute $C$ with
+$H(g)\le C I(g)$ for all Boolean signs $g$. Wan, Wright and Wu \cite{WWW}
+studied communication protocols for this conjecture.
+Shmalo \cite[\S8]{Shmalo} gives
+selector identities and bounds for multiplexers whose branches can share
+data. Our branches are distinct Walsh characters, so their orthogonality
+already explains why this source has a short description. We compute its
+law explicitly and ask how two restrictions on a sequential description
+affect cost. Section~\ref{sec:patterns} gives a general sufficient condition
+for short descriptions using patterns in the original input.
+A related use of limited independence is Bazzi's additive
+approximation for the acceptance probability of a disjunctive normal form
+\cite{Bazzi}. Our comparison lemma gives a one-sided multiplicative bound
+for a clipped sum of local functions on finite alphabets, with a factor
+depending on their arity. For higher arities we use Dvir's polynomial
+method \cite{Dvir}. The line estimate we prove is a special case, up to
+dimension-dependent constants, of the finite-field Kakeya maximal
+inequality of Ellenberg, Oberlin and Tao \cite{EOT}.
+
+\section{The source and its prediction rules}
+
+\subsection*{A polynomial selects one sign per row}
+Fix positive integers $r,h$ and set $Q=2^h$ and $k=(r+1)h\le Q$.
+Fix distinct $x_1,\ldots,x_k\in\F_Q$. Identify a string $a$ of $k$ fair
+bits with the $r+1$ coefficients of a polynomial $P_a$ of degree at most
+$r$ by a fixed bijection. The data are independent fair signs $z_{j,y}$
+for $j\in[k]$ and $y\in\F_Q$, independent also of $a$. Define
+\[
+  f(a,z)=\prod_{j=1}^k z_{j,P_a(x_j)},\qquad
+  G_a=\{(j,P_a(x_j)):j\in[k]\}.
+\]
+For a Boolean sign $g$, write $\widehat g(S)$ for its coefficient in the
+orthonormal product basis of input signs, using $(-1)^{a_j}$ on a bit.
+Parseval gives a probability law $\mu_g(S)=|\widehat g(S)|^2$. The
+Fourier entropy is $H(g)=H(\mu_g)$ in bits. The total influence $I(g)$
+is the sum of flip probabilities. It equals $\mathbb E_{\mu_g}|S|$,
+since the squared norm of the half-difference in each coordinate is
+both its flip probability and its spectral inclusion probability.
+
+\begin{proposition}\label{prop:law}
+A Fourier set $S$ of $f$ has the law of $G_a\cup R$, where $a$ is
+uniform and $R$ is an independent uniform subset of the $k$ address
+coordinates. In particular,
+\[
+ H(f)=2k,\qquad I(f)=3k/2.
+\]
+The hit positions in any $r+1$ distinct rows are independent and uniform.
+\end{proposition}
+\begin{proof}
+Evaluation at $r+1$ distinct points is bijective, since a nonzero
+polynomial of degree at most $r$ has at most $r$ roots. This proves
+the independence claim and separates the data characters $G_a$.
+Expand each indicator of an address in the identity
+$f=\sum_a {\bf1}_{\{\text{address}=a\}}\prod_{i\in G_a}z_i$.
+Each indicator has $2^k$ coefficients of magnitude $2^{-k}$. No two
+branches contribute to the same mask. The $2^{2k}$ equally likely
+masks have size $k+|R|$, giving both formulas.
+\end{proof}
+
+The distinction between $a$ and $R$ matters. Reading the latter gives
+no information about $P_a$. Its random bits will instead provide a
+way to time the activation of many forecast increments.
+
+\subsection*{Logarithmic loss for a full transcript}
+Call membership in $S$ a \emph{hit}. A scheduler queries all $kQ+k$
+coordinates exactly once. Its next query is a deterministic function of
+the past queries and their answers. A fixed order ignores the answers.
+Both parties know the rule. A schedule on histories of positive probability
+can be extended arbitrarily to impossible histories.
+
+\begin{definition}\label{def:model}
+Let $D$ be the set of data coordinates and $\mathcal P$ the set of hits
+already observed, including any address hits. For each $i\in D$ the
+announced probability of a hit is
+\begin{equation}\label{eq:model}
+ p_i=\min\left\{\tfrac12,\ b_i+
+       \sum_{\substack{J\subseteq\mathcal P\\1\le |J|\le d}} w_{iJ}\right\},
+ \qquad
+ \sum_{i\in D\setminus J} w_{iJ}\le B.
+\end{equation}
+All offsets and weights are nonnegative constants fixed before the
+transcript. Only $i\notin J$ is allowed. The sum bound holds separately
+for each $J$. We take $B\ge1$ and also consider fixed orders without a
+sum bound. Address forecasts may be arbitrary functions of the history.
+\end{definition}
+
+The realized loss is $-\log p_i$ for a hit and $-\log(1-p_i)$ for a miss,
+with infinite loss for a realized zero probability. Sum these losses and
+average over $S$. This counts probability assignments even for answers
+already determined by the history. The model is designed to measure the
+cost of using a particular prediction interface. It charges neither
+computation nor the storage of parameters. The same bounds hold with
+independent shared random coins by conditioning on the coins.
+
+Multiplying the announced probabilities along a full transcript gives
+a probability distribution on masks. Every transcript specifies one mask,
+and the scheduler fixes the transcript of each mask. Thus the expected
+loss is cross-entropy and is at least $2k$. An unrestricted encoder can
+send $R$ and the positions in the first $r+1$ rows for exactly $2k$ bits.
+True conditional probabilities also achieve that loss. We work throughout
+with real-valued log loss, without rounding to integer code lengths.
+
+
+\section{The adaptive budget}
+
+Write $\mathcal L_d(B)$ for the infimum of the expected loss over the
+adaptive rules of Definition~\ref{def:model}, for the specified $r,h$.
+Use $\lambda=\log e$.
+
+\begin{theorem}\label{thm:trade}
+For $1\le d\le r$ and $B\ge1$,
+\begin{equation}\label{eq:trade}
+ \mathcal L_d(B)=k[h-\log B-(d-1)\log k]_++O_d(k).
+\end{equation}
+The implicit constant is uniform in $h,r,B$ for each fixed $d$. In
+particular for fixed $d,r$ the cost is $O(k)$ along a sequence of
+budgets exactly when $B=\Omega(Q/k^{d-1})$.
+\end{theorem}
+
+\subsection*{A lower bound that survives adaptive scheduling}
+
+\begin{lemma}\label{lem:charge}
+Set $D_d=\mathbb E\sum_{j=1}^d\binom{|S|}{j}$. If the offsets are
+capped at $1/2$ and $A=\sum_{i\in D} b_i$, then every adaptive rule
+with $1\le d\le r$ has expected loss at least
+\begin{equation}\label{eq:lower}
+ k+A/2+k\log\frac{kQ}{A+B D_d}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Capping the offsets leaves the forecasts unchanged. Every data
+coordinate is missed with probability $1-1/Q$. Since $-\log(1-p)\ge p$,
+misses alone cost at least $A/2$. Whenever the scheduler chooses an
+unseen address bit, it is still fair conditional on that history. Its
+expected cost is at least one bit.
+
+Consider the sum of predicted probabilities at the $k$ true data hits.
+For its upper bound, ignore the clipping and allow every subset of $S$
+of size at most $d$ to contribute even before its discovery. For a fixed
+$J$ and fixed data target $i\notin J$,
+\begin{equation}\label{eq:joint}
+ \Pr(J\subseteq S,\ i\in S)\le Q^{-1}\Pr(J\subseteq S).
+\end{equation}
+If $J$ includes another position in the target row, the left side is
+zero. Otherwise the joint event uses at most $r+1$ data rows. The
+assertion follows from Proposition~\ref{prop:law}, also when $J$ uses
+address bits. In particular the inequality is used before conditioning on
+any scheduling choices. Summing over $i$ for each $J$ gives
+\[
+ \mathbb E\sum_{i\in S\cap D} p_i
+ \le \frac{A+B D_d}{Q}.
+\]
+Apply Jensen's inequality to $-\log$ over the mask and a uniformly
+chosen one of its $k$ data hits. Their cost is at least the logarithmic
+term of \eqref{eq:lower}.
+\end{proof}
+
+We have $k\le D_d\le\sum_{j=1}^d\binom{2k}{j}\le(2ek/d)^d$.
+For the last inequality use the binomial theorem at $d/(2k)$ and
+$1+x\le e^x$. Setting $u=A/k$ gives
+$A/k+B D_d/k\le (1+u)B D_d/k$.
+The function $u/2-\log(1+u)$ is bounded below on $u\ge0$. Thus for an
+absolute $C$,
+\begin{equation}\label{eq:uniformlower}
+ \mathcal L_d(B)\ge k[h-\log B-d\log(2ek/d)+\log k]_+-Ck.
+\end{equation}
+Nonnegativity of loss justifies the positive part. For fixed $d$ this is
+the lower bound of Theorem~\ref{thm:trade}.
+
+\subsection*{An order that postpones the hits}
+The upper bound uses the scheduler's knowledge of the source and the fact
+that the offsets and increments remain fixed while the scheduler acts.
+
+\begin{enumerate}
+\item Use offset $1/Q$ at every data position. Query the first $r+1$
+rows completely. These positions determine the polynomial, so both
+parties can now identify every remaining data hit.
+\item Query all remaining data misses in a prescribed order, leaving
+one position unqueried in each remaining row.
+\item Query the address bits at probability $1/2$. For each $d$-element
+set $J$ of address positions put $w_{iJ}=B/(kQ)$ at every data target
+outside the first $r+1$ rows. These and only these weights are nonzero,
+and they were fixed at the outset.
+\item Finally query the remaining data hits. If $Z=|R|$, every such
+forecast is $p(Z)=\min\{1/2,\,1/Q+B\binom{Z}{d}/(kQ)\}$.
+\end{enumerate}
+
+The total weight from any $J$ is at most $B$. During the second step
+none of these increments is active. To define the scheduler on histories
+inconsistent with interpolation, switch to a fixed order of remaining
+positions at the first detected inconsistency. This has no effect on the
+source law.
+
+Put $c_Q=-(Q-1)\log(1-1/Q)\le\lambda$. The exact expected loss of
+this schedule is
+\begin{equation}\label{eq:exact}
+ 2k+kc_Q+(k-r-1)\mathbb E[-\log p(Z)],\qquad
+ Z\sim\operatorname{Bin}(k,1/2).
+\end{equation}
+Indeed the addresses and the first $r+1$ row hits each cost $k$ bits in
+total. All data misses cost $kc_Q$.
+
+If $h\ge4$, the event $Z\ge k/4$ guarantees $Z\ge d$ and
+$\binom Zd\ge(Z/d)^d$. Its complement has probability at most
+$e^{-k/8}$ by the binomial tail bound. Each hit costs at most $h$, so
+\begin{equation}\label{eq:uniformupper}
+ \mathbb E[-\log p(Z)]
+ \le \max\{1,h+\log k-\log B-d\log(k/(4d))\}+h e^{-k/8}.
+\end{equation}
+This gives the upper estimate in \eqref{eq:trade}. For $h<4$ the
+offsets alone give $O(k)$ loss. This proves Theorem~\ref{thm:trade}.
+
+\begin{corollary}\label{cor:growing}
+Suppose $d=r$, $B=1$ and $h\to\infty$. For fixed $\eta>0$, if
+$r\log h\le(1-\eta)h$, then $\mathcal L_r(1)=\Omega_\eta(kh)$.
+If $r\log h\ge(1+\eta)h$, then $\mathcal L_r(1)=O_\eta(k)$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:uniformlower}, $\log(2ek/r)\le\log h+\log(4e)$,
+and in the first regime $r=O(h/\log h)$. For the second regime,
+$\log(k/(4r))\ge\log h-2$. Also $\log k=\log h+\log(r+1)$
+is $o(r\log h)$ there. Consequently
+$r\log(k/(4r))\ge h+\log k$ eventually, and \eqref{eq:uniformupper}
+gives the claim.
+\end{proof}
+
+\section{Interpolation and a worked example}
+
+\begin{proposition}\label{prop:interp}
+Degree $r+1$ and budget one give expected loss at most
+$2k+(r+1)c_Q+(k-r-1)$, even with a fixed order.
+\end{proposition}
+\begin{proof}
+Use fair odds for the address mask and offset $1/Q$ for each position
+of the first $r+1$ rows. Process the remaining rows in sequence, with
+zero offsets. For each tuple of one hit in each of the preceding $r+1$
+rows, interpolate the polynomial. Give that tuple weight $1/2$ at
+the next position it specifies and zero elsewhere. The rows of the
+tuple determine which row comes next, so a column spends at most $1/2$.
+Exactly one tuple is active for a given row. The hit costs one bit, and
+the misses cost zero. Adding the initial costs proves the claim.
+\end{proof}
+
+\begin{example}\label{ex:field}
+Take $r=1$, $h=2$, and $\F_4=\F_2[\alpha]/(\alpha^2+\alpha+1)$.
+There are four rows with four positions each. The line $P(x)=\alpha x+1$
+and the address subset $R=\{1,3\}$ specify one of $2^8$ equally
+likely masks. In row order $0,1,\alpha,\alpha+1$ the respective positions
+are $1,\alpha+1,\alpha,0$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{mask.pdf}
+\end{center}
+The first two rows give the intercept and the slope. Since
+$\alpha^2=\alpha+1$, the third position is $\alpha^2+1=\alpha$
+and the fourth is $\alpha(\alpha+1)+1=0$. The order in
+\eqref{eq:exact} can now postpone those two hits. With $d=1$
+and $B=4$, the two address hits raise each postponed forecast from
+$1/4$ to $\min(1/2,1/4+2\cdot4/16)=1/2$.
+
+The table gives the losses on this particular mask. The two middle
+rules each spend one bit on each hit in the final two rows. The
+degree-two rule can assign zero probability to the misses there.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & Exact bits & Approximate bits\\
+\midrule
+All data probabilities $1/4$ & $12+4c_4$ & 16.98\\
+Adaptive, $d=1$, $B=4$ & $10+4c_4$ & 14.98\\
+Fixed interpolation, $d=2$, $B=1$ & $10+2c_4$ & 12.49\\
+Direct description & $8$ & 8.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{example}
+
+
+\section{Fixed orders without a budget}
+
+A fixed order cannot postpone selected hits after interpolation. Even in
+this case one must account for clipping. The expectation of the
+\emph{unclipped} sum given a hit equals its unconditional expectation
+after irrelevant terms are removed. Clipping can make those two
+expectations differ. We control the difference by charging each term
+only a fraction of the mass it helps predict.
+
+\begin{lemma}[Comparison for clipped sums]\label{lem:clip}
+Let $X=(X_1,\ldots,X_m)$ have two possible laws $P$ and $Q'$ on finite
+alphabets. Under $P$ any $2\ell$ or fewer coordinates are independent.
+The two laws agree on every set of at most $\ell$ coordinates.
+For any collection of nonnegative functions $v_J(X_J)$ with
+$|J|\le\ell$, put $V=\sum_J v_J(X_J)$. For every $c>0$,
+\[
+ \mathbb E_{Q'}\min(c,V)
+ \le (1+2^\ell)\,\mathbb E_P\min(c,V).
+\]
+\end{lemma}
+\begin{proof}
+Combine terms with identical $J$ and divide by $c$ to take $c=1$.
+Allocate the clipped value in proportion to the terms. With zero values
+on $\{V=0\}$, write
+\[
+ Y_J=v_J(X_J)\frac{\min(1,V)}{V},\qquad
+ Z_J=\mathbb E_{Q'}[Y_J\mid X_J],\qquad Z=\sum_J Z_J .
+\]
+The common local marginals imply $0\le Z_J\le v_J$ under $P$ and
+$\mathbb E_P Z=\mathbb E_{Q'}\min(1,V)$. For any $H$ with
+$|H|\le\ell$, the same agreement and the tower property give
+\begin{equation}\label{eq:charge}
+ \sum_{K\supseteq H}\mathbb E_P[Z_K\mid X_H]
+ =\mathbb E_{Q'}\left[\sum_{K\supseteq H}Y_K\mid X_H\right]\le1
+\end{equation}
+on the common support of $X_H$.
+
+Fix $J$ and group each $K$ by $H=J\cap K$. The union has at most
+$2\ell$ coordinates. Under $P$, conditional on $X_H$, the variables in
+$J\setminus H$ and $K\setminus H$ are independent. Thus
+\[
+ \sum_{K:J\cap K=H}\mathbb E_P[Z_J Z_K]
+ \le \mathbb E_P[Z_J]
+\]
+by \eqref{eq:charge}. There are at most $2^\ell$ intersections for each
+$J$, whence $\mathbb E_P Z^2\le 2^\ell\mathbb E_P Z$. Cauchy--Schwarz
+and $z^2/\min(1,z)\le z+z^2$ for $z>0$ now yield
+\[
+ (\mathbb E_P Z)^2
+ \le \mathbb E_P\min(1,Z)\,(\mathbb E_P Z+\mathbb E_P Z^2)
+ \le (1+2^\ell)\mathbb E_P\min(1,V)\,\mathbb E_P Z .
+\]
+Cancel the last factor when positive. The zero case is immediate.
+\end{proof}
+
+\begin{lemma}[Lines meeting a hyperplane]\label{lem:lines}
+Let $A\subseteq\F_Q\times\F_Q^r$. Suppose that for each $(0,y)\in A$
+there is a $v\in\F_Q^r$ with $(t,y+tv)\in A$ for all $t\in\F_Q$.
+Then
+\[
+ \delta=\frac{|\{y:(0,y)\in A\}|}{Q^r}
+ \le 2^{r+2}(r+1)!\,\frac{|A|}{Q^{r+1}}.
+\]
+\end{lemma}
+\begin{proof}
+Take $\delta>0$. Form a union $A'$ of $L=\lceil1/\delta\rceil$
+translates of $A$ in the last $r$ coordinates. Independent uniform
+translations cover each point of the hyperplane with probability
+$1-(1-\delta)^L>1/2$, so some choice covers more than half.
+The line property persists. Put
+\[
+ T=\{(1/t,z/t):(t,z)\in A',\ t\ne0\}.
+\]
+For each covered $y$ the set $T$ contains $(s,sy+v)$ for all $s\ne0$,
+with $v$ possibly depending on $y$.
+
+Write $m=Q/2-1$. If $|T|<\binom{m+r+1}{r+1}$, dimension counting
+gives a nonzero polynomial $F$ of total degree $j\le m$ vanishing on
+$T$. For each covered $y$, the polynomial $F(s,sy+v)$ in $s$ has
+$Q-1>m$ roots. Its leading possible coefficient $F_j(1,y)$ therefore
+vanishes, where $F_j$ is the degree-$j$ homogeneous part. But
+$F_j(1,\cdot)$ is nonzero by homogeneity. A nonzero polynomial of degree
+$j$ on $\F_Q^r$ has at most $jQ^{r-1}$ zeros. Indeed, if the last
+variable has degree $b$, apply induction to its leading coefficient of
+degree at most $j-b$ and count at most $b$ roots on every other fiber.
+This contradicts coverage of more than half the hyperplane.
+Hence
+\[
+ (2/\delta)|A|\ge L|A|\ge|T|\ge\binom{m+r+1}{r+1}
+ \ge\frac{(Q/2)^{r+1}}{(r+1)!}.\qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:fixed}
+For $1\le d\le r$, the optimal fixed-order loss with arbitrary
+nonnegative weights of degree at most $d$ is $kh+O_d(k)$. The
+constant is uniform in $r$ and $h$ for fixed $d$.
+\end{theorem}
+\begin{proof}
+Fix a target data position $i$. Discard all increments using
+unavailable positions, or another position in the target row. This
+cannot increase loss, since terms of the latter kind vanish on hits.
+It suffices to bound the modified predictions.
+
+Consider as coordinates the other row values and the $k$ bits of $R$.
+There are fewer than $2k$ such coordinates. Each increment is a
+nonnegative function of at most $d$ coordinates, with a constant
+offset permitted. Under the unconditional law they are based on
+$(r+1)$-wise independent coordinates. Under the law conditional on
+a hit at $i$, the coordinates are $r$-wise independent with the same
+marginals.
+
+We claim that for a constant $C_d$ depending only on $d$,
+\begin{equation}\label{eq:inflation}
+ \mathbb E[p_i\mid i\in S]\le C_d\,\mathbb E p_i.
+\end{equation}
+When $2d\le r+1$, Lemma~\ref{lem:clip} applies with $\ell=d$ and
+cap $1/2$, giving $C_d=1+2^d$.
+
+For $r+1<2d$ fix the full address mask. Write $i=(j,u)$ and give
+polynomial space affine coordinates $(t,y)$ with $t=P(x_j)-u$.
+The source is uniform on this space and a hit means $t=0$.
+Write $2p_i=\min(1,V)$ where $V$ is a sum of weighted indicators
+of prescribed evaluations on at most $d$ other rows, including a
+constant term. For each indicator of weight $w$, independently retain
+its entire support with probability $1-e^{-w}$. Let $A$ be the union
+of all retained supports. At a point of polynomial space the probability
+of coverage is
+\[
+ 1-e^{-V}\in[(1-e^{-1})\min(1,V),\,\min(1,V)].
+\]
+Every covered polynomial $P$ with $t=0$ belongs to some retained
+support prescribing values on a set $J$ of other rows. The polynomial
+\[
+ L(X)=\prod_{a\in J}\frac{X-x_a}{x_j-x_a}
+\]
+has degree at most $d\le r$. All $P+tL$ stay in that support and
+have first coordinate $t$. This proves the hypothesis of
+Lemma~\ref{lem:lines}. Average its conclusion over the independent
+choices and then over the address mask. The coverage bounds prove
+\eqref{eq:inflation} with constant $2^{r+2}(r+1)!/(1-e^{-1})$,
+bounded in terms of $d$ in this range.
+
+Let $M$ be the expected loss on data misses. We have
+$\sum_{i\in D}\mathbb E p_i\le M+k/2$, since a hit is assigned at
+most $1/2$. By \eqref{eq:inflation}, the expected sum of predictions
+on true data hits is at most $C_d(M+k/2)/Q$.
+Jensen gives total loss at least
+\[
+ M+k\log\frac{kQ}{C_d(M+k/2)} .
+\]
+Use the finite lower bound of $u-\log(u+1/2)$
+on $u\ge0$. This proves the asserted lower bound. Using probability
+$1/Q$ on all data and $1/2$ on addresses proves the upper bound.
+\end{proof}
+
+\begin{corollary}\label{cor:jump}
+At fixed $r$ as $h$ grows, fixed orders of degree $r$ have cost
+$\Theta_r(k^2)$ with no weight bound. Adaptive orders of degree $r$
+at unit budget also have cost $\Theta_r(k^2)$. Degree $r+1$ gives
+$\Theta(k)$ in both settings at unit budget. At degree $r$ and budget
+$Q/k^{r-1}$, the adaptive cost is $\Theta_r(k)$.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{thm:trade} and \ref{thm:fixed} with $h=k/(r+1)$,
+Proposition~\ref{prop:interp} and the unrestricted lower bound $2k$.
+For the last claim the stated budget is at least one for large $h$.
+\end{proof}
+
+
+\section{Can input patterns supply the increments?}\label{sec:patterns}
+
+One way to design a degree-one predictor is to list patterns on the
+\emph{input} that might explain which bits are pivotal. We give a
+sufficient condition for such a design and an example in which even the
+best bound from the condition is much larger than the actual log loss.
+This identifies a second distinction between information in the input and
+information revealed by the Fourier mask.
+
+Let $g$ be any Boolean sign on $n$ fair bits. Fix a finite indexed list of
+partial assignments $C$ to nonempty sets $V_C$ of coordinates. Write
+$b_C=|V_C|$. Give the assignments nonnegative weights $\beta_C$ with
+$\sum_{C:i\in V_C}\beta_C\le1$ for every $i$. The assignments need not
+force an output. An $i$-edge fixes all bits except $i$ and is pivotal
+if its endpoints have different signs. For an edge $\xi$ put
+\[
+ W_i(\xi)=
+ \sum_{\substack{C:i\in V_C\\C\text{ agrees with }\xi\text{ off }i}}\beta_C,
+ \quad
+ D_0=\sum_C\beta_C b_C\,2^{-2b_C},
+ \quad
+ U=\sum_i\mathbb E_\xi\left[
+ {\bf1}_{\{\xi\text{ pivotal}\}}\log(1/W_i(\xi))\right].
+\]
+Use uniform edges in each direction, a zero summand on nonpivotal edges,
+and infinite cost for an uncovered pivotal edge.
+
+\begin{proposition}\label{prop:input}
+There is a fixed order and a degree-one rule of budget one on all
+coordinates of the Fourier mask of $g$ with expected cost
+$O(I(g)+D_0+U)$. In particular $H(g)=O(I(g)+D_0+U)$ with an
+absolute constant.
+\end{proposition}
+\begin{proof}
+Assume $U<\infty$. Analyze a uniformly random order independent of the
+mask, then fix an order of at most average cost. Write $\mathcal P$
+for the earlier hits and use the probability
+\[
+ p_i=\min\left\{\tfrac12,\ 
+ \sum_{C:i\in V_C}\beta_C
+ \left(2^{-2b_C}+\frac{|V_C\cap\mathcal P|}{b_C}\right)\right\}.
+\]
+A previous hit $j$ supplies total weight at most
+$\sum_{C:j\in V_C}\beta_C\le1$. Summing the offsets gives $D_0$.
+Since $-\log(1-p)\le 3p$ for $0\le p\le1/2$, the misses cost at most
+$3(D_0+|S|)$.
+
+\paragraph{Cost at a hit.}
+For $i\in S$ let $t\ge4$ be the least integer at which the total
+incident weight on assignments satisfying
+$b_C\le t|V_C\cap S|$ is at least $2^{-t}$. Call these assignments
+dense at $t$. The integer exists almost surely at hits, since a bit of
+positive influence has a positive-weight incident assignment. For one
+such assignment with $m=|V_C\cap S|$, the rank
+$j=|V_C\cap\mathcal P|$ is uniform on $0,\ldots,m-1$. The average of
+$-\log(2^{-2b_C}+j/b_C)$ is at most
+\[
+ 2b_C/m+\log(b_C/m)+\lambda .
+\]
+The first term pays for $j=0$. Integrate $\log(b_C/x)$ from zero to
+$m$ for the other terms. Apply convexity of $-\log$ after normalizing
+the dense weights to sum to one. Their original sum is at least
+$2^{-t}$ and each bracket is at most one. Including the clipping cost,
+this bounds the expected loss at $i$ by $1+t+2t+\log t+\lambda$.
+
+\paragraph{How long can the density test fail?}
+Use $D_i g$ for the half-difference with squared norm $I_i$. Its squared
+Fourier coefficients, on adjoining $i$ to each mask, are exactly the
+unnormalized restriction of $\mu_g$ to masks containing $i$. For each
+integer $t\ge4$ let $G$ agree with $D_i g$ where $W_i\ge e^{-t/16}$ and
+vanish elsewhere. For each incident $C$ put $g_C=G/W_i$ on the retained
+edges agreeing with $C$ off $i$, and zero elsewhere. Then
+\[
+ G=\sum_{C:i\in V_C}\beta_Cg_C,\qquad
+ \sum_{C:i\in V_C}\beta_C\|g_C\|_2^2\le e^{t/16}I_i .
+\]
+On a mask failing the test at $t$, weighted Cauchy--Schwarz bounds
+the squared Fourier contribution of the dense terms of $G$ by
+$2^{-t}\sum_C\beta_C|\widehat g_C|^2$. For the other terms the
+factor is at most one and the sum is restricted to the nondense terms.
+
+Each nonzero $g_C$ is supported where $b_C-1$ specified literals are
+fixed. It factors as that subcube indicator times a function of the
+remaining coordinates. Under its normalized squared spectrum,
+$|V_C\cap S|$ after reinserting $i$ has law
+$1+\operatorname{Bin}(b_C-1,1/2)$. Nondensity implies $b_C>t$ and
+$|V_C\cap S|<b_C/4$, of probability at most $e^{-b_C/8}$ by the
+binomial tail bound. Summing the squared estimates, using
+$(x+y)^2\le2x^2+2y^2$ first for the two groups and then for
+$G+(D_i g-G)$, bounds the mass of hits failing at $t$ by
+\[
+ 2\Pr_\xi(\xi\text{ pivotal},\, W_i<e^{-t/16})
+ +4e^{t/16}(2^{-t}+e^{-t/8})I_i .
+\]
+The second expression is summable in $t$ at cost $O(I_i)$. Each
+pivotal edge is counted in the first at most $16\ln(1/W_i)$ times.
+Summing the tails of the first passing integer and then summing over
+$i$ proves the proposition.
+\end{proof}
+
+\begin{example}[An obstruction to optimizing input weights]\label{ex:blocks}
+Use $k$ address bits and $2^k$ disjoint data blocks of $k$ signs each.
+Output the product in the selected block. The Fourier mask contains
+one uniform full block and an independent uniform address subset,
+so $H=2k$ and $I=3k/2$. Yet every list above has $D_0+U=\Omega(k^2)$.
+
+Indeed choose a data bit uniformly among $n_D=k2^k$ possibilities,
+then condition its edge to be pivotal. Its address is fixed and all
+other data bits are fair. Let $W$ be the agreeing weight in this
+experiment. A pattern using an address bit and $s\ge1$ data bits
+contributes at most $\beta_C s2^{1-s}/n_D$ to $\mathbb E W$.
+These contributions sum to at most $k/n_D$. By Cauchy--Schwarz,
+patterns entirely on data bits contribute at most
+\[
+ \frac{2}{n_D}\sum_{C\text{ on data}}\beta_C b_C\,2^{-b_C}
+ \le 2\sqrt{D_0/n_D}.
+\]
+If $D_0<k^2$, Jensen bounds the data contribution to $U$ below by
+$k\log(1/\mathbb E W)=\Omega(k^2)$ since each data bit has influence
+$2^{-k}$.
+
+A direct mask predictor achieves $O(k)$ with degree one and budget
+one. Give each data bit offset $1/n_D$ and each earlier hit in its
+block weight $1/k$. Use fair odds for the address bits. All data
+misses cost $O(1)$ and the first hit costs $\log n_D$. The remaining
+hits cost at most $\sum_{j=1}^{k-1}(1+\log(k/j))=O(k)$.
+Thus the obstruction concerns the sufficient estimate in
+Proposition~\ref{prop:input}. It does not rule out efficient prediction
+on this example.
+\end{example}
+
+
+\section{Conclusion and open questions}
+
+The cost of an interaction depends on its size and on how widely its
+weight can be distributed. In this model the scheduler can exploit a
+known answer by postponing the query. This is enough to recover linear
+cost at degree $r$ once the budget reaches the scale $Q/k^{r-1}$. At
+unit budget the interpolation rule achieves linear cost by combining
+one more hit. These are statements about forecast probabilities. The
+number of parameters may be large, and the scheduler can already solve
+the interpolation problem.
+
+Three questions remain. First, how closely can one determine the best
+constant $C_d$ in \eqref{eq:inflation}? Second, for growing
+$r$ can the critical range between the two bounds in
+Corollary~\ref{cor:growing} be resolved? Third, how does the tradeoff
+change if the number of nonzero weights, or the computation needed to
+choose each query, is also charged? A lower bound in such a model
+would require explicit constraints on how the encoder represents its
+inferences.
+
+\medskip
+\noindent{\small\textit{Acknowledgments.} This independent research draft was prepared with AI assistance.}
+
+\begingroup\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{Bazzi}
+L.~M. Bazzi.
+\href{https://doi.org/10.1137/070691954}{Polylogarithmic independence can fool DNF formulas}.
+\emph{SIAM Journal on Computing} \textbf{38} (2009), 2220--2272.
+
+\bibitem{CBL}
+N.~Cesa-Bianchi and G.~Lugosi.
+\href{https://doi.org/10.1017/CBO9780511546921.010}{Logarithmic loss}.
+In \emph{Prediction, Learning, and Games}, Cambridge University Press, 2006,
+247--275.
+
+\bibitem{Dvir}
+Z.~Dvir.
+\href{https://arxiv.org/abs/0803.2336}{On the size of Kakeya sets in finite fields}.
+arXiv:0803.2336 (2008).
+
+\bibitem{EOT}
+J.~S. Ellenberg, R.~Oberlin and T.~Tao.
+\href{https://doi.org/10.1112/S0025579309000400}{The Kakeya set and maximal conjectures for algebraic varieties over finite fields}.
+\emph{Mathematika} \textbf{56} (2010), 1--25.
+
+\bibitem{RS}
+I.~S. Reed and G.~Solomon.
+\href{https://doi.org/10.1137/0108018}{Polynomial codes over certain finite fields}.
+\emph{Journal of the Society for Industrial and Applied Mathematics}
+\textbf{8} (1960), 300--304.
+
+\bibitem{Shmalo}
+Y.~Shmalo.
+\href{https://arxiv.org/abs/2610.16069}{Fourier entropy of threshold functions and their compositions}.
+arXiv:2610.16069 (2026).
+
+\bibitem{WWW}
+A.~Wan, J.~Wright and C.~Wu.
+\href{https://arxiv.org/abs/1312.3003}{Decision trees, protocols, and the Fourier entropy-influence conjecture}.
+arXiv:1312.3003 (2013).
+\end{thebibliography}
+\endgroup
+\end{document}
+

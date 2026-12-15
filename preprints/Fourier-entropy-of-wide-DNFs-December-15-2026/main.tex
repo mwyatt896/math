@@ -1,0 +1,523 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Fourier Entropy of Wide DNFs and Constant-Error Concentration},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Fourier entropy of wide DNFs}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\NP}{\mathsf{NP}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000\clubpenalty=10000
+\linespread{1.05}\raggedbottom
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OR}{\operatorname{OR}}
+\newcommand{\AND}{\operatorname{AND}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\defeq}{\mathrel{:=}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Fourier Entropy of Wide DNFs and Constant-Error Concentration\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small December 15, 2026\quad $\cdot$\quad Research draft\par}
+\end{center}
+\begin{abstract}
+We study Boolean functions presented as a disjunction of conjunctions, with each variable appearing in at most \(d\) terms. We prove a Fourier entropy--influence bound with an absolute constant when every term has width at least \(C\log d\,\log(2+\log d)\). There is no upper width restriction. After a random restriction, most of the influence lies in components where one surviving term leaves few variables of any other term uncovered. Conditioning on a failed input makes this estimate uniform even for functions close to constant. We also show that a minimum width of \(C\log d\) would suffice exactly when every \(m\)-term DNF has entropy \(O(\log(m+1))\). A product construction makes this equivalent to capturing just one fixed positive fraction of the spectrum with polynomially many coefficients. The construction also yields lower bounds on the exponent required at small error.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+
+A rule that accepts an input when any one of several patterns matches has a simple logical description. Its Fourier expansion can have many more terms. For approximation under the uniform distribution, the practical question is how many coefficients one must keep to obtain small mean squared error. The answer depends on how the patterns overlap. We study the case where each pattern specifies many bits relative to the number of patterns that can use any single bit.
+
+A disjunctive normal form (DNF) is an OR of terms, each an AND of literals. A term fixes one pattern on a set \(E\) of \(w_E\) distinct coordinates. We use the same letter for the term and its coordinate set, keeping separate indices for repeated terms. Its \emph{width} is \(w_E\). The \emph{read} of a presentation is the maximum number of terms containing any one variable, regardless of sign. Size counts terms. We discard contradictory terms. Constants satisfy the entropy bounds trivially.
+
+All inputs are independent fair signs, and success is output \(+1\). Write \(\log=\log_2\) and use \(\ln\) for the natural logarithm. For a sign \(f\) on \(n\) bits, define
+\[
+ \widehat f(S)=\E\Big[f(X)\prod_{i\in S}X_i\Big],
+ \qquad \mu_f(S)=\widehat f(S)^2.
+\]
+Parseval makes \(\mu_f\) a probability law. We call a sample from it a Fourier mask. Write \(\Ent\) for Shannon entropy in bits and put
+\[
+ H(f)=\Ent(\mu_f), \qquad
+ I(f)=\E_{\mu_f}|S|
+      =\sum_{i=1}^n \Pr\big(f(X)\ne f(X^{(i)})\big),
+\]
+where \(X^{(i)}\) flips coordinate \(i\). An edge across which the output changes is \emph{pivotal}. The Fourier entropy--influence conjecture asks for an absolute \(K\) such that \(H(f)\le K I(f)\) for all signs.
+
+\begin{theorem}[Minimum width]\label{thm:wide}
+There is an absolute \(K\) with the following property. Let \(d\ge2\) be an upper bound on the read of a DNF. If every term has width at least
+\[
+ 2^{20}\log d\,\log(2+\log d),
+\]
+then \(H(f)\le K I(f)\).
+\end{theorem}
+
+The large numerical constant keeps the estimates simple. It is not intended as a practical cutoff. The theorem allows arbitrarily many terms, arbitrary choices of signs and arbitrarily different widths in the same presentation.
+
+For \(0<\eta<1\), call \(f\) \(\eta\)-concentrated on a list \(\mathcal L\) if \(\mu_f(\mathcal L)\ge 1-\eta\). Parseval identifies the discarded mass exactly with the squared \(L^2\) error of keeping those coefficients. The next theorem concerns how much concentration would suffice to remove the iterated logarithm.
+
+\begin{theorem}[A logarithmic threshold]\label{thm:equiv}
+The following assertions are equivalent, with constants independent of the number of variables and terms.
+\begin{enumerate}
+\item[(i)] For some absolute \(C,K\), every read-at-most-\(d\) DNF of minimum width at least \(C\log d\) satisfies \(H(f)\le K I(f)\), for all \(d\ge2\).
+\item[(ii)] Every DNF with at most \(m\ge1\) terms has \(H(f)\le A\log(m+1)\) for an absolute \(A\).
+\item[(iii)] Every such DNF is \(\eta\)-concentrated on at most \((m+1)^{B/\eta}\) frequencies for an absolute \(B\) and all \(0<\eta<1\).
+\item[(iv)] For some fixed \(\gamma\in(0,1)\) and \(D<\infty\), every such DNF has a list of at most \((m+1)^D\) frequencies of mass at least \(\gamma\).
+\end{enumerate}
+In (iv) it suffices even to require mass at least \((m+1)^{-\delta(m)}\) for some nonnegative function \(\delta(m)\to0\).
+\end{theorem}
+
+Theorem~\ref{thm:wide} proves a sufficient width with an extra factor. Theorem~\ref{thm:equiv} leaves the four equivalent assertions open. We distinguish (iii), often called a weak form of Mansour's conjecture, from the stronger target of an exponent \(O(\log(1/\eta))\) for \(0<\eta\le 1/2\). The implication from a logarithmic entropy bound to constant-error concentration is classical \cite{OWZ,CKLS}. Section~\ref{sec:amp} proves the converse starting with any one positive fraction.
+
+\subsection*{Context and applications}
+
+Mansour's concentration theorem gives a quasipolynomial bound for general DNFs \cite{Mansour}. Lecomte and Tan \cite[Theorems 1 and 2]{LT} give a bound of
+\((m/\eta)^{O((1+\log\log d)\log(1/\eta))}\) for read \(d\ge2\) and \(0<\eta\le 1/2\), and remove the read dependence for a range of slowly growing reads. Shmalo \cite[Theorem 5.1]{Shmalo} obtains \(H(f)\le(41+7\log d)I(f)\) for read-\(d\) DNFs without width restrictions. Our minimum-width hypothesis lets the entropy constant stay bounded as \(d\) grows. The logarithmic moment estimate of Kelman, Kindler, Lifshitz, Minzer and Safra \cite[Theorem 1.3]{KKLMS} will enter on much shorter residual terms.
+
+The connection to approximation goes through a simple size bound \cite{OWZ}. If \(p=\Pr(f=+1)\), then
+\begin{equation}\label{eq:size}
+ I(f)\le 2\sum_{j\ge1}\min(p,m2^{-j})=O\big(p\log(2m/p)\big).
+\end{equation}
+Indeed, on success every pivotal bit belongs to each true term, so their number is at most the shortest true width. The probability of success with that width at least \(j\) is at most \(m2^{-j}\). Count pivotal edges from the successful side and sum the tail. The case \(p=0\) is immediate.
+
+Markov's inequality for \(\log(1/\mu_f(S))\) puts mass at least \(1-\eta\) on at most \(2^{H(f)/\eta}\) frequencies. Thus Theorem~\ref{thm:wide} gives a list of size \((m+1)^{O(1/\eta)}\) in its regime. Under the uniform distribution, the sparse approximation result of Gopalan, Kalai and Klivans \cite{GKK}, as applied in \cite{LT}, then gives polynomial-time agnostic learning with membership queries at every fixed accuracy for this class. The dependence on the accuracy in this deduction is significant. We do not assume that the learner is given the list of coefficients.
+
+\section{Entropy under restriction and disjoint unions}
+
+We give the auxiliary estimates explicitly. In particular, when a DNF almost always succeeds, it is important to retain the probability that all other components fail.
+
+\begin{lemma}[Restriction]\label{lem:restriction}
+For a fixed \(R\subseteq[n]\), freeze the coordinates outside \(R\) at independent uniform values. Write \(F\) for the resulting sign on \(R\). If \(S\sim\mu_f\), then
+\[
+ \Ent(S\cap R)\le \E H(F)+4\sum_{i\notin R} I_i(f),
+\]
+where \(I_i(f)=\Pr(i\in S)\). If \(R\) itself retains each coordinate independently with probability \(1/2\), then
+\begin{equation}\label{eq:half}
+ H(f)\le 2\E H(F)+4I(f),\qquad \E I(F)=I(f)/2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(Y\) denote the frozen input. Sample \(Z\) from the spectral law of the restriction given \(Y\). Parseval on the frozen coordinates, applied separately to each remaining coefficient, gives \(Z\) the law of \(S\cap R\). The excess of \(\Ent(Z)\) over \(\E H(F)\) is their mutual information \(\mathcal I(Y,Z)\). By independence and the chain rule it is at most \(\sum_i \mathcal I(Y_i,Z\mid Y_{-i})\), summed over the frozen bits. Indeed, conditioning on additional independent bits preserves the prior entropy of \(Y_i\) and can only decrease its entropy given \(Z\).
+
+Fix all frozen bits except \(i\). A coefficient with two possible values \(u\pm v\) contributes
+\[
+ (u^2+v^2)\left[1-h_2\left(\frac12+\frac{uv}{u^2+v^2}\right)\right]
+ \le \frac{4u^2 v^2}{u^2+v^2}\le 4v^2
+\]
+to the mutual information, with zero contribution for a zero pair. Here \(h_2\) is binary entropy. The inequality follows from \(1-h_2((1+t)/2)\le t^2\), since the even power series for the deficit has nonnegative coefficients summing to one. Summing \(v^2\) and averaging gives \(I_i(f)\) by Parseval for the half-difference in bit \(i\). For the random half restriction, use subadditivity on the two complementary projections and symmetry. Each coordinate retained contributes its original influence on average.
+\end{proof}
+
+We use the cube edge inequality
+\begin{equation}\label{eq:edge}
+ 2q\log(1/q)\le I(f)
+\end{equation}
+for the probability \(q\) of either output. For completeness, apply entropy tensorization to the indicator of that output. Its entropy functional \(\E[g\log g]-\E[g]\log\E[g]\) is \(q\log(1/q)\), while the sum of the expected single-coordinate functionals is \(I(f)/2\). Tensorization here follows by iterating the decomposition into a conditional functional and the functional of a conditional mean, using convexity of the two-point functional.
+
+\begin{lemma}[OR on disjoint variables]\label{lem:or}
+Suppose \(F\) is the OR of signs \(g_j\) on disjoint inputs. Write \(q_j=\Pr(g_j=-1)\) and \(Q=\prod_j q_j>0\). Then
+\[
+ I(F)=\sum_j\frac Q{q_j}I(g_j),\qquad
+ H(F)\le O(I(F))+\sum_j\frac Q{q_j}H(g_j).
+\]
+\end{lemma}
+\begin{proof}
+Pivotality within block \(j\) requires all other blocks to fail. For entropy let \(a_j=\ind_{\{g_j=-1\}}\), and let \(\nu_j\) be the probability law \(\widehat a_j^2/q_j\), of empty mass \(q_j\). Since \(F=1-2\prod_j a_j\), the nonempty atoms of \(\mu_F\) are those of \(\bigotimes_j\nu_j\) multiplied by \(4Q\). Thus
+\[
+ H(F)\le 4Q\sum_j\Ent(\nu_j)+4Q\log(1/Q)+O(\operatorname{Var} F).
+\]
+The empty atom bound uses \(-x\log x\le(1-x)\log e\). The last two terms are \(O(I(F))\) by \eqref{eq:edge} and Parseval. Similarly,
+\(4q_j\Ent(\nu_j)\le H(g_j)+O(I(g_j))\).
+Indeed, the nonempty atoms give an additional term of at most \(2\operatorname{Var} g_j\), and \(4q_j^2\log(1/q_j)\le 4q_j(1-q_j)\log e\). Substitute and use the influence identity.
+\end{proof}
+
+\section{A central term and its uncovered variables}
+
+The relevant components after restriction will have a term meeting all the others. Fixing that term's coordinates leaves a DNF with a useful \emph{maximum} width. The following estimate for that stage retains the small probability of success.
+
+\begin{lemma}[Short terms]\label{lem:short}
+Suppose \(g\) is given by a DNF of maximum width \(L\ge1\) and \(p=\Pr(g=+1)\). Then
+\[
+ \E_{\mu_g}|S|^2\le 5L^2p,\qquad
+ H(g)\le O\big(pL\log(2L)\big).
+\]
+\end{lemma}
+\begin{proof}
+Write \(s(x)\) for the number of bits pivotal at \(x\). On success \(s\le L\). Counting edges from both endpoints gives
+\(\E[\ind_{\{g=-1\}}s]=\E[\ind_{\{g=+1\}}s]\le Lp\).
+
+At a failed input \(x\), choose for each pivotal bit \(i\) a term made true by flipping \(i\). Of the \(\binom{s}{2}\) pairs of pivotal bits, at most \(s(L-1)\) have one bit in the term chosen for the other. For each remaining pair the simultaneous flip succeeds. We can count its preimages with two indices of size at most \(L\). Indeed at the resulting successful input \(y\), at least one flipped bit is in the first true term of a fixed ordering, since \(x\) failed. Undo this bit. The result still succeeds by pivotality of the other bit at \(x\). The other bit is now in the first true term, since undoing it gives \(x\). Specifying the two positions in these successive terms recovers both \(x\) and the pair. Break ties deterministically. Hence
+\[
+ \E\left[\ind_{\{g=-1\}}\left(\binom{s}{2}-s(L-1)\right)\right]\le L^2p.
+\]
+It follows that the negative inputs contribute at most \(4L^2p\) to \(\E s^2\), and the positive ones at most \(L^2p\).
+
+The operator \(g(x)\mapsto\sum_i (g(x)-g(x^{(i)}))/2\) has Fourier multiplier \(|S|\). Its output equals \(s(x)g(x)\). Parseval proves the first claim. By the full-degree case of \cite[Theorem 1.3]{KKLMS},
+\[
+ H(g)\le O\left(\E_{\mu_g}|S|\log(1+|S|)\right).
+\]
+The change from a zero-one indicator to a sign multiplies the squared nonempty coefficients by four, and the empty contribution for a sign is \(O(I(g))\). The extra influence term in that theorem is absorbed by the displayed expectation. Jensen under the law weighted by \(|S|/I(g)\) gives
+\[
+ H(g)\le O\left(I(g)\log\left(1+\frac{5L^2p}{I(g)}\right)\right)
+ \le O\big(pL\log(2L)\big).
+\]
+Here \(I(g)\le 2Lp\), and \(x\log(1+a/x)\) is increasing for \(a>0\). Constants may be omitted.
+\end{proof}
+
+For the rest of the restriction argument set
+\[
+ W=2^{20}\log d,\qquad L(w)=\lceil128\log(dw)\rceil .
+\]
+Assume every original width is at least \(W\). We will use the stronger hypothesis in Theorem~\ref{thm:wide} only in the entropy estimate below. For all \(w\ge W\),
+\begin{equation}\label{eq:constants}
+ \log(dw)\le w/16384,\qquad L(w)\le w/64 .
+\end{equation}
+These follow from \(\log d\le w/2^{20}\) and monotonicity of \((\log w)/w\) for \(w\ge 2^{20}\).
+
+Form the random half restriction of Lemma~\ref{lem:restriction}. Delete falsified terms and fixed literals, retaining the index of each surviving term. We need only nonconstant restrictions. Put an edge between two surviving terms when their remaining supports intersect. Connected components have disjoint input variables.
+
+\begin{definition}\label{def:central}
+A component is \emph{good} if it has a surviving term \(E\), of original width \(w\), with the following property. Every term in the component, including \(E\), meets \(E\) on a retained bit, has at least \(w/6\) retained bits and has at most \(L(w)\) retained bits outside \(E\). Call \(E\) a central term. All remaining components are called bad.
+\end{definition}
+
+\begin{proposition}[Cost of a good component]\label{prop:good}
+Let \(g\) be a good component with central width \(w\). Its number of terms is at most \(dw\), and its success probability \(p\) satisfies
+\[
+ 2^{-w}\le p\le 2^{-w/8},\qquad I(g)\ge wp/4.
+\]
+Moreover
+\[
+ H(g)\le O\big(I(g)+pL(w)\log(2L(w))\big).
+\]
+Under the minimum width hypothesis of Theorem~\ref{thm:wide} this gives \(H(g)\le O(I(g))\).
+\end{proposition}
+\begin{proof}
+Count terms at the retained coordinates of \(E\). Its own probability of success gives the lower bound on \(p\). The union bound gives \(p\le dw\,2^{-w/6}\le 2^{-w/8}\), and \eqref{eq:edge} gives the influence estimate.
+
+Write \(U\) for the retained support of \(E\). The probability \(b\) of a nonempty Fourier mask on \(U\) is at most \(4p(1-p)\), the nonempty mass of the full sign. Its entropy on \(U\) is at most \(h_2(b)+bw=O(wp)\), since \(p\) is between the two displayed bounds. For the projection outside \(U\), Lemma~\ref{lem:restriction} costs at most \(4I(g)\) plus the expected entropy after fixing \(U\). Every residual DNF has maximum width at most \(L(w)\), and the residual success probabilities average to \(p\). Lemma~\ref{lem:short} and subadditivity prove the claim.
+
+Finally, \(\log(dw)\log(2\log(dw))=O(w)\) under the stronger hypothesis. To see this, split into the cases \(\log w\ge\log d\) and \(\log w<\log d\). The first uses \((\log w)\log(2\log w)=O(w)\), the second the assumed lower bound on \(w\).
+\end{proof}
+
+\section{The influence of exceptional components}\label{sec:exception}
+
+A restriction can leave long chains of overlapping terms. It would be expensive to discard every restriction containing such a chain. We estimate only the pivotal edges in those components. Throughout this section write \(q=\Pr(f(X)=-1)>0\).
+
+\begin{lemma}[Conditioning on failure]\label{lem:lll}
+For every original term put \(z_E=2^{-w_E/2}\) and \(\alpha=d\,2^{-W/2}<1/100\). If an event \(B\) uses input bits from \(U\) and arbitrary restriction coins independent of the input, then
+\[
+ \Pr(B\mid f(X)=-1)
+ \le \Pr(B)\exp\left(2\sum_{E\cap U\ne\varnothing} z_E\right).
+\]
+At any coordinate the sum of incident \(z_E\) is at most \(\alpha\).
+\end{lemma}
+\begin{proof}
+Let \(A_E\) be the event that term \(E\) succeeds. By induction on the length of any list excluding \(E\), conditioning on avoidance of the listed events gives \(\Pr(A_E\mid\text{avoidance})\le z_E\). The empty-list bound follows from \(\Pr(A_E)=2^{-w_E}\). First condition on avoidance of terms disjoint from \(E\), which leaves its probability unchanged. For the remaining neighbors, discard their avoidance from the numerator of the conditional probability. Its denominator is at least the product of their \(1-z\) factors by the induction hypothesis, applied in sequence. Each application conditions on a strictly shorter list. If no neighbor remains, independence already suffices. Since \(-\ln(1-z)\le 2z\) for \(z\le1/2\), the resulting upper bound is at most \(2^{-w_E}\exp(2w_E\alpha)\le z_E\). Apply the same disjoint-neighbor split to \(B\), now using the proved conditional bounds.
+\end{proof}
+
+Another useful inequality is
+\begin{equation}\label{eq:sum}
+ q\sum_E 2^{-w_E}\le d q\ln(1/q)\le d I(f).
+\end{equation}
+Indeed, apply H\"older one coordinate at a time to the product of failure indicators, with exponent \(d\) on each incident factor and unused weight on the constant one. This gives \(q\le\prod_E(1-2^{-w_E})^{1/d}\). Take natural logarithms and use \eqref{eq:edge}.
+
+\begin{proposition}[Exceptional influence]\label{prop:exception}
+Already at minimum width \(W\),
+\[
+ \E\sum_{j\ {\rm bad}}\frac Q{q_j} I(g_j)
+ \le O(d^{-8}) I(f),
+\]
+where \(g_j,q_j,Q\) refer to the restricted components as in Lemma~\ref{lem:or}. The sum is zero for constant restrictions.
+\end{proposition}
+\begin{proof}
+Choose a uniform full input \(X\) independently of the retained set \(R\). Fix the bits outside \(R\) to their values in \(X\). Each summand counts a pivotal flip in a bad component when all other components fail. Counting both orientations, the left-hand side equals
+\[
+ 2q\sum_i\Pr\big(i\in R,\ i\text{ pivotal at }X,\ i\text{ in a bad component}
+                   \mid f(X)=-1\big).
+\]
+Here the component of a pivotal bit is well defined because all terms using it lie in the same component. Given failure, pivotality at retained \(i\) requires an original term \(E\ni i\) that succeeds after flipping \(i\). Such a term survives the restriction. Denote the specified pattern on \(E\) before the flip by \(B_{Ei}\). Its unconditional probability is \(2^{-w}\) for \(w=w_E\).
+
+\paragraph{Step 1. Eliminate witnesses near short terms.}
+Let \(\mathcal N_E\) be the set of original terms \(D\) touching some term \(G\) of width at most \(2w\) which touches \(E\). Touching means sharing a variable before restriction. A term touches itself. In particular every direct neighbor belongs to \(\mathcal N_E\), by taking \(G=E\). There are at most \(2(dw)^2\) terms in \(\mathcal N_E\).
+
+If \(\mathcal N_E\) contains a term \(D\) of width \(u<w/2\), charge the whole witness to one such \(D\). Lemma~\ref{lem:lll} gives
+\(\Pr(B_{Ei}\mid f(X)=-1)\le 2^{-w}e^{2\alpha w}\le 2^{-3w/4}\).
+For fixed \(D\) and fixed \(w>2u\), reverse the two steps. There are at most \(ud\) choices for \(G\) and at most \(2wd\) for \(E\) per \(G\). Including the \(w\) possibilities for \(i\), the sum of conditional probabilities per \(D\) is at most
+\begin{equation}\label{eq:short}
+ \sum_{w>2u}2uw^2d^2 2^{-3w/4}
+ \le O(u^3d^2 2^{-3u/2})
+ \le O(d^{-10}2^{-u}).
+\end{equation}
+The final inequality uses \(3\log u+12\log d\le u/2\) for \(u\ge W\). This step allows arbitrarily large ratios of original widths.
+
+\paragraph{Step 2. Retain the other witnesses.}
+Now every \(D\in\mathcal N_E\) has width \(u\ge w/2\). At each coordinate of \(E\), all incident terms are in \(\mathcal N_E\). Their total weight is at most \(d\,2^{-w/4}\). Thus the conditioning factor on the whole support of \(E\) is at most \(\exp(2wd\,2^{-w/4})\le2\), even when \(w\) is much larger than \(W\). For every \(D\in\mathcal N_E\) consider two exceptions in conjunction with \(B_{Ei}\).
+\begin{itemize}
+\item Fewer than \(u/3\) bits of \(D\) are retained. The restriction coins are independent of the input. Hoeffding's inequality gives a conditional probability for the conjunction of at most \(2\cdot 2^{-w}e^{-u/18}\).
+\item \(D\) survives and \(b=|D\setminus E|>L(w)\). Each of those \(b\) outside bits must be retained or fixed correctly. These tests are independent of the pattern on \(E\) before conditioning. Their probability is \((3/4)^b\). Apply Lemma~\ref{lem:lll} on \(E\cup D\). The additional factor for the outside bits is at most \(e^{2\alpha b}\), so the conditional probability is at most \(2\cdot 2^{-w}(4/5)^b\).
+\end{itemize}
+By \eqref{eq:constants} both \(e^{-u/18}\) and, in the second case, \((4/5)^b\) are at most \((dw)^{-40}\). Summing over all \(i\in E\) and \(D\in\mathcal N_E\) costs at most
+\begin{equation}\label{eq:local}
+ 8w(dw)^{-38}2^{-w}.
+\end{equation}
+
+\paragraph{Step 3. Close the component.}
+Suppose \(E\) survives and neither exception occurs. Every surviving direct neighbor has original width at most \(w+L(w)\le 2w\). Consequently every term reached in at most two steps in the restricted graph belongs to \(\mathcal N_E\). Each has at least \(w/6\) retained bits and at most \(L(w)<w/6\) outside \(E\). Each therefore touches \(E\) on a retained bit. A shortest path from \(E\) to a term at distance two would contradict this, so the entire component is good.
+
+Multiply the sums of \eqref{eq:short} and \eqref{eq:local} by \(2q\) and apply \eqref{eq:sum}. This proves the proposition.
+\end{proof}
+
+\subsection*{A fallback for arbitrary components}
+
+For the small amount of remaining influence, the logarithmic dependence on read from \cite[Theorem 5.1]{Shmalo} suffices. We include a direct proof for the case needed here.
+
+\begin{lemma}\label{lem:read}
+Every read-at-most-\(d\) DNF with \(d\ge2\) satisfies \(H(f)\le O(\log d)I(f)\).
+\end{lemma}
+\begin{proof}
+Discard unused coordinates. Describe a spectral mask by first flagging whether it is empty. This costs \(O(I(f))\) in entropy since the nonempty probability is \(4q(1-q)\), and \eqref{eq:edge} applies to both outputs. On the nonempty branch visit the coordinates in an independent uniform permutation. For each fixed permutation the following conditional probabilities define a code distribution, so the expected negative log probability bounds entropy even after averaging permutations.
+
+At bit \(i\), let \(r_E\) count the previously observed hits in \(E\), where a hit means a bit in the mask. Use hit probability
+\[
+ \min\left(\frac12,\frac1d\sum_{E\ni i}
+              \left(2^{-2w_E}+\frac{r_E}{w_E}\right)\right).
+\]
+A miss costs at most three times this probability. The fixed summands cost \(O(I(f))\) in expectation by \eqref{eq:sum}, since \(w2^{-2w}\le 2^{-w}\) and the branch has probability at most \(4q\). The other summands sum to at most \(\sum_E |S\cap E|/d\le |S|\).
+
+For a hit in a term with \(b=|S\cap E|\ge w_E/4\), the average cost over the order is at most \(\log d+O(1)\). Indeed \(r_E\) is uniform from 0 to \(b-1\). At zero pay \(2w_E\) extra, and average the remaining \(\log(w_E/r_E)\) by integration over \([0,b]\). Clipping at \(1/2\) adds at most one bit. Without any such term the cost is at most \(\log d+2v\), where \(v\) is the shortest incident width.
+
+Split the half-difference at \(i\) into pieces according to the first true term at the successful endpoint of each pivotal edge. Their input supports are disjoint, and there are at most \(d\) pieces. The piece for \(E\) is supported on a subcube fixing \(E\setminus\{i\}\). Factoring out the indicator of this subcube shows that the normalized squared spectrum of the piece is uniform on those coordinates. After adjoining \(i\), the probability of fewer than \(w_E/4\) hits in \(E\) is at most \(e^{-w_E/8}\) by Hoeffding's inequality. Apply Cauchy to the sum of coefficients, then Parseval and disjointness. The probability of a hit at \(i\) with every incident term sparse is at most \(I_i(f)\min(1,d e^{-v/8})\). Since \(v\min(1,d e^{-v/8})=O(\log d)\), summing proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wide}]
+For every nonconstant restriction, apply Lemma~\ref{lem:or}. Proposition~\ref{prop:good} bounds the weighted entropy of good components by \(O(I(F))\). Lemma~\ref{lem:read} applies to the bad components since restriction cannot increase read. By Proposition~\ref{prop:exception} their expected weighted entropy is \(O(d^{-8}\log d)I(f)\). Take expectations and apply \eqref{eq:half}.
+\end{proof}
+
+\section{Amplifying a small fraction of the spectrum}\label{sec:amp}
+
+There is an obstacle to taking ordinary tensor powers of signs here. A product of signs is a parity, and the number of terms needed for that parity can be hard to control. We take products of \emph{success indicators}, then bring the probability of success back to a constant by disjoining independent copies. The location of the first successful spectral block contributes information of its own.
+
+Fix a nonconstant sign \(g\) given by \(m\) terms. Write \(p=\Pr(g=+1)\), \(a=\ind_{\{g=+1\}}\) and \(\nu(S)=\widehat a(S)^2/p\). Define
+\begin{equation}\label{eq:rate}
+ \beta(g,m)=\frac{\Ent(\nu)+\log(1/p)}{\log(m/p)}.
+\end{equation}
+Thus \(\nu(\varnothing)=p\). Scaling the nonempty coefficients from the indicator to the sign gives
+\begin{equation}\label{eq:scale}
+ H(g)\le 4p\Ent(\nu)+O\big(p\log(2/p)\big).
+\end{equation}
+Indeed the nonempty atoms are \(4p\nu(S)\). The change of scale contributes at most \(4p\log(1/p)\), and the empty atom contributes \(O(p)\).
+
+Fix \(c>0\). For each \(t\ge1\), let \(b=p^t\), \(k=\lceil c/b\rceil\), and form
+\[
+ G_t=\bigvee_{j=1}^{k}\left(\bigwedge_{\ell=1}^{t} g_{j\ell}\right)
+\]
+on disjoint copies of \(g\). Distributing the conjunction inside each block gives a DNF of size at most \(s_t=km^t\). Its failure probability is \((1-b)^k\).
+
+\begin{lemma}[Information in the first occupied blocks]\label{lem:blocks}
+Sample the Fourier mask of \(G_t\) and let \(N\) count its nonempty blocks. For every fixed integer \(r\ge1\),
+\begin{align}
+ \Pr(N=r)
+ &=4(1-b)^k\binom{k}{r} b^r (1-b)^{k-r}
+ \longrightarrow 4 e^{-2c}\frac{c^r}{r!}.\label{eq:poisson}
+\end{align}
+For \(A<r\beta(g,m)\), any list of at most \((s_t+1)^A\) masks captures at most \(e^{-\Omega(t)}\) mass on the event \(N\ge r\). The rate in the exponential may depend on the fixed parameters.
+\end{lemma}
+\begin{proof}
+The success indicator of one block has normalized squared spectrum \(\nu^{\otimes t}\), with empty mass \(b\). Its failure indicator has the same squared coefficients away from the empty mask. After normalization the latter law has empty mass \(1-b\), and conditional on nonemptiness the block law is \(\nu^{\otimes t}\) conditioned on nonemptiness. The product calculation in Lemma~\ref{lem:or} gives \eqref{eq:poisson}.
+
+On \(N\ge r\) the first \(r\) occupied block locations and their internal masks have a particularly simple distribution. A specified increasing tuple of locations has conditional probability at most \(C_{c,r} b^r\). Indeed under the independent product law, those locations must all be occupied, and the probability of at least \(r\) occupied blocks is bounded below by a positive constant for large \(t\). Conditioning the sign spectrum on that event gives exactly the same law. Given the locations, the internal masks are independent with the conditional law just described.
+
+Write \(Y=-\log\nu(U)\) for \(U\sim\nu\). This is a bounded random variable for each fixed \(g\), by finiteness of its support. For any \(\xi>0\), except on an event of probability \(e^{-\Omega(t)}\), the sum of \(rt\) independent copies of \(Y\) is at least \(rt(\Ent(\nu)-\xi)\). This follows by Hoeffding, and is immediate if \(Y\) is constant. Conditioning each of the \(r\) blocks to be nonempty increases this bound by a factor of at most \((1-b)^{-r}\).
+
+Consequently each tuple of locations and internal masks outside that event has conditional probability at most
+\[
+ C_{c,r} (1-b)^{-r}2^{-rt(\log(1/p)+\Ent(\nu)-\xi)}.
+\]
+Project the given list to those tuples. Projection cannot increase its cardinality and \(\log(s_t+1)=t\log(m/p)+O_c(1)\). Choose \(\xi\) small enough that \(A\log(m/p)<r(\log(1/p)+\Ent(\nu)-\xi)\). Summing over the projected list proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equiv}]
+Markov's inequality proves (ii) \(\Rightarrow\) (iii), and (iii) implies (iv). A fixed positive mass also implies the stated subpolynomial-mass condition.
+
+Assume that weaker condition with list exponent \(D\). In Lemma~\ref{lem:blocks} choose \(c=\ln 2\). The empty atom of \(G_t\) has mass
+\((1-2(1-b)^k)^2=O(b^2)\) since \(k=c/b+O(1)\). If \(D<\beta(g,m)\), the lemma with \(r=1\) shows that every admissible list has mass \(e^{-\Omega(t)}\), contradicting the required \(2^{-o(t)}\). Thus \(\beta(g,m)\le D\) for every such \(g\). Equation~\eqref{eq:scale} gives the useful estimate
+\begin{equation}\label{eq:pbound}
+ H(g)\le O\big((1+D)p\log(2m/p)\big).
+\end{equation}
+In particular (ii) follows.
+
+For (i) repeat the proof of Theorem~\ref{thm:wide} with minimum width \(W=2^{20}\log d\). Its only use of the stronger width threshold was for good components. Such a component has at most \(dw\) terms and \(p\ge2^{-w}\). Equation~\eqref{eq:pbound} gives \(H(g)=O(wp)=O(I(g))\). This proves (i).
+
+Finally suppose (i) holds. For an arbitrary \(m\)-term \(g\), put \(d=\max(2,m)\), \(k=\lceil C\log d\rceil\), and append the \emph{same} conjunction of \(k\) fresh literals to every term. The result \(f\) meets (i). With \(\rho=2^{-k}\) we have \(I(f)=\rho I(g)+2k\rho p\). Each nonempty coefficient of \(g\) occurs in absolute value multiplied by \(\rho\) on all \(2^k\) choices of the fresh mask. It follows that
+\[
+ \rho(H(g)-1)\le H(f)\le K\rho(I(g)+2k).
+\]
+Cancel \(\rho\) and use \eqref{eq:size} to prove (ii).
+\end{proof}
+
+\section{How the required exponent grows}
+
+Let \(D(\eta)\) be the infimum of exponents \(A\) for which every DNF with at most \(m\) terms is \(\eta\)-concentrated on at most \((m+1)^A\) frequencies, simultaneously for all \(m\ge1\). Allow \(+\infty\), and write \(\beta_*\) for the supremum of \eqref{eq:rate} over nonconstant DNF presentations.
+
+\begin{corollary}\label{cor:lower}
+For \(r\ge1\) an integer and \(c>0\), one has
+\[
+ \eta<4e^{-2c}c^r/r!\quad\Longrightarrow\quad
+ D(\eta)\ge r\beta_* .
+\]
+Consequently
+\[
+ \liminf_{\eta\downarrow0}\frac{D(\eta)}{\log(1/\eta)}
+ \ge\beta_*\ge2.
+\]
+\end{corollary}
+\begin{proof}
+For each fixed \(g,m\), Lemma~\ref{lem:blocks} shows that any strictly smaller exponent than \(r\beta(g,m)\) misses all but vanishing mass on \(N=r\). The strict error inequality makes such an exponent impossible. Take the supremum.
+
+At \(c=r/2\) the limiting mass is asymptotic to \(4\cdot 2^{-r}/\sqrt{2\pi r}\) by Stirling's formula. For \(u=\log(1/\eta)\) large take \(r=\lfloor u-\log u\rfloor\). This mass exceeds \(\eta\), and \(r/u\to1\). For each fixed error we first let \(t\to\infty\) in the construction. The final lower bound on \(\beta_*\) follows from a literal.
+\end{proof}
+
+\begin{example}[Tribes]
+For a single literal, \(p=1/2\), \(m=1\), and \(\nu\) is uniform on two masks. Thus \(\beta=2\). Here \(G_t\) is an OR of \(k\) disjoint terms of width \(t\), the usual Tribes family. Exactly \(r\) occupied blocks give
+\[
+ \binom{k}{r}(2^t-1)^r=\Theta_{c,r}(k^{2r})
+\]
+equal-mass atoms. For instance \(c=1\) and \(r=2\) give \(k=2^t\) and limiting mass \(2e^{-2}>1/4\) on this layer. An approximation with squared error at most \(1/4\) needs \(\Omega(k^4)\) coefficients for large \(t\). The use of Tribes for lower bounds goes back to Mansour, as discussed in \cite{LT}. Corollary~\ref{cor:lower} permits an arbitrary starting DNF in place of the literal.
+\end{example}
+
+\subsection*{A case where the entropy ratio can be bounded directly}
+
+Theorem~\ref{thm:equiv} and \eqref{eq:scale} show that the fixed-fraction question is equivalent to finiteness of \(\beta_*\). There is an elementary estimate when the number of witnesses to success is bounded.
+
+\begin{proposition}\label{prop:overlap}
+If at most \(T\ge1\) terms can be true at any one input, then
+\[
+ \Ent(\nu)\le 2\log\left(\sum_{j=1}^{\min(T,m)}\binom mj\right)+\log(1/p).
+\]
+In particular \(H(g)=O(T\log(m+1))\). For \(T=1\) one has \(\beta(g,m)\le2\), with equality for a single conjunction.
+\end{proposition}
+\begin{proof}
+Inclusion--exclusion expresses \(a\) as a signed sum of intersection indicators. Intersections of more than \(T\) terms vanish. Every remaining intersection is empty or a subcube. A subcube fixing \(v\) bits has \(2^v\) coefficients of magnitude \(2^{-v}\). Hence \(\sum_S|\widehat a(S)|\) is bounded by the indicated binomial sum. By Jensen on the positive atoms,
+\[
+ \Ent(\nu)=2\E_{\nu}\log\frac{1}{\sqrt{\nu(S)}}
+ \le 2\log\sum_S\sqrt{\nu(S)}
+ =2\log\sum_S|\widehat a(S)|+\log(1/p).
+\]
+Use the bound \((m+1)^T\) on the binomial sum and \eqref{eq:scale}. When \(T=1\) the sum is \(m\). For one conjunction the normalized spectrum is uniform, with entropy \(\log(1/p)\).
+\end{proof}
+
+The hypothesis \(T=1\) concerns mutually exclusive success events. For Tribes the inputs of different terms are disjoint, but all terms may succeed together. The distinction matters for this proof.
+
+\subsection*{A second-moment criterion for capturing a fraction}
+
+For a single fraction one can allow many simultaneous successes. The following bound also applies to any collection of subcubes on which \(g=+1\), even if they cover only part of the success set.
+
+\begin{proposition}\label{prop:second}
+Let \(h\) be a nonzero nonnegative linear combination of the indicators of \(m\) such subcubes. Put \(\theta=(\E h)^2/\E[h^2]\). At most \(4m^2/\theta\) masks carry at least \(\theta/4\) of \(\mu_g\).
+\end{proposition}
+\begin{proof}
+Drop all subcubes of probability less than \(\theta/(4m)\), giving \(0\le h'\le h\). The dropped terms are supported on a set of probability at most \(\theta/4\), so
+\[
+ \E[h-h']\le\sqrt{(\theta/4)\E[h^2]}=\tfrac12\E h .
+\]
+Each remaining subcube has at most \(4m/\theta\) Fourier coefficients. Let \(\mathcal L\) be the union of their supports. Since \(gh'=h'\), Parseval and Cauchy--Schwarz give
+\[
+ \tfrac12\E h\le \E[gh']\le\sqrt{\mu_g(\mathcal L)\E[(h')^2]}
+ \le\sqrt{\mu_g(\mathcal L)\E[h^2]} .
+\]
+\end{proof}
+
+For Tribes with \(k=2^t\), take \(h\) to count true terms. Then \(\E h=1\), \(\E[h^2]=2-1/k\), and the criterion captures at least \(1/8\) of the spectrum on at most \(8k^2\) masks.
+
+There is a limitation if one only reweights the given terms. Consider majority on \(2\ell-1\) bits, presented by the \(m=\binom{2\ell-1}{\ell}\) positive terms of width \(\ell\). Normalize their weights to sum to one, and let \(A,B\) be independent terms drawn using these weights. The probability of simultaneous success gives
+\[
+ \theta^{-1}=\E\,2^{|A\cap B|}
+ \ge 2^{\E|A\cap B|},\qquad
+ \E|A\cap B|=\sum_i\Pr(i\in A)^2\ge\frac{\ell^2}{2\ell-1}.
+\]
+Thus \(\theta\le 2^{-\ell/2}\le m^{-1/4}\) for every such reweighting. This rules out obtaining a subpolynomial loss uniformly from the criterion on the original terms. Majority itself has only \(2^{2\ell-1}\le 2\ell m\) possible Fourier masks. The example poses no obstruction to concentration or to using different subcubes.
+
+\clearpage
+\section{Conclusion and open questions}
+
+A proof at width \(C\log d\) would settle the fixed-fraction question for arbitrary DNFs. The present restriction argument already controls exceptional components at this width. Its loss comes from the \(\log(2L)\) factor in Lemma~\ref{lem:short} when the central width is comparable to \(\log d\). One concrete target is to control the average entropy after freezing the central term by \(O(wp)\). In that average, a residual term appears only when its literals on the central support agree with the frozen pattern.
+
+A second direction is to replace the original terms by polynomially many smaller subcubes inside the success set. For \(1/4\le p\le3/4\), a choice giving \(\theta\ge(m+1)^{-o(1)}\) in Proposition~\ref{prop:second} would suffice by Theorem~\ref{thm:equiv}. Outside that range the empty mask alone has mass at least \(1/4\). A proof of the stronger small-error upper bound would require further control of the tail beyond the entropy estimate proved here. The unrestricted Fourier entropy--influence conjecture remains open in this work.
+
+\medskip
+\noindent{\small\textit{Acknowledgments.} This independent research draft was prepared with AI assistance.}
+
+\begingroup\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{CKLS}
+S. Chakraborty, R. Kulkarni, S. V. Lokam and N. Saurabh.
+\href{https://doi.org/10.1016/j.tcs.2016.05.006}{Upper bounds on Fourier entropy}.
+\emph{Theor. Comput. Sci.} 654, 92--112, 2016.
+
+\bibitem{GKK}
+P. Gopalan, A. T. Kalai and A. R. Klivans.
+\href{https://www.cs.utexas.edu/~klivans/1gkka.pdf}{Agnostically learning decision trees}.
+In \emph{STOC}, 2008.
+
+\bibitem{KKLMS}
+E. Kelman, G. Kindler, N. Lifshitz, D. Minzer and M. Safra.
+\href{https://arxiv.org/abs/1911.10579v2}{Towards a proof of the Fourier--entropy conjecture?}
+arXiv:1911.10579v2.
+
+\bibitem{LT}
+V. Lecomte and L.-Y. Tan.
+\href{https://arxiv.org/abs/2109.04525}{Sharper bounds on the Fourier concentration of DNFs}.
+In \emph{FOCS}, 930--941, 2021.
+
+\bibitem{Mansour}
+Y. Mansour.
+\href{https://doi.org/10.1006/jcss.1995.1043}{An \(O(n^{\log\log n})\) learning algorithm for DNF under the uniform distribution}.
+\emph{J. Comput. System Sci.} 50(3), 543--550, 1995.
+
+\bibitem{OWZ}
+R. O'Donnell, J. Wright and Y. Zhou.
+\href{https://www.cs.cmu.edu/~odonnell/papers/fei.pdf}{The Fourier entropy--influence conjecture for certain classes of Boolean functions}.
+In \emph{ICALP}, 2011.
+
+\bibitem{Shmalo}
+Y. Shmalo.
+\href{https://arxiv.org/abs/2610.16069}{Fourier entropy of threshold functions and their compositions}.
+Preprint, arXiv:2610.16069, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

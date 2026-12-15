@@ -1,0 +1,8 @@
+Flow: (vertices, 3-flow supports, tested graphs, needing a deletion) [(2, 1, 1, 0), (3, 2, 2, 0), (4, 14, 15, 1), (5, 279, 314, 35), (6, 12185, 13667, 1482)]
+Flow: Petersen matching complements, source pairs, four-cut vectors 6 4 27
+Flow: possible labels, orientation demands, three-terminal traces 15 1680 8
+Flow: cube dimension, labels, admitted 3 256 32
+Flow: cube dimension, labels, admitted 4 65536 202
+Path and edge: ring words, five-tip signatures, class counts 72 [60, 42] 16
+Flow matching: cut types, close relations, signed representatives, trees, equality trees 4 444 256 16807 24
+Flow tables: ring witnesses, five-tip patterns, two-vertex witnesses 8 10 7

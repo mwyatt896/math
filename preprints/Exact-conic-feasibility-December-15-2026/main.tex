@@ -1,0 +1,458 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Exact Conic Feasibility from Few Linear Measurements},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Exact conic feasibility from measurements}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\NP}{\mathsf{NP}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000\clubpenalty=10000
+\linespread{1.05}\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Sym}{\mathbb S}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Exact Conic Feasibility\\from Few Linear Measurements\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small December 15, 2026\quad $\cdot$\quad Research draft\par}
+\end{center}
+\begin{abstract}
+How much precision is needed to decide feasibility when a large collection of positive semidefinite and second-order cones enters a model through a few linear measurements? We give a deterministic bit algorithm that allows singular feasible sets, unbounded lifts and nonclosed linear images. With bounded matrix orders, arbitrary second-order cone dimensions, and $m$ measured and $r$ designated scalar coordinates carrying all nonlinear tests, the running time is $2^{O(m+r+1)}$ times a polynomial in the input length. A second bound allows further variables in the nonlinear constraints through a controlled span of quadratic forms and small principal blocks. The proof retains a dual certificate on the measurement space and uses real quantifier elimination to bound precision. The algorithm also decides unboundedness and attainment and returns a finite optimal value as a real algebraic number.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+
+Suppose a covariance matrix occurs in a model only through a handful of linear statistics. Must the cost of deciding feasibility grow exponentially with its order? More generally, what happens if hundreds of local cone constraints feed a common list of aggregate quantities, and a large linear program chooses the remaining variables?
+
+For these questions the measurement map matters. A positive semidefinite (PSD) matrix may have to grow without bound to realize statistics approaching a finite target. Consider
+\[
+ X=\begin{pmatrix}a&b\\b&c\end{pmatrix}\succeq0,\qquad A X=(a,b).
+\]
+Every $(a,1)$ with $a>0$ is possible by taking $c=1/a$, yet $(0,1)$ is impossible. A method that accepts every point of the closed image would give the wrong answer. The affine conditions $a=0$, $b=1$ are thus \emph{weakly infeasible}. Their affine space has distance zero from the cone and misses it. At $b=1$ the infimum of $a$ is zero and is never attained.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{cone.pdf}
+\caption{At $b=1$ the trace cap $a+c\le 4+1/4$ restricts $a$ to $[1/4,4]$. Increasing the cap moves the left endpoint toward zero, which remains impossible at every finite cap.}
+\label{fig:projection}
+\end{figure}
+
+We study rational input in the binary Turing model. We first bound algebraic values on compact problems. A homogeneous scale turns this bound into a finite search radius, and a second application gives a sufficient tolerance on that radius. Both bounds apply to the example above and to systems with no strictly feasible point.
+
+\paragraph{Context.}
+The general complexity of exact semidefinite feasibility motivates the problem. Ramana's extended dual supplies exact duality and infeasibility certificates without a regularity assumption \cite{ramana}. Blanco, Magron and Mart\'inez-Ant\'on study quantitative bounds for a linear system coupled to a $p$-order cone, including the second-order case \cite{bmm}. For a related special case, Grigoriev and Pasechnik \cite{gp} sample the zero set of a polynomial composed with a low-dimensional quadratic map. This already treats prescribed linear measurements of a PSD variable. Write $X=RR\T$ with square $R$ and set the sum of squares of the measurement errors to zero. In our setting one must accommodate arbitrary linear inequalities on further variables, and the number of visible norm tests can greatly exceed the dimension of their common quadratic span.
+
+We allow a product of cones and charge for the number of scalar measurements used to couple them to the rest of the model. We use classical convex duality, real quantifier elimination, the bit ellipsoid method and algebraic reconstruction. Our results leave the complexity of unrestricted exact semidefinite feasibility unresolved.
+
+\section{Model and results}\label{sec:model}
+
+Let $\cK$ be a finite product of cones $\Sym^b_+$ of real PSD matrices and Lorentz cones
+\[
+ \mathcal Q_l=\{(t,v)\in\R\times\R^l:\norm{v}_2\le t\}.
+\]
+Equip symmetric matrices with the trace inner product and other factors with the Euclidean inner product. Each factor is self-dual in these conventions. Let $A$ be a rational linear map to $\R^m$. Write
+\[
+ X\in\cK,\qquad w=AX,\qquad p=(z,w),\qquad y=(x,p),\quad z\in\R^r.
+\]
+Call $y$ the visible variables. The dimension of $x$ is unrestricted. We allow any number of affine inequalities in $y$ and encode equalities as paired inequalities. All visible tests have explicit rational coefficients. Write $N\ge 2$ for the total binary input length, including the description of all cone factors, dimensions and an objective if present. Matrices and coordinate lists are explicit, with no succinct encoding of large dimensions.
+
+\begin{theorem}[Measurements and designated coordinates]\label{thm:first}
+Allow visible nonlinear tests of the forms
+\[
+ \norm{b_i(p)}_2\le c_i(p),\qquad M_j(p)\succeq0,
+\]
+with affine maps $b_i,c_i,M_j$. Let $D\ge2$ bound all PSD orders including those in $\cK$, let $d\ge1$ bound the visible PSD orders, and set $h=1+r+m$. There is a deterministic exact feasibility algorithm with bit cost
+\[
+ N^{O(1)}(D+1)^{O(hd)}.
+\]
+At fixed PSD orders this is polynomial time for $r+m=O(\log N)$. There is no bound on the dimensions or number of Lorentz cones.
+\end{theorem}
+
+\begin{theorem}[Additional nonlinear directions]\label{thm:second}
+Allow the following visible tests, now depending also on $x$,
+\begin{equation}\label{eq:tests}
+ \norm{B_i x+b_i(p)}_2\le a_i\T x+c_i(p),\qquad
+ M_j(y)=\begin{pmatrix} E_j(y)&C_j(y)\T\\ C_j(y)& L_j(p)\end{pmatrix}\succeq0.
+\end{equation}
+All displayed functions are affine. Define
+\[
+ H_i=B_i\T B_i-a_i a_i\T,\quad
+ s=\dim\Span\{H_i\}_i,\quad
+ k=h+s+\sum_j d_j(d_j+1)/2,
+\]
+where $d_j$ is the order of $E_j$, possibly zero. The deterministic bit cost for exact feasibility is $N^{O(k)}$. The orders of $L_j$ and of the matrices in $\cK$ are unrestricted.
+\end{theorem}
+
+\begin{theorem}[Optimal values]\label{thm:opt}
+Within either time bound one can decide infeasibility or unboundedness of a rational linear maximization problem, and in the finite feasible case return its supremum and decide attainment. The output for a finite value consists of its minimal polynomial and a rational isolating interval.
+\end{theorem}
+
+One extra measurement accommodates an objective using $X$ directly. Theorem~\ref{thm:opt} does not require returning a full optimizer in the lifted variables. Section~\ref{sec:hidden} gives polynomial preprocessing for Theorem~\ref{thm:second} when the split into $x,z$ is unknown.
+
+\begin{example}[Algebraic value without an optimizer]
+In Figure~\ref{fig:projection}, remove the trace cap and keep $b=1$. Add one designated coordinate $u$ with $\norm{(u,u)}_2\le2$. The objective $u-a$ has supremum $\sqrt2$, approached with $u=\sqrt2$, $a\downarrow0$, $c=1/a$. Attainment would require $a=0$. The output in Theorem~\ref{thm:opt} can be $t^2-2$, the interval $(1,2)$ and a negative attainment decision. Restoring the depicted cap makes the optimal value $\sqrt2-1/4$, now attained.
+\end{example}
+
+\begin{example}[Two common metrics]
+Take arbitrarily many tests $\norm{u-v_i}\le t+\beta_i$ and $\norm{Ru-v'_i}\le t+\beta'_i$ for a common rational matrix $R$. Put $(u,t)$ into $x$. The two possible quadratic parts have matrices $\operatorname{diag}(I,-1)$ and $\operatorname{diag}(R\T R,-1)$. Thus $s\le2$, even with many centers and arbitrary linear constraints. Theorem~\ref{thm:second} applies at bounded $r+m$ in the presence of additional PSD tests depending only on $p$.
+\end{example}
+
+\begin{example}[Size of a residual]\label{ex:chain}
+Use $q$ hidden $2\times 2$ PSD blocks, measure their entries and impose linear equations making the blocks $\left(\begin{smallmatrix}1&t_{i-1}\\t_{i-1}&t_i\end{smallmatrix}\right)$ for $1\le i\le q$. Set $t_0=1/2$ and require $t_q\le0$. Since $t_i\ge t_{i-1}^2$, feasibility fails. Equality at each squaring gives a violation of just $2^{-2^q}$ in the final row and zero in every other test. This example explains why controlling precision is necessary. It gives no time lower bound.
+\end{example}
+
+\section{A value certificate in the measurement space}\label{sec:cert}
+
+We work first with a nonempty instance having explicit finite box bounds on $x,z$. Add to $w$ a measurement $\rho(X)$ equal to the sum of the traces on the PSD factors and the leading coordinates on the Lorentz factors. Impose a finite upper bound on $\rho$ in this compact problem. We continue to use $A$ for the augmented map. For $X\in\cK$,
+\begin{equation}\label{eq:trace}
+ \norm X\le \sqrt{2}\,\rho(X)
+\end{equation}
+in the product Euclidean and Frobenius norm. This follows from nonnegativity of the matrix eigenvalues and the definition of the Lorentz cone. Adding a fixed number of measurements or designated variables changes neither time bound.
+
+\subsection{Perturbation}
+
+Minimize an affine function $\ell(y)$. For $0<\epsilon<1$ relax every affine inequality by $\epsilon$, including box and trace bounds. For each norm test $\norm{v_i(y)}\le t_i(y)$ use
+\[
+ u_i=t_i(y)+2\epsilon,\qquad
+ f_i(y)=\sqrt{\norm{v_i(y)}^2+\epsilon^2}-u_i\le0.
+\]
+Impose $M_j+2\epsilon I\succeq0$ on every visible PSD block. Keep $X\in\cK$ and $w=AX$ exact.
+
+For Theorem~\ref{thm:first} take $J_\epsilon=\ell$ and $\beta_\epsilon=0$. For Theorem~\ref{thm:second} take
+\begin{equation}\label{eq:barrier}
+ J_\epsilon=\ell+\tfrac{\epsilon}{2}\norm x^2,\qquad
+ \beta_\epsilon=-\epsilon\sum_j\log\det Y_j,\qquad
+ Y_j=L_j(p)+\epsilon I\succ0,
+\end{equation}
+omitting empty lower blocks. The perturbed objective is $J_\epsilon+\beta_\epsilon$. The logarithms are only a device for proving an algebraic bound. No transcendental quantity enters the algorithm.
+
+An original feasible point satisfies all relaxed visible inequalities strictly. If needed, we move $X$ a sufficiently small distance toward an interior point of $\cK$, adjusting $w=AX$. This gives strict feasibility. The perturbed feasible sets are uniformly bounded by the boxes and \eqref{eq:trace}. For fixed $\epsilon$ the barrier diverges at its excluded boundary because all eigenvalues are bounded above. Hence a perturbed minimizer exists. Uniformly on these bounded feasible sets, $\beta_\epsilon$ is bounded below by $-O(\epsilon)$, with a constant depending on the original problem. At an original feasible point it tends to zero, since each eigenvalue of $Y_j$ is at least $\epsilon$. By comparison with an original minimizer and compactness, the ordinary values $J_\epsilon$ at perturbed minimizers tend to the original minimum.
+
+\subsection{Omitting the lift in the certificate}
+
+Let $F(y)$ be $J_\epsilon+\beta_\epsilon$ plus nonnegative multiples of the scalar left sides written as inequalities $\le0$, minus the trace pairings of PSD multipliers with $M_j+2\epsilon I$. Treat $w$ as independent in $F$. Use the positive definite domain in \eqref{eq:barrier} when applicable.
+
+\begin{definition}\label{def:cand}
+A candidate consists of $y$ satisfying the perturbed visible tests and multipliers as above, complementary on those tests. With $g=\nabla_w F$ it satisfies
+\begin{equation}\label{eq:cert}
+ \nabla_{x,z}F=0,\qquad A^*g\in\cK,\qquad \ip{g}{w}=0.
+\end{equation}
+Its value is $J_\epsilon(y)$. Existence of $X\in\cK$ with $w=AX$ is omitted.
+\end{definition}
+
+\begin{lemma}\label{lem:cand}
+The candidate values have a finite supremum for each $\epsilon$, and these suprema converge to the original minimum as $\epsilon\downarrow0$.
+\end{lemma}
+\begin{proof}
+A perturbed minimizer gives a candidate by the convex Karush--Kuhn--Tucker conditions under strict feasibility \cite[\S5.9]{boyd}. Indeed, substituting $w=AX$ makes the derivative in $X$ equal to $A^*g$. Stationarity on the cone requires this vector to be in the dual cone and perpendicular to $X$. This gives \eqref{eq:cert} by self-duality. The preceding convergence argument gives the desired lower limit.
+
+For the upper limit fix an original minimizer $y'$ with lift $X'$. For any candidate let $F_0=F-\beta_\epsilon$, still convex. Complementarity and the supporting hyperplane inequality give
+\begin{align*}
+ J_\epsilon(y')&\ge F_0(y')\\
+ &\ge J_\epsilon(y)+\ip{g}{AX'-w}
+                  -\ip{\nabla\beta_\epsilon(y)}{y'-y}.
+\end{align*}
+The middle pairing is nonnegative. For each term of the barrier the directional derivative toward $y'$ is
+\[
+ \epsilon\tr(I-Y_j(y)^{-1}Y_j(y'))\le\epsilon\cdot\operatorname{ord}(Y_j),
+\]
+because the trace of the product of two PSD matrices is nonnegative. This bounds the candidate value above uniformly over all candidates, even those with unrealizable $w$. Let $\epsilon$ tend to zero.
+\end{proof}
+
+
+\section{Small descriptions of the candidate values}\label{sec:small}
+
+We describe a finite union of existential formulas for the candidate values, with $\epsilon$ and the value as free variables. We will bound the degree and coefficient length of the polynomials in each formula. The number of formulas may be exponential. The decision algorithm will use only the resulting precision bounds.
+
+\subsection{Elementary rules}
+
+For an active norm test use
+\[
+ q_i=\tfrac12(\norm{v_i}^2+\epsilon^2-u_i^2)=u_i f_i+f_i^2/2.
+\]
+Feasibility is $u_i\ge0$ and $q_i\le0$. On an active test $u_i>0$ and $\nabla q_i=u_i\nabla f_i$. We may therefore use a nonnegative coefficient $\lambda_i$ on $\nabla q_i$ in stationarity. In constructing the convex Lagrangian one uses $\lambda_i u_i$ on $f_i$, with this coefficient held constant at the candidate.
+
+A symmetric matrix $S$ is PSD exactly when all coefficients of $\det(tI+S)$ are nonnegative. Its roots are real, and a negative eigenvalue would give a positive root. Positive definiteness additionally requires $\det S>0$. This encodes a PSD test by polynomials of degree at most its order for affine entries. A Lorentz cone requires only a sign test and a squared norm inequality.
+
+We will repeatedly use the following fact. If $Rv=b$, $v\ge0$, is feasible, some solution has support on independent columns of $R$. Indeed, move along a dependence on the support until one positive coordinate first vanishes, reversing the dependence if necessary. Thus one may select columns and an invertible row minor, solve by determinants, and test all equations and signs afterward. Free variables can be split into positive and negative parts, with slack variables for inequalities. The empty support is allowed.
+
+\subsection{The first family}
+
+\begin{lemma}\label{lem:first}
+For Theorem~\ref{thm:first}, each formula needs $O(hd)$ quantified variables. Its polynomials can have degrees $O(D)$ and integer coefficient bit lengths polynomial in $N$.
+\end{lemma}
+\begin{proof}
+Choose sets of active affine rows and norm tests, assigning zero multipliers elsewhere. Additional zero-multiplier rows may be tight. Write each PSD multiplier as a sum of rank-one matrices $aa\T$. By complementarity every such $a$ is in the kernel of the corresponding slack. Each rank-one term contributes one vector to the $p$-gradient, and so does each active norm gradient. There is no contribution to the $x$-gradient from these terms.
+
+Preserve their combined $p$-gradient using at most $\dim p$ summands. Indeed, apply the independent-column observation to a nonnegative representation of that vector using the given summands. Rescale a rank-one vector by the square root of its new coefficient. For each remaining matrix summand we need at most $d$ coordinates for $a$ and the equations $(M_j+2\epsilon I)a=0$. For each remaining norm summand we need one scalar. We also keep $p$ and $g$. Thus far the count is $O(hd)$.
+
+At fixed $p$, the visible affine tests and the chosen tight rows are linear in $x$, with constant coefficient matrix. At fixed $p,g$ and nonlinear gradient parameters, the equations on the nonnegative affine multipliers also have a constant coefficient matrix. In each system use the independent-column observation. Replacing $x$ this way preserves the objective value. With multipliers fixed, $F$ is affine and stationary in $x$, hence constant in $x$, and the tight rows still ensure complementarity. Replacing the affine multipliers then preserves stationarity and complementarity at this value.
+
+The two linear solves have right sides of bounded degree, so their substitutions have bounded degree as well. Remaining tests include \eqref{eq:cert}, feasibility, and the value equation. The only degree growth with matrix order comes from PSD tests. The minors of rational matrices and the expanded determinant coefficients have polynomial bit length by clearing denominators and bounding products and sums. Each choice is checked by substitution, and collectively these choices retain a representative for every candidate value.
+\end{proof}
+
+\subsection{The second family}
+
+Here a large lower block $L_j$ might require a large multiplier. The auxiliary barrier in \eqref{eq:barrier} has a rational gradient obtained by pairing $-\epsilon Y_j^{-1}$ with the derivative of $L_j$. It creates no new multiplier variables. Its dependence on $p$ alone is essential.
+
+\begin{lemma}\label{lem:second}
+For Theorem~\ref{thm:second}, each formula needs $O(k)$ quantified variables. Its degrees and integer coefficient bit lengths are polynomial in $N$.
+\end{lemma}
+\begin{proof}
+First compress the multiplier of a visible PSD constraint, suppressing the index $j$. Set $B=L+2\epsilon I\succ0$. The kernel of $M+2\epsilon I$ is contained in the column space of
+\[
+ V=\begin{pmatrix}I\\ -B^{-1}C\end{pmatrix}.
+\]
+Complementary PSD matrices have orthogonal ranges, so the multiplier has form $VUV\T$, with $U\succeq0$ of order $d_j$. We keep only the entries of $U$ and test complementarity explicitly. With empty $L$ use $V=I$, and with empty $E$ the multiplier is zero.
+
+The $x$-gradient contribution from this multiplier equals the gradient of
+\begin{equation}\label{eq:schur}
+ \tr\bigl(U(C\T B^{-1} C-E-2\epsilon I)\bigr)
+\end{equation}
+at fixed $p,U$. This follows by pairing the derivative of $M$ with $-VUV\T$. The expression in \eqref{eq:schur} is a convex quadratic in $x$, since its second derivative along a change $\Delta C$ is
+$2\tr(U\Delta C\T B^{-1}\Delta C)\ge0$.
+In the full stationarity test the actual multiplier is held fixed when differentiating $M$.
+
+On an active norm test write
+\[
+ q_i=x\T H_i x/2+\gamma_i\T x+\eta_i,
+\]
+where $\gamma_i,\eta_i$ depend on $p,\epsilon$. On directions orthogonal to $\nabla_x q_i$ the quadratic form $H_i$ is nonnegative. Indeed, differentiating $q_i=u_i f_i+f_i^2/2$ twice along such a direction gives $u_i$ times the second derivative of the convex function $f_i$ at the active point.
+
+Choose a rational basis $F_1,\ldots,F_s$ from the $H_i$. Introduce $s$ scalars $v_l=x\T F_l x/2$ and another $s$ for the coefficients of $\sum_i\lambda_i H_i$ in this basis. After replacing the quadratic parts by combinations of $v_l$, all active scalar equations are affine in $x$. Select an independent row basis $Rx=b$ at the candidate. The rows of $R$ span all active affine gradients in $x$ and the active $\gamma_i\T$. Therefore the candidate satisfies
+\begin{equation}\label{eq:bordered}
+ \begin{pmatrix}T&R\T\\R&0\end{pmatrix}
+ \begin{pmatrix}x\\a\end{pmatrix}=\begin{pmatrix}-c\\ b\end{pmatrix}
+\end{equation}
+for some $a$. Here $T$ is $\epsilon I+\sum_i\lambda_i H_i$ plus the $x$-Hessians in \eqref{eq:schur}. The vector $c$ contains the constant gradient terms of the objective and \eqref{eq:schur}. Both are rational expressions in the retained parameters.
+
+The matrix in \eqref{eq:bordered} has nullity at most $s$ at the candidate. Its kernel projects injectively onto the $x$-coordinates since $R$ has independent rows. Any projected kernel vector $u$ has $Ru=0$ and $u\T Tu=0$. If the kernel had dimension above $s$, some such nonzero $u$ would also be orthogonal to every $F_l x$. Then $u$ would be tangent to every active $q_i$, because $\gamma_i\T u=0$ as well. On this subspace $T$ is positive definite by the tangent calculation, \eqref{eq:schur} and the term $\epsilon I$. This is a contradiction.
+
+Select a nonzero minor of \eqref{eq:bordered} of size at least its matrix order minus $s$. Leave the other at most $s$ unknowns free and recover the rest rationally. For these substitutions check all original candidate conditions, including feasibility and the full gradient equations in $x,p$. Once $x,p,g,U$ are fixed the remaining affine and norm multipliers satisfy linear equations with signs, including the specified combination of the $H_i$. Apply the independent-column observation again. Every tight row may carry a multiplier, including those omitted from $R$. Inactive rows must have multiplier zero. These tests exclude spurious solutions of the selected equations.
+
+The retained parameters consist of $p,g$, the symmetric $U$ entries, the two lists of $s$ scalars and the free coordinates in \eqref{eq:bordered}. Their total is $O(k)$. We have used a constant number of layers of sums, products, determinants and inverses of polynomial order. At each layer take common denominators, test them for nonvanishing, and clear signs by positive squares. Degrees and coefficient bit lengths stay polynomial. For example, an order-$a$ polynomial determinant has coefficient $\ell_1$ norm at most $a!$ times the $a$th power of the largest entry norm. This bound controls coefficient growth without expanding a list of all active sets.
+\end{proof}
+
+\section{From algebraic values to a bit algorithm}\label{sec:bit}
+
+\subsection{The size bound}
+
+We use a quantitative form of one-block real quantifier elimination \cite[Theorem 14.16]{bpr}, also stated in \cite[Theorem 7]{cgw}. For a fixed number of free variables, $b$ existential variables, integer coefficient bit lengths at most $\tau$, and degrees at most $R\ge2$, an equivalent quantifier-free formula has polynomials of degrees at most $R^{O(b+1)}$ and coefficient bit lengths at most $\tau R^{O(b+1)}$. The number of polynomials in the formula can be much larger. Only the degree and bit bounds are used here.
+
+Let $\mathcal B$ denote an upper bound of the form
+\[
+ N^{O(1)}(D+1)^{O(hd)}
+ \quad\text{or}\quad N^{O(k)}
+\]
+for the respective families. We may enlarge the absolute constants a fixed number of times. Any fixed power of such a bound is still of the indicated form.
+
+\begin{proposition}\label{prop:bound}
+The minimum of a nonempty compact problem as above satisfies a nonzero integer polynomial of degree and coefficient bit length at most $\mathcal B$. In particular, if nonzero, its magnitude is at least $2^{-P}$ for an effective integer $P$ of this order.
+\end{proposition}
+\begin{proof}
+Apply the elimination bound separately to each choice in Lemma~\ref{lem:first} or \ref{lem:second}, retaining $\epsilon$ and the candidate value $t$ as free variables. For each fixed $\epsilon>0$ sufficiently small, the finite supremum of the union is a boundary point of that union in $t$. Some polynomial, nonzero after specialization, must vanish there. Otherwise all relevant signs would be constant in a neighborhood. This remains valid if the supremum is unattained.
+
+Finiteness gives a sequence $\epsilon\downarrow0$ on which one polynomial recurs. Divide it by its largest common power of $\epsilon$ and pass to the limit using Lemma~\ref{lem:cand}. The specialized polynomial at zero is nonzero and vanishes at the original minimum. Removing any factors $t$ and applying the reciprocal Cauchy bound gives the assertion. For example, coefficient bit bound $B$ permits $P=B+2$.
+\end{proof}
+
+\begin{remark}[Long coefficients]\label{rem:long}
+In repeated applications, count dimensions, rows and matrix orders using the original structural sizes. If their description uses extra numerical entries of bit length $L$, the input bit bounds for elimination grow by at most a polynomial in the structural sizes times $1+L$. This follows from the determinant norm bound and clearing rational denominators. Degrees and variable counts are unchanged by longer numbers. The elimination coefficient bound is linear in its input bit bound. In particular a constant number of applications involving $L\le\mathcal B$ still costs at most $\mathcal B$ after enlarging constants. One must avoid substituting the expanded input length into the exponent $O(k)$.
+\end{remark}
+
+
+\subsection{Two compact auxiliary problems}
+
+In the original feasibility input replace each constant term by that term times $\theta$, with $0\le\theta\le1$. Impose
+\[
+ \norm x_\infty\le1,\qquad \norm z_\infty\le1,\qquad \rho(X)\le1.
+\]
+The original $x,z$ are meant here. Count $\theta$ as an additional designated coordinate in applying the bounds. The origin is feasible. Every original solution can be scaled down, and division by a positive scale recovers one. Thus feasibility is equivalent to the maximum of $\theta$ being positive. By Proposition~\ref{prop:bound} applied to $-\theta$, we may fix
+\[
+ \theta_0=2^{-P-1}.
+\]
+If the original problem is feasible, scaling down a maximizer gives feasibility at $\theta_0$.
+
+For this fixed scale minimize a common violation $\delta\ge0$. Relax all visible affine rows, including the box and trace bounds, by $\delta$. Increase every visible cone right side by $\delta$ and every visible PSD matrix by $\delta I$. Keep $X\in\cK$ exact. Choose an integer upper bound on $\delta$, at least one and large enough to admit zero, using absolute coefficient sums. Impose redundant finite box and trace caps from this bound. This is a nonempty compact problem, with $\delta$ one additional designated coordinate. The Hessians $H_i$ and principal block orders are unchanged. The minimum is zero exactly in the feasible case. By Proposition~\ref{prop:bound} and Remark~\ref{rem:long}, a positive minimum is at least $2^{-Q}$ with $Q\le\mathcal B$.
+
+\begin{example}[Weak infeasibility on the compact slice]
+Return to $a=0$, $b=1$ in the introduction. Homogenization gives $a=0$, $b=\theta$, $a+c\le1$. After relaxation, if $0\le\delta\le\theta\le1$ we have
+\[
+ (\theta-\delta)^2\le b^2\le ac\le\delta(1+\delta).
+\]
+Consequently $\delta\ge\theta^2/(1+2\theta)$, also true if $\delta>\theta$. Conversely, setting $a=\theta^2$, $b=\theta$, $c=1$ gives violation at most $\theta^2$. Thus at every fixed positive scale there is a positive gap, although the unscaled system without the cap has arbitrarily small residuals.
+\end{example}
+
+\subsection{Separation at one tolerance}
+
+\begin{proof}[Proof of the decision assertions in Theorems~\ref{thm:first} and \ref{thm:second}]
+Use the preceding construction and test at $\delta=2^{-Q-1}$, dropping the redundant caps. An infeasible input gives the empty set. For a feasible input take a point at scale $\theta_0$ with zero violation. In the space of $(x,z,X)$, substitute $w=AX$ throughout. Let $L\ge1$ be a common Lipschitz bound for the visible affine tests, norm differences and least-eigenvalue functions. Absolute coefficient sums with dimension factors suffice, by the triangle inequality and the variational characterization of the least eigenvalue.
+
+Let $e$ be the product of identities on PSD factors and $(1,0)$ on Lorentz factors, with $\norm e\le B$, $B\ge1$. Add $\alpha e$ to $X$ for $\alpha=\delta/(4LB)$. Visible tests retain slack at least $3\delta/4$. In each cone the new block admits a ball of radius $\alpha/2$ since $X$ was feasible. Consequently a ball of radius $\alpha/4$ fits in the relaxed set. The relaxed box and \eqref{eq:trace} give an outer radius. Symmetric upper-triangle coordinates change the product norm by a factor of at most $\sqrt2$, which can be absorbed by halving the inner radius.
+
+The separation oracle is rational. For a norm test use the equivalent PSD matrix
+\[
+ \begin{pmatrix}t&v\T\\v&t I\end{pmatrix}\succeq0.
+\]
+At a failed PSD test, rational symmetric elimination finds a rational vector giving a negative quadratic value and hence a separating affine functional. For instance, pivot on positive diagonal entries by Schur complementation. A negative diagonal gives a witness, and a zero diagonal with nonzero off-diagonal gives an indefinite two-by-two principal block. The pivots and a lifted witness use polynomial bit lengths by rational minors and linear solves. A violated constant constraint certifies emptiness directly.
+
+The bit ellipsoid method for the empty-set versus inner-ball alternative \cite[Chapter 3]{gls} now uses time polynomial in the dimensions, oracle bit costs and logarithm of the radius ratio. This is bounded by $\mathcal B$. The effective upper bounds for $P,Q$ depend only on the sizes in the elimination estimates. Neither the candidate formulas nor their active sets are enumerated by the algorithm.
+\end{proof}
+
+\section{Suprema approached at infinity}\label{sec:opt}
+
+\begin{proof}[Proof of Theorem~\ref{thm:opt}]
+First test feasibility. Absorb any objective term on $X$ into one extra measurement. At each sufficiently small fixed positive scale, let $v(\theta)$ be the maximum of the homogeneous linear objective divided by $\theta$ under the compact caps above. In original coordinates this maximizes the objective with each cap enlarged to $1/\theta$. These feasible sets exhaust the original domain as $\theta\downarrow0$. Thus the limit is the original supremum, possibly infinite.
+
+Keep $\theta$ as an extra free parameter in the elimination proof. Minimize the negative homogeneous objective, imposing the candidate value equation $J_\epsilon=-\theta t$ so no division is needed. For each fixed $\theta>0$ under consideration the boundary argument in Proposition~\ref{prop:bound} gives some equation
+\[
+ P_i(\theta,v(\theta))=0
+\]
+from a finite list. In detail, after specialization of $\theta$ choose a recurring polynomial in $\epsilon,t$ and take its first coefficient in ascending powers of $\epsilon$ that is nonzero as a polynomial in $t$. The list consists of all such coefficients before specialization. The negative scaling interchanges supremum and infimum of candidate values, both handled by the same boundary argument.
+
+If the limit is finite, choose a sequence $\theta\downarrow0$ with one recurring $P_i$. Divide out its common power of $\theta$ and take the limit. Thus a finite supremum $v$ has degree and defining polynomial bit bounds $\mathcal B$. These bounds also apply to its minimal polynomial after a polynomial enlargement, by the usual factor bound or by bounding all roots and expanding a factor with leading coefficient dividing the original one.
+
+Choose a rational power of two above the absolute root bound. Feasibility with this objective threshold detects unboundedness. Otherwise rational bisection on the two opposite bounds localizes $v$ using non-strict objective thresholds. A negative answer exactly at an unattained supremum still keeps $v$ in the closed interval. The reconstruction theorem of Kannan, Lenstra and Lov\'asz \cite[Theorem 1.19]{kll} recovers the minimal polynomial deterministically from an approximation with polynomially many bits in the degree and coefficient bit bounds. Root separation and univariate isolation \cite{bpr} distinguish the desired real root with this order of precision. Remark~\ref{rem:long} bounds every bisection query, and a polynomial number of operations in $\mathcal B$ preserves the stated time bounds.
+
+Finally test the equality of the objective to $v$. Only this row has an algebraic coefficient, becoming a term $v\theta$ under homogenization. Keep a free scalar for it through each elimination and specialize afterward, discarding identically zero specialized polynomials before taking the first nonzero coefficient. The boundary arguments still apply over $\Q(v)$. A nonzero resulting polynomial $R(v,t)$ yields a nonzero integer polynomial after taking the resultant in the first variable with the minimal polynomial of $v$ and clearing denominators. Indeed no conjugate can make all coefficients vanish. Degrees multiply and coefficient bit lengths remain polynomial in the prior bounds by the determinant formula for the resultant. This step takes place after elimination, so the degree of the minimal polynomial does not enter the degree raised to $O(k)$. These bounds give sufficient scale and violation exponents for the equality test.
+
+Use $\delta=2^{-Q-2}$ for this last test and approximate $v$ rationally within $\delta/4$. The scale $\theta_0$ is at most one. Thus an exact feasible point has visible slack at least $3\delta/4$ in the rounded relaxed problem before the interior move, while every accepted point would have true violation at most $5\delta/4<2^{-Q}$. Reducing the interior move and the inner radius by another factor of two suffices. All oracle calls remain rational. This decides attainment.
+\end{proof}
+
+\section{Finding the variable split}\label{sec:hidden}
+
+Suppose $A$ and the cone decomposition are given, but all the nonmeasurement variables come together in a vector $u$. Can we locate the favorable subspace for Theorem~\ref{thm:second}? We allow a single invertible linear change $u\leftrightarrow(x,z)$ and separate invertible congruences on the visible PSD matrices. We keep the individual norm tests as given.
+
+\begin{lemma}[Common subspaces]\label{lem:sub}
+Let $P_j\colon\R^n\to\Sym^{n_j}$ be rational linear maps. Suppose that, on some real subspace $U$ of codimension at most $a$,
+\[
+ \sum_j\rk(P_j(v))^2\le T\qquad(v\in U).
+\]
+Given the maps and a nonnegative integer $T$, a polynomial bit algorithm finds rational subspaces $W\subseteq\R^n$ and $K_j\subseteq\R^{n_j}$ with
+\[
+ \operatorname{codim} W=O(a(T+1)),\quad
+ \sum_j(\operatorname{codim}K_j)^2\le T,\quad
+ P_j(v)|_{K_j\times K_j}=0\quad(v\in W).
+\]
+The restriction in the last relation is as a bilinear form. Neither $a$ nor $U$ need be supplied.
+\end{lemma}
+
+\begin{proof}
+Initialize $W=\R^n$. For each $j$, start $P=0$ and greedily add $\ell P_j(b)$ whenever this increases the rank, using a rational basis vector $b$ of $W$ and $1\le\ell\le n_j+1$ integral. Denote the terminal matrix by $P^{(j)}$, of rank $h_j$. It belongs to $P_j(W)$.
+
+All images of $W$ restrict to zero on $\ker P^{(j)}$. Otherwise for some basis image $Q$ there is a vector in the kernel with nonzero quadratic value under $Q$. Append that vector to a basis of a complement of the kernel. On this enlarged subspace the determinant of $P^{(j)}+tQ$ has a nonzero linear coefficient, the old nonsingular determinant times the quadratic value. Its degree is at most $n_j$. One of the tested integers would increase rank.
+
+If $\sum h_j^2\le T$, use $K_j=\ker P^{(j)}$ and stop. Otherwise select nonsingular principal submatrices of the $P^{(j)}$, of orders $e_j$ with
+\[
+ T<\sum e_j^2=O(T+1).
+\]
+Indeed, symmetric elimination gives a nested sequence up to rank $h_j$. Each step uses a nonzero diagonal pivot, or a two-by-two pivot on a nonzero off-diagonal when all remaining diagonal entries vanish. Start with empty selections and stop at the first crossing. The last increment is at most $4\sqrt T+4$.
+
+Let $S$ select these principal entries from the images of $v\in W$ under the maps $P_j$. Replace $W$ by the kernel of $S$ on $W$, losing $O(T+1)$ dimensions. To see progress, each selected determinant is a nonzero polynomial on $W$, witnessed by some preimage of $P^{(j)}$. Their product is nonzero somewhere on $W$. It vanishes identically on $U\cap W$ by the assumed rank bound. Thus $S(U\cap W)$ is a proper subspace of $S(W)$. By rank-nullity, $\dim W-\dim(U\cap W)$ strictly decreases.
+
+At most $a$ restrictions occur. The linear equations defining each new space use entries of the original maps, so its basis can be recomputed from original coefficient rows with polynomial bit lengths. Each rank search takes at most $n_j$ increases and uses only small integer multiples of these basis images. Rational elimination, including the pivot selections, has polynomial bit cost by minor bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:auto}
+If some real splitting and congruences as above give parameter $k$ in Theorem~\ref{thm:second}, a rational presentation with parameter $O(k^3)$ can be found in polynomial time. Hence the decision and optimization bounds become $N^{O(k^3)}$ without a supplied splitting.
+\end{corollary}
+
+\begin{proof}
+Write $U_x$ for the unknown space of $x$-directions in $u$, of codimension $r$. Apply Lemma~\ref{lem:sub} first to the linear parts of the visible matrices in $u$, with $a=r$ and $T=4\sum d_j^2$. On $U_x$ each such matrix has a zero lower block after congruence, hence rank at most $2d_j$. The resulting $K_j$ give rational lower blocks by completing their bases. The new upper orders have sum of squares at most $T$, and the cost in variable codimension is $O(r(T+1))$.
+
+Let $G_i$ be the full norm quadratic matrices in $u$, defined as for $H_i$ in Theorem~\ref{thm:second}. Apply the lemma to the single map $\lambda\mapsto\sum\lambda_i G_i$. The combinations vanishing as forms on $U_x$ have coefficient codimension $s$ and rank at most $2r$. Use $a=s$ and budget $4r^2$. The output $K$ in variable space has codimension at most $2r$. On $K$, the span of restricted forms has dimension $O(s(r^2+1))$, since all combinations in the output coefficient space $W$ vanish there.
+
+Intersect $K$ with the variable space returned in the first application and choose a rational complement for the designated variables. The two restriction properties persist. The new parameter is at most
+\[
+ O\bigl(h+r(T+1)+T+s(r^2+1)\bigr)=O(k^3).
+\]
+Both budgets can be tried over polynomial ranges bounded using the matrix orders and $\dim u$. Each trial terminates even without the promise, since the zero space always satisfies a rank bound. Compute the parameter of each resulting presentation and retain the smallest.
+\end{proof}
+
+\clearpage
+\section{Conclusion and open questions}
+For the covariance question in the introduction, suppose all nonlinear tests use only the measured statistics and the designated coordinates. In Theorem~\ref{thm:second} we may take $s=0$ and every $d_j=0$. This gives the bound $N^{O(1+m+r)}$ even for arbitrarily large PSD blocks. At bounded orders, Theorem~\ref{thm:first} places the dependence on $m+r$ in a separate exponential factor. Neither estimate is a practical prescription for the working precision of a numerical solver.
+
+
+The measurement dimension controls a precision bound even when the image of the lifted cone fails to be closed. The essential step is one-sided. Every genuine perturbed minimizer supplies a candidate, and all candidates satisfy a uniform upper bound. This avoids testing realizability in the algebraic calculation. The numerical decision step retains the entire lift.
+
+Can one reduce the dependence on $k$ in the presence of many independent nonlinear directions? The squaring chain in Example~\ref{ex:chain} precludes a general polynomial bound on the number of bits needed to distinguish a small residual from zero. A faster unrestricted method may have to recognize some exact dependencies without resolving their scales numerically. Another question is whether the loss from $k$ to $O(k^3)$ in Corollary~\ref{cor:auto} can be reduced by finding the two subspaces jointly.
+
+\medskip
+\noindent{\small\textit{Acknowledgments.} This independent research draft was prepared with AI assistance.}
+
+\begingroup\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy.
+\href{https://doi.org/10.1007/3-540-33099-2}{\textit{Algorithms in Real Algebraic Geometry}}.
+Second edition, Springer, 2006.
+
+\bibitem{bmm} V. Blanco, V. Magron and M. Mart\'inez-Ant\'on.
+\href{https://arxiv.org/abs/2501.09828}{On the complexity of $p$-order cone programs}.
+arXiv:2501.09828, 2025.
+
+\bibitem{boyd} S. Boyd and L. Vandenberghe.
+\href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{\textit{Convex Optimization}}.
+Cambridge University Press, 2004.
+
+\bibitem{cgw} J. Cardinal, X. Goaoc and S. Wajsbrot.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2025.33}{Hitting and covering affine families of convex polyhedra, with applications to robust optimization}.
+\textit{MFCS 2025}, LIPIcs 345, 33:1--33:18, 2025.
+
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver.
+\href{https://doi.org/10.1007/978-3-642-97881-4}{\textit{Geometric Algorithms and Combinatorial Optimization}}.
+Springer, 1988.
+
+\bibitem{gp} D. Grigoriev and D. V. Pasechnik.
+\href{https://doi.org/10.1007/s00037-005-0189-7}{Polynomial-time computing over quadratic maps I. Sampling in real algebraic sets}.
+\textit{Computational Complexity} 14 (2005), 20--52.
+
+\bibitem{kll} R. Kannan, A. K. Lenstra and L. Lov\'asz.
+\href{https://doi.org/10.1090/S0025-5718-1988-0917831-4}{Polynomial factorization and nonrandomness of bits of algebraic and some transcendental numbers}.
+\textit{Mathematics of Computation} 50 (1988), 235--250.
+
+\bibitem{ramana} M. V. Ramana.
+\href{https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/1995/95-02.html}{An exact duality theory for semidefinite programming and its complexity implications}.
+\textit{Mathematical Programming} 77 (1997), 129--162. Earlier version, DIMACS 95-02.
+\end{thebibliography}
+\endgroup
+\end{document}

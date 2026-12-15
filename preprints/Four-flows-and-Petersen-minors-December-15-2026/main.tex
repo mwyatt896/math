@@ -1,0 +1,467 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.03in,bottom=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{muted}{HTML}{4A6068}
+\hypersetup{allcolors=teal,pdftitle={Four-flows and Petersen minors from two zeros modulo three},pdfauthor={Matt Wyatt},pdfsubject={Independent research draft, 15 December 2026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Four-flows and two zeros modulo three}
+\fancyhead[R]{\small\color{muted}Matt Wyatt}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\NP}{\mathsf{NP}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000\clubpenalty=10000
+\linespread{1.05}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Four-flows and Petersen minors\\from two zeros modulo three\par}
+\vspace{10pt}
+{\large Matt Wyatt\par}
+\vspace{4pt}
+{\small December 15, 2026\quad $\cdot$\quad Research draft\par}
+\end{center}
+\begin{abstract}
+Let \(G\) be a bridgeless graph admitting a flow modulo three with at most two zero edges. We show that if \(G\) lacks a nowhere-zero four-flow, then it contains the Petersen graph as a minor. The Petersen graph itself is the unique minor-minimal obstruction in this class. The proof uses four failed circulation tests and the directed cuts they force. We extend the argument to three zero edges forming a path of length two and a separate edge under small-cut hypotheses. We also give criteria for four-flows in terms of the odd-degree vertices of an arbitrarily large set of zero edges.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+
+Deleting two edges of the Petersen graph can leave a nowhere-zero three-flow. Restoring the edges defeats even a nowhere-zero four-flow. Which bridgeless graphs can show this behavior?
+
+Graphs are finite and may have parallel edges or loops. In a flow, the values on edges directed out of each vertex sum to the values on edges directed in. Write \(\rho(G)\) for the minimum number of edges carrying zero in a flow over \(\Z/3\Z\) on \(G\). Reversing any edge and negating its value preserves the equations, so the orientation used to define \(\rho\) is immaterial.
+
+The parameter \(\rho(G)\) is also the fewest edges one can delete to leave a graph with a nowhere-zero integer three-flow, as Section~\ref{sec:criterion} shows.
+
+We call \(\rho(G)\) the distance to a nowhere-zero three-flow. A \emph{four-flow} below means a nowhere-zero integer flow of absolute values at most three, or its equivalent over a group of order four.
+
+\begin{theorem}\label{thm:main}
+Among bridgeless graphs \(G\) with \(\rho(G)\le 2\) and no four-flow, the Petersen graph is the unique minor-minimal graph up to isomorphism. In particular every such graph contains a Petersen minor.
+\end{theorem}
+
+Tutte's four-flow conjecture \cite{Tutte} asks for the minor conclusion without the restriction on \(\rho\). Several related results change the excluded graph. Thomas and Thomson \cite{TT} proved the four-flow conclusion when the excluded minor is the Petersen graph with one edge deleted. Wang, Zhang and Zhang \cite{WZZ} excluded the graph obtained by contracting three edges of a perfect matching. A preprint of Pint\'er \cite{Pinter} reports the case of a single contracted edge. Here we retain the full Petersen graph and impose a hypothesis on a flow of the input graph. Our proof is independent of these structural results.
+
+The proof tests a supply of one unit on each missing edge. If every choice fails, four small directed cuts occur together. Their intersections identify the vertices of an eight-cycle. A reduction at cuts of size four forces its remaining attachments. We can also replace one missing edge by a path of length two whose middle vertex may have many other neighbors. This yields a second reduction.
+
+\begin{theorem}\label{thm:three}
+Let \(G\) be minor-minimal among bridgeless graphs with no Petersen minor, no four-flow and \(\rho(G)\le 3\). Then \(\rho(G)=3\). For every minimizing flow the zero edges form either a matching or all three edges at a cubic vertex.
+\end{theorem}
+
+The condition on every minimizing flow matters because changing a flow around a cycle can move its zeros. Sections~\ref{sec:four} and~\ref{sec:cube} also give sufficient conditions for a four-flow when the number of zero edges is unbounded. These conditions use the odd vertices of the zero edges and the cuts separating them. Section~\ref{sec:matching} treats three disjoint zeros under additional distance and cut assumptions.
+
+\section{A circulation test for restoring edges}\label{sec:criterion}
+
+For a shore \(X\subseteq V(G)\), let \(\delta_G(X)\) denote the edges with exactly one end in \(X\). A cut will have nonempty shores unless specified otherwise. The divergence of an assignment is its outgoing sum minus its incoming sum.
+
+\subsection{Integral bounds and group labels}
+
+We record the circulation argument to keep track of integrality. With integral lower and upper bounds \(\ell\le u\) on directed edges and prescribed integral divergences \(b\) summing to zero, an integral solution exists exactly when
+\[
+ b(X)\le u(\delta^+(X))-\ell(\delta^-(X))
+ \qquad\text{for every } X.
+\]
+Here the signs denote outgoing and incoming arcs and a function on a set denotes its sum. Indeed subtract \(\ell\), leaving capacities \(u-\ell\) and demands \(b'=b-\operatorname{div}\ell\). Join a new source to vertices with \(b'>0\) with capacities \(b'\), and join vertices with \(b'<0\) to a new sink with capacities \(-b'\). The inequalities say precisely that every source--sink cut has capacity at least the total supply. Augmenting on residual paths in integer units saturates all supply, since otherwise the vertices reachable from the source at termination give a smaller cut. This is the usual reduction for Hoffman's circulation theorem \cite[Theorem~11.2]{Schrijver}. In the case \(b=0\), taking complements says that outgoing lower bounds cannot exceed incoming upper bounds.
+
+A nowhere-zero flow modulo \(k\) has representatives \(r_e\in\{1,\ldots,k-1\}\). To lift it to integers, subtract \(k\) on a subset of edges. Its indicator must have divergence \(\operatorname{div}(r)/k\), an integer vector. The fractional choice \(r/k\) works with bounds zero and one, so an integral choice exists. Conversely, reducing an integer flow of nonzero absolute values below \(k\) modulo \(k\) preserves nonvanishing. This proves the description of \(\rho\) by deletion, since we can restore deleted edges with value zero.
+
+For any finite abelian group of order \(k\), flows allowing zeros are counted by freely labeling edges off a spanning forest. Leaf elimination then determines the tree edges uniquely, with the last equation in each component automatic. Inclusion-exclusion over edges required to be zero applies this count to deletion graphs. Thus the number of nowhere-zero flows depends only on \(k\). For \(k=4\) we will often work in \(\F_2^2\), writing its three nonzero elements as \(A,B,C\), with \(A+B=C\). Orientation then has no effect and every permutation of \(A,B,C\) preserves addition.
+
+\subsection{The two orientations of the support}
+
+Fix a flow modulo three on \(G\), with zero set \(F\). Put \(H=G-F\), retaining all vertices, and direct its edges to carry one modulo three. Call the orientation \(D\). In particular \(H\) has no bridge, by summing the equations on a shore. A \emph{source set} has no entering arcs of \(D\), and a \emph{sink set} has no leaving arcs. Write \(p(X),q(X)\) for the numbers leaving and entering. Then \(p-q\equiv 0\pmod 3\). When \(H\) is connected each proper nonempty source set has at least three exits.
+
+Lift the flow of ones to values \(1,-2\), then reverse the negative edges to get an orientation \(E\) with a positive circulation of values one and two. We orient \(F\) separately. Write \(d(X)\) for the net number of its edges directed out of \(X\).
+
+\begin{lemma}\label{lem:test}
+There is an integral circulation taking value one on the oriented edges of \(F\) and values in \([1,3]\) on \(E\) if and only if
+\begin{equation}\label{eq:test}
+                 3d(X)\le p(X)+5q(X)\qquad\text{for every }X.
+\end{equation}
+If \(H\) is connected and \(d(X)\le 2\) everywhere, failure requires \(d=2\), \(p=3\) and \(q=0\).
+\end{lemma}
+\begin{proof}
+The net number of outward arcs reversed across the cut is \((p-q)/3\) by conservation in the lift. Thus \(E\) has \(u=(2p+q)/3\) leaving and \(v=(p+2q)/3\) entering. The circulation inequalities read \(u+d\le 3v\), giving \eqref{eq:test}. On a cut of connected \(H\), the right side of \eqref{eq:test} is a positive multiple of three. The only such value below six is three, which forces the claimed counts.
+\end{proof}
+
+Call the odd-degree vertices of the subgraph with edge set \(F\) its \emph{terminals}. Thus a terminal is a vertex incident with an odd number of zero edges, with loops counted twice.
+\begin{corollary}\label{cor:trail}
+If \(H\) is connected and \(F\) has at most two terminals, then \(G\) has a four-flow.
+\end{corollary}
+\begin{proof}
+Orient each edge-bearing component of \(F\) along an Euler circuit or an Euler trail. At most one trail is open, hence \(d\le 1\) on every shore. Apply Lemma~\ref{lem:test}.
+\end{proof}
+
+\begin{lemma}\label{lem:cycle}
+For a minimizing flow modulo three, if a cycle contains \(j\) zero edges then at least \(j\) other edges point each way around the cycle in \(D\). In particular \(F\) is a forest.
+\end{lemma}
+\begin{proof}
+Adding a unit around the cycle removes all \(j\) zeros and makes precisely the oppositely directed edges zero. Use minimality in both directions.
+\end{proof}
+
+\section{Small cuts with a bound on the number of zeros}\label{sec:cuts}
+
+Fix \(r\ge 0\). Consider a minor-minimal bridgeless graph \(G\) with \(\rho(G)\le r\) and no four-flow. We may also impose the absence of a Petersen minor in this choice. Fix a witnessing flow modulo three. Contractions preserve the zero bound by summing vertex equations, and preserve bridgelessness because any cut in the contraction lifts to a cut of the same size. We will check the zero bound separately whenever deleting edges.
+
+\begin{proposition}\label{prop:cuts}
+The graph \(G\) is simple, triangle-free and three-edge-connected. Every three-edge cut isolates a vertex. Every four-edge cut has a shore with at most two vertices.
+\end{proposition}
+\begin{proof}
+Take an obstructing component to see that \(G\) is connected. Loops can be restored freely. If two vertices share at least two edges, merge the vertices and discard those edges. Lift a four-flow of the smaller graph by assigning the removed edges nonzero labels in \(\F_2^2\) with any prescribed sum, possible with two or more labels. The required sums at the two vertices agree by the merged equation. A degree-two vertex can be suppressed by contraction and restored by copying a label. Thus the graph is simple with minimum degree at least three. A triangle can be contracted as well. To lift, its three labels are translates of a single free group element, with consistency following from the contracted equation. At most three choices are forbidden.
+
+Each shore of a two-edge cut is connected, since every component requires at least two exits. Contract each shore in turn and take four-flows of the smaller graphs. On each retained side the two cut labels must be equal. One permutation matches both labels, allowing the flows to be joined. This rules out two-edge cuts. For a three-edge cut with at least two vertices per shore, the same argument applies since the three labels must be distinct.
+
+Now let a four-edge cut have shores \(U,V\) each of size at least three. Both are connected. Regard each shore as having four dangling edges ending at tips \(1,2,3,4\), and impose conservation at all vertices except the tips. Contracting the opposite shore gives a nonempty set of possible boundary words on each side. Up to permutations there are four patterns, the constant word and the three partitions into two equal pairs of different labels. The two sets must be disjoint, since a common pattern would give a four-flow of \(G\).
+
+At a conserved vertex the counts of \(A,B,C\) have equal parity. Thus in the subgraph of any two labels every component has an even number of its tips. Interchanging those labels along a simple path between tips preserves the equations. For a constant word use its label and another, and for a paired word use the two present labels. An interchange always yields a different pattern. Each shore therefore allows exactly two patterns. Renumber so that \(U\) permits the constant word and \(12\mid34\), while \(V\) permits the other two pairings.
+
+Start with \(AAAA\) on \(U\) and \(ABAB\) on \(V\). On either side a path in labels \(A,B\) from tip 1 to 3 or 4 would yield a forbidden pattern upon interchange. Thus tips 1 and 2 lie together in one component and 3 and 4 in another. Each shore contains vertex-disjoint paths between the respective attachments, allowing length zero for coincident attachments.
+
+Orient the four cut edges from \(U\) to \(V\) with residues \(z_1,\ldots,z_4\) in our original flow. Their sum vanishes.
+\begin{itemize}
+\item If \(z_1+z_2\ne 0\), replace \(V\) by two adjacent vertices, one receiving edges 1 and 2, the other 3 and 4. Contract the two disjoint paths and shorten a path joining them to a single edge, discarding unused parts of \(V\). The new edge carries \(z_1+z_2\) up to sign. This proper minor is bridgeless. The new tree and the connected shore \(U\) give bypasses for the cut edges and the connecting edge, and any old bypass within \(G\) for an edge of \(U\) can use the tree in place of its excursions through \(V\). A four-flow would give different labels on 1 and 2, impossible on \(U\).
+\item If \(z_1+z_2=0\), replace \(U\) by two edges in \(V\), joining the attachments of 1 to 2 and 3 to 4. The paths give this proper minor, and opposite residues on each pair give replacement labels without increasing the zero count. Neither new edge is a bridge since \(V\) is connected. An old edge becoming a bridge would split \(V\) with each attachment pair intact. Each part would contain a pair, since a part without attachments would exhibit a bridge of \(G\). The larger part has at least two vertices and gives a forbidden three-edge cut in \(G\). Thus this minor too has a four-flow by minimality. It gives equal labels at 1 and 2, impossible on \(V\).
+\end{itemize}
+Both possibilities contradict minimality.
+\end{proof}
+
+In particular a four-cycle of cubic vertices with at least three vertices outside is impossible. Its cut has size at most four, and a smaller cut is already excluded.
+
+\section{Four source sets and the Petersen graph}\label{sec:ring}
+
+We use a common argument for the two-zero theorem and for a path of length two together with a separate edge. Assume \(G\) satisfies the conclusions of Proposition~\ref{prop:cuts}, has no four-flow, and a minimizing flow has one of the zero sets
+\begin{equation}\label{eq:shapes}
+   F=\{ab,cd\}\qquad\text{or}\qquad F=\{az,zb,cd\},
+\end{equation}
+with all named vertices distinct. In either case \(H\) is connected. A disconnection would require all three missing edges to form a cut isolating a vertex. Also \(H\) has minimum degree at least two by bridgelessness, so \(z\), when present, has degree at least four in \(G\).
+
+\subsection{Reading the directed cuts}
+
+Orient the route from \(a\) to \(b\) consistently in either direction, and orient \(cd\) independently. For each choice \(ij\), where \(i\in\{a,b\}\) and \(j\in\{c,d\}\) are the starting vertices, Lemma~\ref{lem:test} gives a source set \(X_{ij}\) with three exits in \(H\). Indeed \(d\le2\), with equality only on shores containing exactly \(i,j\) among the terminals. The \emph{trace} of a shore is its intersection with the terminal set.
+
+Record the membership of vertex \(v\) by the label
+\[
+ \lambda(v)=\{ij:v\in X_{ij}\},\qquad
+ \begin{array}{cc}
+ ac&ad\\ bc&bd
+ \end{array}
+\]
+where the array displays the four possible entries. Thus \(a,b\) have row labels and \(c,d\) column labels. On any arc \(u\to v\) of \(D\), we have \(\lambda(u)\supseteq\lambda(v)\). For each terminal \(x\) set
+\[
+ R_x=\{v:\lambda(v)\supseteq\lambda(x)\},\qquad
+ S_x=\{v:\lambda(v)\subseteq\lambda(x)\}.
+\]
+Each has trace \(\{x\}\) and boundary of size three in \(H\). Indeed \(R_x\) is the intersection of the two source sets containing \(x\). Their intersection and union are proper nonempty source sets, so each has at least three exits. Submodularity of the cut size bounds the sum by six. Here submodularity follows by counting each edge in the cuts of two sets and in the cuts of their union and intersection. For \(S_x\) apply the same argument to the two complementary sink sets containing \(x\).
+
+\begin{lemma}\label{lem:pair}
+If both \(R_x,S_x\) have cut size four in \(G\), each consists of \(x\) and one neighbor. In \(D\), the neighbor in \(R_x\) is the unique predecessor of \(x\), with all three arcs outgoing. The neighbor in \(S_x\) is its unique successor, with all three arcs incoming. These three vertices are cubic in \(G\).
+\end{lemma}
+\begin{proof}
+Each opposite shore contains three terminals, so the sets have size at most two. Every predecessor lies in \(R_x\) and every successor in \(S_x\). Simplicity and minimum degree two in \(H\) force one of each, necessarily distinct. Each pair has just one internal edge and four boundary edges in \(G\), so both degrees are three. Neither neighbor can be \(z\) or another terminal. At a cubic vertex of \(H\) the flow equation modulo three forces agreement of all directions.
+\end{proof}
+
+For \(x=a,b\), exactly one edge of the route \(ab\) or \(azb\) crosses each of the two cuts, regardless of where \(z\) lies. Thus Lemma~\ref{lem:pair} applies. The two row predecessors are distinct, since a common neighbor would give a triangle with \(ab\), or a four-cycle with two zeros on \(azb\), contradicting Lemma~\ref{lem:cycle}. The successors are distinct for the same reason.
+
+A row predecessor has exactly three entries. Equality with its terminal's label would also put it in the successor pair, and four entries would put it in both predecessor pairs. Dually, a row successor has one entry. Conversely every three-entry label contains a row, and every singleton is contained in one, so only these four neighbors can have these label sizes. No full or empty label occurs. If \(z\) is present its label has one entry per row, since a full or missing row puts it in one of the row pairs. Its two entries form a diagonal or a column.
+
+\subsection{The eight-cycle}
+
+Suppose \(z\) is absent or has a diagonal label. When present, \(z\) lies outside \(R_c,S_c,R_d,S_d\). Each of their cuts in \(G\) has size four as well. Every row predecessor has a label containing one column, so it is also the predecessor of that column terminal. The two predecessors serve different columns by uniqueness. Similarly the two successors serve different columns. Their pairings must differ, since otherwise four cubic vertices form a four-cycle with at least four vertices outside. Relabel \(c,d\) if necessary. The cycle in order is
+\begin{equation}\label{eq:ring}
+ \begin{array}{c|cccccccc}
+ \text{position}&0&1&2&3&4&5&6&7\\
+ \text{vertex}&a&P&c&Q&b&R&d&S .
+ \end{array}
+\end{equation}
+Here \(P,R\) have all arcs outgoing and \(Q,S\) all incoming. There is a chord \(26\), and the other route is \(04\) or \(0z4\). Each odd position has one remaining incidence. An edge between two odd positions would have to join a source to a sink, forming a triangle. Thus the four remaining edges go outside the cycle.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.9\linewidth]{petersen.pdf}
+\caption{The same Petersen graph in two orders. In the eight-cycle order the rust edges \(04,26\) are the two deletions. The green edges join opposite odd positions through the adjacent vertices \(8,9\).}
+\label{fig:petersen}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, classification]
+Choose a minor-minimal graph as in the theorem and a minimizing flow. Proposition~\ref{prop:cuts} gives the cut assumptions. Since \(|F|\le2\), \(H\) is connected and Corollary~\ref{cor:trail} forces two disjoint zero edges. Apply the preceding argument with no \(z\).
+
+The exterior of the eight-cycle has cut size four, hence one or two vertices. With one vertex, alternate \(A,B\) on the cycle and give both chords and the four exterior edges label \(C\). This is a four-flow, impossible. With two vertices, the minimum degree and simplicity force them adjacent, each receiving two of the four edges. Positions sharing an exterior neighbor must be opposite, since otherwise we obtain a forbidden cubic four-cycle. Number the neighbor of \(1,5\) by 8 and that of \(3,7\) by 9. This is the Petersen graph of Figure~\ref{fig:petersen}. Its pentagons \(01234\) and \(56798\) are joined by the permutation \(i\mapsto 2i+2\) modulo five in the displayed orders, indexed from zero.
+\end{proof}
+
+\begin{example}[Sharpness and completion of the proof]\label{ex:petersen}
+In Figure~\ref{fig:petersen}, delete \(04,26\). Suppressing the four degree-two vertices gives \(K_{3,3}\), with parts \(\{1,5,9\}\) and \(\{3,7,8\}\). Direct every edge from the first part to the second with value one modulo three. Subdividing again and restoring the two zeros proves \(\rho\le 2\).
+
+A four-flow on a cubic graph assigns three different labels at every vertex. One label gives a perfect matching whose complement consists of even cycles, since the other labels alternate. A perfect matching here uses one, three or five joins between the pentagons. Three joins would leave two adjacent positions on each pentagon, impossible under the step-two permutation. Five leave both pentagons as the complement. A single join reduces by rotation to \(07\), forcing \(12,34,98,56\). The complement consists of the pentagons \(01854\) and \(23976\). Thus the Petersen graph has no four-flow, and \(\rho=2\) by Corollary~\ref{cor:trail} since deleting at most one edge leaves it connected.
+
+By finiteness, every graph in the class contains a minor minimal in the class, necessarily Petersen. This example proves membership. Since no proper minor of Petersen can contain Petersen, Theorem~\ref{thm:main} follows.
+\end{example}
+
+\section{Four terminals in a common component}\label{sec:four}
+
+Return to an arbitrary flow modulo three with zero set \(F\) and connected \(H\). For two disjoint zeros, orienting them gives four of the six possible pairs of positive terminals. If the zero edges permit all six choices of positive terminals, then the cut conditions alone suffice.
+
+\begin{theorem}\label{thm:four}
+Suppose \(F\) has four terminals, all in one component of the graph with edge set \(F\). Then \(G\) has a four-flow.
+\end{theorem}
+\begin{proof}
+Assign demand \(+1\) to any two terminals and \(-1\) to the others, zero elsewhere. Orient \(F\) with divergence equal to this demand, all values one. To see feasibility, write \(b\) for the demand. We have \(|b(X)|\le|\delta_F(X)|\). Indeed any nonzero demand separates terminals, and demand of magnitude two requires an even cut by degree parity. From an arbitrary orientation of \(F\) with divergence \(b_0\), the edges to reverse must have divergence \((b_0-b)/2\), integral by parity. With capacities one and lower bounds zero the feasibility inequalities of Section~\ref{sec:criterion} are exactly the bounds just proved, taking both shores. Hence the reversals exist.
+
+Suppose all six choices fail. Lemma~\ref{lem:test} gives a source set with three exits for each pair trace. Whenever two such sets have intersection and union with nonempty proper traces, both new sets also have three exits by submodularity. Overlapping pairs therefore yield all singleton and triple traces. For every nonempty proper trace \(T\), take the least source set \(L(T)\) of that trace with three exits, obtained by intersection. If \(T\subseteq U\), intersect \(L(T)\) with \(L(U)\) and use minimality to get \(L(T)\subseteq L(U)\). In particular, for any distinct pairs \(I,J\) in a triple,
+\[
+                     L(I)\cup L(J)=L(I\cup J).
+\]
+The left side has the required trace and three exits, while nesting gives the reverse inclusion.
+
+Label a vertex \(v\) by the graph on the four terminals having edge \(I\) whenever \(v\in L(I)\). On any triple the label has zero, two or three edges, since membership in the union of any two pairs of that triple is the same. Along any directed arc the edge set can only shrink. Every terminal has as label the three-edge star centered there.
+
+Take the class of vertices with a given star label. A strictly smaller label must be empty, since an included and an omitted spoke would give a triple with just one edge. A strictly larger label adds at least two edges on the three leaves. Hence each entering arc accounts for at least two exits among the six cuts taken together, and each leaving arc accounts for three. With \(i\) entering and \(o\) leaving, connectivity and \(i\equiv o\pmod3\) give \(2i+3o\ge 5\). Distinct stars are incomparable so no arc runs between their classes. The four boundaries therefore account for at least twenty exits, exceeding the total of eighteen.
+\end{proof}
+
+\begin{remark}
+The VC dimension of a family of sets is the largest size of a set on which the family realizes every trace. For source sets with three exits in connected \(D\) this dimension is at most three. Indeed the counting argument rules out even all six pair traces on four vertices. The bound is sharp. Take three directed paths of length two with common start and end and distinct internal vertices. The start together with any subset of the internal vertices has exactly three exits and no entrances, realizing all eight traces.
+\end{remark}
+
+\section{Cut conditions for more terminals}\label{sec:cube}
+
+Suppose now that \(H\) is connected and \(F\) has \(2m\) terminals, \(m\ge3\), possibly in different components. Call a cut \emph{directed} if all its edges point the same way across the cut in \(D\). A cut separates terminals when both shores contain at least one.
+
+\begin{theorem}\label{thm:cube}
+If every cut of \(H\) separating terminals has size at least \(3m-6\) and no such cut of size \(3m-6\) is directed, then \(G\) has a four-flow. In particular for six terminals, size at least four suffices.
+\end{theorem}
+
+We prove a more local version. For a shore \(X\) separating terminals, let \(t\) be the smaller terminal count on the two shores, and put \(w=3(m-1)\). The following hypotheses suffice, with the first two tested on both shores.
+\begin{enumerate}
+\item If \(q>0\), then \(p+5q\ge3t\).
+\item If \(q=0\), then \(p\ge w\) for \(t\ge m-2\), and \(p\ge3t\) otherwise.
+\item At most three terminals admit a cut of size two or a directed cut of size three separating that terminal from all the others.
+\end{enumerate}
+Indeed, under the stated theorem, \(q>0\) gives \(p+5q\ge 3m-2\) and hence at least \(3m\) by divisibility. For \(q=0\) divisibility gives \(p\ge w\), and the small cuts in the third condition are excluded. A three-edge cut in \(H\) is necessarily directed since \(p-q\equiv0\pmod 3\).
+
+\begin{proof}[Proof under the local hypotheses]
+Pair the odd vertices within each component of \(F\) using auxiliary edges. Take Euler tours and cut at the auxiliary edges, obtaining \(m\) trails joining disjoint terminal pairs and possibly some circuits. Orient the circuits and choose directions for the trails independently. Index the \(2^m\) choices by their sets \(Q\) of starting terminals. The end terminals are the complements, so \(d\le t\) on every separating cut and \(d=0\) on other cuts.
+
+Assume every choice fails. The first two conditions and \eqref{eq:test} force a source set with \(p=w\) and \(d=m\) for each choice. Indeed \(p\) is a multiple of three and \(w\) is the last multiple below \(3m\). The trace must be exactly \(Q\). As in Section~\ref{sec:four}, intersection gives a least such set \(L(Q)\), since intersection and union for the same trace both have at least \(w\) exits.
+
+Identify choices with the vertices of the \(m\)-cube, changing one trail at a time. For opposite corners \(Q,Q'\) of a square, the intersection and union of \(L(Q),L(Q')\) have smaller terminal count \(m-2\). By the second hypothesis and submodularity both have \(w\) exits. Their union contains the least sets for the other two corners. Indeed intersect such a least set with the union. The two traces are nested, so the resulting intersection and enlarged union each have at least \(w\) exits, hence exactly \(w\). Minimality gives the inclusion.
+
+Label each vertex by the choices \(Q\) for which it lies in \(L(Q)\). Labels shrink along arcs. The preceding inclusion gives a rule on every square. If a label omits two opposite corners it omits all four.
+
+Each terminal has as label a coordinate half \(J\) of the cube, fixing the sign on its own trail. A label properly contained in \(J\) is empty. From a missing point of \(J\) take any neighbor in \(J\) and the parallel edge in the opposite half. The square rule forces this neighbor to be missing too, and propagation covers \(J\).
+
+A label properly containing \(J\) adds at least \(2^{m-2}\) points. Within the opposite half each added point has at most one missing neighbor, since two would be opposite corners of a square through it. The added set thus has minimum internal degree at least \(m-2\). A nonempty subset of a cube with minimum internal degree \(s\) has at least \(2^s\) points. This follows by induction from \(s=0\), splitting for \(s>0\) along a coordinate taking both values and applying the bound for \(s-1\) in both halves.
+
+For the class of vertices with label \(J\), write \(i,o\) for its entering and leaving arc counts. Each entering arc loses at least \(2^{m-2}\) memberships and each leaving arc loses \(2^{m-1}\). Thus the class accounts for at least \(2^{m-2}(i+2o)\) exits among the cuts of all \(L(Q)\). Distinct coordinate halves are incomparable, so there is no double counting between classes.
+
+Now \(i+2o\) is a positive multiple of three. For equality to three we need \(i=o=1\) or \(i=3,o=0\). The class contains just one terminal, so at most three classes can attain three by the last hypothesis. The \(2m\) classes would contribute at least
+\[
+ 2^{m-2}(12m-9)>2^{m-2}(12m-12)=2^m w
+\]
+exits, exceeding the sum of all cut sizes. Thus some choice passes \eqref{eq:test}.
+\end{proof}
+
+\section{A path of length two and a separate edge}\label{sec:path}
+
+\begin{theorem}\label{thm:path}
+Suppose \(G\) satisfies the conclusions of Proposition~\ref{prop:cuts} and a minimizing flow has zero edges \(az,zb,cd\) on five distinct vertices. Then \(G\) has a four-flow or contains a Petersen minor.
+\end{theorem}
+
+Assume no four-flow exists. By Section~\ref{sec:ring}, the membership label of \(z\) is a diagonal or a column. We prove the theorem in these two cases. In the following tables a word is an ordered list of nonzero labels in \(\F_2^2\). We give explicit extensions so that each row can be checked by local sums alone.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=.9\linewidth]{cases.pdf}
+\caption{The two possibilities for \(z\). Rust dashed edges carry zero in the original flow. On the left \(z\) lies in the exterior \(W\) of the eight-cycle. On the right \(z,c\) belong to the same class \(M\), with attachments \(y,t\) to \(P,Q\). Gray stubs lead to the remaining vertices. The vertices drawn inside \(M\) need not all be distinct.}
+\label{fig:cases}
+\end{figure}
+
+\subsection{Diagonal label}
+
+Here we have the cycle \eqref{eq:ring} with exterior \(W\) as on the left of Figure~\ref{fig:cases}. Consider the subgraph induced by \(W\) with four dangling edges at \(P,Q,R,S\), omitting both zero edges at \(z\). It has a conserved nonzero assignment over \(\F_2^2\). Indeed \(H\) has an integer three-flow, hence also a four-flow, which we may convert to the group and restrict. The four tip labels sum to zero.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Tips \(P,Q,R,S\)&\(0z,4z\)&Chord \(26\)&Cycle from \(01\) to \(70\)\\
+\midrule
+\(AAAA\)&\(AA\)&\(A\)&\(BCBCBCBC\)\\
+\(ABAB\)&\(AA\)&\(B\)&\(BCACBCAC\)\\
+\midrule
+\(BABB\)&\(BA\)&\(B\)&\(CACBCACA\)\\
+\(ABBB\)&\(AB\)&\(B\)&\(BCACACAC\)\\
+\(AAAB\)&\(BA\)&\(A\)&\(CBCBCBCA\)\\
+\(AABA\)&\(AB\)&\(A\)&\(BCBCACBC\)\\
+\midrule
+\(CABB\)&\(AC\)&\(B\)&\(BACBACAC\)\\
+\(ACBB\)&\(AC\)&\(B\)&\(BCABACAC\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To verify a row, sum the two adjacent cycle labels at each position. At odd positions one reads the four tips, at \(0,4\) the second column, and at \(2,6\) the common chord label. The first two rows show that a constant word or equal opposite pairs would extend, since identical labels on \(0z,4z\) also conserve at \(z\). The only remaining possibilities are \(AABB\) or \(ABBA\), up to permuting the labels.
+
+In the \(A,B\) subgraph every component has an even number of tips. A path from \(P\) to \(Q\) or \(S\) would allow an interchange giving a constant word or equal opposite pairs. Hence \(P,R\) lie in one component and \(Q,S\) in another. If necessary interchange along a \(P,R\) path and rename the labels to obtain \(AABB\). These two components are unchanged.
+
+Neither component contains \(z\). Otherwise interchange along a simple path from one tip to \(z\). At \(z\) the imbalance changes by \(A+B\), and the word becomes one of the middle four rows. Each extends with sum \(A+B\) at \(0z,4z\), restoring conservation. Similarly an \(A,C\) path from \(P\) or \(Q\) to \(z\) is impossible by the last two rows. Parity now joins the two \(A\) tips \(P,Q\) in the \(A,C\) subgraph, avoiding \(z\).
+
+Consequently \(W-z\) contains disjoint paths between the attachments of \(P,R\) and of \(Q,S\), plus a connection between the paths. Take a shortest connecting segment, contract each of the disjoint paths to one vertex, and shorten the segment to one edge. Retain the path \(0z4\), contracting one of its two edges and deleting unused portions of \(W\). This gives exactly Figure~\ref{fig:petersen}.
+
+\subsection{Column label}
+
+Exchange \(c,d\) if needed so that \(\lambda(z)=\{ac,bc\}\). Let \(M\) be the entire class with that label, containing \(c,z\). Both \(R_d,S_d\) exclude \(z\), so Lemma~\ref{lem:pair} applies to \(d\).
+
+Let \(r\) count row predecessors whose labels contain the column of \(c\), and let \(s\) count row successors whose labels are contained in that column. A row predecessor missing the column contains the other column and belongs to \(R_d\). At most one can do so. Dually at most one row successor belongs to \(S_d\). Thus \(r,s\ge1\). By the description of three-entry and singleton labels, \(R_c\) consists exactly of \(M\) and the \(r\) sources, and \(S_c\) consists of \(M\) and the \(s\) sinks. With \(i,o\) arcs entering and leaving \(M\), all entering arcs come from those sources and all leaving arcs go to those sinks. Counting the two cuts in \(H\) gives
+\[
+               3=3r-i+o,\qquad 3=3s-o+i.
+\]
+Hence \(r=s=1\) and \(i=o\). Denote the source and sink serving \(M\) by \(P,Q\) and the other two by \(R,S\). The latter serve \(d\). If \(P,Q\) touched the same row terminal, \(R,S,d\) and the other row terminal would give a forbidden cubic four-cycle. Exchange \(a,b\) if needed to write the order as
+\[
+                         a,P,M,Q,b,R,d,S.
+\]
+
+Each of \(P,Q\) has at most two edges to \(M\) because of its row neighbor. If \(i=o=2\), only \(R,S\) have free incidences. They cannot join directly because of the triangle through \(d\). All remaining vertices have no incident zero edges and would have at most two edges to the displayed classes, contradicting three-edge-connectivity. Thus \(i=o=1\) by connectivity. Of the four free incidences, no two can be joined except possibly \(P,Q\), since a source must meet a sink and other choices form triangles. Joining \(P,Q\) gives the same contradiction with only \(R,S\) free. Thus all four incidences lead outside the displayed classes.
+
+There are one or two vertices left by Proposition~\ref{prop:cuts}. If two, they are adjacent and cubic, each receiving two edges. Pairing \(P,S\) at one of them would give a forbidden cubic four-cycle through \(a\). Pairing \(R,S\) would do the same through \(d\). This leaves exactly the pairs \(P,R\) and \(Q,S\).
+
+\subsection{Extending five labels}
+
+It remains to find a four-flow or the minor in this last layout. Keep the numbering \eqref{eq:ring} with position 2 now occupied by \(M\). Name the two remaining vertices \(8,9\) as in Figure~\ref{fig:petersen}, identifying them if there is just one. The five edges incident with \(M\) have outside ends \(P,Q,d,a,b\) in that order. For any conserved word on these tips, the three multiplicities have equal parity and sum to five, hence are \(3,1,1\) in some order. Up to permuting labels the following ten words exhaust the choices, according to which three positions agree.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(P,Q,d,a,b\)&\(01,07,34,45,56,67\)&\(18,58,39,79\)&\(89\)\\
+\midrule
+\(AAABC\)&\(CABABC\)&\(BCCB\)&\(A\)\\
+\(AABAC\)&\(BCBACA\)&\(CBCB\)&\(A\)\\
+\(AABCA\)&\(BABCAC\)&\(CBCB\)&\(A\)\\
+\(ABAAC\)&\(BCABCB\)&\(CACA\)&\(B\)\\
+\(ABACA\)&\(BACBCB\)&\(CAAC\)&\(B\)\\
+\(ABBBC\)&\(CAABAC\)&\(BCCB\)&\(A\)\\
+\(ABBCB\)&\(BAACAC\)&\(CBCB\)&\(A\)\\
+\midrule
+\(ABCAA\)&\(BCCBAB\)&\(CCAA\)&---\\
+\(ABCBB\)&\(CAACAB\)&\(BBCC\)&---\\
+\(ABCCC\)&\(BAABAB\)&\(CCCC\)&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The displayed labels sum to zero at every vertex outside \(M\) when 8 and 9 are identified and the last column is omitted. For two separate vertices the first seven rows use the last column and suffice whenever the labels at \(a,b\) differ. Only these positive extension statements are needed.
+
+Let \(y,t\in M\) be the attachments to \(P,Q\), respectively. The subgraph \(H[M]\) is connected, since each component would need at least two boundary edges in connected bridgeless \(H\) and only two are available. Close these attachments with an edge \(ty\), possibly a loop. One arc enters \(M\) and one leaves, so this closed graph inherits a nowhere-zero flow modulo three. Add a temporary edge \(cz\) with value zero. Corollary~\ref{cor:trail} gives a four-flow. Remove the two closing edges, using the label of \(ty\) for both \(P,Q\) tips and that of \(cz\) for the \(d\) tip at \(c\). Only \(z\) may now have an imbalance. Choose nonzero labels for \(az,bz\) summing to the sum of the three tips. This restores conservation at \(z\) and the table finishes the case of one exterior vertex.
+
+For two exterior vertices, if \(y,t,c\) lie in a common component of \(H[M]-z\), contract a tree joining them to position 2, and contract one edge of \(0z4\). Keeping \(cd\) gives the Petersen minor. Otherwise split the construction at \(z\) as follows.
+
+For each component of \(H[M]-z\) keep its edges to \(z\) and replace any \(P\) or \(Q\) attachment in that component by an edge to \(z\), directed the same way at the attachment. An attachment at \(z\) is treated as a separate loop piece. Each resulting piece is connected and has a nowhere-zero flow modulo three. Conservation holds away from \(z\) by construction and at \(z\) by summing. Add the temporary edge \(cz\) just to the piece containing \(c\) and obtain a four-flow as before. On the other pieces use four-flows directly. Reopen the added edges to recover the three tip labels, conserving everywhere in \(M\) except possibly at \(z\).
+
+These tips occur in at least two independently labeled pieces, so some piece carries just one. Permute its labels so the three tips have nonzero sum, since at most one choice gives zero. We can now assign \emph{distinct} nonzero labels at \(az,bz\) with that sum. All vertices of \(M\) are conserved, and the first seven rows extend the labeling over the rest of the graph. This proves Theorem~\ref{thm:path}.\hfill\(\square\)
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+Theorem~\ref{thm:main} gives \(\rho=3\), and Proposition~\ref{prop:cuts} applies. A minimum zero set is a forest by Lemma~\ref{lem:cycle}. If \(H\) is disconnected then the three edges must isolate a vertex. Otherwise a path of length three is excluded by Corollary~\ref{cor:trail}, a three-edge star by Theorem~\ref{thm:four}, and a path of length two plus a separate edge by Theorem~\ref{thm:path}. The remaining forest is a matching.
+\end{proof}
+
+\section{A sufficient condition for three disjoint zeros}\label{sec:matching}
+
+The small cuts left open by Theorem~\ref{thm:cube} can sometimes be handled by looking for short paths that would have to lie on an acyclic shore.
+
+\begin{theorem}\label{thm:matching}
+Let \(G\) be simple with minimum degree at least three and girth at least seven. Suppose a flow modulo three has zero set \(F\) consisting of three disjoint edges. Let \(H=G-F\) be connected, with the ends of each matching edge at distance at least eight in \(H\). For every cut of \(G\) whose size and number of crossing edges in \(F\) form one of the pairs
+\[
+                         (5,2),\ (5,3),\ (6,3),\ (9,3),
+\]
+suppose at least one shore induces a forest. Then \(G\) has a four-flow.
+\end{theorem}
+\begin{proof}
+Choose one positive end per matching edge and direct the edge away from it. In a failure of \eqref{eq:test}, \(p+5q\) is a positive multiple of three below \(3d\le9\). The entire list of possibilities is
+\[
+ (d,p,q)=(2,3,0),\ (3,1,1),\ (3,3,0),\ (3,6,0).
+\]
+Exactly \(d\) matching edges cross, giving the four cuts in the statement. Call the first type a pair obstruction. One shore has just two positive terminals and is a source set, or has just two negative terminals and is a sink set. For \(d=3\) each shore contains one terminal per edge, all of one sign.
+
+We may take a failure with both shores connected in \(H\), preferring a pair obstruction when available. This holds for a two-edge cut since \(H\) is bridgeless, and for a directed three-edge cut since each component needs three boundary arcs. A disconnected shore of a directed six-edge cut splits into two components with three boundary arcs each. One contains two or three terminals. Its cut gives a pair obstruction or a failure on a directed three-edge cut, taking the complement if the component is a sink.
+
+A forest shore in \(G\) is already a tree \(T\) in \(H\), so it has no internal matching edge. Its cut size equals
+\[
+             |V(T)|+2+\sum_{v\in V(T)}(\deg_G(v)-3).
+\]
+Thus a pair obstruction yields a tree on at most three vertices with exactly two terminals, since the shore containing four terminals cannot be so small. Other failures yield a tree on at most seven vertices with three terminals. At seven vertices all are cubic in \(G\) and the cut in \(H\) is directed. Such a tree cannot be a path with terminal endpoints. Each of the four nonterminals would have an external edge and hence all three arcs pointing the same way relative to its vertex, fixed by the cut direction. No two could be adjacent among the five interior positions.
+
+\smallskip\noindent\emph{Case 1. A close pair exists.}
+Call two terminals on different matching edges close if their distance in \(H\) is at most two. There is at most one close pair between two matching edges. Two relations sharing an endpoint violate the distance bound. For disjoint relations the two short paths cannot meet for the same reason, and would form a cycle of length at most six with the matching edges.
+
+Seek opposite signs for each close pair. These constraints on the three matching edges are consistent by propagation unless their graph is a triangle. In a triangle some relation has distance two, since three single edges together with the matching edges wherever the endpoints differ would form a cycle of length at most six. Omit one distance-two relation and satisfy the others. Its only possible pair obstruction uses the unique two-edge path, by girth. The middle vertex would be a cubic nonterminal, forcing at most one cut direction by its third edge. If necessary reverse all signs to prevent that obstruction.
+
+We have eliminated pair obstructions while splitting at least one close pair. A remaining failure tree must contain one member of that pair and the matching partner of the other. Their tree distance is at most five, since distance six would give the excluded path. Appending the short path contradicts the distance bound of eight.
+
+\smallskip\noindent\emph{Case 2. No close pair exists.}
+No pair obstruction occurs. If all choices fail, take a failure tree for one choice in each of the four complementary pairs of sign choices. Their terminal triples still represent all four classes up to complementation. For each tree \(T\) write \(d_{ij}(T)\) for the tree distance between its terminals from matching edges \(i,j\). Each edge of the subtree spanned by the terminals separates one terminal from the other two. The three distances thus sum to twice the number of edges of this subtree, at most twelve. The four trees therefore contribute at most 48.
+
+Number the two ends of each matching edge by zero and one. For fixed \(i,j\), two triples use equal numbers and two use different ones. Comparing a triple of each kind, they share one of these terminals and differ at the other. Their paths concatenate to a walk between matching partners, so the two distances sum to at least eight. Each tree occurs twice in the four comparisons. Thus \(\sum_T d_{ij}(T)\ge16\), forcing equality in the total bound of 48.
+
+Every tree now has six edges all in the spanning subtree. Since the path case is excluded, the tree has three terminal leaves and one branch vertex. Each arm has length at most two, since consecutive internal vertices on an arm would be adjacent cubic nonterminals with external edges and the same forced direction. All arms therefore have length two. Take two trees with the same cut direction. They share some terminal and differ at another index. At the shared terminal the paths toward that index start on the same edge, since it has one entering and one leaving arc and the cut direction fixes its exterior edge. Cancel this backtrack in the walk of length eight to contradict the distance bound.
+\end{proof}
+
+In particular, for connected \(H\) these distance and cut assumptions hold at girth at least nine if every cut separating two shores containing cycles has size at least ten.
+\section{Conclusion and open questions}
+
+Two zeros already allow the Petersen graph, but the four failed orientations determine its eight-cycle and its remaining attachments after the small-cut reductions. This conclusion uses only a bound on the number of zeros. The results with many zeros have a different input, the set of odd vertices of the zero edges and the directed cuts in the support.
+
+For a minor-minimal counterexample at distance three, the two remaining cases raise different questions. If the zero edges isolate a cubic vertex, the support used in Lemma~\ref{lem:test} is disconnected. One needs a boundary assignment with three distinct labels at its three neighbors. For a matching of three edges the support is connected. By Theorem~\ref{thm:cube}, some two- or three-edge cut in the support must separate terminals. Can the failed orientations across these smaller cuts be combined to produce a Petersen minor, or can one change the minimizing flow to remove the matching? The full conjecture also allows \(\rho\) to exceed three.
+
+
+\medskip
+\noindent{\small\textit{Acknowledgments.} This independent research draft was prepared with AI assistance.}
+
+\begingroup\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{Pinter}
+J. Pint\'er,
+\href{https://arxiv.org/abs/2607.22267}{Nowhere-zero 4-flows in graphs excluding the Petersen graph with one edge contracted},
+preprint, arXiv:2607.22267 (2026).
+
+\bibitem{Schrijver}
+A. Schrijver,
+\href{https://www.lamsade.dauphine.fr/~cornaz/Enseignement/M2_MODO/DATA/A1.PDF\#page=87}{\emph{Combinatorial Optimization: Polyhedra and Efficiency}},
+Algorithms and Combinatorics 24, Springer, 2003, Theorem 11.2.
+
+\bibitem{TT}
+Robin Thomas and Jan McDonald Thomson,
+\href{https://doi.org/10.1017/S0963548300004417}{Excluding minors in nonplanar graphs of girth at least five},
+\emph{Combinatorics, Probability and Computing} \textbf{9} (2000), 573--585.
+
+\bibitem{Tutte}
+W. T. Tutte,
+\href{https://www.sciencedirect.com/science/article/pii/S0021980066800042}{On the algebraic theory of graph colorings},
+\emph{Journal of Combinatorial Theory} \textbf{1} (1966), 15--50.
+
+\bibitem{WZZ}
+X. Wang, C.-Q. Zhang and T. Zhang,
+\href{https://doi.org/10.1016/j.disc.2007.11.055}{Nowhere-zero 4-flow in almost Petersen-minor free graphs},
+\emph{Discrete Mathematics} \textbf{309} (2009), 1025--1032.
+\end{thebibliography}
+\endgroup
+\end{document}

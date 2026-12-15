@@ -1,0 +1,2 @@
+Measured SDP: dual inequalities, barrier derivatives, hidden directions 1200 256 24
+Compressed SDP: Schur multipliers, bordered systems, algebraic coordinates, weak-discrepancy brackets, objective scales 96 210 100 40 40

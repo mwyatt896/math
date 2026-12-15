@@ -1,0 +1,523 @@
+{
+  "edition": "2026-12-15",
+  "ranking": {
+    "name": "ProofAtlas Top 500",
+    "date": "2026-12-13",
+    "snapshot": "https://www.proofatlas.ai/data/open-problems/top500-v36-status-5.json"
+  },
+  "status": "Independent AI-assisted drafts awaiting review. No unrestricted problem is claimed solved.",
+  "papers": [
+    {
+      "id": "001",
+      "title": "Deterministic Search for MaxLin2 Above Average",
+      "date": "2026-12-14",
+      "pdf": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Deterministic-search-for-MaxLin2-above-average-December-14-2026/paper.pdf",
+      "directory": "https://github.com/mwyatt896/math/tree/46db33e93413858458b9eabc470682b373ee860f/preprints/Deterministic-search-for-MaxLin2-above-average-December-14-2026/",
+      "summary": "The algorithm finds an assignment that beats the average score on parity equations by at least k whenever one exists. It removes randomness from both preprocessing and search."
+    },
+    {
+      "id": "002",
+      "title": "When Partial SAT Solutions Agree",
+      "date": "2026-12-14",
+      "pdf": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/When-partial-SAT-solutions-agree-December-14-2026/paper.pdf",
+      "directory": "https://github.com/mwyatt896/math/tree/46db33e93413858458b9eabc470682b373ee860f/preprints/When-partial-SAT-solutions-agree-December-14-2026/",
+      "summary": "Given one solution per single-clause deletion, we can decide SAT in polynomial time if the supplied solutions differ pairwise in at most three bits. Allowing four makes the problem NP-complete."
+    },
+    {
+      "id": "003",
+      "title": "Bounded Storage for Ethereum Wallets",
+      "date": "2026-12-14",
+      "pdf": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/paper.pdf",
+      "directory": "https://github.com/mwyatt896/math/tree/46db33e93413858458b9eabc470682b373ee860f/preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/",
+      "summary": "With one bit of storage, an early hint about which of three bits will be requested raises the best recovery rate from 3/4 to 5/6. Security estimates must account for when hints arrive."
+    },
+    {
+      "id": "004",
+      "title": "Reading One Coefficient: Representation Width and Selective Access",
+      "date": "2026-12-14",
+      "pdf": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Reading-one-coefficient-December-14-2026/paper.pdf",
+      "directory": "https://github.com/mwyatt896/math/tree/46db33e93413858458b9eabc470682b373ee860f/preprints/Reading-one-coefficient-December-14-2026/",
+      "summary": "For the same fixed-weight XOR lookup, efficient index construction and use is equivalent to P = NP. With unlimited construction time, the existence of a small, fast index is equivalent to NP ⊆ P/poly."
+    },
+    {
+      "id": "005",
+      "title": "Selective Tensor Readout over Finite Rings and Cancellation across Different Layouts",
+      "date": "2026-12-14",
+      "pdf": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/paper.pdf",
+      "directory": "https://github.com/mwyatt896/math/tree/46db33e93413858458b9eabc470682b373ee860f/preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/",
+      "summary": "The test detects when differently arranged tensor trees cancel. If they don’t, it finds a nonzero coefficient without expanding a table that could be exponentially large."
+    },
+    {
+      "id": "006",
+      "title": "Exact Information-Access Geometry for Linear and Quadratic Boolean Observations",
+      "date": "2026-12-14",
+      "pdf": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Exact-information-access-geometry-December-14-2026/paper.pdf",
+      "directory": "https://github.com/mwyatt896/math/tree/46db33e93413858458b9eabc470682b373ee860f/preprints/Exact-information-access-geometry-December-14-2026/",
+      "summary": "The paper quantifies when stored parity answers reduce later queries for quadratic functions. It also finds parity tests that turn a quadratic encoding of 3-SAT into linear systems, giving a polynomial-time algorithm when logarithmically many tests suffice."
+    },
+    {
+      "id": "007",
+      "title": "Strong Shift Equivalence for Two Families of Positive Two-by-Two Matrices",
+      "date": "2026-12-15",
+      "pdf": "preprints/Strong-shift-equivalence-December-15-2026/paper.pdf",
+      "directory": "preprints/Strong-shift-equivalence-December-15-2026/README.md",
+      "summary": "A finite arithmetic test decides whether two graphs in the studied families describe the same dynamics up to a reversible change of coding. It avoids a search through arbitrarily long chains of graph transformations."
+    },
+    {
+      "id": "008",
+      "title": "Fourier Entropy of Wide DNFs and Constant-Error Concentration",
+      "date": "2026-12-15",
+      "pdf": "preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf",
+      "directory": "preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/README.md",
+      "summary": "For sufficiently wide DNFs, total influence bounds Fourier entropy up to a universal constant. Removing one iterated logarithm from the width requirement would settle weak Mansour."
+    },
+    {
+      "id": "009",
+      "title": "Four-Flows and Petersen Minors from Two Zeros Modulo Three",
+      "date": "2026-12-15",
+      "pdf": "preprints/Four-flows-and-Petersen-minors-December-15-2026/paper.pdf",
+      "directory": "preprints/Four-flows-and-Petersen-minors-December-15-2026/README.md",
+      "summary": "Tutte’s conjecture holds for bridgeless graphs admitting a flow modulo three with at most two zero edges. This narrows the search for counterexamples to graphs where every such flow has at least three zeros."
+    },
+    {
+      "id": "010",
+      "title": "Exact Conic Feasibility from Few Linear Measurements",
+      "date": "2026-12-15",
+      "pdf": "preprints/Exact-conic-feasibility-December-15-2026/paper.pdf",
+      "directory": "preprints/Exact-conic-feasibility-December-15-2026/README.md",
+      "summary": "The algorithm distinguishes an exact solution from points that come arbitrarily close and checks whether a finite optimum is reached. Numerical tolerances can hide both distinctions."
+    },
+    {
+      "id": "011",
+      "title": "Forecasting Sparse Hits in Polynomial Lookup Tables",
+      "date": "2026-12-15",
+      "pdf": "preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf",
+      "directory": "preprints/Forecasting-sparse-hits-December-15-2026/README.md",
+      "summary": "In this lookup model, combining one more past hit cuts optimal expected log loss from quadratic to linear in the row count. Even a known pattern can be costly to encode under restrictive prediction rules."
+    }
+  ],
+  "problems": [
+    {
+      "rank": 1,
+      "problem_id": "problem.p-versus-np",
+      "name": "P versus NP",
+      "aliases": [
+        "P vs NP",
+        "SAT",
+        "3-SAT",
+        "fixed-weight XOR"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=P%20versus%20NP"
+    },
+    {
+      "rank": 6,
+      "problem_id": "problem.existence-of-one-way-functions",
+      "name": "Existence of One-Way Functions",
+      "aliases": [
+        "one-way functions",
+        "OWF",
+        "bounded storage",
+        "random access code"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Existence%20of%20One%2DWay%20Functions"
+    },
+    {
+      "rank": 8,
+      "problem_id": "problem.np-vs-ppoly",
+      "name": "NP versus P/poly",
+      "aliases": [
+        "nonuniform computation",
+        "polynomial advice",
+        "circuit complexity"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=NP%20versus%20P%2Fpoly"
+    },
+    {
+      "rank": 19,
+      "problem_id": "problem.p-versus-bpp-does-bpp-p",
+      "name": "P versus BPP (Does BPP = P?)",
+      "aliases": [
+        "BPP",
+        "derandomization",
+        "MaxLin2 above average"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=P%20versus%20BPP%20%28Does%20BPP%20%3D%20P%3F%29"
+    },
+    {
+      "rank": 52,
+      "problem_id": "problem.derandomization-of-polynomial-identity-testing",
+      "name": "Derandomization of Polynomial Identity Testing",
+      "aliases": [
+        "PIT",
+        "arithmetic circuits",
+        "tensor trees"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Derandomization%20of%20Polynomial%20Identity%20Testing"
+    },
+    {
+      "rank": 110,
+      "problem_id": "problem.log-rank-conjecture-communication-complexity",
+      "name": "Log-Rank Conjecture in Communication Complexity",
+      "aliases": [
+        "log-rank",
+        "communication complexity",
+        "XOR functions"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Log%2DRank%20Conjecture%20in%20Communication%20Complexity"
+    },
+    {
+      "rank": 183,
+      "problem_id": "problem.polynomial-time-decidability-of-semidefinite-programming-feasibility",
+      "name": "Polynomial-Time Decidability of Semidefinite Programming Feasibility",
+      "aliases": [
+        "semidefinite programming",
+        "SDP feasibility",
+        "conic optimization",
+        "exact bit complexity"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Polynomial%2DTime%20Decidability%20of%20Semidefinite%20Programming%20Feasibility"
+    },
+    {
+      "rank": 305,
+      "problem_id": "problem.fourier-entropy-influence-conjecture",
+      "name": "Fourier Entropy-Influence Conjecture",
+      "aliases": [
+        "FEI",
+        "Fourier entropy–influence",
+        "Friedgut–Kalai",
+        "disjunctive normal form",
+        "DNF",
+        "polynomial lookup"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Fourier%20Entropy%2DInfluence%20Conjecture"
+    },
+    {
+      "rank": 386,
+      "problem_id": "problem.top500-omission-w045049-conjugacy-of-shifts-of-finite-type",
+      "name": "Decidability of conjugacy for shifts of finite type",
+      "aliases": [
+        "strong shift equivalence",
+        "SSE",
+        "symbolic dynamics",
+        "SFT"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Decidability%20of%20conjugacy%20for%20shifts%20of%20finite%20type"
+    },
+    {
+      "rank": 400,
+      "problem_id": "problem.tutte-s-4-flow-conjecture-for-petersen-minor-free-graphs",
+      "name": "Tutte's 4-Flow Conjecture for Petersen-Minor-Free Graphs",
+      "aliases": [
+        "Tutte 4-flow conjecture",
+        "Petersen minor",
+        "nowhere-zero four-flow"
+      ],
+      "source": "https://www.proofatlas.ai/open-problems/#:~:text=Tutte%27s%204%2DFlow%20Conjecture%20for%20Petersen%2DMinor%2DFree%20Graphs"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "Mansour’s conjecture for DNFs",
+      "aliases": [
+        "weak Mansour",
+        "DNF concentration",
+        "Fourier sparsity"
+      ],
+      "source": "https://arxiv.org/abs/2109.04525"
+    }
+  ],
+  "connections": [
+    {
+      "paper_id": "002",
+      "problem": "P versus NP",
+      "rank": 1,
+      "relevance": "Sharp threshold",
+      "contribution": "Three-bit algorithm and four-bit hardness proof. Burjons et al. study the case without an agreement bound.",
+      "references": [
+        {
+          "label": "Three-bit algorithm",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/When-partial-SAT-solutions-agree-December-14-2026/build/main.tex#L114"
+        },
+        {
+          "label": "four-bit hardness proof",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/When-partial-SAT-solutions-agree-December-14-2026/build/main.tex#L165"
+        },
+        {
+          "label": "Burjons et al.",
+          "url": "https://arxiv.org/pdf/1906.10078#page=5"
+        }
+      ],
+      "finding_and_significance": "Given one solution per single-clause deletion, we can decide SAT in polynomial time if the supplied solutions differ pairwise in at most three bits. Allowing four makes the problem NP-complete."
+    },
+    {
+      "paper_id": "004",
+      "problem": "P versus NP",
+      "rank": 1,
+      "relevance": "Equivalence",
+      "contribution": "Theorem 1.1 compares the families. For the hard fixed-weight XOR query, polynomial build and query times are possible exactly if P = NP.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Reading-one-coefficient-December-14-2026/build/main.tex#L41"
+        },
+        {
+          "label": "fixed-weight XOR query",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Reading-one-coefficient-December-14-2026/build/main.tex#L184"
+        },
+        {
+          "label": "build and query times",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Reading-one-coefficient-December-14-2026/build/main.tex#L197"
+        }
+      ],
+      "finding_and_significance": "Matrix size, rank and column weights alone cannot predict lookup cost. Two families match on all three, yet one permits fast exact counting and the other makes even deciding whether a match exists NP-complete."
+    },
+    {
+      "paper_id": "006",
+      "problem": "P versus NP",
+      "rank": 1,
+      "relevance": "Restricted case",
+      "contribution": "Theorems 4.1 and 4.2 cover discovery and search. See Bei et al. on the underlying subspace problem.",
+      "references": [
+        {
+          "label": "Theorems 4.1",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Exact-information-access-geometry-December-14-2026/build/main.tex#L158"
+        },
+        {
+          "label": "4.2",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Exact-information-access-geometry-December-14-2026/build/main.tex#L175"
+        },
+        {
+          "label": "Bei et al.",
+          "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.8"
+        }
+      ],
+      "finding_and_significance": "When logarithmically many parity tests can turn the paper’s 3-SAT encoding into linear systems, the algorithm finds them and solves the instance in polynomial time. It needs no advance list of tests."
+    },
+    {
+      "paper_id": "003",
+      "problem": "Existence of one-way functions",
+      "rank": 6,
+      "relevance": "Motivation only",
+      "contribution": "Optimal recovery with unlimited computation in a random access code. The calculation gives no one-wayness guarantee.",
+      "references": [
+        {
+          "label": "Optimal recovery",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/build/main.tex#L116"
+        },
+        {
+          "label": "unlimited computation",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/build/main.tex#L103"
+        },
+        {
+          "label": "random access code",
+          "url": "https://arxiv.org/pdf/0810.2937#page=8"
+        }
+      ],
+      "finding_and_significance": "With one bit of storage, an early hint about which of three bits will be requested raises the best recovery rate from 3/4 to 5/6. Security estimates must account for when hints arrive."
+    },
+    {
+      "paper_id": "004",
+      "problem": "NP versus P/poly",
+      "rank": 8,
+      "relevance": "Equivalence",
+      "contribution": "Section 4.2 requires polynomial storage and query time for every target of a given size. See Bruck and Naor on preprocessing.",
+      "references": [
+        {
+          "label": "Section 4.2",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Reading-one-coefficient-December-14-2026/build/main.tex#L197"
+        },
+        {
+          "label": "Bruck and Naor",
+          "url": "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/hardness_of_decoding_with_preproc.pdf#page=1"
+        }
+      ],
+      "finding_and_significance": "With unlimited preparation time, a small, fast index for fixed-weight XOR queries exists exactly if NP ⊆ P/poly. This separates the cost of using an index from the cost of building it."
+    },
+    {
+      "paper_id": "001",
+      "problem": "P versus BPP",
+      "rank": 19,
+      "relevance": "Related technique",
+      "contribution": "Search takes $4^{k+o(k)}$ times a polynomial in input size. Preprocessing leaves $O(k^2)$ variables. See Datta, De and Sanyal, §7.",
+      "references": [
+        {
+          "label": "Search",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Deterministic-search-for-MaxLin2-above-average-December-14-2026/build/main.tex#L363"
+        },
+        {
+          "label": "Preprocessing",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Deterministic-search-for-MaxLin2-above-average-December-14-2026/build/main.tex#L252"
+        },
+        {
+          "label": "Datta, De and Sanyal, §7",
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol400-fsttcs2026/LIPIcs.FSTTCS.2026.25/LIPIcs.FSTTCS.2026.25.pdf#page=12"
+        }
+      ],
+      "finding_and_significance": "The algorithm finds an assignment that beats the average score on parity equations by at least k whenever one exists. It removes randomness from both preprocessing and search."
+    },
+    {
+      "paper_id": "005",
+      "problem": "Polynomial identity testing",
+      "rank": 52,
+      "relevance": "Restricted case",
+      "contribution": "Theorem 1.1 gives a deterministic polynomial-time test for a fixed number of explicit trees modulo $2^h$, adapting Gurjar et al..",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/build/main.tex#L36"
+        },
+        {
+          "label": "Gurjar et al.",
+          "url": "https://arxiv.org/pdf/1411.7341#page=11"
+        }
+      ],
+      "finding_and_significance": "The test detects when differently arranged tensor trees cancel. If they don’t, it finds a nonzero coefficient without expanding a table that could be exponentially large."
+    },
+    {
+      "paper_id": "006",
+      "problem": "Log-rank conjecture",
+      "rank": 110,
+      "relevance": "Related model",
+      "contribution": "Theorem 1.1(3) gives the tradeoff. Mande and Sanyal relate parity queries to communication on XOR inputs. Section 8 explains the limits.",
+      "references": [
+        {
+          "label": "Theorem 1.1(3)",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Exact-information-access-geometry-December-14-2026/build/main.tex#L36"
+        },
+        {
+          "label": "Mande and Sanyal",
+          "url": "https://arxiv.org/abs/2008.00266"
+        },
+        {
+          "label": "Section 8",
+          "url": "https://github.com/mwyatt896/math/blob/46db33e93413858458b9eabc470682b373ee860f/preprints/Exact-information-access-geometry-December-14-2026/build/main.tex#L325"
+        }
+      ],
+      "finding_and_significance": "For quadratic Boolean functions, the paper calculates the fewest parity questions needed after storing some parity answers in advance. It pinpoints when extra storage saves a later query."
+    },
+    {
+      "paper_id": "010",
+      "problem": "Exact semidefinite feasibility",
+      "rank": 183,
+      "relevance": "Restricted case",
+      "contribution": "Feasibility and attainment take polynomial time for rational inputs of $N$ bits, bounded matrix orders and $O(\\log N)$ measured or designated coordinates carrying the nonlinear tests. See Grigoriev and Pasechnik.",
+      "references": [
+        {
+          "label": "Feasibility",
+          "url": "preprints/Exact-conic-feasibility-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "attainment",
+          "url": "preprints/Exact-conic-feasibility-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Grigoriev and Pasechnik",
+          "url": "https://doi.org/10.1007/s00037-005-0189-7"
+        }
+      ],
+      "finding_and_significance": "The algorithm distinguishes an exact solution from points that come arbitrarily close and checks whether a finite optimum is reached. Numerical tolerances can hide both distinctions."
+    },
+    {
+      "paper_id": "008",
+      "problem": "Fourier entropy–influence",
+      "rank": 305,
+      "relevance": "Restricted case",
+      "contribution": "Theorem 1.1 bounds Fourier entropy by a universal constant times total influence for minimum width $C\\log d\\cdot\\log(2+\\log d)$, where $d\\ge 2$ bounds occurrences per variable. Compare Shmalo.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Shmalo",
+          "url": "https://arxiv.org/abs/2610.16069"
+        }
+      ],
+      "finding_and_significance": "For DNFs with sufficiently wide terms, the average number of input bits that can flip the answer limits how widely the Fourier mass spreads. This bounds how many coefficients suffice for an approximation."
+    },
+    {
+      "paper_id": "011",
+      "problem": "Fourier entropy–influence",
+      "rank": 305,
+      "relevance": "Related model",
+      "contribution": "For this Fourier distribution, Corollary 5.4 compares $r$ and $r+1$ hits at fixed $r$ with clipped nonnegative updates and unit budget. See Wan, Wright and Wu.",
+      "references": [
+        {
+          "label": "this Fourier distribution",
+          "url": "preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Corollary 5.4",
+          "url": "preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf#page=8"
+        },
+        {
+          "label": "Wan, Wright and Wu",
+          "url": "https://arxiv.org/abs/1312.3003"
+        }
+      ],
+      "finding_and_significance": "In this lookup model, combining one more past hit cuts optimal expected log loss from quadratic to linear in the row count. Even a known pattern can be costly to encode under restrictive prediction rules."
+    },
+    {
+      "paper_id": "007",
+      "problem": "Conjugacy for shifts of finite type",
+      "rank": 386,
+      "relevance": "Restricted case",
+      "contribution": "Theorem 1.1 covers positive 2 × 2 integer matrices with positive determinant and rational eigenvalues, or negative determinant and constant row sums. Corollary 9.2 covers second eigenvalue −1. See Brix and Bruce.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Strong-shift-equivalence-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Corollary 9.2",
+          "url": "preprints/Strong-shift-equivalence-December-15-2026/paper.pdf#page=12"
+        },
+        {
+          "label": "Brix and Bruce",
+          "url": "https://arxiv.org/abs/2611.30772"
+        }
+      ],
+      "finding_and_significance": "A finite arithmetic test decides whether two graphs in the studied families describe the same dynamics up to a reversible change of coding. It avoids a search through arbitrarily long chains of graph transformations."
+    },
+    {
+      "paper_id": "009",
+      "problem": "Tutte’s four-flow conjecture",
+      "rank": 400,
+      "relevance": "Restricted case",
+      "contribution": "Theorem 1.1 forces a Petersen minor if a nowhere-zero four-flow fails in this class. Compare Pintér on a different excluded minor.",
+      "references": [
+        {
+          "label": "Theorem 1.1",
+          "url": "preprints/Four-flows-and-Petersen-minors-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Pintér",
+          "url": "https://arxiv.org/abs/2607.22267"
+        }
+      ],
+      "finding_and_significance": "Tutte’s conjecture holds for bridgeless graphs admitting a flow modulo three with at most two zero edges. This narrows the search for counterexamples to graphs where every such flow has at least three zeros."
+    },
+    {
+      "paper_id": "008",
+      "problem": "Mansour’s conjecture for DNFs",
+      "rank": null,
+      "relevance": "Equivalence for the weak form",
+      "contribution": "Theorem 1.2 also shows equivalence to lowering the width threshold to $C\\log d$. See Mansour and Lecomte and Tan.",
+      "references": [
+        {
+          "label": "Theorem 1.2",
+          "url": "preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Mansour",
+          "url": "https://doi.org/10.1006/jcss.1995.1043"
+        },
+        {
+          "label": "Lecomte and Tan",
+          "url": "https://arxiv.org/abs/2109.04525"
+        }
+      ],
+      "finding_and_significance": "Capturing a fixed positive share of every DNF’s Fourier mass with polynomially many coefficients would imply weak Mansour. A single uniform guarantee would then cover every fixed error tolerance."
+    }
+  ]
+}

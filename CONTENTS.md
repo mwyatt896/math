@@ -86,3 +86,63 @@ Lightweight private clients motivate separating retained data, source acquisitio
 Sections 2–3: weighted coordinate access and quadratic parity-query frontiers. Sections 4–6: isotropic fibers, intrinsic charts and affine transport. Sections 7–8: scope, reproducibility and open directions.
 
 [Edition, source and citation](preprints/Exact-information-access-geometry-December-14-2026/) · [Experiments](preprints/Exact-information-access-geometry-December-14-2026/experiments/) · [Targeted review](reviews/Computational-information-geometry-December-14-2026.md)
+
+## Family 007
+
+### [Strong Shift Equivalence for Two Families of Positive Two-by-Two Matrices](preprints/Strong-shift-equivalence-December-15-2026/paper.pdf)
+
+*Symbolic dynamics · Matrix theory · 15 December 2026*
+
+For two families of positive two-by-two integer matrices, a finite arithmetic test decides strong shift equivalence. The result uses the extension lemma of Brix and Bruce. The general conjugacy problem remains open.
+
+Sections 2–3 derive the congruence. Sections 4–9 construct the equivalences. Section 10 works through the examples.
+
+[Edition and build instructions](preprints/Strong-shift-equivalence-December-15-2026/) · [Source](preprints/Strong-shift-equivalence-December-15-2026/main.tex) · [Citation](preprints/Strong-shift-equivalence-December-15-2026/CITATION.bib) · [Checks](preprints/Strong-shift-equivalence-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Shifts.lean)
+
+## Family 008
+
+### [Fourier Entropy of Wide DNFs and Constant-Error Concentration](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf)
+
+*Boolean Fourier analysis · Learning theory · 15 December 2026*
+
+When each variable occurs in at most $d$ terms, $d\ge 2$, a minimum term width of $C\log d\cdot\log(2+\log d)$ gives a universal entropy–influence bound. Removing the iterated logarithm would establish weak Mansour. That step remains open.
+
+Sections 2–4 analyze restrictions and influence. Sections 5–6 connect fixed positive mass to approximation at smaller error.
+
+[Edition and build instructions](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/) · [Source](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/main.tex) · [Citation](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/CITATION.bib) · [Checks](preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Entropy.lean)
+
+## Family 009
+
+### [Four-Flows and Petersen Minors from Two Zeros Modulo Three](preprints/Four-flows-and-Petersen-minors-December-15-2026/paper.pdf)
+
+*Graph theory · Flows and minors · 15 December 2026*
+
+If a bridgeless graph admits a flow modulo three with at most two zero edges, failure of a nowhere-zero four-flow forces a Petersen minor. The extensions to three zero edges require additional hypotheses.
+
+Sections 2–5 give the circulation and cut arguments. Sections 6–8 study additional terminals and three zero edges.
+
+[Edition and build instructions](preprints/Four-flows-and-Petersen-minors-December-15-2026/) · [Source](preprints/Four-flows-and-Petersen-minors-December-15-2026/main.tex) · [Citation](preprints/Four-flows-and-Petersen-minors-December-15-2026/CITATION.bib) · [Checks](preprints/Four-flows-and-Petersen-minors-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Flows.lean)
+
+## Family 010
+
+### [Exact Conic Feasibility from Few Linear Measurements](preprints/Exact-conic-feasibility-December-15-2026/paper.pdf)
+
+*Optimization · Real algebraic geometry · 15 December 2026*
+
+The algorithm decides exact feasibility and attainment for conic systems with nonlinear tests confined to a few linear measurements and designated coordinates. For bounded positive semidefinite block orders, the principal bound is polynomial in the input length when the number of such coordinates is logarithmic.
+
+Section 2 states the bounds. Sections 3–5 derive the precision guarantee. Sections 6–7 address attainment and the variable split.
+
+[Edition and build instructions](preprints/Exact-conic-feasibility-December-15-2026/) · [Source](preprints/Exact-conic-feasibility-December-15-2026/main.tex) · [Citation](preprints/Exact-conic-feasibility-December-15-2026/CITATION.bib) · [Checks](preprints/Exact-conic-feasibility-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Cones.lean)
+
+## Family 011
+
+### [Forecasting Sparse Hits in Polynomial Lookup Tables](preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf)
+
+*Information theory · Boolean Fourier analysis · 15 December 2026*
+
+For hits on a random polynomial of degree at most $r$, increasing the interaction limit from $r$ to $r+1$ changes optimal expected log loss from quadratic to linear in the row count. The separation assumes fixed $r$, clipped nonnegative updates and a unit budget.
+
+Sections 2–3 give the source and adaptive bounds. Section 4 works through a four-row example. Sections 5–6 examine fixed orders and more general patterns.
+
+[Edition and build instructions](preprints/Forecasting-sparse-hits-December-15-2026/) · [Source](preprints/Forecasting-sparse-hits-December-15-2026/main.tex) · [Citation](preprints/Forecasting-sparse-hits-December-15-2026/CITATION.bib) · [Checks](preprints/Forecasting-sparse-hits-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Lookup.lean)
