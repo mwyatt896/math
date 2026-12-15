@@ -51,11 +51,11 @@ That’s taken me into a few areas of mathematics.
 
 ## Open problems and related work
 
-**12 papers · 10 ranked problems · 1 additional conjecture** · [Searchable index](OPEN_PROBLEMS.json)
+**12 papers · 10 ranked problems · 2 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
 
-Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. Rows follow ProofAtlas rank, then paper number within each rank. The table covers papers 001–011. [Paper 012](#multi-agent-decisions) studies a separate question in multi-agent governance.
+Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 12 papers appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
 
-Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. Mansour’s conjecture has no separate entry in that edition.
+Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The final two rows cover Mansour’s conjecture and the limited-lookahead question posed in Paper 012.
 
 These are independent, AI-assisted drafts awaiting review. The unrestricted problems remain open in this work. **DNF** means *disjunctive normal form*, an OR of ANDs. Each AND is a term, and its width counts the variables it tests.
 
@@ -75,16 +75,21 @@ These are independent, AI-assisted drafts awaiting review. The unrestricted prob
 | **#386** | [Conjugacy for shifts of finite type][q386] | [007 · Shift equivalence][p7] | **Restricted case** | A finite arithmetic test decides whether two graphs in the studied families describe the same dynamics up to a reversible change of coding. It avoids a search through arbitrarily long chains of graph transformations. | [Theorem 1.1][t7] covers positive 2 × 2 integer matrices with positive determinant and rational eigenvalues, or negative determinant and constant row sums. [Corollary 9.2][c7] covers second eigenvalue −1. See [Brix and Bruce][bb]. |
 | **#400** | [Tutte’s four-flow conjecture][q400] | [009 · Petersen minors][p9] | **Restricted case** | Tutte’s conjecture holds for bridgeless graphs admitting a flow modulo three with at most two zero edges. This narrows the search for counterexamples to graphs where every such flow has at least three zeros. | [Theorem 1.1][t9] forces a Petersen minor if a nowhere-zero four-flow fails in this class. Compare [Pintér][pinter] on a different excluded minor. |
 | — | [Mansour’s conjecture for DNFs][qx] | [008 · Wide DNFs][p8] | **Equivalence for the weak form** | Capturing a fixed positive share of every DNF’s Fourier mass with polynomially many coefficients would imply weak Mansour. A single uniform guarantee would then cover every fixed error tolerance. | [Theorem 1.2][eq8] also shows equivalence to lowering the width threshold to $C\log d$. See [Mansour][man] and [Lecomte and Tan][lt]. |
-
-## Multi-agent decisions
-
-**[012 · Agent Disagreement Under Review Constraints](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf)** · [Source and checks](preprints/Agent-disagreement-under-review-constraints-December-15-2026/) · [Lean proofs](lean/December-15-2026/Routing.lean)
-
-Seven agents ask to rerun a test. One spots a build mismatch. If the team reviews only 1% of cases, should it spend one eighth or half of those reviews checking the build? In this [worked example](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=2), protecting each distinct request gives the dissenting check four times the share it receives under averaging. Each extra log comparison takes the place of a rerun.
-
-[Theorem 1.1](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=3) gives the best guarantee a team can make under a shared review limit. [Section 7](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=9) shows when the change would resolve more cases. The [original note](notes/agent-disagreement.md) and [synthetic benchmark](experiments/agent-disagreement/) cover all nine ways to split the panel. A live-agent evaluation remains open.
+| — | [How much lookahead do agents need to allocate reviews?][q12] | [012 · Agent disagreement][p12] | **Optimal policy on a known tree** | In a two-stage example with a 60% review cap, planning for later disagreement raises the guaranteed share of each path’s maximum probability from 50% to 60%. The full-tree optimum gives a benchmark for teams that can see only a few decisions ahead. | [Theorem 4.1][t12] computes the optimal policy on a known tree. [Example 4.2][ex12] compares it with a rule that optimizes one step at a time. [§8.1][q12] asks how close limited lookahead can get. |
 
 ## Examples and open questions
+
+<a name="multi-agent-decisions"></a>
+<details>
+<summary>When should a team investigate a dissenting report?</summary>
+
+Seven agents want to rerun a failed test. An eighth notices that the build identifiers disagree. With a 1% chance of optional review, how often should the team compare the builds?
+
+In [Figure 1][fig12], averaging gives the build comparison one eighth of reviews. The guarantee in [Theorem 1.1](preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=3) gives each check at least half of its requested probability in this example. Each extra comparison displaces a rerun. [Equation (9)][out12] shows that the switch helps precisely when more cases can be resolved by the comparison alone than by the rerun alone. The proposed live-agent test remains open.
+
+[Paper 012][p12] · [Source and checks](preprints/Agent-disagreement-under-review-constraints-December-15-2026/) · [Lean proofs](lean/December-15-2026/Routing.lean) · [Original note](notes/agent-disagreement.md) · [Synthetic benchmark](experiments/agent-disagreement/)
+
+</details>
 
 <details>
 <summary>Why does the same lookup connect P versus NP and NP versus P/poly?</summary>
@@ -238,6 +243,7 @@ Corrections and pointers to prior work are welcome through [issues](https://gith
 [p9]: preprints/Four-flows-and-Petersen-minors-December-15-2026/paper.pdf
 [p10]: preprints/Exact-conic-feasibility-December-15-2026/paper.pdf
 [p11]: preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf
+[p12]: preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf
 [t7]: preprints/Strong-shift-equivalence-December-15-2026/paper.pdf#page=2
 [c7]: preprints/Strong-shift-equivalence-December-15-2026/paper.pdf#page=12
 [t8]: preprints/Fourier-entropy-of-wide-DNFs-December-15-2026/paper.pdf#page=2
@@ -248,6 +254,11 @@ Corrections and pointers to prior work are welcome through [issues](https://gith
 [law11]: preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf#page=3
 [jump11]: preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf#page=8
 [ex11]: preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf#page=6
+[fig12]: preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=2
+[t12]: preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=7
+[ex12]: preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=7
+[out12]: preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=9
+[q12]: preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=11
 [bb]: https://arxiv.org/abs/2611.30772
 [man]: https://doi.org/10.1006/jcss.1995.1043
 [lt]: https://arxiv.org/abs/2109.04525

@@ -131,7 +131,7 @@
           "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=11"
         }
       ],
-      "scope": "Standalone research question outside the ranked table. The examples use synthetic proposals."
+      "scope": "The optimal rule assumes a known finite decision tree. The guarantee under limited lookahead remains open. The examples use synthetic proposals."
     }
   ],
   "problems": [
@@ -262,6 +262,19 @@
         "Fourier sparsity"
       ],
       "source": "https://arxiv.org/abs/2109.04525"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "How much lookahead do agents need to allocate reviews?",
+      "aliases": [
+        "limited lookahead",
+        "sequential decision making",
+        "multi-agent governance",
+        "allocation under review constraints",
+        "minimax routing"
+      ],
+      "source": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=11"
     }
   ],
   "connections": [
@@ -556,6 +569,28 @@
         }
       ],
       "finding_and_significance": "Capturing a fixed positive share of every DNF’s Fourier mass with polynomially many coefficients would imply weak Mansour. A single uniform guarantee would then cover every fixed error tolerance."
+    },
+    {
+      "paper_id": "012",
+      "problem": "How much lookahead do agents need to allocate reviews?",
+      "rank": null,
+      "relevance": "Optimal policy on a known tree",
+      "contribution": "Theorem 4.1 computes the optimal policy on a known tree. Example 4.2 compares it with a rule that optimizes one step at a time. §8.1 asks how close limited lookahead can get.",
+      "references": [
+        {
+          "label": "Theorem 4.1",
+          "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "Example 4.2",
+          "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "§8.1",
+          "url": "preprints/Agent-disagreement-under-review-constraints-December-15-2026/paper.pdf#page=11"
+        }
+      ],
+      "finding_and_significance": "In a two-stage example with a 60% review cap, planning for later disagreement raises the guaranteed share of each path’s maximum probability from 50% to 60%. The full-tree optimum gives a benchmark for teams that can see only a few decisions ahead."
     }
   ]
 }
