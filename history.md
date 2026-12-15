@@ -14,6 +14,8 @@ Five new research drafts cover symbolic dynamics, Boolean Fourier analysis, grap
 - [Exact Conic Feasibility from Few Linear Measurements](preprints/Exact-conic-feasibility-December-15-2026/paper.pdf) · [Family 010](CONTENTS.md#family-010) · [Source and checks](preprints/Exact-conic-feasibility-December-15-2026/)
 - [Forecasting Sparse Hits in Polynomial Lookup Tables](preprints/Forecasting-sparse-hits-December-15-2026/paper.pdf) · [Family 011](CONTENTS.md#family-011) · [Source and checks](preprints/Forecasting-sparse-hits-December-15-2026/)
 
+A separate [note on agent disagreement](notes/agent-disagreement.md) and [synthetic benchmark](experiments/agent-disagreement/) compare probability allocation under a fixed rate of optional review. The note sits outside the ranked preprint series.
+
 The [Lean notes](lean/December-15-2026/README.md) identify the lemmas checked formally. The Python programs check finite examples and identities. The full arguments await independent review. The drafts claim no solution to any unrestricted problem in the table.
 
 ## December 14, 2026

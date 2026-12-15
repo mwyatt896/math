@@ -1,0 +1,28 @@
+{
+  "factor_bound": "2",
+  "log_bound_nats": 0.6931471805599453,
+  "steps": [
+    {
+      "Z": "101/100",
+      "coverage_factor": "2",
+      "covered": {
+        "ask_data_team": "1/200",
+        "ask_ops_team": "1/200",
+        "routine": "99/100"
+      },
+      "diameter_upper": "101/100",
+      "mean": {
+        "ask_data_team": "1/200",
+        "ask_ops_team": "1/200",
+        "routine": "99/100"
+      },
+      "mean_factor": "2",
+      "normalized_max": {
+        "ask_data_team": "1/101",
+        "ask_ops_team": "1/101",
+        "routine": "99/101"
+      },
+      "pairwise_tv": "1/100"
+    }
+  ]
+}

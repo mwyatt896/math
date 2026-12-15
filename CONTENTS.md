@@ -146,3 +146,13 @@ For hits on a random polynomial of degree at most $r$, increasing the interactio
 Sections 2–3 give the source and adaptive bounds. Section 4 works through a four-row example. Sections 5–6 examine fixed orders and more general patterns.
 
 [Edition and build instructions](preprints/Forecasting-sparse-hits-December-15-2026/) · [Source](preprints/Forecasting-sparse-hits-December-15-2026/main.tex) · [Citation](preprints/Forecasting-sparse-hits-December-15-2026/CITATION.bib) · [Checks](preprints/Forecasting-sparse-hits-December-15-2026/code/check.py) · [Lean lemmas](lean/December-15-2026/Lookup.lean)
+
+## Companion notes
+
+### [How much probability survives a disagreement?](notes/agent-disagreement.md)
+
+*Multi-agent decisions · Information theory · 15 December 2026*
+
+How does the number of distinct actions affect the probability lost when a router combines several agents' proposals? The note gives a sharp bound from pairwise total variation, derives the exact factor under optional review limits and shows what changes over repeated decisions.
+
+[Benchmark and instructions](experiments/agent-disagreement/) · [Matched review rates](experiments/agent-disagreement/split-review.csv) · [Repeated decisions](experiments/agent-disagreement/results.csv)

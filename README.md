@@ -1,6 +1,6 @@
 # Mathematics
 
-[Open problems](#open-problems-and-related-work) · [Overview](https://github.com/mwyatt896/math/blob/main/overview.pdf) · [Manuscript map](https://github.com/mwyatt896/math/blob/main/CONTENTS.md) · [History](https://github.com/mwyatt896/math/blob/main/history.md) · [Lean proofs](https://github.com/mwyatt896/math/blob/main/lean/README.md)
+[Open problems](#open-problems-and-related-work) · [Overview](https://github.com/mwyatt896/math/blob/main/overview.pdf) · [Manuscript map](https://github.com/mwyatt896/math/blob/main/CONTENTS.md) · [History](https://github.com/mwyatt896/math/blob/main/history.md) · [Lean proofs](https://github.com/mwyatt896/math/blob/main/lean/README.md) · [Agent disagreement](notes/agent-disagreement.md)
 
 Some fun weekend vibe proving with AI in areas of mathematics I've become interested in over the past several years working across cryptography, distributed consensus, post-quantum and AI security, zero-knowledge proofs, wallet software, information theory, computational complexity, query intelligence, etc., etc., etc.
 
@@ -75,6 +75,10 @@ These are independent, AI-assisted drafts awaiting review. The unrestricted prob
 | **#386** | [Conjugacy for shifts of finite type][q386] | [007 · Shift equivalence][p7] | **Restricted case** | A finite arithmetic test decides whether two graphs in the studied families describe the same dynamics up to a reversible change of coding. It avoids a search through arbitrarily long chains of graph transformations. | [Theorem 1.1][t7] covers positive 2 × 2 integer matrices with positive determinant and rational eigenvalues, or negative determinant and constant row sums. [Corollary 9.2][c7] covers second eigenvalue −1. See [Brix and Bruce][bb]. |
 | **#400** | [Tutte’s four-flow conjecture][q400] | [009 · Petersen minors][p9] | **Restricted case** | Tutte’s conjecture holds for bridgeless graphs admitting a flow modulo three with at most two zero edges. This narrows the search for counterexamples to graphs where every such flow has at least three zeros. | [Theorem 1.1][t9] forces a Petersen minor if a nowhere-zero four-flow fails in this class. Compare [Pintér][pinter] on a different excluded minor. |
 | — | [Mansour’s conjecture for DNFs][qx] | [008 · Wide DNFs][p8] | **Equivalence for the weak form** | Capturing a fixed positive share of every DNF’s Fourier mass with polynomially many coefficients would imply weak Mansour. A single uniform guarantee would then cover every fixed error tolerance. | [Theorem 1.2][eq8] also shows equivalence to lowering the width threshold to $C\log d$. See [Mansour][man] and [Lecomte and Tan][lt]. |
+
+## Multi-agent decisions
+
+**How much weight should one dissenting agent keep?** Seven specialists prefer reviewer A and one prefers B. At the same 1% probability of optional review, a rule that protects each proposal from the largest proportional loss gives B four times the probability it gets under averaging. A gives up the difference. The [research note](notes/agent-disagreement.md) explains the tradeoff and the [runnable benchmark](experiments/agent-disagreement/) tests all nine splits of the panel on synthetic inputs.
 
 ## Examples and open questions
 

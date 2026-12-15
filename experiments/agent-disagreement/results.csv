@@ -1,0 +1,9 @@
+case,agents,actions,max_pair_tv,Z,K,steps,K_power_steps,normalized_review_mass,capped_review_mass
+shared_base,2,2,1/100,101/100,101/100,100,2.704814,,
+shared_base,8,2,1/100,101/100,101/100,100,2.704814,,
+shared_base,8,3,1/100,51/50,51/50,100,7.244646,,
+shared_base,8,4,1/100,103/100,103/100,100,19.218632,,
+shared_base,8,8,1/100,107/100,107/100,100,867.716326,,
+review_cap,2,3,1/100,101/100,2,1,2,2/101,1/100
+review_cap,8,9,1/100,107/100,8,1,8,8/107,1/100
+wrong_unanimity,8,2,0,1,1,100,1,,
