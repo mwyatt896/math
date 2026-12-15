@@ -1,0 +1,7 @@
+{
+  "quadratic_frontier_comparisons": 748,
+  "weighted_zero_transcript_comparisons": 240,
+  "one_read_syndrome_checks": 1470,
+  "isotropic_codimension_decisions": 420,
+  "scope": "Finite checks; not a proof of asymptotic claims."
+}

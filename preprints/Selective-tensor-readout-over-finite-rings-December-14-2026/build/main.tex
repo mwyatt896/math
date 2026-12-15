@@ -1,0 +1,336 @@
+\input{preamble}
+\newcommand{\shorttitle}{Selective tensor readout}
+\title{\vspace{-2.6em}Selective tensor readout over finite rings\\ and cancellation across different layouts}
+\author{Matt Wyatt}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cryptographic proof systems increasingly replace large computations with lookups into structured, implicitly specified tables. An important next question is whether similarly compact arithmetic descriptions permit the discovery of an unknown valid address, not only the verification of an address already supplied. This is relevant to selective retrieval, symbolic constraint solving and the efficiency limits of zero-knowledge proof systems. We study coefficient-wise nonzero detection over $\mathbb Z/2^h\mathbb Z$. For layered matrix products the first nonzero valuation layer admits a constructible binary realization of no greater width. For a fixed number of explicit tree tensor programs in different variable layouts, local module interpolation gives deterministic polynomial-bit-time identity testing and address extraction, preserving cancellation without constructing a common tree. Arbitrary explicit sums admit one-sided randomized readout. We complement these algorithms with selective-support density bounds for affine binary solution spaces, even with signed cancellation across layouts, and with bounded-degree representatives and weighted Hasse-jet capacity bounds. The results distinguish the complexity of preserving a whole solution space from that of extracting one valid witness, and supply exact tools for testing structured arithmetic representations. They also locate a barrier to a general polynomial-time search method: efficient readout is not an efficient compiler from arbitrary Boolean verifiers. The latter problem is directly connected to $\Pclass$ versus $\NPclass$ and to the hardness assumptions on which computational cryptography relies.
+\end{abstract}
+
+\begingroup
+\small
+\makeatletter
+\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{0.22em plus 0.2pt}\begingroup\bfseries\@dottedtocline{1}{0em}{1.6em}{#1}{#2}\endgroup\fi}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}
+
+\paragraph{Motivation: lookup-based cryptography and finding valid data.}
+Zero-knowledge proofs allow a party to demonstrate that a computation was performed correctly without disclosing its private inputs. In private payment systems this distinction underlies the use of proofs of valid transactions rather than public transaction details \cite{zerocash}. General-purpose proof systems have increasingly exploited the structure of computations to avoid paying for a separate low-level constraint at every elementary operation. Lasso \cite{lasso} and Jolt \cite{jolt}, in particular, use lookup arguments and decomposable tables to certify machine operations without materializing an exponentially large table. Their efficiency depends on the structure of the table and on a specified execution or witness. A lookup argument certifies a relation involving the provided values; it does not, by itself, discover an unknown witness satisfying an arbitrary verifier.
+
+A related distinction appears in private wallet discovery. An encrypted archive may contain only a few records relevant to a client. Oblivious message retrieval uses cryptographic detection and aggregation to help the client recover those records without exposing the selection \cite{omr}. The detection computation, the representation of its outputs, and the recovery of the selected records have separate costs. If a computation is decomposed into different arithmetic layouts, it may be undesirable to expand every coefficient or rebuild every summand in one common layout merely to determine whether a relevant output exists. This is especially important when signed contributions cancel: testing each contribution independently can incorrectly report a nonzero result even when the complete sum vanishes. Compactness of the representation is not enough; the readout must respect its arithmetic semantics.
+
+There are two potentially useful improvements to investigate. First, can an explicit compressed arithmetic representation support deterministic nonzero-address discovery while retaining cancellations, even if its components are organized differently? Second, if only one valid witness is needed, can a representation retain less than the full set of valid points without losing every useful answer? A successful answer to the first question could support checking alternative arithmetizations, extracting counterexamples to proposed identities, and reading structured output selectors; an answer to the second clarifies when selective compilation can be cheaper than complete enumeration. Both can inform the design of a more ambitious retrieval or proving architecture, but neither substitutes for its cryptographic security proof. In particular, recovering an address from an explicit representation does not establish completeness of a note scan, and the algorithms below need not operate on encrypted inputs.
+
+\paragraph{Mathematical formulation and the complexity boundary.}
+We model the desired readout as an arithmetic function on a binary address space. The coefficient ring is finite and admits zero divisors, allowing us to examine precisely what survives at a chosen arithmetic precision. A support-safe representation has nonzero entries only at valid addresses; a nonempty support is sufficient when a single valid witness is sought. This abstraction connects the practical distinction between reading a known entry and discovering an unknown entry to polynomial identity testing. If one could uniformly compile arbitrary Boolean satisfiability into a polynomial-size support-safe representation that remains nonzero for every satisfiable input and permits deterministic polynomial-time readout, one would obtain $\Pclass=\NPclass$ (Section~\ref{sec:conclusion}). Such an equality would also preclude standard polynomial-time one-way functions, which are fundamental to computational cryptography \cite{oneway}; it would not eliminate information-theoretic security. We study explicitly supplied tree representations rather than assume such a compiler or resolve the general complexity question.
+
+For a function $f:\bits^n\to R$, where $R=\mathbb Z/2^h\mathbb Z$, the task is to find a word $x$ with $f(x)\ne0$, or to decide correctly that all values vanish. We assume access to an explicit arithmetic representation of the function, not an oracle for its values. In applications to a Boolean constraint system we may ask that its nonzero coefficients select some valid points. The representation of all compatible points can be far larger than a representation selecting one of them.
+
+A tree program is given by a binary tree whose leaves are labeled bijectively by the variables. Each leaf supplies two vectors, one for each possible bit. Each internal vertex supplies an explicit bilinear map from the two child spaces into its output space. The root has scalar output. The maximum vector dimension is called its width. A chain, with matrix multiplication and suitable boundary vectors, is the familiar layered arithmetic branching program or matrix product. A leaf is read once in each tree; different summands may have different tree shapes or orders. We charge all local tensor tables and labels, and charge $h$ rather than treating arithmetic modulo $2^h$ as constant time.
+
+\begin{theorem}[Main algorithmic result]\label{th:main}
+Let $f=\sum_{j=1}^c f_j$ be a sum of $c$ explicitly given binary tree programs on $n$ bits of widths at most $d$, over $R$. There is a deterministic algorithm deciding whether $f$ is identically zero and otherwise returning a nonzero word in bit time
+\[
+ (n+1)^{O(c)}(d+1)^{O(2^c)}\poly(h),
+\]
+with polynomial overhead for the explicit input. In particular, a fixed $c$ suffices for polynomial time. A one-sided randomized algorithm takes polynomial time in the total input size for arbitrary $c$.
+\end{theorem}
+The deterministic algorithm does not test nonzeroness of each summand separately: that would lose cancellation. It uses a reference tree's local interpolation laws and applies the differences to the remaining trees. The randomized algorithm instead evaluates a tagged polynomial over a ring extension, using a nonzero residue-field layer for its correctness analysis.
+
+The second result describes a limitation on preserving support. Let $H$ be a binary matrix and $C=\{x:Hx=b\}$ a nonempty affine coset. For a partition $A\mid B$ of its variables, put
+\[
+ w_H(A)=\rank_{\F} H_A+\rank_{\F}H_B-\rank_{\F}H.
+\]
+If $g$ is any function supported in $C$ and $r_A(g)$ denotes its flattening's inner rank over $R$, then
+\begin{equation}\label{eq:introdensity}
+ \frac{|\supp g|}{|C|}\le r_A(g)2^{-w_H(A)}.
+\end{equation}
+We prove an asymptotic consequence for sums of incompatible layouts in Section~\ref{sec:density}. The bound allows cancellation in the final sum. It does not exclude a width-one indicator of a single point.
+
+\subsection{Relation to earlier work}
+Tensor trains, hierarchical tensor decompositions and graph-dependent tensor ranks are established subjects \cite{oseledets,hackbusch,grasedyck,yelim}. The span calculation for layered products is related to equivalence of weighted automata, including Tzeng's polynomial algorithm \cite{tzeng}, and the white-box identity tests of Raz and Shpilka \cite{razshpilka}. Gurjar, Korwar, Saxena and Thierauf \cite{gkst} give a polynomial white-box test for sums of constantly many read-once oblivious arithmetic branching programs over fields, in different variable orders; their algorithm is the closest antecedent of the recursive comparison used here. Constant-read multilinear formula identity testing has also been studied by Anderson, van Melkebeek and Volkovich \cite{amv}. Our tree programs allow explicit vector-valued shared local contractions, rather than requiring a small expanded scalar formula, and our coefficients may lie in a finite ring with zero divisors. We give the interpolation and cost arguments for this model directly. We do not claim that the field-valued special cases, or the general method of subtracting a reference representation, are new. Equivalence of field-weighted tree automata has a separate literature \cite{seidl,marusic}; those automata read input trees, whereas our inputs are words on fixed labeled leaves with different supplied contraction layouts. The work of Bhargava, Saraf and Volkovich \cite{bsv} develops general lifting techniques for identity testing; this is a further point of comparison for our local interpolation recursion. Zhang, Wang, Arenas and Van den Broeck \cite{restructure} study restructuring and multiplication of structured probabilistic circuits across different variable trees. Their task differs from exact zero testing of signed sums over $\mathbb Z/2^h\mathbb Z$; we do not claim priority for computations across different variable trees in general.
+
+The support-density estimates use the classical syndrome state-space formula of code trellises and tree realizations \cite{kashyap,kashyaptree}, and random-partition rank arguments familiar in multilinear lower bounds \cite{raz,razy}. We apply them to the \emph{fraction of support retained}, including signed sums of trees. The crossing decompositions of OpenAI's tensor geometry manuscript \cite{openai} motivate the different-layout and cancellation questions. We do not assume the other conclusions of that manuscript, nor use its asymptotic spectral prices over a finite ring; inner rank is defined and analyzed here independently.
+
+The final section concerns derivative observations of polynomials, with established connections to auxiliary-polynomial multiplicity methods of Stepanov \cite{stepanov} and to multiplicity codes \cite{ksy}. Its weighted bases are elementary linear algebra; the contribution under review is a charged synthesis algorithm in the stated representation and a simultaneous bound valid for every derivative threshold. Priority of the finite-ring, arbitrary-tree extension and of the selective-support inequalities requires further comparison with the literature.
+
+
+\section{Finite-ring linear algebra}\label{sec:ring}
+For $a\in R$ let $\nu(a)$ be its truncated 2-adic valuation: $\nu(0)=h$, and $\nu(a)=j<h$ when $a$ is divisible by $2^j$ but not $2^{j+1}$. All odd elements are units. We use the following standard elementary consequences of Smith-type elimination over this principal ideal ring.
+
+\begin{lemma}[Labeled generators]\label{lem:module}
+A submodule of $R^d$ specified by $m$ generators has a generating set of size at most $d$. Membership testing and finding expressions in the given generators take polynomial bit time in $m,d,h$. A generating subset of at most $d$ of the \emph{original} vectors can be found with the same polynomial cost convention.
+\end{lemma}
+\begin{proof}
+Apply invertible row and column operations to the generator matrix. Choose a nonzero entry of smallest valuation, move it to the leading position, and normalize its odd part to obtain $2^a$. Every entry in the remaining rectangle is divisible by $2^a$, so row operations clear its column and column operations clear its row, without division by a nonunit. Iterate in the remaining rectangle. The resulting diagonal matrix has at most $d$ nonzero entries. Transforming coordinates back yields generators of the original module. Testing membership is coordinatewise divisibility in the diagonal presentation; recording row operations recovers coefficients in the original vectors. All entries are $h$-bit residues, and there are polynomially many elementary operations.
+
+For labels, repeatedly remove a vector whose removal leaves a generating set, using the membership test. An inclusion-minimal generating subset has size at most $d$: if it had more, its images in $M/2M$ would be linearly dependent over $\F$, because the preceding elimination supplies at most $d$ generators. Such a relation yields $\sum_i\epsilon_i g_i=2\sum_i b_i g_i$ with some $\epsilon_i=1$. The coefficient $\epsilon_i-2b_i$ is a unit, so that $g_i$ was redundant, a contradiction. This procedure requires polynomially many tests and keeps actual labels.
+\end{proof}
+
+\begin{definition}[Inner rank]
+The inner rank $\operatorname{irank}_R M$ is the least $r$ for which a matrix $M$ factors through $R^r$. Over a field it is ordinary rank.
+\end{definition}
+A diagonal matrix with $t$ nonzero diagonal entries has inner rank $t$, even if its determinant vanishes in $R$. To see the lower bound, its image is a direct sum of $t$ nonzero cyclic ideals and its quotient by twice that image has binary dimension $t$. Any image of a map factoring through $R^r$ is a submodule of an $r$-generated module. Taking its preimage in $R^r$ and applying Lemma~\ref{lem:module} shows that it has at most $r$ generators. Hence $r\ge t$. The upper bound is immediate. Taking submatrices cannot increase inner rank; concatenating factorizations proves subadditivity under sums, and tensoring factorizations proves submultiplicativity under Kronecker products. These properties also hold over any coefficient field.
+
+\section{The first nonzero arithmetic layer}\label{sec:graded}
+Suppose the representation is a weighted matrix product
+\[
+ g(x)=uM_1(x_1)\cdots M_n(x_n)v\in R,
+\]
+with maximum intermediate dimension $d$. Define $m=\min_x\nu(g(x))$. If $m<h$, the binary function
+\begin{equation}\label{eq:grade}
+ f(x)=2^{-m}g(x)\pmod2
+\end{equation}
+means reduction after dividing any representative of the residue by $2^m$. It is well-defined, because every value is divisible by $2^m$, and it is nonzero precisely on the words having minimum valuation.
+
+\begin{theorem}[Constructive graded readout]\label{th:graded}
+From the explicit weighted matrix product, one can determine $m$ in polynomial bit time, decide the zero case $m=h$, and otherwise construct a binary matrix product of width at most $d$ computing \eqref{eq:grade}. A word of minimum valuation can be returned in polynomial time. The bit bound is polynomial in $n,d,h$ and the representation length, not in $2^h$.
+\end{theorem}
+\begin{proof}
+At cut $i$ let $P_i$ be the $R$-span of all prefix rows $uM_1(x_1)\cdots M_i(x_i)$, and let $S_i$ be the span of all suffix columns $M_{i+1}(x_{i+1})\cdots M_n(x_n)v$. Starting at the boundaries, compute each span from the two images of its neighboring generators and compress it by Lemma~\ref{lem:module}. The ideal $uS_0$ is generated by dot products with the computed generators. Its least valuation equals $m$, since all generators are combinations of actual words and generate every such word. If all dot products vanish, the input function is zero.
+
+For $m<h$, all pairings $ps$ with $p\in P_i$ and $s\in S_i$ lie in $2^mR$. Thus $\beta_i(p,s)=(ps/2^m)\bmod 2$ is bilinear after passing to the respective binary quotients. For a list of at most $d$ generators $s_{ij}$ of $S_i$, define
+\[
+ z_i(p)=(\beta_i(p,s_{ij}))_j.
+\]
+Its image is a binary vector space of dimension at most $d$, generated by the images of the computed generators of $P_i$. If $z_i(p)=0$, then $\beta_i(p,s)=0$ for all $s\in S_i$. Since $M_{i+1}(a)S_{i+1}\subseteq S_i$, this implies $z_{i+1}(pM_{i+1}(a))=0$. Therefore every symbol induces a well-defined linear map on these image spaces. Choose binary bases with representatives in $P_i$, calculate the matrices by applying the old transitions to the representatives, and solve for their coordinates. The initial state is $z_0(u)$, and the final readout is $\beta_n(p,v)$. It gives precisely \eqref{eq:grade}.
+
+For witness extraction, compute the suffix spans of the binary product. At a prefix admitting some nonzero suffix value, at least one of the two extensions has nonzero pairing with the corresponding suffix span. Keep that extension. At the final stage its coefficient is one. All dimensions and operations are polynomially bounded.
+\end{proof}
+This theorem is an associated-graded refinement of span-based identity testing. The large numerical magnitude of a valuation does not supply independent information about where a nonzero coefficient is; the construction works by retaining precisely the linear responses needed for the first layer.
+
+\subsection{All nonzero layers at fixed precision}
+\begin{proposition}\label{prop:supportbits}
+For fixed $h$, the support indicator of a width-$d$ matrix product over $R$ has a binary matrix-product realization of polynomial size in $n,d$. Its width can be bounded by $(C(d+1))^{O(2^h)}$ for an absolute constant $C$, and it is constructible in polynomial time for fixed $h$.
+\end{proposition}
+\begin{proof}
+Replace an entry of a transition matrix by its representative in $[0,2^h-1]$, interpreted as the number of labeled parallel edges. Include the initial and terminal boundary weights as two additional layers. For a word $x$, the integer count $c(x)$ of labeled accepting paths reduces to $g(x)$. The $j$-th bit of this count is $\binom{c(x)}{2^j}\bmod 2$, by Lucas's congruence \cite{lucas} (or by expanding $(1+t)^c$ in characteristic two).
+
+For $s=2^j$ run $s$ copies of the layered automaton in parallel on the same input word. Enforce strictly increasing full labeled paths in a fixed lexicographic order, with $s-1$ flags recording whether adjacent prefixes have become strictly ordered. A still-equal pair rejects a reversed next edge, becomes ordered when its next edge is smaller, and otherwise retains equality. Once ordered its flag remains set. At the end all flags must be set. Every unordered selection of $s$ distinct paths contributes once. Counting these transitions modulo two gives a binary program of width at most $(d+1)^s2^{s-1}$; enumeration of multiplicities is polynomial for fixed $h$. Form the Boolean OR of the $h$ bit functions by $1+\prod_{j<h}(1+\operatorname{bit}_j)$, using direct sums for addition and tensor products for pointwise multiplication. Summing $2^j$ gives the stated size bound.
+\end{proof}
+In particular, preserving every satisfying assignment at a fixed modulus is a much stronger output requirement than producing a selector. Proposition~\ref{prop:supportbits} converts the entire preserved support to a binary program. Replacing each binary leaf transition by $M_i(0)y_{i,0}+M_i(1)y_{i,1}$ then constructs its full formal tagged witness polynomial. Our selective readout theorems impose no such all-witness guarantee.
+
+\section{Deterministic cancellation across tree layouts}\label{sec:cross}
+For a node $v$ of a reference tree let $p_v(x_v)$ be its output vector, where $x_v$ is the word on its descendant leaves. We first compile a finite list of interpolation relations.
+
+\begin{lemma}[Local interpolation]\label{lem:local}
+For each node $v$ one can construct a set $L_v$ of at most $d_v$ actual assignments on its leaves, such that their output vectors generate the module of all possible outputs at that node. There is a polynomial-size list of local relations
+\begin{equation}\label{eq:interp}
+ p_v(a)=\sum_{s\in L_v}c_{v,a,s}p_v(s)
+\end{equation}
+for which any scalar function satisfying the corresponding pinned relations for all outside words is determined by its values at the root samples. The list, its coefficients, and all samples are computable in polynomial bit time.
+\end{lemma}
+\begin{proof}
+At a leaf, use its two vectors. At an internal node with children $u,w$, form the $|L_u||L_w|$ images of child sample pairs under its bilinear map. These generate the output module, because the module spans of both children contain every actual child vector. Variables in the children are disjoint, so every candidate is an actual assignment. Apply Lemma~\ref{lem:module} to retain a generating subset $L_v$ of these candidates. Record a relation \eqref{eq:interp} for each of the candidate pairs (or for each of the two leaf values). There are at most $O(n(d+1)^2)$ relations, with at most $d+1$ terms each.
+
+For any scalar function $F$ satisfying the corresponding relation $F(a,y)=\sum_s c_{v,a,s}F(s,y)$ for every outside word $y$, an induction proves that the same identities reduce an arbitrary subtree assignment to its samples. At a leaf this is in the list. At an internal node first apply the two child identities, one after the other, retaining the other variables as outside words. Then apply the parent relation to each pair of child samples. At the root every full value is thus determined by root-sample values. Empty generating sets cause no difficulty: their corresponding relations force a zero value. The reference tree itself obeys these identities because its contraction above a node is linear in that node's output. No inverse of a nonunit is used.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, leaf/.style={circle,draw=ink,inner sep=2pt}, op/.style={circle,fill=sea!18,draw=sea,inner sep=3pt}]
+\begin{scope}
+\foreach \i/\l in {0/1,1/2,2/3,3/4}{\node[leaf] (a\i) at (\i*.77,0) {$x_{\l}$};}
+\node[op] (b0) at (.385,.85) {$B$};\node[op] (b1) at (1.925,.85) {$B$};\node[op] (c) at (1.155,1.65) {$B$};
+\draw (a0)--(b0) (a1)--(b0) (a2)--(b1) (a3)--(b1) (b0)--(c) (b1)--(c);
+\node[above] at (1.155,2.02) {Reference tree};
+\end{scope}
+\begin{scope}[xshift=4.25cm]
+\foreach \i/\l in {0/1,1/3,2/2,3/4}{\node[leaf] (d\i) at (\i*.77,0) {$x_{\l}$};}
+\node[op] (e0) at (.385,.85) {$B'$};\node[op] (e1) at (1.925,.85) {$B'$};\node[op] (f) at (1.155,1.65) {$B'$};
+\draw (d0)--(e0) (d1)--(e0) (d2)--(e1) (d3)--(e1) (e0)--(f) (e1)--(f);
+\node[above] at (1.155,2.02) {Another layout};
+\end{scope}
+\draw[-{Stealth},sea,thick] (2.55,1.22)--node[above]{pin and compare}(4.15,1.22);
+\end{tikzpicture}
+\caption{Local relations for the reference layout act on the other summands by pinning subsets of variables. The other layout need not be converted to the reference tree.}
+\end{figure}
+
+\begin{proof}[Proof of the deterministic part of Theorem~\ref{th:main}]
+Induct on $c$. For a single tree, the root sample vectors generate its scalar image, hence either a nonzero sample exists or all values are zero. For $c>1$, choose $f_1$ as reference. If it is zero, remove it. Otherwise evaluate $f=\sum_j f_j$ at its root samples; if any is nonzero, return that word. Write $g=\sum_{j=2}^c f_j$. For each local relation from Lemma~\ref{lem:local}, test the residual
+\begin{equation}\label{eq:residual}
+ \mathcal L(g)(y)=g(a,y)-\sum_{s\in L_v}c_{v,a,s}g(s,y).
+\end{equation}
+The reference contribution vanishes under $\mathcal L$. For each other tree, the pinned evaluations in \eqref{eq:residual} keep its own layout: replace each fixed variable's two vectors by the specified one, identical for both choices. Combine at most $d+1$ copies by direct sums of vector spaces, block-diagonal bilinear maps, and a weighted scalar sum at the root. Thus each residual is represented by $c-1$ trees of width at most $(d+1)d$ (unused variables can remain as constant leaves). Apply the induction hypothesis. If a nonzero residual is found, the same linear combination of full values of $f$ is nonzero. Evaluate its at most $d+1$ specified full words; one must have nonzero value. If all residuals vanish, $f$ obeys the reference local interpolation laws. Its zero values on root samples now imply it is identically zero.
+
+The recursion has at most $O(n(d+1)^2)$ children per node, and after $j$ eliminations the width is bounded by $(C(d+1))^{2^j}$ for an absolute constant $C$. Polynomial operations on the tensor tables and $h$-bit residues therefore give $(n+1)^{O(c)}(d+1)^{O(2^c)}\poly(h)$, as claimed. All pinning and coefficient calculations are charged. For the minimum nonzero valuation, additionally test the sum modulo $2^j$ and binary-search the monotone predicate of zero identity; the first nonzero modulus yields a word attaining the minimum. This adds $O(\log(h+1))$ calls.
+\end{proof}
+The exponent depends on $c$, not merely the width. When multiple summands share a labeled tree one may combine them by direct sum; the parameter is the number of distinct layouts after such grouping. The theorem is not a polynomial-time bound for an arbitrary number of layouts growing with the input.
+
+\section{Randomized readout without a layout bound}\label{sec:random}
+Form the formal polynomial
+\begin{equation}\label{eq:tag}
+ F(z)=\sum_{x\in\bits^n} f(x)\prod_{i:x_i=1}z_i.
+\end{equation}
+Its evaluation is obtained by replacing a leaf vector by $p_i(0)+z_i p_i(1)$ and contracting each supplied tree. This uses the distributivity of bilinear maps and the fact that each variable occurs once in each tree.
+
+\begin{theorem}\label{th:random}
+For an arbitrary explicitly supplied collection of tree programs over $R$, nonzero-word extraction has randomized polynomial bit complexity in the description size and $h$, with one-sided failure probability at most $2^{-s}$ after $s$ independent trials. In the zero case no trial returns a word.
+\end{theorem}
+\begin{proof}
+If $F$ is not the zero polynomial, let $m$ be the least valuation of its coefficients. The divided polynomial $F/2^m\bmod 2$ is nonzero and has degree at most $n$. Take $q=2^\ell>2n$ with $\ell=O(\log(n+1))$. Find a monic irreducible polynomial $P$ of degree $\ell$ over $\F$ and lift its coefficients to $R$. For this small degree even enumeration and deterministic irreducibility testing take polynomial time in $n$. Work in $R'=R[t]/(\widetilde P(t))$. This ring is free over $R$ of rank $\ell$ and reduces modulo two to $\mathbb F_q$.
+
+Evaluate $F$ on independent uniform field elements, lifted via their binary coordinate representatives into $R'$. By the Schwartz--Zippel inequality \cite{schwartz,zippel}, the reduction of $F/2^m$ is nonzero at these arguments with probability $>1/2$. Then the undivided evaluation is nonzero in $R'$ because multiplication by $2^m$ of an element nonzero modulo two is not zero for $m<h$. The algorithm need not determine $m$. If $F=0$ every trial is zero. On a nonzero evaluation, split $F=F_0+z_i F_1$ at the first unresolved variable. If the evaluation of $F_0$ is nonzero choose the zero branch; otherwise the evaluation of $F_1$ must be nonzero, so choose the one branch. Each branch is obtained by pinning the corresponding leaves to the coefficient vectors. After $n$ steps the remaining nonzero value is an actual coefficient. All ring operations and the additional $O(n)$ contractions are polynomial in the input length. Repetition gives the bound.
+\end{proof}
+This proves the randomized part of Theorem~\ref{th:main}. The residue-field argument is essential; a field zero-count estimate cannot simply be applied to a ring with zero divisors.
+
+\begin{corollary}[Shared arithmetic circuits]\label{cor:shared}
+The randomized theorem also holds when the input is a division-free arithmetic circuit over $R$ whose formal output is the semantically multilinear tag polynomial \eqref{eq:tag}. No explicit collection of trees is then required.
+\end{corollary}
+\begin{proof}
+The same random evaluation works. To recover a residual coefficient after some bits have been chosen, substitute zero for the chosen zero bits and the same fresh indeterminate $t$ for every chosen one bit, leaving other variables at their sampled values. If $k$ one bits were chosen, the coefficient of $t^k$ is precisely the evaluated residual. Its degree in $t$ is at most $k$ by multilinearity of the \emph{output}, regardless of the intermediate circuit degrees. Use $k+1$ interpolation points with distinct residues in $\mathbb F_q$. Every pairwise difference is a unit of $R'$ (invert modulo two and lift by Newton iteration), so Lagrange interpolation is valid. Test the two children and retain a nonzero one. This uses $O(n^2)$ circuit evaluations and polynomially many ring operations.
+\end{proof}
+The circuit in Corollary~\ref{cor:shared} must compute the polynomial with the values of $f$ as its \emph{coefficients}. A small Boolean verifier computing $f(x)$ on inputs $x$ is not such a circuit. Confusing these two presentations would hide the computational problem at issue.
+
+\subsection{Checking support safety}
+For a CNF $\Phi$, the violation set of a nontautological clause is a subcube obtained by pinning its literals to false. The support of a supplied sum of a fixed number of trees is contained in the satisfying set precisely if each restriction to a clause-violation subcube is identically zero. Theorem~\ref{th:main} checks this in polynomial time (an empty clause requires testing the unrestricted function; a tautology has empty violation set). In particular the algorithm can return a concrete counterexample to support safety. It cannot certify completeness of a zero selector on an arbitrary formula without another argument. For witness search, one can directly verify any returned word.
+
+\section{A support-density bound for signed layouts}\label{sec:density}
+\begin{theorem}[Affine coset cut bound]\label{th:density}
+Let $C=\{x\in\F^n:Hx=b\}$ be nonempty. Suppose $g$ is a function valued in a field or in $R$, with $\supp g\subseteq C$. Then \eqref{eq:introdensity} holds, where inner rank is used in the ring case. For the full indicator of $C$ its rank across $A\mid B$ is exactly $2^{w_H(A)}$.
+\end{theorem}
+\begin{proof}
+Partition rows by $u=H_Ax_A$ and columns by $v=H_Bx_B$. A permitted block has $v=b+u$, and contains at most $2^{|A|-\rank H_A}2^{|B|-\rank H_B}$ entries. Distinct occupied blocks have disjoint row and column sets. Taking one nonzero entry from each gives a diagonal submatrix with a nonzero diagonal. By the inner-rank property in Section~\ref{sec:ring}, the number of such blocks is at most $r_A(g)$. Divide the resulting support bound by $|C|=2^{n-\rank H}$. For the full indicator every viable block is all ones of rank one, and there are exactly $2^{w_H(A)}$ viable blocks. This is the usual affine syndrome state-space count.
+\end{proof}
+
+\begin{lemma}[Balanced-cut code family]\label{lem:randomcode}
+For all sufficiently large even $n=2m$ there is an $m\times n$ binary matrix $H$ of rank $m$ with the following two properties:
+\begin{enumerate}
+\item Every $A$ with $n/3\le|A|\le2n/3$ satisfies $w_H(A)\ge n/6-2$.
+\item At least $7/8$ of all $m$-subsets $A$ have both $\rank H_A$ and $\rank H_{A^c}$ at least $m-4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a uniform $a\times b$ binary matrix, the probability of rank at most $j\le\min(a,b)$ is at most $4\cdot2^{-(a-j)(b-j)}$. Indeed its columns must lie in some $j$-dimensional subspace, and the Gaussian binomial product bounds the number of these subspaces by $4\cdot2^{j(a-j)}$. A fixed such subspace contains every column with probability $2^{-(a-j)b}$. The constant four follows, for example, from the convergence of $\prod_{i\ge1}(1-2^{-i})^{-1}<4$.
+
+Take $H$ uniform. With $t_0=\lceil n/12\rceil$, a union bound over all subsets shows that with probability tending to one all balanced-range submatrices have rank at least $\min(m,|A|)-t_0$: the probability of a larger deficit is at most $4\cdot2^{-t_0^2}$ for each. Apply the same estimate to complements; subtracting $m$ gives the first inequality. For a fixed half-set the probability that either deficit exceeds four is at most $8\cdot2^{-16}$, a conservative bound. Thus the expected bad fraction is at most this number. Markov's inequality makes the probability of a bad fraction above $1/8$ at most $64\cdot2^{-16}$. Finally full row rank holds with probability at least $1-2^{-m}$ by a union bound over nonzero row combinations. These events have a common realization for sufficiently large $n$.
+\end{proof}
+A tree with $n$ labeled variable leaves has some edge cutting the leaves into parts of sizes between $n/3$ and $2n/3$. Choose such an edge by descending through an oversized child. Its width bounds the corresponding flattening rank. For the code of Lemma~\ref{lem:randomcode}, Theorem~\ref{th:density} therefore gives a support fraction at most $d\,2^{-n/6+2}$ for a single support-safe width-$d$ tree. We next allow individual summands to be unsafe.
+
+\begin{theorem}[Cancellation across different partitions]\label{th:signed}
+For $H$ as in Lemma~\ref{lem:randomcode}, let $g=\sum_{j=1}^c g_j$ with $\supp g\subseteq C$; the individual summands may have nonzero entries outside $C$. Suppose each $g_j$ has a binary tree program of width at most $d_j$ with arbitrary variable layout. Put $t=\lfloor\sqrt n/(64c)\rfloor$. If $t\ge1$, then
+\begin{equation}\label{eq:signed}
+ \frac{|\supp g|}{|C|}\le 2^{8-t}\sum_{j=1}^c d_j.
+\end{equation}
+The conclusion holds over any field and over $R$. In particular for fixed $c$ and polynomial widths, at most a $\poly(n)2^{-\Omega(\sqrt n)}$ fraction of the code is retained.
+\end{theorem}
+\begin{proof}
+For each tree choose one balanced edge partition $S_j\mid S_j^c$, with $s_j=|S_j|$. Cutting that edge expresses the function as a sum of at most $d_j$ products of functions on the two sides. Choose a uniform half-set $A$ of size $m=n/2$, and write $X_j=|A\cap S_j|$ and $\Delta_j=2X_j-s_j$.
+
+For a product of two functions separated by $S_j$, its flattening across $A\mid A^c$ is, up to permutation of rows and columns, a Kronecker product of two matrices. The product of their smaller dimensions is
+\[
+ 2^{\min(X_j,s_j-X_j)+\min(m-X_j,m-s_j+X_j)}
+ =2^{m-|\Delta_j|}.
+\]
+Submultiplicativity and subadditivity of inner rank imply, for every half-set,
+\begin{equation}\label{eq:commoncut}
+ r_A(g)\le\sum_j d_j 2^{m-|\Delta_j|}.
+\end{equation}
+We have used no support restriction on the summands.
+
+The hypergeometric probability of a particular value of $X_j$ is
+\[
+ \frac{\binom{s_j}{X_j}\binom{n-s_j}{m-X_j}}{\binom nm}.
+\]
+Using the central binomial bounds $\max_k\binom sk\le 2^s\sqrt{2/(s+1)}$ and $\binom n{n/2}\ge2^n/\sqrt{2n}$ for even $n\ge2$, this is at most $6/\sqrt n$ when $s_j\in[n/3,2n/3]$. Consequently $\Pr(|\Delta_j|<t)\le6(t+1)/\sqrt n$. The probability that some $j$ has $|\Delta_j|<t$ is at most $12ct/\sqrt n\le12/64$. At most $1/8$ of the half-sets fail the second property of Lemma~\ref{lem:randomcode}. Hence some half-set has all $|\Delta_j|\ge t$ and $w_H(A)\ge m-8$. Apply \eqref{eq:commoncut} and Theorem~\ref{th:density} on that cut. This proves \eqref{eq:signed}.
+\end{proof}
+The code family is existential by the elementary random-matrix argument, with polynomial-size matrix descriptions. Gaussian elimination finds a point in each consistent affine coset. The lower bound is on \emph{support density in a specified representation model}, not on the complexity of that search. It neither requires explicit construction of an all-cut code family nor establishes a lower bound for arbitrary arithmetic circuits.
+
+\subsection{Symmetry and selected orientations}
+The translations by $\ker H$ act transitively on $C$. A nonzero selector whose support is invariant under all these translations must retain all of $C$. Thus Theorem~\ref{th:signed} prohibits polynomial total width for a fixed number of such layouts on the family above. More quantitatively, suppose a label of $s$ bits indexes support-safe selectors, each represented by at most $c$ trees of total width at most $D$, and the family of supports is closed under these translations. If at least one support is nonempty, their union is $C$. Inequality \eqref{eq:signed} yields
+\[
+ 2^sD\,2^{8-t}\ge1,\qquad s\ge t-8-\log_2 D.
+\]
+For one layout the balanced-cut bound gives $s\ge n/6-2-\log_2 D$. These inequalities count labels, not the computational cost of choosing a label. They also do not prohibit covariance when an explicit chosen orientation is carried along with the data.
+
+There is an elementary constructive bypass for affine systems. Set the nonpivot coordinates of a fixed column basis of $H$ to zero and solve the remaining equations. If consistent, the delta function of that one point is a width-one tree (each leaf tests one bit). No full-support tensor need be constructed. The distinction between an invariant full representation and a selected representative is the purpose of the density bound. It does not follow that a general verifier admits a similarly cheap choice.
+
+\section{Representatives for future queries}\label{sec:representatives}
+Suppose $g:\bits^n\to\F$ is represented by a fixed number of trees and let $S=\supp g$. For an integer $k\ge0$ put
+\[
+ D_k=\sum_{i=0}^{\min(k,n)}\binom ni,
+ \qquad v_k(x)=(x^\alpha)_{|\alpha|\le k},
+\]
+with squarefree monomials.
+\begin{theorem}[Bounded-degree representatives]\label{th:reps}
+A set $L\subseteq S$ of at most $D_k$ points can be constructed in time polynomial in the explicit tree descriptions and $D_k$ (for fixed number of layouts), such that for every Boolean polynomial $p$ of degree at most $k$,
+\[
+ (\exists x\in S:p(x)=1)\quad\Longleftrightarrow\quad(\exists x\in L:p(x)=1).
+\]
+The construction needs at most $D_k(D_k+1)/2$ nonzero tests of the type in Theorem~\ref{th:main}.
+\end{theorem}
+\begin{proof}
+Maintain the span $V$ of $v_k(x)$ for the chosen points, initially zero. A basis of $V^\perp$ gives coefficient vectors of degree-at-most-$k$ test polynomials. For each test $p$, determine whether $gp$ is nonzero. Multiplying a tree by a squarefree monomial means making its specified zero-bit leaf values zero. Sum at most $D_k$ such copies in each of the old layouts; this increases width by at most a factor $D_k$, not the number of distinct layouts. If a query returns $x$, it is in $S$ and $v_k(x)$ is outside $V$. Adjoin it and start again. If every basis query vanishes, all $v_k(x)$ for $x\in S$ are orthogonal to $V^\perp$ and hence lie in $V$. The codimension decreases after each successful round, giving the triangular number of tests. At termination, a polynomial vanishing on the selected points vanishes on the entire support. This is exactly the asserted equivalence.
+\end{proof}
+This type of basis selection is related to representative-set methods in parameterized algorithms \cite{bodlaender}. The future query class must be charged. A conjunction of $t$ width-$w$ Boolean clauses has degree at most $tw$, so fixed $t,w$ are covered. In contrast, conjunctions of $n$ unit pins can select any individual point. A representative set preserving all such queries must contain all of $S$. A bound on each successive query does not imply a bound on their accumulated conjunction.
+
+\section{Weighted derivative observations}\label{sec:jets}
+A related construction replaces ordinary evaluations by Hasse derivatives. It is convenient to state it separately, because the size of a numerical derivative order need not bound its bit length. Work over $\F$ and let the output of a supplied bilinear tree on disjoint variable sets be a polynomial vector $P=(P_1,\ldots,P_R)$. At a leaf, each univariate polynomial is a sparse sum of powers with exponents written in binary. The root dimension $R$ is the number of candidate polynomials. For a Boolean point $a$ and multi-index $\alpha$, let
+\[
+ J(a,\alpha)=[u^\alpha]P(a+u),\qquad c(\alpha)=|\alpha|.
+\]
+All nonzero such observations form a finite, though potentially huge, weighted family. For a subset $S$ of the Boolean cube, define
+\[
+ G_t=\Span\{J(a,\alpha):c(\alpha)<t\},\quad
+ B_t=\Span\{J(a,\alpha):c(\alpha)<t,\ a\notin S\}.
+\]
+The defect $\Gamma_t=\dim G_t-\dim B_t$ is positive exactly when a linear combination of the $P_i$ has multiplicity at least $t$ at all rejected points and strictly less at some point. This is the strict-inclusion criterion $G_t^\perp\subsetneq B_t^\perp$.
+
+\begin{lemma}[Weighted contraction]\label{lem:jets}
+A basis of actual labeled observations spanning every cost cutoff simultaneously can be computed in polynomial bit time in the supplied tree and binary exponent descriptions. The same holds with points restricted to any specified subcube.
+\end{lemma}
+\begin{proof}
+For any finite weighted vector collection, greedy basis insertion in nondecreasing cost order retains a set that spans each sublevel. For a bilinear image of two independent collections with additive cost, replacing each collection by its weighted basis preserves every sublevel span: expand any vector of cost $c$ into retained vectors of cost at most $c$, then use bilinearity. The retained pair images are genuine observations. At a tree node the derivative factorization
+\[
+ [u^\alpha]B(P_L(a_L+u_L),P_R(a_R+u_R))
+ =B(J_L(a_L,\alpha_L),J_R(a_R,\alpha_R))
+\]
+uses disjoint variables. Thus a node forms at most the product of its child dimensions in candidate pairs and greedily retains at most its own dimension.
+
+At a leaf and $a=0$, each monomial contributes only at its own exponent. At $a=1$, the coefficient of $u^b$ in $(1+u)^e$ equals one exactly when every set bit of $b$ is a set bit of $e$, by Lucas's congruence. Use a vector indexed by the distinct input exponents. Process their binary positions; skipping a position leaves the current vector unchanged, taking it masks out exponents not containing that bit and adds its place value to the cost. Compress by the weighted basis rule after each position. Linear mapping into the leaf output coordinates and union over allowed Boolean values finish the leaf calculation. The number of positions depends on the exponent encoding length, not magnitude. All labels and weights have polynomial bit length. Bilinear gluing up the tree proves the claim. Shared variables would invalidate independent pair formation unless their consistency were separately enforced; that case is excluded here.
+\end{proof}
+For a CNF rejected set, take the union of the clause-violation subcubes. Lemma~\ref{lem:jets} computes each span and hence $B_t$, as well as $G_t$, with charged polynomial bit complexity in the combined tree and CNF descriptions. If $\Gamma_t>0$, a retained genuine observation outside $B_t$ gives a point in $S$; solve for a separating coefficient vector in $B_t^\perp$ to construct the auxiliary polynomial. This is an exact multiplicity comparison for a supplied library, not a theorem guaranteeing a useful library exists.
+
+\begin{theorem}[All-threshold capacity]\label{th:threshold}
+For any fixed polynomial library of dimension $R$, there exists a set $L$ of at most $R$ Boolean points, independent of $S$ and of $t$, such that
+\[
+ \Gamma_t(S)>0\ \Longrightarrow\ L\cap S\ne\varnothing.
+\]
+If the library has the presentation of Lemma~\ref{lem:jets}, the list is constructible in polynomial bit time. A fixed collection of libraries of sizes $R_1,\ldots,R_j$ capable of separating every singleton support on $n$ bits must satisfy $\sum_iR_i\ge2^n$.
+\end{theorem}
+\begin{proof}
+Choose one global greedy minimum-cost basis of the observation vectors and take their point labels. Its vectors of cost below $t$ span $G_t$. If every such label were outside $S$, all these vectors would be in $B_t$, forcing $G_t=B_t$. Therefore a positive defect requires a label in $S$. A singleton separable at any threshold must occur in the list of its library. Taking the union over the fixed libraries proves the capacity bound. Lemma~\ref{lem:jets} gives the algorithmic assertion.
+\end{proof}
+This theorem is an accounting limitation on multiplying or otherwise lifting a predetermined auxiliary space. It does not rule out an input-adaptive library, and meeting the list need not imply a positive defect. For pure search, the global list can simply be tested against a given verifier. Neither threshold selection nor computing the rejected span is necessary to obtain a witness if some threshold separates.
+
+\section{Scope and reproducibility}
+The exact deterministic readout results assume that the explicit trees are already supplied. A general Boolean verifier can be encoded as a small \emph{network} of local tensors, but such a network need not admit a small tree program, and writing a symbolic contraction is not computing its output. A compiler producing support-safe selectors that are nonzero whenever the original CNF is satisfiable, into the deterministic class of Theorem~\ref{th:main}, would give a polynomial-time SAT algorithm; conversely, a polynomial-time SAT algorithm can output a delta selector. This is a statement of the boundary of our results, not a complexity-class separation. The randomized analog would imply $\mathsf{RP}=\NPclass$, not automatically $\Pclass=\NPclass$.
+
+The review bundle includes the original reference implementations for the graded readout, cross-layout tests, support-density calculations, future-query representatives, and weighted jet contraction, together with the recorded finite test outputs. Each is an exact-arithmetic implementation for its stated input model; test instances include deliberately constructed cancellation, width and high-multiplicity examples. Those controls are not evaluations of a compiler from arbitrary hard SAT. They supplement rather than replace the proofs. No Lean formalization is claimed. This manuscript consolidates the earlier CIG V0.11--V0.12 and V0.17--V0.19 notes, was developed with AI assistance, and awaits independent review of both proofs and priority.
+
+\section{Conclusion and open directions}\label{sec:conclusion}
+\paragraph{Significance for algebraic complexity.} The results address the question of whether nonzero-coefficient extraction requires either a common variable layout or the recovery of an entire arithmetic tensor. Theorems~\ref{th:main} and~\ref{th:graded} give two complementary negative answers in their respective models. Local interpolation eliminates a reference tree while retaining exact cancellation in the remaining layouts. The associated-graded construction exposes the first nonzero layer of a finite-ring matrix product without increasing its width. Both results charge the precision of the coefficient ring and produce an actual coefficient address. They extend the scope of span-based arithmetic readout beyond a single field-valued chain; comparison with the different-order branching-program test of \cite{gkst} and earlier identity-testing results over finite commutative rings \cite{arvindrings} is essential in assessing their contribution.
+
+This is relevant to the broader derandomization problem for polynomial identity testing, whose connection with circuit lower bounds was established by Kabanets and Impagliazzo \cite{kabanets}. Our deterministic result is white-box and assumes a fixed number of explicit trees. It is not a solution of general identity testing. Its utility is to identify an explicit class of hierarchical arithmetic representations in which identity verification and counterexample extraction remain efficient even across incompatible decompositions. The same procedures could be used to verify exact identities between alternative tensor factorizations or to check support safety in algebraic representations of constrained computations. Such applications require the supplied representations and the hypotheses stated in the algorithmic results.
+
+\paragraph{Significance for representation lower bounds.} Theorem~\ref{th:signed} concerns how much of a solution set can be retained by a restricted arithmetic representation. Its affine examples are particularly useful because their underlying decision and search problems are tractable by Gaussian elimination. Large representation requirements arise from demanding that many points be preserved, not from the difficulty of finding one point. The all-threshold capacity theorem (Theorem~\ref{th:threshold}) similarly shows that higher multiplicity does not increase the number of distinct singleton supports detectable by a fixed observation library beyond its dimension. Together with Theorem~\ref{th:reps}, these bounds distinguish the goals of exact reconstruction, support preservation, and preserving the responses to a prescribed class of later queries.
+
+\paragraph{Implications for cryptographic computation.} An immediate testable application is the comparison of two supplied arithmetic implementations of a lookup or a constraint predicate: if their difference has the representation in Theorem~\ref{th:main}, a nonzero coefficient provides a concrete address at which they disagree. The first-layer algorithm is also relevant where the arithmetic representation naturally uses powers-of-two precision. For proof-system or private-retrieval use, the next step is to identify actual subcomputations that can be compiled into these explicit layouts with a charged budget and then measure representation construction, evaluation and witness recovery separately. The comparison with Lasso and Jolt \cite{lasso,jolt} is about exploiting structure, not about supplying a new lookup argument, proving security, or finding arbitrary secret keys. A selector for a scan that needs \emph{all} notes must additionally preserve the required set, whereas a one-witness selector serves an existential query. The support-density bounds quantify why these goals should not be substituted for one another.
+
+\subsection{Questions for further investigation}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Deterministic testing with many layouts.} Can the dependence on $c$ in Theorem~\ref{th:main} be improved to a fixed-parameter bound $F(c)\poly(N,h)$, with an exponent independent of $c$ and $N$ the explicit input length? A stronger goal is deterministic polynomial-time readout for an arbitrary explicitly supplied collection of trees. Which compatibility conditions on layouts permit reuse of interpolation relations rather than repeated residual expansion? It is also natural to investigate explicit hitting sets in extension rings and extensions of the valuation-layer theorem to broader coefficient rings. These are structured instances of the larger identity-testing problem, not consequences of the present proof.
+\item \textbf{Quantitative limits of selective compression.} Can the support-density bound be strengthened when the number of signed layouts grows with the input size, or under additional structural assumptions on the summands? Can an explicit code family replace the existential random-matrix construction with comparable parameters? Another question is to characterize the least number of retained points needed to preserve a specified family of future responses, extending bounded-degree representatives without requiring preservation of arbitrary conjunctions, which can isolate every point.
+\item \textbf{Discovery of useful representations.} Weighted derivative synthesis computes all cutoff spans once the auxiliary tree is given. The capacity result shows why a fixed small family of libraries cannot separate all singleton supports. Can an input-dependent auxiliary library be constructed at controlled cost for meaningful classes of constraints, for instance those with bounded structural interfaces or explicit algebraic symmetry? A related target is to identify classes of local tensor networks that admit support-safe selectors without representing the full coefficient tensor. These questions may be useful in symbolic computation and constraint-system compilation. A universal deterministic polynomial-time construction of such selectors for arbitrary Boolean formulas would imply $\Pclass=\NPclass$; we make no such claim.
+\end{enumerate}
+
+These directions identify different ways to improve readout or representation discovery, and do not presume novelty of every proposed question. In conclusion, the combination of finite-ring algorithms and selective-support lower bounds shows why discovering a nonzero arithmetic coefficient can be a distinct and more economical mathematical objective than preserving or reconstructing all coefficients.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

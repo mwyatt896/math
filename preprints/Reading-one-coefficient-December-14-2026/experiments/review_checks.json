@@ -1,0 +1,33 @@
+{
+  "complete_graph_coefficient_comparisons": 54528,
+  "signed_edit_coefficient_comparisons": 2336,
+  "sparse_width_controls": [
+    {
+      "r": 1,
+      "columns": 4,
+      "lex_width": 0,
+      "links_first_cut_width": 0
+    },
+    {
+      "r": 2,
+      "columns": 68,
+      "lex_width": 3,
+      "links_first_cut_width": 4
+    },
+    {
+      "r": 3,
+      "columns": 252,
+      "lex_width": 6,
+      "links_first_cut_width": 20
+    },
+    {
+      "r": 4,
+      "columns": 616,
+      "lex_width": 8,
+      "links_first_cut_width": 54
+    }
+  ],
+  "independent_exact_cover_matching_comparisons": 270,
+  "positive_matching_instances": 187,
+  "scope": "Finite checks of selected identities and explicit orders; no exhaustive order optimization or asymptotic proof."
+}

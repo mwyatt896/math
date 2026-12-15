@@ -1,0 +1,135 @@
+\begin{thebibliography}{10}
+
+\bibitem{aleostate}
+{Aleo}.
+\newblock Public \& private state.
+\newblock Developer documentation, accessed December 14, 2026, 2026.
+\newblock
+  \href{https://docs.aleo.org/learn/core-concepts/public-and-private-state/index.html}{Documentation}.
+
+\bibitem{aztecnote}
+{Aztec}.
+\newblock Note discovery.
+\newblock Developer documentation, accessed December 14, 2026, 2026.
+\newblock
+  \href{https://docs.aztec.network/developers/docs/foundational-topics/advanced/storage/note_discovery}{Documentation}.
+
+\bibitem{zerocash}
+Eli Ben-Sasson, Alessandro Chiesa, Christina Garman, Matthew Green, Ian Miers,
+  Eran Tromer, and Madars Virza.
+\newblock Zerocash: Decentralized anonymous payments from {Bitcoin}.
+\newblock In {\em IEEE Symposium on Security and Privacy}, pages 459--474,
+  2014.
+\newblock \url{https://doi.org/10.1109/SP.2014.36}.
+
+\bibitem{bmt}
+Elwyn~R. Berlekamp, Robert~J. McEliece, and Henk C.~A. van Tilborg.
+\newblock On the inherent intractability of certain coding problems.
+\newblock {\em IEEE Transactions on Information Theory}, 24(3):384--386, 1978.
+\newblock \url{https://doi.org/10.1109/TIT.1978.1055873}.
+
+\bibitem{brucknaor}
+Jehoshua Bruck and Moni Naor.
+\newblock The hardness of decoding linear codes with preprocessing.
+\newblock {\em IEEE Transactions on Information Theory}, 36(2):381--385, 1990.
+\newblock \url{https://doi.org/10.1109/18.52484}.
+
+\bibitem{pir}
+Benny Chor, Oded Goldreich, Eyal Kushilevitz, and Madhu Sudan.
+\newblock Private information retrieval.
+\newblock {\em Journal of the ACM}, 45(6):965--981, 1998.
+\newblock \url{https://doi.org/10.1145/293347.293350}.
+
+\bibitem{zcashscan}
+Deirdre Connolly.
+\newblock Oblivious message retrieval.
+\newblock Zcash Foundation, March 1, 2023, 2023.
+\newblock \url{https://zfnd.org/oblivious-message-retrieval/}.
+
+\bibitem{darwichemarquis}
+Adnan Darwiche and Pierre Marquis.
+\newblock A knowledge compilation map.
+\newblock {\em Journal of Artificial Intelligence Research}, 17:229--264, 2002.
+\newblock \url{https://doi.org/10.1613/jair.989}.
+
+\bibitem{forney}
+Jr. Forney, G.~David.
+\newblock Trellis representations of binary linear block codes.
+\newblock MIT 6.451 Principles of Digital Communication II, Chapter 10, 2005.
+\newblock
+  \url{https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/resources/chap10/}.
+
+\bibitem{hopcroftkarp}
+John~E. Hopcroft and Richard~M. Karp.
+\newblock An $n^{5/2}$ algorithm for maximum matchings in bipartite graphs.
+\newblock {\em SIAM Journal on Computing}, 2(4):225--231, 1973.
+\newblock \url{https://doi.org/10.1137/0202019}.
+
+\bibitem{karp}
+Richard~M. Karp.
+\newblock Reducibility among combinatorial problems.
+\newblock In Raymond~E. Miller and James~W. Thatcher, editors, {\em Complexity
+  of Computer Computations}, pages 85--103. Plenum Press, 1972.
+\newblock \url{https://doi.org/10.1007/978-1-4684-2001-2_9}.
+
+\bibitem{kashyaptree}
+Navin Kashyap.
+\newblock On minimal tree realizations of linear codes.
+\newblock arXiv:0711.1383, 2007.
+\newblock \url{https://arxiv.org/abs/0711.1383}.
+
+\bibitem{kashyap}
+Navin Kashyap.
+\newblock Matroid pathwidth and code trellis complexity.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 22(1), 2008.
+\newblock \url{https://doi.org/10.1137/070691152}.
+
+\bibitem{omr}
+Zeyu Liu and Eran Tromer.
+\newblock Oblivious message retrieval.
+\newblock In {\em Advances in Cryptology---CRYPTO 2022}, volume 13507 of {\em
+  LNCS}, pages 753--783, 2022.
+\newblock \url{https://doi.org/10.1007/978-3-031-15802-5_26}.
+
+\bibitem{incrementalpir}
+Yiping Ma, Ke~Zhong, Tal Rabin, and Sebastian Angel.
+\newblock Incremental offline/online {PIR}.
+\newblock In {\em 31st USENIX Security Symposium}, pages 1741--1758, 2022.
+\newblock
+  \href{https://www.usenix.org/conference/usenixsecurity22/presentation/ma}{Paper
+  and artifact}.
+
+\bibitem{macwilliams}
+F.~Jessie MacWilliams and Neil J.~A. Sloane.
+\newblock {\em The Theory of Error-Correcting Codes}.
+\newblock North-Holland, 1977.
+
+\bibitem{milch}
+Brian Milch, Luke~S. Zettlemoyer, Kristian Kersting, Michael Haimes, and
+  Leslie~Pack Kaelbling.
+\newblock Lifted probabilistic inference with counting formulas.
+\newblock In {\em Proceedings of the Twenty-Third AAAI Conference on Artificial
+  Intelligence}, 2008.
+\newblock \url{https://ocs.aaai.org/Library/AAAI/2008/aaai08-168.php}.
+
+\bibitem{openai}
+{OpenAI}.
+\newblock Euclidean geometry in the asymptotic spectrum of tensors.
+\newblock OpenAI Math Release preprint, November 24 edition, 2026.
+\newblock
+  \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Manuscript
+  and source}.
+
+\bibitem{oseledets}
+Ivan~V. Oseledets.
+\newblock Tensor-train decomposition.
+\newblock {\em SIAM Journal on Scientific Computing}, 33(5):2295--2317, 2011.
+\newblock \url{https://doi.org/10.1137/090752286}.
+
+\bibitem{yelim}
+Ke~Ye and Lek-Heng Lim.
+\newblock Tensor network ranks.
+\newblock arXiv:1801.02662, 2018.
+\newblock \url{https://arxiv.org/abs/1801.02662}.
+
+\end{thebibliography}

@@ -1,0 +1,16 @@
+{
+  "random_checks": 80,
+  "zero_cases": 24,
+  "false_negative_runs": 0,
+  "soundness_controls": 3,
+  "many_layouts_control": {
+    "n": 40,
+    "h": 100,
+    "trees": 17,
+    "valuation": 79,
+    "extension_degree": 7,
+    "attempts": 1,
+    "seconds": 2.9899374890001127
+  },
+  "total_seconds": 3.835225640000317
+}

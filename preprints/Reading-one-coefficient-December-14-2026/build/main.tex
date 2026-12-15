@@ -1,0 +1,300 @@
+\input{preamble}
+\newcommand{\shorttitle}{Reading one coefficient}
+\title{\vspace{-2.6em}Reading one coefficient:\\ representation width and selective access}
+\author{Matt Wyatt}
+\begin{document}
+\maketitle
+\begin{abstract}
+A private digital wallet must discover a small number of relevant encrypted notes in a growing public ledger without revealing to a service provider which notes belong to its owner. Full scanning is costly, while targeted retrieval can expose metadata. This motivates a central question in coding theory and exact counting: which structural properties of a compact archive make selective queries efficient, after accounting for preprocessing? We study coset weight enumerators as an exact algebraic model of this question. We construct two uniform matrix families with identical rank, dimensions, column-weight distribution and edit budget relative to a complete-graph incidence matrix. Every coefficient in the first is computable in polynomial bit time despite exponential conventional trellis state complexity; coefficient positivity in the second is NP-complete even with the archive and requested weight fixed before the query. The efficient reader combines character averaging over a symmetric core with signed, bounded-width treatment of edits. We also determine the optimal trellis width of the sparse matching gadget and prove exponential bond-dimension lower bounds for exact read-once tree representations. These results show why archive size, conventional width and edit sparsity alone are inadequate criteria for query efficiency, and identify structural tests for designing reusable algebraic indices. They motivate research on private note discovery, decoding and dynamic knowledge compilation; they do not yet give a private retrieval protocol or a general solution to NP-complete search.
+\end{abstract}
+
+\begingroup
+\small
+\makeatletter
+\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{0.22em plus 0.2pt}\begingroup\bfseries\@dottedtocline{1}{0em}{1.6em}{#1}{#2}\endgroup\fi}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}
+
+\paragraph{Motivation: private note discovery.}
+A wallet that has been offline for a month may need to recover incoming private payments and reconstruct its spendable balance from a large intervening history. In shielded payment systems, the public ledger carries commitments and encrypted data instead of a publicly readable balance indexed by a recipient's address \cite{zerocash}. Aleo likewise represents private state by encrypted records \cite{aleostate}. A conventional private client can download candidate encrypted records and test them locally with its viewing key. If all candidates are fetched in the same way, the provider does not directly observe which decrypt successfully; the work, however, grows with the candidate history rather than with the number of payments received. The Zcash Foundation describes precisely this trial-decryption burden and the metadata leakage that can arise when a light wallet subsequently requests the full transactions it identified \cite{zcashscan}.
+
+A more selective architecture can attach a tag derived from discovery material, permitting a wallet to ask for a much smaller set of candidate records. Aztec's note-discovery design illustrates this approach, including the use of shared secrets, tag indices and a search window \cite{aztecnote}. Such a tag may not reveal the recipient to an unrelated observer, yet a service that sees the requested tags and connection metadata can correlate accesses. A discovery mechanism must also account for missed records, unknown senders, key or tag updates, and recovery after inactivity. These are different concerns from the confidentiality of the ciphertext itself. Classical private information retrieval (PIR) protects an already specified retrieval address \cite{pir}; oblivious message retrieval (OMR) addresses the separate problem of detecting which messages belong to a recipient without disclosing that selection \cite{omr}. Neither private communication nor a short returned digest, on its own, ensures inexpensive server-side computation.
+
+The opportunity is to move work away from repeated full scans by maintaining a reusable representation of an archive that permits selective queries at controlled cost. In a changing ledger the initial construction, update cost and online work must be charged separately, as illustrated by incremental offline/online PIR \cite{incrementalpir}. This raises a mathematical issue prior to protocol design: when does compact structure enable cheap access, and when does the cost of obtaining a selective answer remain large despite a compact description? A coarse statistic such as database size, the width of a conventional representation, or the number of recent updates may not capture the relevant interactions. If an index can exploit algebraic symmetry and the actual arrangement of its local changes, expensive repetitive computation might be replaced by a small collection of reusable calculations. If these parameters are insufficient, an honest index design must identify a stronger structural condition rather than assume that a short query is cheap to answer.
+
+\paragraph{From a retrieval problem to an exact counting model.}
+We isolate that question in a binary algebraic archive. Each labeled record in the model carries a binary column; a query specifies a target aggregate syndrome and the size of a compatible subset. In a hypothetical reconciliation or batched algebraic index, the subset would be a candidate set of records satisfying an aggregate consistency condition. An exact count answers feasibility by testing positivity, and is also useful for analyzing multiplicity. This model is deliberately more general than looking up a known tag and different from decrypting one ciphertext: it asks for an implicitly specified coefficient among combinatorially many possible subsets. We do not assume that real wallet records possess the symmetries of our constructions, that the query can be computed without a viewing key, or that evaluating the coefficient hides the query. Instead we use this controlled model to determine which structural quantities are sufficient or insufficient for efficient access.
+
+Let $A$ have columns $a_1,\ldots,a_N$ in a binary vector space $V$. In the integral group algebra of $(V,+)$ write $X^a X^b=X^{a+b}$ and consider
+\begin{equation}\label{eq:product}
+ F_A(z,X)=\prod_{i=1}^N(1+zX^{a_i}),\qquad
+ C_A(b,k)=[z^kX^b]F_A(z,X).
+\end{equation}
+Thus $C_A(b,k)$ counts subsets of $k$ labeled column positions whose sum is $b$. The matrix is an archive, and $(b,k)$ is the query. We count over the integers, not over $\F$: a zero residue need not be a zero count. All matrices, query addresses, integer bit lengths, and preprocessing costs are charged. A polynomial reader is a single uniform algorithm with polynomial preprocessing, polynomial storage and polynomial query time in the explicit input length, unless a nonuniform model is expressly specified.
+
+The distinction between a fixed code and an online syndrome has a long history. The general decoding problem is NP-complete \cite{bmt}; Bruck and Naor \cite{brucknaor} established the hardness of decoding with preprocessing. Conventional trellis state spaces and their connection to matroid pathwidth are classical \cite{forney, kashyap}. Our question is more specific: can archives whose usual global structural statistics agree have radically different access behavior? The following construction answers affirmatively.
+
+\begin{theorem}[Main comparison]\label{th:main}
+For every integer $r\ge2$ there are two explicitly and uniformly constructible binary matrices, $A_r^{\rm path}$ and $A_r^{\rm match}$, with the same rank, number of columns and column-weight distribution. Both are obtained from the incidence columns of the complete graph on $m=2(10r^3-6r)+8$ vertices by deleting $10r^3-6r+1$ disjoint edges and inserting $10r^3-6r$ distinct columns of weight four. Then:
+\begin{enumerate}
+\item All exact coefficient queries on $A_r^{\rm path}$ can be answered in polynomial bit time, even from an arbitrary shuffled, injectively linearly recoded presentation. Every column order of the original path-edited archive has trellis width at least $m-3$.
+\item The language of queries $(r,b)$ with $C_{A_r^{\rm match}}(b,4r^3-2r)>0$ is NP-complete. The archive and the weight are independent of the matching instance encoded in $b$.
+\end{enumerate}
+\end{theorem}
+The construction deliberately isolates the role of edits. In the hard family, the dense core is irrelevant on the reduction queries: a weight-saturation argument rules out selecting its edges. Consequently the result does not imply a general algorithmic lower bound from small edit density alone.
+
+The sparse gadget supporting part (2) also has an exact optimal conventional trellis width, $2r$ for $r\ge3$. An arbitrary fixed binary tree reading each logical enable bit once requires a bond of dimension $2^{\Omega(r)}$ to represent its decision function. In particular, substituting a tree for a path does not remove that restricted-model obstruction.
+
+\paragraph{Related work.} The coefficient in \eqref{eq:product} is a coset weight enumerator. Character averaging and Krawtchouk polynomials are standard tools of coding theory \cite{macwilliams}; the complete-graph computation below is an application of those tools. Minimal state spaces, code trellises and tree realizations are treated in \cite{forney,kashyap,kashyaptree}. Fixed-matrix hardness is not claimed as new in itself; \cite{brucknaor} already separates preprocessing from online decoding using graph cut codes and a fixed graph carrying arbitrary weighted cut instances. Their threshold problem permits the weight bound as a query. Here the exact weight and matrix are fixed at each size; the switch and port construction preserves matching counts. The complete-graph formula and the state-space calculation should be read as applications of classical coding methods, not as new general coding identities. We use a parsimonious, bounded-row-degree construction with a fixed exact weight, and compare it with a tractable family having the same dense core and edit statistics. Tree bond bounds follow the flattening method used in tensor-network rank theory \cite{yelim,oseledets}; the connection to geometric prices of shared bits motivates the comparisons \cite{openai}. We make no novelty claim for these general methods. The particular matched families, signed edit reader, and exact width calculation are the results proposed for independent review.
+
+
+\section{Syndrome trellises and symmetric coefficient queries}\label{sec:trellis}
+All spans in this section are binary. For a column ordering and a cut, let $L$ and $R$ be the spans of the prefix and suffix, and let $w=\dim(L\cap R)$. A prefix sum $u$ can be extended to total $b$ precisely if $u\in L\cap(b+R)$. If nonempty, this is an affine translate of $L\cap R$, with $2^w$ elements. In particular
+\begin{equation}\label{eq:width}
+ w=\rank A_L+\rank A_R-\rank A.
+\end{equation}
+The width of an order is the maximum of \eqref{eq:width} over its cuts. A dynamic program stores the weight-enumerator polynomial for each viable partial sum. At the next column it adds the old polynomial to the unchanged state, and adds $z$ times that polynomial to the state translated by the column. Suffix-span membership tests discard impossible states. The final entry at $b$ is $[X^b]F_A$.
+
+\begin{lemma}[Charged trellis reader]\label{lem:trellis}
+Given an order of width $w$, all coefficients of $[X^b]F_A$ can be computed in $2^w\poly(N,\dim V)$ bit time. The same assertion holds if some factors have negative signs and if a fixed number of weight counters are tracked separately.
+\end{lemma}
+\begin{proof}
+There are at most $2^w$ viable states per cut. Use elimination for the suffix tests. The arrays of coefficients have polynomial length in $N$ for a fixed number of counters. Each coefficient, signed or unsigned, has absolute value at most $2^N$ at every layer, because it is a signed count of subsets. Thus arithmetic and state descriptions have polynomial bit length. All preprocessing is Gaussian elimination on the explicitly given columns.
+\end{proof}
+For a deterministic single-pass reader that must retain enough information to test every suffix, different viable prefix sums must have different summaries. Choose one prefix and a completing suffix for each viable sum; interchanging suffixes fails when the sums differ. Among the resulting pairs, one total weight occurs at least $2^w/(N+1)$ times. The distinct-summary conclusion holds even on these fixed-weight pairs. This is a statement about a restricted reader, not about the complexity of computing a coefficient by arbitrary methods.
+
+\subsection{The complete graph}
+Let $C$ consist of the $\binom m2=M$ edge columns $e_i+e_j$ of $K_m$. The column span is the even-weight subspace of $\F^m$. An injective linear recoding of this subspace preserves all the following width statements and coefficient counts, with the target transported along the same map.
+
+\begin{proposition}\label{prop:complete}
+The minimum conventional trellis width of $C$ is $m-2$ for $m\ge2$. Nevertheless its full coefficient reader has polynomial bit complexity.
+\end{proposition}
+\begin{proof}
+The rank of an incidence matrix of a graph on $m$ vertices is $m$ minus its number of connected components, including isolated vertices. A spanning tree generates the even subspace of each component. Just before a prefix first becomes connected, it has exactly two components, so its rank is $m-2$. The suffix contains all edges between these components, hence has rank $m-1$. Formula \eqref{eq:width} gives the lower bound. For the upper bound, process a star first. Before it is complete the prefix rank is at most $m-2$; afterwards the remaining suffix has the center isolated and has rank at most $m-2$.
+
+For coefficient access, average over characters of $\F^m$. A mask $u$ of weight $h$ has negative character on exactly $h(m-h)$ edges. Put
+\[
+ K_j(s,L)=[z^j](1-z)^s(1+z)^{L-s}.
+\]
+If the boundary $b$ has weight $s$ and even parity, the character orthogonality identity gives
+\begin{equation}\label{eq:kraw}
+ C_C(b,k)=2^{-m}\sum_{h=0}^m K_h(s,m)K_k(h(m-h),M).
+\end{equation}
+Indeed, summing $(-1)^{u\cdot(Ax+b)}$ over $u$ detects equality of the boundary, and expanding the product over edges gives the second factor. Summing $(-1)^{u\cdot b}$ over masks of weight $h$ gives the first. For odd $s$ the answer is zero. Only $m+1$ summands are needed for each coefficient; complementary masks can be combined. Binomial coefficients and signed intermediate counts have polynomial bit lengths in $M$. All values for $0\le k\le M$ can be prepared in polynomial time for every even $s$.
+\end{proof}
+
+\begin{lemma}[Recognizing a recoded core]\label{lem:recognize}
+From the unordered set of recoded columns of $K_m$, one can recover a star basis and compute boundary weights of recoded targets in polynomial time.
+\end{lemma}
+\begin{proof}
+For $m=2$ the lone column is the basis. Otherwise choose a column $a$. Its decompositions as a sum of two distinct core columns are the $m-2$ pairs obtained from a third vertex. Choose one member $b$ of the first pair. In each other pair, choose the member whose sum with $b$ is also a core column. In original coordinates this chooses exactly the edges incident to the common endpoint of $a$ and $b$. Verify that these $m-1$ columns are independent and that their pairwise sums, together with themselves, give the entire input. This verification also rejects invalid proposed cores. Express the target in the star basis; if $j$ star columns occur, its boundary size is $j+(j\bmod 2)$. Targets outside the span give zero counts.
+\end{proof}
+
+\section{An exact reader for local edits}\label{sec:edits}
+Let $D$ be a set of $d$ deleted edge columns and $E$ a list of $e$ inserted columns. The archive is $A=(C\setminus D)\cup E$, with labeled positions. Since $(X^a)^2=1$, the exact signed identity is
+\begin{equation}\label{eq:cancel}
+ (1-z^2)^d F_A=F_C\prod_{a\in D}(1-zX^a)\prod_{a\in E}(1+zX^a).
+\end{equation}
+This is a group-algebra identity over the integers; it does not require treating a negative coefficient as a negative number of witnesses.
+
+\begin{theorem}[Symmetric core with edits]\label{th:edits}
+Suppose the complete core $C$, its star $S$, and the edit lists are supplied, and $[S\mid D\mid E]$ has a supplied order of width $w$. There is polynomial preprocessing and an exact query algorithm of bit complexity $2^w\poly(m,d,e,\dim V)$. The auxiliary order need not have small width on the original archive.
+\end{theorem}
+\begin{proof}
+Use the trellis in Lemma~\ref{lem:trellis} with two counters to compute $H_b(j,t)$: the signed number of subsets of the auxiliary columns summing to $b$, with $j$ star columns and $t$ edit columns, each deleted-column choice contributing a factor $-1$. The star and edit occurrences remain separately labeled even if they are identical vectors.
+
+Write $P_s(z)$ for $[X^v]F_C$ for any core boundary $v$ of weight $s$. For any edit subset, the remaining boundary must lie in the core span and then has a unique star representation. Hence
+\begin{equation}\label{eq:editsum}
+ [X^b](1-z^2)^dF_A=\sum_{j,t}H_b(j,t)z^t P_{j+(j\bmod2)}(z).
+\end{equation}
+Prepare the $P_s$ by \eqref{eq:kraw}. Equation \eqref{eq:editsum} computes a polynomial of degree at most $M+d+e$ by operations on integers of polynomial bit length. Divide out the $d$ factors of $1-z^2$ by the recurrence $u_k=v_k+u_{k-2}$, with negative indices zero. The identity ensures exact division; the required truncated coefficients up to degree $N$ suffice. Intermediate recurrence values have polynomial bit lengths, for example by bounding the coefficients of $(1-z^2)^{-d}$ up to degree $N$ by $\binom{N+d}{d}$. The preprocessing depends on the archive and the order, not on $b$.
+\end{proof}
+
+\subsection{Recovering a hidden path}
+Delete $d\ge1$ disjoint edges $D_1,\ldots,D_d$ and insert the $d-1$ columns $D_i+D_{i+1}$. Assume $m\ge2d+6$; the spare vertices allow the star center to avoid all edited pairs. The data may be shuffled and recoded by an unknown injection on the core span.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.9,every node/.style={font=\small}]
+\foreach \i in {0,1,2,3}{
+  \coordinate (a\i) at (2.55*\i,0);
+  \coordinate (b\i) at (2.55*\i+.65,0);
+  \draw[sea,very thick] (a\i)--(b\i);
+  \fill[ink] (a\i) circle (2.2pt);\fill[ink] (b\i) circle (2.2pt);
+  \node[below=5pt] at ($(a\i)!.5!(b\i)$) {$D_{\the\numexpr\i+1\relax}$};
+}
+\foreach \i/\j in {0/1,1/2,2/3}{\draw[ink!65,rounded corners] ($(a\i)+(-.18,.2)$) -- ($(a\i)+(-.18,.58)$) -- ($(b\j)+(.18,.58)$) -- ($(b\j)+(.18,.2)$);}
+\end{tikzpicture}
+\caption{The edit graph is a path on disjoint pairs. Each bracket denotes the sum of two neighboring deleted columns. The ordinary retained edges are not drawn.}
+\label{fig:path}
+\end{figure}
+
+\begin{theorem}[Hidden path recognition]\label{th:path}
+The core, the edit lists and a width-at-most-two order for $[S\mid D\mid E]$ can be found deterministically in polynomial time. Every order on the original archive has width at least $m-3$.
+\end{theorem}
+\begin{proof}
+Count sums of unordered pairs of distinct observed columns. An original edge has $m-2$ representations as sums of two core edges, of which at most $d$ are destroyed by deletion. A nonedge has at most three representations as sums of core edges (the three pairings of a four-vertex set). Pairs involving an insertion contribute at most $e$ further representations for a fixed sum, because each inserted column has at most one partner. Since $m-2-d>3+e$, the $M$ most frequent sums recover the complete core, including deleted edges. The observed column count is $M-1$, so $M$ is known. Apply Lemma~\ref{lem:recognize} and compare sets. Verify disjointness and test the path by joining two deleted edges when their sum is an inserted column. This recovers the order up to reversal and verifies the required presentation.
+
+In star coordinates, process untouched star edges first. For each edited pair in path order, process its two star coordinates, then its deleted-edge sum, then its link to the preceding pair if present. At a boundary between pairs the suffix touches earlier pair coordinates only through the previous pair sum. During a pair, before both star coordinates have been processed, at most one further independent shared direction can come from the current pair. After both have been processed, the remaining columns see the current pair only through its sum. Thus the intersection in \eqref{eq:width} has dimension at most two at every cut.
+
+For the lower bound, restrict an arbitrary original order to the retained ordinary edges. These form a connected graph. Just before connectivity the prefix consists of two components and has rank $m-2$. The suffix contains the complete bipartite graph between these components minus a matching. It has at most two components: the larger part has at least three vertices, and when both parts have size at least two, any two vertices of the smaller part have a common neighbor in the larger part; any remaining isolated vertex can occur only if the smaller part is a singleton. The suffix rank is at least $m-2$, and the full ordinary span has rank $m-1$. Its intersection therefore has dimension at least $m-3$. At the corresponding cut in the full archive the extra columns can only enlarge the two spans, so cannot shrink their intersection.
+\end{proof}
+
+\section{An NP-complete query to a fixed matrix}\label{sec:hard}
+We reduce three-dimensional matching \cite{karp}. Let the three parts have $r$ vertices each, and $N=r^3$ possible triples. The input consists of $N$ enable bits, and a perfect matching must use $r$ enabled triples covering all vertices. We encode these bits in the syndrome alone.
+
+\begin{lemma}[Weight saturation]\label{lem:saturation}
+If every column has weight at most $q$, the target has weight $qk$, and a selection of exactly $k$ columns sums to the target, then every selected column has weight $q$. Each target-one coordinate is hit exactly once, and no target-zero coordinate is hit.
+\end{lemma}
+\begin{proof}
+Parity requires at least one incidence at every target-one coordinate. These $qk$ incidences exhaust the upper bound $qk$ on all selected incidences.
+\end{proof}
+For each possible triple $(x,y,z)$ introduce private vertices $a,a'$ in the first part, $b$ in the second, and $c$ in the third. Give the switch four columns:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Action & Column & Disabled & Enabled, skipped & Enabled, taken\\\midrule
+Skip & $(a,b,c)$ & 0&1&0\\
+Disable & $(a',b,c)$ &1&0&0\\
+Take first & $(x,b,c)$ &0&0&1\\
+Take rest & $(a,y,z)$ &0&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+Target all original vertices and every private $b,c$. Target $a$ if enabled and $a'$ otherwise. Set $k=N+r$. There are exactly $3k$ target-one coordinates. By Lemma~\ref{lem:saturation}, a disabled switch is forced to disable; an enabled switch either skips or takes the two columns, as the table shows. Taking covers all three original vertices. This gives a bijection with perfect matchings, including their counts.
+
+\subsection{Bounded row degree and an exact fixed weight}
+Replace each original vertex by a strand of $r^2$ ports, one for each possible incident triple in lexicographic occurrence order. Between consecutive ports add two private target-one vertices in the other two parts. Give the link two weight-three columns, using one or the other neighboring port together with those private vertices. All ports are target one. There are $r^2-1$ links on each strand. Exactly one port remains free for an external take column. Once that port is fixed, the link selections are forced, working from both endpoints. Replace each original occurrence in the four-column switches by its associated port.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\foreach \i in {0,1,2,3,4}{\fill[ink] (2*\i,0) circle (2.7pt);}
+\foreach \i in {0,1,2,3}{\node[draw=sea,fill=sea!8,minimum size=8pt,inner sep=0pt] (p\i) at (2*\i+1,.7) {};\draw[ink!50] (2*\i,0)--(p\i)--(2*\i+2,0);}
+\draw[sea,thick] (0,0)--(p0) (2,0)--(p1) (p2)--(6,0) (p3)--(8,0);
+\draw[->,sea,thick] (4,-.8)--(4,-.12);
+\node[below] at (4,-.8) {Unique free port};
+\end{tikzpicture}
+\caption{A link chooses one of its two neighboring ports and covers two private vertices. Selecting all links leaves one free port; the choices are uniquely determined by its position.}
+\end{figure}
+
+\begin{theorem}[Fixed sparse archive]\label{th:sparse}
+The resulting matrix $U_r$ depends only on $r$. It has $13N-6r$ rows and $10N-6r$ distinct weight-three columns; each row has degree at most three. With $k=4N-2r$, its coefficient at the prescribed target equals the number of perfect matchings of the enable instance. This is an exact, parsimonious reduction.
+\end{theorem}
+\begin{proof}
+The $3N$ ports, $6(N-r)$ private link rows and $4N$ private switch rows give the row count. There are $6(N-r)$ link columns and $4N$ switch columns. Every port is incident to at most two links and one switch column; the private switch rows occur in at most three columns, and each link row occurs in two. All columns are distinct by their labeled private incidences. Each part has exactly $k$ target-one coordinates. A matching uses $3(N-r)$ link choices, $N$ first switch choices and $r$ additional take-rest choices. Conversely, by saturation, the unique unconsumed port on each strand must be covered by a take column, and those take columns encode a perfect matching. The link extension is unique. This proves the bijection.
+\end{proof}
+
+\subsection{Equal archives and different queries}
+Write $L=10r^3-6r$, let $m=2L+8$, and delete the same $L+1$ disjoint core edges in both archives. For the tractable family insert the $L$ neighboring pair sums of Theorem~\ref{th:path}. For the hard family assign a coordinate to every row of $U_r$, and duplicate every coordinate belonging to the first part. There are $5r^3-2r$ rows in that part: $N$ ports, $2(N-r)$ private link rows, and $2N$ private switch rows. The total $18r^3-8r$ required coordinates fit inside $m$. Map each weight-three column to its duplicated weight-four column; map the target by the same duplication and zero padding.
+
+The target now has weight $4k$. Lemma~\ref{lem:saturation} excludes all ordinary weight-two edges from any successful $k$-selection. The selected weight-four columns recover exactly a matching by Theorem~\ref{th:sparse}. The matrices have the same $M-1$ columns, the same weights, and rank $m-1$, because the retained ordinary edges are connected and every insertion has even weight. All quantities are polynomial in $r$, including the explicit dense archive size. Guessing the selection and checking its weight and syndrome establishes membership in NP; the reduction establishes NP-hardness. This proves Theorem~\ref{th:main}.
+
+\begin{remark}
+With the uniform cost convention, a polynomial-time preprocessing/query reader on the hard family is equivalent to $\Pclass=\NPclass$. If preprocessing is unlimited but the resulting advice and query time are polynomially bounded, the corresponding assertion is equivalent to $\NPclass\subseteq\mathsf P/\mathrm{poly}$. In the forward direction the fixed matrix's index is advice depending only on $r$; on a length-$\ell$ reduction bundle the polynomially many possible output-size indices. In the reverse direction an advice circuit for the NP language of all fixed-weight target queries can serve as the index. This is the distinction underlying preprocessing hardness \cite{brucknaor}; it is not an unconditional lower bound on query time.
+\end{remark}
+
+\section{The exact width of the sparse archive}\label{sec:exactwidth}
+We now consider $U_r$ itself, not its dense embedding. The width is the binary syndrome width \eqref{eq:width}, before counting the selected weight.
+
+\begin{theorem}[Optimal column order]\label{th:optwidth}
+The minimum trellis width over all column permutations of $U_r$ is $0$ for $r=1$, $3$ for $r=2$, and $2r$ for $r\ge3$. An order putting every link column first has width at the cut following all links equal to $r^3-3r+2$.
+\end{theorem}
+\begin{proof}
+Let $H$ be the incidence matrix of all triples on the original three parts, with $N=r^3$ columns and rank $h=3r-2$. Its row space consists exactly of the functions $a(x)+b(y)+c(z)$ on the grid, since the only two redundancies are the common part parities. Equivalently, differences of triples generate all even changes within each part and one triple supplies the remaining direction.
+
+In a zero-syndrome word on $U_r$, the four switch bits are $(d_i,0,d_i,d_i)$ by the private rows. The two link bits are equal. Along each strand the link bit is the parity of the preceding external switch bits. The last port imposes even total parity on that strand. Thus the kernel of $U_r$ is isomorphic to $\ker H$ by the coordinates $d_i$, and has dimension $N-h$. For any cut, the prefix sum map on kernel words has image $L\cap R$; its kernel is the direct sum of the codewords supported entirely on either side. Indeed, a vanishing prefix sum means both halves are kernel words. In the links-first cut all $d_i$ are determined by the prefix parity at the port rows: if the prefix sum vanishes, each strand's link prefix differences vanish and hence all $d_i$ vanish. Its width is $N-h$ as asserted.
+
+For an upper bound, visit triples in lexicographic order. After each four-column switch, process the outgoing link pairs to the next occurrence on each of its strands. At a block boundary at most one first-part strand and at most $r$ strands in each other part are open. The three accumulated parity totals agree, so at most $2r-1$ independent bits occur. Within a block the new switch bit costs at most one additional bit. More precisely, if $P,Q$ are the triples before and after the current triple $i$, the boundary data are the partial incidence vector $H_P d_P$ and, during the block, at most the bit $d_i$. The maximum inside the block is at most
+\begin{equation}\label{eq:block}
+ 1+\rank H_P+\rank H_Q-h,
+\end{equation}
+where a negative or redundant contribution may be omitted. To justify the bound, the map on $\ker H$ sending $d$ to $(H_P d_P,d_i)$ has kernel $\ker H_P\oplus\ker H_Q$ and hence the displayed dimension. After the current switch starts, all port and private states within the block are functions of these data by the link recurrences; before it starts the same bound applies. For $r=2$, a lexicographic side of size at least four contains a complete four-triple slice of rank three. If it has exactly four elements, the other side has three; if it has more, the other side has at most two. Thus the rank sum is at most six and \eqref{eq:block} is at most three. For $r=1$ the kernel is zero.
+
+For the matching lower bound, in an arbitrary ordering mark the first occurrence of any of the three columns carrying each $d_i$. Let $P$ be the triples with the first $\lfloor N/2\rfloor$ marks, plus one more when $r$ is even. Let $i$ be the next marked triple and $Q$ the remaining ones. Cut immediately after the mark of $i$. A kernel word confined to the prefix must have $d_Q=d_i=0$, since the other two occurrences of $d_i$ remain in the suffix. A word confined to the suffix must have $d_P=d_i=0$. These two confined kernels inject into $\ker H_P$ and $\ker H_Q$. The cut width is consequently at least \eqref{eq:block}.
+
+To bound it, let $U,V$ be the subspaces of the row space of $H$ consisting of additive functions vanishing on $P,Q$, respectively. Then \eqref{eq:block} equals $1+h-\dim U-\dim V$. For $f\in U,g\in V$, the product $fg$ vanishes except possibly at $i$. The sum of $fg$ on any two-by-two-by-two cube is zero: expanding the product into coordinate functions leaves each term independent of at least one of the three coordinates. A cube containing $i$ shows that $fg=0$ everywhere.
+
+Suppose first both spaces are nonzero. For any mixed pair of coordinate differences, the equality $fg=0$ gives
+\[
+ (\Delta_x f)(\Delta_y g)=(\Delta_x g)(\Delta_y f).
+\]
+If some $f$ varies on two axes, fix a difference of value one on each. These equalities force every coordinate difference of $g$ to be the same scalar multiple of the corresponding difference of $f$. Nonzero $g$ cannot be constant because $Q$ is nonempty. Over $\F$ it follows that $g=1+f$ (the supports are disjoint). Reversing roles shows $\dim U=\dim V=1$. This gives $3r-3\ge2r$ for $r\ge3$, and three for $r=2$. Otherwise all nonzero members of both spaces depend on one common axis, because nonzero functions on different axes have intersecting supports. A slice supporting a member of $U$ must miss $P$ and a slice supporting a member of $V$ must miss $Q$. At least one slice meets both $P$ and $Q$: if not, $|P|$ would be congruent to zero or $-1$ modulo $r^2$, contrary to the selected mark count. Thus $\dim U+\dim V\le r-1$, giving the claimed lower bound.
+
+If one space is zero, the corresponding rank is $h$. For a nonempty triple set $B$ with $a$ active first coordinates, a largest first-coordinate slice has at least $|B|/a$ pairs. A bipartite incidence matrix of rank $s$ has at most $(s+1)^2/4$ distinct edges: sum the component bounds $u_iv_i\le(u_i+v_i)^2/4$ with component ranks $u_i+v_i-1$, using $(u+1)^2+(v+1)^2\le(u+v+1)^2$ for positive integers $u,v$. Each other active first coordinate adds one independent rank direction to the triple slice, and projection of the chosen slice onto the last two parts retains its bipartite incidence rank. Therefore
+\[
+ \rank H_B\ge a+2\sqrt{|B|/a}-2\ge3|B|^{1/3}-2.
+\]
+For $r\ge3$, both sides have at least $r^3/2-2>(2r/3)^3$ triples, so their ranks are at least $2r-1$. Substituting the one full rank into \eqref{eq:block} gives $2r$. For $r=2$ both sides have at least two distinct triples, and the other rank is at least two, giving three. This proves all cases.
+\end{proof}
+
+\section{Bounds for read-once tree representations}\label{sec:tree}
+For a field $K$, consider a fixed binary tree whose $N$ leaves each read one logical enable bit, with internal tensors and edge indices of arbitrary dimension. Cutting an edge factors the output flattening through that edge index. Thus its dimension is at least the matrix rank across the cut. This elementary observation is part of the standard theory of tensor network ranks \cite{yelim}.
+
+\begin{theorem}[Every logical-bit layout]\label{th:tree}
+Every such tree computing the exact matching decision function has a bond of dimension at least $2^{\lceil r/18\rceil}$ for $r\ge2$. The same holds for the matching count reduced to any field. It applies also to an ordered, deterministic, single-pass reader measured by the number of states.
+\end{theorem}
+\begin{proof}
+Some edge divides the leaves into two parts each of size at least $N/3$; use a centroid of the tree or descend from the root until both child sizes are at most $2N/3$. Color the corresponding triples red and blue. Greedily select a red and a blue triple on the unused vertices and pad the coordinates to two values in each part. This gives a mixed $2\times2\times2$ cube. Remove its six vertices. At most $6r^2$ triples are lost each time, so at least $\lceil r/18\rceil$ disjoint mixed cubes can be selected. In each cube choose two differently colored triples that are not opposites; this is possible since the cube has eight cells and each cell has only one opposite. Keep those two enable bits variable, fix their two opposite triples enabled, and disable the other cells. Complete a fixed perfect matching on the leftover vertices and disable all other triples.
+
+For each cube the count is $x+y$ and the decision is $x\lor y$. The corresponding matrices on the red and blue bits are
+\[
+ \begin{pmatrix}0&1\\1&2\end{pmatrix},\qquad
+ \begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\]
+Both have determinant $-1$ over every field. The restricted global matrices are their tensor products, of rank $2^t$ for $t$ cubes. For a deterministic path reader, its possible prefix states determine all suffix responses, so the number of states is at least the number of independent rows. This proves the bound.
+\end{proof}
+The theorem concerns one read of each logical bit, not arbitrary repeated reads or general circuits. The count and decision functions on the embedded matching queries have exactly the same restriction by Theorem~\ref{th:sparse}.
+
+\begin{proposition}[Physical address bits]\label{prop:physical}
+Consider the sparse archive $U_r$ and the domain of all targets of the fixed weight $3k$, not just valid complementary switch targets. A binary tree with one leaf for each physical target bit, computing either exact positivity or the count over any field on this domain, must have a bond of dimension $2^{\Omega(r)}$. This holds for any extension to targets of other weights.
+\end{proposition}
+\begin{proof}
+Balance only the $2N$ physical switch coordinates $a,a'$, assigning zero leaf weight to the remaining bits. An edge has at least $2N/3$ switch coordinates on either side. If at most $N/3$ pairs are split, each side contains at least $N/6$ entire pairs. Choose one triple of each color using six distinct vertices, possible while each class has more than $3r^2$ remaining triples. Pad to three vertices in each part and delete the block (at most $9r^2$ triples). For large $r$ this gives at least $\lceil r/108\rceil$ blocks. Relabel the two chosen triples $000,111$, keep their enable bits variable and enable precisely $122,211,022,200$ among the other cells. A matching in that block either uses $000,122,211$ or $111,022,200$. Without a selected variable triple, the first-coordinate zero and one would both require second-coordinate two. With both selected, $222$ would be necessary and is disabled. Fix the matching on leftover vertices. The same two rank-two matrices from Theorem~\ref{th:tree} give the lower bound; all queries have the required total weight.
+
+If more than $N/3$ pairs are split, take a perfect matching $M$ of the complete triple grid and a subset $A$ of first-part vertices. Keep split triples with first coordinate in $A$ whose second coordinate is matched by $M$ to a first coordinate outside $A$. A uniform matching and an independent random subset retain each split triple with probability $(1-1/r)/4$; hence some choice keeps $s\ge N/24$ split triples. Force $M$ enabled, all other unkept triples disabled, and on each kept split pair put a free bit on the left and its complement on the right. Restrict row strings to weight $\lfloor s/2\rfloor$ and pair them with the complementary column strings. Every crossing pair of a row and column still has weight $3k$. On the diagonal, every kept triple is skipped, since the matching triples outside $A$ are forced and consume the second coordinates of kept triples. The matching $M$ is then unique. Off the diagonal, some kept switch has both private targets equal to one (equal row weights guarantee both mismatch types). Its disable column is forced, and covering its other private target requires the take-rest column, which conflicts with the forced matching at its second coordinate. Saturation rules out such a selection. The restricted matrix is an identity of order $\binom{s}{\lfloor s/2\rfloor}\ge2^s/(s+1)$. This proves the bound in both cases.
+\end{proof}
+
+\section{Other readers and limitations}
+One can bypass the tree restrictions by revisiting the logical bits. At a first coordinate $x$, let $R_x$ be the enabled pairs $(y,z)$ and let $Y_x,Z_x$ be its projections. Define the number of missing product combinations
+\[
+ h_0=\sum_x (|Y_x||Z_x|-|R_x|).
+\]
+\begin{proposition}[Product-defect parameter]\label{prop:defect}
+The logical matching query has a deterministic witness-producing decision algorithm of time $2^{h_0}\poly(r)$ and polynomial working space.
+\end{proposition}
+\begin{proof}
+If $h_0=0$, each section is a product. Find perfect matchings independently in the two projected bipartite graphs, using a standard bipartite matching algorithm \cite{hopcroftkarp}; they combine into a valid triple matching. Failure of either projection is conclusive. Otherwise choose a missing pair $(y,z)$ in $Y_x\times Z_x\setminus R_x$. A compatible matching must avoid either $y$ or $z$ at $x$. Branch by deleting the corresponding row or column of $R_x$. Each child deletes the selected missing pair from its product of projections and creates none: the remaining relation is exactly the restriction of the previous relation to its surviving projections. Thus $h_0$ strictly decreases. Depth-first search gives the stated bounds; branches may overlap, so this is not a counting algorithm.
+\end{proof}
+For general logical inputs $u_{xyz}$, inclusion-exclusion gives the integer count
+\[
+ \sum_{B\subseteq Y,\ D\subseteq Z}(-1)^{|B|+|D|}\prod_x\Big(\sum_{y\in B,z\in D}u_{xyz}\Big).
+\]
+Every choice of one triple per first coordinate contributes one if it covers both remaining parts, zero otherwise. Covering all vertices forces a matching. This streams in $4^r\poly(r)$ time and polynomial space, illustrating a different tradeoff from the width bound.
+
+\paragraph{Scope.} A succinct product is not an efficiently evaluated sum. The theorems prove exact algorithms and restricted-model rank/width bounds, together with a uniform hardness reduction. They do not determine the complexity of an unrestricted reader for the hard family. In particular, the matched archive comparison is not a separation of $\Pclass$ and $\NPclass$.
+
+\paragraph{Verification and provenance.} This manuscript consolidates the earlier \emph{Reading One Coefficient} research note. Its proofs are written here in full rather than relying on experiment. The accompanying review bundle contains independent finite checks of the principal counting and gadget identities. The independent review script checks 54,528 complete-graph coefficients, 2,336 signed-edit coefficients, 270 exact-cover versus matching instances (including every enable mask at $r=2$), and explicit lexicographic and links-first widths for $r=1,2,3,4$. All assertions pass. These checks are not formal proofs or benchmarks against optimized decoders; the width tests check the stated orders, not all possible orders. The older note mentioned partial Lean modules; their sources and compiler output were not available for this editorial pass, so no formalization status is asserted here. The optional regularized gadget and monotone-circuit discussion from that note are not needed for the present results and have been omitted pending separate review. This draft was developed with AI assistance and awaits independent mathematical and priority review.
+
+\section{Conclusion and open directions}\label{sec:conclusion}
+\paragraph{Significance for coding and counting.} The main comparison answers a specific structural question about coset weight enumerators: large conventional state spaces are not, by themselves, an obstruction to polynomial-time exact coefficient queries, and a small relative perturbation of a highly symmetric archive is not, by itself, a guarantee of tractability. Theorem~\ref{th:main} exhibits both phenomena on archives with identical dimensions, rank, column-weight distribution and edit budget. The hardness statement concerns a uniform family of fixed matrices, rather than a single finite code, and polynomial preprocessing is included in the cost. The NP-completeness of the second family is unconditional; a separation in unrestricted polynomial-time solvability would additionally require $\Pclass\ne\NPclass$. The exact width and tree lower bounds in Sections~\ref{sec:exactwidth} and~\ref{sec:tree} give unconditional obstructions in the specified models. These sharpen the distinction between structural descriptions and query complexity studied in decoding with preprocessing \cite{brucknaor} and code trellis theory \cite{kashyap}.
+
+The positive method is more than a different column order. Equation~\eqref{eq:editsum} evaluates an archive by reusing a small family of symmetric-core enumerators and accounting for its perturbations through a separate syndrome space. The signed factor identity is exact and the final division recovers ordinary integer counts. This suggests a useful direction for repeated-query decoders and exact inference: where a large symmetric part can be evaluated in aggregate, the remaining computational bottleneck may be the way edits couple its boundary classes, not the width of a realization of the entire system. Knowledge compilation explicitly distinguishes the size of a representation from the queries it supports \cite{darwichemarquis}; symmetry-exploiting probabilistic inference similarly aggregates interchangeable variables \cite{milch}. The present construction supplies a concrete algebraic example of that distinction. It is not a general decoder for error-correcting codes or a general weighted model-counting algorithm.
+
+\paragraph{Implications for private discovery systems.} For a wallet returning after inactivity, the practical goal is to reduce catch-up work without transferring the disclosure of relevant addresses from the chain to its query provider. The symmetric-core reader suggests testing whether a reusable algebraic index can aggregate repeated structure while updates are handled through a small residual interface. The matched hard archive warns against treating a low edit fraction or compact index as evidence of efficient selective computation. A concrete follow-up would compare local scans, tagged retrieval and a candidate private query layer on the same synthetic and public ledger snapshots, measuring index construction, update and query work, client storage, bandwidth, recovery completeness and observable access metadata. Existing OMR and incremental PIR are natural comparison points \cite{omr,incrementalpir}. Such a study must first justify the mapping from its actual predicates to the coefficient model and supply its own privacy and integrity guarantees; the present theorems alone do not provide them.
+
+\subsection{Questions for further investigation}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Symmetric cores beyond the complete graph.} For which binary matrix families can the residual boundaries be grouped into polynomially many classes with computable common weight enumerators? Can the grouping and an edit calculation be obtained from a recoded input rather than provided as additional advice? Theorem~\ref{th:edits} suggests separating the cost of evaluating core classes from the width of the edit interface. A useful next target is a general criterion for composing those costs, with applications to families of codes and graph-based partition functions.
+\item \textbf{Recognition and structural parameters.} Theorem~\ref{th:path} recognizes one hidden path of edits and constructs its bounded-width auxiliary order. Can a wider class of edit graphs be recognized and solved with charged parameter dependence on the width of the auxiliary interface? How do this parameter and the product-defect parameter of Proposition~\ref{prop:defect} interact? The matched hard family rules out using edit density alone as a sufficient general criterion. This raises the question of which computable invariants can distinguish favorable arrangements from adversarial ones.
+\item \textbf{Limits of compiled access.} The fixed sparse archive offers an explicit target for studying the effect of allowing repeated variable reads, shared arithmetic subcircuits or different query-dependent layouts. Can lower bounds be obtained for intermediate models that are more expressive than a read-once tree but still more restrictive than general computation? Conversely, which additional forms of reuse give provably more efficient readers on structured subclasses? These questions relate to the broader study of succinctness and tractable queries in knowledge compilation and to the distinction between nonuniform preprocessing and uniform query algorithms.
+\end{enumerate}
+
+The questions above are proposed extensions, not claims that these specific formulations have never been studied. The results do not settle general decoding, general counting or $\Pclass$ versus $\NPclass$. Their conclusion is that a useful complexity theory of coefficient access must account for the operations a reader can actually perform on a structured archive, rather than identify access cost with the size of a particular representation.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

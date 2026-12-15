@@ -1,0 +1,13 @@
+{
+  "random_quadratic_checks": 192,
+  "random_quadratic_unsat": 86,
+  "preprocessing_steps": 225,
+  "step_types": {
+    "linear contradiction": 82,
+    "linear output quotient": 102,
+    "radical fiber quotient": 41
+  },
+  "lifted_cnf_checks": 41,
+  "lifted_cnf_unsat": 1,
+  "seconds": 0.22425279699973544
+}

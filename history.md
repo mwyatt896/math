@@ -32,3 +32,13 @@ That led me to the bounded-storage model. Suppose an observer can run any algori
 Take three random bits. A relay can save a one-bit summary before it learns which bit the wallet wants. Its best chance of recovering that bit is 75%. If the relay learns just one thing in advance, whether the wallet picked the first position, its chances rise to 83⅓%. The note then asks how to test this tradeoff with two phones, a temporary source of randomness and a synthetic payment memo. The wallet experiment remains open.
 
 - [Bounded Storage for Ethereum Wallets](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/paper.pdf) · [Read on GitHub](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/) · [Run the example](preprints/Bounded-storage-for-Ethereum-wallets-December-14-2026/code/one_bit.py)
+
+### Computational information geometry — three application-motivated preprints
+
+The three manuscripts develop selective coefficient access, finite-ring tensor readout and exact access frontiers. This edition connects the mathematics to private wallet note discovery, structured cryptographic lookups and resource-constrained clients, includes the table of contents before each introduction, and credits additional prior work identified in a targeted AI-assisted novelty review.
+
+- [Reading One Coefficient: Representation Width and Selective Access](preprints/Reading-one-coefficient-December-14-2026/paper.pdf) · [Family 004](CONTENTS.md#family-004) · [Source and checks](preprints/Reading-one-coefficient-December-14-2026/)
+- [Selective Tensor Readout over Finite Rings and Cancellation across Different Layouts](preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/paper.pdf) · [Family 005](CONTENTS.md#family-005) · [Source and checks](preprints/Selective-tensor-readout-over-finite-rings-December-14-2026/)
+- [Exact Information-Access Geometry for Linear and Quadratic Boolean Observations](preprints/Exact-information-access-geometry-December-14-2026/paper.pdf) · [Family 006](CONTENTS.md#family-006) · [Source and checks](preprints/Exact-information-access-geometry-December-14-2026/)
+
+The [review record](reviews/Computational-information-geometry-December-14-2026.md) distinguishes established antecedents from potential contributions. External peer review and publication-priority checks remain open. The examples do not prove cryptographic security or settle P versus NP. No new Lean formalization is claimed.

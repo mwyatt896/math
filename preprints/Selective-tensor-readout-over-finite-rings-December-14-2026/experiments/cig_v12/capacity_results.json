@@ -1,0 +1,12 @@
+{
+  "all_subset_threshold_checks": 33792,
+  "singleton_threshold_checks": 1056,
+  "positive_gaps": 2666,
+  "large_control_global_only": {
+    "n": 128,
+    "rank": 1,
+    "verified": true,
+    "seconds": 0.017513502999918273
+  },
+  "total_seconds": 1.1306766299999254
+}

@@ -1,0 +1,342 @@
+\input{preamble}
+\newcommand{\shorttitle}{Exact information access}
+\title{\vspace{-2.6em}Exact information-access geometry\\ for linear and quadratic Boolean observations}
+\author{Matt Wyatt}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lightweight private wallets and authenticated databases must balance locally retained information, source acquisition and computation. A compact representation alone does not guarantee inexpensive queries. We formulate exact binary models for these tradeoffs. For a fixed linear sketch, the optimal weighted coordinate-probe cost of a parity equals its coset-leader distance, even with adaptive probes and arbitrary decoding. A Walsh dimension bound on arbitrary storage is sharp at one coordinate read. For a quadratic Boolean observation, we determine the full optimal tradeoff between retained linear measurements and subsequent parity queries from the polar rank and radical. For quadratic systems, common isotropic fibers give charged coordinate-discovery algorithms; centroid decomposition exposes intrinsic components and leaves linear defects amenable to syndrome-width gluing. We also calculate the exact operator Schmidt rank of binary affine transport. The results connect covering codes, parity decision trees and computational algebra, providing quantitative benchmarks for preprocessing, selective acquisition and algebraic constraint compilation. They suggest how to evaluate cache designs and representation changes before building private retrieval protocols, without conflating acquisition with witness discovery or claiming cryptographic privacy or a general satisfiability algorithm.
+\end{abstract}
+
+\begingroup
+\small
+\makeatletter
+\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{0.22em plus 0.2pt}\begingroup\bfseries\@dottedtocline{1}{0em}{1.6em}{#1}{#2}\endgroup\fi}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}
+
+\paragraph{Motivation: preprocessing and acquisition on lightweight clients.}
+A self-custodial wallet operating on a phone must retain its keys and enough private state to recognize payments, while obtaining ledger data and proof material from external infrastructure. It may be impractical to store or repeatedly download the full history. In the shielded-wallet architecture discussed by the Zcash Foundation \cite{zcashscan}, scanning compact transaction data reduces transfer volume, but targeted follow-up requests can still expose metadata. Other private retrieval systems explicitly trade reusable preprocessing against the communication and computation needed for each later request. Classical PIR \cite{pir} formalizes query privacy. SimplePIR and DoublePIR \cite{simplepir} demonstrate different balances of a database-dependent client hint, server work and online communication; incremental offline/online PIR \cite{incrementalpir} treats the cost of keeping preprocessing useful under database changes. These examples illustrate why memory, source acquisition, update work and cryptographic privacy cannot be regarded as a single resource.
+
+One prospective improvement is to retain a small collection of carefully chosen measurements of accessible data, so that an anticipated family of queries can be answered with fewer later reads. For example, if the requested quantity is a linear combination of ledger or authentication data and part of that combination can be computed from a previously retained sketch, only the residual combination need be obtained from the source. When acquisition costs differ across source positions, the best residual is not necessarily the one with the fewest symbols. Nonlinear observations introduce a second possibility: retaining measurements that make a residual quadratic computation affine. Which measurements are worth retaining, how much acquisition can they save, and when can they be chosen without costly discovery? Exact lower bounds would tell a system designer when no better sketch is possible in a specified model, and exact upper bounds would identify where preprocessing or coordinate changes genuinely help.
+
+We isolate these tradeoffs in an idealized setting where the source is a binary vector, fixed before preprocessing, and is still available for later observations. Coordinate reads and whole parity measurements are different primitives; if a service computes or returns a parity, its actual communication, computation and privacy costs require a separate protocol analysis. Neither sketch size nor the number of reads alone protects the query from a provider observing the access pattern. Moreover, newly appended ledger data are not automatically included in a sketch of an older source. Thus the access laws are mathematical benchmarks for a component of a client design, not a proof of faster or private wallet synchronization. They can be applied to a particular architecture only after specifying its available observations, update procedure and threat model.
+
+\paragraph{From data access to computational coordinates.}
+A second question arises in cryptographic proof compilation and algebraic constraint solving. When an arithmetic relation contains many interacting coordinates, one would like to expose directions in which the residual constraints become linear or decompose into smaller blocks, thereby reducing nonlinear enumeration and gluing costs. Work on lookup-based proving \cite{jolt} illustrates the broader value of exploitable arithmetic structure, but it does not guarantee that useful coordinates exist or can be discovered efficiently in arbitrary systems. A representation change must pay for its construction and the cost of coupling its components. Our quadratic model makes these quantities exact using polar forms and their decompositions. Unlike the acquisition problem, a satisfying point of a constraint system is not given to an observer. A universal polynomial-time method for solving these systems (which admit rank-two encodings of Boolean circuits) would settle $\Pclass$ versus $\NPclass$ and have implications for complexity-based cryptography \cite{oneway}. The results here instead characterize particular access models and parameter regimes.
+
+A source point can be expensive to access in a particular set of coordinates but easy to observe after storing a small number of suitable measurements. A system of equations can likewise become easier after a change of coordinates, although finding that change may itself be computationally expensive. These are distinct resource questions. We investigate them in exact binary models where the accounting can be made explicit.
+
+The first part concerns a source $x\in\F^n$ that is physically available for queries after preprocessing. Its stored sketch is counted separately from subsequent coordinate probes or parity queries. The second part concerns finding a point satisfying a succinctly specified system, with no source available to query. Its coordinates must be found from the description of the equations. The same polar forms occur in both problems, but their resource interpretations differ.
+
+\begin{theorem}[Access frontiers]\label{th:accessmain}
+Let $W\le\F^n$ be the row space of a stored linear sketch, and let $c_i\ge0$ be the cost of probing source coordinate $i$.
+\begin{enumerate}
+\item The exact minimum worst-case acquisition cost of answering a specified parity $a\cdot x$, allowing arbitrary deterministic adaptive decoding, is
+\[
+ d_c(a,W)=\min_{w\in W}\sum_{i:(a+w)_i=1}c_i.
+\]
+\item If an arbitrary deterministic encoder retains $s$ bits and every parity can subsequently be answered with at most $q$ coordinate probes, then
+\[
+ s\ge n-\left\lfloor\log_2\left(\sum_{j=0}^{\min(q,n)}\binom nj\right)\right\rfloor.
+\]
+At $q=1$ this bound is attained by a linear sketch, for every $n\ge1$.
+\item Let $f:\F^n\to\F$ be quadratic, of polar rank $2m$, and let $\delta\in\{0,1\}$ indicate whether $f$ varies along the polar radical. If the preprocessing stores $s$ linearly independent parities chosen for $f$, and online queries may be arbitrary parities at unit cost, the optimal worst-case number is
+\begin{equation}\label{eq:quadratic-main}
+ Q_s(f)=\begin{cases}
+ 0,&s\ge 2m+\delta,\\
+ \max(1,m-s+1),&s<2m+\delta.
+ \end{cases}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+Part (1) is an operational interpretation of the coset-leader metric. Part (2) compares against nonlinear storage, not only linear encoders. Part (3) concerns linear preprocessing and parity queries, not arbitrary nonlinear preprocessing (which could simply store $f(x)$) or ordinary single-bit probes. These distinctions are necessary for the exact statements.
+
+The algorithmic part identifies and constructs two kinds of chart. A common isotropic direction space makes a family of quadratic forms affine on each fiber. The centroid of their polar tensor finds simultaneous decompositions of input and output; remaining linear cross-couplings are retained rather than dropped. Their search and gluing costs are given explicitly. We also prove a cutwise transport identity that measures how a coordinate change can alter flattening ranks independently of its execution time.
+
+\subsection{Relation to prior work}
+The fixed-sketch problem is closely related to classical covering codes \cite{covering} and the systematic query-with-sketch model \cite{garg}. Linear sketching over $\F$ is studied in \cite{kmsy}, including randomized sketches and their relation to XOR communication games. Our model is deterministic, read-only after preprocessing, and requires exact responses. Parity decision trees, their certificate and Fourier-complexity measures, and their applications to linear and quadratic functions are treated in \cite{zhangshi,bck,granularity,mandesanyal}. In particular the known Fourier granularity lower bound \cite{granularity}, applied to the sign of a nondegenerate quadratic, already yields the usual $m+1$ bound in the unsketched case. Zhang \cite[Proposition 2.13]{zhang2026} also states the exact unsketched quadratic parity-tree depth explicitly. The unsketched lemma below is therefore included for completeness, not claimed as new. Our two-stage optimization uses that depth law after affine restriction and the dimension of the period space; it is a direct refinement of established tools rather than a new general parity-tree lower-bound method. We do not claim novelty for ordinary parity decision trees, symplectic normal form, or coset-leader optimization.
+
+Common isotropic spaces of alternating matrix families and their graph-theoretic correspondence were developed by Bei, Chen, Guan, Qiao and Sun \cite{bei}. Our parameterized search is a bounded-codimension construction combined with fiber evaluation; the graph hardness relationship is explicitly credited to that work. Centroid algebras and idempotents are standard tools in computational algebra, including Wilson's algorithms for direct decompositions \cite{wilson}. Related simultaneous polynomial decomposition methods are described in \cite{fang,huang}. The specific setting here is binary functional quadratics, with simultaneous transport of the output space, followed by a separate calculation of the linear defects of the quadratic refinement.
+
+The interface width is the familiar intersection dimension of code trellis states \cite{kashyap,kashyaptree}; the dynamic program uses it after discovering the intrinsic chart. Schmidt rank of operators and flattenings are standard \cite{muller,yelim}. The geometric tensor prices in \cite{openai} motivate assigning a distance times a logarithmic rank to this two-site transport, while cross-view alignment in 360-degree JEPA \cite{jepa} motivates retaining coordinate correspondences rather than requiring representation invariance. Neither reference supplies the access or constraint-solving theorem below. We present exact finite statements and do not claim that they prove a general theory of intelligence or a new physical geometry. Priority of the combined results awaits independent review.
+
+
+\section{Exact access to linear observations}\label{sec:linear}
+A preprocessor sees the full vector $x\in\F^n$ and stores a sketch before the parity vector $a\in\F^n$ is specified. The online phase is given the sketch and $a$ and can adaptively read individual original coordinates. The total acquisition cost of a transcript is the sum of its probe costs, with repeats charged; all retained source-dependent information counts toward storage. Computation is unrestricted in the acquisition model. In particular minimizing the cost of a probe set is not assumed to be computationally easy.
+
+\begin{proof}[Proof of Theorem~\ref{th:accessmain}(1)]
+For the upper bound, choose a minimizing $w\in W$. The stored sketch determines $w\cdot x$. Probe each coordinate in the support of $a+w$ and add the resulting parity. For the lower bound, run an arbitrary correct deterministic decoder on the all-zero source, with its zero linear sketch. Let $I$ be the distinct coordinates read along that path. Every $v\in W^\perp$ with $v_i=0$ for $i\in I$ has the same full transcript by determinism. Correctness forces $a\cdot v=0$ for all these $v$. Taking orthogonal complements gives
+\[
+ a\in W+\Span\{e_i:i\in I\}.
+\]
+Thus $a+w$ is supported in $I$ for some $w\in W$. Its cost is no larger than the cost of the zero transcript, because costs are nonnegative and repeats are charged. The claimed optimum follows.
+\end{proof}
+For any query menu $\mathcal A$, the optimal worst-case cost is $\max_{a\in\mathcal A}d_c(a,W)$. For all parities and unit probe costs this is the covering radius of $W$ \cite{covering}. If the rank $s$ is to be optimized, the exact linear-sketch frontier is
+\[
+ \min_{\dim W\le s}\ \max_{a\in\F^n}\min_{w\in W}\wt(a+w).
+\]
+This is a characterization by a classical code parameter, not a polynomial algorithm for finding an optimal code. When the prescribed sketch has a parity-check matrix $H$ with $t=n-\dim W$ rows, its weighted distance can be computed by the syndrome recurrence
+\begin{align*}
+ D_0(0)&=0,\
+ D_0(b)&=+\infty\quad(b\ne0),\\
+ D_{j+1}(b)&=\min\{D_j(b),c_{j+1}+D_j(b+He_{j+1})\}.
+\end{align*}
+Then $d_c(a,W)=D_n(Ha)$. Induction proves that $D_j$ gives the minimum cost of a subset of the first $j$ positions with the specified syndrome. For rational costs this requires $O(n2^t)$ additions/comparisons on charged finite-bit quantities, and $O(2^t)$ cost entries. Masks can be recovered by storing predecessors or recomputing. A large one-time syndrome table is not assumed free.
+
+\subsection{Arbitrary retained information}
+Now allow a deterministic encoder $E:\F^n\to\bits^s$, with no linearity restriction. The online decoder must answer all parities exactly from this retained value and at most $q$ original-bit probes. It is read-only with respect to retained source-dependent information.
+
+\begin{proof}[Proof of Theorem~\ref{th:accessmain}(2)]
+Fix a nonempty fiber $F=E^{-1}(z)$. On $F$ the retained value is constant. For each $a$, the sign character $(-1)^{a\cdot x}$ is computed by a depth-at-most-$q$ binary coordinate decision tree on $F$. Extend that tree arbitrarily off $F$, terminating branches that never occur on $F$. Each leaf indicator is a product of at most $q$ literals, so the extended sign is a real multilinear polynomial of degree at most $q$. All such functions restricted to $F$ lie in a space of dimension at most
+\[
+ D=\sum_{j=0}^{\min(q,n)}\binom nj.
+\]
+On the other hand the matrix of all Walsh characters restricted to columns in $F$ has column rank $|F|$, since its columns are distinct orthogonal columns of the full Walsh matrix. The restricted characters therefore span all real functions on $F$. Hence $|F|\le D$. The at most $2^s$ fibers cover the $2^n$ sources, proving the lower bound.
+
+For one probe, set $t=\lfloor\log_2(n+1)\rfloor$ and take a full-rank $t\times n$ matrix $H$ whose columns include every nonzero vector of $\F^t$ (fill remaining columns arbitrarily). Set $W=\ker H$ and store its $n-t$ basis parities. If $Ha=0$, the requested parity is already determined. Otherwise choose a column $He_i=Ha$. Then $a+e_i\in W$ and reading $x_i$ suffices. The lower bound is $n-t$, so this linear sketch is optimal even among arbitrary deterministic encoders. Finding the column and the appropriate stored combination is polynomial bit work. Preprocessing reads and encodes the source, and that cost is separate from the one online probe.
+\end{proof}
+For a fixed $q\ge1$, partition the coordinates into $q$ nearly equal nonempty blocks when $n\ge q$. Apply the one-probe construction in each block and combine its parity. This uses at most $q$ probes and retains
+\[
+ n-\sum_{j=1}^q\lfloor\log_2(n_j+1)\rfloor
+\]
+bits. Together with the lower bound, for fixed $q$ as $n\to\infty$ it gives $s_{\min}(n,q)=n-q\log_2 n+O_q(1)$. No exact general-$q$ optimum is claimed. For weighted coordinates, part (1) remains valid, but the arbitrary-encoder lower bound above uses the unweighted probe count.
+
+\section{Quadratic observations after linear preprocessing}\label{sec:quadratic}
+For $f:\F^n\to\F$ of degree at most two in squarefree algebraic normal form, set
+\[
+ B(u,v)=f(u+v)+f(u)+f(v)+f(0).
+\]
+It is an alternating bilinear form. Write $\rank B=2m$, and let $R_0$ be its radical. The restriction $r\mapsto f(r)+f(0)$ to $R_0$ is linear; $\delta=1$ when it is nonzero and $0$ otherwise.
+
+\begin{lemma}[Unsketched parity decision tree]\label{lem:pdt}
+A nonconstant quadratic of polar rank $2m$ has exact deterministic parity decision-tree depth $m+1$. A constant function has depth zero.
+\end{lemma}
+\begin{proof}
+A symplectic basis puts the quadratic in the form $\sum_{i=1}^m a_i b_i$ plus a linear term and a constant. Query the $m$ parities $a_i$. The remaining expression is affine and needs at most one further parity.
+
+For the lower bound, every leaf of a parity decision tree is an affine flat on which the output is constant. A constant flat has an isotropic direction space for $B$. If its codimension were at most $m$, its direction would have dimension at least $n-m$. When $\delta=1$ this is impossible: its intersection with $R_0$ must annihilate the nonzero linear difference on $R_0$, of dimension at most $\dim R_0-1$, and its image in the symplectic quotient has dimension at most $m$.
+
+When $\delta=0$ and $m>0$, the quadratic descends to the nondegenerate $2m$-dimensional quotient. A constant flat of dimension at least $n-m$ must contain the radical in its direction and project to an affine Lagrangian. For each Lagrangian direction $U$, among its $2^m$ cosets exactly one has constant restriction: by nondegeneracy, varying the coset adds every linear form on $U$. On all other cosets the sign sum cancels. Hence the full sign sum of the quadratic equals the sign on that unique constant coset times $2^m$. In particular every constant coset of every Lagrangian has the majority sign. A minority-valued point therefore cannot belong to a constant flat of codimension at most $m$. Its root-to-leaf path must have more than $m$ parity queries. The rank-zero nonconstant case is affine and requires one query. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:accessmain}(3)]
+A rank-$s$ linear sketch partitions the source into cosets of a kernel $K$ of codimension $s$. The restriction of $B$ to $K$ has rank at least $\max(0,2m-2s)$, since removing one ambient dimension removes at most one row and one column of a representing matrix. Every coset has this same polar rank. For $s<m$, Lemma~\ref{lem:pdt} gives a lower bound $m-s+1$ on the online queries. Store $s$ of the symplectic $a_i$ coordinates and query the others, then the remaining parity, to attain it.
+
+If $s\ge m$, one can choose the sketch so that its kernel is isotropic (start by storing all $m$ of the $a_i$). On each fiber $f$ is affine, so at most one additional query suffices. It remains to determine when zero queries suffice. This is exactly when $K$ lies in the period space
+\[
+ \{v:f(x+v)=f(x)\ \text{for all }x\}
+ =\{v\in R_0:f(v)=f(0)\}.
+\]
+Indeed, $f(x+v)+f(x)=B(x,v)+f(v)+f(0)$. That space has codimension $2m+\delta$. If $s$ is at least this value, choose $K$ inside it. Otherwise some fiber is nonconstant and requires a query. This includes the constant case and proves \eqref{eq:quadratic-main} for all $s$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.075cm,y=.075cm,font=\small]
+\draw[-{Stealth}] (0,0)--(139,0) node[right]{stored $s$};
+\draw[-{Stealth}] (0,0)--(0,76) node[above]{$Q_s$};
+\foreach \x in {0,32,64,96,128}{\draw (\x,0)--(\x,-1.8) node[below] {\x};}
+\foreach \y in {1,17,33,49,65}{\draw (0,\y)--(-1.8,\y) node[left]{\y};\draw[ink!15] (0,\y)--(128,\y);}
+\draw[sea,very thick] (0,65)--(64,1)--(127,1);
+\draw[sea,dashed] (127,1)--(128,0);
+\fill[sea] (128,0) circle (2pt);
+\node[sea,anchor=west] at (28,46){$m-s+1$};
+\node[sea,anchor=south] at (96,3){one further parity};
+\end{tikzpicture}
+\caption{The exact frontier for a nondegenerate quadratic on 128 bits. Stored measurements and online parity queries are both linear forms; coordinate probes are a different model. The line guides the eye between integer storage sizes.}
+\label{fig:frontier}
+\end{figure}
+
+\section{Common isotropic fibers and their discovery}\label{sec:isotropic}
+Now the input is an explicit quadratic system $q_i(x)=0$, $1\le i\le M$, rather than an existing unknown source. Its polar forms are $B_i$. A linear subspace $U\le\F^n$ is common isotropic if $B_i|_{U\times U}=0$ for every $i$. Let $k_*$ be the smallest possible codimension of such a subspace. It is invariant under invertible affine changes of input coordinates. We charge the explicit ANF coefficients and the work of discovering $U$.
+
+\begin{theorem}[Isotropic fiber evaluation]\label{th:fiber}
+Given a common isotropic subspace $U$ of codimension $k$ and a complement $V$, exact counting and witness recovery reduce to $2^k$ binary linear systems. For a basis $u_1,\ldots,u_h$ of $U$ and a point $a\in V$, the fiber equation is
+\begin{align*}
+ A(a)y&=q(a),\\
+ A_{ij}(a)&=q_i(u_j)+q_i(0)+B_i(a,u_j).
+\end{align*}
+If consistent, the fiber has exactly $2^{h-\rank A(a)}$ points; otherwise it is empty. Conversely, $U$ is common isotropic whenever every $q_i$ restricts to an affine function on every coset of $U$.
+\end{theorem}
+\begin{proof}
+Successively adding each direction $u_j$ to a point changes $q_i$ by $q_i(u_j)+q_i(0)+B_i(x,u_j)$. Its dependence on any previous direction in $U$ vanishes by isotropy. Thus
+\[
+ q_i\left(a+\sum_j y_j u_j\right)=q_i(a)+\sum_j A_{ij}(a)y_j.
+\]
+The consistency and count assertions are Gaussian elimination and rank-nullity. The converse follows by taking second differences within a coset. Enumeration of the complement and row reduction give the charged runtime $2^k\poly(N)$, where $N$ is the explicit input length. A compatible fiber gives an original witness by the displayed change of coordinates.
+\end{proof}
+The same parameter $k_*$ is the minimum rank of a linear sketch after which all the $q_i$ are affine on each retained fiber. In the access model the sketch values are supplied by the source; in the constraint-solving model there are $2^k$ possible values to try. The two cost interpretations must not be confused.
+
+\begin{theorem}[Bounded-codimension coordinate discovery]\label{th:fpt}
+Given an explicit family of alternating binary matrices and $k$, one can find a common isotropic subspace of codimension at most $k$, or determine that none exists, in time $2^{O(k^2)}\poly(N)$. If every matrix has rank at most two, the bound improves to $O(3^k\poly(N))$. Both include the search for the coordinates, not merely evaluation in a supplied chart.
+\end{theorem}
+\begin{proof}
+Work within a current ambient space with residual codimension budget $j$. If all restricted forms vanish, return that space. If some restricted form has rank $2r>2j$, no feasible subspace exists: in its nondegenerate quotient an isotropic image has dimension at most $r$, and hence the original codimension is at least $r$. Otherwise choose a nonzero restricted form of rank $R\le2j$. Any feasible subspace has a proper image in the quotient by its radical. Some nonzero functional on the quotient annihilates that image, and its pullback is a member of the row space of the form. Branch over all $2^R-1$ nonzero such functionals, restrict to their hyperplanes, and recur with budget $j-1$. A feasible target survives at least one branch. Induction proves correctness and completeness. The product of branching bounds is at most $2^{k(k+1)}$ with polynomial work at each node; rank-two forms stay rank at most two under restriction, leaving at most three branches. Depth-first traversal can enumerate branches without storing them all.
+\end{proof}
+Iterative deepening up to $k_*$ and Theorem~\ref{th:fiber} give exact counting and reconstruction in the same asymptotic bounds. In general, the sufficient regime for polynomial time from this bound is $k_*=O(\sqrt{\log N})$; in the rank-two case it is $k_*=O(\log N)$. Merely supplying a chart without discovering it gives the different $2^{k_*}\poly(N)$ evaluation bound. This distinction avoids conflating a coordinate-existence condition with a polynomial-time algorithm for finding the coordinates.
+
+\subsection{A dense but low-codimension family}
+In coordinates $(a,b,y_1,\ldots,y_{n-2})$, split the $y$ variables into two nonempty groups of sizes $p,q$. Impose $(1+a)y_i+b=0$ on the first group and $(1+b)y_i+a=0$ on the second. Every polar form has rank two. Their common radical is zero, since being in every radical forces $a=b=0$ and all $y_i=0$. Yet $U=\{a=b=0\}$ is common isotropic of codimension two. No common isotropic hyperplane exists: the sum of one polar form from each group has rank four, and isotropy for each implies isotropy for their sum. Hence $k_*=2$ under any invertible affine scrambling. The four base points $(a,b)$ contribute, in order $(0,0),(0,1),(1,0),(1,1)$, the counts $1,2^q,2^p,0$. The exact count is $1+2^p+2^q$. This example has a nontrivial varying-rank fiber chart, despite the absence of any common constant-difference direction.
+
+\subsection{Known hardness of the parameter}
+For a graph $G$ use the forms associated with the equations $x_i x_j=0$ on its edges. The maximum common isotropic dimension equals the independence number $\alpha(G)$, a relationship established in the broader alternating-space framework of \cite{bei}. For completeness, a binary proof is short. An independent vertex set spans an isotropic coordinate subspace. On an arbitrary common isotropic $U$, the two coordinate functionals restricted to $U$ are dependent on every edge. If both are nonzero they are equal. Hence the nonzero coordinate functionals are constant within each connected component induced by active vertices. They span $U^*$, so $\dim U$ is at most the number of those components. One vertex from each component is independent, proving the reverse bound. Thus $k_*=n-\alpha(G)$, which is NP-hard to optimize in general. The clique has $k_*=n-1$, while its equations have the easily described solutions zero and the coordinate unit vectors. The parameter measures a representation class, not inherent satisfiability hardness.
+
+Every Boolean circuit can be encoded using rank-at-most-two polar forms: for an AND gate write $z+ab=0$ and use affine equations for XOR, NOT and output pins. An ordinary 3-CNF similarly uses one private bit $u$ for a clause with violation bits $a,b,c$, imposing $u+ab=0$ and $uc=0$. The auxiliary values are uniquely determined by the original assignment. These gate-lift encodings put general Boolean constraints into the model but do not prove a uniform logarithmic bound on $k_*$. The graph family already contradicts that bound as a general assertion about quadratic presentations.
+
+\section{Intrinsic direct-sum charts}\label{sec:centroid}
+Let $Q:V\to W$ be an explicit vector-valued quadratic map, with $V,W$ binary vector spaces. Normalize $q(x)=Q(x)+Q(0)$ and polarize to $B(u,v)=q(u+v)+q(u)+q(v)$. A change of chart $Q'(x)=D Q(Ax+b)+c$ for invertible linear $A,D$ gives
+\begin{equation}\label{eq:transportpolar}
+ B'(u,v)=D B(Au,Av),\qquad q'(x)=D(q(Ax)+B(Ax,b)).
+\end{equation}
+The constant and affine-linear terms of $Q$ disappear from the polar tensor; they must be restored in the gluing calculation below.
+
+Assume first that $B$ is full (its values span $W$) and its common radical is zero. Define its centroid
+\[
+ Z(B)=\{(E,F)\in\operatorname{End}(V)\times\operatorname{End}(W):
+ B(Eu,v)=B(u,Ev)=F B(u,v)\ \text{for all }u,v\}.
+\]
+This is the established bilinear-map centroid mechanism \cite{wilson}. We give the short binary construction to fix precisely the kind of direct decomposition being recovered.
+
+\begin{theorem}[Centroid chart]\label{th:centroid}
+Under the fullness and trivial-radical assumptions, a complete set of primitive orthogonal idempotents $(E_i,F_i)$ of $Z(B)$ can be computed in polynomial bit time. Their images $V_i,W_i$ yield the finest simultaneous direct-sum decomposition of the polar tensor on both input and output spaces. The unordered projector system transports exactly under \eqref{eq:transportpolar}:
+\[
+ E_i'=A^{-1}E_iA,\qquad F_i'=DF_iD^{-1}.
+\]
+\end{theorem}
+\begin{proof}
+The centroid equations are linear in the entries of $E,F$; evaluate them on pairs of basis vectors to obtain a basis by Gaussian elimination. Fullness and trivial radical make both projections of the centroid faithful. For two centroid elements,
+\[
+ B(EE'u,v)=FF'B(u,v)=B(E'u,Ev)=F'FB(u,v).
+\]
+Fullness gives $FF'=F'F$ and nondegeneracy gives $EE'=E'E$. Together with the defining identities this proves that the centroid is a commutative unital algebra under componentwise composition.
+
+An idempotent $(E,F)$ gives direct decompositions of $V,W$ into images and kernels. Cross-polar terms vanish by $B(Eu,(I-E)v)=F(I-F)B(u,v)=0$, and the within-block terms take values in the corresponding output blocks. Conversely every simultaneous direct-sum decomposition of this kind gives orthogonal centroid projectors. This is a stronger requirement than making each scalar output form block diagonal with a shared output space.
+
+In characteristic two, $z\mapsto z^2+z$ is linear on this commutative algebra. Compute its kernel by squaring basis elements and solving a second linear system. It consists of all idempotents. Starting from the identity, for every basis element $e$ of this kernel split every current piece $f$ into $ef$ and $(1-e)f$, dropping zero pieces. At the end every idempotent acts by zero or identity on each surviving piece, since the chosen basis spans the idempotents. Thus each piece is primitive. Two complete primitive decompositions refine each other through their products and hence agree up to order. There are at most $\min(\dim V,\dim W)$ pieces, so splitting and recovering their image bases is polynomial work. Finally conjugation by $A,D$ identifies the two centroid algebras and transports their primitive idempotents. The translations in \eqref{eq:transportpolar} have no effect on the polar tensor.
+\end{proof}
+A chosen basis within a primitive image need not itself be canonical. The unordered projectors are the invariant object. This is an exact coordinate recovery, not a statement that the resulting components always have small dimension.
+
+\subsection{Restore the quadratic-refinement defect}
+For $x=\sum_i x_i$, $x_i\in V_i$, the cross-polar terms vanish, so $q(x)=\sum_iq(x_i)$. Set $q_i(v)=F_iq(v)$ for $v\in V_i$. When $j\ne i$ the map $L_{ji}(v)=F_jq(v)$ on $V_i$ is linear, since its polar part is zero. Therefore
+\begin{equation}\label{eq:linear-defect}
+ q(x)=\sum_iq_i(x_i)+Lx,
+ \qquad Lx=\sum_{j\ne i} L_{ji}x_i.
+\end{equation}
+The whole discrepancy between the polar decomposition and the true quadratic map is linear. Its coefficients follow by evaluating on component basis vectors. The translations in \eqref{eq:transportpolar} add only block-local linear terms to this expression in the transported chart.
+
+\begin{proposition}[Exact grouping]\label{prop:group}
+Connect $i,j$ in an undirected graph if $L_{ij}\ne0$ or $L_{ji}\ne0$. The connected components of this graph are the finest groups of the primitive polar pieces yielding an independent simultaneous input/output decomposition of the normalized map $q$ itself.
+\end{proposition}
+\begin{proof}
+Any decomposition of $q$ of this kind polarizes to a decomposition of $B$, hence groups its primitive pieces by Theorem~\ref{th:centroid}. If a grouping respects $q$, evaluate on one input component to see that all off-diagonal maps across groups must vanish. Conversely, if they vanish, \eqref{eq:linear-defect} separates by groups. Thus connected components are exactly the required groups.
+\end{proof}
+Merging can be unnecessarily expensive. Instead, keep the primitive blocks and explicitly retain the shared information in $Lx$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\foreach \i in {1,2,3,4}{\node[draw=sea,rounded corners,fill=sea!8,minimum width=1.5cm,minimum height=.9cm] (v\i) at ({2.1*(\i-1)},0) {$V_{\i}$};}
+\foreach \i in {1,2,3}{\pgfmathtruncatemacro{\j}{\i+1}\draw[-{Stealth},ink,thick] (v\i.east)--node[above,scale=.8]{$L_{\j\i}$}(v\j.west);}
+\draw[dashed,ink] (3.15,-.85)--(3.15,.85);
+\node[below] at (3.15,-.85) {shared output interface};
+\end{tikzpicture}
+\caption{An intrinsic polar decomposition with one-way linear couplings. The polar pieces are kept separate; only the output directions shared across a cut need to be glued.}
+\end{figure}
+
+\subsection{Charged gluing}
+For each primitive block define the attainable output set $S_i=\{q(v):v\in V_i\}$ in the \emph{whole} output space $W$. Store one original vector for each attained output. Let $U_i=\Span S_i$, which can be computed from $q(v)$ on a basis of $V_i$ and the polar values on pairs of basis vectors. Indeed those vectors span every quadratic evaluation, and every polar value is a sum of three such evaluations.
+
+In an ordering of the components, put
+\[
+ P_j=\sum_{i\le j}U_i,\qquad R_j=\sum_{i>j}U_i,
+ \qquad w_j=\dim P_j+\dim R_j-\dim(P_j+R_j).
+\]
+A partial output at the cut can extend to the prescribed normalized target $t$ only if it belongs to $P_j\cap(t+R_j)$, an affine set of size either zero or $2^{w_j}$. This is the same syndrome interface as for code trellises \cite{kashyap,kashyaptree}.
+
+\begin{theorem}[Intrinsic-chart gluing algorithm]\label{th:glue}
+After the polynomial-time chart discovery, decision and witness reconstruction for $q(x)=t$ have charged runtime
+\[
+ \poly(N)\,2^{d_{\max}+w_{\max}},
+\]
+where $d_{\max}=\max_i\dim V_i$ and $w_{\max}=\max_j w_j$ for the chosen component order. The algorithm does not require guessing the hidden input or output coordinate systems. The bound includes enumerating the local block tables.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:linear-defect}, $q(x)=t$ if and only if $t\in S_1+\cdots+S_k$. Enumerate each $S_i$ and retain one preimage per output. At step $j$, add each output of $S_j$ to the current partial outputs, discard values outside $t+R_j$, and keep one prefix witness per distinct retained output. Induction shows that this retains exactly the extendible-by-span partial outputs actually attained by processed blocks. Every future decision depends on the prefix only through its output, so merging equal outputs cannot remove a feasible original solution. The final table contains $t$ precisely when a solution exists. The total number of additions and tests is bounded by
+\[
+ \sum_i 2^{\dim V_i}+\sum_j2^{w_{j-1}}|S_j|,
+\]
+with polynomial work for all syndrome tests and stored witnesses. This is the claimed bound. There is no assertion that the chosen ordering is optimal or that $d_{\max},w_{\max}$ are always logarithmic.
+\end{proof}
+For a path of components with cross-map ranks at most $h$, a cut between consecutive components has common span supported only on the two boundary output blocks, in the two respective incoming cross-map images. Thus $w_j\le2h$, and for one-way couplings $w_j\le h$. A completely merged direct-sum chart may consist of one large block even though this linear interface is small.
+
+\subsection{Preprocessing degenerate polar tensors}
+For a general explicit quadratic map $Q:V\to W$ and target $y$, let $W_0=\Span B(V,V)$. If $W_0\ne W$, the projected equation in $W/W_0$ is affine-linear. Solve it by elimination. If consistent, parameterize its solution space by an affine section and restrict the remaining quadratic equation to that space, retaining only $W_0$ output coordinates; otherwise report inconsistency. At least one output coordinate has been eliminated.
+
+If the common radical $R_0$ is nonzero, choose $V=U\oplus R_0$. Then $Q(u+r)=Q(u)+q(r)$ and $q|_{R_0}$ is linear. Put $I=q(R_0)$. Existence is equivalent to $Q(u)=y\pmod I$ for some $u\in U$. After solving the smaller equation, solve $q(r)=y+Q(u)$ by elimination. Each such step reduces the input dimension strictly. Iterating both steps reduces $\dim V+\dim W$ at every nonterminal stage. Quadratic coefficients in a new chart are recovered by evaluations at zero, basis vectors and their pairwise sums, all polynomially many. The composed sections and fiber reconstruction maps have polynomial description and execution cost. A nontrivial terminal polar tensor is full and has zero radical, as needed in Theorem~\ref{th:centroid}; if no output equations remain any input suffices. These operations preserve existence and permit reconstruction, not necessarily a unique chosen chart or all counts without additional multiplicity accounting.
+
+\subsection{An intrinsic obstruction}
+Even simple constraint systems can have an irreducible polar chart. For even $n\ge4$, let
+\[
+ Q_i(x)=x_i+x_ix_{i+1},\quad i\pmod n,
+\]
+and prescribe target one at even indices and zero at odd indices (using zero-based indexing). There is exactly one solution: every even index is one and its successor is zero. The polar forms are the alternating edge forms of a cycle, spanning the output with no common radical. Self-adjointness in the centroid equations for an edge $ij$ forces rows $i,j$ of $E$ to be supported on $\{i,j\}$ and their diagonal entries to agree: evaluate on basis pairs with one index outside the edge, then on $(e_i,e_j)$. Intersecting the two incident edge supports at each vertex makes $E$ diagonal, and connectivity makes it scalar. Fullness then makes $F$ the same scalar. Hence no nontrivial centroid idempotent exists, and $d_{\max}=n$ under any invertible affine input/output change. The solution is nonetheless elementary.
+
+One can expose its forced pins by a degree-three Boolean polynomial lift: for an equation $f_i=x_i(1+x_{i+1})+1=0$, multiplication modulo the Boolean relations gives $(1+x_i)f_i=1+x_i$ and $x_{i+1}f_i=x_{i+1}$. Thus affine information absent from the polar chart can occur in a small lifted coefficient space. This elementary Macaulay calculation is an illustration of degree-bounded algebraic reasoning \cite{clegg}, not a universal low-degree certificate theorem. The centroid obstruction is a property of the chosen atlas.
+
+\section{Exact cut price of affine transport}\label{sec:rank}
+Fix a partition $V=V_L\oplus V_R$ and an invertible binary linear map $A$ with blocks $A_{LL},A_{LR},A_{RL},A_{RR}$. An affine transformation $x\mapsto Ax+b$ gives a permutation tensor $U_A$ over any coefficient field $K$. Its operator Schmidt rank is the matrix rank after regrouping input and output coordinates on the left into one row index and the corresponding coordinates on the right into one column index. This algebraic definition agrees with operator Schmidt rank over the complex numbers \cite{muller}; no Hilbert-space assumptions are needed for the following exact formula.
+
+\begin{theorem}[Transport rank]\label{th:transport}
+For the regrouped permutation tensor,
+\[
+ \rank_K U_A=2^{\rho(A)},\qquad
+ \rho(A)=\rank_{\F}A_{LR}+\rank_{\F}A_{RL}.
+\]
+In particular $\rho(A^{-1})=\rho(A)$ and $\rho(AB)\le\rho(A)+\rho(B)$. For any nonzero compatibility tensor $T$ on the binary source and its transform $T_A=U_AT$, the flattening ranks across $L\mid R$ satisfy
+\[
+ \left|\log_2\rank_K T_A-\log_2\rank_K T\right|\le\rho(A).
+\]
+\end{theorem}
+\begin{proof}
+An entry of the reshuffled matrix is one precisely when
+\begin{align*}
+ y_L+A_{LL}x_L+b_L&=A_{LR}x_R,\\
+ y_R+A_{RR}x_R+b_R&=A_{RL}x_L.
+\end{align*}
+Give each row the pair of labels $(y_L+A_{LL}x_L+b_L,A_{RL}x_L)$, and each column $(A_{LR}x_R,y_R+A_{RR}x_R+b_R)$. They match precisely when the entry is one. The possible common labels are exactly $\im A_{LR}\times\im A_{RL}$, each labeling a nonempty all-ones rectangle with row and column sets disjoint from those of the other labels. Each rectangle has rank one over any field, proving the formula.
+
+For the inverse, $\rank A_{RL}=\dim V_L-\dim(A V_L\cap V_L)$, and applying $A$ to $A^{-1}V_L\cap V_L$ preserves its intersection dimension. Likewise for $A_{LR}$. Composition is subadditive by block multiplication and matrix rank subadditivity. A factorization of the reshuffled operator of rank $2^{\rho(A)}$ writes the operator as a sum of that many products of local linear maps. Each product transforms $T$ without increasing its flattening rank, proving $\rank T_A\le2^{\rho(A)}\rank T$. Apply the inverse for the other inequality.
+\end{proof}
+At sites a distance $\ell$ apart, the rank-based two-site price is $\ell\rho(A)$, in the normalization of the Euclidean tensor geometry manuscript \cite{openai}. This is a communication or representation price in that model, not total arithmetic execution time. A dense binary transform with $\rho(A)$ linear in $n$ still has a direct $O(n^2)$ bit-operation implementation. The atlas algorithm charges its own discovery, local enumeration and gluing costs separately.
+
+\section{Scope and reproducibility}
+The results give exact acquisition frontiers and explicit parameterized constraint-solving constructions. Some component methods (covering-code metrics, parity decision trees, centroids, symplectic normal forms and syndrome states) are classical and are cited as such. The storage/online split, the precise combined cost laws, and the use of linear refinement defects after intrinsic polar discovery are the particular statements offered for review. Theorems~\ref{th:fpt} and \ref{th:glue} are not universal polynomial-time algorithms for arbitrary binary quadratic systems: the parameters in their exponents may grow linearly. A source that can be queried in the access model is not supplied in the existential constraint model. There is no resolution of $\Pclass$ versus $\NPclass$ in these statements.
+
+The review bundle includes independent finite tests of the access formulas and the original atlas reference implementation, with recorded seeded checks of coordinate transport, primitive projectors and quadratic fiber reconstruction. The new independent review script checks 748 optimal quadratic storage/access frontiers by exhaustive parity-tree optimization on small affine fibers, 240 weighted zero-transcript comparisons, 1,470 one-read syndrome cases, and 420 bounded-codimension decisions. All assertions pass. Such tests are checks of mathematical identities on finite examples, not proofs of asymptotic claims or comparisons with industrial solvers. Earlier CIG V0.2--V0.3 and V0.13--V0.14 notes provided the basis of this consolidation. The original V0.3 general bounded-codimension runtime needs the $\sqrt{\log N}$ sufficient regime stated here; the rank-two case retains the logarithmic regime. This draft was developed with AI assistance. It has not been independently peer reviewed or formally verified in Lean, and no priority claim is made without further comparison to the literature.
+
+\section{Conclusion and open directions}\label{sec:conclusion}
+\paragraph{Significance for query complexity.} Theorem~\ref{th:accessmain} establishes three exact access laws. Adaptation cannot improve the weighted coset-leader cost of a fixed linear sketch. For all-parity queries, nonlinear storage cannot beat the linear construction at the one-coordinate-read boundary. For one quadratic observation, the polar rank and radical determine the complete linear-storage--parity-query frontier. These laws provide benchmarks for the systematic query-with-sketch model \cite{garg} and parity decision trees \cite{zhangshi,granularity,mandesanyal}. They concern distinct observation primitives: one parity query is not a collection of charged coordinate reads, and nonlinear storage could trivially retain the value of a single known Boolean function.
+
+Parity decision trees are connected to the log-rank question for XOR functions \cite{mandesanyal}. Zhang's November 2026 preprint \cite{zhang2026} gives a spectral-norm bound for unsketched parity-tree depth of bounded-degree Boolean functions. The exact quadratic frontier motivates studying how such bounds change under linear preprocessing, and whether algebraic rank or Fourier structure characterizes optimal retained information. We do not infer a higher-degree or communication-complexity result.
+
+\paragraph{Significance for computational algebra.} Theorems~\ref{th:fiber}, \ref{th:fpt} and~\ref{th:glue} exploit isotropic fibers or intrinsic polar blocks with linear cross-couplings, charging both coordinate discovery and gluing. Theorem~\ref{th:transport} separately measures the change in flattening complexity that a coordinate transform can incur. These results provide quantitative benchmarks for comparing charts in symbolic solvers, algebraic constraint compilation and tensor algorithms. The irreducible polar example with an elementary solution shows why this particular decomposition is not a general characterization of search complexity.
+
+\paragraph{Implications for client and database architecture.} The exact access laws suggest a method for evaluating data layouts before implementing a new retrieval protocol: specify the future observation family, price the available source probes, calculate the achievable storage--acquisition frontier, and only then account for the cryptographic wrapper, update mechanism and computation of the observations. A meaningful follow-up would compare static and incrementally updated retained state in a wallet catch-up or private database setting, with separate client storage, download, server work and leakage metrics. PIR hints \cite{simplepir,incrementalpir} give a practical baseline but are not the same as the linear sketches analyzed here. For proving systems, the complementary experiment is to measure whether discovered polar charts reduce nonlinear constraint and gluing costs enough to justify their discovery and transport costs. These experiments would test the applicability of the models; no deployment performance or privacy gain is claimed in this paper.
+
+\subsection{Questions for further investigation}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Optimal storage beyond one read.} For deterministic encoders answering every parity, how tight is the dimension lower bound in Theorem~\ref{th:accessmain}(2) for two or more coordinate reads? When is an optimal encoder linear, so that the problem reduces to minimizing covering radius, and when can a genuinely nonlinear encoder improve the optimum? The fixed-$q$ asymptotic estimate in Section~\ref{sec:linear} leaves the finite-parameter optimum unresolved. Weighted queries and restricted query menus give related, more refined problems for the design of exact systematic data structures.
+\item \textbf{Higher-degree access and shared sketches.} Can one determine exact or nearly sharp storage--parity-query frontiers for cubic or higher-degree observations, or for a family of quadratic observations sharing one retained sketch? The single-function formula suggests measuring the change of derivative spaces under restrictions to affine fibers. A shared sketch cannot generally be optimized independently for each member of the family. Connections to Fourier bounds, common isotropic spaces and the complexity of choosing the sketch deserve separate study.
+\item \textbf{Adaptive discovery and lifted charts.} Can bounded-degree algebraic lifts expose additional low-dimensional components when the original polar tensor is irreducible? For structured families, can a useful component order and gluing bound be found with polynomial cost, rather than selected in advance? The rank-two search provides one tractable parameter regime; a general rank family has a different dependence on codimension, and arbitrary systems need not satisfy either favorable regime. The Macaulay example in Section~\ref{sec:centroid} suggests testing lifted-coordinate discovery against existing algebraic elimination methods \cite{clegg}. A further question is how to optimize a sequence of coordinate changes jointly with its local enumeration and interface costs, without mistaking a rank-based transport price for an arithmetic-time lower bound.
+\end{enumerate}
+
+These directions are proposed extensions, not claims of priority. In conclusion, the paper establishes exact finite models in which storage, observation, coordinate discovery and representation complexity can be measured separately, and shows when their interaction yields constructive algorithms for structured constraints.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

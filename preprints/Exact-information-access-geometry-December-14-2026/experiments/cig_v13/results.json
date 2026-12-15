@@ -1,0 +1,179 @@
+{
+  "seed": 20261214,
+  "small_bruteforce_and_cross_view_checks": 20,
+  "dense_controls": [
+    {
+      "n": 16,
+      "m": 4,
+      "centroid_dim": 4,
+      "primitive_polar_blocks": 4,
+      "polar_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "linear_gluing_edges": 0,
+      "chart_dims": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "elimination_seconds": 0.0017903030002344167,
+      "compile_seconds": 0.006833147000179451,
+      "independent_second_view_verified": true,
+      "status": "sat",
+      "local_assignments_examined": 10,
+      "local_assignments_bound": 64,
+      "ambient_points": "65536",
+      "nonzero_cross_terms": 109,
+      "witness_verified": true
+    },
+    {
+      "n": 32,
+      "m": 8,
+      "centroid_dim": 8,
+      "primitive_polar_blocks": 8,
+      "polar_dims": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "linear_gluing_edges": 0,
+      "chart_dims": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "elimination_seconds": 0.031887940999695275,
+      "compile_seconds": 0.11590174499997374,
+      "independent_second_view_verified": true,
+      "status": "sat",
+      "local_assignments_examined": 12,
+      "local_assignments_bound": 128,
+      "ambient_points": "4294967296",
+      "nonzero_cross_terms": 493,
+      "witness_verified": true
+    },
+    {
+      "n": 48,
+      "m": 12,
+      "centroid_dim": 12,
+      "primitive_polar_blocks": 12,
+      "polar_dims": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "linear_gluing_edges": 0,
+      "chart_dims": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "elimination_seconds": 0.2061772080000992,
+      "compile_seconds": 0.8717761620000601,
+      "status": "sat",
+      "local_assignments_examined": 22,
+      "local_assignments_bound": 192,
+      "ambient_points": "281474976710656",
+      "nonzero_cross_terms": 1127,
+      "witness_verified": true
+    }
+  ],
+  "linear_defect_control": {
+    "n": 48,
+    "m": 12,
+    "centroid_dim": 12,
+    "primitive_polar_blocks": 12,
+    "polar_dims": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "linear_gluing_edges": 11,
+    "chart_dims": [
+      48
+    ],
+    "elimination_seconds": 0.19084262699971077,
+    "compile_seconds": 0.26827778099959687,
+    "local_assignments_examined": 192,
+    "maximum_cut_width": 1,
+    "peak_live_states": 2,
+    "transitions": 90,
+    "order": [
+      9,
+      0,
+      8,
+      6,
+      5,
+      2,
+      7,
+      1,
+      11,
+      4,
+      3,
+      10
+    ],
+    "glued_solve_seconds": 0.008266323000043485,
+    "status": "sat",
+    "witness_verified": true
+  },
+  "transport_price_checks": 175,
+  "indecomposable_singleton": {
+    "n": 12,
+    "m": 12,
+    "centroid_dim": 1,
+    "primitive_polar_blocks": 1,
+    "polar_dims": [
+      12
+    ],
+    "linear_gluing_edges": 0,
+    "chart_dims": [
+      12
+    ],
+    "elimination_seconds": 0.004676672999721632,
+    "compile_seconds": 0.005142510000041511,
+    "actual_solutions": 1
+  },
+  "degenerate_input_status": "nonzero common polar radical",
+  "seconds": 1.7718667199997071
+}

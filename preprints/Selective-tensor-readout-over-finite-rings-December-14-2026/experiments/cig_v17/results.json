@@ -1,0 +1,22 @@
+{
+  "random_programs": 360,
+  "zero_programs": 69,
+  "nonzero_programs": 291,
+  "exhaustive_word_comparisons": 10853,
+  "module_span_comparisons": 160,
+  "largest_random_binary_width": 5,
+  "large_control": {
+    "n": 80,
+    "h": 100,
+    "ambient_words": "1208925819614629174706176",
+    "input_width": 3,
+    "output_width": 2,
+    "supported_words": "1099511627776",
+    "minimum_layer_words": "549755813888",
+    "valuation": 50,
+    "witness": "11000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "word_checks": 1000,
+    "seconds": 0.01608461399996486
+  },
+  "total_seconds": 0.5318466010000975
+}

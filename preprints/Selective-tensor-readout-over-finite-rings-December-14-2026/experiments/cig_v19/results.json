@@ -1,0 +1,92 @@
+{
+  "support_density_checks": 486,
+  "full_support_rank_checks": 486,
+  "cross_layout_rank_checks": 100,
+  "signed_selector_checks": 80,
+  "guarded_period_checks": 140,
+  "exhaustive_cut_control": {
+    "n": 16,
+    "rank_H": 8,
+    "cuts_exhausted": 51766,
+    "minimum_width_on_balanced_range": 2,
+    "balanced_half_cuts": 12870,
+    "half_cuts_deficit_at_most_2": 12862,
+    "half_cut_width_histogram": {
+      "7": 5092,
+      "6": 4652,
+      "8": 1992,
+      "5": 984,
+      "4": 144,
+      "3": 6
+    },
+    "H_columns_hex": [
+      "0xfe",
+      "0xc5",
+      "0x60",
+      "0x36",
+      "0xed",
+      "0xc7",
+      "0xcc",
+      "0x3c",
+      "0xd5",
+      "0xa3",
+      "0x4b",
+      "0xb4",
+      "0x3e",
+      "0x17",
+      "0x37",
+      "0x8"
+    ]
+  },
+  "anchor_controls": [
+    {
+      "n": 64,
+      "rank_H": 32,
+      "solution_count": "4294967296",
+      "sampled_half_cuts": 128,
+      "minimum_sampled_width": 28,
+      "maximum_sampled_width": 32,
+      "selector_width": 1,
+      "selected_word": "0x3f570893",
+      "selection_seconds": 9.936900005413918e-05,
+      "witness_verified": true
+    },
+    {
+      "n": 128,
+      "rank_H": 64,
+      "solution_count": "18446744073709551616",
+      "sampled_half_cuts": 128,
+      "minimum_sampled_width": 60,
+      "maximum_sampled_width": 64,
+      "selector_width": 1,
+      "selected_word": "0x87bee418e72f0190",
+      "selection_seconds": 0.00038540700006706174,
+      "witness_verified": true
+    },
+    {
+      "n": 256,
+      "rank_H": 128,
+      "solution_count": "340282366920938463463374607431768211456",
+      "sampled_half_cuts": 128,
+      "minimum_sampled_width": 125,
+      "maximum_sampled_width": 128,
+      "selector_width": 1,
+      "selected_word": "0x10011041f3552e18da89b3b6d85f4960b",
+      "selection_seconds": 0.0017319150001640082,
+      "witness_verified": true
+    },
+    {
+      "n": 512,
+      "rank_H": 256,
+      "solution_count": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "sampled_half_cuts": 128,
+      "minimum_sampled_width": 252,
+      "maximum_sampled_width": 256,
+      "selector_width": 1,
+      "selected_word": "0x2e3d9f518a274829513f6971153013c7f109b69f0d13f8dfdd26b70a70f9d1bd",
+      "selection_seconds": 0.011454518999926222,
+      "witness_verified": true
+    }
+  ],
+  "total_seconds": 3.446258802000102
+}

@@ -1,0 +1,208 @@
+\begin{thebibliography}{10}
+
+\bibitem{amv}
+Matthew Anderson, Dieter van Melkebeek, and Ilya Volkovich.
+\newblock Derandomizing polynomial identity testing for multilinear
+  constant-read formulae.
+\newblock Full paper draft, 2010.
+\newblock \url{https://pages.cs.wisc.edu/~dieter/Papers/r-pit-full.pdf}.
+
+\bibitem{jolt}
+Arasu Arun, Srinath Setty, and Justin Thaler.
+\newblock Jolt: {SNARKs} for virtual machines via lookups.
+\newblock In {\em Advances in Cryptology---EUROCRYPT 2024}, 2024.
+\newblock \url{https://eprint.iacr.org/2023/1217}.
+
+\bibitem{arvindrings}
+V.~Arvind, Partha Mukhopadhyay, and Srikanth Srinivasan.
+\newblock New results on noncommutative and commutative polynomial identity
+  testing.
+\newblock ECCC TR08-025, revision 2, 2008.
+\newblock \url{https://eccc.weizmann.ac.il/report/2008/025/}.
+
+\bibitem{zerocash}
+Eli Ben-Sasson, Alessandro Chiesa, Christina Garman, Matthew Green, Ian Miers,
+  Eran Tromer, and Madars Virza.
+\newblock Zerocash: Decentralized anonymous payments from {Bitcoin}.
+\newblock In {\em IEEE Symposium on Security and Privacy}, pages 459--474,
+  2014.
+\newblock \url{https://doi.org/10.1109/SP.2014.36}.
+
+\bibitem{bsv}
+Vishwas Bhargava, Shubhangi Saraf, and Ilya Volkovich.
+\newblock Linear independence, alternants and applications.
+\newblock {\em SIAM Journal on Computing}, 55(1):28--64, 2026.
+\newblock \url{https://doi.org/10.1137/24M1662084}.
+
+\bibitem{bodlaender}
+Hans~L. Bodlaender, Marek Cygan, Stefan Kratsch, and Jesper Nederlof.
+\newblock Deterministic single exponential time algorithms for connectivity
+  problems parameterized by treewidth.
+\newblock arXiv:1211.1505, 2013.
+\newblock \url{https://arxiv.org/abs/1211.1505}.
+
+\bibitem{grasedyck}
+Lars Grasedyck.
+\newblock Hierarchical singular value decomposition of tensors.
+\newblock {\em SIAM Journal on Matrix Analysis and Applications},
+  31(4):2029--2054, 2010.
+\newblock \url{https://doi.org/10.1137/090764189}.
+
+\bibitem{gkst}
+Rohit Gurjar, Arpita Korwar, Nitin Saxena, and Thomas Thierauf.
+\newblock Deterministic identity testing for sum of read-once oblivious
+  arithmetic branching programs.
+\newblock In {\em 30th Conference on Computational Complexity (CCC 2015)},
+  volume~33 of {\em LIPIcs}, pages 323--346, 2015.
+\newblock \url{https://doi.org/10.4230/LIPIcs.CCC.2015.323}.
+
+\bibitem{hackbusch}
+Wolfgang Hackbusch and Stefan K{\"u}hn.
+\newblock A new scheme for the tensor representation.
+\newblock {\em Journal of Fourier Analysis and Applications}, 15:706--722,
+  2009.
+\newblock \url{https://doi.org/10.1007/s00041-009-9094-9}.
+
+\bibitem{oneway}
+Russell Impagliazzo and Michael Luby.
+\newblock One-way functions are essential for complexity based cryptography.
+\newblock In {\em 30th Annual Symposium on Foundations of Computer Science},
+  pages 230--235, 1989.
+\newblock \url{https://doi.org/10.1109/SFCS.1989.63483}.
+
+\bibitem{kabanets}
+Valentine Kabanets and Russell Impagliazzo.
+\newblock Derandomizing polynomial identity tests means proving circuit lower
+  bounds.
+\newblock {\em Computational Complexity}, 13(1--2):1--46, 2004.
+\newblock \url{https://doi.org/10.1007/s00037-004-0182-6}.
+
+\bibitem{kashyaptree}
+Navin Kashyap.
+\newblock On minimal tree realizations of linear codes.
+\newblock arXiv:0711.1383, 2007.
+\newblock \url{https://arxiv.org/abs/0711.1383}.
+
+\bibitem{kashyap}
+Navin Kashyap.
+\newblock Matroid pathwidth and code trellis complexity.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 22(1), 2008.
+\newblock \url{https://doi.org/10.1137/070691152}.
+
+\bibitem{ksy}
+Swastik Kopparty, Shubhangi Saraf, and Sergey Yekhanin.
+\newblock High-rate codes with sublinear-time decoding.
+\newblock In {\em Proceedings of the 43rd ACM Symposium on Theory of
+  Computing}, pages 167--176, 2011.
+\newblock \url{https://doi.org/10.1145/1993636.1993660}.
+
+\bibitem{omr}
+Zeyu Liu and Eran Tromer.
+\newblock Oblivious message retrieval.
+\newblock In {\em Advances in Cryptology---CRYPTO 2022}, volume 13507 of {\em
+  LNCS}, pages 753--783, 2022.
+\newblock \url{https://doi.org/10.1007/978-3-031-15802-5_26}.
+
+\bibitem{marusic}
+Ines Maru{\v s}i{\' c} and James Worrell.
+\newblock Complexity of equivalence and learning for multiplicity tree
+  automata.
+\newblock arXiv:1405.0514, 2014.
+\newblock \url{https://arxiv.org/abs/1405.0514}.
+
+\bibitem{lucas}
+Romeo Me{\v s}trovi{\'c}.
+\newblock Lucas' theorem: its generalizations, extensions and applications
+  (1878--2014).
+\newblock arXiv:1409.3820, 2014.
+\newblock \url{https://arxiv.org/abs/1409.3820}.
+
+\bibitem{openai}
+{OpenAI}.
+\newblock Euclidean geometry in the asymptotic spectrum of tensors.
+\newblock OpenAI Math Release preprint, November 24 edition, 2026.
+\newblock
+  \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Manuscript
+  and source}.
+
+\bibitem{oseledets}
+Ivan~V. Oseledets.
+\newblock Tensor-train decomposition.
+\newblock {\em SIAM Journal on Scientific Computing}, 33(5):2295--2317, 2011.
+\newblock \url{https://doi.org/10.1137/090752286}.
+
+\bibitem{raz}
+Ran Raz.
+\newblock Multi-linear formulas for permanent and determinant are of
+  super-polynomial size.
+\newblock {\em Journal of the ACM}, 56(2):8:1--8:17, 2009.
+\newblock \url{https://doi.org/10.1145/1502793.1502797}.
+
+\bibitem{razshpilka}
+Ran Raz and Amir Shpilka.
+\newblock Deterministic polynomial identity testing in non-commutative models.
+\newblock {\em Computational Complexity}, 14:1--19, 2005.
+\newblock
+  \url{https://www.cs.tau.ac.il/~shpilka/publications/RazShpilka_PIT.pdf}.
+
+\bibitem{razy}
+Ran Raz and Amir Yehudayoff.
+\newblock Multilinear formulas, maximal-partition discrepancy and mixed-sources
+  extractors.
+\newblock {\em Journal of Computer and System Sciences}, 77(1):167--190, 2011.
+\newblock \url{https://doi.org/10.1016/j.jcss.2010.06.013}.
+
+\bibitem{schwartz}
+Jacob~T. Schwartz.
+\newblock Fast probabilistic algorithms for verification of polynomial
+  identities.
+\newblock {\em Journal of the ACM}, 27(4):701--717, 1980.
+\newblock \url{https://doi.org/10.1145/322217.322225}.
+
+\bibitem{seidl}
+Helmut Seidl.
+\newblock Deciding equivalence of finite tree automata.
+\newblock {\em SIAM Journal on Computing}, 19(3), 1990.
+\newblock \url{https://doi.org/10.1137/0219027}.
+
+\bibitem{lasso}
+Srinath Setty, Justin Thaler, and Riad~S. Wahby.
+\newblock Unlocking the lookup singularity with {Lasso}.
+\newblock In {\em Advances in Cryptology---EUROCRYPT 2024}, pages 180--209,
+  2024.
+\newblock \url{https://doi.org/10.1007/978-3-031-58751-1_7}.
+
+\bibitem{stepanov}
+S.~A. Stepanov.
+\newblock On the number of points of a hyperelliptic curve over a finite prime
+  field.
+\newblock {\em Mathematics of the USSR-Izvestiya}, 3(5):1103--1114, 1969.
+\newblock \url{https://doi.org/10.1070/IM1969v003n05ABEH000834}.
+
+\bibitem{tzeng}
+Wen-Guey Tzeng.
+\newblock A polynomial-time algorithm for the equivalence of probabilistic
+  automata.
+\newblock {\em SIAM Journal on Computing}, 21(2):216--227, 1992.
+\newblock \url{https://doi.org/10.1137/0221017}.
+
+\bibitem{yelim}
+Ke~Ye and Lek-Heng Lim.
+\newblock Tensor network ranks.
+\newblock arXiv:1801.02662, 2018.
+\newblock \url{https://arxiv.org/abs/1801.02662}.
+
+\bibitem{restructure}
+Honghua Zhang, Benjie Wang, Marcelo Arenas, and Guy Van~den Broeck.
+\newblock Restructuring tractable probabilistic circuits.
+\newblock In {\em AISTATS}, volume 258 of {\em PMLR}, pages 2566--2574, 2025.
+\newblock \url{https://proceedings.mlr.press/v258/zhang25f.html}.
+
+\bibitem{zippel}
+Richard Zippel.
+\newblock Probabilistic algorithms for sparse polynomials.
+\newblock In {\em Symbolic and Algebraic Computation (EUROSAM '79)}, volume~72
+  of {\em Lecture Notes in Computer Science}, pages 216--226, 1979.
+\newblock \url{https://doi.org/10.1007/3-540-09519-5_73}.
+
+\end{thebibliography}
