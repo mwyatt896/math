@@ -305,6 +305,48 @@ The classification uses the stated rotation-generated digits and the model-set h
 
 [Source, citation and checks](preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/)
 
+## Family 020
+
+### [Identical Fourier Magnitudes, Different Decision-Tree Depths](preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf)
+
+*Boolean Fourier analysis · 18 December 2026*
+
+Two balanced functions on 21 bits have identical absolute Fourier coefficients at every labeled subset. Their exact query depths are five and six. Disjoint composition raises both depths to the same arbitrary power.
+
+The comparison fixes coordinate labels and uses exact deterministic queries. It leaves the largest possible ratio on a given number of inputs open.
+
+[Theorem 1](preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=1) · [Root test](preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=2) · [Composition](preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=3)
+
+[Source, citation and checks](preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/)
+
+## Family 021
+
+### [When Every Pairwise Audit Agrees](preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf)
+
+*Information theory · 18 December 2026*
+
+Two teams make one error per copy and agree on every conditional pair distribution. With 42 facts their optimal expected inspection costs differ by a factor of 451/63. The ratio grows linearly with document length.
+
+The theorem charges for single true-coordinate inspections under a one-error promise. The extremal calculation assumes uniformity within each equality pattern.
+
+[Theorem 1](preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=1) · [Optimal inspections](preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=2) · [Corollary 2](preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=3)
+
+[Source, citation and checks](preprints/When-every-pairwise-audit-agrees-December-18-2026/)
+
+## Family 022
+
+### [Two Adaptive Reads Force a Reference Star](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf)
+
+*Data structures · 18 December 2026*
+
+With five or more binary objects, every minimum record supporting all pair comparisons in two adaptive reads stores differences to one reference, up to reordering and bit complements. Four objects admit a nonlinear exception.
+
+The result allows nonlinear encoders and requires exact answers without other input-dependent memory. The conversion price uses two-input gates and uncached reads.
+
+[Theorem 1](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=1) · [Isometry](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=2) · [Theorem 2](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=3) · [Batch costs](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=4)
+
+[Source, citation and checks](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/)
+
 ## Companion notes
 
 ### [How much probability survives a disagreement?](notes/agent-disagreement.md)

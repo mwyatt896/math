@@ -7,7 +7,7 @@
 \definecolor{accent}{HTML}{086258}
 \definecolor{grey}{HTML}{52656C}
 \hypersetup{colorlinks=true,allcolors=accent,pdftitle={Computation and information},
-  pdfauthor={mwyatt896/math},pdfsubject={Manuscript overview, 15 December 2026}}
+  pdfauthor={mwyatt896/math},pdfsubject={Manuscript overview, 18 December 2026}}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \pagestyle{empty}
@@ -23,7 +23,7 @@
 \begin{document}\color{ink}
 \newcommand{\pageheading}[2]{%
 \labeltext{MATHEMATICS\quad / \quad MANUSCRIPT OVERVIEW}\hfill
-{\color{grey}15 December 2026\quad / \quad \thepage\ of 7}\par
+{\color{grey}18 December 2026\quad / \quad \thepage\ of 8}\par
 \vspace{-10pt}\textcolor{accent}{\rule{\linewidth}{0.8pt}}\par
 \vspace{5pt}
 {\fontsize{26}{30}\selectfont\bfseries #1\par}
@@ -274,4 +274,25 @@ On four bits, one saved parity and two unrestricted reads answer any parity quer
 \smalllink{\repo/tree/main/notes/Prediction-with-restricted-reads-December-15-2026}{Source and citation}
 \vfill
 \pagefoot{Each supplement has a separate citation and uses the family number of its December 14 parent. The original papers retain their own links, hypotheses and examples.}
+\newpage
+\pageheading{The cost of an answer}{Which measurements determine the work that remains?}
+\entry{020}{BOOLEAN FOURIER ANALYSIS}{Identical Fourier Magnitudes, Different Decision-Tree Depths}
+Two balanced functions on 21 bits have identical absolute Fourier coefficients at every labeled subset. Their exact query depths are five and six. Disjoint composition raises both depths to the same arbitrary power.\par
+\smalllink{\repo/blob/main/preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026}{Source and citation}
+\vfill
+\entry{021}{INFORMATION THEORY}{When Every Pairwise Audit Agrees}
+Two teams make one error per copy and agree on every conditional pair distribution. With 42 facts their optimal expected inspection costs differ by a factor of 451/63. The ratio grows linearly with document length.\par
+\smalllink{\repo/blob/main/preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/When-every-pairwise-audit-agrees-December-18-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/When-every-pairwise-audit-agrees-December-18-2026}{Source and citation}
+\vfill
+\entry{022}{DATA STRUCTURES}{Two Adaptive Reads Force a Reference Star}
+With five or more binary objects, every minimum record supporting all pair comparisons in two adaptive reads stores differences to one reference, up to reordering and bit complements. Four objects admit a nonlinear exception.\par
+\smalllink{\repo/blob/main/preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026}{Source and citation}
+\vfill
+\pagefoot{These independent preprints include exact finite checks. The arguments for arbitrary input sizes appear in the papers.}
 \end{document}

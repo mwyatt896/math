@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.05in,bottom=1.02in,headheight=24pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{slate}{HTML}{4A6068}
+\definecolor{ink}{HTML}{19262D}
+\hypersetup{allcolors=teal,pdftitle={Two Adaptive Reads Force a Reference Star},pdfauthor={Matt Wyatt},pdfsubject={Research preprint 022}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\chapter}[2]{\newpage\labeltext{#1}\par{\LARGE\bfseries #2\par}\medskip}
+\newcommand{\sourcecredit}{\vfill{\footnotesize\color{slate}\hrule\smallskip
+Adapted from Study D.4 of Matt Wyatt, \emph{A Mathematical Theory of Puzzles and Intelligence}, Draft 18. Prepared with assistance from ChatGPT and Codex. Independent preprint awaiting review. The \href{https://github.com/mwyatt896/math/tree/main/preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026}{source, executable checks and citation} accompany this paper.\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{MATHEMATICS\quad / \quad 022}}
+\fancyhead[R]{\small\color{slate}\sffamily Two adaptive reads}
+\fancyfoot[L]{\small\color{slate}\sffamily Matt Wyatt\quad / \quad 18 December 2026}
+\fancyfoot[R]{\small\color{slate}\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .65pt\hfill}}
+\linespread{1.04}\raggedbottom
+\begin{document}\color{ink}
+{\raggedright\fontsize{24}{27}\selectfont\bfseries Two Adaptive Reads\\Force a Reference Star\par}
+{\large Matt Wyatt}\quad\textcolor{slate}{Independent research preprint}\par
+\medskip
+A record must answer whether any two of $m$ binary objects agree. Storing every difference from a single reference uses $m-1$ bits and answers every comparison in at most two reads. Could an arbitrary nonlinear encoding achieve the same guarantees with a different layout?
+
+\textbf{Theorem 1.} Let $m\ge5$. Suppose every $x\in\{0,1\}^m$ is possible. A fixed encoder stores $m-1$ bits, with no other input-dependent state. For every pair $i,j$ a deterministic reader returns $x_i\oplus x_j$ exactly using at most two adaptive bit reads. Then there is one reference $v$ such that, up to reordering and complementing individual stored bits, the record is
+\[
+ (x_i\oplus x_v)_{i\ne v}.
+\]
+Conversely, every such record suffices. Four objects admit a nonlinear exception. Here a comparison concerns two distinct objects.
+
+\subhead{Minimum storage gives a bijection}
+Two inputs give identical answers to all comparisons exactly when they agree up to simultaneous reversal. The $2^{m-1}$ classes need disjoint nonempty sets of records. They exhaust the stored cube, so each class receives precisely one record. In particular, the encoder must identify the two orientations even if never instructed to do so.
+
+Now use signs $x_i\in\{-1,1\}$ and stored signs $z_k$. A comparison becomes $x_ix_j$. Put uniform measure on the original inputs for the proof. It induces uniform measure on both classes and records. Consider the two orthonormal families
+\[
+ \mathcal A=\{1\}\cup\{x_ix_j:i<j\},\qquad
+ \mathcal B=\{1\}\cup\{z_i\}\cup\{z_i z_j:i<j\}.
+\]
+A leaf of a depth-two tree has an indicator that is a product of at most two factors $(1\pm z_i)/2$. Summing the signed indicators shows that every member of $\mathcal A$ lies in the span of $\mathcal B$. Since
+\[
+ 1+\binom m2=1+(m-1)+\binom{m-1}2,
+\]
+the spans coincide. This uses the read limit even when the second address depends on the first answer.
+
+\chapter{01 \quad / \quad CLASSIFICATION}{Recovering distance from the read limit}
+Two orthonormal bases of the same subspace have the same projection kernel. Append a constant sign $1$ to $z$ to obtain $z'$. Products of distinct coordinates of $z'$ list the nonconstant members of $\mathcal B$. Evaluating the two kernels at $x,y$ gives
+\[
+ 1+\frac{(x\cdot y)^2-m}{2}
+ =
+ 1+\frac{(z'(x)\cdot z'(y))^2-m}{2}.
+\]
+Indeed, expanding a squared dot product gives $m$ diagonal terms and two copies of each pair term. At Hamming distance $h$ the dot product is $m-2h$. Thus the encoding, identified with the sign class of $z'$, is a bijective isometry for
+\[
+ \delta([x],[y])=\min\{h,m-h\}.
+\]
+This space is the folded cube of dimension $m-1$. Its automorphism classification is known [1]. We give the short argument needed here.
+
+\subhead{Fixing the neighbors determines the map}
+Represent a class by a subset of $[m]$ modulo complementation. Translate the output by a fixed subset to fix the empty class, then permute its coordinates to fix each singleton. The singletons are exactly the neighbors of the empty class.
+
+Take a representative $S$ of smaller size $d\le m/2$. If $d<m/2$, the singletons at distance $d-1$ are precisely the elements of $S$. Indeed a nonmember gives distance $\min(d+1,m-d-1)>d-1$. Hence every such class is fixed.
+
+When $m$ is even and $d=m/2$, we have $m\ge6$. All two-element classes have already been fixed. A pair has distance $d-2$ from $[S]$ exactly when both its elements lie on the same side of the cut $(S,S^c)$. A crossing pair has distance $d$. These relations determine the unordered cut, so this last class is fixed too.
+
+Undoing the normalization, the output class is represented by signs $\epsilon_k x_{\pi(k)}$ for fixed signs $\epsilon_k$ and a permutation $\pi$. Setting its last sign to $1$ multiplies each coordinate by $\epsilon_m x_{\pi(m)}$. Thus $v=\pi(m)$ is the required reference. Reading the one or two incident differences gives the converse. \hfill$\square$
+
+\chapter{02 \quad / \quad EXCEPTIONS AND COST}{When can a reader save a probe?}
+\subhead{Four objects}
+Start with three reference bits $(u,v,w)$. Exchange $u$ and $v$ exactly when $w=1$. This bijection is its own inverse. Read $w$ and the relevant stored position to recover either $u$ or $v$, or its XOR with $w$. The comparison $u\oplus v$ ignores the swap. Reading $w$ alone handles the last comparison. The first output $u\oplus w(u\oplus v)$ is nonlinear, whereas every complemented reference layout is affine in $(u,v,w)$.
+
+\subhead{An exact price even for small records}
+Let $m\ge2$. Start with the differences on a known tree $T$ on $m$ objects. A fixed circuit with $C$ two-input, one-output Boolean gates at price $a\ge0$ converts them into $m-1$ bits. Wiring is free. All pairs must be readable within two probes, even pairs of weight zero. Each request is answered separately with no caching. Suppose the expected counts are $r w_e$, independent of the input, with $r\ge1$, $w_e\ge0$ and $\sum_e w_e=1$. Let $b\ge0$ be the price per read and $w(v)=\sum_{e\ni v}w_e$.
+
+\textbf{Theorem 2.} The least expected price of conversion and reads is
+\[
+ \min_v\big\{a(m-1-\deg_T v)+br(2-w(v))\big\}.
+\]
+\emph{Proof.} A comparison that ever stops after one read is a signed stored coordinate. It is balanced on the stored cube and constant on half of it, forcing the opposite value on the other half. Such pairs are distinct coordinates up to sign by orthogonality.
+
+Two such edges cannot be disjoint. Their product would lie in $\operatorname{span}\mathcal B$ and be a degree-four character in $x$, orthogonal to $\operatorname{span}\mathcal A$. The equality of spans on page 1 holds for every $m\ge2$. A triangle is also impossible because its product is constant, whereas three independent signed coordinates have nonconstant product. Thus the edges share a vertex $v$. Indeed, any third edge meeting two intersecting edges must contain their common vertex or close a triangle. With zero or one edge choose any compatible vertex.
+
+At most $C$ distinct output wires come from gates. All outputs are independent, so at least $m-1-C$ distinct original edges survive and must meet $v$. Only incident requests can save a read. These facts give the lower bound. Rooting $T$ at $v$, copy its incident edges and compute every other difference to $v$ by one XOR outward from its parent. This attains both bounds. \hfill$\square$
+
+\chapter{03 \quad / \quad WORKLOADS}{Changing the reference between batches}
+Suppose $m\ge5$ and the inherited record is a star with reference $v_0$. For each batch $t$ we may convert once before serving its known list of pair counts $n_t(e)$, totaling $r_t$. Require a minimum record answering all pairs throughout each batch. Set the read price to one and continue to charge $a$ per gate.
+
+Distinct stars have exactly one edge in common, namely their joining edge. Theorem 1 implies that even after arbitrary output permutations or complements, at least $m-2$ gates are needed to change the reference. Indeed each new difference except that common edge must come from a gate. The bound is attained by keeping the shared edge and using one XOR per other edge. Starting with ordinary uncomplemented stars throughout suffices for attainment.
+
+Let $F_t(v)$ be the least total price through batch $t$ ending with reference $v$. Set $F_0(v_0)=0$ and $F_0(v)=+\infty$ elsewhere. Then
+\[
+ F_t(v)=2r_t-\sum_{e\ni v}n_t(e)
+ +\min\left\{F_{t-1}(v),\ a(m-2)+\min_u F_{t-1}(u)\right\}.
+\]
+The first two terms count reads. The minimum compares retaining the reference with switching from the cheapest predecessor. Allowing $u=v$ in the second term is harmless because $a\ge0$. Induction proves optimality. Accumulating incident counts and finding one global minimum takes $O(m+|\operatorname{supp} n_t|)$ arithmetic operations per batch. Storing predecessors recovers a plan. How much flexibility does one additional bit of storage buy under the same two-read requirement?
+
+\subhead{Checks and context}
+{\small The accompanying program enumerates inverse truth tables for $3\le m\le6$. It generates all balanced depth-two columns, requires pairwise XORs to be depth-two columns, and tests bijectivity by balance of every nonempty XOR. The last test is Fourier inversion for the output distribution. After sorting and complementing the recovered columns, the counts are $3,24,5,6$ respectively. At $m=4$ only four of the 24 are stars.\par
+[1] S. M. Mirafzal, \href{https://arxiv.org/abs/1103.4351}{\emph{Some other algebraic properties of folded hypercubes}}. The automorphism theorem applies to dimension $m-1>3$. The first step here derives that geometry from adaptive access.\par
+[2] B. Rassouli, F. E. Rosas and D. G\"und\"uz, \href{https://arxiv.org/abs/1904.01711}{\emph{Data disclosure under perfect sample privacy}}. Related work on retaining joint information while concealing individual samples.\par}
+\sourcecredit
+\end{document}

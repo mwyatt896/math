@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.05in,bottom=1.02in,headheight=24pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{slate}{HTML}{4A6068}
+\definecolor{ink}{HTML}{19262D}
+\hypersetup{allcolors=teal,pdftitle={When Every Pairwise Audit Agrees},pdfauthor={Matt Wyatt},pdfsubject={Research preprint 021}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\chapter}[2]{\newpage\labeltext{#1}\par{\LARGE\bfseries #2\par}\medskip}
+\newcommand{\sourcecredit}{\vfill{\footnotesize\color{slate}\hrule\smallskip
+Adapted from Study D.11, Theorem 4 of Matt Wyatt, \emph{A Mathematical Theory of Puzzles and Intelligence}, Draft 18. Prepared with assistance from ChatGPT and Codex. Independent preprint awaiting review. The \href{https://github.com/mwyatt896/math/tree/main/preprints/When-every-pairwise-audit-agrees-December-18-2026}{source, executable checks and citation} accompany this paper.\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{MATHEMATICS\quad / \quad 021}}
+\fancyhead[R]{\small\color{slate}\sffamily Pairwise audits}
+\fancyfoot[L]{\small\color{slate}\sffamily Matt Wyatt\quad / \quad 18 December 2026}
+\fancyfoot[R]{\small\color{slate}\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .65pt\hfill}}
+\linespread{1.04}\raggedbottom
+\begin{document}\color{ink}
+{\raggedright\fontsize{24}{27}\selectfont\bfseries When Every Pairwise Audit Agrees\par}
+{\large Matt Wyatt}\quad\textcolor{slate}{Independent research preprint}\par
+\medskip
+Three copies of a binary document each contain exactly one error. Even if an auditor knows the complete joint distribution of every pair of copies for every original document, how much can the cost of checking the three copies together vary?
+
+\textbf{Theorem 1.} For every $m\ge 6$ there are two experiments on $m$ facts with identical conditional laws for each named pair of copies. The error locations in each pair are independent and uniform. The optimal worst-case expected numbers of checks for exact recovery are
+\[
+ C_A=\frac{3}{m},\qquad C_B=\frac{(m-1)(m+2)}{2m^2}.
+\]
+The ratio grows as $m/6$, while the difference tends to half a check per document.
+
+\subhead{The experiment}
+Let $x\in\{0,1\}^m$ be arbitrary. Copy $i$ is $Y_i=x\oplus e_{J_i}$, where $e_j$ flips coordinate $j$ and the triple of locations is independent of $x$. The reader knows the experiment, observes the three labeled copies and may inspect one true coordinate per paid check. Computation is free. A policy must recover the whole document with zero error for every $x$. Its cost is
+\[
+ \max_x\ \mathbb E[\text{number of checks}\mid x],
+\]
+including private randomness. We minimize over adaptive policies.
+
+Choose a pattern according to the table. Within the pattern choose uniformly among all ordered triples of locations.
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{lccc}
+\toprule
+Pattern & Number of triples & $A$ & $B$\\ \midrule
+All distinct & $m(m-1)(m-2)$ & $1-3/m$ & $1-1/m$\\
+Exactly two equal & $3m(m-1)$ & $3/m$ & $0$\\
+All equal & $m$ & $0$ & $1/m$\\ \bottomrule
+\end{tabular}
+\end{center}
+For any named pair the coincidence probability in $A$ is $(3/m)/3=1/m$, the same as in $B$. Location symmetry gives each diagonal pair probability $(1/m)/m$ and each off-diagonal pair probability $(1-1/m)/(m(m-1))$. Both equal $1/m^2$. Applying the two flips to any fixed $x$ preserves equality of the pair laws.
+
+\chapter{01 \quad / \quad EXACT RECOVERY}{What a single verification costs}
+The number of distinct observed copies reveals which pattern occurred. A uniform prior on $x$ gives a lower bound on the maximum expected cost. For each pattern we also give a policy attaining the bound for every fixed document. This establishes minimax optimality without assuming that actual documents are random.
+
+\subhead{Three distinct copies}
+At every coordinate at most one copy is wrong. The coordinatewise majority recovers the document with zero checks.
+
+\subhead{Two distinct copies}
+Let $a$ be the repeated error location and $b$ the singleton. The copies disagree precisely on $\{a,b\}$. Flipping both of these bits of the original and exchanging $a$ and $b$ gives the same labeled observations with positive probability. A zero-error policy must inspect at least one bit. The original is one flip away from each distinct copy, so it is one of the two intermediate vertices on their shortest paths in the cube. Checking either disputed position identifies the original.
+
+\subhead{One distinct copy}
+Conditionally on the common record $y$, under the uniform prior the original is uniform on the $m$ possibilities $y\oplus e_j$. A check that agrees with $y$ excludes only its own coordinate. Along the sequence of agreements, a deterministic policy therefore tests an ordering of positions, possibly wasting checks on repetitions. It may infer the last location. Any ordering without repetitions attains the minimum
+\[
+ T_m=\frac{1+2+\cdots+(m-1)+(m-1)}{m}
+     =\frac{(m-1)(m+2)}{2m}.
+\]
+Averaging over private coins cannot improve the lower bound. A fixed order independent of $y$ attains this mean even for fixed $x$, since the shared error location is uniform.
+
+\subhead{Combining the cases}
+Experiment $A$ pays for the two-copy case alone and $B$ for the unanimous case alone. Thus $C_A=3/m$ and $C_B=T_m/m$, proving Theorem 1. \hfill$\square$
+
+For $m=42$ the costs are $1/14$ and $451/882$. Their ratio is $451/63\approx7.16$. The more expensive experiment permits recovery without any checks on a larger fraction of documents. Its rare unanimous errors account for its entire bill.
+
+\chapter{02 \quad / \quad AUDIT DESIGN}{Which observations distinguish the teams?}
+\subhead{The full symmetric family}
+Keep the uniform draw within each pattern. Write $z$ for the probability of complete agreement. The common pair law forces the probability of exactly two equal locations to be $3/m-3z$. The remaining mass is $1-3/m+2z$. For $m\ge 4$ these are valid precisely on $0\le z\le1/m$. The previous proof gives
+\[
+ C(z)=\frac3m+(T_m-3)z,\qquad
+ T_m-3=\frac{m^2-5m-2}{2m}.
+\]
+Thus $A$ and $B$ achieve the two extremes in this family. Their order reverses for $m=4,5$. The frequency of complete agreement identifies the cost in this model. Outside this symmetry assumption, what is the attainable range at fixed pair laws?
+
+\subhead{The price of losing case identifiers}
+Suppose the auditor must distinguish $A$ from $B$ with equal prior probabilities. Across cases the errors are independent. The underlying documents are fixed and common to both hypotheses, or sampled independently of errors from the same joint law under both. Each audit that observes only one named pair on a fresh case has the same law under either hypothesis, even if the pair is chosen from past observations. By conditioning successively on the past, the entire transcript has the same law. The minimum error probability is $1/2$.
+
+\textbf{Corollary 2.} With all three copies linked on each of $s\ge1$ fresh cases, the minimum error probability is
+\[
+ \frac12\left(1-\frac{3}{m}\right)^s.
+\]
+\emph{Proof.} Two distinct copies certify $A$. One distinct copy certifies $B$. If every case has three distinct copies, the conditional transcript law is identical, since each ordered triple of distinct error locations has equal weight within that pattern. The event has probabilities $(1-3/m)^s$ and $(1-1/m)^s$, respectively. Choosing $B$ on this event minimizes the error. \hfill$\square$
+
+\subhead{Context and verification}
+{\small L. I. Kuncheva, C. J. Whitaker, C. A. Shipp and R. P. W. Duin, \href{https://lucykuncheva.co.uk/papers/lkpaa.pdf}{\emph{Limits on the majority vote accuracy in classifier fusion}}, Pattern Analysis and Applications 6 (2003), 22--31, study voting accuracy under pairwise constraints. Here the loss counts true-bit inspections for exact recovery. The examples give no empirical error model for AI systems.\par
+The script checks the pair laws for $m=4,5,6,7,42$ and independently optimizes the uniform-prior inspection trees for $4\le m\le7$ by dynamic programming.\par}
+\sourcecredit
+\end{document}

@@ -49,13 +49,17 @@ That’s taken me into a few areas of mathematics.
 
 </details>
 
+**New preprints · December 18**
+
+[020 · Fourier magnitudes][doc020] · [021 · Pairwise audits][doc021] · [022 · Two adaptive reads][doc022]
+
 ## Open problems and related work
 
-**19 papers · 4 supplements · 13 ranked problems · 6 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
+**22 papers · 4 supplements · 13 ranked problems · 9 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
 
-Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 19 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
+Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 22 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
 
-Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The six unranked questions include conjectures and questions raised in the manuscripts. A letter after a paper number links to a supplement in that family.
+Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The nine unranked questions include conjectures and questions raised in the manuscripts. A letter after a paper number links to a supplement in that family.
 
 These are independent, AI-assisted drafts awaiting review. The ranked problems remain open in this work. Paper 013 proposes a proof of an unranked Hat tiling conjecture under the stated geometric hypotheses. **DNF** means *disjunctive normal form*, an OR of ANDs. Each AND is a term, and its width counts the variables it tests.
 
@@ -89,6 +93,9 @@ These are independent, AI-assisted drafts awaiting review. The ranked problems r
 | — | [Can two Hat tilings differ only in a bounded region?][question013] | [013 · Hat recovery][doc013] | **Proposed proof** | Under the stated tiling-space hypotheses, two Hat tilings agreeing outside a bounded set coincide. This rules out a source of ambiguity when a patch is erased. | [Theorem 1.2][doc013r1] uses the full-space inputs in §3. [§9][doc013r4] explains the application to quantum codes and the remaining assumptions. |
 | — | [What is the query cost with a fixed number of adaptive rounds?][question014] | [014 · Submodule queries][doc014] | **Exact endpoints** | To recover a hidden submodule in two coordinates modulo 256, ten adaptive queries suffice. Choosing every query in advance costs 384, even if only the size is wanted. | [Theorem 1.1][doc014r0] gives the worst-case optima over finite chain rings. [§8][doc014r3] asks about intermediate round limits. |
 | — | [Which singular CAP phases admit a finite local description?][question019] | [019 · CAP tiling][doc019] | **Central phase** | At the central phase of the CAP tiling, twelve configurations admit just 24 ordered limits under golden-ratio scaling. Each configuration has two possible partners. | [Theorem 1.1][doc019r0] gives the central classification. [§8][doc019r3] specifies the digit convention and asks about other phases. |
+| — | [How far apart can deterministic depths be at fixed Fourier magnitudes?][question020] | [020 · Fourier magnitudes][doc020] | **Explicit separation** | Two balanced functions on 21 bits have identical absolute Fourier coefficients at every labeled subset. Their exact query depths are five and six. Disjoint composition raises both depths to the same arbitrary power. | [Theorem 1][doc020r0] gives the family. [Composition][doc020r2] amplifies the depth ratio. |
+| — | [How much can exact recovery cost vary at fixed pair laws?][question021] | [021 · Pairwise audits][doc021] | **Minimax comparison** | Two teams make one error per copy and agree on every conditional pair distribution. With 42 facts their optimal expected inspection costs differ by a factor of 451/63. The ratio grows linearly with document length. | [Theorem 1][doc021r0] gives the two prices. [Corollary 2][doc021r2] gives the error of a linked audit. |
+| — | [What layouts become possible with one extra bit and two adaptive reads?][question022] | [022 · Two adaptive reads][doc022] | **Minimum storage** | With five or more binary objects, every minimum record supporting all pair comparisons in two adaptive reads stores differences to one reference, up to reordering and bit complements. Four objects admit a nonlinear exception. | [Theorem 1][doc022r0] classifies minimum layouts. [Theorem 2][doc022r2] prices conversion and reads. |
 
 ## Examples and open questions
 
@@ -346,3 +353,15 @@ Corrections and pointers to prior work are welcome through [issues](https://gith
 [doc019]: preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf
 [doc019r0]: preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=2
 [doc019r3]: preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=10
+[doc020r0]: preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=1
+[doc020r2]: preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=3
+[question020]: preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=3
+[doc020]: preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf
+[doc021r0]: preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=1
+[doc021r2]: preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=3
+[question021]: preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=3
+[doc021]: preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf
+[doc022r0]: preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=1
+[doc022r2]: preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=3
+[question022]: preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=4
+[doc022]: preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf

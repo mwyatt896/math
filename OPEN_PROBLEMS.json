@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-15",
+  "edition": "2026-12-18",
   "ranking": {
     "name": "ProofAtlas Top 500",
     "date": "2026-12-13",
@@ -382,6 +382,97 @@
         }
       ],
       "scope": "The classification uses the stated rotation-generated digits and the model-set hypotheses of §2. Other singular phase orbits remain to be analyzed."
+    },
+    {
+      "id": "020",
+      "title": "Identical Fourier Magnitudes, Different Decision-Tree Depths",
+      "date": "2026-12-18",
+      "pdf": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf",
+      "directory": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/README.md",
+      "summary": "Two balanced functions on 21 bits have identical absolute Fourier coefficients at every labeled subset. Their exact query depths are five and six. Disjoint composition raises both depths to the same arbitrary power.",
+      "aliases": [
+        "decision trees",
+        "Fourier magnitudes",
+        "Boolean functions",
+        "subcube partitions"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Root test",
+          "url": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Composition",
+          "url": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=3"
+        }
+      ],
+      "scope": "The comparison fixes coordinate labels and uses exact deterministic queries. It leaves the largest possible ratio on a given number of inputs open."
+    },
+    {
+      "id": "021",
+      "title": "When Every Pairwise Audit Agrees",
+      "date": "2026-12-18",
+      "pdf": "preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf",
+      "directory": "preprints/When-every-pairwise-audit-agrees-December-18-2026/README.md",
+      "summary": "Two teams make one error per copy and agree on every conditional pair distribution. With 42 facts their optimal expected inspection costs differ by a factor of 451/63. The ratio grows linearly with document length.",
+      "aliases": [
+        "pairwise independence",
+        "verification",
+        "majority vote",
+        "dependent errors"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Optimal inspections",
+          "url": "preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Corollary 2",
+          "url": "preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=3"
+        }
+      ],
+      "scope": "The theorem charges for single true-coordinate inspections under a one-error promise. The extremal calculation assumes uniformity within each equality pattern."
+    },
+    {
+      "id": "022",
+      "title": "Two Adaptive Reads Force a Reference Star",
+      "date": "2026-12-18",
+      "pdf": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf",
+      "directory": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/README.md",
+      "summary": "With five or more binary objects, every minimum record supporting all pair comparisons in two adaptive reads stores differences to one reference, up to reordering and bit complements. Four objects admit a nonlinear exception.",
+      "aliases": [
+        "bit probes",
+        "folded hypercube",
+        "adaptive access",
+        "reference star"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Isometry",
+          "url": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 2",
+          "url": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Batch costs",
+          "url": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=4"
+        }
+      ],
+      "scope": "The result allows nonlinear encoders and requires exact answers without other input-dependent memory. The conversion price uses two-input gates and uncached reads."
     }
   ],
   "problems": [
@@ -603,6 +694,42 @@
         "sector description"
       ],
       "source": "preprints/Central-fiber-and-golden-ratio-scaling-of-the-CAP-tiling-December-15-2026/paper.pdf#page=10"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "How far apart can deterministic depths be at fixed Fourier magnitudes?",
+      "aliases": [
+        "decision trees",
+        "Fourier magnitudes",
+        "Boolean functions",
+        "subcube partitions"
+      ],
+      "source": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=3"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "How much can exact recovery cost vary at fixed pair laws?",
+      "aliases": [
+        "pairwise independence",
+        "verification",
+        "majority vote",
+        "dependent errors"
+      ],
+      "source": "preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=3"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "What layouts become possible with one extra bit and two adaptive reads?",
+      "aliases": [
+        "bit probes",
+        "folded hypercube",
+        "adaptive access",
+        "reference star"
+      ],
+      "source": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=4"
     }
   ],
   "connections": [
@@ -1157,6 +1284,76 @@
         }
       ],
       "finding_and_significance": "At the central phase of the CAP tiling, twelve configurations admit just 24 ordered limits under golden-ratio scaling. Each configuration has two possible partners."
+    },
+    {
+      "paper_id": "020",
+      "problem": "How far apart can deterministic depths be at fixed Fourier magnitudes?",
+      "rank": null,
+      "relevance": "Explicit separation",
+      "contribution": "Theorem 1 gives the family. Composition amplifies the depth ratio.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Root test",
+          "url": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Composition",
+          "url": "preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf#page=3"
+        }
+      ],
+      "finding_and_significance": "Two balanced functions on 21 bits have identical absolute Fourier coefficients at every labeled subset. Their exact query depths are five and six. Disjoint composition raises both depths to the same arbitrary power."
+    },
+    {
+      "paper_id": "021",
+      "problem": "How much can exact recovery cost vary at fixed pair laws?",
+      "rank": null,
+      "relevance": "Minimax comparison",
+      "contribution": "Theorem 1 gives the two prices. Corollary 2 gives the error of a linked audit.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Optimal inspections",
+          "url": "preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Corollary 2",
+          "url": "preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf#page=3"
+        }
+      ],
+      "finding_and_significance": "Two teams make one error per copy and agree on every conditional pair distribution. With 42 facts their optimal expected inspection costs differ by a factor of 451/63. The ratio grows linearly with document length."
+    },
+    {
+      "paper_id": "022",
+      "problem": "What layouts become possible with one extra bit and two adaptive reads?",
+      "rank": null,
+      "relevance": "Minimum storage",
+      "contribution": "Theorem 1 classifies minimum layouts. Theorem 2 prices conversion and reads.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Isometry",
+          "url": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Theorem 2",
+          "url": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Batch costs",
+          "url": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=4"
+        }
+      ],
+      "finding_and_significance": "With five or more binary objects, every minimum record supporting all pair comparisons in two adaptive reads stores differences to one reference, up to reordering and bit complements. Four objects admit a nonlinear exception."
     }
   ],
   "supplements": [

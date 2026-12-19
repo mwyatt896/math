@@ -1,0 +1,3 @@
+Two perfect matchings. All 256 nonzero labeled magnitudes equal 1/16.
+Counts by degree: [16, 64, 96, 64, 16]
+F has a five-query tree. G has only root t at depth five, then no valid root.

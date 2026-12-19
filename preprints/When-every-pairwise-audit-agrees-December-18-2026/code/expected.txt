@@ -1,0 +1,5 @@
+4 facts. All pair laws checked. Optimal costs checked by DP. 3/4 9/16 second / first 3/4
+5 facts. All pair laws checked. Optimal costs checked by DP. 3/5 14/25 second / first 14/15
+6 facts. All pair laws checked. Optimal costs checked by DP. 1/2 5/9 second / first 10/9
+7 facts. All pair laws checked. Optimal costs checked by DP. 3/7 27/49 second / first 9/7
+42 facts. All pair laws checked. Costs from theorem. 1/14 451/882 second / first 451/63

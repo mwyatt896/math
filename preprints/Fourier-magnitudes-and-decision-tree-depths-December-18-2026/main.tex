@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.05in,bottom=1.02in,headheight=24pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{slate}{HTML}{4A6068}
+\definecolor{ink}{HTML}{19262D}
+\hypersetup{allcolors=teal,pdftitle={Identical Fourier Magnitudes, Different Decision-Tree Depths},pdfauthor={Matt Wyatt},pdfsubject={Research preprint 020}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\chapter}[2]{\newpage\labeltext{#1}\par{\LARGE\bfseries #2\par}\medskip}
+\newcommand{\sourcecredit}{\vfill{\footnotesize\color{slate}\hrule\smallskip
+Adapted from Chapter 9 of Matt Wyatt, \emph{A Mathematical Theory of Puzzles and Intelligence}, Draft 18. Prepared with assistance from ChatGPT and Codex. Independent preprint awaiting review. The \href{https://github.com/mwyatt896/math/tree/main/preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026}{source, executable checks and citation} accompany this paper.\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{MATHEMATICS\quad / \quad 020}}
+\fancyhead[R]{\small\color{slate}\sffamily Fourier magnitudes and depth}
+\fancyfoot[L]{\small\color{slate}\sffamily Matt Wyatt\quad / \quad 18 December 2026}
+\fancyfoot[R]{\small\color{slate}\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .65pt\hfill}}
+\linespread{1.04}\raggedbottom
+\begin{document}\color{ink}
+{\raggedright\fontsize{24}{27}\selectfont\bfseries Identical Fourier Magnitudes,\\Different Decision-Tree Depths\par}
+{\large Matt Wyatt}\quad\textcolor{slate}{Independent research preprint}\par
+\medskip
+A reader knows the magnitude of every Fourier coefficient of a Boolean function, including the exact set of variables indexing each coefficient. How accurately can the reader estimate the number of queries needed to evaluate the function?
+
+\textbf{Theorem 1.} For every integer $h\ge1$ there are balanced sign-valued functions $F_h,G_h$ on $21^h$ bits such that, for every labeled subset $S$,
+\[
+ |\widehat F_h(S)|=|\widehat G_h(S)|,\qquad
+ D(F_h)=5^h,\qquad D(G_h)=6^h.
+\]
+Here $D$ is worst-case deterministic decision-tree depth with exact answers. We use the uniform measure on independent signs and the basis $\chi_S(x)=\prod_{i\in S}x_i$, so $\widehat f(S)=\mathbb E[f(x)\chi_S(x)]$. The ratio of the two costs grows as a positive power of the number of inputs.
+
+\subhead{A pair of matchings}
+Use five address bits $(t,a,b,c,d)$ and sixteen data signs $y_1,\ldots,y_{16}$. Each function partitions the addresses into sixteen edges. On either endpoint of edge $j$ the output is $y_j$. The rule below pairs addresses by flipping the free bit. Apply the $G$ rows separately at each value of $t$.
+\begin{center}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{clcc}
+\toprule
+Function & Condition & Free bit & Edges in total\\ \midrule
+$F$ & $t=0,\ c=0$ & $a$ & 4\\
+    & $t=0,\ c=1$ & $b$ & 4\\
+    & $t=1,\ a=0$ & $c$ & 4\\
+    & $t=1,\ a=1$ & $d$ & 4\\ \midrule
+$G$ & $c=0,\ d=0$ & $b$ & 4\\
+    & $b=0,\ d=1$ & $c$ & 4\\
+    & $b=1,\ c=1$ & $d$ & 4\\
+    & remaining addresses & $a$ & 4\\ \bottomrule
+\end{tabular}
+\end{center}
+The three explicit conditions for $G$ are disjoint. The remaining triples $(b,c,d)$ are $(0,1,0)$ and $(1,0,1)$. In both matchings label the edges first by free bit in the order $a,b,c,d$, then lexicographically by smaller endpoint. This fixes the data labels before we compare the spectra.
+
+\chapter{01 \quad / \quad THE BASE CASE}{What changes when the signs change?}
+\subhead{Identical magnitudes}
+Write $x_i=(-1)^{\text{bit }i}$ for each address sign. Let $S_j$ consist of the four fixed positions of edge $j$ and let $s_{ji}$ be their prescribed signs. The contribution of edge $j$ is the product of its indicator and its data sign,
+\[
+ \frac{y_j}{16}\prod_{i\in S_j}(1+s_{ji}x_i).
+\]
+It has sixteen monomials of magnitude $1/16$. Different edges carry different data signs and therefore have disjoint Fourier supports. Corresponding edges have the same free bit, hence the same $S_j$. This proves equality of all labeled magnitudes, including zeros. Each function is balanced and has degree five with 256 nonzero coefficients.
+
+\subhead{A necessary first query}
+Every depth-$r$ tree has degree at most $r$. Moreover, if the degree equals $r>0$, every monomial of degree $r$ contains the root variable. Indeed, if the tree queries sign $x_i$ first, the restrictions $f_+,f_-$ give
+\[
+ f=\tfrac12(f_++f_-)+\tfrac12 x_i(f_+-f_-).
+\]
+The restricted functions have degree at most $r-1$ by induction, starting with constant leaves. Only the second term can contribute a degree-$r$ monomial.
+
+\subhead{Two different costs}
+For $F$, query $t$, then $c$ when $t=0$ and $a$ when $t=1$. These answers specify the free bit. Query the other two fixed positions and finally the selected data sign. This attains the degree lower bound, so $D(F)=5$.
+
+For $G$, only $t$ occurs in every degree-five monomial. Each other address bit is free somewhere, and the data signs vary. Thus any depth-five tree must query $t$ first, even if it is allowed to query data before the address.
+
+In either layer of fixed $t$, each edge contributes a degree-four term with its own data sign. All four free directions occur in the layer, so no variable lies in every degree-four term. A depth-four subtree would violate the necessary first-query condition. Reading all five address bits and one data sign suffices. Thus $D(G)=6$.
+
+\chapter{02 \quad / \quad COMPOSITION}{A growing gap with all labels fixed}
+Set $F_1=F$ and $F_{h+1}=F\circ F_h^{\otimes 21}$, meaning that each input of $F$ receives the output of an independent copy of $F_h$ on its own block. Use the same block order for $G_h$. Each output stays balanced because the outer function receives independent uniform signs.
+
+\subhead{Fourier coefficients under substitution}
+For a set $S$ of leaf positions, let $S_i$ be its part in block $i$ and $I=\{i:S_i\ne\varnothing\}$. The inner functions have zero constant term. Consequently the only outer monomial that can contribute has support $I$, and
+\[
+ \widehat F_{h+1}(S)=\widehat F(I)\prod_{i\in I}\widehat F_h(S_i).
+\]
+The same identity holds for $G$. Induction gives the claimed magnitude equality.
+
+\subhead{Depth under substitution}
+For total nonconstant Boolean functions, deterministic depth multiplies under disjoint block composition [1]. We include the argument. Simulating an optimal outer tree with optimal inner trees gives the upper bound. Let the inner depth be $d$. In each block, answer its first $d-1$ queries by choosing a restriction that lowers the remaining depth by at most one. Such a branch exists by the decision-tree recurrence. Both outputs remain possible.
+
+On the $d$th query to a block, choose its output by the same adversary rule for the outer function. Fix any consistent block input producing that output and use it thereafter. Uncommitted blocks can still independently realize either value. The tree cannot stop until the outer restriction is constant, requiring at least the outer depth in commitments. Each costs at least $d$ queries. Applying this to both recursions proves Theorem 1. \hfill$\square$
+
+\textbf{Consequence.} A positive estimate based only on the magnitudes has worst-case multiplicative error at least $(6/5)^{h/2}$ on this pair. The geometric mean attains equality. How large can the ratio be on $N$ bits?
+
+\subhead{References and checks}
+{\small [1] A. Montanaro, \href{https://arxiv.org/abs/1302.4207}{\emph{A composition theorem for decision tree complexity}} (2013).\par
+[2] P. Savick\'y, \href{https://eccc.weizmann.ac.il/eccc-reports/2002/TR02-009/index.html}{\emph{On determinism versus unambiguous nondeterminism for decision trees}}, ECCC TR02-009 (2002). Related work on subcube partitions and tree size.\par
+The script verifies the matchings, spectra, five-query strategy and root tests at $h=1$.\par}
+\sourcecredit
+\end{document}

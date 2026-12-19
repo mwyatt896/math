@@ -1,0 +1,4 @@
+m=3: normalized maps=3, stars=3, all labeled maps=24
+m=4: normalized maps=24, stars=4, all labeled maps=1152
+m=5: normalized maps=5, stars=5, all labeled maps=1920
+m=6: normalized maps=6, stars=6, all labeled maps=23040

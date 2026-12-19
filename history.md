@@ -4,6 +4,14 @@
 
 Each date identifies an edition. A revision receives its own directory and links back to the earlier version. If a claim is withdrawn, the entry for the affected edition will identify the gap.
 
+## December 18, 2026
+
+Three independent preprints examine what a Fourier spectrum, a pairwise audit or a bound on adaptive reads can tell us about the cost of answering a question. Each includes a proof and an executable check.
+
+- [020 · Identical Fourier Magnitudes, Different Decision-Tree Depths](preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/paper.pdf) · [Family 020](CONTENTS.md#family-020) · [Source and checks](preprints/Fourier-magnitudes-and-decision-tree-depths-December-18-2026/)
+- [021 · When Every Pairwise Audit Agrees](preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf) · [Family 021](CONTENTS.md#family-021) · [Source and checks](preprints/When-every-pairwise-audit-agrees-December-18-2026/)
+- [022 · Two Adaptive Reads Force a Reference Star](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf) · [Family 022](CONTENTS.md#family-022) · [Source and checks](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/)
+
 ## December 15, 2026
 
 ### Recovery, search and information access
