@@ -12,6 +12,14 @@ Three independent preprints examine what a Fourier spectrum, a pairwise audit or
 - [021 · When Every Pairwise Audit Agrees](preprints/When-every-pairwise-audit-agrees-December-18-2026/paper.pdf) · [Family 021](CONTENTS.md#family-021) · [Source and checks](preprints/When-every-pairwise-audit-agrees-December-18-2026/)
 - [022 · Two Adaptive Reads Force a Reference Star](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf) · [Family 022](CONTENTS.md#family-022) · [Source and checks](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/)
 
+Five further independent preprints cover elliptic curves, exact counting, finite fields and p-adic analysis. Each includes LaTeX source, a citation and reproducible checks.
+
+- [023 · Algebraic Independence of Ordinary Cyclotomic p-Adic L-Functions of Elliptic Curves](preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf) · [Family 023](CONTENTS.md#family-023) · [Source and checks](preprints/Ordinary-cyclotomic-independence-December-18-2026/)
+- [024 · A Sharp Complexity Threshold for Permanents of Bounded Reciprocal Rank](preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf) · [Family 024](CONTENTS.md#family-024) · [Source and checks](preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/)
+- [025 · Extremal Subspaces for Traces of Moore Determinants](preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf) · [Family 025](CONTENTS.md#family-025) · [Source and checks](preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/)
+- [026 · Ramification and Disjoint Zeros of Two Hypergeometric Series](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf) · [Family 026](CONTENTS.md#family-026) · [Source and checks](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/)
+- [027 · A Conductor-25 Certificate for a Rank-Four Elliptic Curve](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf) · [Family 027](CONTENTS.md#family-027) · [Source and checks](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/)
+
 ## December 15, 2026
 
 ### Recovery, search and information access

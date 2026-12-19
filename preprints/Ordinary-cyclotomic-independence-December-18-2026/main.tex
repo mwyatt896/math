@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in,top=1.02in,bottom=1in,headheight=21pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{navy}{HTML}{142E42}
+\definecolor{teal}{HTML}{006864}
+\definecolor{slate}{HTML}{495F6C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Algebraic independence of ordinary cyclotomic p-adic L-functions of elliptic curves},pdfauthor={Matt Wyatt}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}MATT WYATT \quad / \quad 023 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}ORDINARY CYCLOTOMIC $L$-FUNCTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Working draft for review \quad $\cdot$ \quad 18 December 2026}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[2]{\par\noindent{\large\sffamily\bfseries\color{teal}#1\quad #2}\par\medskip}
+\newcommand{\subt}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\par\nobreak\smallskip}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\C}{\mathbf C}
+\newcommand{\A}{\overline{\mathbf Q}}\newcommand{\X}{\mathcal X}
+\newcommand{\G}{\mathbf G_m}\newcommand{\avg}{\operatorname{Avg}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\ch}{\overline{\chi}}
+\newcommand{\pr}{\mathcal B}
+\newcommand{\Mat}{\mathcal M}
+\newtheoremstyle{custom}{7pt}{6pt}{\normalfont}{}{\bfseries\color{navy}}{.}{5pt}{}
+\theoremstyle{custom}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.00}
+\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\begin{document}
+\noindent{\color{navy}\LARGE\bfseries Algebraic independence of ordinary cyclotomic\\[4pt] $p$-adic $L$-functions of elliptic curves\par}
+\medskip\noindent{\large Matt Wyatt}\hfill{\small\sffamily\color{teal}DRAFT FOR INDEPENDENT REVIEW}\par
+\bigskip
+\noindent\textbf{Abstract.}
+We give a proposed proof that two ordinary cyclotomic Iwasawa series on the trivial tame branch are algebraically dependent over $\C_p(T)$ exactly when their elliptic curves are isogenous over $\Q$. The argument works at a fixed common good ordinary prime $p\ge5$. A finite-level rank statement for character values separates all translates in any fixed finite list. A theorem of Dvornicich and Zannier converts an algebraic quotient to such a finite relation. Simultaneous conjugation of the two unit roots then treats an arbitrary polynomial relation.
+\bigskip
+
+\sect{1}{Statements}
+Fix embeddings of $\A$ into $\C_p$ and $\C$. Write $\Gamma=1+p\Z_p$, choose a topological generator $\gamma$, and use the Iwasawa coordinate $X=1+T$ corresponding to $\gamma$. Write $G_E(T)$ for the ordinary cyclotomic series of $E/\Q$ with trivial tame character as in Section 2. Algebraic relations are tested in $\C_p((T))$. Scaling any series by a nonzero constant does not affect the statements.
+
+\begin{thm}\label{pair}
+Suppose $p\ge5$ is good ordinary for $E_1,E_2/\Q$. Then $G_{E_1},G_{E_2}$ are algebraically independent over $\C_p(T)$ if and only if the curves are not isogenous over $\Q$.
+\end{thm}
+
+For $q=p^b$, $b\ge2$, let $\X_q$ consist of primitive characters of conductor $q$ trivial on $\mu_{p-1}$. Set $t_\chi=\chi(\gamma)-1$. For $s\in\Z_p$, evaluate $X^s$ by its binomial series, so $X^s(t_\chi)=\chi(\gamma^s)$.
+
+\begin{thm}\label{rank}
+Let $E_1,\ldots,E_r$ be pairwise nonisogenous over $\Q$, with good ordinary reduction at $p\ge5$. Fix a nonempty finite $S\subset\Z_p$. For every sufficiently large $b$ the matrix
+\[
+ \Mat_b=\big(\chi(\gamma^s)\,G_{E_i}(t_\chi)\big)_{
+ \chi\in\X_{p^b},\,(s,i)\in S\times\{1,\ldots,r\}}
+\]
+has column rank $r|S|$ over $\C_p$. Consequently the series $X^sG_{E_i}$ are linearly independent over $\C_p$.
+\end{thm}
+
+The threshold depends on the shifts and curves. For one curve with one shift, the rank assertion asks only for a nonzero value. For two curves the question is whether a single layer of characters can distinguish every column, even when the curves have the same Frobenius field.
+
+\subt{Relation to other work} Luo and Ramakrishnan \cite[Theorems A and D]{lr} studied determination by twisted values and by a $p$-adic $L$-function up to an algebraic scalar. Here the multiplier may initially be an algebraic function, and the argument must rule out relations involving several shifts at once. The author listings in \cite{sun} also identify a preprint on algebraic independence of Iwasawa power series. Its precise scope has yet to be compared with these statements. No priority claim is made.
+
+\newpage
+\sect{2}{Interpolation and the twisted central value}
+Write $N$ for the conductor, $f(z)=\sum_{m\ge1}a_m e^{2\pi imz}$ for the normalized weight-two newform of $E$, and $\alpha$ for the $p$-adic unit root of $Z^2-a_p Z+p$. We use modularity, multiplicativity at coprime indices and $|a_m|\le d(m)\sqrt m$ from the Euler factors and Hasse's bound. Here $d$ is the divisor function. Write $\ang u$ for projection $\Z_p^\times\to\Gamma$.
+
+\subt{The algebraic entries}
+Normalize the plus modular symbol $[z]^+_E$ to be rational by a choice of period. In the ordinary construction \cite[Theorem 2.2 and Section 2.2]{bms}, the measure of a unit class $a+p^b\Z_p$ is
+\[
+ \alpha^{-b}[a/p^b]^+_E-\alpha^{-b-1}[a/p^{b-1}]^+_E .
+\]
+Take its pushforward by $u\mapsto\ang u$ and its Iwasawa transform, integrating $X^{\log_\gamma\ang u}$, where $\gamma^{\log_\gamma v}=v$. This gives $G_E$, a bounded series over a finite extension of $\Q_p$. At $\chi\in\X_q$ the second term cancels on each fiber over level $b-1$. Thus
+\begin{equation}\label{interp}
+ G_E(t_\chi)=\alpha^{-b} B_E(\chi),\qquad
+ B_E(\chi)=\sum_{a\bmod q}^{*}\chi(a)[a/q]^+_E\in\Q(\mu_{p^{b-1}}).
+\end{equation}
+The star restricts to units. Characters are extended by zero at nonunits. On the complex side, with $\tau(\chi)=\sum_a\chi(a)e^{2\pi ia/q}$,
+\begin{equation}\label{birch}
+ B_E(\chi)=c_E\,\tau(\chi)L(E,\ch,1),\qquad c_E\ne0 .
+\end{equation}
+Indeed, use the symmetrized integral of $2\pi i f(z)\,dz$ from $i\infty$ to $\pm a/q$ divided by the period. The signs agree after summation since $\chi$ is even. At positive height use $\sum_a\chi(a)e^{2\pi iam/q}=\ch(m)\tau(\chi)$ and then take the cusp limit, equivalently integrating the twisted cusp form. This is the modular symbol identity of \cite[Section 7]{sym}. Only algebraic entries pass between embeddings.
+
+\subt{An exact split}
+Write $f_\chi=\sum a_m\chi(m)e^{2\pi imz}$, $U_a=\left(\begin{smallmatrix}1&a/q\\0&1\end{smallmatrix}\right)$ and $W_M=\left(\begin{smallmatrix}0&-1\\M&0\end{smallmatrix}\right)$. For $aNv\equiv-1\bmod q$ we have
+\[
+ U_a W_{Nq^2}=
+ \begin{pmatrix}(aNv+1)/q&a\\Nv&q\end{pmatrix}
+ (qW_N U_v).
+\]
+The first matrix lies in $\Gamma_0(N)$. Sum using the weights $\ch(a)/\tau(\ch)$ and the determinant-normalized weight-two slash action. Since $f|W_N=-w_E f$ for the root number $w_E$ and $\tau(\chi)\tau(\ch)=q$, this gives
+$f_\chi|W_{Nq^2}=-w_E\chi(N)\tau(\chi)^2 f_{\ch}/q$.
+Split $2\pi\int_0^\infty f_\chi(it)\,dt$ at $1/(2\pi A)$, replacing $t$ by $1/(Nq^2t)$ in the lower piece. For $A>0$ and $B=Nq^2/(4\pi^2 A)$,
+\begin{equation}\label{split}
+ L(E,\chi,1)=\sum_{m\ge1}\frac{a_m\chi(m)}m e^{-m/A}
+ +w_E\chi(N)\frac{\tau(\chi)^2}{q}
+ \sum_{m\ge1}\frac{a_m\ch(m)}m e^{-m/B}.
+\end{equation}
+
+\newpage
+\sect{3}{Extracting one coefficient at a fixed unit}
+For each fixed $x\in\Gamma$ put
+\[
+ D_E(x)=
+ \begin{cases}
+  a_m(E)/m & \text{if }x=\ang m,\ m\in\Z_{>0},\ p\nmid m,\\
+  0 & \text{otherwise}.
+ \end{cases}
+\]
+Projection is injective on positive rational $p$-units since the only positive rational root of unity is one. Thus $m$ is unique when it exists.
+
+\begin{lem}\label{sample}
+As $b\to\infty$ through all integers, $q=p^b$ satisfies
+\[
+ \avg_{\chi\in\X_q}\ch(x)L(E,\chi,1)\longrightarrow D_E(x).
+\]
+\end{lem}
+\begin{proof}
+For a unit $u$, let $I_Q(u)$ indicate $\ang u\equiv1\bmod Q$. Subtract the characters of conductor dividing $q/p$ from those of conductor dividing $q$, always with trivial tame part. Orthogonality gives
+\begin{equation}\label{orth}
+ \avg_{\chi\in\X_q}\chi(u)=\frac{p I_q(u)-I_{q/p}(u)}{p-1}.
+\end{equation}
+The cardinality of $\X_q$ is $p^{b-1}-p^{b-2}$. Use $A=q^{3/2}$ in \eqref{split}, so $B\asymp_E q^{1/2}$. Fix $0<\epsilon<1/6$.
+
+\emph{First sum.} For $Q=q$ or $q/p$, the condition $I_Q(m/x)=1$ selects $m\equiv\omega x\bmod Q$ for $\omega\in\mu_{p-1}$, with $p\nmid m$. Write a progression as $r_Q+jQ$, $1\le r_Q\le Q$. By $d(m)\ll_\epsilon m^\epsilon$, the terms with $j\ge1$ have absolute sum at most a constant times
+\[
+ \sum_{j\ge1}(jQ)^{-1/2+\epsilon}e^{-jQ/A}
+ \ll_\epsilon A^{1/2+\epsilon}/Q=o(1).
+\]
+For fixed $\omega$, a bounded subsequence of least representatives forces $\omega x$ to equal a positive integer in $\Z_p$, by passing to a constant subsequence. In this case $r_Q$ eventually equals that integer. Otherwise $r_Q\to\infty$ and its contribution vanishes. The two coefficients in \eqref{orth} add to one.
+
+\emph{Dual sum.} Uniformly in $u\in\Z_p^\times$,
+\[
+ \avg_{\chi\in\X_q}\chi(u)\tau(\chi)^2/q
+ =\frac{p}{(p-1)q}\sum_{\omega\in\mu_{p-1}}\sum_{a\bmod q}^{*}
+ \exp\!\left(\frac{2\pi i}{q}(a+\omega u^{-1}a^{-1})\right).
+\]
+Here all arguments are reduced modulo $q$. Expand the two Gauss sums and apply \eqref{orth} to their product times $u$. The $I_{q/p}$ term cancels over the $p$ lifts in the second variable. For the inner sum put $h=\lfloor b/2\rfloor$, $a=s+p^{b-h}t$ with $s$ a unit modulo $p^{b-h}$ and $t$ modulo $p^h$. Since $2(b-h)\ge b$, summing over $t$ forces $s^2\equiv\omega u^{-1}\bmod p^h$. Indeed $(s+p^{b-h}t)^{-1}\equiv s^{-1}-p^{b-h}ts^{-2}\pmod q$. Each of at most two roots modulo $p^h$ has $p^{b-2h}$ lifts. Each surviving sum in $t$ contributes $p^h$. The normalized bound is $O_p(q^{-1/2})$ for either parity. Taking $u=N/(xm)$ for $p\nmid m$ bounds the dual contribution by $O_{E,p,\epsilon}(q^{-1/2}B^{1/2+\epsilon})=o(1)$.
+\end{proof}
+
+\newpage
+\sect{4}{Separating all shifts at one conductor}
+\begin{proof}[Proof of Theorem \ref{rank}]
+By \eqref{interp}, the entries of $\Mat_b$ are algebraic in the chosen normalization. Its rank is the same in either embedding, by the minor criterion. In $\C$, remove the nonzero row factors $\tau(\chi)$ and column factors $\alpha_{E_i}^{-b}c_{E_i}$ from \eqref{birch}. Relabel $\ch$ as $\chi$. The resulting matrix has entries
+\[
+ A_b(\chi;s,i)=\chi(\delta_s)L(E_i,\chi,1),\qquad \delta_s=\gamma^{-s}.
+\]
+We give a fixed list of $r|S|$ tests $x\in\Gamma$. For each, take the weighted average of rows with weights $\ch(x)/|\X_q|$. By Lemma \ref{sample} this row tends entrywise to
+\begin{equation}\label{lim}
+ \big(D_{E_i}(x/\delta_s)\big)_{s,i}.
+\end{equation}
+
+\emph{Ordering the shifts.} Group shifts when their quotient belongs to the image of the multiplicative group of positive rational $p$-units under projection. In each class choose a reference $\delta$ and write $\delta_s=\delta\ang{r_s}$ with distinct positive rationals $r_s$. Order by increasing $r_s$. Let $\pr$ consist of $p$, every bad prime of the curves and all prime divisors of the reduced denominators of $r_s/r_t$ with $r_s<r_t$ in the same class.
+
+For the row indexed by shift $s$ take $x=\delta_s\ang m$, where $m\ge1$ has no prime divisor in $\pr$. Columns from another class vanish in \eqref{lim}. A later column $t$ in this class also vanishes, since $m r_s/r_t$ has denominator greater than one, and projection is injective on positive rational $p$-units. In the columns for $s$ itself the entries are $a_m(E_i)/m$.
+
+\emph{Choosing the test integers.} The vectors $(a_m(E_i))_{i=1}^r$ for squarefree $m$ supported outside $\pr$, including $1$, span $\C^r$. Indeed fix $i$. For every $j\ne i$ choose a distinct prime $\ell_j\notin\pr$ for which $a_{\ell_j}(E_i)\ne a_{\ell_j}(E_j)$. There are infinitely many choices for each pair by the Faltings isogeny criterion \cite{fal,mit}. Expand the vector with $k$th entry
+\[
+ \prod_{j\ne i}\big(a_{\ell_j}(E_k)-a_{\ell_j}(E_j)\big).
+\]
+By multiplicativity it lies in the span, using just squarefree subproducts of the chosen primes. It is supported precisely at $k=i$.
+
+Choose $m_1,\ldots,m_r$ giving a nonsingular matrix $D=(a_{m_j}(E_i)/m_j)_{j,i}$. Use the tests $\delta_s\ang{m_j}$ for every shift. The limiting matrix is block lower triangular with diagonal blocks $D$, so its determinant is $\det(D)^{|S|}\ne0$. There are only finitely many fixed tests. The averaged matrix is therefore invertible for all large $b$, proving full column rank before averaging as well. A linear relation of the series could be evaluated on these same rows, so all its coefficients vanish.
+\end{proof}
+
+\subt{An example of a collision}
+For shifts with $\delta_1=1$ and $\delta_2=\ang{2}$, the test $x=\ang{2}$ reads both $a_2(E_i)/2$ and $a_1(E_i)$. Taking odd test integers $m_j$ avoids the second shift in the first group of rows. In the second group it is harmless to see both. In this order the limit is
+\[
+  \begin{pmatrix}D&0\\ C&D\end{pmatrix},\qquad
+  C_{ji}=a_{2m_j}(E_i)/(2m_j).
+\]
+This is why the determinant only uses $D$.
+
+\newpage
+\sect{5}{From an algebraic quotient to a finite relation}
+Write $G_i=G_{E_i}$ in the rational modular symbol normalization. In this section work in the fixed $p$-adic embedding. Let $t_n=\zeta_{p^n}-1$ for any primitive root at each level. In \eqref{interp} this point corresponds to conductor $p^{n+1}$. For a nonzero bounded series $J$ over a finite extension of $\Q_p$, let $\mu$ be the least valuation of its coefficients, normalized by $v(p)=1$, and $\lambda$ the first index attaining it. Discreteness gives a minimum. Eventually
+\begin{equation}\label{unique}
+ v(J(t_n))=\mu+\lambda/\varphi(p^n).
+\end{equation}
+Indeed $v(t_n)=1/\varphi(p^n)$ tends to zero, so every earlier term eventually has larger valuation, as does every later term. In particular, convergence to zero on any increasing subsequence forces the zero series.
+
+\begin{lem}\label{desc}
+A polynomial dependence over $\C_p(T)$ between the normalized series can be replaced by one over $\A(T)$ using only monomials already present after clearing denominators. The same holds for algebraicity of their quotient.
+\end{lem}
+\begin{proof}
+Evaluate the finite list $T^jG_1^uG_2^v$ at all sufficiently large $t_n$. All entries are algebraic. Finitely many rows span the row space over $\A$ and ranks of finite matrices do not change over $\C_p$. Thus a nontrivial kernel contains a nonzero algebraic vector. Its combination is bounded over a finite extension, hence zero by \eqref{unique}. For a quotient first homogenize the equation in $G_1,G_2$ to a common degree. Both series are nonzero by Theorem \ref{rank} applied separately.
+\end{proof}
+
+\begin{prop}\label{rigid}
+If $H=G_1/G_2$ is algebraic over $\C_p(T)$, then $H=R(X^{1/e})$ with $R\in\A(X)$ and $e\ge1$ prime to $p$.
+\end{prop}
+\begin{proof}
+By Lemma \ref{desc}, the field $\A(X,H)$ defines an irreducible curve over $\A$ with projection $X$ to $\G$. Take the minimal polynomial model over a number field $k$ containing its coefficients and both unit roots. Away from finitely many fibers it agrees with its normalization. For $X=\zeta_{p^n}$ and all large $n$, \eqref{interp} and \eqref{unique} give points $(X,H(X-1))$ over $k^c=k(\mu_\infty)$. The defining identity holds on the open disk after clearing denominators. These infinitely many torsion images are Zariski dense in $\G$.
+
+Apply Dvornicich--Zannier \cite[Theorem 1]{dz} in the form of \cite[Section 2, Theorem (DZ)]{zan}. The projection is birationally an isogeny of tori. Over $\A$ this means $\A(X,H)=\A(U)$ with $X=U^e$ after inverting $U$ if necessary. This use of the dense-lift theorem requires no pullback assumption.
+
+Since $U$ is rational in $X,H$, it is meromorphic on $|T|_p<1$. On substituting $T=Y^e-1$ we have $U(Y^e-1)=\xi Y$ for a constant $\xi^e=1$, first as a germ at $Y=1$, then on $|Y-1|_p<1$ by clearing denominators. If $p\mid e$, replacing $Y$ by $\zeta_pY$ preserves this disk and fixes the left side but changes the right side. Thus $p\nmid e$. Since $U^e=X$ has order zero at $T=0$, so does $U$. The branch at $T=0$ gives $U(T)=\xi X^{1/e}$, proving the claim.
+\end{proof}
+
+\newpage
+\sect{6}{The simultaneous exchange of unit roots}
+If $E_1,E_2$ are nonisogenous, Proposition \ref{rigid} would turn algebraicity of $H$ into
+\[
+ Q(X^{1/e})G_1-P(X^{1/e})G_2=0
+\]
+for nonzero polynomials $P,Q\in\A[X]$. Since every exponent $j/e$ belongs to $\Z_p$, this contradicts Theorem \ref{rank}. Hence the quotient is transcendental. This alone does not prove Theorem \ref{pair}. For example, $V$ and $V^2$ can have transcendental quotient and still be dependent.
+
+\begin{proof}[Proof of Theorem \ref{pair}]
+For a nonisogenous pair, assume a dependence and use Lemma \ref{desc} to write
+\[
+ \sum_{i,j}P_{ij}(T)G_1^iG_2^j=0,\qquad
+ P_{ij}\in\A[T],\qquad D=\max_{P_{ij}\ne0}(i+j).
+\]
+Let $F$ be the compositum of the two fields $\Q(\sqrt{a_p(E_k)^2-4p})$. Both are imaginary quadratic by Hasse's bound and primality of $p$. The two roots for each curve are distinct modulo $p$ by ordinarity. Hensel's lemma puts both roots in $\Q_p$, so $p$ splits completely in $F$. The $p$-power cyclotomic tower is totally ramified at $p$, so its intersection with $F$ is $\Q$. As both extensions are Galois, complex conjugation on $F$ extends to $\sigma\in\operatorname{Gal}(\A/\Q)$ fixing the tower. It exchanges both root pairs, including when the two fields coincide.
+
+Evaluate at $t_n$ before applying $\sigma$. By \eqref{interp}, $\sigma$ multiplies $G_k(t_n)$ by $(\alpha_k^2/p)^{n+1}$. Multiply the conjugated equation by $p^{(n+1)D}$. Its terms are
+\[
+ p^{(n+1)(D-i-j)}(\alpha_1^{2i}\alpha_2^{2j})^{n+1}
+ P_{ij}^{\sigma}(t_n)G_1(t_n)^iG_2(t_n)^j .
+\]
+Here $P_{ij}^\sigma$ denotes coefficientwise conjugation. Lower degrees tend to zero. Along $n+1=(p-1)p^a$ as $a\to\infty$, the unit powers tend to one because $\alpha_k\in\Z_p^\times$. All remaining factors are bounded. Consequently
+\[
+ J(T)=\sum_{i+j=D} P_{ij}^{\sigma}(T)G_1(T)^iG_2(T)^j
+\]
+has values tending to zero along this subsequence. Its coefficients are bounded in a finite extension, so \eqref{unique} gives $J=0$. Division by $G_2^D$ yields a polynomial equation for $H$. It is nontrivial since each power $H^i$ comes from just one pair $(i,D-i)$, contradicting transcendence of the quotient. The automorphism was used only on algebraic numbers.
+
+Conversely, curves isogenous over $\Q$ have the same normalized newform. The two ordinary series then differ by a nonzero period scalar.
+\end{proof}
+
+\subt{Why the two steps are separate}
+The rank argument rules out linear relations with fractional powers of $X$. The torus theorem transfers this exclusion to algebraic quotients. The root exchange has a different role. It forces an arbitrary relation in two functions to yield a relation in one quotient. No individual exchange of one curve's roots while fixing the other's is required.
+
+\newpage
+\sect{7}{Examples, limits and references}
+\subt{A pair with the same Frobenius field}
+Take the curve $E\colon y^2+y=x^3+x^2-2x$ and its quadratic twist by $-1$. For $p=11$ the discriminant of the given model is $389$ and the point count, including infinity, is $16$. Thus $a_{11}(E)=-4$. Since $-1$ is a nonsquare modulo $11$, the twist has trace $4$. Both curves are good ordinary at $11$. Their different traces rule out an isogeny over $\Q$ even though both Frobenius fields equal $\Q(\sqrt{-7})$. This illustrates the hypotheses of Theorem \ref{pair}. The point count alone cannot establish functional independence.
+
+\subt{Why the list of shifts is fixed}
+Take $S_b=\{0,p^{b-1}\}$. For every $\chi\in\X_{p^b}$ we have $\chi(\gamma^{p^{b-1}})=1$. At this conductor the two columns for a given curve coincide. Even among lists of size two, Theorem \ref{rank} admits no threshold uniform in the shift values. Likewise, the convergence in Lemma \ref{sample} is pointwise. One can choose $x_b\equiv1\bmod p^b$ outside the countable projected positive integers. Then $D_E(x_b)=0$, while the average at $x_b$ equals the average at $1$ and tends to one.
+
+\subt{What is left open}
+With three or more functions, a homogeneous relation may give a dependence among several quotients without making any one algebraic over $\C_p(T)$. Theorem \ref{rank} is a linear result for finite families. Theorem \ref{pair} concerns pairs. Neither determines an order of vanishing at the trivial character. For example, multiplying a function by $T$ changes that order while preserving algebraic independence over $\C_p(T)$.
+
+\subt{References}
+{\small
+\begingroup
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{bms} J. S. Balakrishnan, J. S. M\"uller and W. A. Stein.
+\href{https://wstein.org/papers/mcom3029.pdf}{A $p$-adic analogue of the conjecture of Birch and Swinnerton-Dyer for modular abelian varieties}. Section 2.
+\bibitem{sym} \href{https://virtualmath1.stanford.edu/~conrad/DarmonCM/2011Notes/Modular\%20Symbols.pdf}{Modular symbols and $L$-functions}. Stanford seminar notes, Section 7, Lemmas 7.3--7.4.
+\bibitem{lr} W. Luo and D. Ramakrishnan.
+\href{https://www.its.caltech.edu/~dinakar/papers/det.pdf}{Determination of modular forms by twists of critical $L$-values}. Invent. Math. (1997), Sections 2 and 5.
+\bibitem{fal} G. Faltings. Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern. Invent. Math. 73 (1983), 349--366. Erratum, 75 (1984), 381.
+\bibitem{mit} A. V. Sutherland. \href{https://math.mit.edu/classes/18.783/2021/LectureSlides24.pdf}{Elliptic Curves, Lecture 24}. MIT, 2021. See the Faltings--Tate criterion on slide 22.
+\bibitem{dz} R. Dvornicich and U. Zannier.
+\href{https://ricerca.sns.it/handle/11384/508}{Cyclotomic Diophantine problems (Hilbert irreducibility and invariant sets for polynomial maps)}. Theorem 1, in the form quoted in \cite{zan}.
+\bibitem{zan} U. Zannier. \href{https://arxiv.org/pdf/1001.3079}{Hilbert irreducibility above algebraic groups}. arXiv:1001.3079, Section 2, p.~6, Theorem [DZ] within the proof of Theorem 2.1.
+\bibitem{sun} H.-S. Sun, J. Min and P. J. Cho. Algebraic independence of Iwasawa power series. Preprint listed on the research pages of \href{https://sites.google.com/view/haesang/research}{Sun} and \href{https://sites.google.com/view/mjhwi/}{Min}. Title and status only.
+\end{thebibliography}
+\endgroup}
+\smallskip\noindent{\footnotesize\color{slate}ChatGPT and Codex were used for exploration, drafting and internal checks. The proposed arguments have not undergone independent peer review or formal verification.}
+\end{document}
+

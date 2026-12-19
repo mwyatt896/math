@@ -53,13 +53,15 @@ That’s taken me into a few areas of mathematics.
 
 [020 · Fourier magnitudes][doc020] · [021 · Pairwise audits][doc021] · [022 · Two adaptive reads][doc022]
 
+[023 · Cyclotomic independence][doc023] · [024 · Reciprocal rank][doc024] · [025 · Moore determinants][doc025] · [026 · Hypergeometric zeros][doc026] · [027 · Conductor 25][doc027]
+
 ## Open problems and related work
 
-**22 papers · 4 supplements · 13 ranked problems · 9 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
+**27 papers · 4 supplements · 13 ranked problems · 14 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
 
-Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 22 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
+Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 27 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
 
-Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The nine unranked questions include conjectures and questions raised in the manuscripts. A letter after a paper number links to a supplement in that family.
+Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The fourteen unranked questions include conjectures and questions raised in the manuscripts. A letter after a paper number links to a supplement in that family.
 
 These are independent, AI-assisted drafts awaiting review. The ranked problems remain open in this work. Paper 013 proposes a proof of an unranked Hat tiling conjecture under the stated geometric hypotheses. **DNF** means *disjunctive normal form*, an OR of ANDs. Each AND is a term, and its width counts the variables it tests.
 
@@ -96,6 +98,11 @@ These are independent, AI-assisted drafts awaiting review. The ranked problems r
 | — | [How far apart can deterministic depths be at fixed Fourier magnitudes?][question020] | [020 · Fourier magnitudes][doc020] | **Explicit separation** | Two balanced functions on 21 bits have identical absolute Fourier coefficients at every labeled subset. Their exact query depths are five and six. Disjoint composition raises both depths to the same arbitrary power. | [Theorem 1][doc020r0] gives the family. [Composition][doc020r2] amplifies the depth ratio. |
 | — | [How much can exact recovery cost vary at fixed pair laws?][question021] | [021 · Pairwise audits][doc021] | **Minimax comparison** | Two teams make one error per copy and agree on every conditional pair distribution. With 42 facts their optimal expected inspection costs differ by a factor of 451/63. The ratio grows linearly with document length. | [Theorem 1][doc021r0] gives the two prices. [Corollary 2][doc021r2] gives the error of a linked audit. |
 | — | [What layouts become possible with one extra bit and two adaptive reads?][question022] | [022 · Two adaptive reads][doc022] | **Minimum storage** | With five or more binary objects, every minimum record supporting all pair comparisons in two adaptive reads stores differences to one reference, up to reordering and bit complements. Four objects admit a nonlinear exception. | [Theorem 1][doc022r0] classifies minimum layouts. [Theorem 2][doc022r2] prices conversion and reads. |
+| — | [When are three or more ordinary cyclotomic series jointly algebraically independent?][question023] | [023 · Cyclotomic independence][doc023] | **Two curves** | At a common good ordinary prime at least five, the proposed criterion for algebraic independence of two cyclotomic p-adic L-functions on the trivial tame branch is that the curves be nonisogenous over the rationals. | [Theorem 1][doc023r0] gives the pair criterion. [Theorem 2][doc023r1] treats finite families of translates. |
+| — | [How does reciprocal rank affect finite-precision evaluation of a permanent?][question024] | [024 · Reciprocal rank][doc024] | **Exact evaluation** | Entrywise inversion gives a rank parameter for a rational matrix with no zero entries. At rank at most two the permanent is computable in polynomial time. At rank at most three exact evaluation is #P-hard even for nonsingular positive integer matrices with exponentially small relative spread. | [Theorem 1][doc024r0] gives the threshold. [Exact decoding][doc024r3] recovers the matching count. |
+| — | [Which extremal subspaces occur below the stated dimension range?][question025] | [025 · Moore determinants][doc025] | **Equality cases** | In a binary field of degree twice h, suppose the products of nonzero elements of all c-dimensional subspaces of a space lie in one linear hyperplane. For c at least three and h at least four times c minus one, the space has dimension at most h. Equality characterizes scaled copies of the subfield of degree h. | [Theorem 1][doc025r0] classifies equality. [Cut argument][doc025r2] restricts the possible dimensions. |
+| — | [How do the two zero sets compare at primes congruent to five modulo six?][question026] | [026 · Hypergeometric zeros][doc026] | **Local degrees** | At primes congruent to one modulo six, two hypergeometric series have zeros at identical valuations in the open unit disk. Their local degrees differ by a factor of two, so their zero sets are disjoint. | [Theorem 1][doc026r0] gives the orbit degrees. [Block reduction][doc026r4] treats the exceptional prime. |
+| — | [Does the second central derivative vanish for the elliptic curve 234446.a1?][question027] | [027 · Conductor 25][doc027] | **Cyclotomic tower** | For the rank-four elliptic curve 234446.a1, a character of conductor 25 and four rational points give a certificate for every finite layer of the cyclotomic tower at five. The proposed proof gives unchanged points and trivial five-primary Tate–Shafarevich groups. | [Theorem 1][doc027r0] gives the arithmetic consequences. [Sign bounds][doc027r4] explain the two remaining orders. |
 
 ## Examples and open questions
 
@@ -365,3 +372,23 @@ Corrections and pointers to prior work are welcome through [issues](https://gith
 [doc022r2]: preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=3
 [question022]: preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=4
 [doc022]: preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf
+[doc023r0]: preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=1
+[doc023r1]: preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=1
+[question023]: preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=7
+[doc023]: preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf
+[doc024r0]: preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=1
+[doc024r3]: preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=4
+[question024]: preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=4
+[doc024]: preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf
+[doc025r0]: preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=1
+[doc025r2]: preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=3
+[question025]: preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=4
+[doc025]: preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf
+[doc026r0]: preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=1
+[doc026r4]: preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=6
+[question026]: preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=7
+[doc026]: preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf
+[doc027r0]: preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=1
+[doc027r4]: preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=8
+[question027]: preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=9
+[doc027]: preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf

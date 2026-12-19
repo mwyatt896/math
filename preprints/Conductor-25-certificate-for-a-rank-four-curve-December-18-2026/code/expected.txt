@@ -1,0 +1,7 @@
+389 verified through 17 B and tail (rounded for display): -1.3788542947731912 1.2628470654599369
+5077 verified through 120 B and tail (rounded for display): 0.2886282654585849 0.23300875416907488
+234446 verified through 850 B and tail (rounded for display): 56.115267090709914 37.039832056887796
+Four rational points distinguished modulo doubling
+Twice the real modular symbols in units of the least real period: [-10, 16, -14, 12, -16, 12, -14, 16, -10, 8]
+Twist pair 1 4 phase 24 Re L greater than 294 /100
+Twist pair 2 3 phase 18 Re L greater than 189 /100

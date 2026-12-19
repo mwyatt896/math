@@ -1,0 +1,195 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.05in,bottom=1.02in,headheight=24pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{slate}{HTML}{4A6068}
+\definecolor{ink}{HTML}{19262D}
+\hypersetup{allcolors=teal,pdftitle={Ramification and Disjoint Zeros of Two Hypergeometric Series},pdfauthor={Matt Wyatt},pdfsubject={Research preprint 026}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\chapter}[2]{\newpage\labeltext{#1}\par{\LARGE\bfseries #2\par}\medskip}
+\newcommand{\sourcecredit}{\vfill{\footnotesize\color{slate}\hrule\smallskip
+Prepared with assistance from ChatGPT and Codex. Independent preprint awaiting review. The \href{https://github.com/mwyatt896/math/tree/main/preprints/Ramification-of-two-hypergeometric-series-December-18-2026}{source, executable checks and citation} accompany this paper.\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{MATHEMATICS\quad / \quad 026}}
+\fancyhead[R]{\small\color{slate}\sffamily Zeros of hypergeometric series}
+\fancyfoot[L]{\small\color{slate}\sffamily Matt Wyatt\quad / \quad 18 December 2026}
+\fancyfoot[R]{\small\color{slate}\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .65pt\hfill}}
+\linespread{1.04}\raggedbottom
+\begin{document}\color{ink}
+{\raggedright\fontsize{22}{25}\selectfont\bfseries Ramification and Disjoint Zeros\\of Two Hypergeometric Series\par}
+{\large Matt Wyatt}\quad\textcolor{slate}{Independent research preprint}\par
+\medskip
+We study the zeros of two explicit power series. Their Newton polygons place roots at the same valuations. The first residual polynomial of one series has a repeated root. We give a proposed determination of the degrees by keeping the next terms. At the prime seven, the extra degree comes from the residue field.
+
+\subhead{1 \quad Statement}
+For $k\in\{2,3\}$ define
+\[
+ F_k(X)=\sum_{n\ge0}b_{k,n} X^n,\qquad
+ b_{k,n}=\frac{(k-1)!}{(6n+k-1)!}\prod_{j=0}^{n-1}(6j+k)^6 .
+\]
+Let $p=6m+1$ be prime. Work in $\mathbb C_p$ with $v(p)=1$. We consider $0<v(X)<\infty$. Both constant terms equal one.
+
+\textbf{Theorem 1.} The only valuations of zeros in this disk are
+\[
+ v(X)=1/d,\qquad d=mp^s,\quad s=0,1,2,\ldots .
+\]
+At each such valuation the zeros of each series form a single simple orbit over $\mathbb Q_p$. The table gives the degree, ramification index $e$ and residue degree $f$ of any root.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{llcccc}
+\toprule
+Series & Prime & Count & Degree & $e$ & $f$\\\midrule
+$F_2$ & all $p=6m+1$ & $d$ & $d$ & $d$ & 1\\
+$F_3$ & $p\ge13$ & $2d$ & $2d$ & $2d$ & 1\\
+$F_3$ & $p=7$ & $2d$ & $2d$ & $d$ & 2\\\bottomrule
+\end{tabular}
+\end{center}
+In particular $F_2$ and $F_3$ have no common zero there. Degrees refer to $X$ itself. The claim concerns these local series alone.
+
+\subhead{Proof structure}
+Section 2 counts all roots with multiplicities. Sections 3--4 resolve the repeated root for $p\ge13$. Sections 5--7 give a separate argument at seven. The last argument uses two finite rational calculations, specified in the text and provided as executable checks.
+
+\chapter{01 \quad / \quad ROOT COUNTS}{Digits and the Newton polygon}
+\subhead{2 \quad A sharp digit bound}
+For $a\ge1$ set $Q=p^a$, $M=(Q-1)/6$ and $r=n\bmod Q$ with $0\le r<Q$. Counting factors divisible by $Q$ in the factorial and in the step-six product gives
+\[
+ -v(b_{k,n})=\sum_{a\ge1}D_a(n),\qquad
+ D_a(n)=\left\lfloor\frac{6r+k-1}{Q}\right\rfloor-6\,\mathbf1_{\{r>kM\}} .
+\]
+The numerator first encounters a multiple of $Q$ at index $kM$ in each complete residue block. The floor reaches $j$ first at $r=jM$ for $1\le j\le k-1$ and is at most $k-1$ before the subtraction starts. If $u$ is the digit at place $a-1$, then $r\ge jM$ implies $u\ge jm$. Thus
+\[
+ D_a(n)\le \min(k-1,\lfloor u/m\rfloor).
+\]
+Only logarithmically many terms can contribute, proving convergence on the open disk.
+
+For $w=v(X)>0$ this bounds the valuation of the $n$th term below by a sum of independent digit costs. At position $i\ge0$ the cost is
+\[
+ up^i w-\min(k-1,\lfloor u/m\rfloor).
+\]
+The minimum is at $u=0$ for $mp^iw>1$, and at $u=(k-1)m$ for $mp^iw<1$. At equality any $u=jm$ for $0\le j\le k-1$ minimizes it. These choices attain the bound. Indeed each full lower digit string gives remainder $(k-1)(p^a-1)/6$. At a tied digit the remainder lies between $jM$ and $(j+1)M$ for that place, with the upper endpoint excluded. All higher gains vanish.
+
+Hence a zero requires $w=1/(mp^s)$. With $P=p^s$ the minimizing indices are exactly
+\[
+ n=(k-1)(P-1)/6+jd,\qquad 0\le j\le k-1 .
+\]
+The Newton polygon theorem [1] gives $(k-1)d$ zeros counted with multiplicity. One can restrict to a closed disk of slightly larger radius still inside the domain and use Weierstrass preparation, so these roots are algebraic. Their ramification indices are multiples of $d$. Every conjugate has the same valuation. This proves the $F_2$ row and leaves at most two orbits for $F_3$.
+
+\chapter{02 \quad / \quad PRIMES AT LEAST THIRTEEN}{A repeated residue and its correction}
+\subhead{3 \quad Terms at distance at most $1/m$ from the minimum}
+Let $p\ge13$, $b_n=b_{3,n}$, $r_0=(P-1)/3$, $U=X^d/p$ and $v(X)=1/d$. Normalize the series by $p^{2s}X^{-r_0}$. Write $n=r+aP$ with $0\le r<P$. Call $r$ good if each of the first $s$ gains is two. At $s=0$ take $r=0$ as good. Otherwise goodness implies $r_0\le r\le(P-1)/2$.
+
+The upper gains sum to at most the digit sum of $a$ divided by $m$. A bad $r$ contributes valuation at least $1-r_0/(mP)>1/m$. For $a\ge p$ the difference of $a$ and its digit sum is at least $p-1$, so those terms are excluded too. For $a<p$ the cost beyond $(r-r_0)/(mP)$ is at least $a/m-\min(2,\lfloor a/m\rfloor)$. Only $a=jm$ or $jm+1$ for $0\le j\le2$ can remain. The successors require $r=r_0$.
+
+For good $r$ one has $b_{r+aP}/(b_rb_a)\in1+p\mathbb Z_p$. In a step of length $P$ starting at $r+aP$, the numerator multiple of $P$ is $(6a+3)P$, taken six times. Denominator multiples run from $(6a+3)P$ to $(6a+8)P$. Their quotient gives $b_{a+1}/b_a$. Each remaining nonzero residue modulo $P$ occurs six times on both sides. Matching equal residues gives ratios in $1+p\mathbb Z_p$, since their valuations are less than $s$. For $P=1$ the identity is exact. This relative error lies above the cutoff.
+
+\subhead{4 \quad The first nonzero correction}
+Put $D=\prod_{i=0}^{m-1}(6i+3)$ and $E=\prod_{i=0}^{m-1}(6i+2)$. Modulo $p$,
+\[
+ \frac ED\equiv\frac{\binom{2m}{m}}{\binom{3m}{m}}\equiv(-4)^m
+\]
+by writing $6i+2\equiv6(i-2m)$, $6i+3\equiv6(i-3m)$ and $3m\equiv-1/2$. Thus $E^6\equiv D^6$. Removing the multiples of $p$ and using Wilson's theorem on $(p+1)!$ and $(2p)!$ yields
+\[
+ p b_m\equiv -2D^6,\qquad p^2 b_{2m}\equiv D^{12}\pmod p .
+\]
+
+\chapter{03 \quad / \quad LOCAL DEGREES}{Two ways to double a degree}
+Write $A=\sum_{r\ {\rm good}} p^{2s}b_r X^{r-r_0}$ and $A_0=p^{2s}b_{r_0}$. Only $r_0$ contributes to the residue of $A$, so both are units. For the three successor ratios $b_{jm+1}/b_{jm}$, reduction gives
+\[
+ R_j=\frac{(3-j)^5}{\prod_{i=1}^5(3-j+i)}\quad(0\le j\le2).
+\]
+Putting $V=D^6U$, the normalized sum through valuation $1/m$ is
+\[
+ A(1-V)^2+A_0 X^P(R_0-2VR_1+V^2R_2).
+\]
+At a zero $V$ reduces to one. There the second factor in parentheses reduces to
+\[
+ \frac{81}{2240}-2\frac4{315}+\frac1{720}=\frac7{576},
+\]
+a unit. Hence $v(1-V)=1/(2m)$. The ramification index must be divisible by both $d$ and $2m$. Their least common multiple is $2d$ since $p$ is odd. The root count now proves the second row of Theorem 1.
+
+\subhead{5 \quad The base annulus at seven}
+At $p=7$ the correction ceases to be a unit and $m=1$. For $s=0$ put $X=7Y$. Direct expansion gives
+\[
+ F_3(7Y)\equiv 1+250Y+148Y^2+189Y^3\pmod{343}
+\]
+for integral $Y$. The fourth term after the constant is zero modulo $343$. For $5\le n<49$ the first gain is at most two and the second is zero up to $n=15$ and at most two thereafter. For $n\ge49$, the digit bound in Section 2 gives valuation at least three.
+
+At a unit root $Y$ reduces to one. Put $Z=Y-1$. The first three coefficients after translation are represented modulo $343$ by $588,1113,715$ of valuations $2,1,0$. Thus $v(Z)=1$ by comparison of the three terms, and $W=Z/7$ satisfies $W^2+5W+5=0$ in the residue field. Its discriminant is $5$ modulo seven, a nonsquare. The residue degree is at least two, proving the last row at $s=0$.
+
+\chapter{04 \quad / \quad SEVEN AT HIGHER LEVELS}{Two finite block calculations}
+\subhead{6 \quad A rational certificate}
+Suppose $P=7^s$ with $s\ge1$ and $v(X)=1/P$. Write $r_D=(D-1)/3$ for any power $D$ of seven, and put
+\[
+ U=X^P/7,\qquad Z=U-1+7/X^{P/7}.
+\]
+For $d'=1,2$ take $D=7^{d'}$ and $v(Y)=1/D$. Introduce the following polynomials with $U$ initially a formal variable:
+\[
+ C_i(Y,U)=Y^{i-r_D}\sum_{j=0}^6 7^{2d'+j} b_{i+jD} U^j,
+ \qquad 0\le i<D .
+\]
+Each coefficient is integral at this weight by the digit bound. Expand in $Z$ at $U=1-7/Y^{D/7}+Z$. For $k=0,1,2$ we use the finite inequalities
+\[
+ v([Z^k]C_i)>1-k,\quad
+ v\left([Z^k]\sum_i C_i-7^{2-k}a_k\right)>2-k,\quad
+ (a_0,a_1,a_2)=(1,3,1).
+\]
+Here is an exact reproduction rule for the finite part of the proof. In each row $i$, for $k\le j\le6$ and $0\le u\le j-k$, add
+\[
+ 7^{2d'+j}b_{i+jD}\binom jk\binom{j-k}{u}(-7)^u
+ \quad\text{at exponent }i-r_D-uD/7 .
+\]
+Combine equal exponents. Take the minimum of $v(c_e)+e/D$ for the resulting coefficients $c_e$, with $v(0)=+\infty$. For the second inequality, sum rows before subtracting $7^{2-k}a_k$ at exponent zero. The accompanying \texttt{blocks.py} checks both strict inequalities for all $7+49$ rows and their totals, using rational arithmetic and
+\[
+ b_0=1,\qquad b_{n+1}/b_n=(6n+3)^5/\prod_{j=4}^8(6n+j).
+\]
+
+In $7^{2s} X^{-r_P} F_3(X)$ terms $n\ge7P$ have valuation greater than two. Any nonzero digit above place $s$ incurs cost at least $7-1=6$ above its optimum. For $s=1,2$ the truncation is exactly $\sum_i C_i(X,U)$. We next justify using the same two-level calculation for every larger $s$.
+
+\chapter{05 \quad / \quad UNIFORM REDUCTION}{Passing from two levels to all levels}
+\subhead{7 \quad Removing the lower digits}
+For $s>2$ set $H=7^{s-2}$, $D=49$, $Y=X^H$ and $n=r+aH$, $0\le r<H$, $0\le a<343$. Then $r_P=r_H+16H$ and $U=Y^{49}/7$. Put $c=\lfloor(6r+2)/H\rfloor$. For $c\ge3$ the gain at level $s-2$ is $c-6\le-1$. The higher levels add at most four. The normalized valuation is therefore at least $3-r_P/P>2$.
+
+For $c\le2$ one has $r\le(H-1)/2$. In $b_{r+aH}/b_r$ the numerator multiples of $H$ are $H(6j+3)$, $0\le j<a$, taken six times. The denominator multiples are $H$ times $c+1,\ldots,6a+c$. Removing them gives
+\[
+ b_{r+aH}=b_r b_a L_c(a)V_a,\qquad L_c(a)=\prod_{j=c+1}^2(6a+j)/j .
+\]
+The remaining unit ratio satisfies $V_a\equiv1\bmod 7$ and $V_{a+49}\equiv V_a\bmod343$. For a step of one, match the nonzero residues modulo $H$ as in Section 3. For a step of 49 match modulo $49H$, omitting multiples of $H$. Retained factors have valuation at most $v(H)-1$, giving the extra two powers of seven.
+
+Writing $a=i+49j$, the part for fixed $r$ thus equals, up to valuation greater than two,
+\[
+ B_r\sum_{i=0}^{48} V_iL_c(i) C_i(Y,U),\qquad B_r=7^{2s-4}b_r X^{r-r_H}.
+\]
+Indeed $L_c(i+49j)\equiv L_c(i)\bmod49$, and $L_2=1$. For $c<2$, $v(B_r)\ge1-r_H/P>1-1/49$, absorbing the error. All $B_r$ are integral and only $B_{r_H}$ is a unit by the unique minimum in the lower digits.
+
+For $c=2$ replacing $V_i$ by one preserves the two inequalities on totals from Section 6 because the individual bounds are strict. For $c<2$ the individual bounds have margin at least $1/49$, so multiplication by $B_r$ makes these rows negligible through order $2-k$. Thus the three leading coefficients in the full truncation have the asserted values up to a common unit and terms of strictly larger valuation, allowing the discarded error of valuation greater than two at the actual $U$.
+
+\chapter{06 \quad / \quad CONCLUSION}{The residual extension at seven}
+\subhead{8 \quad Resolving the double root}
+After the reduction in Section 7 the coefficients of powers of $Z$ above degree two remain integral. In fact the coefficients of powers of $U$ of degree at least three vanish modulo the maximal ideal. In each finite block, only the indices $r_D+jD$ for $j=0,1,2$ can reach valuation zero by Section 2. Translation by an integral quantity preserves this property.
+
+At a root, $Z$ is integral. The reduction is a unit times $Z^2$, hence $v(Z)>0$. Up to the common unit, the valuations of the constant, linear and quadratic coefficients are respectively $2,1,0$. When $0<v(Z)<1$ the quadratic term alone has minimum valuation. When $v(Z)>1$ the constant term alone has minimum valuation. Thus $v(Z)=1$.
+
+Dividing by the common unit and $49$, the residue of $W=Z/7$ now satisfies
+\[
+ W^2+3W+1=0.
+\]
+The discriminant is $5$, a nonsquare modulo seven. Since $W\in\mathbb Q_7(X)$, this forces residue degree at least two. The valuation of $X$ forces ramification index divisible by $P$. Therefore the degree is at least $2P$. Section 2 counts only $2P$ roots with multiplicity, so the degree is exactly $2P$ and the orbit is simple. Section 5 treats $s=0$. This proves Theorem 1. \hfill$\square$
+
+\subhead{Scope and reproducibility}
+The proof uses the two finite rational checks in Section 6. A separate implementation recomputes the normalized coefficients directly at levels one through five modulo $7^7$. It supplies a check on the passage to higher levels. For $13\le p<500$ the script also checks the repeated residue and its correction at all 44 primes congruent to one modulo six. What orbit structure occurs at primes congruent to five modulo six?
+
+\subhead{References}
+{\small [1] M. Stoll, \href{https://mathe2.uni-bayreuth.de/stoll/teaching/pAdicAnalysis-WS2015/Skript-pAdicAnalysis-pub-screen.pdf}{\emph{p-adic Analysis in Arithmetic Geometry}}, course notes, discussion of Newton polygons and roots of convergent series.\par
+[2] J. Gu\`ardia, J. Montes and E. Nart, \href{https://arxiv.org/abs/0807.2620}{\emph{Newton polygons of higher order in algebraic number theory}}, Trans. Amer. Math. Soc. 364 (2012). Background on resolving repeated residual factors.\par}
+\sourcecredit
+\end{document}

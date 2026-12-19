@@ -1,0 +1,9 @@
+Base annulus at seven passed.
+44 primes checked for the repeated root and first correction.
+Verified s = 1 by exact rational arithmetic.
+Verified s = 2 by exact rational arithmetic.
+1 1 [15, 8, 1, 7, 45, 46, 47]
+2 1 [99, 50, 1, 49, 313, 320, 327]
+3 1 [687, 344, 1, 343, 2189, 2238, 2287]
+4 1 [4803, 2402, 1, 2401, 15321, 15664, 16007]
+5 1 [33615, 16808, 1, 16807, 107245, 109646, 112047]

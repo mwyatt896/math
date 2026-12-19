@@ -347,6 +347,76 @@ The result allows nonlinear encoders and requires exact answers without other in
 
 [Source, citation and checks](preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/)
 
+## Family 023
+
+### [Algebraic Independence of Ordinary Cyclotomic p-Adic L-Functions of Elliptic Curves](preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf)
+
+*Iwasawa theory · 18 December 2026*
+
+At a common good ordinary prime at least five, the proposed criterion for algebraic independence of two cyclotomic p-adic L-functions on the trivial tame branch is that the curves be nonisogenous over the rationals.
+
+The pair criterion is over the rational function field in the Iwasawa variable with coefficients in the completed algebraic closure of the p-adics. For larger families the result concerns linear independence of translates. The scope of the preprint listed by Sun, Min and Cho remains to be compared.
+
+[Theorem 1](preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=1) · [Theorem 2](preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=1) · [Shift separation](preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=4) · [Algebraic quotients](preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=5) · [Root exchange](preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=6) · [Scope](preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=7)
+
+[Source, citation and checks](preprints/Ordinary-cyclotomic-independence-December-18-2026/)
+
+## Family 024
+
+### [A Sharp Complexity Threshold for Permanents of Bounded Reciprocal Rank](preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf)
+
+*Exact counting · 18 December 2026*
+
+Entrywise inversion gives a rank parameter for a rational matrix with no zero entries. At rank at most two the permanent is computable in polynomial time. At rank at most three exact evaluation is #P-hard even for nonsingular positive integer matrices with exponentially small relative spread.
+
+The hardness result is #P-hardness under a polynomial-time single-query reduction with exact output. It leaves approximation and unconditional complexity class separations open.
+
+[Theorem 1](preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=1) · [Determinant identity](preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=2) · [Incidence construction](preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=3) · [Exact decoding](preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=4)
+
+[Source, citation and checks](preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/)
+
+## Family 025
+
+### [Extremal Subspaces for Traces of Moore Determinants](preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf)
+
+*Finite fields · 18 December 2026*
+
+In a binary field of degree twice h, suppose the products of nonzero elements of all c-dimensional subspaces of a space lie in one linear hyperplane. For c at least three and h at least four times c minus one, the space has dimension at most h. Equality characterizes scaled copies of the subfield of degree h.
+
+The hyperplane is common to all test subspaces of a given space. It may vary with that space. The lower range of h is outside the classification.
+
+[Theorem 1](preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=1) · [Cyclic relation](preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=2) · [Cut argument](preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=3) · [Frobenius](preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=4)
+
+[Source, citation and checks](preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/)
+
+## Family 026
+
+### [Ramification and Disjoint Zeros of Two Hypergeometric Series](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf)
+
+*p-adic analysis · 18 December 2026*
+
+At primes congruent to one modulo six, two hypergeometric series have zeros at identical valuations in the open unit disk. Their local degrees differ by a factor of two, so their zero sets are disjoint.
+
+The result concerns the two series defined on page one. At seven the extra factor comes from the residue degree. At the larger primes covered here it comes from ramification.
+
+[Theorem 1](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=1) · [Root counts](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=2) · [First correction](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=4) · [Finite certificate](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=5) · [Block reduction](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=6) · [Residue degree](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=7)
+
+[Source, citation and checks](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/)
+
+## Family 027
+
+### [A Conductor-25 Certificate for a Rank-Four Elliptic Curve](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf)
+
+*Elliptic curves · 18 December 2026*
+
+For the rank-four elliptic curve 234446.a1, a character of conductor 25 and four rational points give a certificate for every finite layer of the cyclotomic tower at five. The proposed proof gives unchanged points and trivial five-primary Tate–Shafarevich groups.
+
+The conductor 25 belongs to the character. The curve has conductor 234446. The complex order of vanishing is constant through the tower and is either two or four. The certificate leaves that choice unresolved.
+
+[Theorem 1](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=1) · [One-sample criterion](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=2) · [Twist certificate](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=5) · [Tower argument](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=6) · [Sign bounds](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=8) · [References](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=9)
+
+[Source, citation and checks](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/)
+
 ## Companion notes
 
 ### [How much probability survives a disagreement?](notes/agent-disagreement.md)

@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in,top=1.02in,bottom=1in,headheight=21pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{navy}{HTML}{142E42}
+\definecolor{teal}{HTML}{006864}
+\definecolor{slate}{HTML}{495F6C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={A conductor-25 certificate for a rank-four elliptic curve},pdfauthor={Matt Wyatt}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}MATT WYATT \quad / \quad 027 \quad / \quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}A CONDUCTOR-25 CERTIFICATE}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Working draft for review \quad $\cdot$ \quad 18 December 2026}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[2]{\par\noindent{\large\sffamily\bfseries\color{teal}#1\quad #2}\par\medskip}
+\newcommand{\subt}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\par\nobreak\smallskip}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\C}{\mathbf C}
+\newcommand{\A}{\overline{\mathbf Q}}\newcommand{\X}{\mathcal X}
+\newcommand{\G}{\mathbf G_m}\newcommand{\avg}{\operatorname{Avg}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\ch}{\overline{\chi}}
+\newcommand{\pr}{\mathcal B}
+\newcommand{\Mat}{\mathcal M}
+\newtheoremstyle{custom}{7pt}{6pt}{\normalfont}{}{\bfseries\color{navy}}{.}{5pt}{}
+\theoremstyle{custom}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.00}
+\raggedbottom
+
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\ii}{\iota}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\begin{document}
+\newcommand{\Sha}{\mathop{\mathrm{Sh}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\F}{\mathbf F}
+\newcommand{\R}{\mathbf R}
+\newcommand{\nr}{\operatorname{N}}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sm}{\smallskip\noindent}
+\noindent{\color{navy}\LARGE\bfseries A conductor-25 certificate for a\\[4pt] rank-four elliptic curve\par}
+\medskip\noindent{\large Matt Wyatt}\hfill{\small\sffamily\color{teal}DRAFT FOR INDEPENDENT REVIEW}\par
+\bigskip
+
+\noindent Consider the curve with LMFDB label 234446.a1,
+\[
+ E:\quad y^2+xy=x^3-x^2-79x+289.
+\]
+Let $K_n$ denote the degree $5^n$ layer of the cyclotomic $\Z_5$-extension of $\Q$, starting at $K_0=\Q$. Write $\Sha$ for the Tate--Shafarevich group. The ordinary series $G$ uses the least positive real period and the plus symbol of Section 3.
+
+\begin{thm}[Draft result for independent review]\label{one}
+In this normalization $G(T)=T^4U(T)$ with $U\in\Z_5[[T]]^\times$ and $U(0)\equiv2\pmod5$. For every $n\ge0$,
+\[
+  E(K_n)=E(\Q)\simeq\Z^4,\qquad \Sha(E/K_n)[5^\infty]=0.
+\]
+Every nontrivial finite character of this tower has $L(E,\chi,1)\ne0$. The complex order at the center is the same over all the layers and belongs to $\{2,4\}$.
+\end{thm}
+
+\subt{How the proof works}
+Four rational points supply a lower bound. At conductor 25, ten integers give a single normalized twist value $-10\zeta_5$. Its valuation bounds the entire ordinary series. Kato's integral divisibility and Greenberg's theorem then let the rational points account for the full infinite-level Selmer group. No conjecture on zeros is an input.
+
+\subt{What the certificate leaves open}
+The ordinary $5$-adic order is four. Proving the same for the complex function on this curve still requires $L''(E,1)=0$. Section 6 obtains the upper bound from sign changes, with no derivative evaluation. The final section lists the arithmetic inputs and how to reproduce the finite certificate.
+
+\medskip\noindent{\small\color{slate}Prepared with ChatGPT and Codex. The attached exact-arithmetic script checks finite inputs. The mathematical deductions rely on cited theorems and have not undergone external review or formal verification. No priority claim, general BSD proof or leading-term formula is asserted.}
+
+\newpage
+\sect{1}{One sample at the lower bound}
+Let $A/\Q$ have good ordinary reduction at $p\ge5$ and surjective representation on $A[p]$. By [2, Prop.~7.2] the full $p$-adic representation is then surjective. Use its ordinary cyclotomic series $G\in\Lambda=\Z_p[[T]]$ with N\'eron normalization up to a $p$-adic unit. Write $K_\infty$ for the cyclotomic $\Z_p$-extension in this section, $\Gamma=\Gal(K_\infty/\Q)$, and $T=\gamma-1$ for a generator of $\Gamma$.
+
+\begin{prop}\label{criterion}
+Suppose $A(\Q)$ contains $d$ independent points. Let $t=\zeta_{p^j}-1$ for a primitive root, $j\ge1$, and normalize $v_p(p)=1$. If
+\[
+ v_p(G(t))=\frac{d}{\varphi(p^j)},
+\]
+then $G=T^d U$ with $U$ a unit. The dual of the ordinary $p$-primary Selmer group over $K_\infty$ is isomorphic to $(\Lambda/T)^d$. Each finite layer has rank $d$ and trivial $p$-primary Tate--Shafarevich group.
+\end{prop}
+\noindent\emph{Proof.}
+Write $X$ for the Pontryagin dual of $\Sel_{p^\infty}(A/K_\infty)$, defined by direct limit from the usual finite layers. Kato gives torsion and integral divisibility of the characteristic series $F\mid G$ [2, Thm.~7.3]. The integral assertion uses surjectivity. A divisibility merely up to a power of $p$ would require a different argument.
+
+There is no $p$-torsion over $K_\infty$. Otherwise the nonzero invariant space in $A[p]$ for the absolute Galois group of $K_\infty$ would have a nonzero fixed vector under the finite $p$-group through which $\Gamma$ acts. Surjectivity excludes this. Thus restriction on $p$-primary Selmer groups is injective by inflation--restriction. Kummer theory over $\Q$ gives a quotient $X\twoheadrightarrow(\Lambda/T)^d$ by duality. Here one can take a rank-$d$ direct summand of the free rational group. Localizing at $(T)$ gives $T^d\mid F$.
+
+Consequently $G=T^d U$ with $U$ integral. Since $v_p(t)=1/\varphi(p^j)$, the assumed equality gives $v_p(U(t))=0$, forcing $U(0)$ to be a unit. The characteristic ideal of $X$ is exactly $(T^d)$. The kernel of the displayed quotient has unit characteristic ideal, hence is finite by the one-variable structure theorem. Greenberg [4, Prop.~4.14] excludes any such nonzero submodule, since $A(\Q)[p]=0$ and the Selmer group is cotorsion. Thus even the base Kummer image exhausts the infinite-level group. Injection and the Kummer exact sequence at each layer give both conclusions. \hfill$\square$
+
+\newpage
+\sect{2}{Four rational witnesses and the prime 5}
+For $E$ of Theorem \ref{one}, the minimal discriminant is $468892=2^2\cdot117223$ and the conductor is $N=234446$. The two multiplicative reductions are nonsplit at 2 and split at $117223$, giving global sign $+1$ [1]. Direct point counts give
+\[
+ a_3=-3,\qquad a_5=-4,\qquad a_{11}=-6.
+\]
+In particular 5 is ordinary. The group orders at 3 and 5 are 7 and 10. Reduction injects torsion prime to the residue characteristic, so $E(\Q)_{\rm tors}=0$.
+
+\subt{Independent lower bound}
+The points $(-10,7),(-9,19),(-8,23),(-7,25)$ lie on $E$. Complete the square, putting $Y=y+x/2$ and $g(x)=x^3-3x^2/4-79x+289$. For each pair $(\ell,e)$ below, $g(e)=0\bmod\ell$. Record the nonsquare bit of $x-e$ in $\F_\ell^\times$ for the four points in this order. One obtains
+\[
+ \begin{array}{c|rrrr}
+ (\ell,e)&1&2&3&4\\ \hline
+ (5,4)&0&1&1&0\\
+ (11,8)&0&0&1&1\\
+ (13,7)&0&0&1&0\\
+ (17,0)&1&0&0&1
+ \end{array}
+\]
+These are homomorphisms modulo doubling. The square class of $x-e$ extends by $1$ at infinity and $g'(e)$ at $(e,0)$. For a line $Y=mx+b$, evaluation of $g(x)-(mx+b)^2$ at $e$ shows the product of the three classes is a square. If a root is $e$, differentiate there to get the remaining product $g'(e)$. Vertical lines are immediate. The matrix has full rank over $\F_2$. With torsion excluded, any integral relation could be divided by its common power of two, contradicting these labels. This proves $r\ge4$. In particular $L(E,1)=0$ by the analytic-rank-zero theorem [5].
+
+\subt{Image of the representation}
+The characteristic polynomial at 3 has discriminant $-3$, nonsquare modulo 5, so $E[5]$ is irreducible. The split Tate curve at $117223$ has parameter valuation one. Inertia therefore supplies a transvection on $E[5]$ by adjoining a fifth root of the parameter over the unramified field. Irreducibility supplies a conjugate with a different fixed line. In the basis of these lines the powers of the two transvections give all upper and lower elementary matrices. They generate $\mathrm{SL}_2(\F_5)$, and the cyclotomic determinant is surjective. This verifies [2, Prop.~7.2 and Thm.~7.3].
+
+\newpage
+\sect{3}{An integer at each pair of opposite cusps}
+Write $f(z)=\sum_{m\ge1} a_m e^{2\pi imz}$ for the normalized newform. Use the N\'eron differential $dx/(2y+x)$ with least positive real period $\omega$. Put
+\[
+ I(z)=2\pi i\int_{i\infty}^z f(v)\,dv,\qquad [a/q]^+=\re I(a/q)/\omega.
+\]
+The curve is the optimal quotient [1]. Its Manin constant is a sign by semistability [6]. If $(q,N)=1$, a reduced cusp $a/q$ is equivalent to 0. In fact one can choose the matrix in $\Gamma_0(N)$ with second column $(a,q)^t$ by B\'ezout. Thus $I(a/q)-I(0)$ is a period by the modular parametrization. Since $I(0)=L(E,1)=0$, complex conjugation of the period lattice gives
+\[
+  2[a/q]^+\in\Z .
+\]
+This applies at every $5$-power denominator. The factor two is harmless at 5.
+
+\subt{Computing the period and the symbol}
+Let $e_1>e_2>e_3$ be the roots of $g$ on the preceding page. The real integral over the identity component gives
+\[
+ \omega=\int_{e_1}^\infty\frac{dx}{\sqrt{g(x)}}=
+ \frac{\pi}{\operatorname{AGM}(\sqrt{e_1-e_3},\sqrt{e_1-e_2})}.
+\]
+The second equality is Gauss's arithmetic--geometric mean formula after $x=e_1+t^2$. The full real period includes the second component. We use $1.48633<\omega<1.48634$.
+
+At $q=25$ set $z_0=e^{-2\pi/(q\sqrt N)}$ and
+\[
+ H(a)=\sum_{m\ge1}\frac{a_m}m z_0^m\cos(2\pi ma/q).
+\]
+For $b\equiv-(Na)^{-1}\pmod q$ the exact identity is
+\[
+ \re I(a/q)=H(a)+H(b).
+\]
+Indeed take $\gamma=\left(\begin{smallmatrix}q&-a\\kN&l\end{smallmatrix}\right)$ with $ql+akN=1$. The Fricke map after $\gamma$ sends $z$ to $-k/q-1/(q^2N(z-a/q))$. It sends the lower half of the vertical path, split at height $1/(q\sqrt N)$, to an upward vertical ray over $b/q$. The Fricke eigenvalue is $-1$, so reversing the ray gives the plus sign. This derivation fixes the sign independently of the numerical check.
+
+\newpage
+\sect{4}{One primitive twist determines the upper bound}
+Let $\zeta=e^{2\pi i/5}$, $\chi(2)=\zeta$ modulo 25. With $a=2^h$ for $0\le h<10$, the paired symbols $2[a/25]^+$ in order are
+\[
+ \boxed{(-10,\ 16,\ -14,\ 12,\ -16,\ 12,\ -14,\ 16,\ -10,\ 8).}
+\]
+The ten exponents give representatives modulo sign. Adding entries five places apart gives $(2,2,2,2,-8)$. Hence
+\[
+ B=\sum_{a\bmod25}^{*}\overline\chi(a)[a/25]^+
+   =-10\zeta
+   =\frac{\tau(\overline\chi)L(E,\chi,1)}{\omega}.
+\]
+The last identity follows by summing the Fourier expansion at positive height and taking the cusp limit, since $\chi$ is primitive and even. Its absolute field norm in $\Q(\zeta)$ is $10^4$.
+
+\subt{Finite certificate}
+The companion script counts affine points modulo each prime through 30,000, then uses $a_{\ell m}=a_\ell a_m-\boldsymbol1_{\ell\nmid N}\ell a_{m/\ell}$ with nonintegral subscripts interpreted as zero. The local factors give $|a_m|\le\sqrt m\,d(m)\le2m$. The combined tail in $H(a)+H(b)$ after $M=30000$ terms is at most
+\[
+ 4z_0^{M+1}/(1-z_0)<1/500 .
+\]
+The script encloses each paired symbol in an interval of width below $1/100$ containing just the integer printed above. It bounds $\pi$ by Machin's identity and alternating series, isolates the cubic roots by bisection and uses five enclosed AGM iterations. Cosines use the degree-40 Taylor polynomial with remainder bounded by $x^{42}/42!$ on $[0,\pi]$ plus the argument error. A degree-7 and degree-8 alternating pair encloses $z_0$. All interval rounding is outward, at scale $10^{18}$. Displayed decimals are never inputs to the decisions.
+
+\subt{A cross-check with the twisted equation}
+For $j=1,2$ let $S_j=\sum a_m\chi^j(m)z_0^m/m$. Splitting the twisted Mellin integral at the same height gives $L(E,\chi^j,1)=S_j+\chi^j(N)\tau(\chi^j)^2\overline{S_j}/25$. Summing over $u(1+5t)$ gives $\tau(\chi^j)=5\chi^j(u)e^{2\pi iu/25}$ for $u\equiv-3j\bmod 5$, $1\le u\le4$, since $6=2^8\bmod25$. The script checks positive real parts by this second formula. It uses the same Fourier coefficients. The integer argument above suffices on its own.
+
+
+\newpage
+\sect{5}{From one character to every layer}
+Let $\alpha$ be the unit root of $z^2+4z+5$. In the ordinary measure of [3, \S2.2] use the values on unit classes
+\[
+ \mu(a+5^b\Z_5)=\alpha^{-b}[a/5^b]^+
+                  -\alpha^{-b-1}[a/5^{b-1}]^+ .
+\]
+These are integral by Section 3. Push to $1+5\Z_5$ by removing the Teichm\"uller factor, and set
+\[
+ G(T)=\int_{\Z_5^\times}(1+T)^{\log_\gamma\langle x\rangle}\,d\mu(x).
+\]
+This is the ordinary series with the chosen period. Replacing the least real period by the full one divides the series by two, a $5$-adic unit. The residue below uses the least period.
+
+At $t=\overline\chi(\gamma)-1$ the second symbol term cancels on the fibers modulo 5. Hence
+\[
+ G(t)=\alpha^{-2}B=-10\zeta/\alpha^2,
+ \qquad v_5(G(t))=1,\qquad v_5(t)=1/4 .
+\]
+Use Section 1 with the four points of Section 2. We obtain $G=T^4U$ and the asserted ranks and primary vanishing at all finite layers. Since $\alpha\equiv1\bmod5$ and $\Phi_5(1+t)=0$ gives $5/t^4\equiv-1\bmod t$, the leading coefficient satisfies
+\[
+ U(0)\equiv U(t)\equiv 2\pmod t,\quad\text{hence }U(0)\equiv2\pmod5.
+\]
+
+\subt{Neither points nor analytic order grow}
+There is no rational torsion as shown in Section 2. Torsion of order prime to 5 cannot appear in $K_n$, since the corresponding torsion field is unramified at 5 by good reduction, while $K_n$ is totally ramified there. The pro-5 argument excludes 5-torsion. Equal ranks imply a multiple of every point lies in $E(\Q)$. Its differences under conjugation are torsion, hence zero. This proves equality of the groups.
+
+For every nontrivial character of order $5^j$, the same integral unit gives valuation $4/\varphi(5^j)$ at its parameter. The primitive interpolation formula therefore gives a nonzero complex central value at each such twist. By abelian factorization of $L(E/K_n,s)$ only the trivial character contributes a central zero. Thus every layer inherits exactly the base order. This explains why increasing the conductor in this tower cannot distinguish the two remaining possibilities by subtracting ranks.
+
+\newpage
+\sect{6}{A sign bound for the complex order}
+Return to an arbitrary elliptic curve over $\Q$ of conductor $N$, normalized newform $f$, and root number $w$. Put $e=(1-w)/2$, $c=2\pi/\sqrt N$ and
+\[
+ G_\infty(u)=ce^u f(ie^u/\sqrt N),\quad
+ M_j=\left.\frac{d^j}{dt^j}\big(c^{-t}\Gamma(1+t)L(E,1+t)\big)\right|_{t=0}.
+\]
+Mellin inversion in the form of the modular Mellin integral and Fricke reflection give
+$M_j=(1+(-1)^jw)\int_0^\infty u^jG_\infty(u)\,du$.
+Write $a=\ord_{s=1}L(E,s)$.
+
+\begin{prop}
+If $G_\infty$ changes sign $k$ times on $u>0$, then $a\le e+2k$. If all the allowed lower moments vanish, $M_{e+2k}>0$.
+\end{prop}
+\noindent\emph{Proof.} The kernel is real analytic and eventually positive by $a_1=1$. There are finitely many crossings $u_i$. The product $u^e\prod_i(u^2-u_i^2)G_\infty(u)$ is nonnegative and positive on a tail. Twice its integral is a linear combination of the allowed moments with top coefficient one. \hfill$\square$
+
+\subt{Recursive sign test}
+Take $e^{-c}<R<1$ and set $F(x)=\sum_{m\ge1}a_m(Rx)^{m-1}$. The number of positive zeros in $0<x<1$ is bounded by the sign variations of the coefficients of $F(x)/(1-x)^d$. This is Descartes' rule for convergent power series with finite sign variation. To see it, divide by $x^b$ with $b$ the last exponent in the first sign block and differentiate. After clearing powers of $x$, the variation drops by at least one. Rolle's theorem, counting multiplicities, finishes the induction. Incrementing $d$ takes partial sums, which cannot increase variation.
+
+Write $B_j=\sum_{m\le j}a_m R^{m-1}$ and $D_j=\sum_{i\le j}B_i$. These are the first two iterations. For $j>L$ one has
+\[
+ |B_j-B_L|\le 2R^L\frac{L+1-LR}{(1-R)^2}.
+\]
+This bound determines the final monotonicity of $D_j$ whenever the right side is below $|B_L|$. The central root of an odd Fricke reflection uses one of the counted zeros, since $e^{-c}/R$ lies strictly inside $(0,1)$.
+
+\newpage
+\sect{7}{Where the complex test stops}
+The following finite inequalities are checked from the curve equations by the script. Use the tabulated arithmetic ranks and local root numbers [1] for the first two examples. The rank-four lower bound was supplied directly in Section 2. By [5], arithmetic rank at least two excludes analytic rank zero or one.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Curve & $w$ & $R$ & $L$ & Crossings on $u>0$ & Possible $a$\\
+\midrule
+389.a1 & $+$ & $3/4$ & 17 & $\le1$ & 2\\
+5077.a1 & $-$ & $12/13$ & 120 & $\le1$ & 3\\
+234446.a1 & $+$ & $99/100$ & 850 & $\le2$ & 2 or 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For 389.a1, $B_1=1$, $\max_{2\le j\le17}B_j=-1/2$ and $B_{17}$ plus the tail bound is negative. For 5077.a1, $D_1=1$, $D_2=2/13$, and $\max_{3\le j\le120}D_j=-549/169$. All subsequent $B_j$ are positive, so at most two variations occur, including the cost of the central root. For 234446.a1, $D_1=1$, $D_2=1.01$, the maximum from 3 through 41 is $-1.9203$, and the minimum from 42 through 850 exceeds $3.66$. Here $B_{850}>56$ and the remaining tail bound is below 38. This proves the table and completes Theorem \ref{one}.
+
+\subt{A countertest to any purely qualitative conclusion}
+For the last curve $M_0=0$ and the only open test is $M_2=L''(E,1)=0$. If it holds, Section 6 implies $M_4>0$. To see why signs alone are insufficient, take even kernels
+\[
+ H_t(u)=e^{-u^2}\left[u^4-3u^2+\tfrac34+t(u^2-\tfrac12)\right].
+\]
+They have two positive crossings for all sufficiently small real $t$. Their zeroth moment is zero, while $\int_{\R} u^2H_t(u)\,du=t\sqrt\pi/2$. Thus identical sign counts permit both answers. These are tests of the argument, not modular forms.
+
+\subt{What is already known}
+Stein [7] gives the same two possible orders via a nonzero fourth derivative. The sign test supplies an alternative certificate. The database displays analytic rank four with a specific qualification on its reliability page [1]. No displayed numerical rank enters the proof.
+
+\newpage
+\sect{Sources}{Dependencies and reproduction}
+\small\raggedright
+\noindent [1] LMFDB, curves
+\href{https://www.lmfdb.org/EllipticCurve/Q/234446a1/}{234446.a1},
+\href{https://www.lmfdb.org/EllipticCurve/Q/389a1/}{389.a1},
+\href{https://www.lmfdb.org/EllipticCurve/Q/5077a1/}{5077.a1}, and
+\href{https://www.lmfdb.org/L/2/94192/1.1/c1/0/20/Reliability}{reliability of $L$-function data}. We use the model, optimality and local data for 234446.a1. The script verifies its rank lower bound directly.
+
+\medskip [2] W. Stein and C. Wuthrich, \href{https://wstein.org/papers/mcom2649-iwasawa-alg.pdf}{\emph{Algorithms for the arithmetic of elliptic curves using Iwasawa theory}}, Prop.~7.2 and Thm.~7.3, for surjectivity and integral divisibility. See K. Kato, \emph{$p$-adic Hodge theory and values of zeta functions of modular forms}, Thm.~17.4.
+
+\medskip [3] J. Balakrishnan, J. S. M\"uller and W. Stein, \href{https://www.math.uni-hamburg.de/home/js.mueller/pbsd.pdf}{\emph{A $p$-adic analogue of the conjecture of Birch and Swinnerton-Dyer for modular abelian varieties}}, \S2.2 and Thms.~1.6--1.7. The weaker divisibility in Thm.~1.6 alone would leave a power of 5 uncontrolled.
+
+\medskip [4] R. Greenberg, \href{https://arxiv.org/abs/math/9809206}{\emph{Iwasawa theory for elliptic curves}}, Prop.~4.14. We use the dual formulation.
+
+\medskip [5] A. Wiles, \href{https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf}{\emph{The Birch and Swinnerton-Dyer conjecture}}, pp.~3--4, for the analytic-rank-zero and rank-one implications and historical sources.
+
+\medskip [6] K. \v Cesnavi\v cius, \href{https://arxiv.org/abs/1703.02951}{\emph{The Manin constant in the semistable case}}, Thm.~1.2.
+
+\medskip [7] W. Stein, \href{https://williamstein.org/books/bsd/bsd.pdf}{\emph{The BSD Rank Conjecture}}, ch.~1, rank-four example. See also B. Mazur, W. Stein and J. Tate, \href{https://wstein.org/papers/pheight/pheight.pdf}{\emph{Computation of $p$-adic heights and log convergence}}, \S4.5, for earlier regulator calculations on this curve.
+
+\medskip [8] A recent \href{https://zenodo.org/records/23933270}{repository deposit on primary parts in ranks three to six} reports overlapping base-field vanishing. Its claims have not been independently assessed here and are not inputs to this argument.
+
+\subt{Reproduction}
+Run \textsf{python3 code/check.py} with assertions enabled. Only the standard library is needed. The checks cover the coefficients, sign inequalities, local point labels, period enclosure, cusp integers and the second twist calculation. They do not implement or verify the cited theorems.
+\end{document}

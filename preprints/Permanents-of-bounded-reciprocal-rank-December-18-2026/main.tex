@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.05in,bottom=1.02in,headheight=24pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{slate}{HTML}{4A6068}
+\definecolor{ink}{HTML}{19262D}
+\hypersetup{allcolors=teal,pdftitle={A Sharp Complexity Threshold for Permanents of Bounded Reciprocal Rank},pdfauthor={Matt Wyatt},pdfsubject={Research preprint 024}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\chapter}[2]{\newpage\labeltext{#1}\par{\LARGE\bfseries #2\par}\medskip}
+\newcommand{\sourcecredit}{\vfill{\footnotesize\color{slate}\hrule\smallskip
+Prepared with assistance from ChatGPT and Codex. Independent preprint awaiting review. The \href{https://github.com/mwyatt896/math/tree/main/preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026}{source, executable checks and citation} accompany this paper.\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{MATHEMATICS\quad / \quad 024}}
+\fancyhead[R]{\small\color{slate}\sffamily Permanents and reciprocal rank}
+\fancyfoot[L]{\small\color{slate}\sffamily Matt Wyatt\quad / \quad 18 December 2026}
+\fancyfoot[R]{\small\color{slate}\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .65pt\hfill}}
+\linespread{1.04}\raggedbottom
+\begin{document}\color{ink}
+{\raggedright\fontsize{22}{25}\selectfont\bfseries A Sharp Complexity Threshold for\\Permanents of Bounded Reciprocal Rank\par}
+{\large Matt Wyatt}\quad\textcolor{slate}{Independent research preprint}\par
+\medskip
+For a rational matrix with all entries nonzero, define its reciprocal rank by taking the rank after inverting each entry. How much does restricting this rank simplify the permanent? The distinction between reciprocal and ordinary rank is substantial. For instance, the matrix with entries $1/(i+j)$ is invertible in every size and has reciprocal rank at most two.
+
+\subhead{1 \quad The threshold}
+For an $N\times N$ matrix $A$ write
+\[
+ D_{ij}=1/A_{ij},\qquad \rho(A)=\operatorname{rank}_{\mathbb Q}D,\qquad
+ \operatorname{per}A=\sum_{\sigma\in S_N}\prod_{i=1}^N A_{i,\sigma(i)} .
+\]
+We consider binary encodings and exact output. Reciprocal rank counts the minimum number of separable terms needed to express the denominator matrix.
+
+\textbf{Theorem 1.} On $\rho(A)\le 2$, exact evaluation belongs to $\mathrm{FP}$. On $\rho(A)\le3$, it is $\#\mathrm P$-hard under polynomial-time single-query reductions. For the latter assertion one may require $A$ to be a nonsingular positive integer matrix satisfying
+\[
+ \frac{\max_{ij}A_{ij}}{\min_{ij}A_{ij}}\le 1+2^{-N}.
+\]
+
+\subhead{What the statement measures}
+The two cases are adjacent values of a structural parameter. An unconditional separation of complexity classes does not follow. The reduction uses exact arithmetic and gives no corresponding claim about approximation.
+
+\subhead{Proof outline}
+For the upper bound we use the Carlitz--Levine determinant identity [1] and an interpolation that keeps the reciprocal rank small even when the input is singular.
+
+For hardness we start from a bipartite graph. Subdividing its edges lets us represent adjacency by point--line incidence in the plane. We then perturb the reciprocal entries to make the resulting matrix invertible. A large common term controls the real spread of the entries while divisibility distinguishes the edges. One permanent value suffices to recover the original matching count.
+
+\chapter{01 \quad / \quad TWO PRELIMINARIES}{Determinants and incidence graphs}
+\subhead{2 \quad The tractable side}
+For $\rho(A)\le2$, Carlitz and Levine [1] give
+\[
+ \det(A^{\circ 2})=\det(A)\operatorname{per}(A),
+\]
+where the exponent denotes entrywise squaring. Division gives the result when $A$ is nonsingular. In general factor $D=UV$ over $\mathbb Q$ with inner dimension two, padding with zeros as necessary. Interpolate the factors affinely from $U,V$ at $t=0$ to factors of the matrix $(i+j)_{ij}$ at $t=1$. Write $d_{ij}(t)$ for the resulting product entries, $A_{ij}(t)=1/d_{ij}(t)$ and $Q(t)=\prod_{ij}d_{ij}(t)$.
+
+By expansion, $Q\det A(t)$ and $Q\operatorname{per}A(t)$ are polynomials of degree at most $2N^2$. The former is nonzero at $1$. Indeed, if $\sum_j c_j/(x+j)$ vanishes at $N$ distinct positive integers, clearing denominators gives a polynomial of degree at most $N-1$ with $N$ roots. Evaluation at $-j$ now gives $c_j=0$ for every $j$.
+
+At most $4N^2$ integers are zeros of $Q$ or $Q\det A(t)$ combined. Scan $1,\ldots,6N^2+1$, skipping poles and singular matrices. At $2N^2+1$ good points use the identity to evaluate $Q\operatorname{per} A(t)$. Interpolate and divide the value at zero by $Q(0)$. All bit costs are polynomial. Clearing denominators and bounding minors by factorial expansions give polynomial bit lengths for the factorization and the linear systems, including interpolation at these small integers.
+
+\subhead{3 \quad Subdivision preserves the count}
+Start with a binary $n\times n$ matrix $B$, $n\ge1$. Regard each one as an edge joining a left vertex $i$ to a right vertex $j$. Replace each edge $e$ by a path of length three through two new vertices, first a private right vertex and then a private left vertex. Each side now contains $N=n+|E|$ vertices.
+
+In a perfect matching either the middle edge is used or both outer edges are used. The paths using their outer edges select a perfect matching of the original graph. Conversely that selection forces every choice on every path. The count, including zero, is preserved exactly.
+
+\chapter{02 \quad / \quad CONSTRUCTION}{Encoding the incidence test}
+\subhead{4 \quad A deterministic drawing}
+Place the original left vertices at $(i,0)$ and assign the original right vertices the lines $y=j$. For edge $(i,j)$ choose a private point $(u,j)$ with a fresh integer abscissa $u>n$. Its private line joins $(i,0)$ to $(u,j)$.
+
+Reject $u$ if the point lies on an earlier private line or if the new line contains an earlier private point. Each earlier edge forbids at most three integers, including its abscissa. Testing $n+1,\ldots,n+3|E|+1$ suffices. The new line meets the original left row only at $i$, and its new point lies on precisely one original horizontal line. By induction these incidences give exactly the subdivided graph.
+
+Write point $a$ as $(x_a,y_a)$. Evaluate the affine form of line $b$ there to obtain $F_{ab}$. Use $y-j$ for an original line and $(u-i)y-j(x-i)$ for a private one. Each column of $F$ is a linear combination of $\mathbf 1,x,y$. Put $H=\max(1,\max_{ab}|F_{ab}|)$.
+
+\subhead{5 \quad Two scales in one denominator}
+Let $m\ge1$ be least with $2^m>n!$. Set
+\[
+ B_0=m+\lceil\log_2(H+1)\rceil,\quad q=2^{B_0},\quad T=N(N-1)+1,
+ \qquad K=H+Tq^2(\max_a x_a+N).
+\]
+Take the least positive odd $L$ with $qL\ge 2^{N+3}K$. For $t=1,\ldots,T$ put
+\[
+ D_{ab}(t)=qL+F_{ab}+tq^2(x_a+b),\qquad A_{ab}(t)=q/D_{ab}(t).
+\]
+The new denominator columns remain in the same span. All denominators lie in $[qL-K,qL+K]$, giving positive entries with ratio at most $1+2K/(qL-K)\le 1+2^{-N}$.
+
+After multiplication by $\prod_{ab}D_{ab}(t)$, the determinant of $A(t)$ has degree at most $N(N-1)$. Its coefficient at that degree is nonzero, since up to nonzero factors it is $\det[1/(x_a+b)]$. Section 2 applies to the distinct positive $x_a$. Some tested matrix is therefore invertible. Select the first by exact elimination.
+
+\chapter{03 \quad / \quad EXACT ARITHMETIC}{Recovering the matching count}
+\subhead{6 \quad The residue}
+Work with rationals whose reduced denominators are odd, reducing modulo $2^m$ by inverting that denominator. Fix the selected $t$.
+
+\textbf{Incidence.} When $F_{ab}=0$, cancellation gives
+\[
+ A_{ab}=\frac{1}{L+tq(x_a+b)}\equiv L^{-1}\pmod{2^m}.
+\]
+
+\textbf{Nonincidence.} Otherwise let $v$ be the exponent of two dividing $F_{ab}$. As $0<|F_{ab}|\le H$, we have $v\le B_0-m$. The other terms of $D_{ab}$ are divisible by $q$, so $D_{ab}$ has exactly $v$ factors of two. After cancellation at least $m$ factors of two remain in the numerator of $A_{ab}$.
+
+A permutation survives precisely when it uses only incidences. Section 3 gives
+\[
+ L^N\operatorname{per} A\equiv\operatorname{per} B\pmod{2^m}.
+\]
+The least nonnegative residue gives the exact answer, since $\operatorname{per}B\le n!<2^m$.
+
+For an integer query take $S=\prod_{ab}D_{ab}$ and submit $C=SA$. Divide the returned integer by $S^N$ before modular reduction, cancelling common factors first. Scaling preserves invertibility, the entry ratio and reciprocal rank.
+
+The coordinates have polynomial magnitude. The bit lengths of $q,L$ are $O(n\log(n+1)+N+\log(H+1))$. The product $S$ adds at most $N^2$ such lengths up to a constant factor. The answer needs at most $1+\log_2(N!)+N\log_2(\max C_{ab})$ bits. The single-query reduction has polynomial bit cost. Valiant's theorem [2] completes the proof. \hfill$\square$
+
+\subhead{References and check}
+{\small [1] L. Carlitz and J. Levine, \emph{An identity of Cayley}, American Mathematical Monthly 67 (1960), 571--573.\par
+[2] L. G. Valiant, \href{https://doi.org/10.1016/0304-3975(79)90044-6}{\emph{The complexity of computing the permanent}}, Theoretical Computer Science 8 (1979), 189--201.\par
+The script checks all 530 binary inputs of orders one through three against direct enumeration. It tests the reduction, leaving the rank-two argument to Section 2.\par}
+\sourcecredit
+\end{document}

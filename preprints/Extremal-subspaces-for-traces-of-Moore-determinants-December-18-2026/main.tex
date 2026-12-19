@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.05in,bottom=1.02in,headheight=24pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{075D59}
+\definecolor{slate}{HTML}{4A6068}
+\definecolor{ink}{HTML}{19262D}
+\hypersetup{allcolors=teal,pdftitle={Extremal Subspaces for Traces of Moore Determinants},pdfauthor={Matt Wyatt},pdfsubject={Research preprint 025}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\chapter}[2]{\newpage\labeltext{#1}\par{\LARGE\bfseries #2\par}\medskip}
+\newcommand{\sourcecredit}{\vfill{\footnotesize\color{slate}\hrule\smallskip
+Prepared with assistance from ChatGPT and Codex. Independent preprint awaiting review. The \href{https://github.com/mwyatt896/math/tree/main/preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026}{source, executable checks and citation} accompany this paper.\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{MATHEMATICS\quad / \quad 025}}
+\fancyhead[R]{\small\color{slate}\sffamily Traces of Moore determinants}
+\fancyfoot[L]{\small\color{slate}\sffamily Matt Wyatt\quad / \quad 18 December 2026}
+\fancyfoot[R]{\small\color{slate}\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .65pt\hfill}}
+\linespread{1.04}\raggedbottom
+\begin{document}\color{ink}
+{\raggedright\fontsize{22}{25}\selectfont\bfseries Extremal Subspaces for Traces\\of Moore Determinants\par}
+{\large Matt Wyatt}\quad\textcolor{slate}{Independent research preprint}\par
+\medskip
+Let $K=\mathbb F_{2^{2h}}$, let $H=\mathbb F_{2^h}$ be its subfield of index two in degree, and write $\operatorname{Tr}$ for the absolute trace of $K$. Unless specified otherwise, subspaces of $K$ and their dimensions are over $\mathbb F_2$. For a $c$-dimensional subspace $T$ put
+\[
+ C(T)=\prod_{x\in T\setminus\{0\}}x .
+\]
+How large can a space $S$ be if all the $C(T)$ for $T\subseteq S$ lie in a common linear hyperplane? We give a proposed classification of the equality case.
+
+\textbf{Theorem 1.} Suppose $c\ge3$ and $h\ge 4c-1$. If some $\beta\in K^\times$ satisfies
+\[
+ \operatorname{Tr}(\beta C(T))=0
+ \qquad\text{for all }T\subseteq S,\quad \dim T=c,
+\]
+then $\dim S\le h$. Equality is possible precisely for the spaces $\gamma H$, $\gamma\in K^\times$. The witness $\beta$ may depend on $S$.
+
+\subhead{1 \quad The subfield example}
+The trace pairing is nondegenerate. Indeed the trace polynomial has degree $2^{2h-1}<|K|$ and cannot vanish everywhere. Multiplication by a nonzero scalar is bijective. Thus the displayed condition describes an arbitrary hyperplane through zero.
+
+For $S=\gamma H$ use $\beta=\gamma^{1-2^c}$. The product scales by $\gamma^{2^c-1}$ and the absolute trace vanishes on $H$ because each conjugate occurs twice. This gives the lower bound.
+
+\subhead{2 \quad A determinant formula}
+In characteristic two the Moore determinant
+\[
+ \det(X_j^{2^i})_{0\le i<r,\ 1\le j\le r}
+ =\prod_{0\ne a\in\mathbb F_2^r}\left(\sum_j a_jX_j\right)
+\]
+follows by divisibility. Each indicated linear form divides the determinant since imposing it gives a column relation. The factors are distinct, the two degrees equal $2^r-1$, and the determinant has a monomial with coefficient one. Over $\mathbb F_2$ this fixes the constant. In particular the determinant on a basis of $T$ equals $C(T)$.
+
+\chapter{01 \quad / \quad THE CYCLIC RELATION}{A cut in the sequence of conjugates}
+\subhead{3 \quad A relation in an exterior power}
+We first classify an $h$-dimensional $S$ with the trace property. Fix a binary basis $u_1,\ldots,u_h$ and write $F(x)=x^2$. In $V=K^h$ set
+\[
+ v_i=(F^i u_1,\ldots,F^i u_h),\qquad a_i=F^i\beta .
+\]
+Indices are periodic modulo $2h$. Every $h$ consecutive vectors are independent over $K$ by Section 2 and Frobenius. Computing each coordinate of a wedge by minors and summing its conjugates gives
+\[
+ \sum_{i=0}^{2h-1} a_i\ v_i\wedge v_{i+1}\wedge\cdots\wedge v_{i+c-1}=0
+ \quad\text{in }\bigwedge\nolimits^c V.
+\]
+Indeed each coordinate is the trace for a subset of $c$ basis elements. Every $a_i$ is nonzero.
+
+\subhead{4 \quad Restricting the support}
+Choose a nonzero $K$-linear functional $f$ killing $v_{h+2},\ldots,v_{2h}$. These are $h-1$ independent conditions. Write $b_i=f(v_i)$. Only $1\le i\le h+1$ can contribute in one period, and both endpoints contribute. Vanishing at either endpoint would kill $h$ consecutive vectors.
+
+Contract the equation by $f$. This deletes one factor at a time and multiplies the remaining wedge by $f$ on the deleted factor. All signs agree in characteristic two. Grouping by the deleted index gives
+\[
+ \sum_{i=1}^{h+1}G_i=0,\qquad
+ G_i=b_i\sum_{\ell=i-c+1}^{i}a_\ell
+ \bigwedge_{\substack{\ell\le t<\ell+c\\t\ne i}}v_t .
+\]
+All indices lie in $[2-c,h+c]$, shorter than a period. Cut the equation after $q$, with $2c\le q\le h-2c+2$. The two sums agree. Their respective factor lists have index intervals
+\[
+ L_q=[2-c,q+c-1],\qquad R_q=[q-c+2,h+c].
+\]
+The first has $q+2c-2\le h$ elements. Even after adjoining $q-c+1$ to the second it has $h+2c-q\le h$. Both lists are separately independent. We need no independence of their union.
+
+\chapter{02 \quad / \quad RIGIDITY}{Isolating a coefficient across the cut}
+\subhead{5 \quad Eliminating the interior}
+Fix $q-c+2\le i\le q-1$. Use the coordinate functionals of the independent left list indexed by
+\[
+ J=\{q-c+2,\ldots,q\}\setminus\{i\}.
+\]
+Extend them arbitrarily to $V$. Contract both sides by these $c-2$ functionals. A surviving left term must contain all of $J$, in particular $q$. Its block therefore starts at or after $q-c+1$. The only possible remaining vector outside $R_q$ is $v_{q-c+1}$.
+
+To leave this vector the block must contain both $q-c+1$ and $q$. These force the block and then the omitted index $i$. Its coefficient is $a_{q-c+1}b_i$. Contractions of the right side stay in the span of $R_q$. Independence after adjoining $v_{q-c+1}$ forces this coefficient, hence $b_i$, to vanish.
+
+Varying $q$ eliminates $[c+2,h-2c+1]$. Reverse indices by $i\mapsto h+2-i$. The support interval is preserved and consecutive blocks reverse with nonzero coefficients. The proof so far used only consecutive independence and nonzero block coefficients. Thus it also eliminates $[2c+1,h-c]$. For $h\ge4c-1$ the two ranges meet or are adjacent. Possible support remains in
+\[
+ [1,c+1]\quad\text{and}\quad [h-c+1,h+1].
+\]
+
+\subhead{6 \quad Comparing the endpoints}
+Let $p$ be the last nonzero index on the left and $j$ the first on the right. Then $j-p\ge2c-1$. The two sums have respective factor lists
+\[
+ L=[2-c,p+c-1],\qquad R=[j-c+1,h+c],
+\]
+each of length at most $3c-1\le h$. Exactly one nonzero term on the right touches $v_{j-c+1}$. A block containing that vector can delete no index later than $j$, so deletion must be at $j$ and the block is forced. The term is
+\[
+ a_{j-c+1} b_j\,(v_{j-c+1}\wedge\cdots\wedge v_{j-1}).
+\]
+Contract by the coordinate functionals on $R$ for all these factors except $v_{j-c+2}$. The earliest factor is among those selected since $c\ge3$. Every other right term dies. Consequently $v_{j-c+2}$ lies in the span of $L$.
+
+\chapter{03 \quad / \quad FROBENIUS}{Why only one term survives}
+The gap puts $j-c+2$ beyond the end of $L$. The interval from $2-c$ to $j-c+2$ has $j+1$ elements. If $j<h$, its independence contradicts the span relation. Thus $j=h$ or $h+1$. Reversing the preceding argument gives $h+2-p\ge h$, hence $p\le2$.
+
+\subhead{7 \quad Squaring the short relation}
+Apply $F^{c-2}$ coordinatewise to the span relation. Its right side starts at index zero and ends no later than $2c-1$. With zero coefficients inserted if needed, write
+\[
+ v_j=\sum_{i=0}^{2c-1}\lambda_i v_i .
+\]
+Apply $F^j$ and replace each $v_{j+i}$ using the original relation shifted by $i$. Then
+\[
+ v_{2j}=\sum_{i,t=0}^{2c-1} F^j(\lambda_i)F^i(\lambda_t)v_{i+t}.
+\]
+Let $a,b$ be the extreme indices of nonzero coefficients in the short relation. Each extreme $2a,2b$ in the new sum has one contributing pair, so its coefficient is nonzero. The vectors $v_0,\ldots,v_{4c-2}$ are independent because $h\ge4c-1$. By periodicity the left side is $v_0$ or $v_2$. Thus $a=b=0$ when $j=h$, and $a=b=1$ when $j=h+1$. Applying inverse Frobenius in the latter case gives in both cases $v_h=\lambda v_0$ for some $\lambda\ne0$.
+
+Every $x\in S$ satisfies $F^h(x)=\lambda x$. Choose any $\gamma\ne0$ in $S$. Then $x/\gamma$ is fixed by $F^h$, hence belongs to $H$. Dimension gives $S=\gamma H$. Finally any larger space with the trace property contains two distinct $h$-spaces inside an $(h+1)$-space. They share a nonzero element. Two scalar copies of $H$ meeting this way coincide, a contradiction. \hfill$\square$
+
+\subhead{Scope and verification}
+{\small The proof leaves the smaller values $h<4c-1$ open here. For background see the \href{https://encyclopediaofmath.org/index.php?title=Moore_determinant}{\emph{Encyclopedia of Mathematics} entry on the Moore determinant}. The script checks the product identity on basis triples at $(c,h)=(3,11)$, one extremizer and its extension, and the cut ranges for 180 parameter pairs. These tests do not classify all subspaces.\par}
+\sourcecredit
+\end{document}

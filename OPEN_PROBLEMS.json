@@ -473,6 +473,190 @@
         }
       ],
       "scope": "The result allows nonlinear encoders and requires exact answers without other input-dependent memory. The conversion price uses two-input gates and uncached reads."
+    },
+    {
+      "id": "023",
+      "title": "Algebraic Independence of Ordinary Cyclotomic p-Adic L-Functions of Elliptic Curves",
+      "date": "2026-12-18",
+      "pdf": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf",
+      "directory": "preprints/Ordinary-cyclotomic-independence-December-18-2026/README.md",
+      "summary": "At a common good ordinary prime at least five, the proposed criterion for algebraic independence of two cyclotomic p-adic L-functions on the trivial tame branch is that the curves be nonisogenous over the rationals.",
+      "aliases": [
+        "Iwasawa series",
+        "cyclotomic twists",
+        "ordinary elliptic curves"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Theorem 2",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Shift separation",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=4"
+        },
+        {
+          "label": "Algebraic quotients",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Root exchange",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "Scope",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=7"
+        }
+      ],
+      "scope": "The pair criterion is over the rational function field in the Iwasawa variable with coefficients in the completed algebraic closure of the p-adics. For larger families the result concerns linear independence of translates. The scope of the preprint listed by Sun, Min and Cho remains to be compared."
+    },
+    {
+      "id": "024",
+      "title": "A Sharp Complexity Threshold for Permanents of Bounded Reciprocal Rank",
+      "date": "2026-12-18",
+      "pdf": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf",
+      "directory": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/README.md",
+      "summary": "Entrywise inversion gives a rank parameter for a rational matrix with no zero entries. At rank at most two the permanent is computable in polynomial time. At rank at most three exact evaluation is #P-hard even for nonsingular positive integer matrices with exponentially small relative spread.",
+      "aliases": [
+        "permanent",
+        "reciprocal rank",
+        "incidence matrix"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Determinant identity",
+          "url": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Incidence construction",
+          "url": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Exact decoding",
+          "url": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=4"
+        }
+      ],
+      "scope": "The hardness result is #P-hardness under a polynomial-time single-query reduction with exact output. It leaves approximation and unconditional complexity class separations open."
+    },
+    {
+      "id": "025",
+      "title": "Extremal Subspaces for Traces of Moore Determinants",
+      "date": "2026-12-18",
+      "pdf": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf",
+      "directory": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/README.md",
+      "summary": "In a binary field of degree twice h, suppose the products of nonzero elements of all c-dimensional subspaces of a space lie in one linear hyperplane. For c at least three and h at least four times c minus one, the space has dimension at most h. Equality characterizes scaled copies of the subfield of degree h.",
+      "aliases": [
+        "absolute trace",
+        "Moore determinant",
+        "finite field subspaces"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Cyclic relation",
+          "url": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Cut argument",
+          "url": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Frobenius",
+          "url": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=4"
+        }
+      ],
+      "scope": "The hyperplane is common to all test subspaces of a given space. It may vary with that space. The lower range of h is outside the classification."
+    },
+    {
+      "id": "026",
+      "title": "Ramification and Disjoint Zeros of Two Hypergeometric Series",
+      "date": "2026-12-18",
+      "pdf": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf",
+      "directory": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/README.md",
+      "summary": "At primes congruent to one modulo six, two hypergeometric series have zeros at identical valuations in the open unit disk. Their local degrees differ by a factor of two, so their zero sets are disjoint.",
+      "aliases": [
+        "hypergeometric functions",
+        "Newton polygon",
+        "ramification"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Root counts",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "First correction",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=4"
+        },
+        {
+          "label": "Finite certificate",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Block reduction",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "Residue degree",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=7"
+        }
+      ],
+      "scope": "The result concerns the two series defined on page one. At seven the extra factor comes from the residue degree. At the larger primes covered here it comes from ramification."
+    },
+    {
+      "id": "027",
+      "title": "A Conductor-25 Certificate for a Rank-Four Elliptic Curve",
+      "date": "2026-12-18",
+      "pdf": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf",
+      "directory": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/README.md",
+      "summary": "For the rank-four elliptic curve 234446.a1, a character of conductor 25 and four rational points give a certificate for every finite layer of the cyclotomic tower at five. The proposed proof gives unchanged points and trivial five-primary Tate–Shafarevich groups.",
+      "aliases": [
+        "234446.a1",
+        "cyclotomic tower",
+        "modular symbols"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "One-sample criterion",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Twist certificate",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Tower argument",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "Sign bounds",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=8"
+        },
+        {
+          "label": "References",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=9"
+        }
+      ],
+      "scope": "The conductor 25 belongs to the character. The curve has conductor 234446. The complex order of vanishing is constant through the tower and is either two or four. The certificate leaves that choice unresolved."
     }
   ],
   "problems": [
@@ -730,6 +914,61 @@
         "reference star"
       ],
       "source": "preprints/Two-adaptive-reads-force-a-reference-star-December-18-2026/paper.pdf#page=4"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "When are three or more ordinary cyclotomic series jointly algebraically independent?",
+      "aliases": [
+        "Iwasawa series",
+        "cyclotomic twists",
+        "ordinary elliptic curves"
+      ],
+      "source": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=7"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "How does reciprocal rank affect finite-precision evaluation of a permanent?",
+      "aliases": [
+        "permanent",
+        "reciprocal rank",
+        "incidence matrix"
+      ],
+      "source": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=4"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "Which extremal subspaces occur below the stated dimension range?",
+      "aliases": [
+        "absolute trace",
+        "Moore determinant",
+        "finite field subspaces"
+      ],
+      "source": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=4"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "How do the two zero sets compare at primes congruent to five modulo six?",
+      "aliases": [
+        "hypergeometric functions",
+        "Newton polygon",
+        "ramification"
+      ],
+      "source": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=7"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "Does the second central derivative vanish for the elliptic curve 234446.a1?",
+      "aliases": [
+        "234446.a1",
+        "cyclotomic tower",
+        "modular symbols"
+      ],
+      "source": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=9"
     }
   ],
   "connections": [
@@ -1354,6 +1593,160 @@
         }
       ],
       "finding_and_significance": "With five or more binary objects, every minimum record supporting all pair comparisons in two adaptive reads stores differences to one reference, up to reordering and bit complements. Four objects admit a nonlinear exception."
+    },
+    {
+      "paper_id": "023",
+      "problem": "When are three or more ordinary cyclotomic series jointly algebraically independent?",
+      "rank": null,
+      "relevance": "Two curves",
+      "contribution": "Theorem 1 gives the pair criterion. Theorem 2 treats finite families of translates.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Theorem 2",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Shift separation",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=4"
+        },
+        {
+          "label": "Algebraic quotients",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Root exchange",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "Scope",
+          "url": "preprints/Ordinary-cyclotomic-independence-December-18-2026/paper.pdf#page=7"
+        }
+      ],
+      "finding_and_significance": "At a common good ordinary prime at least five, the proposed criterion for algebraic independence of two cyclotomic p-adic L-functions on the trivial tame branch is that the curves be nonisogenous over the rationals."
+    },
+    {
+      "paper_id": "024",
+      "problem": "How does reciprocal rank affect finite-precision evaluation of a permanent?",
+      "rank": null,
+      "relevance": "Exact evaluation",
+      "contribution": "Theorem 1 gives the threshold. Exact decoding recovers the matching count.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Determinant identity",
+          "url": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Incidence construction",
+          "url": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Exact decoding",
+          "url": "preprints/Permanents-of-bounded-reciprocal-rank-December-18-2026/paper.pdf#page=4"
+        }
+      ],
+      "finding_and_significance": "Entrywise inversion gives a rank parameter for a rational matrix with no zero entries. At rank at most two the permanent is computable in polynomial time. At rank at most three exact evaluation is #P-hard even for nonsingular positive integer matrices with exponentially small relative spread."
+    },
+    {
+      "paper_id": "025",
+      "problem": "Which extremal subspaces occur below the stated dimension range?",
+      "rank": null,
+      "relevance": "Equality cases",
+      "contribution": "Theorem 1 classifies equality. Cut argument restricts the possible dimensions.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Cyclic relation",
+          "url": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Cut argument",
+          "url": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Frobenius",
+          "url": "preprints/Extremal-subspaces-for-traces-of-Moore-determinants-December-18-2026/paper.pdf#page=4"
+        }
+      ],
+      "finding_and_significance": "In a binary field of degree twice h, suppose the products of nonzero elements of all c-dimensional subspaces of a space lie in one linear hyperplane. For c at least three and h at least four times c minus one, the space has dimension at most h. Equality characterizes scaled copies of the subfield of degree h."
+    },
+    {
+      "paper_id": "026",
+      "problem": "How do the two zero sets compare at primes congruent to five modulo six?",
+      "rank": null,
+      "relevance": "Local degrees",
+      "contribution": "Theorem 1 gives the orbit degrees. Block reduction treats the exceptional prime.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Root counts",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "First correction",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=4"
+        },
+        {
+          "label": "Finite certificate",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Block reduction",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "Residue degree",
+          "url": "preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf#page=7"
+        }
+      ],
+      "finding_and_significance": "At primes congruent to one modulo six, two hypergeometric series have zeros at identical valuations in the open unit disk. Their local degrees differ by a factor of two, so their zero sets are disjoint."
+    },
+    {
+      "paper_id": "027",
+      "problem": "Does the second central derivative vanish for the elliptic curve 234446.a1?",
+      "rank": null,
+      "relevance": "Cyclotomic tower",
+      "contribution": "Theorem 1 gives the arithmetic consequences. Sign bounds explain the two remaining orders.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "One-sample criterion",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Twist certificate",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Tower argument",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "Sign bounds",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=8"
+        },
+        {
+          "label": "References",
+          "url": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=9"
+        }
+      ],
+      "finding_and_significance": "For the rank-four elliptic curve 234446.a1, a character of conductor 25 and four rational points give a certificate for every finite layer of the cyclotomic tower at five. The proposed proof gives unchanged points and trivial five-primary Tate–Shafarevich groups."
     }
   ],
   "supplements": [

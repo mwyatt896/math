@@ -1,0 +1,7 @@
+Fricke matrices and determinants passed.
+25 20 pass
+125 100 pass
+625 500 pass
+49 42 pass
+343 294 pass
+389: 16

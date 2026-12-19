@@ -1,0 +1,2 @@
+Binary field modulus 0x400003 / 165 triples / product ranks 11 and 22
+Cut endpoints checked for 180 parameter pairs.
