@@ -55,13 +55,15 @@ That’s taken me into a few areas of mathematics.
 
 [023 · Cyclotomic independence][doc023] · [024 · Reciprocal rank][doc024] · [025 · Moore determinants][doc025] · [026 · Hypergeometric zeros][doc026] · [027 · Conductor 25][doc027]
 
+[028 · Common primes][doc028] · [029 · Dwork conics][doc029] · [030 · Wilson contraction][doc030] · [031 · Two-variable towers][doc031] · [032 · Four nearby zeros][doc032]
+
 ## Open problems and related work
 
-**27 papers · 4 supplements · 13 ranked problems · 14 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
+**32 papers · 4 supplements · 13 ranked problems · 17 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
 
-Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 27 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
+Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 32 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
 
-Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The fourteen unranked questions include conjectures and questions raised in the manuscripts. A letter after a paper number links to a supplement in that family.
+Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The seventeen unranked questions include conjectures and questions raised in the manuscripts. A letter after a paper number links to a supplement in that family.
 
 These are independent, AI-assisted drafts awaiting review. The ranked problems remain open in this work. Paper 013 proposes a proof of an unranked Hat tiling conjecture under the stated geometric hypotheses. **DNF** means *disjunctive normal form*, an OR of ANDs. Each AND is a term, and its width counts the variables it tests.
 
@@ -103,6 +105,11 @@ These are independent, AI-assisted drafts awaiting review. The ranked problems r
 | — | [Which extremal subspaces occur below the stated dimension range?][question025] | [025 · Moore determinants][doc025] | **Equality cases** | In a binary field of degree twice h, suppose the products of nonzero elements of all c-dimensional subspaces of a space lie in one linear hyperplane. For c at least three and h at least four times c minus one, the space has dimension at most h. Equality characterizes scaled copies of the subfield of degree h. | [Theorem 1][doc025r0] classifies equality. [Cut argument][doc025r2] restricts the possible dimensions. |
 | — | [How do the two zero sets compare at primes congruent to five modulo six?][question026] | [026 · Hypergeometric zeros][doc026] | **Local degrees** | At primes congruent to one modulo six, two hypergeometric series have zeros at identical valuations in the open unit disk. Their local degrees differ by a factor of two, so their zero sets are disjoint. | [Theorem 1][doc026r0] gives the orbit degrees. [Block reduction][doc026r4] treats the exceptional prime. |
 | — | [Does the second central derivative vanish for the elliptic curve 234446.a1?][question027] | [027 · Conductor 25][doc027] | **Cyclotomic tower** | For the rank-four elliptic curve 234446.a1, a character of conductor 25 and four rational points give a certificate for every finite layer of the cyclotomic tower at five. The proposed proof gives unchanged points and trivial five-primary Tate–Shafarevich groups. | [Theorem 1][doc027r0] gives the arithmetic consequences. [Sign bounds][doc027r4] explain the two remaining orders. |
+| — | [Does the second central derivative vanish for the elliptic curve 234446.a1?][question028] | [028 · Common primes][doc028] | **Moment criterion** | A fourth moment on split primes grows like (27/16) log n for central order two and tends to 115/32 for order four. | [Theorem 1][doc028r0] separates the orders. [Curve application][doc028r2] identifies the missing estimate. |
+| — | [Which cycles on the Dwork fourfold can have nonzero primitive diagonal-invariant projection?][question029] | [029 · Dwork conics][doc029] | **Descent obstruction** | Every plane conic satisfying the stated cyclic descent condition has an odd monomial symmetry. The resulting surface has zero primitive diagonal-invariant projection. | [Theorem 1][doc029r0] gives the symmetry. [Corollary 2][doc029r1] translates it into vanishing. |
+| — | [When can local contraction certify a spectral gap uniformly in the spatial volume?][question030] | [030 · Wilson contraction][doc030] | **Transfer estimates** | A coordinate test preserves the weakest one-factor margin under products. A separate comparison gives a volume-uniform energy gap for SU(2) Wilson transfer at fixed spatial spacing. | [Fourteen factors][doc030r1] defeat the scalar criterion. [Wilson estimates][doc030r2] use a separate column comparison. |
+| — | [Which two-variable Selmer modules admit an integral description at every finite layer?][question031] | [031 · Two-variable towers][doc031] | **Elementary divisors** | For a specified quadratic matrix presentation, an adapted basis gives all elementary divisors of the coinvariants for every open subgroup. | [Theorem 1][doc031r0] computes the integral groups. [Arithmetic hypotheses][doc031r1] specify when the formula applies to a curve. |
+| — | [Does the second central derivative vanish for the elliptic curve 234446.a1?][question032] | [032 · Four nearby zeros][doc032] | **Zero enclosure** | For 234446.a1, the completed L-function has four zeros counted with multiplicity within radius 10⁻⁵⁰⁰ of the center. | [Disk certificate][doc032r1] counts zeros with multiplicity. [Central resolution][doc032r2] explains why proximity leaves the order open. |
 
 ## Examples and open questions
 
@@ -233,6 +240,8 @@ That’s part of the fun.
 The [manuscript map](https://github.com/mwyatt896/math/blob/main/CONTENTS.md) and [history](https://github.com/mwyatt896/math/blob/main/history.md) track dated editions. The [searchable index](OPEN_PROBLEMS.json) includes full titles, summaries, aliases, result locations, source links and the scope of each connection.
 
 Run `python3 scripts/check.py` from the repository root for the standard-library checks. For the [computational information geometry papers][cig], follow each paper’s experiment instructions. For the additional NumPy simulation see [Paper 016](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/README.md). Each December 15 paper includes a Python test driver. Run it with Python 3.10 or later and assertions enabled.
+
+For papers 028–032, each directory explains how to run the full calculations with `python3 code/check.py --full`. Papers 028, 030, 031 and 032 include dependency lists for these calculations.
 
 The Python programs check examples and finite cases. The [Lean catalogue](https://github.com/mwyatt896/math/blob/main/lean/README.md) and [December 15 proof notes](lean/December-15-2026/README.md) describe which lemmas have been formalized.
 
@@ -392,3 +401,28 @@ Corrections and pointers to prior work are welcome through [issues](https://gith
 [doc027r4]: preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=8
 [question027]: preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=9
 [doc027]: preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf
+[doc028r0]: preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=2
+[doc028r1]: preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=5
+[doc028r2]: preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=6
+[question028]: preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=6
+[doc028]: preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf
+[doc029r0]: preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=1
+[doc029r1]: preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=2
+[doc029r2]: preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=8
+[question029]: preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=1
+[doc029]: preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf
+[doc030r0]: preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=1
+[doc030r1]: preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=7
+[doc030r2]: preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=11
+[question030]: preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=1
+[doc030]: preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf
+[doc031r0]: preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=1
+[doc031r1]: preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=3
+[doc031r2]: preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=4
+[question031]: preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=1
+[doc031]: preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf
+[doc032r0]: preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=1
+[doc032r1]: preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=4
+[doc032r2]: preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=5
+[question032]: preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=5
+[doc032]: preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf

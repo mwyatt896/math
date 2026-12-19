@@ -417,6 +417,76 @@ The conductor 25 belongs to the character. The curve has conductor 234446. The c
 
 [Source, citation and checks](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/)
 
+## Family 028
+
+### [Coprimality and the central zero](preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf)
+
+*Analytic number theory · 18 December 2026*
+
+A fourth moment on split primes grows like (27/16) log n for central order two and tends to 115/32 for order four.
+
+The application to 234446.a1 still requires an independent bound on that moment.
+
+[Theorem 1](preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=2) · [Two logarithmic terms](preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=5) · [Curve application](preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=6)
+
+[Source, citation and checks](preprints/Coprimality-and-the-central-zero-December-18-2026/)
+
+## Family 029
+
+### [Conic exclusion on an exceptional Dwork fourfold](preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf)
+
+*Algebraic geometry · 18 December 2026*
+
+Every plane conic satisfying the stated cyclic descent condition has an odd monomial symmetry. The resulting surface has zero primitive diagonal-invariant projection.
+
+The argument leaves open higher degrees and other covers.
+
+[Theorem 1](preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=1) · [Corollary 2](preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=2) · [Scope of descent](preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=8)
+
+[Source, citation and checks](preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/)
+
+## Family 030
+
+### [Coordinate-resolved contraction in Wilson lattice gauge theory](preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf)
+
+*Lattice gauge theory · 18 December 2026*
+
+A coordinate test preserves the weakest one-factor margin under products. A separate comparison gives a volume-uniform energy gap for SU(2) Wilson transfer at fixed spatial spacing.
+
+The Wilson bound assumes the stated coupling range and small time steps. Spatial continuum control remains open.
+
+[Theorem 1](preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=1) · [Fourteen factors](preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=7) · [Wilson estimates](preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=11)
+
+[Source, citation and checks](preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/)
+
+## Family 031
+
+### [Elementary divisors and rank stability in two-variable towers](preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf)
+
+*Iwasawa theory · 18 December 2026*
+
+For a specified quadratic matrix presentation, an adapted basis gives all elementary divisors of the coinvariants for every open subgroup.
+
+The rank and Tate–Shafarevich conclusions require the arithmetic presentation and exact control. The example does not establish those inputs.
+
+[Theorem 1](preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=1) · [Arithmetic hypotheses](preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=3) · [Example](preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=4)
+
+[Source, citation and checks](preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/)
+
+## Family 032
+
+### [A certified cluster of four zeros near the center of an elliptic curve L-function](preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf)
+
+*Elliptic curves · 18 December 2026*
+
+For 234446.a1, the completed L-function has four zeros counted with multiplicity within radius 10⁻⁵⁰⁰ of the center.
+
+The enclosure allows both a double and a quadruple central zero.
+
+[Theorem 1](preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=1) · [Disk certificate](preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=4) · [Central resolution](preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=5)
+
+[Source, citation and checks](preprints/Four-zeros-near-the-center-December-18-2026/)
+
 ## Companion notes
 
 ### [How much probability survives a disagreement?](notes/agent-disagreement.md)

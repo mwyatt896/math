@@ -657,6 +657,151 @@
         }
       ],
       "scope": "The conductor 25 belongs to the character. The curve has conductor 234446. The complex order of vanishing is constant through the tower and is either two or four. The certificate leaves that choice unresolved."
+    },
+    {
+      "id": "028",
+      "title": "Coprimality and the central zero",
+      "date": "2026-12-18",
+      "pdf": "preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf",
+      "directory": "preprints/Coprimality-and-the-central-zero-December-18-2026/README.md",
+      "summary": "A fourth moment on split primes grows like (27/16) log n for central order two and tends to 115/32 for order four.",
+      "aliases": [
+        "234446.a1",
+        "quadratic twists",
+        "split primes",
+        "fourth moment"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Two logarithmic terms",
+          "url": "preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Curve application",
+          "url": "preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=6"
+        }
+      ],
+      "scope": "The application to 234446.a1 still requires an independent bound on that moment."
+    },
+    {
+      "id": "029",
+      "title": "Conic exclusion on an exceptional Dwork fourfold",
+      "date": "2026-12-18",
+      "pdf": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf",
+      "directory": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/README.md",
+      "summary": "Every plane conic satisfying the stated cyclic descent condition has an odd monomial symmetry. The resulting surface has zero primitive diagonal-invariant projection.",
+      "aliases": [
+        "Dwork sextic",
+        "Fermat surface",
+        "plane conics",
+        "Hodge classes"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Corollary 2",
+          "url": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Scope of descent",
+          "url": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=8"
+        }
+      ],
+      "scope": "The argument leaves open higher degrees and other covers."
+    },
+    {
+      "id": "030",
+      "title": "Coordinate-resolved contraction in Wilson lattice gauge theory",
+      "date": "2026-12-18",
+      "pdf": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf",
+      "directory": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/README.md",
+      "summary": "A coordinate test preserves the weakest one-factor margin under products. A separate comparison gives a volume-uniform energy gap for SU(2) Wilson transfer at fixed spatial spacing.",
+      "aliases": [
+        "SU(2)",
+        "Wilson transfer",
+        "spectral gap",
+        "product chains"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Fourteen factors",
+          "url": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "Wilson estimates",
+          "url": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=11"
+        }
+      ],
+      "scope": "The Wilson bound assumes the stated coupling range and small time steps. Spatial continuum control remains open."
+    },
+    {
+      "id": "031",
+      "title": "Elementary divisors and rank stability in two-variable towers",
+      "date": "2026-12-18",
+      "pdf": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf",
+      "directory": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/README.md",
+      "summary": "For a specified quadratic matrix presentation, an adapted basis gives all elementary divisors of the coinvariants for every open subgroup.",
+      "aliases": [
+        "Selmer groups",
+        "coinvariants",
+        "Smith form",
+        "two-variable towers"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Arithmetic hypotheses",
+          "url": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Example",
+          "url": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=4"
+        }
+      ],
+      "scope": "The rank and Tate–Shafarevich conclusions require the arithmetic presentation and exact control. The example does not establish those inputs."
+    },
+    {
+      "id": "032",
+      "title": "A certified cluster of four zeros near the center of an elliptic curve L-function",
+      "date": "2026-12-18",
+      "pdf": "preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf",
+      "directory": "preprints/Four-zeros-near-the-center-December-18-2026/README.md",
+      "summary": "For 234446.a1, the completed L-function has four zeros counted with multiplicity within radius 10⁻⁵⁰⁰ of the center.",
+      "aliases": [
+        "234446.a1",
+        "central multiplicity",
+        "interval arithmetic",
+        "zero counting"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Disk certificate",
+          "url": "preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=4"
+        },
+        {
+          "label": "Central resolution",
+          "url": "preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=5"
+        }
+      ],
+      "scope": "The enclosure allows both a double and a quadruple central zero."
     }
   ],
   "problems": [
@@ -969,6 +1114,42 @@
         "modular symbols"
       ],
       "source": "preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf#page=9"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "Which cycles on the Dwork fourfold can have nonzero primitive diagonal-invariant projection?",
+      "aliases": [
+        "Dwork sextic",
+        "Fermat surface",
+        "plane conics",
+        "Hodge classes"
+      ],
+      "source": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=1"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "When can local contraction certify a spectral gap uniformly in the spatial volume?",
+      "aliases": [
+        "SU(2)",
+        "Wilson transfer",
+        "spectral gap",
+        "product chains"
+      ],
+      "source": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=1"
+    },
+    {
+      "rank": null,
+      "problem_id": null,
+      "name": "Which two-variable Selmer modules admit an integral description at every finite layer?",
+      "aliases": [
+        "Selmer groups",
+        "coinvariants",
+        "Smith form",
+        "two-variable towers"
+      ],
+      "source": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=1"
     }
   ],
   "connections": [
@@ -1747,6 +1928,116 @@
         }
       ],
       "finding_and_significance": "For the rank-four elliptic curve 234446.a1, a character of conductor 25 and four rational points give a certificate for every finite layer of the cyclotomic tower at five. The proposed proof gives unchanged points and trivial five-primary Tate–Shafarevich groups."
+    },
+    {
+      "paper_id": "028",
+      "problem": "Does the second central derivative vanish for the elliptic curve 234446.a1?",
+      "rank": null,
+      "relevance": "Moment criterion",
+      "contribution": "Theorem 1 separates the orders. Curve application identifies the missing estimate.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Two logarithmic terms",
+          "url": "preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=5"
+        },
+        {
+          "label": "Curve application",
+          "url": "preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf#page=6"
+        }
+      ],
+      "finding_and_significance": "A fourth moment on split primes grows like (27/16) log n for central order two and tends to 115/32 for order four."
+    },
+    {
+      "paper_id": "029",
+      "problem": "Which cycles on the Dwork fourfold can have nonzero primitive diagonal-invariant projection?",
+      "rank": null,
+      "relevance": "Descent obstruction",
+      "contribution": "Theorem 1 gives the symmetry. Corollary 2 translates it into vanishing.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Corollary 2",
+          "url": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=2"
+        },
+        {
+          "label": "Scope of descent",
+          "url": "preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf#page=8"
+        }
+      ],
+      "finding_and_significance": "Every plane conic satisfying the stated cyclic descent condition has an odd monomial symmetry. The resulting surface has zero primitive diagonal-invariant projection."
+    },
+    {
+      "paper_id": "030",
+      "problem": "When can local contraction certify a spectral gap uniformly in the spatial volume?",
+      "rank": null,
+      "relevance": "Transfer estimates",
+      "contribution": "Fourteen factors defeat the scalar criterion. Wilson estimates use a separate column comparison.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Fourteen factors",
+          "url": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "Wilson estimates",
+          "url": "preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf#page=11"
+        }
+      ],
+      "finding_and_significance": "A coordinate test preserves the weakest one-factor margin under products. A separate comparison gives a volume-uniform energy gap for SU(2) Wilson transfer at fixed spatial spacing."
+    },
+    {
+      "paper_id": "031",
+      "problem": "Which two-variable Selmer modules admit an integral description at every finite layer?",
+      "rank": null,
+      "relevance": "Elementary divisors",
+      "contribution": "Theorem 1 computes the integral groups. Arithmetic hypotheses specify when the formula applies to a curve.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Arithmetic hypotheses",
+          "url": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=3"
+        },
+        {
+          "label": "Example",
+          "url": "preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf#page=4"
+        }
+      ],
+      "finding_and_significance": "For a specified quadratic matrix presentation, an adapted basis gives all elementary divisors of the coinvariants for every open subgroup."
+    },
+    {
+      "paper_id": "032",
+      "problem": "Does the second central derivative vanish for the elliptic curve 234446.a1?",
+      "rank": null,
+      "relevance": "Zero enclosure",
+      "contribution": "Disk certificate counts zeros with multiplicity. Central resolution explains why proximity leaves the order open.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Disk certificate",
+          "url": "preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=4"
+        },
+        {
+          "label": "Central resolution",
+          "url": "preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=5"
+        }
+      ],
+      "finding_and_significance": "For 234446.a1, the completed L-function has four zeros counted with multiplicity within radius 10⁻⁵⁰⁰ of the center."
     }
   ],
   "supplements": [

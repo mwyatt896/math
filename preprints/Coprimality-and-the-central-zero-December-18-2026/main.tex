@@ -1,0 +1,222 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,microtype}
+\geometry{left=1.08in,right=1.08in,top=1.03in,bottom=1.05in,headheight=15pt,headsep=19pt,footskip=31pt}
+\definecolor{ink}{HTML}{14283B}\definecolor{accent}{HTML}{006762}\definecolor{mute}{HTML}{475967}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfauthor={Matthew Wyatt},pdftitle={Coprimality and the central zero}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}\bfseries ANALYTIC NUMBER THEORY}
+\fancyhead[R]{\sffamily\footnotesize\color{mute}Coprimality and the central zero}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}Matthew Wyatt\quad /\quad Research draft\quad /\quad 18 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\setlength\parindent{1.15em}\setlength\parskip{3pt}
+\setlength\emergencystretch{2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\linespread{1.09}\raggedbottom
+\newtheoremstyle{paper}{9pt}{7pt}{\normalfont}{}{\bfseries\color{accent}}{.}{6pt}{}
+\theoremstyle{paper}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\subt}[1]{\subsection*{#1}}
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\status}[1]{\par\smallskip\noindent\emph{#1}\par}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\C}{\mathbf C}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{Id}}\newcommand{\arsinh}{\operatorname{arsinh}}\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\TV}{\mathrm{TV}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\FF}{\mathbf F}\newcommand{\Sha}{\operatorname{Sha}}\newcommand{\Sel}{\operatorname{Sel}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}\color{ink}
+\noindent{\color{accent}\sffamily\footnotesize\bfseries RESEARCH ARTICLE\quad /\quad DRAFT FOR REVIEW}\par\vspace{8pt}
+{\raggedright\noindent\LARGE\bfseries Coprimality and the central zero\par}
+\vspace{6pt}\noindent{\large Matthew Wyatt}\par
+\vspace{9pt}\noindent{\color{accent}\rule{.12\linewidth}{1.5pt}}\par
+\begingroup\small\noindent\textbf{Abstract.} We attach a positive distribution on split primes to a weight-two newform and a distinct quadratic twist. The mass at a prime is the square of a weighted sum over its multiples. If the product of the two $L$-functions has order $d\ge1$ at the center, the critical moment of degree $2d$ grows logarithmically with an explicit coefficient. For orders two and four the fourth moment grows as $(27/16)\log n$ and converges to $115/32$, respectively. We exhibit both sources of the logarithm and explain what remains to decide the order for a concrete elliptic curve.\par\endgroup
+\medskip
+
+\section{From shared divisors to a probability measure}
+Can the order of a central zero be read from a positive statistic? Linear prime averages have a long history in this problem. Kim and Murty \cite{KM} identify the limit of one such average when it exists. Here we square a signed sum over the multiples of each prime and study where its mass lies. The choice of which terms to square together matters.
+
+Let $f$ be the weight-two newform of an elliptic curve over $\Q$, with coefficients $a_m$. Take a primitive quadratic character $\chi$ for which $f\otimes\chi$ is distinct from $f$. Exclude a finite set $S$ containing the bad and ramified primes. Let $d\ge1$ be the order at $s=1$ of $L(f,s)L(f\otimes\chi,s)$. For $x>1/2$ fixed and $c=1+x$ put
+\[
+ F(s)=\prod_{\ell\notin S,\ \chi(\ell)=1}
+ (1-a_\ell\ell^{-s}+\ell^{1-2s})^{-2}=\sum_{m\ge1}b_m m^{-s},\quad
+ u_n(m)=b_m m^{-c}\frac{(x\log m)^n}{n!}.
+\]
+The Dirichlet expansion converges absolutely for $\re s>3/2$. Put $0^0=1$. Define
+\[
+ v_{\ell,n}=\sum_{\ell\mid m}u_n(m),\qquad E_n=\sum_\ell v_{\ell,n}^2,\qquad
+ M_{n,k}=\frac1{E_n}\sum_\ell v_{\ell,n}^2
+        \left(\frac{x\log\ell-n}{\sqrt n}\right)^k .
+\]
+The weights are nonnegative. The signs of the $u_n(m)$ within each prime sum are essential. If $\omega$ counts distinct prime factors, $E_n$ is the coefficient of $\theta$ in
+\[
+ \sum_{m,l\ge1} (1+\theta)^{\omega(\gcd(m,l))}u_n(m)u_n(l)
+ =\sum_{a\ \mathrm{squarefree}}\theta^{\omega(a)}
+                 \left(\sum_{a\mid m}u_n(m)\right)^2 .
+\]
+At $\theta=-1$ this is the signed sum over coprime pairs. The divisor expansion proves the identity. Absolute convergence follows from the root bound and $A^{\omega(m)}\ll_{\eps,A} m^\eps$ for fixed $A\ge1$. Logarithmic weights of every fixed degree are also allowed.
+
+\begin{thm}\label{pr}
+Write $\alpha=d-1/2$ and define $H$ by $F(c-xz)=(1-z)^\alpha H(z)$ near $z=0$, with the branch positive on the real interval $z<1$. Then $H$ extends holomorphically to a disk of radius greater than one and $H(1)\ne0$. Moreover
+\[
+ E_n\sim\frac{H(1)^2\Gamma(d)}{\pi}\,n^{-d-1},\qquad
+ M_{n,2d}\sim\frac{3\pi}{\Gamma(d)\Gamma(1/2-d)^2}\log n .
+\]
+In particular, if $d$ is either two or four, the same fourth moment distinguishes the two cases.
+\[
+ \boxed{\qquad M_{n,4}\sim
+ \begin{cases}
+      (27/16)\log n & d=2,\\
+      115/32 & d=4.
+ \end{cases}\qquad}
+\]
+
+\end{thm}
+Thus a bounded subsequence with indices tending to infinity suffices for order four under this dichotomy. This is a test for the order. The estimates below do not independently establish boundedness for the curve in Section~5.
+
+\section{Two Euler product calculations}
+Write $\alpha_l,\beta_l$ for the roots of $T^2-a_lT+l$ at good primes. We use incomplete products outside $S$. The input from Rankin--Selberg theory is the simple pole of the self-convolution and nonvanishing for the distinct quadratic twist at arithmetic argument two \cite[Theorem 4.4.1]{LLZ}. The product convention uses all four tensor roots at each good prime. The finitely many omitted factors are regular and nonzero at the point used here.
+
+\subsection*{The exponent of the split product}
+Form outside $S$ the split and inert parts of $L(f,s)L(f\otimes\chi,s)$,
+\[
+ F(s)=\prod_{\chi(l)=1}{}' L_l(f,s)^2,\qquad
+ I(s)=\prod_{\chi(l)=-1}{}' \prod_{\nu=A_l,B_l}
+                       (1-\nu^2 l^{-w})^{-1},
+ \qquad w=2s-1 .
+\]
+A prime mark on a product denotes omission of $S$. Here $A_l=\alpha_l/\sqrt l$, $B_l=\beta_l/\sqrt l$. Use incomplete functions outside $S$ throughout the next identity. In the arithmetic normalization of Rankin convolution put
+\[
+ R(w)=\frac{L(f\times f,w+1)}{L(f\times(f\otimes\chi),w+1)}
+                 \left(\frac{L(\chi,w)}{\zeta(w)}\right)^2 .
+\]
+Then initially in absolute convergence,
+\[
+     I(s)^2=R(w)\prod_{\chi(l)=-1}{}'
+              \prod_{\nu=A_l,B_l}(1-\nu^4 l^{-2w})^{-1}.
+\]
+At a split prime $R$ contributes one. At inert primes the two middle roots in the Rankin quotient cancel against the Dirichlet quotient, leaving $(1+\nu^2 l^{-w})/(1-\nu^2 l^{-w})$ for each $\nu$. This proves the identity. The last product is holomorphic and nonzero for $\re w>1/2$.
+
+By Shahidi's theorem in \href{https://arxiv.org/pdf/1212.4056}{Lei--Loeffler--Zerbes, Theorem 4.4.1}, the Rankin quotient has a simple pole at $w=1$. The two forms are distinct by hypothesis. The omitted factors are finite and nonzero there. The squared Dirichlet quotient has a double zero. Consequently $I(s)^2$ has a simple \emph{zero} at $s=1$, fixing the direction of the half power.
+
+On $|z|\le1$, $s=c-xz$ has real part at least one with equality only at $z=1$. Away from that point the factors in $I^2$ are holomorphic and nonzero by absolute convergence. Thus $I^2/(1-z)$ is holomorphic and nonvanishing on a slightly larger disk, by compactness and the local calculation. Take its analytic square root matching $I$ at zero. The incomplete product of the two classical $L$-functions has a zero of order $d$ at one. Division by this root after removing the zero proves the assertion on $H$ by continuation from the Dirichlet germ. In particular
+\[
+ A_n=[z^n]F(c-xz)=\frac{H(1)}{\Gamma(-\alpha)}n^{-\alpha-1}
+                         +O(n^{-\alpha-2}).
+\]
+Indeed the binomial coefficients of $(1-z)^\alpha$ are $\Gamma(n-\alpha)/(\Gamma(-\alpha)\Gamma(n+1))$. Convolve with the exponentially decaying coefficients of $H$ and split at $n/2$. In two variables the same argument bounds the diagonal coefficient of $(1-z)^\alpha(1-v)^\alpha$ times a holomorphic function on an enlarged closed bidisk by $O(n^{-2\alpha-2})$, uniformly for bounded families there.
+
+\subsection*{Translating the common-prime kernel}
+Set $s=c-xz$, $t=c-xv$, $w=s+t-1$, $r_\ell=x\log\ell$. With $F_\ell$ the local factor or one if absent, put
+\[
+ B_\ell(s,t)=(1-F_\ell(s)^{-1})(1-F_\ell(t)^{-1}),\qquad
+ \mathcal R(w)=\big[L^S(f\times f,w+1)L^S(f\times(f\otimes\chi),w+1)\big]^2 .
+\]
+Here superscript $S$ denotes omission. The generating series for $v_{\ell,n}$ is $F(s)(1-F_\ell(s)^{-1})$. In $\log\mathcal R$ the degree-one term is $2(1+\chi(\ell))(a_\ell/\sqrt\ell)^2\ell^{-w}$, precisely the first contribution to $B_\ell$. The function $R_0(w)=(w-1)^2\mathcal R(w)$ is holomorphic and nonzero on a neighborhood of $|w-(1+2x)|\le2x$, by the same pole argument.
+For a complex parameter $\rho$ near zero consider
+\[
+  \sum_{\ell\notin S} e^{\rho r_\ell} B_\ell(s,t)
+       =-2\log(2-z-v-\rho)+L(z,v,\rho).
+\]
+This is an identity of germs at $z=v=\rho=0$. Subtract the local logarithms of $\mathcal R(w-x\rho)$ from the sum. The linear prime terms match exactly. The remainders converge normally on a slightly enlarged closed bidisk and a small closed $\rho$-disk. Indeed terms of total degree at least three are then $O(\ell^{-3/2+\eps})$ for a fixed $\eps<1/2$ by shrinking the enlargements. The remaining log of $R_0(w-x\rho)$ is holomorphic there by the argument above. This proves the required joint holomorphy of $L$.
+
+Here $w-x\rho-1=x(2-z-v-\rho)$ and the constant logarithm is absorbed into $L$. We never take a logarithm of $F$ near a possible zero.
+
+\section{The diagonal integral}
+Define $g_n(r)=[z^n]F(c-xz)e^{r(z-1)}$. For $\rho$ near zero take the diagonal coefficient of $F(s)F(t)e^{-n\rho}$ times the last prime sum. The result is $\sum_\ell v_{\ell,n}^2 e^{(r_\ell-n)\rho}$. The singular part equals
+\[
+ 2\int_0^\infty \big(e^{(r-n)\rho}g_n(r)^2
+               -e^{-n\rho-r}g_n(0)^2\big)\,\frac{\dd r}{r}.
+ \tag{1}
+\]
+This follows from the integral for $-\log a$ as the difference of the exponentials $e^{-ar}-e^{-r}$ divided by $r$. In small circles about $z=v=0$ the difference is $O(r)$ at zero and exponentially decreasing at infinity, uniformly for small $\rho$. This permits coefficient extraction and any fixed number of derivatives there. Applying $n^{-k/2}\partial_\rho^k$ at zero gives the unnormalized moment. The holomorphic remainder costs $O(n^{k/2-2\alpha-2})$ by Cauchy's estimate in $\rho$ and the diagonal bound in Section 2.
+
+\subsection*{The central scale}
+Write
+\[
+ \phi_\alpha(y)=\frac1{2\pi}\int_\R(-iu)^\alpha e^{iyu-u^2/2}\,\dd u ,
+\]
+using the principal power. Then for each fixed real $y$,
+\[
+ n^{(\alpha+1)/2}g_n(n+y\sqrt n)\longrightarrow H(1)\phi_\alpha(y).
+\]
+In fact the coefficient has the Fourier integral
+\[
+ \frac1{2\pi}\int_{-\pi}^\pi(1-e^{it})^\alpha H(e^{it})
+                 e^{r(e^{it}-1)-int}\,\dd t .
+\]
+Continuity up to the circle permits radial passage. With $t=u/\sqrt n$, the bound $1-\cos t\gg t^2$ gives a scaled majorant $C|u|^\alpha e^{-c_1u^2}$ whenever $n/2\le r\le2n$. This proves the assertion by dominated convergence and also gives $g_n(r)=O(n^{-(\alpha+1)/2})$ throughout this interval.
+
+\subt{Bounds on the transformed sum}
+We first control the contribution below the central window. For $n/2\le r\le n$ and $\Delta=n-r\ge\sqrt n$ we need
+\[
+              |g_n(r)|\ll\Delta^{-\alpha-1}.
+\]
+In the Fourier integral retain $H(e^{it})$ and remove $e^{-i\Delta t}$. Near zero the $j$th derivative of the remaining amplitude is $O_j(|t|^{\alpha-j})$. Indeed differentiating $e^{r(e^{it}-1-it)}$ costs $O_j(|t|^{-j})$ after absorbing powers of $rt^2$ into the Gaussian. The part away from zero is exponentially small. Cut off smoothly at scale $1/\Delta$. The inner integral has the required bound by absolute values. On the outer part integrate by parts $d+1$ times. Its differentiated amplitude has absolute integral $O(\sqrt\Delta)$ by the bound with exponent $-3/2$, including the cutoff terms. This proves the estimate.
+
+For $r\ge n$ use the circle of radius $R=e^{-1/\sqrt n}$. The exponential contributes at most
+\[
+ R^{-n}e^{r(R\cos t-1)}\ll
+       e^{-(r-n)/(2\sqrt n)-c_0nt^2}\qquad (|t|\le\pi).
+\]
+Since $|1-Re^{it}|\ll n^{-1/2}+|t|$, the bound for $g_n$ is $O(n^{-(\alpha+1)/2}e^{-(r-n)/(2\sqrt n)})$.
+
+For $0\le r<n/2$, write $g_n(r)=\mathbb E A_{n-J}$ with $J$ Poisson of mean $r$ and $A_i=0$ for $i<0$. The event $J>3n/4$ is exponentially small. Hence $g_n(r)=O(n^{-\alpha-1})$ uniformly there. On $[0,1]$ the derivative $g'_n=g_{n-1}-g_n$ has the same bound. After differentiation the subtraction in (1) therefore costs $O(n^{k/2-2\alpha-2})$ together with the first term on $[0,1]$, by the mean value theorem. Beyond one the subtracted exponential alone costs the same.
+
+\subsection*{Normalization}
+For $k=0$ the lower range through $n/2$ contributes $O(n^{-2\alpha-2}\log n)$. On $r\ge n/2$ put $r=n+y\sqrt n$. The preceding bounds give a majorant for the scaled square of order $(1+|y|)^{-2\alpha-2}$ on the left and exponential decay on the right. Since $n/r\le 2$, dominated convergence gives
+\[
+ E_n\sim 2 H(1)^2 n^{-d-1}\int_\R\phi_\alpha(y)^2\,\dd y
+       =\frac{H(1)^2\Gamma(d)}{\pi}n^{-d-1}
+\]
+by Plancherel. In particular the normalizing mass is eventually positive.
+
+\section{The two logarithmic contributions}
+Differentiate the logarithmic integral at $k=2d$ as in Section 3. The analytic remainder contributes $O(n^{-d-1})$ before normalization. The same is true of the interval $[0,1]$ with its subtraction, and of the subtraction alone above one. We must therefore estimate
+\[
+      \frac{2}{n^d}\int_1^\infty (r-n)^{2d}g_n(r)^2\,\frac{dr}{r}.
+\]
+The bounds just proved and the central bound in Section 3 show that $r\ge n-\sqrt n\log n$ costs $O(n^{-d-1}(1+\log\log n))$. Indeed the portion $\sqrt n\le n-r\le\sqrt n\log n$ contributes at most a constant times $n^{-d-1}\int_{\sqrt n}^{\sqrt n\log n}d\Delta/\Delta$.
+
+On $1\le r\le n-\sqrt n\log n$ we have uniformly
+\[
+ g_n(r)\sim\frac{H(1)}{\Gamma(-\alpha)}(n-r)^{-\alpha-1}.
+\]
+In the Poisson expectation of $A_{n-L}$ the event $|L-r|>\sqrt n(\log n)^{3/4}$ has probability $O(\exp(-c_1(\log n)^{3/2}))$ by the exponential moment bound. On the complement $n-L\sim n-r$ uniformly and the coefficient estimate of Section 2 applies. Now
+\[
+ \int_1^{n-\sqrt n\log n}\frac{dr}{r(n-r)}
+           \sim\frac{3\log n}{2n}.
+\]
+The endpoint at $1$ contributes $\log n/n$ and the endpoint near $n$ contributes $(\log n)/(2n)$ to first order. Division by the asymptotic for $E_n$ proves the asserted logarithmic asymptotic.
+
+At $d=4$ the fourth moment instead converges by the same bounds. The lower range $r<n/2$ costs $O(n^{2-2\alpha-2}\log n)$ before normalization, and the scaled squared bound weighted by $y^4$ is integrable in $y$. By Plancherel the limit is
+\[
+ \frac1{\Gamma(4)}\int_0^\infty
+       \left(\frac{35}{4t}-8+t\right)^2t^3e^{-t}\,dt=\frac{115}{32}.
+\]
+Here $t=u^2$ after taking the second derivative of the Fourier amplitude.
+
+This proves Theorem~\ref{pr}. The logarithm at the critical exponent comes from both the small-$r$ portion and the approach to the central window. A weak limit of the normalized prime measures alone would not give the critical moment.
+
+\section{The curve of conductor 234446}
+For $E:y^2+xy=x^3-x^2-79x+289$ take $\chi=(-23/\cdot)$ and $S=\{2,23,117223\}$. We use the documented alternatives $2,4$ for the analytic order of $234446.\mathrm{a}1$ \cite{lm} as an explicit input to this application. The general theorem is independent of them. The newform has conductor $N=234446$ and positive sign. Twisting ramifies at $23$, where $E$ has good reduction, so the two forms are distinct. Its twist has conductor $23^2 N$ and sign $\chi(-N)=1$ by the coprime quadratic twist formula. Splitting the Mellin integral at the fixed point of the Fricke involution gives
+\[
+ L(f\otimes\chi,1)=2\sum_{m\ge1}\chi(m)a_m q^m/m,\qquad
+ q=\exp(-2\pi/(23\sqrt N)).
+\]
+The sum through $50000$ lies in $(5.34,5.35)$, using \texttt{twist.py} with direct point counts and interval arithmetic. The tail is at most $4q^{50001}/(1-q)<10^{-7}$ since $|a_m|\le 2m$. Thus $d$ equals the order for $E$ alone. The fourth moment would decide the alternatives given an independent bound along an unbounded sequence. Neither a finite set of moments nor positivity supplies that bound.
+
+
+\smallskip\noindent\textbf{Preparation and verification.}
+This draft was developed with OpenAI assistance in derivation, writing, and code review. The accompanying programs check specified finite statements. The proofs require mathematical review. No priority claim is made.
+\begingroup\small
+\begin{thebibliography}{9}
+
+\bibitem{KM} S. Kim and M. R. Murty. \href{https://arxiv.org/abs/2105.10805}{From the Birch and Swinnerton-Dyer conjecture to Nagao's conjecture}. arXiv:2105.10805.
+\bibitem{LLZ} A. Lei, D. Loeffler and S. L. Zerbes. \href{https://arxiv.org/abs/1212.4056}{Euler systems for Rankin--Selberg convolutions of modular forms}, Theorem 4.4.1 and Remark 4.4.2.
+\bibitem{lm} The LMFDB Collaboration. \href{https://www.lmfdb.org/L/2/136800/1.1/c1/0/83/Reliability}{Reliability of L-function data}, elliptic curves over $\Q$.
+
+\end{thebibliography}
+\endgroup
+\end{document}

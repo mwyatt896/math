@@ -20,6 +20,14 @@ Five further independent preprints cover elliptic curves, exact counting, finite
 - [026 · Ramification and Disjoint Zeros of Two Hypergeometric Series](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/paper.pdf) · [Family 026](CONTENTS.md#family-026) · [Source and checks](preprints/Ramification-of-two-hypergeometric-series-December-18-2026/)
 - [027 · A Conductor-25 Certificate for a Rank-Four Elliptic Curve](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/paper.pdf) · [Family 027](CONTENTS.md#family-027) · [Source and checks](preprints/Conductor-25-certificate-for-a-rank-four-curve-December-18-2026/)
 
+Five further research drafts examine central zeros, conic descent, Wilson transfer and two-variable towers. Papers 028 and 032 revisit the central multiplicity question in 027. The three papers leave that question open.
+
+- [028 · Coprimality and the central zero](preprints/Coprimality-and-the-central-zero-December-18-2026/paper.pdf) · [Family 028](CONTENTS.md#family-028) · [Source and checks](preprints/Coprimality-and-the-central-zero-December-18-2026/)
+- [029 · Conic exclusion on an exceptional Dwork fourfold](preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/paper.pdf) · [Family 029](CONTENTS.md#family-029) · [Source and checks](preprints/Conic-exclusion-on-an-exceptional-Dwork-fourfold-December-18-2026/)
+- [030 · Coordinate-resolved contraction in Wilson lattice gauge theory](preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/paper.pdf) · [Family 030](CONTENTS.md#family-030) · [Source and checks](preprints/Coordinate-resolved-contraction-in-Wilson-lattice-gauge-theory-December-18-2026/)
+- [031 · Elementary divisors and rank stability in two-variable towers](preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/paper.pdf) · [Family 031](CONTENTS.md#family-031) · [Source and checks](preprints/Elementary-divisors-in-two-variable-towers-December-18-2026/)
+- [032 · A certified cluster of four zeros near the center of an elliptic curve L-function](preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf) · [Family 032](CONTENTS.md#family-032) · [Source and checks](preprints/Four-zeros-near-the-center-December-18-2026/)
+
 ## December 15, 2026
 
 ### Recovery, search and information access

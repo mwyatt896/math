@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,microtype}
+\geometry{left=1.08in,right=1.08in,top=1.03in,bottom=1.05in,headheight=15pt,headsep=19pt,footskip=31pt}
+\definecolor{ink}{HTML}{14283B}\definecolor{accent}{HTML}{254989}\definecolor{mute}{HTML}{475967}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfauthor={Matthew Wyatt},pdftitle={Conic exclusion on a Dwork fourfold}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}\bfseries ALGEBRAIC GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{mute}Conic exclusion on a Dwork fourfold}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}Matthew Wyatt\quad /\quad Research draft\quad /\quad 18 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\setlength\parindent{1.15em}\setlength\parskip{3pt}
+\setlength\emergencystretch{2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\linespread{1.09}\raggedbottom
+\newtheoremstyle{paper}{9pt}{7pt}{\normalfont}{}{\bfseries\color{accent}}{.}{6pt}{}
+\theoremstyle{paper}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\subt}[1]{\subsection*{#1}}
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\status}[1]{\par\smallskip\noindent\emph{#1}\par}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\C}{\mathbf C}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{Id}}\newcommand{\arsinh}{\operatorname{arsinh}}\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\TV}{\mathrm{TV}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\FF}{\mathbf F}\newcommand{\Sha}{\operatorname{Sha}}\newcommand{\Sel}{\operatorname{Sel}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}\color{ink}
+\noindent{\color{accent}\sffamily\footnotesize\bfseries RESEARCH ARTICLE\quad /\quad DRAFT FOR REVIEW}\par\vspace{8pt}
+{\raggedright\noindent\LARGE\bfseries Conic exclusion on an exceptional Dwork fourfold\par}
+\vspace{6pt}\noindent{\large Matthew Wyatt}\par
+\vspace{9pt}\noindent{\color{accent}\rule{.12\linewidth}{1.5pt}}\par
+\begingroup\small\noindent\textbf{Abstract.} A cyclic cover of a coordinate projection of the Dwork sextic leads to a pencil of quintic threefolds. We show that every plane conic satisfying the specified descent condition has an odd monomial symmetry. Consequently its associated surface has zero primitive diagonal-invariant projection. We classify the possible conic limits on a Fermat surface, exclude a transverse doubled line and use an alternating equation to control every formal deformation at a smooth conic. The classification includes an exact finite enumeration.\par\endgroup
+\medskip
+
+\section{The descended family}
+Fix $\rho^5=-1/512000$ and put $k(x)=(6-x)/\rho$. In $\mathbb P^4$ with coordinates $[p:z_1:z_2:z_3:z_4]$, consider
+\[
+ {\cal Y}_s:\quad p^5+\sum_{i=1}^4z_i^5=s k(s^5)p\prod_{i=1}^4z_i .
+ \tag{1}
+\]
+Work over $\C$. A plane conic means the subscheme defined on a projective plane by a nonzero quadratic, allowing reducible and nonreduced fibers. A conic $C_s$ defined over $\C(s)$ is \emph{descended} if for each $\zeta^5=1$,
+\[
+             C_{\zeta s}=\operatorname{diag}(\zeta^{-1},1,1,1,1)C_s .
+\]
+This condition records descent to $x=s^5$ in the coordinates $sp,z_1,\ldots,z_4$. It restricts the fields of definition. Passing to an arbitrary finite extension can change the conclusion.
+
+\begin{thm}\label{odd}
+Every descended plane conic in (1) is preserved by a constant monomial symmetry whose permutation is a transposition of two of the $z_i$ and whose diagonal part consists of fifth roots of unity with product one. The same conclusion holds if $k$ is regular at zero with $k(0)\ne0$.
+\end{thm}
+We will prove the theorem by specialization at the Fermat member. It is important to retain the scheme structure of the limit. A double line transverse to the fixed hyperplane must be considered separately.
+
+\subsection*{Application to a sextic}
+For $c=24i\sqrt5$, let $X$ be the smooth fourfold $\sum_{j=0}^5 X_j^6=c\prod_j X_j$. Indeed, a singular point could have no zero coordinates, and the gradient equations would give $(6/c)^6=1$. On its coordinate torus put $y_j=6X_j^6/(c\prod_iX_i)$. Then $\sum y_j=6$ and $\prod y_j=(6/c)^6=\rho^5$. The map is finite there, with fibers given by the product-one diagonal sixth roots modulo scalars, denoted $G$. This follows by taking sixth roots of the ratios and adjusting one root to impose the product equation.
+
+Set $y_0=x=s^5$. On the torus in (1) the other five coordinates are
+\[
+ (y_1,\ldots,y_5)=\frac{\rho}{sp\prod_i z_i}
+                           (p^5,z_1^5,z_2^5,z_3^5,z_4^5).
+\]
+Their sum and product give the required equations. Sweep the image of a descended conic through the parameter, pull the resulting two-cycle back along the finite torus map and take its closure in $X$. We count all components with their induced multiplicities.
+
+\begin{cor}
+The class of this cycle has zero projection to $H^4_{\mathrm{prim}}(X,\Q)^G$.
+\end{cor}
+\begin{proof}
+The transposition in Theorem~\ref{odd} preserves the full cycle because the fifth-root multipliers disappear in the quotient formula. On the primitive $G$-invariants every permutation acts by its sign. To see this, use the hypersurface residue description \cite{griff}: on each Hodge piece take the Jacobian-ring representatives of degree $6q$ for pole order $q+1$. The volume form transforms by the determinant. Average the polynomial numerator over $G$. Each surviving monomial has all six exponents congruent modulo six, so is a power of $\prod X_i$ times a product of powers of $X_i^6$. In the Jacobian ring $6X_i^6=c\prod X_j$, hence each such numerator is symmetric. Only the sign on the volume form remains. Over $\C$ the Hodge decomposition is equivariant, and vanishing descends to $\Q$. The primitive and group projectors commute with the action. Thus the projected class equals its negative.
+\end{proof}
+This argument concerns the specified closure of the full inverse image. It makes no claim about adding other cycles at exceptional fibers. Chatzistamatiou's motivic decomposition \cite{cha} distinguishes the invariant summand. Walcher's work on conics on the mirror quintic \cite{wal} provides related context for studying degree-two families. The result here concerns the particular descent condition and sign action.
+
+\section{Specialization and the transverse double line}
+An algebraic plane conic, including a pair of lines or a double line, determines a point in the projective bundle of plane quadratics over the Grassmannian of planes. The locus of containment in the moving quintic is closed by divisibility in the plane. Properness gives a limiting plane and a nonzero limiting quadratic, uniquely and equivariantly. In the central fiber a deck-stable plane is either contained in $p=0$ or contains the $p$ axis. In the latter case choose coordinates $p,U,V$ on it. A semi-invariant quadratic is a binary quadratic, $p$ times a linear form, or a multiple of $p^2$. The first two contain the vertex $[1:0:0]$, where the Fermat equation is nonzero. The last would require the Fermat polynomial on the two-dimensional ordinary subspace to be identically zero, so is in fact possible. Its central conic is a doubled line with a transverse thickening in the $p$ direction.
+
+\textbf{This exceptional possibility requires a separate argument.} It cannot be discarded using the classification of conics in the surface alone.
+
+
+Normalize the underlying Fermat line by a permutation and fifth-root scalings compensated on $p$ as in Section 3. In plane coordinates $p,X,Y$ write
+\[
+ (z_1,z_2,z_3,z_4)=(X+U,-X+U,Y+V,-Y+V).
+\]
+Here $U,V$ are linear forms vanishing at $s=0$. Their coefficients on $X,Y$ belong to $s^5\C[[s^5]]$ and those on $p$ belong to $s\C[[s^5]]$. The monic relation for the conic has form
+\[
+ p^2+s^4B(X,Y,s^5)p+s^3C(X,Y,s^5)=0 .
+\]
+These weights follow by substituting $(\zeta s,\zeta^{-1}p)$ and using uniqueness of the graph and monic relation. Modulo this relation $p^5$ has no linear term in $s$. Write $b_1,b_2$ for the initial coefficients on $sp$ in $U,V$. The coefficient of $sp$ in the reduced equation is
+\[
+           10b_1X^4+10b_2Y^4-k(0)X^2Y^2 .
+\]
+The mixed coefficient cannot vanish. The limiting conic therefore lies in the hyperplane $p=0$.
+
+\section{The 800 plane conics on the Fermat quintic surface}
+Work in characteristic zero over algebraically closed constants. Write $S$ for $z_1^5+z_2^5+z_3^5+z_4^5=0$ in projective three-space. The plane conics on $S$ consist of the following three types, up to permutations and individual fifth-root rescaling. Here $e_i$ denotes the elementary symmetric function of degree $i$ in the four coordinates.
+
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}\toprule
+Type & Representative equations & Count\\\midrule
+Smooth & $e_1=e_2=0$ &125\\
+Different pairings & $e_1=(z_1+z_2)(z_1+z_3)=0$ &375\\
+Shared pairing & $z_1+z_2=(z_3+z_4)(z_3+\xi z_4)=0$ &300\\
+\bottomrule\end{tabular}
+\end{center}
+Here $\xi\in\mu_5\setminus\{1\}$.
+The last type has two possibilities for $\xi$ up to inversion. Every one of these 800 conics is an isolated reduced point of the conic scheme of the \textbf{surface}. This assertion concerns deformations inside $S$.
+
+\subsection*{Plane sections and their nodes}
+
+A singular point of a section by $\sum a_i z_i=0$ has $[z_i^4]_i=[a_i]_i$ by the tangent-plane criterion. Therefore the singular set is finite and a multiple component is impossible. If exactly one coefficient $a_i$ vanishes, the free coordinate $T$ occurs as $T^5+f(U,V)$ for a binary quintic $f$. Over the rational function field in $U,V$ the binomial is irreducible unless $-f$ is a fifth power, by Kummer theory since five is prime and the constants contain the fifth roots of unity. In that exception unique factorization forces a fifth power of a linear form and the section splits into lines. The case $f=0$ would give a multiple line and was already excluded. When two or three coefficients vanish, the section either splits into lines or is a smooth diagonal plane quintic. These cases admit no irreducible conic.
+
+Now assume every $a_i$ is nonzero. Every singular point is a node. The Hessian of the Fermat polynomial there is diagonal with entries $20 z_i^3$ and is nonsingular on the ambient vector space. Its pairing with the radial vector gives four times the gradient. Consequently its restriction to the tangent plane in the vector space has radical precisely the radial line, giving a nondegenerate quadratic term in the projective plane. If there is a smooth conic component, it meets the residual cubic in six distinct nodes by B\'ezout and nodality.
+
+Choose fourth roots $b_i^4=a_i$. A point with gradient proportional to $a$ is represented uniquely by $(b_1\eta_1,b_2\eta_2,b_3\eta_3,b_4)$ with the $\eta_i$ fourth roots of unity. It lies on the surface and section exactly when
+\[
+ b_1^5\eta_1+b_2^5\eta_2+b_3^5\eta_3=-b_4^5.
+\]
+Thus the singular points correspond to the grid points of $\mu_4^3$ in a plane. Each affine line meets this grid at most four times by projecting to a nonconstant coordinate. A plane meeting the grid at least six times contains a noncollinear triple.
+
+The exact enumeration in \texttt{nodes.py} takes all $\binom{64}{3}$ triples $p,q,r$ of grid points and sets $v=(q-p)\times(r-p)$, $w=v\cdot p$. Skip zero components of $v$ and zero $w$. Normalize the plane $v\cdot\eta=w$ by multiplying $(v,w)$ by the conjugate of $w$ and dividing by the positive gcd of the eight integer parts. Count grid incidences once per distinct tuple. The fourth powers of the four entries, up to common scale, are the $a_i^5$.
+
+
+\begin{center}\small
+\begin{tabular}{@{}rrl@{}}\toprule
+Nodes & Grid planes & Pattern of $a_i^5$ up to scale and permutation\\\midrule
+3 & 5888 & ---\\4 & 768 & ---\\6 &384 & $(1,1,-4,-4)$\\9 &64 & $(1,1,1,1)$\\\bottomrule
+\end{tabular}
+\end{center}
+In the six-node case the two equal pairs give a line in the plane section, by canceling each pair separately. A line and a smooth conic would leave a degree-two residual component. These three pieces would already require $2+2+4=8$ distinct nodes. In the nine-node case fifth-root rescaling gives $e_1=0$, on which the Fermat polynomial is $-5e_2 e_3$ by Newton's identities. Here $e_2=-\sum z_i^2/2$ is a smooth conic since the hyperplane is nondegenerate for that quadratic form, and $e_3$ is a product of three distinct linear factors. Each of the $5^3$ planes in this orbit gives exactly one smooth conic. Its span recovers the plane.
+
+\subsection*{Pairs of lines and rigidity}
+
+On any line the four restricted coordinates are binary linear forms. Fifth powers of up to six pairwise nonproportional nonzero binary linear forms are linearly independent by Vandermonde. Thus cancellation requires two proportional pairs with opposite fifth powers, since the restrictions must span two dimensions. This gives $3\cdot5^2=75$ lines. Two different lines with the same pairing meet exactly when one ratio agrees. There are $3\cdot2\cdot5\binom52=300$ such pairs. Different pairings form a four-cycle of ratios, and its consistency fixes the fourth ratio given the first three. There are $\binom32 5^3=375$ such pairs. Their planes rescale to $e_1=0$ by using the common intersection point, whose four entries are nonzero and have alternating fifth powers around the cycle. All three factors of $e_3$ on that plane are permuted transitively, giving the displayed representative. Every reducible plane conic is a meeting pair since a repeated line in the plane section was excluded.
+
+By adjunction $K_S=\mathcal O_S(1)$ and a smooth conic has self-intersection $-4$. A line has self-intersection $-3$ and two distinct meeting lines have intersection one. Thus $\mathcal O_C(C)$ has negative degree on every component, either $-4$ or $-2$. Its space of sections, the Hilbert tangent space on this surface, vanishes.
+
+
+\section{Smooth limit and the alternating obstruction}
+In this section $z_0=p$, $5\psi=sk(s^5)$, and $k$ as a field denotes the algebraically closed constant field. At $\psi=0$ on the pencil
+\[
+ W_\psi=z_0^5+\sum_{i=1}^4 z_i^5-5\psi z_0 z_1z_2z_3z_4
+\]
+consider the conic $C_0$ defined by $z_0=e_1(z)=e_2(z)=0$, where the elementary symmetric functions use the last four coordinates. \textbf{Every integral formal arc of plane conics through this point in the relative incidence scheme has a transposition symmetry throughout.} This uses no generic isolation or degree bound. A diagonal change by fifth roots on the last four coordinates may be compensated on $z_0$ to preserve the pencil. Thus the same conclusion holds up to diagonal conjugation for such translates. The normalized quotient image is fixed by an odd permutation, so its sign projection vanishes.
+
+\subsection*{Solve the transverse equations equivariantly}
+
+Use the three-dimensional representation $V$ of $S_4$ cut out by $\sum y_i=0$, with elementary symmetric functions $e_j$ and power sums $p_j$. A nearby plane projects isomorphically onto $V$ by subtracting the mean of the last four coordinates. Write its graph as
+\[
+ z_i=y_i+B(y)\quad (1\le i\le4),\qquad
+ z_0=L(y)=\sum_i a_i y_i,\qquad \sum a_i=0.
+\]
+Here $B$ is a linear form. Write the conic as $q=e_2+Q$ with $Q$ in an invariant complement to $k e_2$ among quadratics, fixing the scalar of the equation. Put $R=k[V]$. For a cubic $G$ on the plane the required identity is
+\[
+ F=\sum_i (y_i+B)^5+L^5-5\psi L\prod_i(y_i+B)-(e_2+Q)G=0
+ \quad\text{in }R_5 .
+\]
+At the center $G_0=-5e_3$, since $p_5=-5e_2 e_3$. The derivative in $B,Q,G$ is
+\[
+ (b,q',g)\longmapsto 5p_4 b+5e_3q'-e_2 g.
+\]
+Its image is $J_5$ for $J=(e_2,e_3,e_4)$, since $p_4=2e_2^2-4e_4$ and the omitted multiple of $e_2$ in $q'$ is already accounted for by $g$. The only common zero of the three generators in $V$ is zero, by the monic polynomial with roots $y_i$. They form a regular sequence in the three-variable polynomial ring. Its quotient has Hilbert series $(1+t)(1+t+t^2)(1+t+t^2+t^3)$ and dimension three in degree five. Thus the derivative has rank $21-3=18$, equal to the source dimension $3+5+10$.
+
+Choose an $S_4$-equivariant projection $R_5\to J_5$ by averaging. Setting the projected equations to zero determines unique formal series $B,Q,G-G_0$ in $a,\psi$ with zero constant terms, by the formal implicit function theorem. Uniqueness gives equivariance. At $\psi=0$ these series have order at least five in $a$, since the first forcing term is $L^5$. Denote by $F_*$ the residual $F$ after substitution of these series.
+
+\subsection*{Extract the alternating scalar}
+
+For $\Delta(y)=\prod_{i<j}(y_j-y_i)$ let $\operatorname{Alt}_y$ denote the unnormalized signed sum over permutations of $y$. There is a series $h(a,\psi)$ with
+\[
+ \operatorname{Alt}_y(L F_*)=h(a,\psi)\Delta(y).
+\]
+Indeed the left side has degree six in $y$ and vanishes on all six reflection hyperplanes. The six linear factors remain pairwise nonassociated on $V$. Simultaneous equivariance shows that $h$ is alternating in $a$, and hence $h=\Delta(a)U(a,\psi)$ by the same factor argument in the formal series ring.
+
+At $\psi=0$ in degree six in $a$, the terms from the solved variables lie in $J_6$ as polynomials in $y$. Alternation kills this space since each invariant factor $e_j$ multiplies a polynomial of degree below six. The remaining term is
+\[
+ \operatorname{Alt}_y(L^6)=\frac{6!}{0!1!2!3!}\Delta(a)\Delta(y)
+ =60\Delta(a)\Delta(y).
+\]
+Only exponent permutations of $(0,1,2,3)$ survive the alternating sum, giving the two Vandermonde determinants. This equality may first be computed with independent variables and then restricted to the two sum-zero hyperplanes. Thus $U(0,0)=60$ and $U$ is a unit.
+
+Along any arc with $F=0$ in a complete local domain, $\Delta(a)=0$. One fixed pair $a_i=a_j$ therefore agrees identically. The corresponding transposition fixes $L$, and equivariant uniqueness then fixes $B,Q,G$. It preserves the whole conic. A symmetry over the completion descends to the given function field whenever the arc comes from an algebraic family, by injectivity of its map to the completed fraction field. In particular no choice between the six geometric sheets can bypass this obstruction.
+
+The accompanying exact check verifies the Jacobian rank, the central identity and the full alternating polynomial identity. The formal unit argument supplies the implication at arbitrary orders.
+
+
+\section{Limits supported on two lines}
+Work over an algebraically closed field $K$ of characteristic zero. Write $u=s^5$ and $p$ for the distinguished coordinate. Keep the other four coordinates $x,y,z,w$. The pencil equation is
+\[
+ p^5+x^5+y^5+z^5+w^5-s\,k(u)\,p\,xyzw=0,\qquad k(0)=\kappa\ne0.
+\]
+Take a plane conic over the formal $s$ line whose deck transformation at $\zeta s$ multiplies $p$ by $\zeta^{-1}$ and fixes the four others. Suppose its limit consists of two distinct intersecting Fermat lines in $p=0$. Then the conic over the generic point admits a constant monomial symmetry whose permutation of $x,y,z,w$ is odd. This forces zero in the projected sign component even if the generic conic is smooth.
+
+Permute the last four coordinates and rescale by fifth roots. Adjust $p$ by the inverse product so that the equation stays unchanged. For two lines with the same pairing, the two ratios must agree on exactly one pair for the lines to meet. They may therefore be written in $x+y=0$ as $z+w=0$ and $z+\eta w=0$ with $\eta^5=1$, $\eta\ne1$. For two different pairings, take $x+y=z+w=0$ for one of them. The second has equations $x+\alpha z=y+\beta w=0$. The common point forces $\alpha=\beta$, and simultaneous scaling of $z,w$ brings both coefficients to one.
+
+\subsection*{Comparing two arcs}
+
+In either case use the explicit plane chart below. The graph equations express the deviation of one linear plane equation as a linear form $T$ and $p=s^4L$, with $T,L$ linear in the three plane coordinates and with coefficients in $K[[u]]$, $T(0)=0$. This form of the graph follows from the deck condition and the invertible coordinate projection at the limiting plane. The restricted equation has a factorization $q h$ with a quadratic $q$ and a cubic $h$, since the conic lies on the quintic. Normalize one unit coefficient of $q$ to one. The graph, the normalized quadratic and the complementary cubic are uniquely defined, hence the latter two have coefficients in the same invariant ring.
+
+Compare the graph to its transform by the indicated involution of the plane coordinates. Write $\Delta$ for the difference. If the two graphs differ set
+\[
+ n=\min(\operatorname{ord}_u\Delta T,\ 1+\operatorname{ord}_u\Delta L),\qquad
+ A=[u^n]\Delta T,\quad B=[u^{n-1}]\Delta L.
+\]
+These two linear forms are anti-invariant, and at least one is nonzero. The restricted quintic difference starts at order at least $n$ since the last terms of the equation become $u^4L^5-u\,k(u)Lxyzw$. At order $n$ only the change of the four fifth powers and the term $-\kappa B(xyzw)|_{u=0}$ occur. In both cases $q_0,h_0$ are coprime and the normalized central conic is invariant. Therefore all lower differences of the normalized $q,h$ vanish by induction. Indeed, at a first lower difference one would have $\delta q\,h_0+q_0\delta h=0$, forcing $\delta q$ proportional to $q_0$ and hence zero by normalization. Thus the degree-$n$ difference of restricted quintics belongs to $(q_0,h_0)$. If the two graphs coincide, the same uniqueness proof forces equality of the two conics.
+
+\subsection*{The same pairing}
+
+Set $x=U+T/2$, $y=-U+T/2$ with plane coordinates $U,z,w$. Swapping $x,y$ induces $U\mapsto-U$. Here $q_0=(z+w)(z+\eta w)$ and $h_0=(z^5+w^5)/q_0$. The required membership is
+\[
+ 5U^4 A+\kappa U^2 zw B\in(q_0,h_0).
+\]
+On each line $z=-\gamma w$ with $\gamma=1,\eta$, the restricted cubic is a nonzero multiple of $w^3$. Anti-invariance gives $A=aU$ and $B=bU$. Divisibility by $w^3$ forces $a=b=0$, impossible. Thus the swap preserves the conic.
+
+\subsection*{Different pairings}
+
+Put $w=-x-y-z+T$ and exchange $y,z$. The limiting polynomial factors as
+\[
+ q_0=(x+y)(x+z),\qquad h_0=-5(y+z)(x^2+y^2+z^2+xy+xz+yz).
+\]
+On $y=-x$ with $z=r$, and on $z=-x$ with $y=r$, the required divisibility becomes
+\[
+ (x-r)(x^2+r^2)\mid 5r^4 A-\kappa x^2r^2 B.
+\]
+On each line evaluation at $r=\pm i x$ gives $5A+\kappa B=0$ identically there. Evaluation at $r=x$ then forces $B=0$ at $(1,-1,1)$ and $(1,1,-1)$. A linear form with these two zeros is proportional to $y+z$. It is also anti-invariant, so $B=0$ and then $A=0$, again impossible.
+
+Both involutions preserve the distinguished coordinate. Conjugating back by the chosen fifth-root rescaling preserves their odd character and changes them only by a product-one diagonal element. The formal identity is a generic identity for any algebraic family with that completion, by injectivity into the completed field. On the quotient torus the diagonal element disappears, and the odd permutation forces cancellation after sign averaging.
+
+\subsection*{Independent replay}
+
+The standard-library program \texttt{lines.py} counts 300 and 375 intersecting pairs of the two kinds over $\mathbb F_{41}$. For the four possible nontrivial fifth-root ratios and the different-pairing model it computes the rank of three degree-five spaces. These are the central ideal $(q_0,h_0)_5$, its enlargement by the two anti-invariant changes $A,B$, and its enlargement by all six linear changes. The ranks are 15, 17 and 20 in each case. The coefficient $\kappa$ is normalized to one by rescaling $B$. In particular the two anti-invariant columns are independent modulo the central ideal. The direct proof above is in characteristic zero.
+
+
+\subsection*{Conclusion}
+Properness gives a limit for every descended conic. The transverse case is impossible, and the two types remaining on the Fermat surface admit constant odd symmetries by Sections 4 and 5. Injectivity of $\C(s)\hookrightarrow\C((s))$ carries each incidence identity to the generic fiber. This proves Theorem~\ref{odd}. The argument leaves open curves of higher degree, families on other covers and the algebraicity question for the entire invariant summand.
+
+
+\smallskip\noindent\textbf{Preparation and verification.}
+This draft was developed with OpenAI assistance in derivation, writing, and code review. The accompanying programs check specified finite statements. The proofs require mathematical review. No priority claim is made.
+\begingroup\small
+\begin{thebibliography}{9}
+
+\bibitem{cha} A. Chatzistamatiou. \href{https://arxiv.org/abs/0804.2472}{First coniveau notch of the Dwork family and its mirror}, Theorem 2.3.
+\bibitem{griff} P. A. Griffiths. \emph{On the periods of certain rational integrals. I, II}. Ann. of Math. 90 (1969), 460--495 and 496--541.
+\bibitem{wal} J. Walcher. \href{https://arxiv.org/abs/1201.6427}{On the arithmetic of D-brane superpotentials. Lines and conics on the mirror quintic}. arXiv:1201.6427.
+\end{thebibliography}
+\endgroup
+\end{document}

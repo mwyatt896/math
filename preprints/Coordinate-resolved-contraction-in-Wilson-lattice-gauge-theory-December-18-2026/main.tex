@@ -1,0 +1,370 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,microtype}
+\geometry{left=1.08in,right=1.08in,top=1.03in,bottom=1.05in,headheight=15pt,headsep=19pt,footskip=31pt}
+\definecolor{ink}{HTML}{14283B}\definecolor{accent}{HTML}{844426}\definecolor{mute}{HTML}{475967}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfauthor={Matthew Wyatt},pdftitle={Coordinate-resolved contraction}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}\bfseries MATHEMATICAL PHYSICS}
+\fancyhead[R]{\sffamily\footnotesize\color{mute}Coordinate-resolved contraction}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}Matthew Wyatt\quad /\quad Research draft\quad /\quad 18 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\setlength\parindent{1.15em}\setlength\parskip{3pt}
+\setlength\emergencystretch{2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\linespread{1.09}\raggedbottom
+\newtheoremstyle{paper}{9pt}{7pt}{\normalfont}{}{\bfseries\color{accent}}{.}{6pt}{}
+\theoremstyle{paper}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\subt}[1]{\subsection*{#1}}
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\status}[1]{\par\smallskip\noindent\emph{#1}\par}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\C}{\mathbf C}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{Id}}\newcommand{\arsinh}{\operatorname{arsinh}}\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\TV}{\mathrm{TV}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\FF}{\mathbf F}\newcommand{\Sha}{\operatorname{Sha}}\newcommand{\Sel}{\operatorname{Sel}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}\color{ink}
+\noindent{\color{accent}\sffamily\footnotesize\bfseries RESEARCH ARTICLE\quad /\quad DRAFT FOR REVIEW}\par\vspace{8pt}
+{\raggedright\noindent\LARGE\bfseries Coordinate-resolved contraction in Wilson lattice gauge theory\par}
+\vspace{6pt}\noindent{\large Matthew Wyatt}\par
+\vspace{9pt}\noindent{\color{accent}\rule{.12\linewidth}{1.5pt}}\par
+\begingroup\small\noindent\textbf{Abstract.} We give a bridge criterion for the spectral gap of whole-slice resampling. Scalar worst-direction estimates can fail at every depth for fourteen copies of a chain that passes at depth one. A martingale decomposition of each slice gives a criterion that retains the exact one-factor margin under products. For interacting $SU(2)$ Wilson links we use a separate column comparison, with an explicit character bound, to give volume-uniform transfer estimates at fixed spatial spacing.\par\endgroup
+\medskip
+
+\section{Two tests for the same resampling dynamics}
+Suppose a pair of interior time slices is conditioned on the two exterior slices. The most strongly correlated readings may live on different spatial coordinates for different exterior data. A worst-case scalar taken before averaging may then lose a spectral estimate that is present in each independent coordinate. We quantify this loss and retain the coordinate until after averaging.
+
+\begin{thm}[Product stability]\label{product}
+For a product of positive reversible transitions, the largest certified margin of the ordered, symmetric diagonal test in Section~2 equals the smallest one-factor scalar margin at the same depth. For a two-state example the one-factor margin at depth one is at least $0.08$, whereas the scalar margin of fourteen independent factors is below $-0.002$ at every depth.
+\end{thm}
+\begin{thm}[Time-refined Wilson transfer]\label{wilson}
+On a finite cubic spatial torus with periods at least four, use fundamental $SU(2)$ Wilson couplings $\beta_t=\sigma/a,\ \beta_s=ga$, with $\sigma>0$, $g\ge0$ and $\ell=\pi^2\sigma/2$. If $g\ell\le1/12$, the physical energy gap is at least $1/(2\ell)$ for all sufficiently small time steps $a$, uniformly in the torus. The other rates in Table~\ref{rates} hold under the indicated smaller coupling budgets.
+\end{thm}
+The two results concern distinct estimates. The first tracks conditional variances inside a slice. The second propagates a change in a spatial link through a whole time column. Independence of interacting Wilson links is never assumed. Strong-coupling functional inequalities and anisotropic estimates are studied in \cite{shen,anis}. Our comparison uses segment-dependent time scales with fixed spatial spacing. No continuum mass gap in four dimensions follows.
+
+\subsection*{Bridge notation}
+Take a reversible transition $P$ with positive continuous density relative to a full-support probability on a compact metric space. We use its symmetric density against its stationary probability, and assume nonnegative spectrum when converting estimates to energy. For a time stride $na$, the dimensionless centered norm is $\|P\|_{\mathbf1^\perp}$, and energy means $-(na)^{-1}\log\|P\|_{\mathbf1^\perp}$. On a ring use the probability density proportional to the product of the transition densities around the cycle. On a bridge use the conditional path law with the specified endpoints. Throughout, $h_i$ subtracts the conditional expectation given all sites except $i$.
+Let $H=\sum_{i=1}^M h_i$ on a ring of length $M>2r+4$ at depth $r$. For a positive transfer kernel the factors in a Perron normalization telescope out of a fixed-end bridge. Given endpoints $x,z$, let $U,V$ be the two interior points in $x,U,V,z$, with consecutive states separated by one stride. Set
+\[
+ \rho(x,z)=\sup_{f,g}|\mathrm{Corr}(f(U),g(V))|,\qquad
+ \gamma(x,z)=2(1-\rho(x,z)),
+\]
+over nonconstant square-integrable readings in this conditional law. With a separate bridge $y,Z_1,\ldots,Z_r,v$, let $h_j=I-\E_j$ where $\E_j$ averages site $j$ given all other sites. Define
+\[
+\begin{aligned}
+ \lambda_r(x;y)&=\inf_{v,\ \|u\|_2=1}
+     \left\{\E[\gamma(x,Z_1)u^2]+2\sum_{j=1}^r\|h_j u\|_2^2\right\},\\
+ \Delta_r&=\tfrac12\inf_{x,y}(\lambda_r(x;y)+\lambda_r(y;x))-1 .
+\end{aligned}                                                        \tag{N2}
+\]
+The norm and expectation refer to that bridge. At depth zero use $\lambda_0(x;y)=\inf_z\gamma(x,z)$. Conditioning on the last site and dropping its cost proves monotonicity in $r$.
+
+\section{Keeping the coordinate through the average}
+A small $\gamma(x,z)$ in a large product says that some reading predicts too well for these particular ends. When the ends change, the reading can change as well. We keep one label through both the two-site calculation and the neighboring bridge. The resampling dynamics remain those of the full slice.
+
+\sub{Split a projection}
+Write a slice $U$ in a fixed order of coordinates $U_1,\ldots,U_d$. More generally take an increasing sequence of information sets ending in the full slice. For site $i$ define the conditional increments
+\[
+ Q_{i,a}F=\E[F\mid X_{-i},U_{\le a}]
+                -\E[F\mid X_{-i},U_{<a}],\qquad U=X_i .
+\]
+They are mutually orthogonal projections with sum $h_i$. On a raw ring one may reveal spatial links. In an orbit ring one needs measurable functions of the orbit.
+
+For fixed exterior endpoints $x,z$ of the pair $U=X_i,V=X_{i+1}$, choose symmetric scores $0\le m_a(x,z)\le1$. The hypothesis, for every real square-integrable function $F$ of the two interior sites, is
+\[
+ 2\langle h_i F,h_{i+1}F\rangle
+ \ \ge-\sum_a m_a(x,z)
+     \big(\|Q_{i,a}F\|^2+\|Q_{i+1,a}F\|^2\big).                  \tag{L1}
+\]
+Here $X_{-i}$ fixes $V$ and the endpoints, and likewise for $i+1$. All terms can be formed directly on the two-site bridge. In finite dimension this is a positive semidefinite matrix constraint linear in the scores.
+
+The choice $m_a=\rho$ for all labels is always valid. Indeed on the centered pair space the norm of the sum of the projections onto the individual sites is $1+\rho$, by taking the squared norm of $(f,g)\mapsto f(U)+g(V)$ from the orthogonal direct sum. Thus $h_i+h_{i+1}$ has lower bound $1-\rho$ there. Squaring and expanding proves (L1).
+
+\subsection*{A sufficient inequality for every label}
+For label $a$ use (N2) with $\gamma_a(x,z)=2(1-m_a(x,z))$ on the same side bridge over full slices. Call the answers $\lambda_{r,a}$ and $\Delta_{r,a}$. If (L1) holds then
+\[
+        \boxed{\quad H^2\ \ge\ \left(\min_a\Delta_{r,a}\right)H .\quad} \tag{L2}
+\]
+A label is retained while the outer endpoints are integrated. The minimum over labels comes afterwards.
+
+\sub{Proof}
+Put $g_{i,a}=Q_{i,a}F$. For cyclic distance at least two the conditional law of sites $i,j$ given the rest factors. Thus $h_j$ commutes with every $Q_{i,a}$, by separate integration including the conditional projections onto prefixes. The ordered distant terms in $\|HF\|^2$ are exactly $\sum_a\|h_jg_{i,a}\|^2$ for each ordered $i,j$. Apply (L1) to the adjacent pairs, fixing the rest. The diagonal and adjacent contribution is bounded below by the sum over $i,a$ of
+\[
+ \E\left[
+ \left(\frac{\gamma_a(X_{i-1},X_{i+2})
+             +\gamma_a(X_{i-2},X_{i+1})}2-1\right) g_{i,a}^2
+ \right].
+\]
+Take $M>2r+4$. For each label use the distant terms $j=i+2,\ldots,i+r+1$ and the reflected terms on the other side. Conditional on the complement of the right interval its potential and these terms give at least
+$\E[\lambda_{r,a}(X_{i-1};X_{i+1})g_{i,a}^2]/2$ after integration. The other side gives the reversed arguments. No ordered pair is used twice. Summing and using $\sum_{i,a}\|g_{i,a}\|^2=\langle F,HF\rangle$ proves (L2).
+
+\status{Only the conditional factorizations at nonadjacent times were used. Coordinates within a slice may interact. The cost of their interaction is in (L1) and in the labeled bridge tests.}
+
+\subsection*{The product theorem}
+Let the transition be a product of $d$ possibly different positive reversible kernels. Each coordinate is one factor. For the ordered filtration above we claim that the pointwise smallest possible symmetric scores in (L1) are
+\[
+                         m_a(x,z)=\rho_a(x_a,z_a),               \tag{L3}
+\]
+where $\rho_a$ is the two-site bridge maximal correlation in factor $a$.
+
+\sub{Sufficiency}
+At fixed endpoints the pairs $(U_a,V_a)$ are independent across $a$. Decompose the pair Hilbert space orthogonally by the set $S$ of coordinates centered in the pair, with constants on its complement. All projections in (L1) preserve these subspaces. For example a prefix conditional expectation is a tensor product of identities on the revealed pairs and projections onto functions of $V_a$ on the others. Those projections preserve constants and centered functions. The increment for label $a$ vanishes unless $a\in S$.
+
+On the space for nonempty $S$, the projections onto the $U$ and $V$ functions have angle cosine at most $\prod_{a\in S}\rho_a$. Indeed the two ranges are tensor products of centered one-variable spaces in $S$, and the cross conditional expectation is the tensor product of their conditional expectations. Hence the argument above works on this subspace with score $\prod_{a\in S}\rho_a$. For every active label it is bounded above by $\rho_a$. Orthogonality proves (L1) with (L3), including the constant space where both sides vanish.
+
+\sub{Necessity in this class}
+Restrict (L1) to functions of a single pair $a$. Only its own increment is active. If $D=h_i+h_{i+1}$ on that pair, (L1) becomes $D^2\ge(1-m_a)D$. On the centered space the spectral bottom of $D$ is $1-\rho_a$ by the same synthesis norm formula. For the strictly positive continuous kernels on compact spaces considered here the correlation is strictly below one. Spectral calculus gives $m_a\ge\rho_a$. A trivial one-point factor can simply be removed.
+
+\subsection*{No loss with the number of copies}
+For each label in (L3), the side bridge in (N2) has a potential depending only on its own factor. Let $\E_j^{(b)}$ integrate the site at time $j$ in factor $b$ given its other times. The projections on different factors commute and
+\[
+     h_j=I-\bigotimes_b\E_j^{(b)}
+         \ \ge\ I-\E_j^{(a)}\otimes I_{\rm others}.
+\]
+This proves the factor lower bound on the bridge bottom by integrating the other factors as spectators. Functions of the selected factor alone attain its infimum in the limit. The far endpoint is free in that factor. The same equality therefore holds after taking the far-end infimum and combining left and right. With the minimal scores,
+\[
+ \boxed{\displaystyle
+         \min_a\Delta_{r,a}=\min_a\Delta_r(P_a) .}                \tag{L4}
+\]
+In particular, for any number of copies of the example in Section 3 the labeled margin at depth one is at least $.08$. The scalar margin for fourteen copies is below $-.002$ at every depth. Both conclusions concern the same whole-slice ring.
+
+
+\subsection*{Returning to transfer energy}
+The scalar case assigns a single label to the entire slice. The kernel of $H=\sum_i h_i$ consists of constants by strict positivity and equivalence to product measure. Thus (L2) with margin at least $b\in(0,1)$ implies $\langle F,HF\rangle\ge b\Var(F)$ and
+\[
+   -\frac{1}{na}\log\|P\|_{\mathbf1^\perp}\ \ge\
+     \frac{1}{na}\operatorname{arcosh}\frac1{1-b}. \tag{K1}
+\]
+For completeness, let $f$ be a real centered unit eigenfunction of $P$ with eigenvalue $s>0$. On a fixed torus $f$ is bounded and continuous by smoothing. Use $F=\sum_{i=1}^M f(X_i)$ on the ring with density proportional to the cyclic product of the stride kernels. Then
+\[
+ \frac{\langle F,HF\rangle}{M}\to
+    d(f)=\E\Var(f(X_1)\mid X_0,X_2),\quad
+ \frac{\Var(F)}M\to\frac{1+s}{1-s} .
+\]
+Indeed the residual at $i$ uses just a stationary triple in the limit. For the variance write $P=\Pi+R$, where $\Pi$ averages against $\pi$. Each nonzero cyclic lag $j$ has numerator $\tr(fP^jfP^{M-j})$, with multiplication by $f$. The mixed terms are $s^j+s^{M-j}$, and the term with two $R$ powers has absolute value at most $\|f\|_\infty^2\|R\|_{\rm HS}^2\|R\|^{M-2}$. The continuous positive kernel gives $\|R\|<1$ at fixed volume. The normalization $\tr(P^M)$ tends to one and the mean decays exponentially by the same estimate. Lag zero tends to one. These trace estimates also give convergence of the fixed triple.
+
+If $\langle F,HF\rangle\ge b\Var(F)$, the trial midpoint prediction $s(f(X_0)+f(X_2))/(1+s^2)$ gives
+\[
+ b\le \frac{1-s}{1+s}d(f)
+   \le\frac{(1-s)^2}{1+s^2}=1-\operatorname{sech}(-\log s).
+\]
+This proves (K1). In particular the ring can be taken upstairs on raw configurations, using invariant $f$. The orbit projection of a raw ring need not itself be the periodic physical ring.
+
+\section{A scalar obstruction uniform over depth}
+Write $\gamma(x,z)=2(1-\rho(x,z))$ using the maximal correlation of the two interior slices of a three-stride bridge. In (N2) the first interior point $Z_1$ of a separate $r$-site bridge from $y$ to $v$ pays the potential $\gamma(x,Z_1)$. For $r\ge1$ and any nonzero bounded real $u$ in $L^2(\nu)$, where $\nu=P(y,\cdot)$, we have
+\[
+ \lambda_r(x;y)\le
+ \frac{\int\gamma(x,z)u(z)^2\,\nu(\dd z)+2\Var_\nu u}
+      {\int u(z)^2\,\nu(\dd z)}.                                  \tag{P1}
+\]
+Indeed the defining lower bound holds on every bridge. Test it on $u(Z_1)$ and integrate the unnormalized quadratic inequality over $v$ with law $P^{r+1}(y,\cdot)$. This restores the forward trajectory from $y$. Only the first projection can cost anything. Its averaged conditional variance is bounded by the total variance of $u(Z_1)$. For $r=0$ the minimum of $\gamma(x,\cdot)$ already gives (P1).
+
+\sub{Two useful trials}
+Take $y=x$ so that $\Delta_r\le\lambda_r(x;x)-1$. The constant trial gives
+\[
+ \Delta_r\le\int\gamma(x,z)P(x,\dd z)-1.                          \tag{P2}
+\]
+For $0<\tau<2$ take $u=(\gamma(x,\cdot)+2-\tau)^{-1}$. Subtracting $\tau$ times the denominator in (P1) leaves $\nu u-2(\nu u)^2$. Consequently
+\[
+ \int\frac{P(x,\dd z)}{\gamma(x,z)+2-\tau}>\frac12
+ \quad\Longrightarrow\quad \Delta_r<\tau-1\quad\text{for all }r.     \tag{P3}
+\]
+These upper bounds also constrain any limit obtained by increasing the depth.
+
+\subsection*{A minimum across independent channels}
+Assume $P$ has a strictly positive continuous density on a compact state space with a full-support reference probability. Suppose $\gamma$ is continuous. Take $d$ independent copies, resampling each entire time slice at once. Write $\gamma^{[d]},\Delta_r^{[d]}$ for the resulting quantities. Then
+\[
+ \gamma^{[d]}(\mathbf x,\mathbf z)=\min_{j\le d}\gamma(x_j,z_j).
+\]
+Indeed the bridge laws factor. The conditional expectation from one interior slice to the other is a tensor product. Split each single-coordinate space into constants and centered functions. On the component centered in exactly a nonempty set $J$ of coordinates the norm is the product of the corresponding maximal correlations. The maximum occurs on a singleton. This proves the identity, including the case of a zero maximum.
+
+Set $g_*=\min_{x,z}\gamma(x,z)$ and choose a minimizing pair $(x_*,z_*)$. For $\eta>0$ let $a_\eta=P(x_*,\{z:\gamma(x_*,z)\le g_*+\eta\})>0$. Use $\mathbf x=(x_*,\ldots,x_*)$ in (P2). The chance that every coordinate misses the displayed set is $(1-a_\eta)^d$. Since $\gamma\le2$ and the projection costs are nonnegative,
+\[
+ g_*-1\le\Delta_r^{[d]}
+ \le g_*-1+\eta+2(1-a_\eta)^d.                                  \tag{P4}
+\]
+Thus the gain over the worst fixed boundary tends to zero uniformly over all depths, even when depth depends on $d$. The centered norm of the physical transition for these copies stays equal to that of one copy by the same tensor decomposition.
+
+\status{The operation that loses information is taking a worst correlation direction after seeing both endpoints. Different spatial channels can realize that maximum for different pairs. A single scalar potential forgets the identity of the channel.}
+
+\subsection*{Fourteen copies reverse the conclusion}
+Consider a two-state coordinate refreshed at rate one from $\pi(1)=p$, $0<p<1/2$. Its transition at time $t>0$ is $P=sI+(1-s)\mathbf1\pi^\top$, $s=e^{-t}$. In every product dimension the generator has gap one. Write $p_i=\pi(i)$ and
+\[
+ R_i=\frac{s\,[s+(1-s)p_i]}{(1+s)[s^2+(1-s^2)p_i]} .
+\]
+Then $\rho(i,j)=\sqrt{R_iR_j}$. In fact the two-state table of the interior pair, up to a scalar, is $Q_{ab}=P_{ia}P_{ab}P_{bj}$. Its maximal correlation is $|\det Q|/\sqrt{Q_{0+}Q_{1+}Q_{+0}Q_{+1}}$. Insert $\det P=s$, $Q_{a+}=P_{ia}(P^2)_{aj}$ and $Q_{+b}=(P^2)_{ib}P_{bj}$ to obtain the formula. The displayed fraction decreases with $p_i$, so $\gamma(1,1)$ is the minimum.
+
+\sub{A rational comparison}
+
+Use $p=1/50$ and $s=3/20$. For clarity the following check gives both sides of the separation without any limiting approximation. From the formula above,
+\[
+ \begin{pmatrix}1.738&1.479\\1.479&.963\end{pmatrix}
+ < \gamma <
+ \begin{pmatrix}1.739&1.480\\1.480&.965\end{pmatrix}
+\]
+entry by entry. Let $l$ be the lower matrix. For every $x,y,v\in\{0,1\}$ direct rational substitution gives
+\[
+ 2\sum_z\frac{P_{yz}P_{zv}}{l_{xz}+2-1.08}< (P^2)_{yv}.
+\]
+The eight inequalities are checked in \texttt{product.py}. In the one-site bridge with law $\nu(z)=P_{yz}P_{zv}/(P^2)_{yv}$, weighted Cauchy--Schwarz now gives
+$2(\nu u)^2\le\nu[(\gamma(x,\cdot)+2-1.08)u^2]$.
+Thus $\lambda_1(x;y)\ge1.08$ and $\Delta_1\ge .08$.
+From the all-ones start, the minimum equals $\gamma(1,1)$ except when every arriving bit is zero. That exception has probability $q_d=(833/1000)^d$. For $d\ge14$,
+\[
+ \frac{1-q_d}{1.967}+\frac{q_d}{2.482}
+ \ge \frac{1-q_{14}}{1.967}+\frac{q_{14}}{2.482}>.5002 .
+\]
+By (P3) with $\tau=.998$, every depth gives $\Delta_r^{[d]}<-.002$. Applying the one-copy bound before taking the product still certifies the physical gap, since the largest centered eigenvalue is unchanged. This argument uses exact independence.
+
+
+This proves Theorem~\ref{product}. The example tests a sufficient inequality. Failure of that inequality need not reflect any change in the underlying spectrum.
+
+\section{An interacting application at fixed spatial spacing}
+Fix a finite cubic spatial torus with periods at least four. Let $G$ be compact and connected with simple Lie algebra, $\rho$ a faithful unitary representation of dimension $d_\rho$ and $V(u)=1-\Re\tr\rho(u)/d_\rho$. Use product Haar probability on links and $S_s(x)=\sum_p V(U_p(x))$ over spatial plaquettes. On Lie algebra matrices use $-\tr(AB)/d_\rho$ and denote the resulting group diameter by $D_G$.
+
+Here $U_p(x)$ denotes the ordered product around the plaquette, inverting a link whenever the path traverses it backwards. We count each unoriented face once. The raw temporal-gauge transfer with one time step $a$ has kernel
+\[
+ \widetilde T(x,y)=e^{-\beta_s(S_s(x)+S_s(y))/2}
+    \prod_e w(x_e^{-1}y_e),\qquad
+ w(u)=\frac{e^{-\beta_t V(u)}}{\int e^{-\beta_t V(v)}\,\dd v}.
+\]
+It has nonnegative spectrum by the character expansion and a unique positive normalized top vector $\psi$ by strict kernel positivity. This vector is invariant by commutation with the vertex gauge action. Restricting to invariant functions gives the physical transfer on spatial gauge orbits. Orbit kernels use the pushforward of Haar and include the average over relative gauges.
+
+Normalize a transfer by its top eigenpair $(\Lambda,\psi)$ to get $Kf=T(\psi f)/(\Lambda\psi)$ with invariant measure $\pi=\psi^2\,\dd x$. Write $P=K^n$ for stride $n$. The physical energy gap is $-\log\|P\|_{\mathbf1^\perp}/(na)$ in the invariant sector. A lower bound for the raw gap suffices by restriction. The transfer energy and the spectral gap for resampling time slices are different quantities.
+
+\sub{Units in the time limit}
+Take $\beta_t=\sigma/a$, $\beta_s=ga$, $\sigma>0$, $g\ge0$, $\ell=\sigma D_G^2/2$ and $\delta=a/\ell$. The symbol $m$ bounds $g\ell$. These scales keep the spatial spacing equal to one. In the time estimates $s=h\delta$ is a weight parameter. The symbol $\rho$ with endpoint arguments denotes maximal correlation.
+
+
+For fundamental $SU(2)$ the metric is the unit round metric on $S^3$, hence $D_G=\pi$. Here are the rates we will prove. In each row $m$ bounds $g\ell$, $h$ is a dimensionless rate, and $Q$ bounds the weighted comparison sum defined below. The stride $n=\lceil T/\delta\rceil$ gives raw two-site bridge correlation below $.1$.
+\begin{table}[ht]\centering
+\begin{tabular}{@{}ccccc@{}}\toprule
+$m$ & $h$ & $Q$ & $T$ & energy lower bound\\\midrule
+$1/12$ & $1/2$ & $.99$ &16& $1/(2\ell)$\\
+$1/16$ & $3/2$ & $.88$ &5& $3/(2\ell)$\\
+$1/24$ & $12/5$ & $.80$ &4& $12/(5\ell)$\\
+$1/64$ & $1$ & $.16$ &6& $1/\ell$\\\bottomrule
+\end{tabular}
+\caption{Uniform estimates for sufficiently fine time steps. The last row trades rate for a smaller comparison sum.}\label{rates}
+\end{table}
+\subsection*{An estimate uniform over all characters}
+Write $\beta=\sigma/a$ and $w(u)\propto e^{\beta\cos\theta}$, with $\cos\theta=\Re\tr(u)/2$. In the irreducible representation with dimension $k+1$, $k\ge0$, the multiplier of convolution by $w$ is
+\[
+             \frac{I_{k+1}(\beta)}{I_1(\beta)} .
+\]
+Indeed Haar class measure is $(2/\pi)\sin^2\theta\,\dd\theta$. Insert the character $\sin((k+1)\theta)/\sin\theta$ divided by $k+1$. Before normalization the integral is $(I_k-I_{k+2})/(k+1)=2I_{k+1}/\beta$, by the cosine integral \cite{dlmf} and recurrence for the modified Bessel functions.
+
+For $j\ge1$ set $r_j=I_{j+1}/I_j$. The integral of $e^{\beta u}(1-u^2)^{j-1/2}$ on $[-1,1]$ is proportional to $\beta^{-j}I_j$. Taking the logarithmic derivative identifies $r_j$ with the mean of $u$. Thus its derivative is a positive variance. Differentiating the ratio by the Bessel recurrence now gives
+\[
+       0<r'_j=1-r_j^2-\frac{2j+1}{\beta}r_j,\qquad
+       r_j<\exp\big(-\arsinh(3/(2\beta))\big).
+\]
+The multipliers are positive and bounded above by the $k$th power of this last bound. Since $\arsinh(3/(2\beta))/\delta\to3\pi^2/4>7.4$, the $b$-step multipliers are at most $z^k$ for $z=e^{-7.4t}$, $t=b\delta$, simultaneously for all $b\ge1$ when $a$ is small.
+
+\sub{Absolute convergence}
+Each character has magnitude at most its dimension. Fourier inversion, justified by the geometric bound, yields
+\[
+ \|w^{*b}-1\|_\infty\le R(t):=\sum_{k\ge1}(k+1)^2z^k
+                           =\frac{1+z}{(1-z)^3}-1.                \tag{S2}
+\]
+
+\subsection*{Restore the magnetic interaction}
+When $R(t)<1$, the oscillation of the free log kernel is at most $\log((1+R)/(1-R))$. Any prescribed neighboring paths on a segment introduce a log weight of oscillation at most $8(b-1)\beta_s$. This bounds the log oscillation of the additional integrated factor because every normalized free bridge averages between the same extrema. Terms depending only on arrival, including future weights, cancel from a row ratio up to a constant. Thus the comparison works with
+\[
+ p(t)=
+ \begin{cases}
+  1,& R(t)\ge1\ \text{or }t=0,\\
+  \tanh(\artanh R(t)+4mt),&R(t)<1 .
+ \end{cases}                                                       \tag{S3}
+\]
+This function is continuous. The trivial bound one can always be used at short times.
+
+
+If a likelihood ratio has log oscillation at most $D$, total variation is at most $\tanh(D/4)$. Indeed for ratio range $[l,u]$ containing 1, convexity bounds the distance by $(u-1)(1-l)/(u-l)$, maximized for fixed $u/l$ at $ul=1$. A row comparison doubles the log oscillation, giving (S3). A single link belongs to four spatial plaquettes and the potential ranges over $[0,2]$, which explains the factor eight.
+
+\subsection*{One coupling for all time marginals}
+Consider two finite paths with different initial laws but identical, possibly time-dependent, transitions thereafter. Write $\mu_i,\nu_i$ for their laws at time $i$. One can couple the full paths so that
+\[
+             \Pr(X_i\ne Y_i)=\|\mu_i-\nu_i\|_{\mathrm{TV}}
+                     \qquad\text{for every }i .                   \tag{W2}
+\]
+Here total variation is the supremum over events. The construction is a finite-time form of maximal coupling, following the idea of
+\href{https://doi.org/10.1007/BF00539434}{D. Griffeath (1975)} \cite{gr}.
+The joint process need not itself be Markov.
+
+Start with both path laws as unpaired measures. At time $i$ take the common part of their remaining time-$i$ marginals, the minimum of the densities against their sum. With this mass choose a common state at time $i$, sample the two earlier histories from the residual conditional laws at that state, and use one common future. Subtract the paired submeasures and continue. At the last time couple any leftovers arbitrarily.
+
+\sub{Why no future cost is incurred}
+The selection at step $i$ removes a fraction of each remaining path law depending only on its current state. The unpaired paths retain their prescribed transitions from that state into the future. This proves inductively that the construction uses correct marginals. Previously paired paths already coincide at time $i$, so the total matched mass through step $i$ is exactly the mass of $\mu_i\wedge\nu_i$. Residual time-$i$ marginals are mutually singular, hence no later pairing changes that agreement probability.
+
+All disintegrations here can be made measurably. The link spaces are compact metrizable, and the conditional path densities in use are finite products of positive kernels. Subtractions amount to measurable weighting with arbitrary choices on zero-mass fibers.
+
+Condition on all other link columns. The remaining column is a time-inhomogeneous Markov path, also after fixing a final endpoint. A $b$-step transition between interior times has row contraction at most $p(b\delta)$ by (S3), since a future weight is a common arrival tilt.
+Define $A_0=1$, $A_{-j}=A_j$, and for $j\ge1$ put
+\[
+ A_j=\min_{\substack{b_1+\cdots+b_l=j\\ b_i\ge1}}
+                   \prod_{i=1}^l p(b_i\delta).
+\]
+For unequal initial links and equal final links the discrepancy of the time-$j$ marginals is at most $A_j$ by composing transitions. Equation (W2) achieves all these bounds with the same coupling, even though different displacements may use incompatible partitions.
+
+\sub{Perturb an interior site}
+Changing one magnetic face weight at time $u$ costs at most $\tanh\beta_s$ in total variation there. Couple the two site laws maximally. Upon agreement draw identical paths. Upon disagreement, given the pair of states, apply (W2) independently in each direction from the selected pair. In each marginal the two halves have the required product law conditional on its own state. Thus the cost at time $i$ is at most $\tanh(\beta_s)A_{i-u}$. A changed end is treated by propagation in just one direction.
+
+\subsection*{Spatial comparison}
+Put $u=12m\delta$, $s=h\delta$ and $q=u\sum_{j\in\mathbb Z}A_j e^{sj}$. Suppose $q<1$. In a raw bridge of length $N$ with two different starts and the same final end, let $D_i$ be expected Hamming distance between the two spatial slices at time $i$. For any desired interior $k$ there is a coupling with
+\[
+ D_k\le [(I-M)^{-1}v]_k,\quad
+ M_{ij}=uA_{i-j},\qquad v_i=A_iD_0,\quad 1\le i,j<N .
+\]
+Indeed minimize the sum of expected distances with weights $(I-M^\top)^{-1}e_k$. Replacing each column by a coupled conditional draw cannot decrease that sum. Apply the column coupling, telescoping over changes, and sum over columns. Each altered link affects twelve other incidences and $12\tanh(\beta_s)\le u$. The row sum of $M$ is at most $q$ by symmetry.
+
+
+To justify the minimization, the coupling space is weakly compact and the weighted Hamming cost lower semicontinuous. Conditional on the other columns, change one initial value and then one neighboring plaquette weight at a time, gluing successive couplings. For each updated column optimality bounds the old weighted cost by the proposed cost, since the other columns are unchanged. Summation gives $w^\top D\le w^\top(v+MD)$ with $w=(I-M^\top)^{-1}e_k$. Positivity of the Neumann series proves the bound. The incidence count is four faces times three other links on each. This is a time-weighted block comparison of the kind studied in \cite{comp}.
+
+\section{Summing the time response}
+Form $A_j$ by minimizing the product of these bounds over integer segment partitions as before. Put $s=h\delta$ and $q_h=12m\delta\sum_{j\in\mathbb Z} A_j e^{sj}$. The weighted sum obeys the bound below.
+\[
+\begin{aligned}
+ B(t)&=\min_{1\le k\le6}p(t/k)^k,\qquad \xi=B(2),\\
+ \limsup_{\delta\downarrow0}q_h
+ &\le12m\int_0^2 B(t)
+ \left(\frac{e^{ht}}{1-\xi e^{2h}}+
+       \frac{e^{-ht}}{1-\xi e^{-2h}}\right)\dd t < Q .
+\end{aligned}                                                       \tag{S4}
+\]
+Here $q_h=q$ in the preceding notation. The arithmetic below includes $\xi e^{2h}<1$. To pass to the integral take $b=\lfloor2/\delta\rfloor$ and split each $j$ into whole blocks of $b$ and one remainder. On each use $k$ almost equal subintervals, omitting empty parts. Continuity gives a uniform upper error tending to zero on the first block. The geometric sums for further blocks converge uniformly for sufficiently small $\delta$.
+
+\subsection*{An explicit bound after time refinement}
+For (S4) divide $[0,2]$ into $1{,}024$ equal cells. In each choose one legal $k$. Bound $R(t/k)$ at the left endpoint and $4mt/k$ at the right. For the argument of $\tanh$ in (S3) use the rational expression $(A-1)/(A+1)$ for its hyperbolic tangent, with $A=e^{8mt/k}(1+R)/(1-R)$. Bound the two exponential numerators at opposite ends and use an upper bound for $\xi$. Taylor bounds through order 90 with directed rounding with the tail bounded by the last term since subsequent ratios are below one half give upper sums below $.987670,.873434,.794212,.151038$ in row order. The script checks the stated budgets with rational inequalities. Floating point chooses only among allowed partitions.
+
+\sub{Recheck the prefactor}
+Here $A_b e^{sb}<1$ for the whole block $b=\lfloor2/\delta\rfloor$ and small $\delta$. Consequently $A_j\le e^{2h}e^{-sj}$ for every $j\ge0$ by bounding the last remainder by one. The influence matrix applied to $e^{-si}$ is bounded above by $q_h e^{-si}$. Its positive inverse series gives a response at time $j$ per changed initial link of at most
+\[
+                     L_j=\frac{e^{2h-sj}}{1-Q}.                   \tag{S5}
+\]
+At $j=\lceil T/\delta\rceil$ this is below $.1$ in every row.  Taking roots over arbitrarily long times yields energy at least $h/\ell$.
+
+The exact cell bounds are implemented in \texttt{su.py}. For the two-site correlation, conditioning on either interior slice leaves a midpoint bridge. Comparing two values of that slice gives contraction by $L_n$ in the Hamming Lipschitz seminorm in either direction. The conditional expectations are adjoints between the two marginal spaces. Their composition is a positive self-adjoint operator contracting this seminorm by $L_n^2$. Its centered norm is at most $L_n^2$ by iterating on bounded centered functions, bounding the $L^2$ norm by oscillation, and taking roots in the spectral representation. The Hamming diameter is finite at fixed volume and bounded functions are dense. The square root gives the desired correlation estimate.
+
+For the sharper energy estimate let the common far end tend to infinity at fixed torus. Strict positivity gives convergence to the normalized transition by the Perron projection, uniformly after one smoothing step. Thus $K^j$ has the same Hamming Lipschitz contraction $L_j$. Apply the inequality to each nonconstant eigenfunction, which is bounded by smoothing. Taking $j$th roots gives eigenvalue at most $e^{-h\delta}$. Restriction to invariant readings proves Theorem~\ref{wilson}.
+
+\subsection*{Scope}
+The energy estimate passes to any stationary limit in which the local bounded time correlations converge at each positive physical time, including the variances at time zero, and the limiting semigroup is self-adjoint on the closure of those readings. Indeed the covariance bound $\exp(-h t/\ell)\Var(f)$ passes to the limit for $ja\to t$, then extends by density. This implication does not construct such a limit. A gauge-orbit bridge generally averages relative gauges. Raw bridge bounds here yield the physical energy by restriction of the transfer operator, without any pointwise comparison of gauge-orbit bridges.
+
+
+\smallskip\noindent\textbf{Preparation and verification.}
+This draft was developed with OpenAI assistance in derivation, writing, and code review. The accompanying programs check specified finite statements. The proofs require mathematical review. No priority claim is made.
+\begingroup\small
+\begin{thebibliography}{9}
+
+\bibitem{gr} D. Griffeath. \href{https://doi.org/10.1007/BF00539434}{A maximal coupling for Markov chains}. Z. Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975), 95--106.
+\bibitem{comp} P. Rebeschini and R. van Handel. \href{https://arxiv.org/abs/1308.4117}{Comparison theorems for Gibbs measures}. J. Stat. Phys. 157 (2014), 234--281.
+\bibitem{shen} H. Shen, R. Zhu and X. Zhu. \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}. arXiv:2204.12737.
+\bibitem{anis} H. Shen. \href{https://arxiv.org/abs/2611.39042}{Anisotropic lattice Yang--Mills: mass gap at semi-strong couplings}. arXiv:2611.39042.
+\bibitem{dlmf} NIST. \href{https://dlmf.nist.gov/10.32}{Digital Library of Mathematical Functions}, Sections 10.29 and 10.32.
+\end{thebibliography}
+\endgroup
+\end{document}
