@@ -487,6 +487,20 @@ The enclosure allows both a double and a quadruple central zero.
 
 [Source, citation and checks](preprints/Four-zeros-near-the-center-December-18-2026/)
 
+## Family 033
+
+### [A computational threshold for deterministic inference in stochastic Boolean circuits](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf)
+
+*Computational complexity · 26 December 2026*
+
+For stochastic Boolean circuits with at most two inputs per gate, the 1/3 versus 2/3 decision is in PromiseP at activity caps through 3/5 and PromiseBPP-complete at every larger fixed cap.
+
+Each gate has an explicit dyadic table and a fresh private draw. Outputs may be reused. The result leaves unrestricted derandomization open.
+
+[Theorem 1](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=1) · [Endpoint proof](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=6) · [Signal restoration](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=7) · [Scope](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=12)
+
+[Source, citation and checks](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/)
+
 ## Companion notes
 
 ### [How much probability survives a disagreement?](notes/agent-disagreement.md)

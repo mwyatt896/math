@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-18",
+  "edition": "2026-12-26",
   "ranking": {
     "name": "ProofAtlas Top 500",
     "date": "2026-12-13",
@@ -802,6 +802,49 @@
         }
       ],
       "scope": "The enclosure allows both a double and a quadruple central zero."
+    },
+    {
+      "id": "033",
+      "title": "A computational threshold for deterministic inference in stochastic Boolean circuits",
+      "date": "2026-12-26",
+      "pdf": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf",
+      "directory": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/README.md",
+      "summary": "For stochastic Boolean circuits with at most two inputs per gate, the 1/3 versus 2/3 decision is in PromiseP at activity caps through 3/5 and PromiseBPP-complete at every larger fixed cap.",
+      "aliases": [
+        "stochastic Boolean circuits",
+        "activity threshold",
+        "derandomization",
+        "PromiseBPP",
+        "PromiseP",
+        "information percolation"
+      ],
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Endpoint proof",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "Signal restoration",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "Shrinking caps",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=9"
+        },
+        {
+          "label": "Correlated inputs",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=11"
+        },
+        {
+          "label": "Scope",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=12"
+        }
+      ],
+      "scope": "Each gate has an explicit dyadic table and a fresh private draw. Outputs may be reused. The result leaves unrestricted derandomization open."
     }
   ],
   "problems": [
@@ -1336,6 +1379,40 @@
         }
       ],
       "finding_and_significance": "The algorithm finds an assignment that beats the average score on parity equations by at least k whenever one exists. It removes randomness from both preprocessing and search."
+    },
+    {
+      "paper_id": "033",
+      "problem": "P versus BPP",
+      "rank": 19,
+      "relevance": "Restricted derandomization",
+      "contribution": "A finite-graph estimate closes the endpoint. Signal restoration gives the converse reduction. The unrestricted problem remains open.",
+      "references": [
+        {
+          "label": "Theorem 1",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=1"
+        },
+        {
+          "label": "Endpoint proof",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=6"
+        },
+        {
+          "label": "Signal restoration",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=7"
+        },
+        {
+          "label": "Shrinking caps",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=9"
+        },
+        {
+          "label": "Correlated inputs",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=11"
+        },
+        {
+          "label": "Scope",
+          "url": "preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=12"
+        }
+      ],
+      "finding_and_significance": "For stochastic Boolean circuits with at most two inputs per gate, the 1/3 versus 2/3 decision is in PromiseP at activity caps through 3/5 and PromiseBPP-complete at every larger fixed cap."
     },
     {
       "paper_id": "005",

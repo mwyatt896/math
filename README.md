@@ -49,7 +49,11 @@ That’s taken me into a few areas of mathematics.
 
 </details>
 
-**New preprints · December 18**
+**New preprint · December 26**
+
+[033 · Inference in stochastic Boolean circuits][doc033] · [Source, citation and checks](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/)
+
+**Preprints · December 18**
 
 [020 · Fourier magnitudes][doc020] · [021 · Pairwise audits][doc021] · [022 · Two adaptive reads][doc022]
 
@@ -59,9 +63,9 @@ That’s taken me into a few areas of mathematics.
 
 ## Open problems and related work
 
-**32 papers · 4 supplements · 13 ranked problems · 17 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
+**33 papers · 4 supplements · 13 ranked problems · 17 unranked questions** · [Searchable index](OPEN_PROBLEMS.json)
 
-Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 32 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
+Start with the problem you care about. Select a paper for the PDF or a result for its theorem or worked example. All 33 papers and four supplements appear below, sorted by ProofAtlas rank and then by paper number. A dash marks a question without a rank in this edition.
 
 Ranks come from the [December 13, 2026 edition][snapshot] of the [ProofAtlas Top 500][atlas]. The ranking measures the importance ProofAtlas assigns to each question. The seventeen unranked questions include conjectures and questions raised in the manuscripts. A letter after a paper number links to a supplement in that family.
 
@@ -78,6 +82,7 @@ These are independent, AI-assisted drafts awaiting review. The ranked problems r
 | **#6** | [Existence of one-way functions][q6] | [003A · Parity requests][doc003A] | **Motivation only** | A relay that knows the sum of two request masks can save one parity and recover the sum of the two outputs. Each request mask can still look uniform on its own. | [Theorem 3.1][doc003Ar1] groups repeated masks. [Corollary 4.1][doc003Ar2] bounds the effect of hints in a classical storage model. Neither establishes one-wayness. |
 | **#8** | [NP versus P/poly][q8] | [004 · Reading one coefficient][p4] | **Equivalence** | With unlimited preparation time, a small, fast index for fixed-weight XOR queries exists exactly if NP ⊆ P/poly. This separates the cost of using an index from the cost of building it. | [Section 4.2][s2] requires polynomial storage and query time for every target of a given size. See [Bruck and Naor][bruck] on preprocessing. |
 | **#19** | [P versus BPP][q19] | [001 · MaxLin2 above average][p1] | **Related technique** | The algorithm finds an assignment that beats the average score on parity equations by at least k whenever one exists. It removes randomness from both preprocessing and search. | [Search][s6] takes $4^{k+o(k)}$ times a polynomial in input size. [Preprocessing][s13] leaves $O(k^2)$ variables. See [Datta, De and Sanyal, §7][dds]. |
+| **#19** | [P versus BPP][q19] | [033 · Stochastic circuits][doc033] | **Restricted derandomization** | For stochastic Boolean circuits with at most two inputs per gate, the 1/3 versus 2/3 decision is in PromiseP at activity caps through 3/5 and PromiseBPP-complete at every larger fixed cap. | [Endpoint proof][doc033r1] gives a strict decision margin. [Signal restoration][doc033r2] proves completeness. [Scope][doc033r5] explains what remains open. |
 | **#52** | [Polynomial identity testing][q52] | [005 · Tensor readout][p5] | **Restricted case** | The test detects when differently arranged tensor trees cancel. If they don’t, it finds a nonzero coefficient without expanding a table that could be exponentially large. | [Theorem 1.1][s4] gives a deterministic polynomial-time test for a fixed number of explicit trees modulo $2^h$, adapting [Gurjar et al.][gurjar]. |
 | **#52** | [Polynomial identity testing][q52] | [005A · Local tree layouts][doc005A] | **Restricted case** | A deterministic test finds a discrepancy even when the number of different whole trees grows. It suffices to bound the number of local layouts within each shared cluster. | [Theorem 3.1][doc005Ar1] tests sums on a common hierarchy modulo a power of two. [Theorem 2.1][doc005Ar0] handles exact division on one tree. |
 | **#110** | [Log-rank conjecture][q110] | [006 · Information access][p6] | **Related model** | For quadratic Boolean functions, the paper calculates the fewest parity questions needed after storing some parity answers in advance. It pinpoints when extra storage saves a later query. | [Theorem 1.1(3)][price] gives the tradeoff. [Mande and Sanyal][mande] relate parity queries to communication on XOR inputs. [Section 8][s7] explains the limits. |
@@ -242,6 +247,8 @@ The [manuscript map](https://github.com/mwyatt896/math/blob/main/CONTENTS.md) an
 Run `python3 scripts/check.py` from the repository root for the standard-library checks. For the [computational information geometry papers][cig], follow each paper’s experiment instructions. For the additional NumPy simulation see [Paper 016](preprints/Read-costs-at-capacity-for-square-erasures-December-15-2026/README.md). Each December 15 paper includes a Python test driver. Run it with Python 3.10 or later and assertions enabled.
 
 For papers 028–032, each directory explains how to run the full calculations with `python3 code/check.py --full`. Papers 028, 030, 031 and 032 include dependency lists for these calculations.
+
+For [paper 033](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/), run `python3 code/check.py` from its directory. Add `--full` to include the Z3 arithmetic checks.
 
 The Python programs check examples and finite cases. The [Lean catalogue](https://github.com/mwyatt896/math/blob/main/lean/README.md) and [December 15 proof notes](lean/December-15-2026/README.md) describe which lemmas have been formalized.
 
@@ -426,3 +433,10 @@ Corrections and pointers to prior work are welcome through [issues](https://gith
 [doc032r2]: preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=5
 [question032]: preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf#page=5
 [doc032]: preprints/Four-zeros-near-the-center-December-18-2026/paper.pdf
+[doc033r0]: preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=1
+[doc033r1]: preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=6
+[doc033r2]: preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=7
+[doc033r3]: preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=9
+[doc033r4]: preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=11
+[doc033r5]: preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf#page=12
+[doc033]: preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf

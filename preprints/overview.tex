@@ -7,7 +7,7 @@
 \definecolor{accent}{HTML}{086258}
 \definecolor{grey}{HTML}{52656C}
 \hypersetup{colorlinks=true,allcolors=accent,pdftitle={Computation and information},
-  pdfauthor={mwyatt896/math},pdfsubject={Manuscript overview, 18 December 2026}}
+  pdfauthor={mwyatt896/math},pdfsubject={Manuscript overview, 26 December 2026}}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \pagestyle{empty}
@@ -23,7 +23,7 @@
 \begin{document}\color{ink}
 \newcommand{\pageheading}[2]{%
 \labeltext{MATHEMATICS\quad / \quad MANUSCRIPT OVERVIEW}\hfill
-{\color{grey}18 December 2026\quad / \quad \thepage\ of 12}\par
+{\color{grey}26 December 2026\quad / \quad \thepage\ of 13}\par
 \vspace{-10pt}\textcolor{accent}{\rule{\linewidth}{0.8pt}}\par
 \vspace{5pt}
 {\fontsize{26}{30}\selectfont\bfseries #1\par}
@@ -371,4 +371,24 @@ For a specified quadratic matrix presentation, an adapted basis gives all elemen
 \smalllink{\repo/tree/main/preprints/Elementary-divisors-in-two-variable-towers-December-18-2026}{Source and citation}
 \vfill
 \pagefoot{Each result uses the hypotheses in its paper. The accompanying programs check finite examples and estimates.}
+\clearpage
+\pageheading{Inference in stochastic circuits}{How much of a random computation must we resolve to decide its outcome?}
+\entry{033}{COMPUTATIONAL COMPLEXITY}{A computational threshold for deterministic inference in stochastic Boolean circuits}
+Each gate reads at most two earlier bits. Its activity is the largest change in its probability of outputting one as the gate inputs vary. A computed bit can feed many later gates. The question is whether the output probability is at most $1/3$ or at least $2/3$.\par
+\smalllink{\repo/blob/main/preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf}{Read the paper}\quad
+\smalllink{\repo/blob/main/preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/code/check.py}{Check the examples}\quad
+\smalllink{\repo/tree/main/preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026}{Source and citation}
+\vfill
+\labeltext{AT OR BELOW 3/5\quad / \quad DETERMINISTIC ALGORITHM}\par
+The solver works backwards from the output and reuses the result of each request. It can stop with some uncertainty because the two promised ranges are separated by a gap. At the endpoint, the finite number of gates forces missing or repeated requests. This pushes the unresolved mass strictly below one third.\par
+\smalllink{\repo/blob/main/preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf\#page=6}{Why the endpoint holds}
+\vfill
+\labeltext{ABOVE 3/5\quad / \quad COMPLETENESS}\par
+At every larger fixed cap, a circuit can represent a general randomized computation. Two lists per wire carry evidence for the two possible values. Repeated combinations restore a signal strong enough to cross the decision gap. The problem is PromiseBPP-complete in this regime.\par
+\smalllink{\repo/blob/main/preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf\#page=7}{How signal restoration works}
+\vfill
+\labeltext{OPEN QUESTION}\par
+How quickly can the cap approach $3/5$ from above while retaining the completeness reduction? The finite-circuit estimate and the construction give different bounds.\par
+\vfill
+\pagefoot{This result concerns explicit stochastic circuits. The equality of PromiseP and PromiseBPP remains open in this draft.}
 \end{document}

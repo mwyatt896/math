@@ -1,0 +1,438 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,fancyhdr,microtype}
+\geometry{left=1.08in,right=1.08in,top=1.03in,bottom=1.05in,headheight=15pt,headsep=19pt,footskip=31pt}
+\definecolor{ink}{HTML}{14283B}\definecolor{accent}{HTML}{16607A}\definecolor{mute}{HTML}{475967}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfauthor={Matthew Wyatt},pdftitle={A computational threshold for deterministic inference in stochastic Boolean circuits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}\bfseries COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\sffamily\footnotesize\color{mute}Inference in stochastic circuits}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}Matthew Wyatt\quad /\quad Research draft\quad /\quad 26 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\setlength\parindent{1.15em}\setlength\parskip{3pt}
+\setlength\emergencystretch{2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\linespread{1.09}\raggedbottom
+\newtheoremstyle{paper}{9pt}{7pt}{\normalfont}{}{\bfseries\color{accent}}{.}{6pt}{}
+\theoremstyle{paper}\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\PP}{\mathsf{PromiseP}}
+\newcommand{\BP}{\mathsf{PromiseBPP}}
+\newcommand{\lo}{\mathsf{LOW}}
+\newcommand{\hi}{\mathsf{HIGH}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\OR}{\mathsf{OR}}
+\newcommand{\AND}{\mathsf{AND}}
+\begin{document}\color{ink}
+\noindent{\color{accent}\sffamily\footnotesize\bfseries RESEARCH ARTICLE\quad /\quad DRAFT FOR REVIEW}\par\vspace{8pt}
+{\raggedright\noindent\LARGE\bfseries A computational threshold for deterministic inference in stochastic Boolean circuits\par}
+\vspace{6pt}\noindent{\large Matthew Wyatt}\par
+\vspace{9pt}\noindent{\color{accent}\rule{.12\linewidth}{1.5pt}}\par
+\begingroup\small\noindent\textbf{Abstract.}
+We study the cost of deciding whether a stochastic Boolean circuit outputs one with probability at most $1/3$ or at least $2/3$. Each gate has at most two inputs, an explicit dyadic probability table and a private random draw. Its activity is the largest change in the probability of output one across its input rows. We give a deterministic polynomial-time algorithm when every activity is at most $3/5$, with unrestricted depth and reuse of gate outputs. For every larger fixed cap the problem is $\BP$-complete. Building on coupling and information percolation, we enumerate short backward explorations and bound the probability they leave unresolved. The promise allows us to leave almost one third of the mass unresolved even when the exploration is supercritical. At $3/5$, missing or repeated requests in a finite graph supply the strict margin needed for a decision. In the opposite direction, a circuit can restore a weak signal by keeping separate lists of evidence for the two values of each wire. We give bounds for caps approaching $3/5$ and extend the algorithm to a class of correlated inputs.
+\par\endgroup
+
+\section{The decision problem}
+A stochastic circuit is easy to sample. The decision concerns the aggregate behavior of its runs. The difference is visible even in a two-input gate. If a fair bit feeds both inputs of an AND, the answer is one with probability $1/2$. Two fresh fair bits would give $1/4$. Both input marginals are the same in the two experiments. An algorithm using only those marginals loses the effect of sharing.
+
+Let $C$ be an explicit acyclic Boolean circuit with output probability $\theta(C)$. Each gate $v$ has a table $f_v$ of conditional probabilities of producing one. Write
+\[
+ r_v=\max_z f_v(z)-\min_z f_v(z),\qquad r_*(C)=\max_v r_v .
+\]
+For $0\le\rho\le1$, let $\Pi_\rho$ be the problem of distinguishing $\theta(C)\le 1/3$ from $\theta(C)\ge 2/3$ on circuits with $r_*(C)\le\rho$. We take the latter case as yes.
+
+\begin{thm}[Fixed activity cap]\label{thm:main}
+For every fixed $\rho\le 3/5$, $\Pi_\rho$ belongs to $\PP$. For every fixed $\rho>3/5$, $\Pi_\rho$ is $\BP$-complete under deterministic polynomial-time many-one reductions.
+\end{thm}
+
+The theorem specifies where one algorithm suffices and where the problem can express every bounded-error randomized promise computation. The completeness statement gives no unconditional lower bound for unrestricted solvers and leaves $\PP=\BP$ open.
+
+\subsection{Model and uniformity}
+Number the $n\ge1$ gates in topological order. Gate $v$ has $d_v\in\{0,1,2\}$ ordered slots pointing to earlier gates. Repeated parents and arbitrary fan-out are allowed. Its table gives $f_v(z)\in[0,1]$ for every $z\in\{0,1\}^{d_v}$, including unreachable rows. Each probability is an explicit finite binary fraction. We use a list encoding with binary gate indices and delimited entries, and write $N$ for its bit length. In particular, a denominator $2^d$ with an odd numerator requires at least $d$ fractional bits.
+
+Gate $v$ uses randomness independent of all other gate draws. Once evaluated, its value is shared by all outgoing wires. Source gates have a single row and activity zero. A forward pass using fair coins samples the exact law in polynomial time, so every $\Pi_\rho$ belongs to $\BP$. A solver must run in polynomial time on all strings and is required to be correct only on the two promise sets. It need not recognize membership in either set in advance. In particular the cap can be a fixed real number.
+
+\subsection{Why the fraction three fifths appears}
+Suppose a backward query stops with probability $1-p$ and otherwise produces two fresh queries. The extinction probability is the smallest solution of $q=1-p+pq^2$ in $[0,1]$, by iteration from zero. It is one for $p\le1/2$ and $(1-p)/p$ for $p>1/2$. The surviving mass in the second regime is
+\begin{equation}\label{eq:survive}
+ s(p)=2-1/p .
+\end{equation}
+A solver may leave strictly less than $1/3$ of the probability unresolved, the width of the promise gap. Solving $s(p)=1/3$ gives $p=3/5$. A tree calculation alone fails to give a strict bound there. Section~\ref{sec:endpoint} obtains a strict improvement on every finite circuit. The same $s(p)$ occurs as the attracting positive fixed point of the circuit used for the converse in Section~\ref{sec:restore}.
+
+\subsection{Related work}
+Evans and Schulman~\cite{ES} bound signal propagation and the depth needed for reliable noisy computation. Unger~\cite{Unger} proves a sharp noise threshold for two-input formulas with independent output flips. Here the rows of a gate can be asymmetric. In particular, a disabled gate in our reduction always outputs zero. We ask a question about a marginal of a specified circuit, whereas reliable computation asks for a circuit that computes a prescribed function with bounded error on every input.
+
+For Bernoulli output the activity is the Dobrushin contraction coefficient, and $1-r_v$ is the Doeblin common mass. The local coupling below is the binary case of the extremal coupling description studied by Makur and Singh~\cite{MS}. Polyanskiy and Wu~\cite{PW} interpret contraction bounds on Bayesian networks through site percolation. We use a related exploration to count distinct vertices needed to resolve one output. A likelihood ratio records the exact effect of requests that fail to add a vertex.
+
+Kwisthout~\cite{K} studies the parameterized complexity of approximate Bayesian inference. A related algorithmic idea in the work of Feng, Guo, Wang, Wang and Yin~\cite{FGWWY} is to evaluate local marginals by tracing random choices into the past and enumerating short histories. Our stopping criterion uses the fixed decision gap. It allows a positive limiting probability of survival in the comparison tree. The finite correction and the converse reduction address the same gap from opposite directions.
+
+\section{How much information suffices?}\label{sec:transfer}
+The following elementary error bound separates constructing an effective representation from using it. Let $Y$ be the output bit of a random experiment specified by an input of length $N$. Let $H_i$ denote its history at time $i$ and $S_i=R_i(H_i)$ a representation taking values in a finite set $E_i$. Neither a Markov assumption on the representations nor a common choice of coordinates is needed.
+
+\begin{prop}[Transfer of a decision]\label{prop:transfer}
+Suppose one deterministic polynomial-time algorithm constructs a row distribution $\mu$ on $E_0$, stochastic matrices $K_i$ from $E_i$ to $E_{i+1}$ for $0\le i<T$, and a column $g\in[0,1]^{E_T}$. All entries are explicit dyadics. Put $v_T=g$ and $v_i=K_iv_{i+1}$. If on every promised input
+\begin{align*}
+ &\left|\E[Y-g(S_T)]\right|+\left|\E[v_0(S_0)]-\mu v_0\right|\\
+ &\hspace{1.2cm}+\sum_{i<T}\left|\E[v_{i+1}(S_{i+1})-v_i(S_i)]\right|<1/6 ,
+\end{align*}
+then the $1/3$ versus $2/3$ decision is in $\PP$.
+\end{prop}
+\begin{proof}
+Before taking absolute values the signed terms sum to $\E Y-\mu v_0$. Compare $\mu v_0$ with $1/2$. A common power-of-two denominator per matrix suffices, and the product needs at most the sum of the layer precisions in fractional bits. The construction bound includes the number and size of all tables.
+\end{proof}
+
+For example, the $i$th transition error is bounded by the expected total variation distance between the true conditional law of $S_{i+1}$ given $H_i$ and the row $K_i(S_i,\cdot)$, since $0\le v_{i+1}\le1$. The signed expectation also allows cancellation across histories. The substantive requirement is a uniform construction at the stated cost. The next algorithm constructs its representation directly from the gate tables.
+
+\subsection{Local rules}
+Use one uniform threshold $u_v\in[0,1)$ at gate $v$ and set
+\[
+ G_v(z)=\ind\{u_v<f_v(z)\}.
+\]
+The entries of $f_v$ partition the interval into at most five positive-length pieces. Each piece determines a deterministic truth table and its length gives the probability of that table. Independent thresholds reproduce the circuit law by induction in topological order.
+
+The rule is constant with probability $\min f_v+1-\max f_v=1-r_v$. This is optimal among mixtures of deterministic rules that realize every row of the table. On two rows attaining the extremes, a constant rule contributes zero to their difference and any other rule contributes at most one. Thus every such mixture puts mass at least $r_v$ on nonconstant rules. This optimality concerns a single given table. Rewriting a circuit can change its activities.
+
+\subsection{Enumerating backward requests}\label{sec:requests}
+A transcript records exposed gates and their rules, a queue of pending gates, and a set of all gates ever requested. Initialize the queue and set with the output. Fix an exposure limit $L$.
+\begin{enumerate}
+\item If the queue is empty, evaluate the recorded rules in topological order and record the output. Evaluate constant rules without consulting their parents.
+\item Otherwise, if $L$ gates have been exposed, mark the transcript unfinished.
+\item In every other case, remove the first gate and branch over its rule pieces, multiplying the weight by each piece's length. For a nonconstant rule, inspect all parent slots in order. Append each previously unrequested parent and mark it immediately. Continue on each branch.
+\end{enumerate}
+Marking at insertion ensures that two requests for a still pending gate use a single random rule. At termination every completed branch determines the output regardless of the unexposed rules. Independence makes its weight the probability of the corresponding event. The terminal events partition the sample space.
+
+Write $A$ for completed accepting mass and $U$ for unfinished mass. Then
+\begin{equation}\label{eq:mid}
+ A\le\theta(C)\le A+U,\qquad
+ \big|\theta(C)-(A+U/2)\big|\le U/2 .
+\end{equation}
+This is Proposition~\ref{prop:transfer} with transcript states, absorbing finished branches and terminal value $1/2$ for an unfinished branch. All transition errors vanish. If $U<1/3$ the interval excludes at least one promise side.
+
+The enumeration has at most $\sum_{j=0}^L5^j$ nodes. Let $b_v$ be the maximum fractional precision at gate $v$. Every branch weight has denominator dividing $2^{\sum_v b_v}$ since no gate is exposed twice. Sums of disjoint masses lie in $[0,1]$ with this same denominator. Thus for $L=O(\log(n+1))$ the full computation, including bookkeeping and exact arithmetic, is polynomial in $N$.
+
+\section{A finite circuit at the endpoint}\label{sec:endpoint}
+We now give the quantitative statement that proves the first half of Theorem~\ref{thm:main}. Set
+\begin{equation}\label{eq:params}
+ h=\ceil{\log_2(2(n+1))},\quad b=(8/25)^h,\quad
+ p=\frac35+\frac b{1000},\quad L=100(h+5).
+\end{equation}
+
+\begin{thm}[Finite-size bound]\label{thm:bound}
+If $r_*(C)\le p$, the exploration of Section~\ref{sec:requests} leaves unfinished mass
+\[
+ U<\frac13-\frac b{180}.
+\]
+In particular its midpoint estimate is within $1/6-b/360$ of $\theta(C)$.
+\end{thm}
+
+The inverse-polynomial term will pay for numerical error when sources share a common random input. We first make a comparison that depends only on the wiring.
+
+\subsection{Two exploration laws}
+Flag the entire nonconstant portion of each gate's rule distribution, then flag enough of its constant portion to give total flag probability $p$. A rule piece may be subdivided for this purpose. These choices are independent across gates. The augmented exploration requests all available parents of every flagged gate. Its full set of requests contains that of the original exploration on the same draws, since it traverses every edge the original process traverses. Its completion by time $L$ therefore implies completion of the original process. This comparison uses a rational auxiliary parameter $p$ only in the analysis.
+
+Write $\Pr_x$ for the law of a full exploration driven by independent flags of probability $x$, ignoring the actual truth tables. For the remainder of the section put $a=1-p$ and $q=a/p$. Let $T$ be the total number exposed, $J$ the number flagged and $I=T-J$. For each flagged gate charge one unit per missing slot and per slot pointing to a gate already requested, including gates still in the queue. Let $D$ be the total charge. Since each new request after the root adds one gate,
+\[
+ T=1+2J-D,\qquad I-J=1-D .
+\]
+
+\begin{lem}[Comparison of transcripts]\label{lem:tilt}
+The two laws satisfy
+\begin{equation}\label{eq:compare}
+ \Pr_p(T\le L)\ \ge\ q+(1-q)\Pr_a(D\ge1)-\Pr_a(T>L).
+\end{equation}
+Moreover $\Pr_a(T>L)<b/120$.
+\end{lem}
+\begin{proof}
+For a particular completed transcript $\omega$ of exposed vertices and their flags,
+\[
+ \frac{\Pr_p(\omega)}{\Pr_a(\omega)}
+ =\left(\frac pa\right)^J\left(\frac ap\right)^I=q^{1-D}.
+\]
+The queue discipline is deterministic, and flags on unvisited gates integrate out. The ratio equals $q$ when $D=0$ and is at least one when $D\ge1$. Sum the lower bound $q+(1-q)\ind\{D\ge1\}$ under $\Pr_a$ over $T\le L$. Extending this sum to all transcripts costs at most $\Pr_a(T>L)$.
+
+At each exposure the gate is fresh. One may draw the flags from an independent sequence, continuing the sequence even after the queue empties. On $T>L$ the first $L$ flags contain at least $L/2$ successes, since the queue starts at one and each success adds at most two requests after a removal. As $a<1/2$, each such string has probability at most $(ap)^{L/2}$. Thus
+\[
+ \Pr_a(T>L)\le (4ap)^{L/2}\le (24/25)^{50(h+5)}
+ < 7^{-h-5}< b/120 ,
+\]
+using $(24/25)^{50}<1/7$.
+\end{proof}
+
+\subsection{The gain forced by a finite graph}
+The second term of \eqref{eq:compare} is essential. At $p=3/5$ the baseline $q$ is precisely $2/3$, and the tail term has the wrong sign. Even a circuit that avoids sharing near its output must eventually run out of distinct ancestors.
+
+\begin{lem}[Repeated labels]\label{lem:pair}
+With the parameters in \eqref{eq:params}, $\Pr_a(D\ge1)\ge b/20$.
+\end{lem}
+\begin{proof}
+Unfold the output's ancestors into the full binary tree of depth $h$. Label every occurrence by its circuit vertex. Give each missing slot and all its descendants the same dummy label. Pair the leaves of each label disjointly, leaving at most one single leaf per label. The number of pairs is at least
+\[
+ \frac{2^h-(n+1)}2\ \ge\ 2^{h-2}.
+\]
+
+Give tree occurrences independent flags of probability $a$. Reach the root and, from each reached flagged occurrence, reach both children. Explore in the same queue and slot order as in the graph. Up to the first missing or repeated request, each exposed occurrence corresponds to a fresh vertex, so its flag can serve as the vertex flag. If the processes diverge, finish the graph with independent flags for all as yet unexposed vertices. This couples the two laws up to the first charge. If both leaves of any pair are reached, there must have been a charge, either on the way to a dummy or when a real label was requested again.
+
+Let $Z$ count pairs with both leaves reached. Their paths share at least the root, so each such event requires at most $2h-1$ flags. Consequently $\E Z\ge 2^{h-2}a^{2h-1}$. Conditional on one pair being reached, the two paths are forced and all flags off those paths retain their original law. At most two side subtrees depart at each depth. A reached side root with $k$ levels left has $(2a)^k$ reached leaves in expectation. The expected number of reached leaves under the conditioning is therefore bounded by
+\[
+ 2+2\sum_{k\ge0}(2a)^k\le12 .
+\]
+The pairs are disjoint, so this also bounds the conditional expectation of $Z$. Sum over conditioning pairs to get $\E Z^2\le12\E Z$. Cauchy--Schwarz gives
+\[
+ \Pr_a(D\ge1)\ge\Pr(Z>0)\ge
+ \frac{(\E Z)^2}{\E Z^2}\ge\frac{(2a^2)^h}{48a}.
+\]
+Finally $a=(2/5)(1-b/400)$ and $hb\le1$ since $b\le2^{-h}$. Bernoulli's inequality gives $(2a^2)^h=b(1-b/400)^{2h}\ge0.99b$. As $48a\le19.2$, the last lower bound exceeds $b/20$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+We have $1-q\ge1/3$ and $2/3-q=b/(600p)\le b/360$. Lemmas~\ref{lem:tilt} and~\ref{lem:pair} yield
+\[
+ 1-U\ge\Pr_p(T\le L)>
+ \frac23-\frac b{360}+\frac b{60}-\frac b{120}
+ =\frac23+\frac b{180}.
+\]
+Apply \eqref{eq:mid}. The exposure limit is logarithmic, and $b^{-1}$ is polynomial in $n$. This proves the deterministic assertion in Theorem~\ref{thm:main}, including the endpoint.
+\end{proof}
+
+\section{Restoring a signal above the threshold}\label{sec:restore}
+We construct a circuit in which each gate depends only weakly on its inputs, yet the output distinguishes the two cases of an arbitrary randomized computation. We give explicit parameters so that the same construction works for a cap that decreases with the length of the resulting description.
+
+The starting problem is to distinguish the two promise sides for an ordinary Boolean circuit $B$ fed independent fair bits. It is $\BP$-complete. Sampling gives membership. For hardness, fix a polynomial-time randomized machine, pad its coin tape to its time bound and unroll its steps on the given input. Each step updates a polynomial-length configuration by a polynomial-size Boolean circuit constructed uniformly from the transition table. The free inputs are the coin bits. This gives a deterministic polynomial-time many-one reduction preserving the acceptance probability.
+
+\subsection{Parameters and one-sided gates}
+Let $t\ge21$ be an integer and put $u=(4/5)^t$. Choose dyadics $\alpha,c$ satisfying
+\begin{equation}\label{eq:alpha}
+ \frac35+u\le\alpha\le\frac35+2u<\frac58,\qquad
+ \frac13-\frac u4<c<\frac13-\frac u8 .
+\end{equation}
+Round $3/5+u$ up and $1/3-3u/16$ down to multiples of $2^{-t-8}$. The mesh is at most $u/256$, so both choices work. An \emph{enabled} operation $G$ produces $G(z)$ with probability $\alpha$ and zero otherwise. Its table is $\alpha G(z)$. Independent enables at distinct gates give the stipulated private draws.
+
+Pair two independent copies of a bit of success probability $x$ using an enabled OR. The new success probability is
+\begin{equation}\label{eq:F}
+ F(x)=\alpha(2x-x^2),\qquad s=2-1/\alpha .
+\end{equation}
+The map is increasing on $[0,1]$, fixes $0$ and $s$, and increases every $x\in(0,s)$. Its positive fixed point is exactly the survival probability \eqref{eq:survive}. We use independence only after fixing the old bits that the two copies share.
+
+\begin{lem}[Restoration]\label{lem:restore}
+For a power of two $K\ge2$ there is a circuit of fewer than $K^{16}$ enabled OR gates that returns zero on the zero list and succeeds with probability at least $1/4$ on every nonzero list of $K$ bits. With fewer than $2^tK^{16}$ gates the latter probability can be raised to at least $s_0=1/3+u/2$.
+\end{lem}
+\begin{proof}
+Fix the list. A balanced tree of enabled ORs on the list succeeds with probability at least $\alpha^{\log_2 K}\ge1/K$ if any entry is one. Follow one such entry to the root. Now perform $15\log_2 K$ merge levels. Each level combines two copies of the previous circuit with disjoint internal gates, leaving the input list shared. Below $1/4$ the growth factor $F(x)/x$ is at least $(3/5)(2-1/4)=21/20$. Since $(21/20)^{15}>2$, the success probability must reach $1/4$ and cannot subsequently fall below it. The total tree has $K^{16}$ leaf occurrences.
+
+For the second assertion add $t$ merge levels. By monotonicity it suffices to start the last $t$ levels at $x_0=1/4$. Write $x_{j+1}=F(x_j)$ and $e_j=s-x_j$. As $1/3<s<2/5$, we have $0\le e_0\le3/20$ and
+\[
+ e_{j+1}=(1-\alpha x_j)e_j
+ =\big(2(1-\alpha)+\alpha e_j\big)e_j
+ \le\min\left\{\frac{17}{20},\frac45(1+e_j)\right\}e_j .
+\]
+The first bound gives $\sum_{j\ge0}e_j\le1$. Applying the second and $1+y\le\exp(y)$ gives $e_t\le(3/20)\exp(1)u<u$. Since
+\[
+ s-1/3=\frac{\alpha-3/5}{(3/5)\alpha}\ge2u,
+\]
+the last merge reaches at least $s_0$. Every operation sends two zeros to zero with certainty.
+\end{proof}
+
+\subsection{Encoding an entire computation}
+Set $\delta=\eta=u/32$. Take an odd number $R=18\ceil{\log_2(1/\eta)}+1$ of independent copies of $B$ and compute their majority. By Hoeffding's inequality~\cite{Hoeffding}, on either promise side the probability of the wrong logical answer is at most $\exp(-R/18)\le\eta$. Use ordinary fan-in-two AND and OR gates and unary NOT gates, for example by adding the outcomes with binary adders and comparing the count with $R/2$. Let $m$ count the logical wires, including inputs. Choose $K$ to be the least power of two at least $32\ceil{\log_2(m/\delta)}$.
+
+For each logical wire $w$ keep two lists $P_w,N_w$ of $K$ physical bits. A one in $P_w$ certifies that $w=1$, and a one in $N_w$ certifies that $w=0$. Both lists may be empty of ones. A list is called \emph{live} when at least one bit is one. The \emph{true list} is the one corresponding to the actual logical value of the wire given the original fair coins.
+
+A fair input is a single fair source gate. Form its two lists using $K$ independently enabled copies and $K$ independently enabled negations of that same bit. Constants can use deterministic source gates. A logical NOT exchanges the lists without introducing gates. For binary operations let $D(L)$ denote a fresh instance of the first restoration circuit in Lemma~\ref{lem:restore} applied to list $L$. In the table each occurrence of $D$ uses separate internal gates. Each displayed outer operation is enabled, and the construction is repeated with fresh gates for every position.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Logical wire & One entry of $P_w$ & One entry of $N_w$\\
+\midrule
+$w=x\wedge y$ & $\AND(D(P_x),D(P_y))$ & $\OR(D(N_x),D(N_y))$\\
+$w=x\vee y$ & $\OR(D(P_x),D(P_y))$ & $\AND(D(N_x),D(N_y))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lem}[Loss of a true list]\label{lem:loss}
+False lists are always zero. The probability that any true list fails to be live is at most $\delta$.
+\end{lem}
+\begin{proof}
+The first claim follows inductively from the Boolean identities in the table. An enabled operation can erase a one, and restoration preserves a zero list. Consequently the claim holds even after a loss.
+
+Fix all original source coins and the physical construction up to the next logical wire, assuming all previous true lists are live. A true AND requires two restorations, each successful with conditional probability at least $1/4$. Their internal gates are disjoint even if the two parent slots refer to the same list. A true OR needs only one of the restorations to succeed. Thus a true entry at either binary gate succeeds with conditional probability at least $\alpha/16\ge3/80$. The same bound holds for input copies. An exchange of lists introduces no new loss.
+
+The $K$ fresh attempts are independent conditional on the fixed past. The probability of a first loss at a given wire is at most $(77/80)^K$. Summing these probabilities gives at most $m(77/80)^K\le\delta$ since $(77/80)^{32}<1/2$. The estimate holds for each assignment to the original coins, hence also after averaging over them.
+\end{proof}
+
+\subsection{Placing the output on the correct side}\label{sec:output}
+Apply the second restoration of Lemma~\ref{lem:restore} to the positive output list. Change only its root, replacing the table $\alpha\OR(z)$ by
+\[
+ f_{\rm out}(z)=c+\alpha\OR(z).
+\]
+The added mass $c$ is unconditional. The table is legal since $c+\alpha<1$ and its activity remains $\alpha$. On the low side the unshifted output can be one only if the logical majority errs. On the high side the positive list is live with probability at least $1-\eta-\delta$. It follows that
+\begin{align}
+ \theta_{\lo}&\le c+\eta < 1/3,\nonumber\\
+ \theta_{\hi}&\ge c+s_0(1-\eta-\delta)
+ >2/3+u/4-u/16>2/3 .\label{eq:separate}
+\end{align}
+Here $s_0=1/3+u/2<1$. The shift positions the restored signal inside the required promise without increasing its range.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For a fixed $\rho>3/5$ choose a fixed $t\ge21$ with $3/5+2(4/5)^t\le\rho$. Every constructed table has activity at most $\alpha\le\rho$. The construction uses
+\begin{equation}\label{eq:size}
+ O\big(mK^{17}+2^tK^{16}\big)
+\end{equation}
+physical gates, by counting $O(K)$ internal restorations per wire and one final restoration. Here $R$ is fixed, $m$ is polynomial in the original length and $K=O(\log(m+1))$. The gate tables and wiring can be written in deterministic polynomial time. Equation~\eqref{eq:separate} proves that the mapping preserves the two promise sides. Together with sampling this proves completeness.
+\end{proof}
+
+\begin{cor}[Caps depending on description length]\label{cor:shrinking}
+For each fixed rational $0<\beta<\log_2(5/4)$, the problem with $r_*(C)\le3/5+N^{-\beta}$ is $\BP$-complete.
+\end{cor}
+\begin{proof}
+Let $m_0$ be the original description length and set $t=\ceil{\log_2(m_0+2)}+c_0$, with $c_0$ a sufficiently large fixed integer. Then $R=O(t)$, $m=O(Rm_0+R^2)$ using a running binary counter, and $K=O(t)$. All probabilities require $O(t)$ bits. By \eqref{eq:size} the output length, including binary gate indices, is at most $2^t P(t)$ for a fixed polynomial $P$. This bound is polynomial in $m_0$ and can be taken independent of $c_0$ as a function of $t$.
+
+Since $2^\beta(4/5)<1$, we have $2(4/5)^t(2^tP(t))^\beta\le1$ for all sufficiently large $t$. Fix $c_0$ so all sizes obey this inequality and $t\ge21$. Then $\alpha-3/5\le2u\le N^{-\beta}$. Membership again follows from sampling.
+\end{proof}
+
+The two bounds leave an interval of exponents open. Theorem~\ref{thm:bound} permits an excess of order $n^{-\log_2(25/8)}$ measured in gates. Since $n\le N$, it also permits a sufficiently small constant times $N^{-\log_2(25/8)}$. Corollary~\ref{cor:shrinking} uses the full bit length on the completeness side. Its proof pays for the final high accuracy once, after restoring all intermediate signals to a constant level.
+
+\section{Correlated source bits}\label{sec:correlated}
+The bound on unfinished mass uses independence of the gate draws. It can also accommodate a group of jointly distributed input bits, independent of those draws, if completed transcripts can be averaged over the joint law. We establish this for a shared input given by quadratic selectors and read-once decision graphs.
+
+\subsection{A correlation estimate}
+A read-once decision graph is a rooted acyclic graph with two outgoing edges at every nonterminal. A node tests a variable and follows the corresponding edge. No variable occurs twice on any directed root-to-terminal path. Different paths may use different orders. Terminals carry the answer.
+
+\begin{lem}[Quadratic signs]\label{lem:sign}
+Let $X$ be uniform on $\F^m$, let $Q$ be an explicit polynomial of degree at most two over $\F$, and let $H$ be a Boolean read-once decision graph on $X$. For rational $0<\tau<1$ one can estimate
+\[
+ \E\,(-1)^{Q(X)+H(X)}
+\]
+to additive error at most $\tau$ deterministically in time polynomial in $m$, the input bit length and $1/\tau$.
+\end{lem}
+
+\begin{proof}
+\emph{A common set of tested variables.}
+Remove unreachable nodes. For each original vertex $v$, take $P(v)$ to be the union of the variables tested strictly before it on incoming paths. A variable in $P(v)$ cannot be tested at or below $v$, since concatenating paths would give a repeated test. Enlarge $P(v)$ to all variables at each terminal. On an edge from a vertex $w$ testing $i$ to $v$, insert tests of
+\[
+ P(v)\setminus\big(P(w)\cup\{i\}\big)
+\]
+whose two successors coincide at each step. If the root is a terminal, prepend all tests in this way. Induction in topological order shows that each vertex of the padded graph has a fixed set of previously tested variables. The enlargement uses at most $m$ new vertices per edge and at most $m$ at the root. Let $S$ be its size.
+
+\emph{Discarding high-rank contributions.}
+First reduce $x_i^2=x_i$. At a vertex with tested set $P$ and complement $J$, write
+\[
+ Q(x)=Q_P(x_P)+Q_J(x_J)+x_P^\top Bx_J,\qquad
+ r=\operatorname{rank}_{\F} B .
+\]
+Use the cutoff $R=\ceil{\log_2(S/\tau^2)}$ and discard each path at its first vertex with $r\ge R$. Let $E_v$ be the event that this first discard occurs at $v$, and put $w_v=\Pr(E_v)$. The event depends only on $x_P$. Indeed every assignment reaching $v$ reaches it for all completions of its prefix, with the same earlier rank tests. The remaining output $H_v$ depends only on $x_J$.
+
+Group signed prefix weights by the mask $\lambda=B^\top x_P$, defining
+\[
+ a_\lambda=\E_{X_P}\left[
+ \ind_{E_v}\ind_{\{B^\top X_P=\lambda\}}(-1)^{Q_P(X_P)}\right],
+ \qquad g(y)=(-1)^{Q_J(y)+H_v(y)} .
+\]
+Each nonempty fiber of the linear map has probability $2^{-r}$. Thus $\max_\lambda|a_\lambda|\le2^{-r}$ and $\sum_\lambda |a_\lambda|\le w_v$. With normalized Fourier coefficients $\widehat g(\lambda)=\E_y[g(y)(-1)^{\lambda\cdot y}]$, the absolute contribution discarded at $v$ is bounded by
+\[
+ \left|\sum_\lambda a_\lambda\widehat g(\lambda)\right|
+ \le \left(\sum_\lambda |a_\lambda|^2\right)^{1/2}
+       \left(\sum_\lambda |\widehat g(\lambda)|^2\right)^{1/2}
+ \le \sqrt{w_v\,2^{-r}} .
+\]
+The last step uses Parseval and $g^2=1$. The first-discard events are disjoint. Summing their bounds and applying Cauchy--Schwarz gives total error at most $\sqrt{S\,2^{-R}}\le\tau$.
+
+\emph{Computing the retained sum.}
+Write $Q=c_0+\sum_i\ell_i x_i+\sum_{i<j}c_{ij}x_ix_j$ and put $c_{ji}=c_{ij}$ for $i<j$. Process the graph in topological order. At each retained vertex keep signed mass indexed by the mask $B^\top x_P$. Initially the zero mask has weight $(-1)^{c_0}$. On an edge testing $x_i=d$, use the multiplier and new mask
+\[
+ \tfrac12(-1)^{d(\lambda_i+\ell_i)},\qquad
+ \lambda'_j=\lambda_j+d c_{ij}\quad(j\in J\setminus\{i\})
+\]
+with mask arithmetic over $\F$. Each quadratic term is charged when the last of its two variables is read. Thus prefixes at a common node with the same mask have identical future updates and their signed weights add. At terminals multiply by the terminal sign and sum. Skipping discarded vertices computes exactly the retained sum.
+
+Every retained vertex has at most $2^R\le2S/\tau^2$ masks. Ranks are computable by elimination over $\F$, and signed masses have denominator dividing $2^m$ and absolute value at most one. This proves the claimed bit bound.
+\end{proof}
+
+For example, take $Q=\sum_{i=1}^{48}x_i y_i$ and $H=0$. A graph testing every $x_i$ before any $y_i$ encounters a cut of rank 48. Interleaving $x_i,y_i$ keeps every rank at most one. In the first order at tolerance $1/4$ a chain of 96 tests discards the whole expectation. In the second it computes $2^{-48}$ exactly using at most two masks per vertex. Both outputs meet the requested accuracy.
+
+\subsection{A common source for many gates}
+Let $Q=(Q_1,\ldots,Q_k)$ consist of quadratic polynomials on the same fair vector $X$. The value $z=Q(X)$ chooses one of $M=2^k$ explicitly listed read-once decision graphs on that very $X$. Each terminal supplies a vector of bits for designated source gates. Count those gates in $n$ and give them activity zero. The variables, indices, graphs and terminal vectors are explicit, and $X$ is independent of all ordinary local draws.
+
+\begin{thm}[Shared inputs]\label{thm:shared}
+Under the cap \eqref{eq:params}, the $1/3$ versus $2/3$ decision with this common source is in $\PP$.
+\end{thm}
+\begin{proof}
+Treat each designated source as a symbolic bit with no requests. The exploration depends only on the ordinary local rules, and the proof of Theorem~\ref{thm:bound} applies to its unfinished mass. A completed transcript defines a Boolean function of the external vector. Evaluate that function on every terminal vector to produce a Boolean graph $H_z$ for each $z$.
+
+For the fixed transcript expand the indicator of $Q(X)=z$ in characters of $\F^k$ to obtain
+\[
+ \E(-1)^{H_{Q(X)}(X)}
+ =\frac{1}{M}\sum_{z,\lambda\in\F^k}
+ (-1)^{\lambda\cdot z}\E(-1)^{\lambda\cdot Q(X)+H_z(X)} .
+\]
+This identity permits arbitrary dependence between the selector and the graph tests. Since $\lambda\cdot Q$ is quadratic, apply Lemma~\ref{lem:sign} to each of the $M^2$ terms with tolerance $2\eps/M$, where $\eps=b/1000$. The total error in the sign expectation is at most $2\eps$. Conversion to probability halves the error.
+
+Weight each estimate by its transcript probability and use $1/2$ on the unfinished mass. The total error is at most
+\[
+ (1-U)\eps+U/2
+ < b/1000+1/6-b/360<1/6 .
+\]
+The explicit list has length at least $M$, and $1/b$ is polynomial in $n$. Hence both the number of calls and the cost per call are polynomial. Terminal relabeling uses the joint vector at one leaf. Separate unaligned graphs for individual coordinates would require a further argument.
+\end{proof}
+
+\section{Scope and open questions}\label{sec:open}
+The cap controls a specified representation. It can change even under an elementary rewrite. For instance a gate computing the XOR of two slots fed by the same source has activity one on its full table, yet can be replaced by a constant zero gate. This explains why the threshold describes the expressive power of a family of circuits and says little about the difficulty of an individual instance above the cap.
+
+A uniform polynomial-time map sending every promised ordinary circuit to an instance of Theorem~\ref{thm:bound} on the correct side would imply $\PP=\BP$. Conversely, such a map exists if the classes agree, since a decider could emit a single constant gate. A constructive route to general derandomization through this criterion must establish the cost and correctness of the transformation independently.
+
+There is a precise residual question when enumeration fails. Suppose both promise sides meet $[A,A+U]$. Then $U\ge1/3$ and the conditional probability $z$ of acceptance on unfinished branches satisfies $\theta(C)=A+Uz$. Consequently
+\[
+ \lo:\quad z\le\frac{1/3-A}{U}\le1-\frac1{3U},
+ \qquad
+ \hi:\quad z\ge\frac{2/3-A}{U}\ge\frac1{3U}.
+\]
+As $U$ decreases to $1/3$ these alternatives approach zero and one. Whether one can exploit this wider conditional gap efficiently depends on access to the unfinished branches. A more specific question is to narrow the range of shrinking caps between Theorem~\ref{thm:bound} and Corollary~\ref{cor:shrinking}.
+
+\subsection*{Reproducibility and status}
+The accompanying Python programs compare the exploration with independent forward enumeration on 683 ordered graph shapes through five gates, with one table assignment per shape. They check 4,016 intervals, 3,058 likelihood identities, and a separate repeated-parent example. Further tests cover local restoration, the parameters $21\le t\le128$, 8,192 quadratic correlations, 96 selector cases and 224 combined intervals. The large restoration circuits are counted symbolically. Both the enumeration limit and the reduction give large polynomial exponents, so the time bounds are primarily asymptotic. A separate Z3 script checks eleven arithmetic implications under their stated hypotheses. The asymptotic bounds and couplings are proved in the text.
+
+The author used AI assistance in developing the arguments, preparing the manuscript and writing the checks. This draft awaits independent mathematical review. No priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ES}
+W.~Evans and L.~J.~Schulman.
+\href{https://ieeexplore.ieee.org/document/796377}{Signal propagation and noisy circuits}.
+\emph{IEEE Transactions on Information Theory} \textbf{45} (1999), 2367--2373.
+
+\bibitem{FGWWY}
+W.~Feng, H.~Guo, C.~Wang, J.~Wang and Y.~Yin.
+\href{https://doi.org/10.1137/24M1663806}{Toward derandomizing Markov chain Monte Carlo}.
+\emph{SIAM Journal on Computing} \textbf{54} (2025), no.~3.
+
+\bibitem{Hoeffding}
+W.~Hoeffding. \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}.
+\emph{Journal of the American Statistical Association} \textbf{58} (1963), 13--30.
+
+\bibitem{K}
+J.~Kwisthout.
+\href{https://proceedings.mlr.press/v52/kwisthout16.html}{The parameterized complexity of approximate inference in Bayesian networks}.
+\emph{Proceedings of Machine Learning Research} \textbf{52} (2016), 264--274.
+
+\bibitem{MS}
+A.~Makur and J.~Singh.
+\href{https://doi.org/10.1109/TIT.2024.3367856}{Doeblin coefficients and related measures}.
+\emph{IEEE Transactions on Information Theory} \textbf{70} (2024), 4667--4692.
+
+\bibitem{PW}
+Y.~Polyanskiy and Y.~Wu.
+\href{https://arxiv.org/abs/1508.06025}{Strong data-processing inequalities for channels and Bayesian networks}.
+In \emph{Convexity and Concentration}, Springer (2017), 211--249.
+
+\bibitem{Unger}
+F.~Unger.
+\href{https://arxiv.org/abs/0711.0351}{Noise threshold for universality of 2-input gates}.
+\emph{IEEE International Symposium on Information Theory} (2007).
+\end{thebibliography}
+\endgroup
+\end{document}

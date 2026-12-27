@@ -4,6 +4,12 @@
 
 Each date identifies an edition. A revision receives its own directory and links back to the earlier version. If a claim is withdrawn, the entry for the affected edition will identify the gap.
 
+## December 26, 2026
+
+The new draft studies the 1/3 versus 2/3 decision for stochastic circuits. It gives a deterministic algorithm through activity 3/5 and a PromiseBPP-completeness reduction for larger fixed caps. The general derandomization question remains open.
+
+- [033 · A computational threshold for deterministic inference in stochastic Boolean circuits](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/paper.pdf) · [Family 033](CONTENTS.md#family-033) · [Source and checks](preprints/Deterministic-inference-in-stochastic-Boolean-circuits-December-26-2026/)
+
 ## December 18, 2026
 
 Three independent preprints examine what a Fourier spectrum, a pairwise audit or a bound on adaptive reads can tell us about the cost of answering a question. Each includes a proof and an executable check.
