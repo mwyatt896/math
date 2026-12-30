@@ -1,0 +1,74 @@
+\pagehead{DXXXIII \quad / \quad 1}{What changed in this iteration}
+\sub{Radius}
+In XVIII an absolute bound on transport times curvature required $\beta\ge r^7$. In DXXIV a variation of one factor estimates the whole signed product. The successive exponents $1/2,1,3/2,2$ apply to the smooth residual, with point estimates only through $3/2$. For each fixed $\zeta>0$ the revised requirement is $\beta\ge r^{4+\zeta}$ with $L_{\min}\ge C_* r^{1+\zeta}$. Constants depend on $\zeta$. There is no uniform claim as $\zeta\downarrow0$.
+
+\sub{Action}
+DXXVI identifies the leading response with an average of elementary plaquette actions. DXXVII controls a whole box of action measurements by estimating a weighted sum of derivatives before taking absolute values. The projection on two-forms determines the total covariance of the comparison field. Local measurements account for this amount up to $O(r^{-2})$. The pressure identity provides a matching upper estimate in coupling mean. The difference pays for the late physical response.
+
+For the isotropic law, $r=h^2$, $\beta_0\ge h^{14}$, $L_{\min}\ge100h^{7/2}$, take relative interval length $h^{-4}$. Then (P9) bounds the mean of the squared slow projection of the uniform action observation by
+\[
+ C\begin{cases}
+ b^{-3},&1\le b\le h^2,\\
+ h^{-4}b^{-1},&b\ge h^2.
+ \end{cases}
+\]
+This example holds for every spatial size satisfying the hypothesis. It allows the exceptional couplings to vary with volume.
+
+\sub{The cost of the measurement}
+The $\sqrt N$ price of summing errors in norm remains in (S5) and (O4). The countermodels show why suppressing a moment, recovering an action and controlling a physical spectral band are distinct tasks. In particular the conditional sign calculation in DXXXII uses an exactly Gaussian joint law. Substituting local Gaussian moment agreement for that law would be unjustified.
+
+\pagehead{DXXXIII \quad / \quad 2}{Checks and corrections}
+\sub{Corrections made in review}
+For the rectangle interaction before (B8), a column can contain $O(t^4)$ terms even when each row contains $O(t^2)$. Applying the row estimate to both would understate $D'$. The corrected column estimate can grow like $t^{1/2}$, but $DD'$ stays bounded in units of $J^2$. The proof only needs this product.
+
+The first pass at the square used a word error $h^{5/2}/\sqrt\beta$. Even under $\beta\ge r^5$, the inequality $h^{5/2}/\sqrt\beta\le H/r^2$ does not follow from $h\le r$. At equality in that coupling condition one needs $h\le\sqrt r$. DXXIV.7--10 instead use dyadic subwords, giving $O(H\log(2h)/\sqrt\beta)$ under the stated hypothesis.
+
+At the larger radius the first response scale $\gamma$ need not control all higher derivatives. The fixed-family bound deliberately uses $\eta=h^{-13/4}$ in DXXV. No claim about a growing number of derivatives follows.
+
+\sub{Independent checks}
+Parallel derivations reviewed the strip bounds, the order of the induction, the double integration by parts, the sums over a whole box and the frequency argument. The local box proof was also checked by an entrywise fourth-moment recursion, which alone loses a power after summing over the box.
+
+The companion archive contains executable diagnostics. Among them are 528 exact reflection moments, 200 noncommuting strip products, 4,659 four-dimensional curl modes including the zero-mode correction, 36 independent integrations of the second insertion on a circle and 308,424 comparisons for the three-axis inequality. The last test uses a spectrum with negative mixed Fourier coefficients. Further checks cover pressure differentiation, cell weights, transfer ratios and conditional Gaussian calculations.
+
+\status{These are finite identities, numerical consistency checks and internal mathematical review. They do not certify uniform constants, constitute a formal verification, or give external peer review. Earlier local estimates used as inputs are included in source form.}
+
+\pagehead{DXXXIII \quad / \quad 3}{The next obstruction}
+\sub{Can a narrow susceptibility peak be excluded?}
+For the uniform isotropic cell observation at a prescribed $\beta$, the proof of (P9) would work pointwise if
+\[
+                       \chi(\beta)\le 3d/2+C r^{-2}
+\]
+under the same volume and coupling conditions. We have the reverse bound and a mean upper bound. A uniform error estimate on $p'$ cannot be differentiated to prove this statement. For instance a change of size $\epsilon$ in a monotone slope over width $\epsilon^2$ permits curvature of order $1/\epsilon$. Finite-volume analyticity alone allows the same behavior with smooth analytic profiles.
+
+One concrete next test uses the third pressure derivative on this cylinder. Put $x=\log\beta$ and $F(x)=\chi(e^x)$. A bound $|F'(x)|\le C$ on relative intervals of length $r^{-2}$, uniformly in spatial size, would give the missing upper bound immediately by (P5). In ring variables
+\[
+ F'(x)=2\chi(\beta)-
+     \lim_{T\to\infty}\frac{\operatorname{cum}_3(\beta S)}{vT}.
+\]
+The next calculation should estimate the connected third action insertion without dividing by the unknown physical gap. A norm bound on the full reduced resolvent would import the problem. Uniform Lipschitz control is sufficient and may be stronger than necessary.
+
+\sub{Why this still leaves a physical question}
+Even a pointwise (P9) permits arbitrarily light states carrying very small weight, and says little about states orthogonal to the selected observables. A scalar density with energy measure proportional to $E^3\,dE$ on $(0,1)$ already has a finite third inverse moment with no gap. Individual orientations, general nonlinear records and the limits of the physical units require separate control. The condition $\beta\ge h^{14}$ restricts the probe size, and the polynomial grids do not exhaust arbitrary macroscopic volumes at fixed cutoff.
+
+\status{The original problem requires a nontrivial theory on $\R^4$ satisfying the specified axioms and a strictly positive physical mass gap for every compact simple gauge group. Neither the construction nor such a gap follows here.}
+
+\pagehead{DXXXIII \quad / \quad 4}{Reading guide and sources}
+\sub{Dependencies}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}X@{}}
+\toprule
+Section & What enters the argument\\
+\midrule
+DXXIV--V & XVII, DV, for the local field bounds and variations. XVIII, DXIX and DXX, for the exterior setup, real Fourier test and chart derivatives.\\
+DXXVI & An independent short-radius identification using XVIII. It does not require the larger array exponent.\\
+DXXVII & DXXIV, local variations and slab reflection. The pressure calculation does not use the comparison models.\\
+DXXVIII--IX & Sheet comparison plus either a single varying orientation or the isotropic pressure. Equation (O4) also uses (P8).\\
+DXXX--II & A local counterexample, an estimate for the actual Wilson grid, and an independent Gaussian comparison.\\
+\bottomrule
+\end{tabularx}
+
+\sub{Literature and scope}
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix} (1977). K. Osterwalder and E. Seiler, \href{https://www.sciencedirect.com/science/article/pii/0003491678900398}{Gauge field theories on a lattice} (1978). These provide the background for physical transfer and positivity. Positive transfer alone supplies no bound uniform in the cutoff.
+
+S. Chatterjee, \href{https://arxiv.org/abs/1602.01222}{The leading term of the Yang--Mills free energy} (2016 preprint). Its weak-coupling free-energy analysis for $U(N)$ is relevant background. Our argument for the susceptibility uses local insertions and a coupling interval. Differentiating a leading free-energy asymptotic twice would require additional control.
+
+A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, especially p. 6, for the full target. Internal references are to \textit{Periodic Wilson Time} XVI--XVIII and the prediction framework in \textit{A Mathematical Theory of Puzzles and Intelligence}. This is a working continuation. No priority claim is made.

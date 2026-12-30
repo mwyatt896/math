@@ -1,0 +1,164 @@
+\pagehead{DLIII \quad / \quad 1}{A diagonal cut on the original cylinder}
+We use the original XX scales, even spatial periods $L_i$ and a time ring of length $T$ divisible by all three. This divisibility is free when taking infinite time at fixed spatial size. For one chosen axis write $(t,x,z)$ for time, its coordinate and the two transverse coordinates. Put $L=L_i=2m$. A layer has label $x-t\bmod L$. It is parametrized by $(t,z)$ with $t\bmod T$.
+
+\sub{Resolve a crossing plaquette}
+On each $tx$ plaquette let $U,V$ denote the two paths from its lower corner to its upper corner, both in layer $d$. Regard $\rho(U),\rho(V)$ as real vectors $u,v$ with inner product $\Re\tr(\rho(U)\rho(V)^*)$. If $a=\sqrt{\beta/d_\rho}$ and $\gamma$ is standard Gaussian measure, then
+\[
+ \int e^{a h\cdot u-\beta/2} e^{a h\cdot v-\beta/2}\,\dd\gamma(h)
+     = e^{a^2 u\cdot v}.
+\]
+Introduce one independent reference variable $h$ for each such factor, keeping the Wilson marginal. Given the links these variables are independent with means $a(u+v)$ and unit covariance. The missing $e^{-\beta}$ per plaquette is constant.
+
+Let $Z_d$ retain all transverse links in layer $d$ and these auxiliary variables with endpoints there. Two distinct, well-separated layers split the conditional integral into two strips. Each $tx$ plaquette crossing a cut now contributes one factor to each side. Every other plaquette belongs to one side or to the cut. All unfixed Haar and Gaussian variables partition accordingly.
+
+\status{A single helix need not separate. We will condition on two, and compute the cost of the mismatch between their boundary data. The augmentation is made separately for each chosen spatial axis.}
+
+\pagehead{DLIII \quad / \quad 2}{What survives the local subtraction}
+Use the centered Wilson cell $D(t,x,z)$ and its XX (U1) residual $W$ on the ring. Each face contribution to $D-W$ has zero conditional mean outside radius $11r/2$ about that face. Each residual is supported within $6r+O(1)$ and has second norm $O(r^{-4})$ in the cylinder limit. Write $P_{a,b}$ for conditional expectation given $Z_a,Z_b$, a projection in complex $L^2$. Let $v_\perp$ be the transverse volume. For time frequency $s$ and transverse momentum $p$ put
+\[
+ Y_j=(T v_\perp)^{-1/2}\sum_{t,z} e^{i(st+p\cdot z)}
+                D(t,t+j,z),\qquad Y^W_j\ \text{defined with } W.
+\]
+For the grid $Q_L=2\pi\mathbb Z/L\bmod 2\pi$ define
+\[
+ F(q)=S_{WW}(s-q,q,p),\quad
+ M=L^{-1}\sum_{q\in Q_L}F(q)=\|Y^W_0\|_2^2,\quad
+ a_k=L^{-1}\sum_q e^{-ikq}F(q).
+\]
+Indeed $a_k=\langle Y^W_0,Y^W_k\rangle$ by discrete orthogonality and simultaneous inversion of the real covariance. The convention uses the complex conjugate on the first vector.
+
+Set $n_0=\lceil40r\rceil$, $N=\lfloor L/4\rfloor$. For $n_0\le n<N$ the separation of layers $0,2n$ in the original sup metric exceeds $20r$. This follows from the triangle inequality modulo $L$, also for displacements wrapping around time. Hence
+\[
+ a_{2n}=\langle Y_0,Y_{2n}\rangle .
+\]
+Likewise $P_{a,b}Y_j=P_{a,b}Y_j^W$ when both cuts are at circular layer distance at least $n_0$ from $j$. In fact a cut test integrated over the auxiliaries uses only links within one layer of its cut. Thus the exact exterior cancellation of (U1) applies. These identities use only the local integration by parts on long rings. The moment estimate can be taken after the limit in time.
+
+\pagehead{DLIII \quad / \quad 3}{A decreasing part and two exact corrections}
+Define
+\[
+ I(n,d)=\tfrac12\sum_{\sigma=\pm1}\|P_{\sigma n,-\sigma d}Y_0\|_2^2,
+ \quad J_n=I(n,m),\quad B_n=I(n,m-n)-J_n.
+\]
+On our index range $M\ge J_n\ge J_{n+1}\ge0$ whenever both indices occur, and $B_n\ge0$. Indeed, with the other cut fixed, moving one cut farther from the observation inside its strip decreases each squared norm. Condition first on the nearer pair. The outside is conditionally independent of the observation, so predicting with the farther pair projects the nearer prediction again. The loss equals the squared distance between the predictions. The upper bound uses (U1) as on page 2.
+
+Write $P=P_{n,n+m}$ and put $D_n^*=\tfrac12\|P(Y_0-e^{ins}Y_{2n})\|_2^2$. Then
+\[
+ \boxed{\Re(e^{ins}a_{2n})=J_n+B_n-D_n^*.}                  \tag{H1}
+\]
+Indeed $Y_0,Y_{2n}$ lie in opposite strips. Conditional independence gives their inner product after projection, while translation by $-2n$ along $x$ gives
+$\tfrac12(\|PY_0\|_2^2+\|PY_{2n}\|_2^2)=I(n,m-n)$. Polarization proves (H1).
+
+\sub{Which boundary moves?}
+Lift the left strip to $n-m\le x-t\le n$. Reflection $(t,x)\mapsto(x-n,t+n)$ is a bijection onto the right strip in lifted coordinates, retaining time modulo $T$. It exchanges the two paths, preserves the cell and sends $Y_0$ to $e^{ins}Y_{2n}$. The near cut is fixed. The far cut has parameter $t$ shifted to $t-m$. Thus $D_n^*$ measures the squared change, divided by two, of the normalized strip prediction on shifting just that boundary. This does not assert invariance of the joint cut law under that shift.
+
+\pagehead{DLIII \quad / \quad 4}{A finite line bound with an explicit error}
+For this line write $\mathcal E(s,p)=\sum_{n=n_0}^{N-1}(B_n+D_n^*)$. The even harmonics suffice. Put
+\[
+ K_N(u)=\sum_{|n|<N}(1-|n|/N)e^{2inu}
+        =N^{-1}\Big|\sum_{j=0}^{N-1}e^{2iju}\Big|^2.
+\]
+At any $q\in Q_L$ test $F$ against the average of the kernels centered at $q$ and $s-q$. The latter center need not belong to the grid. With full grid average denoted by $\operatorname{av}$, positivity gives
+\begin{align*}
+ \frac{N}{2L}F(q)
+ &\le \operatorname{av}_{u\in Q_L} F(u)
+                \frac{K_N(u-q)+K_N(u-(s-q))}{2}\\
+ &=M+2\sum_{n=1}^{N-1}(1-n/N)
+           \cos(n(s-2q))\Re(e^{ins}a_{2n}).
+\end{align*}
+The initial terms cost $2n_0M$ since $F\ge0$. In the rest use (H1). The sequence $(1-n/N)J_n$ decreases from at most $M$ to zero upon adjoining the terminal zero. Summation by parts and the geometric sum bound yield
+\[
+ \boxed{F(q)\le C\left(r+
+      \frac{1}{|\sin((s-2q)/2)|}\right)M+C\mathcal E(s,p).}       \tag{H2}
+\]
+Here $N/L$ is bounded below for large $L$. At a vanishing denominator one may replace its reciprocal by $N$ throughout.
+
+\sub{A possible saving}
+If $|s-2q|\ge c/r$ in circular distance, the same argument bounds the correction instead by $C_c r$ times
+$|h_{n_0}|+\sum_{n=n_0}^{N-2}|h_{n+1}-h_n|$, where $h_n=B_n-D_n^*$. This alternative can retain cancellations. The real-space test below uses the first bound.
+
+\pagehead{DLIII \quad / \quad 5}{Unequal periods and the time angle}
+We can add all three axes by pairing each with time alone. This avoids any common spatial divisor. Let $0<d\le1$ be fixed and $|s|\ge d/r$, with angles measured circularly. Then
+\[
+ F(0)\le C_d r\operatorname{av}_{u\in Q_L}
+        \mathbf1_{\{|s-u|\ge cd/r\}} F(u)+C_d\mathcal E(s,p),     \tag{H3}
+\]
+for an absolute small $c>0$ and sufficiently large $L/r$ depending on $d$.
+
+Indeed on the omitted arc $|s-2u|\ge (1-2c)d/r$. By (H2) its contribution to $M$ is at most
+\[
+    C(cd/r+L^{-1})\big((r/d)M+\mathcal E(s,p)\big).
+\]
+Choose $c$ first and then $L/r$ so that the coefficient of $M$ is below $1/2$. Absorb this term and use (H2) at $q=0$. The factor $r$ multiplying the retained error in $M$ cancels its arc length.
+
+Apply (H3) with $d=1,c,c^2$ in order on axes $i=1,2,3$. After each step the new time angle is $s-u$ and the old spatial frequencies persist. For fixed $u$ this time shift permutes the grid since $L_i\mid T$. Dropping unneeded indicators against nonnegative integrands gives
+\[
+ \operatorname{av}_\omega\mathbf1_{\{|\omega|\ge1/r\}}S_{WW}(\omega,0)
+ \lesssim r^3 \E W(0)^2 + \sum_{i=1}^3 r^{i-1}\mathfrak E_i(T),    \tag{H4}
+\]
+where $\mathfrak E_i(T)=\operatorname{av}_{s,q_{<i}}
+ \mathcal E_i(s;q_{<i},0_{>i})$. The final four-angle average is Parseval. Every average includes the full grid denominator even when the integrand carries an indicator.
+
+\status{The divisibility assumption is on time, never between spatial sides. In particular the proof allows pairwise spatial gcd equal to two.}
+
+\pagehead{DLIII \quad / \quad 6}{Replace every frequency test by one strip test}
+For the chosen axis $i$ write $v_{>i}=\prod_{j>i} L_j$. Form the partial sum
+\[
+ U_{t,x}=v_{>i}^{-1/2}
+       \sum_{y_{>i}} D(t,0_{<i},x,y_{>i}).
+\]
+Let $\widetilde I$ be $I$ of page 3 evaluated with $U_{0,0}$ replacing $Y_0$. Then exactly
+\begin{align*}
+ \mathfrak E_i(T)=\sum_{n=n_0}^{N-1}\Big[
+ &\widetilde I(n,m-n)-\widetilde I(n,m)\\
+ &+\tfrac12\|P_{n,n+m}(U_{0,0}-U_{-n,n})\|_2^2\Big].             \tag{H5}
+\end{align*}
+To see this, apply vector-valued Parseval in $s,q_{<i}$ after taking each conditional expectation. The factor $e^{ins}$ on the second cell changes the time index from $t$ to $t+n$, so its partner at index zero has time $-n$ and coordinate $n$. Translation along $(t,x)\mapsto(t+l,x+l)$ and in earlier axes preserves every cut. Thus all equal-index squared norms have the same mean, leaving exactly the displayed normalizations.
+
+\sub{A remote response at each stage}
+The first stage observes a normalized plane, the second a normalized row and the third a single cell. The first difference in (H5) is a mean of two squared projection losses. All predictions there may use $W$ by (U1). Hence a direct bound is
+\[
+       \mathfrak E_i(T)\lesssim L_i v_{>i}\E W(0)^2 .
+\]
+This recovers a volume cost at the first stage. A useful improvement must exploit the distant cut or the cancellations of page 4. Even at the third stage, bounding each term by $O(r^{-8})$ is insufficient when $L_3/r$ diverges.
+
+\status{The choice of axis order is free. All three tests are computed with the same Wilson marginal and with separately chosen auxiliary fields.}
+
+\pagehead{DLIII \quad / \quad 7}{The test on a physical cylinder}
+At fixed $\beta$ and spatial sides define
+\[
+ \mathfrak B=\liminf_{T\to\infty,\ L_i\mid T\ \forall i}
+                \sum_{i=1}^3r^{i-1}\mathfrak E_i(T).
+\]
+The liminf is joint. By (H4) on the stationary Wilson cylinder,
+\[
+ \int_{|\omega|\ge 1/r} S_{WW}(\omega,0)\frac{\dd\omega}{2\pi}
+                            \lesssim r^{-5}+\mathfrak B .
+\]
+Indeed at fixed parameters the normalized transfer has simple isolated top and is Hilbert--Schmidt. For two fixed local insertions at cyclic separations $\ell,T-\ell$ larger than their supports, expand each intervening power into the top projection plus remainder. After centering, the traces are bounded by $C(\theta^\ell+\theta^{T-\ell})$ for some $\theta<1$, using two spare powers to bound the trace norm. Single insertions converge exponentially too. Thus the time Fourier sums converge uniformly on the grids and the arc averages converge. No rate uniform in parameters is required. Use XX (U1) after passage.
+
+At zero spatial momentum set $S=S_{DD}$, $F=S_{WW}$, $A=S-F$. The proof of XXI, DLI.10 applies directly at this finite spatial mode. In $z=2(1-\cos\omega)$, $S$ has nonpositive third divided differences by the physical transfer and $\|A'''\|_\infty\lesssim r^2$ by compact support and XX (A2). Interpolate at angles $0,\omega_1,5/r$ with $2/r\le\omega_1\le3/r$. For $|\omega|\le1/r$ the last coefficient is nonpositive, so $F(\omega)\lesssim F(0)+F(\omega_1)+r^{-4}$. Average $\omega_1$, then integrate in $\omega$. This proves
+\[
+ \boxed{\Var\Big(v^{-1/2}\sum_y W(0,y)\Big)
+            \lesssim r^{-5}+\mathfrak B+r^{-1}S_{WW}(0,0).}         \tag{H6}
+\]
+
+\pagehead{DLIII \quad / \quad 8}{Diagnostics and scope}
+Under XXI (P4) with $\delta=1$, a sufficient further estimate is
+\[
+                    \mathcal A\mathfrak B\lesssim r^{-5}.
+\]
+Then (H6) selects a coupling with variance $O(r^{-5})$ on each actual spatial torus. By XXI, DXLIV.3 this implies XX (M3) at zero spatial momentum for $b\to\infty$, $b=o(r)$ along these couplings. It would suffice to bound the three mean errors on one common sequence of rings at orders $r^{-5},r^{-6},r^{-7}$, respectively, after coupling averaging. Fatou then applies. These estimates remain open. A universal constant mode would give zero errors in (H5) if every cut revealed it. Such a mode illustrates why low time frequencies require separate control.
+
+\sub{Why the exact reflected identity can fail}
+Consider the two-dimensional massive nearest-neighbor Gaussian scalar with covariance multiplier $(\mu^2+4-2\cos\omega-2\cos q)^{-1}$, $\mu>0$. Take $T=2L$, $s=\pi/L$ and use the field itself in both slots. Layer values separate strips. The line spectrum is proportional to
+\[
+ (1-2\rho\cos(q-s/2)+\rho^2)^{-1},\qquad
+ \rho+\rho^{-1}=(\mu^2+4)/(2\cos(s/2)),\quad 0<\rho<1.
+\]
+Expanding the Poisson kernel, $e^{isk/2}a_k$ is a positive multiple of
+$\sum_{\ell\in\mathbb Z}\rho^{|k+\ell L|}e^{-i\ell\pi/2}$.
+For $0<k<L$ its imaginary part, up to this same multiple, is
+\[
+            (\rho^{L-k}-\rho^{L+k})/(1+\rho^{2L})>0 .
+\]
+Thus for $k=2n$ the two projected vectors in (H1) cannot coincide. The example disproves automatic equality of the predictions on the original ring. It says nothing adverse about smallness of the errors in Wilson theory or diagonal positivity in a limiting state.

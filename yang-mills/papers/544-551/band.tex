@@ -1,0 +1,70 @@
+\pagehead{DL \quad / \quad 1}{Two separated measurements}
+Use $B\ge t^{1.995}$ and $L_{\min}\ge C_*t$ throughout. For two elementary faces $i,j$ at sup separation $n\to\infty$, $n=o(t)$, we obtain
+\[
+ \boxed{\Cov(E_i,E_j)=\tfrac d2 P_{ij}^2+o(n^{-8}).}             \tag{M6}
+\]
+Compute $P$ on the unwrapped infinite lattice. For the disjoint shell replacements take $k=\lfloor n/100\rfloor$ in (C5), with $A_i=(|T_i|^2)^\circ/2$ and $A_j$ similarly. The first error paired against $E_j^\circ$ has size $O(k^{-8-.005})$. Indeed $E_i^\circ-A_i$ lies in the exterior of $j$, and the collar version of the prediction there lies in the exterior of $i$ with norm $O(k^{-4})$. Use both lines of (C5). For the second replacement pair against $A_i$ directly, of norm $O(k^{-4})$. Thus
+\[
+          \E[E_i^\circ E_j^\circ]=\E[A_i A_j]+O(n^{-8-.005}).
+\]
+This step uses the prediction of the second face. Estimating it by the norm of a raw plaquette would lose four powers.
+
+Rotate each $n^2T_i$ to a common coordinate tree with a connector. The squared lengths do not change under the connector. Formula (R3) bounds the remaining frame error by $O_m(n^{-.20})$ since the tests $f_i=n^2e_i$ and $f_j=n^2e_j$ have bounded two-norm. All the resulting readings have bounded fixed moments by (C1). It remains to evaluate their coupled second and fourth moments with error $o(1)$.
+
+\pagehead{DL \quad / \quad 2}{Evaluate the shell moments}
+For either test $f$ in a fixed color take $R_*=\lfloor\sqrt{nt}\rfloor$, $g=\chi_{R_*}G_0 f$, $a=d^*g$, $z=dg$. The cutoff equals one on both supports for large parameters. The sup norm of $f$ is $O(n^{-2})$ and its one-norm is $O(n^2)$. Thus $a,z$ cost $O(1/n)$ through a fixed multiple of $n$, and $O(n^2/s^3)$ on each larger dyadic shell $s$ through the cutoff. The defect $f-\Delta g$ costs $O(n^2/R_*^4)$ per entry on the outer shell. From (R4), summing from $n$ outwards, and (C1),
+\[
+       \|\langle f,X\rangle-D_aM\|_m
+            \lesssim_m n^{1.80}/B+n^2/R_*^2=o(1).
+\]
+The derivative on the reading for $f'$ has leading term $\langle f',P f\rangle$ with the color inner product. The direct error costs $O_m(n^{1.52}/B)$ by the local link estimate, $\|f'\|_1=O(n^2)$ and $\|a\|_\infty=O(1/n)$. In a different color the path rotation may survive. Its coefficient is deterministic and bounded by $C/B$ because the tree paths have length $O(n)$. This gives a test of sup norm $O(n^{-2}/B)$ and costs $O_m(1/B)$ by (C1).
+
+Haar integration on the first factor, using these estimates against products of at most three other readings, gives the Gaussian recurrence with error $o(1)$. Higher fixed moments control all products. No interchange of a growing list of tests with a limit is needed. In particular the Gaussian covariance used at each size may depend on that size.
+
+\pagehead{DL \quad / \quad 3}{From two faces to the spatial sum}
+For disjoint shell cutoffs,
+\[
+ \langle e_i,P e_j\rangle=P_{ij}.
+\]
+Indeed $P\Delta=\Delta P=dd^*$ has finite range. Expanding the two defects kills every term with an inner cutoff, also after applying a further $\Delta$. In the product of the centered squared lengths only two cross pairings per color remain. The coefficient is $2d/4=d/2$, proving (M6). For every separation $N$ up to $20t+O(1)$ the two collar projections at radius $\lfloor N/100\rfloor$ give $|\Cov(E_i,E_j)|\lesssim (1+N)^{-8}$, using ordinary face bounds at small $N$.
+
+\sub{A second residual}
+At scale $t$ define $W'_i=\E[E_i^\circ\mid\mathcal O_t(i)]$ using the fixed collar version, and average into cells as for $D$. These readings are gauge invariant, bounded at fixed parameters and of width $O(t)$ in each axis. By (C5), $\|W'\|_2\lesssim t^{-4}$. At separation greater than $20t$ the difference of $DD$ and $W'W'$ in covariance is zero, by the two conditioning steps. Here we need only the second norm.
+
+At spatial frequency $q$ define
+\[
+ J_t(q)=\prod_{i=1}^3\min\{L_i,t+|1-e^{iq_i}|^{-1}\}.
+\]
+By successive application of XX (S3), the equal-time variance of the normalized Fourier sum of $W'$ is $O(t^{-8}J_t(q))$. Each transverse sum retains the same width in the next direction. By stationarity and Cauchy--Schwarz the same bound applies in absolute value at every time lag. At $q=0$ this is just the triangle inequality squared with $J_t(0)=v$.
+
+\pagehead{DL \quad / \quad 4}{The enlarged energy window}
+Take $b\to\infty$, $b=o(t)$, $bq\to p\in\R^3$ and $b^5J_t(q)=o(t^8)$. For time lag $m/b\to u>0$, subtract $W'W'$ on the entire spatial torus. Its sum is $o(b^{-5})$. Inside the remaining cube of radius $20t$, restoring the omitted $W'W'$ costs $O(t^{-5})$. Rescale $y$ by $b$. The bound on page 3 dominates the rescaled integrand by $C_u(1+|y/b|)^{-8}$. On each fixed compact set (M6) applies uniformly by the sequential criterion since the separation is comparable to $b=o(t)$.
+
+The rescaled principal covariance of cells is $3d/[\pi^4(|y/b|^2+u^2)^4]$ to $o(1)$ on compacts, by the Green limit of XX, DXLIII.8. The six squared two-form components each contribute $1/\pi^4$ before multiplying by $d/2$. The fixed offsets of the cell faces disappear. Dominated Riemann summation and the Fourier integral in XX, DXLIII.9 give
+\[
+ b^5 C_m(q)\longrightarrow
+ \frac{d}{64\pi^2}\int_{|p|}^{\infty}e^{-u z}(z^2-|p|^2)^2\,\dd z .
+\]
+For clarity, the spatial Fourier transform of $(|x|^2+u^2)^{-2}$ is $\pi^2e^{-u|p|}/u$. Apply $-(2ju)^{-1}\partial_u$ for $j=2,3$ successively and multiply by $3d/\pi^4$.
+
+Let $\mu_q$ be the positive transfer measure of $g_q$. Push $b^5\lambda^{\lfloor b\rfloor}\dd\mu_q$ to $w=\lambda^{\lfloor b\rfloor}\in[0,1]$. Every polynomial moment, including the mass, converges by the displayed formula at positive integers. Polynomial approximation gives weak convergence. On bounded energy bands the weight is bounded away from zero and the limiting endpoints have no atoms.
+
+\pagehead{DL \quad / \quad 5}{A sequence outside the old range}
+Since $\lfloor b\rfloor/b\to1$, removing the weight gives for $0\le a<x$
+\[
+ \boxed{\displaystyle
+ b^5\|(\Pi_{x/b}-\Pi_{a/b})g_q\|^2
+ \ \longrightarrow\ \frac d{64\pi^2}
+    \int_a^x(z^2-|p|^2)_+^2\,\dd z .}                           \tag{M7}
+\]
+The hypotheses are those of page 4 with $\sqrt\beta\ge t^{1.995}$ and $L_{\min}\ge C_*t$. At zero momentum the integral from zero is $x^5/5$. The statement concerns one family of spectral measures and requires no claim about the support of other observables.
+
+\sub{A strict comparison}
+Take integer $t\to\infty$, $\beta=t^{3.99}$, cubic even spatial periods asymptotic to $C t$ with $C>C_*$, $b=t/\log t$, and $q=0$. The new price is
+\[
+           \frac{b^5v}{t^8}\sim \frac{C^3}{(\log t)^5}\to0 .
+\]
+Every old choice with $\beta\ge r^{4+\zeta}$ has $r^8\le\beta^2=t^{7.98}$. Thus $b^5v/r^8$ is bounded below by a constant times $t^{.02}/(\log t)^5$, which diverges. This failure persists even for the relaxed fourth-power comparison. It is asymptotic and can be invisible at moderate sizes.
+
+\sub{What is left}
+At much greater volume, the price $b^5v/t^8$ can still diverge. For example $L_i\asymp t^2$ and $b=t^{.9}$ give order $t^{2.5}$. Local estimates alone still allow coherent addition. Moreover, positive measured weight near a transfer level supplies no exclusion of other states nearer the vacuum. Lattice time has not been converted to fixed physical time.

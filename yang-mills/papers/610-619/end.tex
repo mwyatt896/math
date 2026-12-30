@@ -1,0 +1,75 @@
+\pagehead{DCXIX \quad / \quad 1}{A direct test of what the estimates can decide}
+Would a proof of every comparison in this volume already identify the bottom of the physical spectrum? The following test rules out that inference from the precision of (WM) alone.
+
+Work with the entire comparison Gram measure (M), before applying the signed coefficients. For a fixed $q$ in (G), delete all energies $0<u<\varepsilon$ simultaneously in all entries, taking
+\[
+                    \varepsilon=q^{-\nu},\qquad \nu>.002 .
+\]
+The result is still a positive matrix measure, since it is a restriction. For small $\varepsilon$ only zero total momentum can contribute. All individual profiles are bounded independently of spatial index and lag. Thus by the radial volume formula, for every $\tau\ge0$ the changes of the individual Laplace pairings are bounded by
+\[
+                          C\int_0^\varepsilon u^4\,\dd u
+                            =O(q^{-5\nu})=o(q^{-.01}).
+\]
+The same statement holds uniformly over the centered measurements. If finite total mass is desired, first truncate both models at $u=q$ for the positive-time comparisons. The discarded tilted mass is exponentially small at the fixed lower gap by the exponential moment bound of DCXV.2.
+
+Realize the two families on the spaces of square-integrable amplitudes, with the transfer acting by multiplication by $e^{-u/b}$. Adjoin one vacuum vector. The resulting spectral examples agree to the accuracy in (WM), while one has no positive lower edge and the other has an edge $\varepsilon/b$ in lattice units. The fine spectrum is present arbitrarily close to that edge.
+
+\status{These are examples for the information content of the estimate. They are not Wilson laws, counterexamples to the Yang--Mills problem or continuum constructions. They show why using (WM) in reverse to infer a lower spectral gap would be circular.}
+
+\pagehead{DCXIX \quad / \quad 2}{The next physical estimate}
+Write $\alpha$ for the physical lattice spacing on a proposed scaling trajectory. The present mechanism controls a short-distance energy measurement. A fixed physical time corresponds to a lag of order $\alpha^{-1}$ on the transfer. When $\alpha b q^{.002}\to0$, every gap used for (WM) is shorter than that.
+
+For one family of centered gauge-invariant lattice states $A_\alpha$ consider
+\[
+       C_\alpha(t)=
+         \langle A_\alpha,K_\alpha^{\lfloor t/\alpha\rfloor}
+                                         A_\alpha\rangle.
+\]
+A useful next test is to bound, at some fixed physical time $t_0>0$, the successive ratios
+\[
+           C_\alpha((j+1)t_0)/C_\alpha(jt_0),\qquad j\ge1,
+\]
+uniformly below one for nonzero denominators. One needs a common contraction for a dense class after vacuum removal, and a nontrivial limit on the same physical trajectory. A single positive contraction at a short lag is insufficient.
+
+\sub{Why such a test would matter}
+Suppose a continuum Hilbert space and the stated correlations already exist, with spectral measure $\sigma_A$ in physical units. If $C_A(jt_0)\le C_A(t_0)\rho^{j-1}$ for a fixed $\rho<1$, then
+\[
+ e^{-jt_0 E_*}\sigma_A([0,E_*])\le C_A(t_0)\rho^{j-1}.
+\]
+For $E_*<-\log\rho/t_0$, sending $j$ to infinity excludes the mass there. With one common $\rho$ on a dense family this excludes that spectral projection on the entire vacuum complement. This is a conditional test. Its uniform bound is essentially a gap statement and we have not derived it.
+
+The immediate analytical question is whether the error of changing from one observation scale to the next can be estimated in the signed state \emph{relative to its surviving norm}, through a sequence reaching a fixed physical length. Absolute short-distance errors can dominate that norm. Neither the centered sampling rule nor the time split addresses the running of the coupling on its own.
+
+\pagehead{DCXIX \quad / \quad 3}{What was checked}
+\sub{Internal derivations}
+Separate passes considered the exterior expansion, the spatial sum, the positive tests, the spatial lower bound, the centered observation classes and failure cases. A second check of the two-pass estimate retained the crude path derivative in (E6). Improving that derivative merely because the link improved would have been unjustified. The derivation of the three-odd-component condition was checked from the transverse matrices. The common spatial sinc factor cancels from (C7).
+
+\sub{Reproducible diagnostics}
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}
+\toprule
+Source & Scope\\ \midrule
+\texttt{test\_filter.py} & 1,632 exact rational evaluations, a signed cancellation identity, a minorant and the scaling inequalities at 101 choices of the growth parameter.\\[4pt]
+\texttt{test\_geometry.py} & 1,260 generic polarization rank checks, three-odd-component cancellation, shortest reciprocal vectors and geometry at the three contacts.\\[4pt]
+\texttt{pairs.py} & 1,792 augmented matrices at one intersection point. The least observed smallest singular value was approximately $6.69\cdot10^{-6}$. The argument in DCXVII.B uses symbolic independence.\\[4pt]
+\texttt{radial.py} & The inverse identity at 4,096 momenta, exact integer kernel weights and an axial convolution example. At maximum frequency 192 the weighted axial errors were approximately $1.40\cdot10^{-6}$ and $1.75\cdot10^{-11}$ for one and two times.\\
+\bottomrule
+\end{tabularx}
+
+The axial errors are for one test direction. They do not estimate the optimal three-dimensional rates. The tests do not sample the nonlinear Wilson law, certify a continuum extrapolation or constitute a formal proof. All mathematical results here are working arguments subject to review. There is no claim of priority.
+
+\pagehead{DCXIX \quad / \quad 4}{Sources and scope of the comparison}
+\sub{Original sources}
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, \emph{Communications in Mathematical Physics} 54 (1977). The positive transfer formulation is the starting point. Our particular normalization and use of a projected terminal state are given in DCX.
+
+W. Bietenholz and U.-J. Wiese, \href{https://arxiv.org/abs/hep-lat/9510026}{Perfect lattice actions for quarks and gluons}. Free-field blocking and lattice form factors provide context for the separated calculation. The measure used for the estimates in DCXII--DCXIV is the Wilson measure.
+
+S. Christian and W. Detmold, \href{https://arxiv.org/abs/2501.05404}{Aspects of propagator sparsening in lattice QCD}. This is a comparison for the effects of spatial subsampling. The target here is a single band projection of a charge prediction.
+
+A. Aldroubi, J. Davis and I. Krishtal, \href{https://arxiv.org/abs/1312.3203}{Exact reconstruction of spatially undersampled signals in evolutionary systems}. The use of temporal evolution to restore information lost under spatial sampling has precedent. The weighted displacement counts, support estimates and Wilson comparisons here require their own arguments.
+
+A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory}, section 4. The target requires a nontrivial theory on $\mathbb R^4$ satisfying the stated axiomatic standards, with a positive physical gap for every compact simple gauge group.
+
+\sub{Internal dependencies and interpretation}
+Periodic Wilson Time XIV, XXI, XXIV and XXV supply the antecedents indicated in the text. The relevant comparisons in Draft 18 of \emph{A Mathematical Theory of Puzzles and Intelligence} are the cost of summing remote observations in Study 00.2 and the distinction between identical records and different answers in Study 00.3. Here the latter distinction is explicit at a folded momentum and can be altered by giving the observer different face placements.
+
+\status{The original existence and mass-gap requirements remain unresolved by this work. The sharp recovery claims are confined to the specified measurements, price restrictions and scaling windows.}

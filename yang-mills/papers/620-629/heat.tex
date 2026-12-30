@@ -1,0 +1,116 @@
+\pagehead{DCXXI \quad / \quad 1}{Reconstruct the whole smoothed prediction}
+Take XXVI (G) with $b=h$, $\theta=1$, $q\to\infty$, $q\le h$,
+\[
+       \sqrt\beta\ge h^{7/2}q^{.10},\qquad
+       L_{\min}\ge C_* h q^{.025}.
+\]
+Use even spatial periods divisible by $h$ and the cylinder predictions of DCX. Set $\lambda=1$ for the original displaced family, or $\lambda=2$ for the full centered family of DCXVII with even $h$. The latter requires access to half-grid placements. Use one family at a time. For an integer smoothing time $m$ let
+\[
+ N=m/h\longrightarrow\infty,\qquad N=o(\log q),\qquad R=\lambda\pi .
+\]
+Write $Y_j$ for a real linear combination of coarse predictions at lag $j\ge0$ in whole slabs. Let $M$ sum the absolute coefficients over all lags and origins. Bound the displacement radius $D$ in grid units by $q^{.001}$. First keep integer lags at most $q^{.001}$. Page 2 removes the lag cap for finite lists. We study
+\[
+ W=K^m\Big(Z_1-\sum_j K^{jh}Y_j\Big),\qquad
+ \eta=\frac{\|W\|}{\|K^m Z_1\|}.
+\]
+There is no spectral projection. The question concerns Hilbert space predictions on the original transfer, with the same smoothing applied to both sides.
+
+\sub{The sharp exponential rate}
+For $\log(2+M)=o(N)$ every such list satisfies
+\[
+         \limsup \frac{\log(1/\eta)}{N}\le 2R .                    \tag{H1}
+\]
+Two adjacent times attain the limit with $M=O(N)$ and $D=O(N^4)$. Every smaller positive rate can be attained or exceeded with bounded price and $D=O(N)$. A single time cannot give a positive rate at subexponential price and radius.
+
+\sub{The spatial radius must grow}
+For any positive rate $\gamma$ and subexponential price one needs $D\gtrsim_\gamma N$. Indeed choose $0<a<\min(R,\gamma/2)$. The unweighted error in the ball $r\le a$ in (H3), retaining the $r^2$ factor, is at least $c_a\exp[-C_a(1+D+\log(2+M))]$ in norm by DCXVIII.4. Common smoothing costs at most a factor $e^{2Na}$ in recovering this norm. Thus $D=o(N)$ on any subsequence precludes rate $\gamma$.
+
+\status{The rates in norm are $2\pi$ and $4\pi$ respectively. The difference comes from the changed observation geometry. Both estimates inherit the separated Wilson comparison of XXVI.}
+
+\pagehead{DCXXI \quad / \quad 2}{Keep all the total momenta}
+Let $\mu$ be XXVI (M) for the residual before common smoothing, inserting $e^{-ju}$ for lag $j$, and using (C3) for centered readings. Put $A=3d/(8\pi^2)$. Expanding the square with (WM) and using (G1) gives
+\[
+ h^5\|W\|^2=\int e^{-2Nu}\,\dd\mu+O((1+M)^2q^{-.01}),\qquad
+ h^5\|K^m Z_1\|^2=\frac{A}{(2N)^5}+O(q^{-.01}).                   \tag{H2}
+\]
+Indeed each gap $2m+(i+j)h$ lies between $C_0'h$ and $h q^{.002}$ eventually. The norm comparison after division has squared-error remainder $O(N^5(1+M)^2q^{-.01})$, negligible against every fixed exponential in $N$. To see this also for the denominator correction, the model integral is $O((1+M)^2)$ by the bound below.
+
+At total momentum zero, write $v$ for the first momentum, $r=|v|$ and $P_j$ for the cosine polynomial summed over origins at lag $j$. The contribution to the integral is
+\[
+ \frac d{(2\pi)^3}\int_{\R^3} r^2 e^{-4Nr}
+       \left|1-L(v)\sum_j e^{-2jr}P_j(v)\right|^2\dd^3v,\qquad
+ L(v)=\frac{1-e^{-2r}}{2r}\prod_i\operatorname{sinc}(v_i/\lambda).
+                                                                    \tag{H3}
+\]
+For the centered upper construction average each stencil equally over all eight origins. At total momentum $2\pi n$ this kills every term with any odd $n_i$ by the character sum, on both legs separately. Thus in either upper construction every surviving nonzero row has $u=|v|+|2\pi n-v|\ge2R$.
+
+In either family $\int e^{-u}\dd\mu\le C(1+M)^2$. All elementary amplitudes are bounded, and $u\ge(|v|+2\pi|n|)/2$ absorbs the quadratic weight, integral and sum. For any $0<a<R$ the entire region $u\ge2a$ therefore costs at most $C(1+M)^2 e^{-2a(2N-1)}$ in (H2). This split estimates a positive integral and requires no operator cutoff.
+
+\sub{Remove the lag cap}
+For $j>J_0=\lfloor q^{.001}\rfloor$, contractivity bounds the smoothed norm of any one probe by its value at $J_0$. At that lag the zero row of its model square costs $O(J_0^{-5})$ by radial integration with $|L|\le1$, and the other rows cost $O(e^{-c J_0})$ even without the origin average since $u\ge2\pi$ there. Applying (WM) at $2m+2J_0h$ and dividing by the fine norm, discarding the late terms therefore changes $\eta$ by at most
+\[
+                 C M N^{5/2}q^{-.0025}.
+\]
+The same bound holds in the model. Thus (H2) is used for truncated lists only. All rates below persist for arbitrary finite nonnegative lag lists since the extra norm error is smaller than $e^{-cN}$ for every fixed $c$.
+
+\pagehead{DCXXI \quad / \quad 3}{Approach the first spatial zero}
+Write $S=\prod_i\operatorname{sinc}(v_i/\lambda)$. For lags $0,J$ with $J\ge1$, the analytic inverse on $r<R$ is
+\[
+       p_0=\frac{r\coth r+r\coth(2Jr)}S,\qquad
+       p_J=-\frac r{S\sinh(2Jr)} .
+\]
+Indeed $L(p_0+e^{-2Jr}p_J)=1$, with removable values at zero. First use $J=1$. For $a=R-2\delta$, $0<\delta<R/20$, we construct periodic extensions agreeing through $R-\delta$ with Fourier absolute sum at most $C/\delta$.
+
+Use the period box $[-R,R]^3$. Multiply the radial numerators by a fixed smooth radial cutoff equal to one through $R$ and zero past $1.05R$. Their periodic extensions have bounded Fourier absolute sum. Twice integrating by parts in each active coordinate gives $C\prod_i(1+|k_i|)^{-2}$ since the opposite face values agree and the derivative jumps are bounded. Replace each inverse sinc by $f_\delta$, cut smoothly to zero within $\delta/2$ of the ends and unchanged through $R-\delta$, with cutoff derivative $O(1/\delta)$. Then
+\[
+ \|f_\delta\|_2\lesssim\delta^{-1/2},\quad
+ \|f_\delta'\|_2\lesssim\delta^{-3/2},\quad
+ \sum_k|\widehat f_\delta(k)|\lesssim\delta^{-1}
+\]
+by the simple poles and Cauchy--Schwarz with weights $1+\delta^2 k^2$. Write $f_\delta=f_*+(f_\delta-f_*)$, where $f_*$ is fixed, smooth and agrees through $.8R$. Terms with two differences vanish on the radial support since $.8\sqrt2>1.05$. Multiplying Fourier series gives the claimed price.
+
+The period $2R$ gives precisely the permissible frequencies $\lambda^{-1}\mathbb Z^3$. For $\lambda=2$, place one eighth of each coefficient at each origin. At any surviving row $n$ the two leg arguments $v,2\pi n-v$ give identical cosine products. For $\lambda=1$ this holds without averaging. All nonzero rows are still included in the tail of page 2.
+
+At fixed $\delta$, the local reproducing kernels of DCXVIII.3 give uniform error $\le e^{-2RN}$ on $r\le a$ with $D=O_\delta(N)$ at no extra price. They preserve evenness in each coordinate, and grouping sign orbits as cosine products preserves the absolute sum. By (H2)--(H3) and the full tail bound,
+\[
+                \eta\lesssim (1+M) N^{5/2} e^{-2aN}.               \tag{H4}
+\]
+
+\pagehead{DCXXI \quad / \quad 4}{A moving cutoff and a converse}
+Take $\delta=1/N$. In coordinates $y=v/\lambda$ use the product in three dimensions of the normalized-measure convolution kernels
+\[
+ K_l(t)=\cos^{2l}(t/2)\sum_{j=-2l}^{2l}e^{ijt},\qquad l=\lceil N^4\rceil .
+\]
+The Fourier weights lie in $[0,1]$, equal one through $l$ and vanish past $3l$. At each target point use the inverse sine chart of DCXVIII.3. In $\sin t_i$ the shifted inverse is analytic in a polydisk of radius $c/N$ with bound $CN^3$. Indeed the sinc poles are at distance at least $2/N$ in $v$ and the radial numerators are analytic in $r^2$ on a fixed neighborhood of the real compact range. On a smaller real cube of radius $c'/N$ the extension agrees with this inverse.
+
+Taylor expansion through total degree $k=\lceil C_R N\rceil$ has error $O(N^3 2^{-k})$ there by Cauchy estimates and global polynomial sup norm $O(N^3(CN)^k)$ in the sine variables on the real torus. The kernel reproduces the polynomial at zero. Off the cube the product kernel is bounded by $(4l+1)^3 e^{-c''l/N^2}$. These bounds give error $\le e^{-2RN}$ for large enough $C_R$. Thus (H4) gives $\eta\lesssim N^{7/2}e^{-2RN}$.
+
+\sub{What no displacement list can remove}
+In (H3) take $v=(R-t,v_\perp)$ with $|v_\perp|\le N^{-1/2}$ and $0<t<c/\max(N,1+M)$. Then $r=R+O(1/N)$, $|L(v)|\lesssim t$ and the polynomial sum has modulus at most $M$. For small $c$ the residual is at least $1/2$. Integrating and using (H2) gives
+\[
+           \eta\gtrsim\frac{N^2 e^{-2RN}}{\sqrt{\max(N,1+M)}} .
+\]
+This proves (H1), including for independently weighted centered origins. With a fixed price cap $P$, use instead $t\in[s,2s]$, $s=c/(1+P)$, and a fixed transverse disk small enough that $r\le R-s/2$. This bounds the rate by $2R-s$. Together with page 3 the loss at large fixed $P$ is of order $1/P$.
+
+\sub{An additional collision bound}
+Use also $v'=(-R-t,v_\perp)$, a period translate. The spatial polynomials agree there. The two $L$ values have opposite signs and modulus $O(t)$. Residuals below $1/2$ at both points require the real polynomial sums including lags to differ by at least $c/t$. They differ by at most $CMt$ since the radii differ by at most $2t$ and $\sup_{j\ge0}2je^{-jR}<\infty$. Integrating both strips as above thus allows width $c/\max(N,\sqrt{1+M})$ in place of $c/\max(N,1+M)$. This sharper estimate even permits $\log(2+M)=O(N)$ in (H2) and the lag truncation. It bounds the rate by $2R+\frac14\limsup N^{-1}\log(2+M)$ in that range.
+
+\pagehead{DCXXI \quad / \quad 5}{Which resources buy an exponential rate?}
+Let $\Gamma(P)$ be the supremum of $\liminf N^{-1}\log(1/\eta)$ for sequences of price at most $P$. Pages 3--4 prove $2R-\Gamma(P)\asymp P^{-1}$ as $P\to\infty$. At the other end,
+\[
+ \Gamma(P)=0\quad(0\le P\le1),\qquad
+ \Gamma(1+\epsilon)\asymp\epsilon\quad(\epsilon\downarrow0).
+\]
+Indeed $|L|\le(1-e^{-2r})/(2r)=1-r+O(r^2)$ near zero. On $3\epsilon\le r\le4\epsilon$ a budget $1+\epsilon$ leaves residual at least $\epsilon$ for small fixed $\epsilon>0$. This gives the upper rate $8\epsilon$ and the assertion for $P\le1$ by monotonicity and the zero estimator.
+
+For the lower rate, use page 3 with a large fixed $J$. Extend $p_0,p_J$ by keeping the constants $1,0$ and multiplying their differences from those constants by a smooth radial cutoff in $Jv$ equal to one through radius two and zero past three. Each difference in coordinates $Jv$ has fixed-order derivatives $O(1/J)$ by the displayed formulas. Its Fourier coefficients after cutoff cost $O(J^{-4}(1+|k|/J)^{-5})$ by rescaling and integration by parts. Hence $M\le1+C/J$. Take $J\asymp1/\epsilon$ large enough and apply the fixed-buffer approximation with $a=1/J$.
+
+\sub{A single time still sees the cusp}
+Suppose $\eta\le e^{-\gamma N}$ for fixed $\gamma>0$, one lag $j$ and $\log(2+M+D)=o(N)$. Then $j=o(N)$, since otherwise on a fixed shell inside $0<r<\gamma/2$ the response tends to zero along a subsequence. Take $F=e^{\sigma N}$ with $0<7\sigma/2<\gamma$. The Schwartz test $\varphi(Fv)$ of DCXVII.8 annihilates $P_j$ and constants. On $r\le1/N$ the inverse $e^{2jr}/L$ equals $1+(1+2j)r+O((1+j)^2 r^2)$. The test integral of the difference from $P_j$ thus has modulus $\gtrsim F^{-4}$ since the linear moment is nonzero and the discarded tails decay faster than every power of $F^{-1}$. Weighted Cauchy--Schwarz as there gives $\eta\gtrsim N^{5/2}F^{-7/2}$ by (H2)--(H3), a contradiction.
+
+\sub{At and below unit price}
+For fixed $0\le P\le1$ the least error tends to $1-P$, and at $P=1$ it is asymptotic to $\sqrt{30}/(4N)$. The residual in (H3) is at least $1-P|L|$. The undisplaced, unlagged probe times $P$ realizes this throughout $r<R$, with exponentially small tails in squared norm by page 2, using the origin average for $\lambda=2$. After normalization the radial probability has density proportional to $r^4 e^{-4Nr}$. Since $L=1-r+O(r^2)$ uniformly at zero, the squared residual at unit price averages to
+\[
+                    \frac{5\cdot6}{(4N)^2}+O(N^{-3})
+\]
+by direct integration. At smaller prices it tends to $(1-P)^2$. The errors from (H2) and the late lags are negligible at these orders.

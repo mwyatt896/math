@@ -1,0 +1,50 @@
+--- memory.py ---
+replica pair states: 590490
+free-cylinder face pivots: 10260
+wall records: 65536 Jeffreys wall 0.000190731, lifted 0.0413604
+--- patch.py ---
+anchor fillings: 10692
+SU(2) cap and forest identities: 1792
+Gaussian weighted Hessians and integrated cap responses: 40
+Metropolis log ratio checks: 200
+--- mesh.py ---
+four-dimensional box and terminal-cap edges: 179268
+SU(2) filling jets: 1944 plaquette Hessians: 4176 nonzero prefix rotations: 462
+two-collar symmetric KL identities: 96
+--- labels.py ---
+Q3 dyadic forest and seam tests on six collars: 13813 chords
+Q4 and Q7: four joint laws, 64 ratio comparisons
+Q10-Q11 entropy and rank checks: 21 product channels
+--- relative.py ---
+Periodic endpoint predictions and physical moments: 810
+Relative losses, two threshold integrals and truncated bounds: 486
+Noisy hidden-sign countermodel pairings: 64
+--- filters.py ---
+Y3 transverse Fourier comparisons: 48
+Y3 normal-frequency samples: 54
+Y1, Y8 and Y10 median-ball comparisons: 24
+Y2 and Y9 SU(2) frame comparisons: 48
+--- rare.py ---
+R2: 160 binary pin and sign chains
+R1-R3: 80 product likelihood and conditional projection checks
+R4: all 96 shared two-link wedge products are minus identity
+R4-R5: 80 SO(6) cell identities, conjugations and low-energy transitions
+--- pricebest.py ---
+coarse SU(2) link products and symmetric Hessian bounds: 192 cases
+noncommuting column telescoping: 84 rectangles
+finite boundary Green and projection comparisons: 18 rectangles
+reflected dipole comparisons: 18 rectangles
+--- trace.py ---
+C1-C8: eight gauge-reduced Z2 spatial cubes, 32 opposite-slice laws.
+U(1) circle: five 96-point quadratures and first Bessel coefficients.
+C9: 17 nonuniform stationary/periodic asymptotic comparisons.
+Spectator trace test: 12 cases.
+--- latent.py ---
+Positive two-bit transfer: 16 mark patterns, 57 rank-one conditional laws, 5 powers
+Record triples: 185193 full paths for two oriented gap insertions: 65536
+Nonreversibility norm 0.183834, marked moment 0.05772092
+Open factors, Doob normalization and six closed adjacent flow laws passed.
+--- overflow.py ---
+Alternating abutting collars: 22 ring laws, 11 operator bounds, 481 exit comparisons, 195 deletion bounds.
+Fitting-only spectral products: 10 complex excursion tails: 72
+All eleven suites passed.

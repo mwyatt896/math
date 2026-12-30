@@ -1,0 +1,70 @@
+\pagehead{REVIEW \quad / \quad 1}{Which shortcuts fail?}
+\sub{A slow two-state factor}
+Take an arbitrary positive reversible finite transfer $K_0$ with top eigenvalue one. Tensor it with the symmetric Markov matrix with diagonal $(1+e^{-\delta})/2$ and off-diagonal $(1-e^{-\delta})/2$, where $\delta>0$. The normalized trace at time $t$ acquires just the factor $1+e^{-t\delta}$. Its logarithm changes by at most $\log 2$ over the entire volume. The gap is now at most $\delta$.
+
+The extra state needs only a bit at a slice cut. If the reading is that bit at a prescribed time in each slab, its conditional exit over a stride is $(1-e^{-b\delta})/2$. This can tend to zero without exhausting any growing storage budget. The example is a competing abstract model. It does not add a spectator to the physical Wilson theory.
+
+\sub{Two distinct kinds of rare event}
+CDLXXXIII rules out a uniform conditional contraction at every original wall for its specified gauge group and grid. In CDLXXXIX an event defined by excessive storage has small transfer norm. The statements concern different records and different quantifiers. In particular, (F1) is an integrated operator estimate. It does not make the conditional laws at every wall mix.
+
+\sub{A nonuniform limit}
+For each fixed system (E10) allows all measurable events to be tested on a sufficiently long ring. Its proof uses a density lower bound which may deteriorate. By contrast (F2) needs no acceptable rate of convergence as the volume grows. The probability bound has already been obtained for every even number of slabs. Taking roots extracts a norm at fixed parameters.
+
+\status{A proof that the original action excludes persistent questions within the budget would require more than storage counts. The two-state example tests that inference, even if all operator approximations were exact.}
+
+\pagehead{REVIEW \quad / \quad 2}{Independent checks and reproducibility}
+The source archive includes the complete text, eleven offline check suites, a driver and its recorded output. Run \texttt{python3 -B check.py} next to \texttt{wilson.tex} with NumPy and SciPy and with assertions enabled. The tests include the following.
+
+{\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Wall law} & 590,490 replica states, 10,260 face pivots and 65,536 wall records.\\
+\textbf{Geometry} & 10,692 anchor fillings, 179,268 four-dimensional edge cases, 1,944 $\mathrm{SU}(2)$ filling derivatives and 4,176 plaquette Hessians.\\
+\textbf{Readings} & Tree paths, entropy, relative losses, sheet covariances, noncommuting products, frustrated $\mathrm{SO}(6)$ cells and reflected dipoles.\\
+\textbf{Trace} & Small binary gauge systems, circle quadrature, product affinities and the two-state example.\\
+\textbf{Exact records} & A positive two-bit chain. All 16 mark patterns, 57 conditional product laws, 185,193 record triples and 65,536 fine paths with two oriented insertions.\\
+\textbf{Budget} & 22 alternating ring identities, 481 exit comparisons, 195 event deletions, 10 spectral products and 72 complex resolvent truncations.
+\end{tabularx}}
+
+\sub{What the checks establish}
+The matrix tests compute both sides through different representations, including direct path enumeration. The open and stationary versions independently fix the powers of the vacuum eigenvalue. The last proof was also checked separately for cap double-counting, the small-volume rounding of the face count and adjoint order for the directed record chain.
+
+\status{The tests passed in the preparation environment. Finite identities and numerical checks cannot certify a uniform analytic estimate. The proofs are research drafts, without formal verification, independent external refereeing or a claim of priority.}
+
+
+\pagehead{REVIEW \quad / \quad 3}{Prior work and the points to compare}
+\sub{Transfer and geometry}
+The physical transfer construction belongs to the classical lattice literature. See M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Communications in Mathematical Physics 54 (1977), 283--292}, and K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Annals of Physics 110 (1978), 440--471}. The positivity in those constructions is essential here. We make no corresponding reversibility assertion about $C$.
+
+For comparison with the asymptotics of the original bulk partition function see S. Chatterjee, \href{https://arxiv.org/abs/1602.01222}{The leading term of the Yang--Mills free energy}. Our quantity in (C6) divides the periodic partition function by the vacuum contribution at the same spatial volume. This cancellation changes the scale of interest.
+
+\sub{Dependence and trace}
+A. Lapidoth and C. Pfister, \href{https://www.isiweb.ee.ethz.ch/papers/docu/alap-pfis-2019-2.pdf}{Two Measures of Dependence} (2019), Lemma 6, identify the order-one-half product optimization with a largest singular value on finite alphabets. Equation (C2) uses the corresponding integral argument and identifies its kernel with a power of the physical transfer. For related boundary information and replica ideas see \href{https://arxiv.org/abs/0704.3906}{Wolf, Verstraete, Hastings and Cirac} and \href{https://arxiv.org/abs/1001.2335}{Hastings, Gonzalez, Kallin and Melko}. The cyclic permutation in (C7) is applied to the square root of a classical two-slice density.
+
+\sub{Switching off interactions}
+The positive split on page 92 is related to \href{https://arxiv.org/abs/cond-mat/0602325}{Mak's stochastic potential switching} and the \href{https://arxiv.org/abs/0710.1177}{stochastic cutoff of Sasaki and Matsubara}. The application here first telescopes an integrated logarithm. It then reveals the active first-cap neighborhoods to obtain exact conditional independence. It makes no Monte Carlo runtime claim.
+
+\status{These are targeted comparisons. The estimates to scrutinize here are the differentiated filling and localization argument, the cost of the exact record and the uniform transfer bound for the discarded records.}
+
+\pagehead{REVIEW \quad / \quad 4}{The next question inside the budget}
+Let $W_c$ keep just the straight coarse links, at all corners of the slab. Even when the record fits, the exceptional values and random marks may add information. A useful next step is to test whether a persistent reading can depend essentially on those additions. Here is a precise sufficient route with a check on the constants.
+
+With the stationary law and $\mathcal E$ from (E6), seek volume- and spacing-independent $A,D<\infty$ along a physical scaling family such that
+\[
+ \begin{aligned}
+ \E\operatorname{Var}(f\mid W_c)&\le A\mathcal E(f)
+                     && (f=\mathbf1_E,\ E\subset F),\\
+ \operatorname{Var}(g)&\le D\mathcal E(g)
+                     && (g\text{ a function of }W_c).
+ \end{aligned}
+\]
+Take $g=\E[f\mid W_c]$. Stationarity gives $\mathcal E(f-g)\le2\|f-g\|_2^2$, so $\mathcal E(g)\le(2+4A)\mathcal E(f)$. Orthogonality gives
+\[
+             \operatorname{Var}(f)
+               \le [A+D(2+4A)]\mathcal E(f).
+\]
+For events of mass at most half this implies $\Phi_F\ge1/(2[A+D(2+4A)])$. Thus (F4) and (E5)--(E6) would give the finite-volume gap estimate for $b a_{\rm lat}\to\ell>0$, $d/b\to0$ and $h\to\infty$. Neither inequality is proved. The first is a test of whether the added information is dynamically necessary. The second still requires a genuinely long-distance estimate for the interacting coarse law.
+
+\sub{The original question}
+Even a positive bound on such a family needs a justified infinite-volume and continuum construction, identification of the limiting fields, nontriviality and transfer of the spectral bound to the reconstructed theory. See \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe and Witten, Quantum Yang--Mills Theory, p.\ 6}. A slower lattice mode could also have no overlap with the limiting physical fields.
+
+\status{Open. No construction and positive physical gap on $\R^4$ for every compact simple gauge group has been established here.}
+

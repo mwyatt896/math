@@ -1,0 +1,77 @@
+\pagehead{DCXXVII \quad / \quad 1}{The least number of visible energies}
+Let $L=\log(1/\eps)\to\infty$, $H/L\to\infty$ and $T/H\to\infty$. Let $d_*$ be the fewest atoms of a purely atomic positive measure needed to satisfy (R) at integer times $H,\ldots,T$. Then
+\[
+ \boxed{\displaystyle d_*=(1+o(1))\,\frac{L}{\pi^2}\log(T/H).}    \tag{D1}
+\]
+The upper bound holds even at all real times in that interval. The lower bound also holds for signed exponential sums with real exponents. $d_*$ is the minimum compatible count. The actual Wilson count has no such upper bound from (R).
+
+\sub{Avoid charging the least eigenvalue for rounding}
+Put $\ell=\pi^2/L$ and let $s_j$ be the nearest integer to $H e^{j\ell}$, starting at $j=0$ and stopping before the unrounded time exceeds $T/3$. Then $H\le s_i+s_j\le T$. Write $\log s_j=\log H+j\ell+\delta_j$, $|\delta_j|\le 1/H$. The model Gram matrix is $g(\log s_i-\log s_j)$, by DCXXII. On $[-\pi,\pi]$ with normalized measure, Parseval and Taylor expansion give
+\[
+ \left\|\sum_j c_j e^{ijv}(e^{iv\delta_j/\ell}-1)\right\|_2
+   \le \sum_{k\ge1}\frac{(\pi/(H\ell))^k}{k!}\|c\|_2=o(\|c\|_2).
+\]
+Use Fourier inversion of $g$ and restrict its positive integral to $|u|\le\pi/\ell$, setting $v=\ell u$. The preceding estimate bounds the model Gram form below by
+\[
+   (1-o(1))\,\ell^{-1}\min_{|u|\le\pi/\ell}\widehat g(u)\,\norm{c}_2^2
+      \ \gtrsim\ \ell^{-5}e^{-\pi^2/\ell}\norm{c}_2^2.
+\]
+Here $\norm{c}_2$ denotes the Euclidean norm. The explicit transform (M1) is decreasing for large positive $u$. Its minimum on any fixed compact interval is positive. This proves the displayed bound.
+
+\pagehead{DCXXVII \quad / \quad 2}{Match the constant from above}
+The measured matrix has entries $(2\sqrt{s_i s_j})^5 C(s_i+s_j)/A$. By (R) and exponential decay of $g$, its perturbation has row sums in absolute value $O(\eps/\ell)$, smaller than the lower bound on page 1 by a factor $O(\ell^4)$. Thus it has full rank. Each exponential adds at most one rank, so the number of times gives the lower bound of (D1).
+
+\sub{A positive sum with the right spacing}
+Put $a=\pi^2/(L+8\log L)$, $E_j=e^{ja}$, $j\in\mathbb Z$. Use the positive sum
+\[
+                  C_a(t)=\frac{A a}{24}\sum_j E_j^5 e^{-tE_j}.
+\]
+The relative profile is a periodization of $e^{5v-e^v}/24$ sampled at $v=\log t+ja$. Integrating one period and unfolding gives Fourier coefficients $\Gamma(5-2\pi i k/a)/24$, with constant one. The recurrence and $|\Gamma(1+iu)|^2=\pi u/\sinh(\pi u)$ bound the total nonconstant contribution by
+\[
+                  C a^{-9/2}e^{-\pi^2/a}=o(\eps).
+\]
+Absolute convergence justifies the Fourier series. This is the logarithmic quadrature used in positive exponential approximation.
+
+Keep individual nodes for $L/T\le E_j\le4L/H$. They number at most $1+a^{-1}\log(4T/H)$. The upper tail costs $o(\eps)$ at every $t\ge H$, by comparison to the decreasing integral of $x^4 e^{-x}$ starting at $4L e^{-a}$. Direct truncation at small energies would cost many more nodes. Instead use positivity again.
+
+\status{The constant $\pi^2$ enters twice. In the lower bound the Gram transform is tested out to frequency $\pi/\ell$. In the upper bound the first nonconstant Fourier coefficient occurs at $2\pi/a$. The two different transforms give exactly the same leading price.}
+
+\pagehead{DCXXVII \quad / \quad 3}{Compress the low tail without losing the edge}
+Replace the part $E_j<L/T$ by its $p=\lceil4L\rceil$ node Gaussian rule as on DCXXIV.5. The discarded measure has mass at most $CA(L/T)^5$. For $t\le T$ the relative error is bounded by $C L^5(e L/(2p))^{2p}=o(\eps)$. Together the three errors are below $\eps$. Adding $O(L)$ nodes is lower order since $\log(T/H)\to\infty$. This proves (D1).
+
+\sub{A second property of the same sum}
+Let $b$ be the largest replaced energy, $b\asymp L/T$, and put $q=e^{-a}$. In coordinates $y=E/b$ the replaced atoms have locations $q^j$ and weights proportional to $q^{5j}$, $j\ge0$. The degree-$p$ orthogonal polynomial $P(y)=\sum_{k=0}^p c_k y^k$ therefore satisfies
+\[
+ \sum_{k=0}^p\frac{c_k}{1-xq^k}
+   =C\,\frac{\prod_{j=0}^{p-1}(x-q^{5+j})}{\prod_{k=0}^p(1-xq^k)}.
+\]
+Indeed the left side vanishes at the listed numerator roots by orthogonality, and the numerator degree is at most $p$. Multiply by the respective denominators $1-x$ and $1-xq$ and evaluate at their zeros. For Gaussian nodes $y_i$ this gives
+\[
+ \sum_i y_i^{-1}=-c_1/c_0
+    =q^{1-p}\frac{1-q^{5+p}}{1-q^5}\frac{1-q^p}{1-q}
+    =O(L^2),
+\]
+since $ap$ is bounded. Thus the smallest energy is at least $c/(TL)$. By (J5) this is the best possible order. The same positive example reaches the least count to leading order and the largest possible edge up to factors.
+
+For $T/H\ge4L$, take consecutive retained nodes just above $L/T$. In the interior between $L/T$ and $4L/H$ the retained levels have log spacing $a\sim\pi^2/L$. In particular the order $1/n$ of relative resolution in (L1) above the transition cannot generally be reduced to $o(1/n)$ there.
+
+\pagehead{DCXXVII \quad / \quad 4}{How tight is the count?}
+For $r=\log(T/H)$ the argument brackets the first correction as well. With absolute constants in the errors, for large $L$ and $H/L\to\infty$,
+\[
+ \begin{aligned}
+   \pi^2d_* &\ge (L+4\log L) r-O(L+r),\\
+   \pi^2d_* &\le (L+\tfrac92\log L)r+O(L+r).
+ \end{aligned}
+\]
+In the lower bound replace $\pi^2/\ell$ by $L+4\log L-C$. Then the ratio of perturbation to model lower bound is at most a constant times $\eps\ell^4\exp(\pi^2/\ell)=O(e^{-C})$. The rounding estimate still tends to zero. A fixed large $C$ suffices. For the upper bound use $\pi^2/a=L+(9/2)\log L+C$ to bound the nonconstant Fourier terms by a small fixed fraction of $\eps$. The low and high tails have the same estimates and the low tail still costs $O(L)$ nodes. The interval margins in the two counts cost $O(L)$ and the shifts by $C$ cost $O(r)$.
+
+\sub{What this means for the example cylinders}
+With the deliberately weakened tolerance $R^{-.004}$ in DCXX.2, every admissible positive spectrum has at least
+\[
+               \left(\frac{.002}{\pi^2}-o(1)\right)(\log R)^2
+\]
+distinct levels. The formula gives a lower bound on the number of levels required to describe the full record. In particular a fixed-dimensional representation with the same linear time evolution at every integer time cannot realize these records at that accuracy. A nonzero overlap at multiple levels is consistent with a finite number of field types.
+
+The same count is attainable by an abstract positive transfer fitting the scalar inequalities. This construction says nothing about whether a spectrum with so few levels could meet the other Wilson identities or all the measured cross correlations.
+
+\status{The lower proof and upper construction do not assume a specific relation between $L$ and $r$ beyond the stated growth conditions. The second-order coefficient is left open.}

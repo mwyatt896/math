@@ -1,0 +1,67 @@
+\pagehead{CDXXXVIII \quad / \quad 1}{A width test for nonlinear transport}
+Use the unprojected periodic four-dimensional Wilson law, with normalized real trace action in a compact connected unitary matrix group. Assume all periods at least five. Along one lattice direction fix in advance $b$ distinct longitudinal levels. At level $i$ preselect $w_i\ge1$ parallel forward links. Adjacent links in the transverse directions are allowed. No plaquette touches selected links at two different levels.
+
+Condition on all unselected links. At each level transport the selected links to common endpoints by paths determined by unselected data alone. Write the resulting group elements as $V_{ij}=A_{ij}U_{ij}B_{ij}$ and set
+\[
+  X_i=V_{i1},\qquad Z_{ij}=X_i^{-1}V_{ij},\qquad
+  R=\sum_{i=1}^{b}w_i^{-1}.
+\]
+Reveal all $Z_{ij}$ as well. Call this enlarged record $\mathcal E$. Given it, the $X_i$ are independent. Indeed product Haar in each level splits into Haar on $X_i$ and on relative variables $Z_{ij}$ for $j>1$. The conditional density is a product across levels by the plaquette observation.
+
+\sub{The class of instruments}
+Allow an ordered product $P$ using each $X_i$ once with arbitrary $\mathcal E$-measurable group multipliers before, between and after the factors. This includes nonlinear pooling of the links at each level. In fact any map with
+\[
+ \Phi_i(h V_{i1},\ldots,h V_{iw_i})=h\Phi_i(V_{i1},\ldots,V_{iw_i})
+\]
+has the form $X_i\Phi_i(I,Z_{i2},\ldots,Z_{iw_i})$. Right equivariance can also be imposed for gauge covariance. Closing the product by an unselected return path gives a loop observable. The stepwise pooling can depend on shape data from every level.
+
+\status{This tests combining links before multiplying along the path. A general smearing that reads intermediate orientations or reuses them outside the ordered product needs a separate argument.}
+
+\pagehead{CDXXXVIII \quad / \quad 2}{What the common rotations erase}
+Choose $D$ such that every group element is $\exp H$ with $\|H\|_{\rm op}\le D$, using a minimizing geodesic for a bi-invariant matrix metric. For the conditional Haar density $f$ of $P$,
+\[
+             \boxed{\min f\ \ge\ e^{-6\beta D^2/R}\max f.}
+\]
+The proof extends the path calculation of CDXXVI to interacting transverse links. A face containing $n_p$ selected links at level $i$ has $n_p\le2$. After fixing the shapes its log weight along a unit-speed left rotation of $X_i$ has absolute second derivative at most $\beta n_p^2$, taking speed in operator norm. Use the product rule on the occurrences of $X_i$ and $X_i^{-1}$ among unitary matrices. As $\sum_p n_p^2\le 2\sum_p n_p=12w_i$, the resulting bound is $12\beta w_i$. Fixed left and right multipliers preserve it.
+
+Absorb the connectors and let $p_i$ be successive partial products, $p_0=I$, $p_b=g$. In the Haar integral for $f(g)$ change each $p_i$ to $\exp(t a_i H)p_i$, where $a_0=0$ and $a_i-a_{i-1}=1/(w_iR)$. This moves the endpoint to $\exp(tH)g$. Each increment is rotated at speed at most $\|H\|_{\rm op}/(w_iR)$. The second derivative of the log integral is the mean second derivative of the log integrand plus a nonnegative variance. It is bounded below by $-12\beta\|H\|_{\rm op}^2/R$. Start at a maximum and integrate to time one.
+
+\sub{A consequence for the physical test}
+Split the levels into consecutive groups, ending each as soon as its reciprocal widths sum to at least $6\beta D^2/\log 2$ for $\beta>0$. Each complete group has density between $1/2$ and $2$, so convolution halves the supremum discrepancy from Haar after the first group. With $K\ge1$ complete groups, $\|f-1\|_\infty\le 2^{1-K}$. The count diverges if $R/(1+\beta)\to\infty$, since the overshoot per group is at most one.
+
+\pagehead{CDXXXVIII \quad / \quad 3}{When many narrow paths still lose the signal}
+For $|F(P,\mathcal E)|\le1$, replace $P$ by an independent Haar element and average, writing $F^0$ for the result at fixed $\mathcal E$. Every unit-bounded $\mathcal E$-measurable test $B$ satisfies
+\[
+        |\E[\overline B(F-F^0)]|\le 2^{1-K}.
+\]
+This includes a reflected copy using only unselected links. If $F^0$ is constant, the connected pairing is at most twice this bound. If $F^0$ depends on the shapes, the argument preserves that part of the reading. In particular a separated signal bounded away from zero from the product alone requires $R=O(1+\beta)$. At common width $w$ this requires $w\gtrsim b/(1+\beta)$. With varying widths, Cauchy--Schwarz requires $\sum_i w_i\gtrsim b^2/(1+\beta)$. The count charges the selected links only.
+
+\sub{A matching conditional example}
+In fundamental $\mathrm{SU}(2)$, use sites at a level with no transverse nearest neighbors, and fix every unselected link to identity using the continuous Gibbs kernel. Take a sufficiently wide torus and consecutive levels with an unselected return path, with a spare transverse lane for that path. Each transported quaternion then has independent density proportional to $e^{6\beta\Re v}$. At each level use the normalized quaternion sum
+\[
+    Y_i=\frac{\sum_j V_{ij}}{\|\sum_j V_{ij}\|},\qquad
+    W_i=\Big\|\sum_j Z_{ij}\Big\| .
+\]
+At zero sum, a null event, use $V_{i1}$. This rule is equivariant at both ends. Given the shapes, $Y_i$ has density proportional to $\exp(6\beta W_i\Re Y_i)$ by Haar invariance and the original linear tilt. The conditional mean is $A(6\beta W_i)I$, with $A(s)=I_2(s)/I_1(s)$ and $A(0)=0$. No other permitted connectors can give a larger absolute conditional mean half trace, by independence and the unitary norm bound. The normalized sums attain it together.
+
+\pagehead{CDXXXVIII \quad / \quad 4}{The transition law for aligned exteriors}
+Let $\beta\to\infty$. Uniformly in $w_i$, averaging over the shapes with the unselected links fixed at identity,
+\[
+ \Pr\{W_i<(1-\beta^{-1/2})w_i\}
+ \le (C e^{-3\sqrt\beta})^{w_i}.
+\]
+Indeed $W_i\ge\sum_j\Re V_{ij}$, and $\E e^{3\beta(1-\Re V_{ij})}$ is bounded by the ratio of one-link partition functions at $3\beta$ and $6\beta$ with cost $1-\Re v$. Both are of order $\beta^{-3/2}$ by spherical coordinates. Apply Markov's inequality and independence.
+
+Write $\psi_k$ for the character of dimension $k+1$ divided by $k+1$. For fixed $k\ge1$ the spherical tilt at $s$ has
+\[
+    \E_s\psi_k=1-\frac{k(k+2)}{2s}+O_k(s^{-2}) .
+\]
+Indeed $\sin((k+1)\theta)/((k+1)\sin\theta)$ is a polynomial in $\cos\theta$ with derivative $k(k+2)/3$ at one. For $x=\cos\theta$ the law of $s(1-x)$ is a unit-rate gamma law of shape $3/2$ reweighted by $(1-y/(2s))_+^{1/2}$. Its first moment is $3/2+O(1/s)$ and its second is bounded, since the change in weight is at most $y/(2s)$.
+
+Substitute $s=6\beta W_i$. The exceptional probability is $o(1/(\beta w_i))$ uniformly. Independence and conjugation invariance multiply the scalar character means. For $P=Y_1\cdots Y_b$ this gives
+\[
+ \E\psi_k(P)=\exp\left[-\frac{k(k+2)R}{12\beta}(1+o_k(1))\right].
+\]
+Thus when $R/\beta\to\alpha<\infty$ the limiting law has the spherical heat multipliers of time $\alpha/12$ for generator $\Delta$ on the unit three-sphere. The radial Laplacian gives eigenvalue $-k(k+2)$ and characters determine central laws. In particular the half trace retains mean $e^{-\alpha/4}$.
+
+\status{This proves sharpness for a uniform comparison over exteriors and admissible instruments. Aligned exteriors may be very rare. No lower bound on a separated Wilson correlation or a physical gap follows from this example.}

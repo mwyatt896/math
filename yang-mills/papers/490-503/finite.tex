@@ -1,0 +1,59 @@
+\pagehead{DIII \quad / \quad 1}{Can the return comparison use only finite integrals?}
+The first-return formula in D uses the stationary vacuum and a countable alphabet before restriction. We now remove both inputs at a potentially very large finite cost. This route preserves relative accuracy even if the first deficit is far below the additive precision in (B1). The shorter construction in CDXCIX is preferable when (C2) suffices.
+
+\sub{A deliberately crude finite-lattice floor}
+For the four-dimensional action on the spatial torus the kernel satisfies
+\[
+          a_0=e^{-12\beta v}\le T(x,y)\le1 .
+\]
+There are $3v$ temporal faces and two sets of $3v$ spatial half weights, with $V\le2$. Integration over temporal gauges preserves the bounds. Hence $a_0\le\lambda_0(T)\le1$. The maximum to minimum ratio of the unit ground function is at most $a_0^{-1}$ by its integral equation. Thus $a_0\le h_0\le a_0^{-1}$. The stationary density $q_1$ relative to $\pi$ satisfies
+\[
+             \varepsilon=a_0^3\le q_1\le \varepsilon^{-1}.
+\]
+Splitting off a refresh from $\pi$ of mass $\varepsilon$ gives
+\[
+  1-\lambda_1(K)^n\ge\varepsilon,\qquad
+  \|q_j-1\|_\infty\le 2\varepsilon^{-1}(1-\varepsilon)^{j-1}.
+  \tag{V1}
+\]
+For the second bound apply the refresh contraction in total variation and finish with the bounded one-step density. For the first the remainder preserves $\pi$ and is an $L^2$ contraction.
+
+\status{The floor decays exponentially in $\beta v$. It is used solely to choose finite cutoffs for a relative approximation. It supplies no volume-independent physical lower bound.}
+
+\pagehead{DIII \quad / \quad 2}{Merge the very long letters before first return}
+Replace $Q$ by $\widehat Q$ merging every letter with any depth greater than an integer $J_*>L$ into one exceptional symbol. By (B4) choose
+\[
+          J_*=O(L+\beta v+\log(2+vd))
+\]
+so the conditional probability of merging, given the entire physical field, is at most $\varepsilon$ from (V1). A union bound over $O(vd)$ faces suffices. All proposals and masks have finite index sets already. The alphabet of $\widehat Q$ is finite. The fitting letters $\mathcal Q$ are unchanged. In particular the physical event operator in (R1) is identical, by (B11) and unitary equivalence.
+
+\sub{Control the change before taking a ratio}
+For a centered slice function $u$ let $M_u=(u(X)+u(Y))/2$ and $J u=\E[M_u\mid \widehat Q]$ in this paragraph. Upon merging, the increase of the conditional mean-square loss is at most
+\[
+     \E[\mathbf1_{\rm merged}|M_u|^2]\le
+         \varepsilon\|u\|^2\le \mathcal E_n(u).
+\]
+Use the old predictor outside the merged set and zero on the set. The last inequality follows from (V1). The old bound on $I-J^*J$ in (A4) thus changes from coefficient one to two. Centering loses nothing since constants are preserved. The estimates (A5), (R2) and (R3) still apply.
+
+In (R4) replace the upper numerator by $1-x+6a$ and the denominator by $1-\tau-3a$. Indeed the trial energy uses coefficient two, $\|Ju\|^2\ge1-2a$, and the same mass loss on $B$ is at most $\tau+a$. This gives (R5) at the same order. Unlike deleting all long excursions, this procedure keeps transitions through the exceptional symbol and all other nonfitting labels.
+
+\status{The alphabet before first return can be extremely large. Only the fitting alphabet after first return has the size bound (B7).}
+
+\pagehead{DIII \quad / \quad 3}{Replace stationarity by an explicit periodic integral}
+Use two adjacent $\widehat Q$ measurements on a Wilson ring. The interval they span has $b+n$ steps. Leave $j$ further steps for the return to the first outer cap. For $0<\delta<1/4$ choose
+\[
+                j=1+\lceil\varepsilon^{-1}
+                           \log(2/(\varepsilon\delta))\rceil.
+\]
+By (V1) the extra endpoint density lies in $[1-\delta,1+\delta]$. Its normalization is the stationary expectation of the same density. Therefore the two-letter law is bounded on both sides by factors $\kappa^{\pm1}$ times the stationary two-letter law, where $\kappa=(1+\delta)/(1-\delta)$. These bounds hold on every event, however small. No conditioning on a specified $Z$ or regularity of an eigenfunction beyond (V1) is required.
+
+Symmetrize this pair law and use its marginal as the finite reversible measure. Both the full energy form and the squared norm restricted to the fitting letters lie within the same factors of their stationary counterparts. Minimizing the full energy at each fixed fitting vector preserves the comparison. Every non-null letter communicates with every other since the gap and return kernels are strictly positive. Thus the minimizing form is the energy of the periodic pair chain's first return, by (R3).
+
+By the min--max principle all its ordered energy eigenvalues differ by factors between $\kappa^{-2}$ and $\kappa^2$ from those for the merged stationary chain. Truncating the deficits above one preserves that comparison, with the same padding convention. Hence for its positive levels $\widehat\rho_i$, $t=n/(b-n)\to0$ and $\delta\to0$,
+\[
+ \boxed{\sup_{i\ge1}\left|
+ \frac{1-\widehat\rho_i}{1-\lambda_i(K)^b}-1\right|
+          =O\big(\tau+t\log(e/t)+\delta\big).}\tag{V2}
+\]
+This uses only a finite alphabet, finite Wilson integrals and a finite linear solve. Even the merged-symbol probabilities can be obtained by complement. The displayed time period can be exponential in $\beta v$. A small final alphabet leaves this expense entirely possible.
+

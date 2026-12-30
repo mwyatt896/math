@@ -1,0 +1,58 @@
+\pagehead{PROOF INPUT \quad / \quad 1}{The rough-face estimate on the full ring}
+For any fixed set $S$ of distinct faces on the four-dimensional ring and $0<t<1$, the estimate from IX and X is
+\[
+ \E\exp\left(\tfrac{t\beta}{2}\sum_{p\in S}V_p\right)\le C_t^{|S|/2},
+ \quad C_t=\frac{Z_{(1-t)\beta/2}}{Z_{(2-t)\beta}},\quad Z_s=\int e^{-sV(g)}\,dg .
+ \tag{G1}
+\]
+ Write $f_\beta=e^{-\beta V}$ and $\sigma=(1-t)/2$. Choose one axis as time and consider first a set of faces containing that axis. On these faces replace $f_\beta$ by
+\[
+                   f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta}).
+\]
+Convolution by $f_\beta$ is positive semidefinite by the power series of the exponential of a positive definite real character average. The second convolution is also positive semidefinite and is a contraction by mass one. They commute by centrality. Thus each new link convolution lies in quadratic order between zero and the old convolution.
+
+In one layer the electric operator is a tensor product of the link convolutions, commuting with vertex gauge averaging. Sandwiching with the unchanged spatial half weights preserves order. The new layers therefore obey $0\le T_i\le T$ even when their selected links differ. For time period $n$ the continuous kernels are Hilbert--Schmidt, and Schatten H\"older and eigenvalue monotonicity give
+\[
+ |\tr(T_1\cdots T_n)|\le\prod_i(\tr T_i^n)^{1/n}\le \tr T^n .
+\]
+No order of a product of noncommuting positive operators is used.
+
+By the matrix triangle inequality $V(h^{-1}g)\le2V(h)+2V(g)$. Substitution in the convolution with $f_\beta(h)$ in the first factor bounds the changed weight below by
+\[
+        \frac{Z_{(1+2\sigma)\beta}}{Z_{\sigma\beta}}
+                  f_{2\sigma\beta}(g)=C_t^{-1} f_{(1-t)\beta}(g).
+\]
+Comparison of partition functions now gives the moment bound with $t\beta$ and $C_t^{|S|}$ for this axis. For general $S$ take the four sublists of faces containing each axis. A face occurs twice. Apply H\"older with four equal exponents to the fourth roots of the four exponentials. This proves (G1), including its factor of one half.
+
+For fixed $t$ this constant is bounded uniformly as $\beta$ grows. Faithfulness gives a unique minimum with positive definite Hessian, so $Z_s\asymp s^{-\dim G/2}$ as $s\to\infty$.
+
+
+\pagehead{CHECKS \quad / \quad 1}{How the bounds were checked}
+The included Python runner executes nine suites with assertions. They check selected identities and inequalities. The analytical results have been reviewed by rederivation in this project. No formal proof certification or external peer review is claimed.
+
+\sub{Matching and the binary criterion}
+Four noncommuting torus reconstructions check $880$ plaquette substitutions. Thirty finite channels compare gauge averaging, overlap and the change of reference. The replica checks include $1{,}012$ minimal grid cuts, $240$ incident-face inequalities and $108$ disjoint-image sums. Independent finite trees test the likelihood identities and the coin implementation. The signed changes in (F6) were checked on $96$ paired histories.
+
+\sub{The nonlinear comparison}
+The spatial site counts were checked on a cubic torus with $4^3$ vertices. Additional tests use a square with two-element link group. There the exact log oscillation replaces (A1), which requires a connected group. The tests include $384$ mixed log differences, the variation under endpoint gauge transformations and $192$ bridge marginal comparisons. These finite calculations check the change of boundary used in (W4).
+
+The strict numerical inequalities in (W6) were checked with rational arithmetic. The value in (W7) was also estimated by numerical optimization. The exact one-variable expression in (W7) controls the assertion.
+
+\sub{The local obstruction}
+The Fourier calculation in (U3) was checked by constructing the exterior derivative matrices for $200$ frequencies and verifying the projection identities. Direct quadrature agrees with the geometric series for the time coefficient. On a $36^3$ spatial midpoint grid the first two values are approximately $0.86225$ and $0.09790$. The proof uses strict positivity obtained analytically. The finite checks supply no uniform estimate as the number of time steps across a physical interval diverges.
+
+\pagehead{CHECKS \quad / \quad 2}{Scope and mathematical antecedents}
+{\small
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{\emph{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}} (1977), and K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{\emph{Gauge field theories on a lattice}} (1978). Positive transfer and strongly coupled lattice theory are established subjects.
+
+P. Rebeschini and R. van Handel, \href{https://arxiv.org/abs/1308.4117}{\emph{Comparison Theorems for Gibbs Measures}}. CDLVII--CDLIX use the Dobrushin comparison principle, with explicit kernels for the present paths and for the rotation at a periodic return.
+
+D. A. Yarotsky, \href{https://arxiv.org/abs/math-ph/0412040}{\emph{Ground states in relatively bounded quantum perturbations of classical lattice systems}}, Theorem 1. A gap under sufficiently small local perturbations of a gapped product Hamiltonian is established background. Here one may group the three outgoing edges at a vertex into one site. The electric part has a product ground state on the full space and the magnetic terms are bounded local perturbations. The quantitative comparison (W6) is derived directly. We claim no priority for a strong-coupling gap.
+
+S. Chatterjee, \href{https://arxiv.org/abs/1602.01222}{\emph{The leading term of the Yang--Mills free energy}}. The weak-coupling comparison in CDLXI concerns microscopic tests of plaquette differences subject to conditional energy bounds. It does not evaluate the free energy or prove a scaling limit of macroscopic continuum fields.
+\par}
+\sub{Where the argument stops}
+Draft 18 of \emph{A Mathematical Theory of Puzzles and Intelligence}, Appendices F and I, treats gauge relaxation and the cost of conditional histories. XII, CDXLII--CDLI supplies the earlier binary comparison. The present local limits identify information that cannot cheaply be reproduced by independent samples. For the next comparison the proposals need to retain the local correlations of the output and change the large-scale answer.
+
+\status{The \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten problem} requires a nontrivial quantum theory on $\mathbb R^4$ and a positive physical mass gap for every compact simple group. Both requirements remain open in this investigation.}
+

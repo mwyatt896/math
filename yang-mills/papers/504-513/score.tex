@@ -1,0 +1,85 @@
+\pagehead{DVII \quad / \quad 1}{The prediction of the residual}
+Condition on $\OO$. The local density is ordinary Wilson with the given boundary. The weights are exterior measurable. For independent $Z$ with Gaussian law $\Gamma=N(0,Q)$ put
+\[
+ Y_t=\sqrt t\,Y+\sqrt{1-t}\,Z,\quad
+ r_t=\frac{\dd\mathcal L(Y_t\mid\OO)}{\dd\Gamma},\quad
+ \xi=\sqrt t\,e+\frac{t}{\sqrt{1-t}}LQ^{-1}Z,\qquad 0<t<1 .
+\]
+Do not condition on the tree. Write brackets for conditional means given $(Y_t,\OO)$, $a=[\xi]$, $b_0=[T^0]$. On the derivative index let $\nabla_Q$ mean multiplication by $Q$ after differentiation, so $(\nabla_Q b_0)_{ij}=\sum_l Q_{jl}\partial_l(b_0)_i$. The two score identities are
+\[
+ \nabla_Q\log r_t=a,\qquad
+ \frac{\nabla_Q(b_0\sqrt{r_t})}{\sqrt{r_t}}
+   =[T^0\otimes\xi+\sqrt t\,D T^0]-\tfrac12 b_0\otimes a ,            \tag{7}
+\]
+where $(D T^0)_{ij}=D_j T_i^0$.
+
+\sub{Proof with the sign of the derivative}
+For a scalar test $\phi(Y_t)$, subtract $\sum_l Q_{jl}\partial_l\phi$ from $(Y_t)_j\phi$ in expectation. The Gaussian part returns $(1-t)Q$ against the derivatives. In the other part substitute $Y_j=e_j+D_j(\beta S)$ and integrate by parts in Haar. This returns $t(Q+L)$, leaving $tL$ against the derivatives. A Gaussian integration by parts turns those derivatives into $Q^{-1}Z/\sqrt{1-t}$. This gives $[\xi]$.
+
+Insert $T_i^0$ throughout. The Haar derivative now also acts on $T_i^0$ with a plus sign, giving $\sqrt t\,D_jT_i^0$. Thus $\nabla_Q(b_0r_t)/r_t$ equals the bracket on the right of (7). The square-root product rule gives the stated identity. To see the density convention explicitly, if $p_t$ is the Lebesgue density, then $y p_t+Q\nabla p_t$ is the Lebesgue density of $a$ times the law of $Y_t$. Dividing by $p_t$ gives the first part of (7). The identical calculation with $p_t b_0$ gives its product version. No derivative acts on the exterior or the cap weights.
+
+\pagehead{DVII \quad / \quad 2}{Removing the first-order prediction}
+Assume $\mathfrak z(\mathfrak g)=0$. A gauge change at the root fixes $\OO$ and simultaneously conjugates all the loops and transported faces. It acts by the same adjoint rotation on each of their color coordinates. The noise covariance commutes with this rotation. Consequently $r_t$ is invariant, $b_0$ is equivariant and
+\[
+                       \int b_0\sqrt{r_t}\,\dd\Gamma=0.
+\]
+Indeed the integral would otherwise give a nonzero adjoint fixed vector in a copy of the Lie algebra. Connectedness identifies the fixed space with its center. This is an exact statement for each exterior law.
+
+Apply Gaussian Poincar\'e to $b_0\sqrt{r_t}$ componentwise. Its constant is one in covariance coordinates, as follows by expanding in normalized Hermite polynomials and counting degree after differentiation. Since $Q^{-1}\le16I$, (7), conditional Jensen and Cauchy--Schwarz give, after averaging over $\OO$,
+\[
+ \|b_0\|_{2,w}\le C\big(\sqrt t\|D T^0\|_{2,w}
+                        +\|T^0\|_{4,w}\|\xi\|_{4,w}\big).          \tag{8}
+\]
+Here all norms include Gaussian noise and use Euclidean or Frobenius length. For example, $\|b_0\otimes a\|_{2,w}\le\|T^0\|_{4,w}\|\xi\|_{4,w}$. The smooth densities are positive for $t<1$, and (7) bounds the integrated squared gradients. This justifies the Gaussian Sobolev inequality also by cutoff.
+
+\sub{Accounting without a dimension loss in the noise}
+Put $N=k^d$, $B=N\gamma^2=a_d\le1$. By (6),
+\[
+ \|T^0\|_{4,w}\le C\sqrt B,\quad
+ \|D T^0\|_{2,w}\le CB,\quad
+ \|\xi\|_{4,w}\le C\left(\sqrt{tB}+\frac{tNB_1}{\sqrt{1-t}}\right).
+\]
+For the last estimate $A\le C\gamma$ in DIV. Conditional on the field, the fourth moment of $LQ^{-1}Z$ is at most $3(\tr LQ^{-1}L^\top)^2$, so no extra factor $n$ occurs.
+
+\pagehead{DVII \quad / \quad 3}{From the score to squared distance}
+Substitute (8) in $a=\sqrt t\,b_0+\sqrt t[e-T^0]+t[LQ^{-1}Z]/\sqrt{1-t}$. This gives
+\[
+ \|a\|_{2,w}\le C\left(tB+\sqrt{tN}A+
+              \frac{t(1+\sqrt B)NB_1}{\sqrt{1-t}}\right).          \tag{9}
+\]
+If the Lie algebra has a center, skip (8) and use the bound on $\xi$ directly. The first term becomes $\sqrt{tB}$.
+
+The baseline argument with $p=1$ uses no additional group symmetry. Let $D_t=\int r_t\log r_t\,\dd\Gamma$ conditionally on the exterior. Gaussian convolution gives
+\[
+        \frac{d}{dt}D_t=\frac{1}{2t}
+                      \E[|Q^{-1/2}a|^2\mid\OO].
+\]
+Indeed at time $u=-\tfrac12\log t$ the density relative to $\Gamma$ has generator $\tr(Q\nabla^2)-y\cdot\nabla$. Differentiate entropy and integrate by parts against $\Gamma$. The initial entropy at $t=0$ vanishes by convexity and the Gaussian formula for a fixed bounded input. All parameters are fixed for this identity. Integrate the nonnegative derivative before averaging.
+
+For $t_*=1-h^{-12}$ the exterior-averaged entropy under $\mu_w$ is at most
+\[
+              C\{ B^p+ N A^2 + N^2 B_1^2\log h\}\le C B^p .         \tag{10}
+\]
+For the last inequality the ratios of the last two terms to $B^2$ are
+\[
+             \frac{k^{12-d} h^9}{\beta},\qquad
+             \frac{k^{10} h^6\log h}{\beta}.
+\]
+These are bounded in DIV. Thus even for many neighboring chords within the box the cost is controlled. Squared Hellinger distance is at most relative entropy by Jensen applied to the square-root likelihood ratio. Taking the integral of (9) up to $t=1$ would be invalid.
+
+\pagehead{DVII \quad / \quad 4}{Removing the smoothing at fixed exterior}
+We want a comparison for the actual reply, even on sets of negligible mass. Divide $Y_{t_*}$ by $\sqrt{t_*}$. Its conditional law is that of $Y+\sigma Z$ with $\sigma=O(h^{-6})$. The Gaussian reference now has covariance $Q/t_*$ and squared Hellinger cost $O(n h^{-24})$ to return to $Q$, by the explicit Gaussian entropy.
+
+Use a smooth product cutoff in the chords equal to one near identity and supported inside the exact log chart. The discarded mass averaged under the weights is $O(n R^4/\beta)$ by the word distance estimate in DVI. Each coordinate derivative of the cutoff law of $Y$ has variation at most $C$ at fixed exterior. To see this, on a chord of length $m$ insert equal fractions of the left generator $\sqrt{h/\beta}\,v$, transported back along the tree path to its tail and the preceding steps. Explicitly use $\operatorname{Ad}_{(P_x U_1\cdots U_{l-1})^{-1}}v\sqrt{h/\beta}/m$ at step $l$ from the chord tail $x$, for a unit color $v$. Each generator omits its own link. The resulting field $U$ has zero Haar divergence and moves just this chord. The partial chord products are translated by the corresponding fractions, leaving the transported generators unchanged along the flow. Thus
+\[
+ \E[(U\beta S)^2\mid\OO]=\E[U^2\beta S\mid\OO]\le Ch/m.
+\]
+No plaquette uses two varied links. The chart derivative in a coordinate of $Y$ is a bounded smooth combination of these fields with bounded differentiated coefficients. Only one cutoff factor is differentiated. Integration by parts proves the variation bound.
+
+Translation along coordinates now costs $C\sigma\sum_i\sqrt{Q_{ii}}\le C n\sqrt{k}\,h^{-6}$ in averaged total variation. Both this and the tail fit $O(B^2)$. Exponentiate and restore the independent tree. The triangle inequality for $\HH$ and (10) prove
+\[
+ \boxed{\displaystyle
+ \int\HH^2\big(\mathcal L(W_{\rm patch}\mid\OO),\nu\big)
+                  \,\dd\mu_w(\OO)\le C a_d^p .}                  \tag{11}
+\]
+Here and below the conditional law is normalized, while the measure used to average it need not be.

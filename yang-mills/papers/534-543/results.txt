@@ -1,0 +1,33 @@
+
+third.py
+Mixed Gaussian covariance and triangle tests 80
+Finite curl trace and boundary defects 8
+Single-box and global derivative tests 96
+
+spike.py
+Periodic density pressure transports 64
+Axial monotonicity comparisons 155
+
+pressure.py
+Third and fourth pressure identities 384 block convexity checks 336 conditional cancellations 48
+Fourth derivative tent identities 68
+Narrow peak profiles 6
+
+peak.py
+Oscillatory mark crossings 8
+Lacunary mark crossings 20
+Two-state pressure curvature checks 21
+Finite graph bond checks 216
+
+spectrum.py
+Spatial geometric tail samples 16740
+Spatial projection coefficient quadratures 4 final relative error < 0.0002
+
+bands.py
+A6 compact supports, all 36 cross entries. Self entries change.
+M5 exterior square, 64 directions and 36 entries per direction
+M2 real and energy quadratures, 15 comparisons, max relative error < 1e-8
+B2' and M3 radial constants, exact rational checks
+F1 geometric series, 30 comparisons. F8 window, 5 sizes.
+
+Finite checks completed. They do not verify the analytic estimates.

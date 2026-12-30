@@ -1,0 +1,187 @@
+\pagehead{DXCVII \quad / \quad 1}{The quadratic term on a single cell}
+XXIV, DLXXX.3 determined the geometric charge on constant linearized curvature. At $h/b$ of order one we need its response to fields varying across a whole cell. We compute that response directly from the projection, keeping the full dependence on the direction of each wave.
+
+Begin on the abstract unit cube of DLXXX. For each positively indexed edge put $U_{v,v+e_i}=\exp(\eps a_i(v_{\hat i}))$, where $v_i=0$ and a hat deletes a coordinate. Reverse transport takes the adjoint. Use the trace metric $-\tr(AB)/d_\rho$ and its bilinear extension. Write
+\[
+ J_2=\frac{4\pi^2}{d_\rho}[\eps^2]q(c),\qquad
+ H_{vw}=\left.\partial_\eps A_{vw}\right|_0 .
+\]
+Here $A_{vw}$ averages all shortest transports. Thus $H_{vw}$ is the average signed edge sum from $v$ to $w$ with the displayed indexing. It is skew in $v,w$. The cutoff is one near zero. Write $\vartheta$ for the transition profile, $t_i=\sin^2\vartheta(z_i)$ and
+\[
+ p_v(t)=l_v^2=\prod_i t_i^{v_i}(1-t_i)^{1-v_i}.
+\]
+At zero the matrix $M$ and its spectral projection $P$ both equal $ll^*$ with identity color blocks understood. We have $l^*\dot M l=0$ by skew symmetry and $\dot P l=\dot M l$ by differentiating $MP=PM$ and $P^2=P$. Consequently the frame $P l(l^*Pl)^{-1/2}$ has blocks
+\[
+ l_v(I+\eps\phi_v)+O(\eps^2),\qquad
+ \phi_v=\sum_w p_w H_{vw}.
+\]
+The expansion is smooth in the cell coordinates. Since each $\phi_v$ is anti-Hermitian and $\sum l_v\dd l_v=0$, the coefficient of $\eps$ in the frame connection is
+\[
+             \mathcal A_1=\sum_{v,w}p_v\,\dd p_w\, H_{vw}.          \tag{SQ1}
+\]
+
+\pagehead{DXCVII \quad / \quad 2}{Why the edge interpolation is exact}
+Let $\bar a_i$ denote the multilinear interpolation of the eight edge values $a_i$ over the three transverse coordinates. Give each coordinate an independent continuous uniform priority. Change the coordinates in which $v$ differs from $w$ in increasing priority order. Every shortest path then has the same probability.
+
+Condition on priority $r$ for axis $i$. At this step each transverse coordinate independently has its $w$ value with probability $r$ and its $v$ value otherwise. The signed contribution in direction $i$ is zero if $v_i=w_i$. Its conditional mean in all cases is
+\[
+       (w_i-v_i)\bar a_i\big((1-r)v_{\hat i}+r w_{\hat i}\big).
+\]
+Now draw $v,w$ independently with laws $p(t),p(u)$. Independence across coordinates and multilinearity give the full identity
+\[
+ \sum_{v,w}p_v(t)p_w(u) H_{vw}
+   =\sum_i(u_i-t_i)\int_0^1
+       \bar a_i\big((1-r)t_{\hat i}+r u_{\hat i}\big)\,\dd r .
+\]
+Differentiate in $u$ and then set $u=t$. By (SQ1) this gives the cubical Whitney edge form and its first curvature,
+\[
+ \boxed{\mathcal A_1=\sum_i\bar a_i(t_{\hat i})\,\dd t_i},\qquad
+ \mathcal F_1=\dd\mathcal A_1
+   =\sum_{i<j}(\partial_i\bar a_j-\partial_j\bar a_i)\,
+                \dd t_i\wedge\dd t_j.                             \tag{SQ2}
+\]
+The constant connection at $\eps=0$ is zero, so the connection square has no first variation. Every coefficient of $\mathcal F_1$ depends only on the two coordinates transverse to its plane.
+
+\status{Uniform shortest-path averaging enters before differentiation. A choice of a single order of the axes need not give (SQ2).}
+
+\pagehead{DXCVII \quad / \quad 3}{Four parallel faces suffice per plane}
+For an oriented plane $\alpha=(i,j)$ let $\Omega_{ij}(v)$ be the linear square flux, with $v_i=v_j=0$ and the two other bits free. In edge notation, suppressing the deleted coordinate,
+\[
+ \Omega_{ij}(v)=a_i(v)+a_j(v+e_i)-a_i(v+e_j)-a_j(v),\qquad
+ \bar\Omega_{ij}=\frac14\sum_{v_i=v_j=0}\Omega_{ij}(v).
+\]
+By (SQ2) the coefficient of $\dd t_i\wedge\dd t_j$ is the bilinear interpolation of these four fluxes, with the usual alternating convention on indices. Its integral over its transverse square is the arithmetic mean.
+
+Complementary planes use disjoint transverse variables. Thus the integral of each complementary product equals the product of the means. The change from $z$ to $t$ is valid by one-dimensional substitution in each coordinate, including for profiles flat at the ends. In $\tr(\mathcal F_1\wedge\mathcal F_1)$ the two orders of each pair agree and each $(i,4,j,k)$ has positive orientation for $(i,j,k)$ cyclic. Using XXIV (T1),
+\[
+ \boxed{\displaystyle
+ J_2=-\frac1{2d_\rho}\int_c\tr(\mathcal F_1\wedge\mathcal F_1)
+    =\sum_{(i,j,k)\ {\rm cyclic}}
+                     \ip{\bar\Omega_{i4}}{\bar\Omega_{jk}}.}        \tag{SQ3}
+\]
+This coincides with the coefficient $[\eps^2]Q/\beta$ of the vertex construction in XXIV, DLXXVIII.2 on the same cube. Indeed the difference of the two plaquette actions gives twice the cross term. Vertex signs cancel the two orientation signs, leaving $1/16$ for each of the sixteen choices of complementary faces, each occurring once.
+
+Both readings start at degree two. Thus (SQ3) also holds along smooth edge paths with the same first variations. It is independent of all second edge variations.
+
+\pagehead{DXCVII \quad / \quad 4}{The exact sheet expression}
+Fix a fine lattice origin $o$ and straight runs of $h$ links per edge. The first variation of a run is the sum along the run. Its square circulation is the sum of the linear fine circulations $X_{ij}$ over the sheet, by cancellation of internal edges. Thus the quantities entering (SQ3) are
+\[
+ \bar\Omega_{ij}(o)
+   =\frac14\sum_{v_i=v_j=0}\ \sum_{r,s=0}^{h-1}
+         X_{ij}(o+h v+r e_i+s e_j).                               \tag{SQ4}
+\]
+Write $J_{h,2}$ for (SQ3) using (SQ4). Each sheet carries a sum, with no division by $h^2$. Equation (SQ4) extends the quadratic expression to arbitrary two-form arrays. Its derivation from links requires only actual linear curls.
+
+\sub{An extension for use in the nonlinear expansion}
+In fact one can arrange (SQ4) as the leading polynomial in transported fine face logs. On the abstract coarse cube put
+\[
+        R=(4\pi^2/d_\rho)q-Q/\beta .
+\]
+In coarse tree gauge $R$ is analytic near flat links. Its Taylor series in the free link logarithms starts at degree at least three by (SQ3) and polarization. Express those links as products of coarse plaquette words transported in the tree. These products are identity at zero logs, so substitution preserves the vanishing through degree two, even for a formal list of independent plaquette arguments.
+
+For $Q/\beta$ itself use the two plaquettes based at each vertex in its defining formula. Expand each directly by a tiling of its own sheet with transports to the base vertex. In a common frame all conjugations are identity at zero. Hence the linear terms are exactly the signed sheet sums. The paired action difference starts at degree two, giving (SQ4) in this extension. This construction avoids identifying two formal polynomials merely because they agree on closed arrays.
+
+\status{These are Taylor identities for each finite $h$. Uniform estimates of the higher coefficients and of the chart complement require additional bounds.}
+
+\pagehead{DXCVII \quad / \quad 5}{Two incident waves}
+Use the phase at the center of a fine plaquette. For a plane $\alpha=(i,j)$ and a wave vector $k\in\mathbb C^4$, put
+\[
+ X_\alpha(x)=A_\alpha e^{\mathrm i k\cdot(x+(e_i+e_j)/2)},\qquad
+ u_h(z)=\frac{\sin(hz/2)}{h\sin(z/2)},\quad v_h(z)=\cos(hz/2).
+\]
+All removable values are taken by continuity. Sum the finite progression in each of the two tangential directions in (SQ4). In the two transverse directions average the endpoints. With $\mathbf1=(1,1,1,1)$ this gives
+\[
+ \bar\Omega_\alpha(o)=h^2 e^{\mathrm i k\cdot(o+h\mathbf1/2)}
+                S_{h,\alpha}(k) A_\alpha,\qquad
+ S_{h,\alpha}(k)=\prod_{r\in\alpha}u_h(k_r)
+                       \prod_{r\notin\alpha}v_h(k_r).             \tag{SQ5}
+\]
+Let $Y$ have amplitude $D$ and vector $l$. Use the mixed coefficient without a factor of one half. In the following sums $(a,j,r)$ runs through the cyclic permutations of $(1,2,3)$. Then
+\begin{align*}
+ &h^{-4}[\sigma\tau]J_{h,2}(\sigma X+\tau Y)(o)\\
+ &=e^{\mathrm i(k+l)\cdot(o+h\mathbf1/2)}
+ \sum_{\rm cyc}\Big[
+   S_{h,a4}(k)S_{h,jr}(l)\ip{A_{a4}}{D_{jr}}\\[-1pt]
+ &\hspace{132pt}+S_{h,a4}(l)S_{h,jr}(k)\ip{D_{a4}}{A_{jr}}
+                    \Big].                                       \tag{SQ6}
+\end{align*}
+The bilinear convention in (SQ6) adds the two momenta. Conjugating a wave with real spatial momentum reverses that momentum. For a decaying time factor the decay is unchanged.
+
+No transverse, on-shell or long-wavelength assumption entered (SQ5)--(SQ6). In particular the factors retain the offsets of all four sheets.
+
+\pagehead{DXCVII \quad / \quad 6}{The spatial aliases at rest}
+Assume $h$ divides all spatial periods. Sum on the grid with spatial origin zero and spacing $h$. With spatial Fourier momenta $\mathbf k,\mathbf l$ the average vanishes unless
+\[
+               \mathbf k+\mathbf l=2\pi m/h,\qquad m\in\mathbb Z^3 .
+\]
+Choose representatives in the fine zone. These possible nonzero multiples are the aliases. Measure the time variable into the slab from its boundary at zero and put $k_4=\mathrm i\omega,\ l_4=\mathrm i\nu$ with $\omega,\nu\ge0$. Reflecting to the opposite terminal convention reverses the orientation of the charge at every width.
+
+Define
+\[
+ \begin{split}
+ s_h(z)&=u_h(z)v_h(z)=\frac{\sin(hz)}{2h\sin(z/2)},\\
+ a_h(w)&=e^{-hw/2}u_h(\mathrm i w),\qquad
+ b_h(w)=e^{-hw/2}v_h(\mathrm i w).
+ \end{split}
+\]
+For each spatial component $i$, the phase $e^{\mathrm i h(k_i+l_i)/2}=(-1)^{m_i}$ cancels the sign in $v_h(l_i)=(-1)^{m_i}v_h(k_i)$. The coefficient of $\ip{A_{a4}}{D_{jr}}$ in the averaged (SQ6) becomes
+\[
+         \boxed{s_h(k_a)s_h(l_j)s_h(l_r)a_h(\omega)b_h(\nu).}      \tag{SQ7}
+\]
+For the other ordering exchange both waves. Displacing the magnetic slot by $h r_0$ with $r_0\in\mathbb Z^3$ multiplies the first ordering by $e^{\mathrm i h r_0\cdot\mathbf l}$. Averaging the independent signs of $r_0$ gives $\prod_i\cos(h r_{0,i}l_i)$, identical in both orderings by the alias relation.
+
+For the normalization of XXIV, DXC the reading behind $Z_h$ is the sum of $(4\pi^2\beta/d_\rho)q$ divided by $h\sqrt v$. There are $v/h^3$ cells. Thus the $h^4$ in (SQ6) cancels the full width dependence of the prefactor, giving exactly the same overall $\sqrt v$ as at width one. Here the first variations are scaled with $\eps=\beta^{-1/2}$.
+
+\pagehead{DXCVII \quad / \quad 7}{A common multiplier at opposite momenta}
+For $\mathbf l=-\mathbf k$ and $\nu=\omega$ all six orderings in (SQ6) have the same factor in (SQ7). Put $A_h(\lambda)=h^{-1}\sum_{r=0}^{h-1}\lambda^r$. Direct multiplication gives
+\[
+ a_h(\omega)b_h(\omega)=a_1(\omega)b_1(\omega)A_h(e^{-2\omega}),
+ \qquad s_h(z)=s_1(z)\frac{\sin(hz)}{h\sin z}.
+\]
+The second identity includes zeros by continuity. Hence for this pair the width-$h$ mixed coefficient equals the width-one coefficient times
+\[
+                A_h(e^{-2\omega})\prod_{i=1}^3
+                            \frac{\sin(hk_i)}{h\sin k_i}.          \tag{SQ8}
+\]
+The width filter of XXIV acts on $Z_h$ by $A_h(K)^{-1}$. At an energy $2\omega$ its scalar action cancels precisely the temporal factor in (SQ8).
+
+Take $h/b\to\theta>0$, $b\mathbf k\to p$, $b\mathbf l\to p'$, $b\omega\to |p|$ and $b\nu\to |p'|$. At fixed scaled energy $E=|p|+|p'|$ a surviving alias has $p+p'=2\pi m/\theta$ and $E\ge 2\pi|m|/\theta$. In (SQ7),
+\[
+ s_h(k_i)\longrightarrow\operatorname{sinc}(\theta p_i),\quad
+ a_h(\omega)\longrightarrow M(\theta|p|),\quad
+ b_h(\nu)\longrightarrow(1+e^{-\theta|p'|})/2 ,
+\]
+where $M(x)=(1-e^{-x})/x$ and $\operatorname{sinc}(x)=\sin(x)/x$. For the zero alias and $E>0$, put $n=2p/E$. Formula (SQ8) tends to
+\[
+ M(\theta E)\Phi_\theta(n),\qquad
+ \Phi_\theta(n)=\prod_{i=1}^3\operatorname{sinc}(\theta E n_i/2).
+                                                                    \tag{SQ9}
+\]
+At $\theta=0$ the limit is one. These are identities for the wave coefficients. The spectral use of this calculation requires a separate Wilson comparison.
+
+\pagehead{DXCVII \quad / \quad 8}{Strict independence on each energy sphere}
+Fix $E>0$ and any finite list of distinct widths $\theta_j\ge0$. For any positive finite measure $\mu$ of full support on the unit sphere, the matrix
+\[
+        G_{ij}=\int_{S^2}\Phi_{\theta_i}(n)\Phi_{\theta_j}(n)
+                        \,\dd\mu(n)
+\]
+is strictly positive definite. This also holds with either the filtered or unfiltered convention used consistently, since each $M(\theta_j E)$ is strictly positive.
+
+Indeed any vanishing linear combination in $L^2(\mu)$ vanishes everywhere by continuity. Restrict to $n=(z,\sqrt{1-z^2},0)$ for real $-1<z<1$. With $\alpha=\theta E/2$ the restriction
+\[
+                f_\alpha(z)=\operatorname{sinc}(\alpha z)
+                         \operatorname{sinc}(\alpha\sqrt{1-z^2})
+\]
+is entire by the even power series of the second factor. The relation therefore holds on the entire complex line.
+
+Let $\alpha_*>0$ be the largest frequency having nonzero coefficient. Take $z=\mathrm i y$ along a sequence $y\to\infty$ for which
+$\alpha_*\sqrt{1+y^2}=\pi/2+2\pi r$, $r$ a positive integer. Then
+\[
+ |f_{\alpha_*}(\mathrm i y)|
+   =\frac{\sinh(\alpha_* y)}{\alpha_*^2 y\sqrt{1+y^2}}
+   \asymp_{\alpha_*} e^{\alpha_* y}/y^2.
+\]
+Every smaller positive frequency contributes $O_\alpha(e^{\alpha y}/y^2)$ and the frequency zero contributes a constant. This contradicts the relation. The constant alone is independent, completing the proof.
+
+\status{A positive scalar density times this angular Gram matrix already has full rank. Additional positive semidefinite alias contributions preserve that fact. No uniform lower bound as $E$ tends to zero or widths merge follows from strict positivity.}
+

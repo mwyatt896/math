@@ -1,0 +1,89 @@
+\pagehead{DXLII \quad / \quad 1}{A control uniform over the size of the observation}
+Return to the Wilson action. For the cell variables write $D_f=\sum_x f_xD(x)$ and similarly for $W_f$. Use arbitrary real finitely supported spacetime weights on the cylinder with $\|f\|_2=1$. The differences in $\nabla_4$ include time. Put
+\[
+ \sigma_0=\min(1/2,\zeta/8),\qquad
+ \eta=r^{-2-\sigma_0},\qquad
+ H_\beta=|\chi(\beta)-c_*| .
+\]
+Apply (T1) on the side-$50r$ cube with exponent $\zeta/2$. Fixed enlargement is allowed for large $r$, so $\xi\lesssim\eta$ in (U5). At frequency zero this gives
+\[
+          \chi=c_*+S_{WW}(0)+O(\eta),\qquad
+          \chi\ge c_*-C\eta .                                    \tag{L1}
+\]
+Write $\mathcal A$ for the uniform mean over $[\beta_0,(1+\delta)\beta_0]$, $\beta_0\ge r^{4+\zeta}$, $0<\delta\le1$. By XIX (P1),
+\[
+ \mathcal A\chi=
+ \frac{[\beta^2p']_{\beta_0}^{(1+\delta)\beta_0}}{\delta\beta_0}
+            -2\mathcal A(\beta p')
+       =c_*+O(r^{-4}/\delta).
+\]
+Positivity in (L1) therefore gives
+\[
+  \boxed{\mathcal A(H_\beta+S_{WW}(0))
+                            \lesssim\eta+r^{-4}/\delta .}         \tag{L2}
+\]
+Throughout the frequency domain $S_{DD}(\theta)\le\chi$ by the axial argument of DXXXV.4. Since $G$ is even with finite second moment,
+\[
+ 0\le S_{WW}(\theta)\le H_\beta+C\eta+C\sum_{j=1}^4|1-e^{i\theta_j}|^2 .
+\]
+Integration against $|\widehat f|^2$ gives $\|W_f\|_2^2\lesssim H_\beta+\eta+\|\nabla_4 f\|_2^2$. This bound holds simultaneously for all the weights at the chosen coupling.
+
+\pagehead{DXLII \quad / \quad 2}{A normal law for arbitrarily wide smooth sums}
+For any such cell weights we obtain
+\[
+ \boxed{d_1(\mathcal L(D_f),N(0,c_*))
+ \lesssim \|f\|_\infty+\|\nabla_4 f\|_2+\sqrt{H_\beta+\eta}.}      \tag{L3}
+\]
+Here $d_1$ is Wasserstein distance of order one. Indeed let $a$ denote the face weights induced by $f$. Bounded incidence gives $\|a\|_2\le C$ and $\|a\|_\infty\le C\|f\|_\infty$. Apply (N1) to the first coordinate after normalizing $a$ and scale back, with the zero case immediate. This costs $C(r^{-2}+\|f\|_\infty)$. The Gaussian reference variance is
+\[
+ V_a=\int \widehat G(\theta)|\widehat f(\theta)|^2\,\dd\nu(\theta)
+                       =c_*+O(\|\nabla_4 f\|_2^2).
+\]
+Coupling the two normals by the same standard normal costs at most $C|V_a-c_*|$. The gradient norm is bounded by an absolute constant. Add the mean absolute residual bounded on page 1. This proves (L3).
+
+\sub{No prescribed upper size}
+For any class with $\|f\|_\infty\le h$ and $\|\nabla_4 f\|_2\le l$, (L2) gives
+\[
+ \mathcal A\sup_f d_1(\mathcal L(D_f),N(0,c_*))
+       \lesssim h+l+r^{-1-\sigma_0/2}+r^{-2}/\sqrt{\delta}.
+\]
+One can take the supremum over finite time intervals of integer length and use separability within each. For example the normalized indicator of a box with all sides at least $m$ has $h\le m^{-2}$, $l\lesssim m^{-1/2}$, allowing whole periodic sides. The right side tends to zero when $m,r,\delta r^4\to\infty$. The time extent may grow at any rate. This extends (N4) for this class by paying a coupling average.
+
+\status{At a prescribed coupling the obstruction in (L3) is a single scalar. The example in DXLI explains why the local moment calculations alone do not control that scalar.}
+
+\pagehead{DXLII \quad / \quad 3}{An infinite lattice at fixed spacing}
+Fix $r,\beta_0,\delta$ as on page 1. Along any sequence of even tori with $L_{\min}\to\infty$, index the cylinders by $j$ and set
+\[
+          H_*(\beta)=\liminf_j |\chi_j(\beta)-c_*|.
+\]
+Fatou's lemma gives $\mathcal A H_*\lesssim\eta+r^{-4}/\delta$. For almost every coupling in this interval choose a subsequence realizing the finite liminf. Lift configurations periodically and extract a further weak limit on the compact countable product of link spaces. Denote its law by $\mathbb P_\beta$.
+
+The law is translation invariant, gauge invariant and reflection positive for the original reflection tests. These properties pass on continuous cylinder tests. The finite-region Gibbs identities pass too, because after the periods exceed the region and collar the normalized conditional kernel is the same continuous function of the boundary links. Its denominator is positive. The fixed-spacing law has a nondegenerate local distribution, since a finite set of links conditionally has a strictly positive density relative to product Haar measure.
+
+\sub{The scalar covariance}
+For every finite array $f$ the finite-cylinder bound $\Var D_f\le\chi_j\|f\|_2^2$ passes to
+\[
+                  \Var_{\mathbb P_\beta} D_f
+                          \le(c_*+H_*)\|f\|_2^2 .                 \tag{L4}
+\]
+Centerings converge by locality. The stationary scalar covariance therefore has a density bounded by $c_*+H_*$ with respect to normalized frequency measure on the four-torus. Indeed (L4) bounds its spectral measure against the squared moduli of all trigonometric polynomials. Approximate the square root of each nonnegative continuous function uniformly by such polynomials. This proves the measure domination, without a continuity assertion at the origin.
+
+Equation (L3) passes for each finitely supported normalized $f$ with $H_*$ in place of $H_\beta$, by boundedness at fixed coupling. The subsequence may depend on $\beta$. There is no interchange of a volume supremum and an integral over coupling.
+
+\pagehead{DXLII \quad / \quad 4}{What passes through time reconstruction}
+For any finite spatial array $w$ write $A_w(t)=\sum_y w_yD(y,t)$ and $C_n(w)=\E\overline{A_w(0)}A_w(n)$ in the preceding limit. On the cylinders the endpoint prediction has a positive spectral measure on $[0,1]$ with moments $C_{n+1,j}(w)$, $n\ge0$. Its mass converges to $C_1(w)$. Weak compactness and uniqueness by polynomial approximation give a limiting measure $\mu_w$, with moments $C_{n+1}(w)$. This is a spectral statement on the subspace tested by the cells.
+
+On each cylinder the time window in the proof of XIX (P7)--(P9) gives
+\[
+ \sum_{n\ge1}\min(n^2,r^2)\,C_{n,j}(w)
+ \lesssim (1+r^2 H_{\beta,j})\|w\|_2^2+r^2\|\nabla w\|_2^2 .
+\]
+Indeed the deficit of the normalized autocorrelation of the length-$r$ time window is bounded below by $c\min(n^2/r^2,1)$. Multiply (P7) by $r^2$ and sum the spatial modes with squared Fourier weights. Positivity allows passage first for each finite partial sum, then for the whole series. Summing the geometric powers as on XIX, DXXVII.9 gives
+\[
+ \boxed{\int_{[0,1]}
+ \frac{\min((1-\lambda)^{-2},r^2)}{1-\lambda}\,\dd\mu_w
+ \lesssim (1+r^2H_*)\|w\|_2^2+r^2\|\nabla w\|_2^2 .}             \tag{L5}
+\]
+Here $\nabla$ is spatial. Thus this measure has no atom at one. The estimate still allows support arbitrarily close to one. Even a density proportional to $(1-\lambda)^3$ near one has bounded third inverse moment.
+
+\status{The result constructs selected fixed-spacing limits with bounds for one family of observations. No uniqueness of Gibbs states, removal of the cutoff, or physical mass estimate follows from this compactness argument.}

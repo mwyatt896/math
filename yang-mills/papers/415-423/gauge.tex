@@ -1,0 +1,104 @@
+\pagehead{CDXXI \quad / \quad 1}{Exponential moments on a Wilson boundary}
+On a four-dimensional periodic rectangular lattice of periods at least three take the original isotropic Wilson probability with factors
+\[
+ f_\beta(g)=e^{-\beta V(g)},\qquad V(g)=1-d^{-1}\Re\tr g,
+ \qquad Z_b=\int f_b\,\dd g .
+\]
+Use any compact group represented unitarily in dimension $d$, working on its image with probability Haar. Write $V_p=V(g_p)$ at each plaquette. For any specified set $S$ of faces, $0<t<1$, $\beta>0$, put $\sigma=(1-t)/2$. Then
+\[
+ \boxed{\E\exp\left(\frac{t\beta}{2}\sum_{p\in S}V_p\right)
+    \le C_t^{|S|/2},\qquad C_t=\frac{Z_{\sigma\beta}}{Z_{(2-t)\beta}} .}
+ \tag{G1}
+\]
+The mean uses the full torus, including all spatial and temporal interactions.
+
+\sub{First choose a direction of time}
+Suppose every selected face contains this direction. Replace its factor by
+$\widetilde f=f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta})$.
+Both original convolutions are positive semidefinite. Indeed powers of the real trace are positive definite by tensor products, and the exponential series has positive coefficients. The second convolution, normalized to mass one, is a contraction. They commute by centrality. Hence the new convolution lies between zero and the old one in quadratic order.
+
+In each layer the transfer is the tensor product of the spatial-link convolutions, averaged over vertex gauges and surrounded by the two spatial half weights. The product commutes with gauge averaging by centrality, even when the factors differ. Thus the changed layers satisfy $0\le T_i\le T$ for the original raw transfer $T$. These continuous kernels are Hilbert--Schmidt. For period $N$, Schatten H\"older and eigenvalue order give
+\[
+  \left|\tr(T_1\cdots T_N)\right|
+     \le\prod_{i=1}^N(\tr T_i^N)^{1/N}\le\tr T^N.
+\]
+This compares partition functions with no commutation assumption between layers.
+
+\pagehead{CDXXI \quad / \quad 2}{Uniform constants for the change of action}
+Write $D(g,h)=\|g-h\|_{\rm HS}/\sqrt d$, so $D(g,I)^2=2V(g)$. The triangle inequality gives $V(h^{-1}g)\le2V(h)+2V(g)$, hence
+\[
+ \widetilde f(g)\ge \frac{Z_{(1+2\sigma)\beta}}{Z_{\sigma\beta}}
+                       f_{2\sigma\beta}(g)=C_t^{-1} f_{(1-t)\beta}(g).
+\]
+The trace bound gives $\E\exp(t\beta\sum_{S}V_p)\le C_t^{|S|}$ for the selected time direction. For unrestricted $S$, take its four subsets $S_i$ of faces containing axis $i$. Each face occurs twice. Apply ordinary H\"older with four exponents equal to four to the fourth roots of the four exponentials. This gives (G1).
+
+\sub{All couplings and the weak-coupling limit}
+The ratio $C_t$ is bounded by $(1+2\sqrt{(2-t)/\sigma})^{2d^2}$. A radius-$R$ ball for $D$ is covered by at most $(1+2R/r)^{2d^2}$ radius-$r$ balls centered on the group, by a maximal separated set and ambient Euclidean packing. Use Haar translation and integrate ball volumes of radii $\sqrt{2s/b}$ against $e^{-s}\dd s$ to obtain $Z_b$. For an image of dimension $m$, $C_t$ tends to $((2-t)/\sigma)^{m/2}$ as $\beta\to\infty$ by the positive quadratic expansion of $V$ at its unique minimum in the image and compactness off this chart.
+
+\sub{Sharper constant for fundamental $\mathrm{SU}(2)$}
+Here one can replace $C_t$ in (G1) by $(1-t)^{-3/2}$. Use $f_{(1-t)\beta}$ directly on selected faces. By character integration on the three-sphere the eigenvalue at dimension $n\ge1$ is $a_n(b)=2e^{-b}I_n(b)/b$ using the same convention as VIII, p.~42. The standard integral for $I_n$ gives
+\[
+ b^{3/2}a_n(b)=c_n\int_0^{2b} e^{-x}x^{n-1/2}(2-x/b)^{n-1/2}\dd x
+\]
+with $c_n>0$ independent of $b$. This increases with $b$, giving the required eigenvalue ratio. The layer comparison then costs this constant per changed face.
+
+\pagehead{CDXXI \quad / \quad 3}{A boundary with small exceptional components}
+Call a plaquette bad when $V_p\ge u>0$. Connect two faces when they share a link. Specify $M$ possible starting faces, for example the plaquettes of a boundary. Components may extend anywhere in the torus. For any integer $k\ge1$, set $q=\sqrt{C_t}\,e^{-t\beta u/2}$. Then
+\[
+ \Pr\{\text{a bad component of size at least $k$ meets the list}\}
+     \le M\,80^{k-1} q^k.                                      \tag{G2}
+\]
+Indeed (G1) bounds the probability that $k$ specified faces are all bad by $q^k$. Each face has at most $4\cdot5=20$ neighbors. A connected set of size $k$ through a fixed root has a rooted ordered spanning tree. A depth-first walk encodes the tree shape with $2(k-1)$ bits and each outward step has at most 20 choices. Every larger component contains such a rooted subset. Union bounds complete the proof.
+
+\sub{Two scales of exceptions}
+If $\beta\ge c\log M$ with $c>0$ and $M\to\infty$, then for fixed $u>0$ each fixed $k>2/(tcu)$ makes (G2) tend to zero. Alternatively take $u=A/\beta$ and choose $A$ large enough for $80q\le e^{-1}$ uniformly. Then $k=\lceil 2\log M\rceil$ suffices. Both assertions allow the boundary area to diverge.
+
+For the density of defects, (G1) also gives
+\[
+ \Pr\left\{\frac{1}{M}\sum_{p\in S} V_p\ge A/\beta\right\}
+        \le \exp[-M(tA-\log C_t)/2],\qquad |S|=M .
+\]
+In particular $\E V_p\le(\log C_t)/(t\beta)$. For fundamental $\mathrm{SU}(2)$, letting $t\downarrow0$ gives $\E V_p\le3/(2\beta)$.
+
+\status{These estimates bound components of rough plaquettes under the true measure. They say nothing yet about the cost of changing the conditional predictor across those components.}
+
+\pagehead{CDXXI \quad / \quad 4}{Why uniform flatness fails under refinement}
+Suppose the image group is connected and nontrivial, and $0<4u\le\max V$. For any set $S$ of $M$ distinct faces, a complementary estimate holds.
+\[
+ \boxed{\Pr\{\max_{p\in S}V_p<u\}
+       \le (1+e^{-24\beta u})^{-M/21}.}                         \tag{G3}
+\]
+This lower bound on the occurrence of defects uses a single-link conditional law. No assumption on phase coherence or decay enters it.
+
+\sub{Rotate a link in two opposite directions}
+Choose $h$ with $V(h)=4u$. With all other links fixed, write $W(g)$ for the product of the six Wilson factors touching a selected link $g$ of face $p$. By reversal and cyclicity each trace can be written using $gX$ for a fixed unitary $X$. Since $2I-h-h^*$ is positive semidefinite,
+\[
+  d^{-1}\Re\tr\big((h+h^*-2I)gX\big)\ge -2V(h) .
+\]
+It follows by geometric averaging that
+\[
+       \tfrac12(W(hg)+W(h^{-1}g))\ge e^{-6\beta V(h)}W(g).
+\]
+Each rotation sends the good set for $p$ into its complement. In fact $D(h,I)=2\sqrt{2u}$ and $D(gX,I)<\sqrt{2u}$ there. Integrating over the good set and using Haar invariance bounds the bad mass below by $e^{-24\beta u}$ times the good mass.
+
+Greedily select at least $M/21$ link-disjoint faces by removing each selected face and its neighbors. For each such face condition on all links except one of its own. The other good events in this list are measurable under that conditioning. Successive removal of these events proves (G3).
+
+\status{For $\beta=O(\log M)$ and $u\to0$, the event of flatness at every face has probability tending to zero. Under two-sided logarithmic scaling a small fixed tolerance can fail somewhere with high probability even as (G2) excludes every sufficiently large connected cluster.}
+
+\pagehead{CDXXI \quad / \quad 5}{What the signed boundary test can use}
+Write $A(\Xi)=\E[L_B\mid\Xi]$ for VIII (10) on the original Wilson ring. Trials are fixed as in CDXIV, with $|s|\le2$. A sufficient deterministic comparison would be $A(\Xi)\le\epsilon$ whenever the boundary meets no bad component of size $k$ in its own face list. Then
+\[
+      e_{r,h}\le\epsilon+(4+12z)M\,80^{k-1}q^k
+\]
+for $\epsilon\ge0$, by (G2). A bound requiring every plaquette to lie in a shrinking neighborhood of identity would instead face (G3).
+
+\sub{A second sufficient condition using local gauges}
+On each of a collection of coordinate boxes of side at most $R$ lattice steps in the exterior, take root paths in coordinate order from a corner. Gauge the path tree to identity separately in each box. For a link $e$ of a box let $g_e'$ be its value in that gauge. Its root loop reduces to the identity by commuting the step of $e$ past at most $3R$ later steps, then canceling inverse links. Each swap costs at most $D(g_p,I)$ for the corresponding face, by bi-invariance. Thus
+\[
+          \E D(g'_e,I)\le 3R\sqrt{2\log C_t/(t\beta)} .
+\]
+Each box must fit without winding. No independence between boxes is used.
+
+Suppose for deterministic nonnegative weights on box-link pairs of sum one we have $A(\Xi)\le\epsilon+L\sum_e w_e D(g'_e,I)$, uniformly in any unmeasured variables including relative gauges and global holonomies. The same estimate bounds $e_{r,h}$ after replacing the weighted sum by the displayed upper bound. For fixed $t$ it suffices that $\epsilon\to0$ and $LR=o(\sqrt{\beta})$.
+
+\status{These two deterministic comparisons are open for the required physical readings. One has to retain the sign in the boundary average or control its dependence on the remaining large-scale variables. The estimates on plaquettes alone do not control either quantity.}

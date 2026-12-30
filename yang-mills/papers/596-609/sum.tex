@@ -1,0 +1,52 @@
+\pagehead{DC \quad / \quad 1}{Two grids in the same Hilbert space}
+Here is the comparison used in the remainder of the note. For a fixed finite list of the readings of DXCVI write $Z_i$ for their predictions and $\theta_i$ for their limiting widths. Use grids anchored at the same spatial origin. Assume the list consists of nested dyadic divisors or just one spacing together with the fine grid. Include $Z_1$ if desired.
+
+\sub{Claim under the local inputs}
+For $0\le a<x$ the matrix
+\[
+    \left[b^5\langle Z_i,
+                (\Pi_{x/b}-\Pi_{a/b})Z_j\rangle\right]_{ij},
+      \qquad \Pi_E=\mathbf1_{\{0<-\log K\le E\}},
+                                                                    \tag{G1}
+\]
+converges entrywise to the polarized integral (S3) of DCI. The same holds after applying continuous functions of the rescaled energy on $[a,x]$ to the individual vectors, inserting the corresponding factors in the integral. In particular $Z_{h,0}$ and $Z_h$ have vanishing rescaled projected difference. The frequency variable in the integral is auxiliary. We do not place a Gaussian law on the Wilson links.
+
+\sub{The spatial count}
+Take two grid spacings $h,l$ and $g=\gcd(h,l)$. Use a time gap $m$ from the upper slice of the first slab to the lower slice of the second. Each possible difference of grid anchors $z\in g\mathbb Z^3/L$ occurs $v/\operatorname{lcm}(h,l)^3$ times. With $D,D'$ the two normalized cell densities, the time pairing therefore equals
+\[
+ \langle Z,K^m Z'\rangle
+   =-g^3\sum_{z\in g\mathbb Z^3/L}
+       \E[D(0,[-h,0])D'(z,[m,m+l])].                            \tag{G2}
+\]
+Indeed the normalization multiplies the count by $h^3 l^3/v$. The relation uses the sign of time reflection from DXCVI.1. It remains valid on grids of very different mesh sizes.
+
+\pagehead{DC \quad / \quad 2}{Discard the distant torus without a volume loss}
+Work first with $m/b\to\tau$ sufficiently large and fixed. Choose $T=\lfloor c t\rfloor$ for a small fixed $c>0$. Condition each density on the exterior of a symmetric box of radius $C_0 T$ about the original cube center, rounding symmetrically. By (L2) each prediction $H$ has second norm $O(T^{-4})$. Locality puts it on a collar of radius $O(T)$, with odd parity preserved in all four coordinates. All fixed displacements fit for large $b$.
+
+On the grid of spacing $h$,
+\[
+  \left\|\frac{h^3}{\sqrt v}\sum_y H(y)\right\|_2^2
+        \lesssim h^3(1+T/h)^3 T^{-8}\lesssim T^{-5}.              \tag{G3}
+\]
+For one spatial axis beyond the overlapping translates, reversal makes the slab insertion skew under transposition. Thus its autocorrelations are nonpositive by the nonnegative powers of the fine transfer in that axis, first on a sufficiently long even time ring. At zero frequency the full sum of correlations is nonnegative. The absolute remote sum costs at most the near sum, bounded by $C(1+T/h)$ times the second moment. Iterate for the other two axes with transverse sums as in XXIV (T5), then use the cylinder limit. The outer factor $h^3$ converts the grid normalization. This step uses the parity of the actual density.
+
+For $|z|_\infty>C_1T$ the two collars with their interiors are disjoint. Two successive conditionings leave the covariance in (G2) unchanged if both densities are replaced by their predictions. Subtract the entire predicted covariance sum using (G3) and Cauchy--Schwarz. Restoring its near terms costs at most $C g^3(1+T/g)^3T^{-8}$. Together the errors are $O(T^{-5})$. After multiplication by $b^5$ they vanish. We use minimal periodic lifts and choose $c$ so that the required boxes fit.
+
+\pagehead{DC \quad / \quad 3}{The kernel at separated cells}
+For $|z|_\infty\le C_1T$ put $n=\max(m,|z|_\infty)$. Take $C_2$ much larger than the collar radii in units of their working scale. Set $r=\lfloor n/C_2\rfloor$. For $\tau$ sufficiently large, $b\le r\le t$ and the radius-$C_0 r$ neighborhoods are disjoint. Use (L2) twice. The absolute covariance is $O(n^{-8})$. Thus for $R$ large the portion $Rb<|z|_\infty\le C_1T$ costs at most $C(Rb)^{-5}$ by counting $O((2^j Rb/g)^3)$ grid points on each successive shell.
+
+On $|z|_\infty\le Rb$ apply (L1) with $Y=X$ at radius $b$. Each quadratic surrogate is a sum of centered products with total coefficient norm $O(1)$ after division by $h^4$ or $l^4$, since each edge has $O(h^2)$ or $O(l^2)$ letters. Each prediction error is $O(b^{-4-.04})$. In (W5) the boxes may have an additional empty margin large enough to place their exteriors beyond $C_0 b$. This is why we start with large $\tau$. For fixed $R,\tau$ the diameter constants are finite. Use $t'=c(R,\tau)t$ rounded down for (W5) if its period constants require extra room. This leaves $b=o(t')$ and does not change the earlier $T$ or its tail bound.
+
+Consequently $b^8$ times the local covariance is the sum of the two continuum cross contractions in (W4), up to $o(1)$ uniformly on these anchors. The rescaled spatial arguments are $z/b$. The positions on the individual sheets must be retained. Replacing a path of length comparable to $b$ by a point insertion would give a different limit.
+
+\status{Only the spatial tail uses estimates up to a fixed multiple of $t$. Each fixed portion of the limiting kernel is obtained in boxes at scale $b$.}
+
+\pagehead{DC \quad / \quad 4}{Use closedness after taking the contractions}
+In a rescaled edge word the signed fine labels run over finitely many oriented coordinate rectangles. Their sums divided by $h^2$ converge to normalized integrals over the sheets at limiting width $\theta$, with the point convention for $h=1$. This follows by the strip construction of DXCIX.2. The cross kernels are smooth and uniformly bounded on separated boxes. For a collapsing sheet retain its signed area in units of $h^2$.
+
+With the remote label fixed, $\mathcal P$ in (W4) is closed in the other variable off that label. Each column is the pullback of a constant two-form by inversion, divided by $\pi^2$. Symmetry gives the other variable. Choose a one-form primitive in the local box. The strip integrals give the line integral on the edge plus the two reference paths with opposite signs. These paths cancel around the plaquette. Apply Stokes in each argument. Each Wick factor uses a single label of each box, so this works term by term by bilinearity. For collapsing cells use constant forms.
+
+By DXCVII each density now uses the product of complementary square averages, averaged over their parallel placements. For a displaced reading the magnetic average has the extra reflected shift. No abelian identity on the finite Wilson logs was imposed.
+
+\sub{Complete the limit and allow shifted grids}
+In (G2) the remaining factor after scaling is $(g/b)^3$. For positive dyadic ratios the spatial sum goes to a sum at mesh $\min(\theta_i,\theta_j)$. If either grid is fine it becomes an integral. First keep $R$ fixed, then use the tail on page 3. Spatial origins differing by $z_b$ with $z_b/b\to z_*$ simply translate these arguments by $z_*$. The counts, parities about the translated centers and estimates are unchanged. In Fourier variables the shifted sum adds the relative phase at total momentum. DCI evaluates these limits for all sufficiently large fixed $\tau$ and proves (G1) by positivity and moment uniqueness.

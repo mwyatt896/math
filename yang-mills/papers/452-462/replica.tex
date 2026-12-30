@@ -1,0 +1,209 @@
+\pagehead{CDLIV \quad / \quad 1}{Two copies with a common far slice}
+Use the physical four-dimensional Wilson ring of XII. Sample $R$ and then two independent replicas of the ring conditional on $R$. Write $X$ for the start and $Y$ for the end of the stride, with $b$ steps between them on the arc avoiding $R$. For $A=A(X,R)$ binary let $B=\E[A\mid Y,R]$, $D_A=A^1-A^2$ and $D_B=B^1-B^2$. The conditional balance and the irreducible prediction loss satisfy
+\[
+ 2\alpha=\E D_A^2,\qquad
+ 2\Phi:=2\E\operatorname{Var}(A\mid Y,R)=\E(D_A-D_B)^2,
+ \qquad \Phi\le\psi\le2\Phi .
+\]
+The middle identity uses $\E[A-B\mid R]=0$. Only $R$ is shared. There is no conditioning of the second draw on the full end observation of the first.
+
+\sub{Release one independent sign per component}
+For a plaquette $p$ put $W_p=\exp[-\beta(V_p^1+V_p^2)]$ and let $c_p$ be its minimum over all exchanges of the two copies of individual links in $p$. Given the replicas, independently open each face with probability $1-c_p/W_p$. Each open face joins its non-$R$ links in a hypergraph, with isolated links retained.
+
+Conditional on the unordered pair of values at each non-$R$ link and on the open faces, the density over the possible orderings is proportional to
+\[
+                  \prod_{p\ {\rm closed}}c_p
+                      \prod_{p\ {\rm open}}(W_p-c_p).
+\]
+Indeed the reference product Haar is invariant under the individual exchanges. Now reveal also all orderings relative to a chosen link in each component. The remaining component signs are independent fair coins, since reversing a whole component leaves all displayed factors unchanged. Ties have probability zero for the nontrivial connected groups considered here.
+
+\status{The expansion takes place in the original measure with its periodic return. The signs are a device for bounding a loss, without an assumption of rapid mixing of local updates.}
+
+\pagehead{CDLIV \quad / \quad 2}{Which signs can reach the observation?}
+At fixed revealed data expand $D_A$ in the orthonormal products of the fair signs, with coefficients $d_S$ indexed by sets of components. Let $\mathcal Y$ be those components containing a link of $Y$. Then
+\[
+  2\alpha=\E\sum_S|d_S|^2,\qquad
+  \boxed{2\Phi\ge\E\sum_{S\not\subseteq\mathcal Y}|d_S|^2.}\tag{E1}
+\]
+Indeed $D_B$ uses only signs from $\mathcal Y$. Parseval applied to $D_A-D_B$ proves the inequality. The empty coefficient of $D_A$ vanishes by global exchange. Thus a fixed positive fraction of missed squared coefficients would give a proportional loss. Revealing the auxiliary data can make the lower bound small. We test this directly.
+
+\sub{A Wilson estimate for closed faces}
+Use XII, p.~55, (G1). For distinct faces $T$ on a single ring,
+\[
+ \E e^{(\beta/4)\sum_T V_p}\le C_{1/2}^{|T|/2},
+ \qquad Z_s=\int e^{-sV(g)}dg,\qquad C_{1/2}=Z_{\beta/4}/Z_{3\beta/2}.
+\]
+Take vertex-disjoint faces $T$ away from $R$. Exchange one link in each, writing $V_p^{\rm mix}$ for the new cost in the first copy. Since $c_p/W_p\le1$ and is at most the exchanged weight ratio,
+\[
+ c_p/W_p\le\exp[(\beta/8)(V_p^1+V_p^2-V_p^{\rm mix})].
+\]
+Average independent Haar gauge rotations in the second copy at one endpoint of each exchanged link. This preserves the law and the original costs, while each mixed product becomes independent Haar. The rotation affects just one factor in each mixed product. Apply Cauchy--Schwarz across the replicas, whose marginals are the full Wilson law. This gives
+\[
+ \Pr(T\ {\rm closed})\le q^{|T|},\qquad
+ q=C_{1/2}^{1/2}Z_{\beta/8}=O(\beta^{-\dim G/2}).
+\]
+Faithfulness gives the last estimate by the quadratic expansion at identity.
+
+
+\pagehead{CDLIV \quad / \quad 3}{A closed cut is unlikely at weak coupling}
+Fix a spatial link $e$ in $X$ and another spatial direction of period $L$. Put $m=\min(b,\lfloor (L-1)/2\rfloor)$. Draw a rectangular grid of parallel translates of $e$, at transverse offsets $-m,\ldots,m$ and time offsets $0,\ldots,b$ toward $Y$. Each grid edge is the plaquette joining neighboring parallel links. Open grid paths give component connections. The grid has no identified vertices and avoids the shared slice.
+
+For $r$ distinct grid edges the probability that all are closed is at most $q^{\lceil r/4\rceil}$ once $q\le1$. Color the edges by direction and parity of the lower coordinate along that direction. A color class is a matching. Disjoint grid edges correspond to vertex-disjoint physical plaquettes because the underlying parallel links have disjoint endpoints.
+
+\sub{Count cuts from the bottom center to the top row}
+If no open path connects these sets, mark grid vertices reachable from the source by open paths. Edges crossing from marked to unmarked are closed. The dual segments through them have even degree inside each square, since the mark changes an even number of times around its boundary. On each of the two boundary arcs from the source to the top row there are an odd number of changes. The top row has none. Pairing segments inside squares therefore gives a dual path between the two arcs. Erase loops if necessary.
+
+For length $r<m$ its initial edge on the left arc must be on the bottom within $r$ steps of the source, by horizontal displacement. Otherwise allow all $b+m$ choices. Each continuation has at most three choices. Hence, uniformly for bounded $b/m$,
+\[
+ \Pr(e\text{ misses }Y)\le
+ (1+b/m)\sum_{r\ge1} r\,3^{r-1}q^{\lceil r/4\rceil}
+       = O((1+b/m)q)
+\]
+as $\beta\to\infty$, by grouping lengths in fours. This controls the miss probability in the full graph since grid paths alone suffice. The aspect condition holds at fixed positive physical transverse length and stride.
+
+\pagehead{CDLIV \quad / \quad 4}{A bit that exposes the failure}
+For a spatial plaquette $p$ of $X$ let $A={\bf1}_{\{\beta V_p<1\}}$. This is a gauge-invariant polynomial threshold of degree one per link. If all four links reach $Y$ then every sign used by $D_A$ belongs to $\mathcal Y$. The missed sum in (E1) is at most one, so its expectation tends to zero by part 3.
+
+\sub{The actual loss is bounded below}
+Condition on every link except one $e\in p$. Use the chordal distance
+$D_\rho(g,h)^2=2V(gh^{-1})$. For the six incident faces, at fixed exterior, the costs in the variable $x$ are $\tfrac12 D_\rho(x,g_f)^2$ for exterior-dependent centers $g_f$. This follows by cyclicity, inversion invariance and unitarity.
+
+By (G1), choose a fixed $M$ so $\beta\sum_{f\ni e} V_f\le M$ with probability at least $1/2$ for all large $\beta$. On this event the centers lie within $2\sqrt{2M/\beta}$ of $g_p$. This latter condition depends only on the exterior and has at least the same probability. For every such exterior consider
+\[
+             \beta V_p(x)<1/2,\qquad 2<\beta V_p(x)<3 .
+\]
+Each region has Haar mass comparable to $\beta^{-\dim G/2}$ by the positive definite quadratic term at identity. Throughout both regions all six scaled costs are bounded by a constant depending only on $M$. The one-link normalizer is at most $Z_\beta$, also of order $\beta^{-\dim G/2}$. Each answer therefore has conditional probability bounded below. Since the exterior includes $Y,R$, the variance decomposition gives
+\[
+       \boxed{\Phi\ \ge\ \E\operatorname{Var}(A\mid e^c)\ \ge c>0.}\tag{E2}
+\]
+\status{The raw exchange construction can fail on the physical lattice even for a single face. This example makes no assertion that the bit has substantial correlation with a distant field.}
+
+
+\pagehead{CDLIV \quad / \quad 5}{Align the gauges before exchanging a patch}
+Suppose $A$ reads $R$ and a prescribed graph of spatial links of $X$ and is gauge invariant. Choose a spanning forest of that graph. In each replica separately set the forest links to identity by vertex gauges at $X$. This leaves $R,Y$ fixed. For fixed forest values it acts on the remaining links by fixed left and right multiplications. Hence product Haar on those links is preserved, and gauge invariance removes all forest values from the weight and reading after the change of coordinates.
+
+Let $I$ denote the remaining graph links. Swap the entire block $I$ between the two replicas, with all other links unchanged. This exchanges the answers exactly. Denote the ratio of exchanged to original Gibbs weights by $w$, and put $\eta=\min(1,w)$. The pair law multiplied by $\eta$ is exchange invariant by change of variables. Under this involution $D_A$ reverses sign and $D_B$ is unchanged. Thus
+\[
+       2\Phi\ge\E[\eta(D_A-D_B)^2]
+               =\E[\eta(D_A^2+D_B^2)]\ge\E[\eta D_A^2].
+\]
+Only the plaquettes touching $I$ enter $w$.
+
+\sub{Measure the size of a filling}
+Assume each fundamental loop defined by $e\in I$ and its forest path is a product of conjugates of plaquettes and their inverses, using fixed words. This holds, for example, inside a nonwrapping rectangular box by commuting coordinate steps. Let $T$ contain all filling faces and all faces meeting $I$. Set
+\[
+ L_{ef}=\text{multiplicity of face } f \text{ in the word for }e,\qquad
+ B_{fe}={\bf1}_{\{e\in f\}},\qquad
+ C=(1+2\|BL\|_{2\to2})^2-1 .
+\]
+For $u_f^i=\sqrt{V_f^i}$ the triangle inequality for the chordal metric gives $\sqrt{V(x_e^i)}\le(Lu^i)_e$ in the forest gauge. The based loop can differ by conjugation, which leaves this cost unchanged.
+
+\pagehead{CDLIV \quad / \quad 6}{Pay for the filling and the changed faces}
+Let $u^{i\prime}$ denote the vector after the exchange. Replacing factors of each face in turn and using unitary invariance gives componentwise
+\[
+ u^{i\prime}\le u^i+BL(u^1+u^2).
+\]
+The two-copy operator adding the same correction to both vectors has norm at most $1+2\|BL\|_{2\to2}$. All outside costs cancel. Consequently for $U=\sum_{i=1}^2\sum_{f\in T}V_f^i$ one has $\eta\ge e^{-\beta C U}$. By (G1) and Cauchy--Schwarz across replicas, for fixed $0<t<1$,
+\[
+ \E e^{t\beta U/4}\le C_t^{|T|/2},\qquad
+ C_t=Z_{(1-t)\beta/2}/Z_{(2-t)\beta}.
+\]
+Under the pair law conditioned on disagreement, of mass $2\alpha>0$, the last expectation is at most $C_t^{|T|/2}/(2\alpha)$. Jensen first bounds the conditional mean of $\beta U$ by the logarithm of this ratio times $4/t$. Jensen again for the exponential in $\eta$ gives
+\[
+ \boxed{\frac{\Phi}{\alpha}\ge
+     \left(\frac{2\alpha}{C_t^{|T|/2}}\right)^{4C/t}.}\tag{E3}
+\]
+The constants involve the filling, its multiplicities and the balance. With these fixed away from degeneracy, there is no deterioration as $b,\beta$ or the volume increase. For part 4 one has $|I|=1$, $|T|=6$, $\|BL\|=\sqrt6$ and $\alpha\ge c$. This recovers a positive lower estimate where (E1) lost it.
+
+\sub{What a persistent question must pay}
+For $\psi\le\epsilon\alpha$ and $0<\epsilon<1$ one necessarily has
+\[
+ C\big(\tfrac12 |T|\log C_t+\log(1/(2\alpha))\big)
+                        \ \ge\ \tfrac t4\log(1/\epsilon).
+\]
+Growing supports, rare answers and loops winding around the torus prevent direct application as a uniform test on all the questions in XII.
+
+
+\pagehead{CDLIV \quad / \quad 7}{Repeat the exchange at different times}
+Consider a persistent record $(A_i)_{i=a}^{a+b}$ of XII, (B3). In the two copies let $E$ be the event that the starting answers differ and each copy retains its own answer at every step. A union bound gives
+\[
+              z:=\Pr(E)\ge 2(1-\epsilon)\alpha(A_a).
+\]
+At any chosen offsets $i>a$, suppose $A_i$ reads $R$ and a prescribed graph of $X_i$ as in part 5, using fillings entirely within the spatial slice. Write $T_i,C_i,U_i$ for the data of part 6. Require the graph choices and fillings to be fixed before sampling. Take any subset $J$ of available indices all of one parity.
+
+\sub{Why all subsets of the exchange are admissible}
+Set the forests to identity simultaneously. Each time uses its own vertices, leaving all other spatial slices unchanged. No temporal face touches two chosen blocks, so the action ratios for swapping several multiply. Also $T_i$ for $i\in J$ are pairwise disjoint. For each subset of $J$ apply the corresponding exchanges to $E$. These images are disjoint. Starting answers remain fixed and opposite, and comparing each chosen answer with its own start decodes exactly the exchanged indices. Thus
+\[
+           1\ge\E\left[{\bf1}_E\prod_{i\in J}(1+w_i)\right],
+                 \qquad w_i\ge e^{-C_i\beta U_i} .
+\]
+This step uses the costs of the original faces. There is no independence assumption on the fields at different times.
+
+For $0<t<1$, put $d_i=1+\tfrac12|T_i|\log C_t$, $\lambda_i=4C_i/t$,
+$u_i=t\beta U_i/4$ and $f_i(y)=\log(1+e^{-\lambda_i y})$. Assuming $z>0$, set $y_i=\E[u_i\mid E]$ and $L_*=\log(1/z)$. The last display, followed by Jensen for the exponential and for each convex $f_i$, gives
+\[
+                      L_*\ge\sum_{i\in J} f_i(y_i).
+\]
+
+\pagehead{CDLIV \quad / \quad 8}{A sum rule for the cost of every reading}
+For every subset $S\subset J$, the union of its face sets has no repetitions. Apply (G1) and Cauchy--Schwarz as in part 6, now to the entire union. Then
+\[
+ \E\exp\left[\sum_{i\in S}(u_i-d_i)\right]\le1,\qquad
+              \sum_{i\in J}(y_i-d_i)_+\le L_* .
+\]
+For the second inequality condition on $E$, apply Jensen and choose $S$ to be the deterministic set where $y_i>d_i$. The derivative of $f_i$ at $d_i$ has magnitude $\lambda_i/(1+e^{\lambda_i d_i})\le1/e$ since $d_i\ge1$. Its tangent line therefore gives
+\[
+ (1+1/e)L_*\ge\sum_{i\in J} f_i(d_i)
+       \ge (\log2)\sum_{i\in J}e^{-\lambda_i d_i}.
+\]
+The last step follows by concavity of $\log(1+x)$ on $[0,1]$. Choose the parity carrying the larger sum. Write $P_i=\lambda_i d_i$ and put $P_i=\infty$ where no such description is used. With $\gamma=\log(2)/(2(1+1/e))$,
+\[
+ \boxed{2(1-\epsilon)\alpha(A_a)\le z\le
+           \exp\left[-\gamma\sum_{i=a+1}^{a+b} e^{-P_i}\right].}\tag{E4}
+\]
+The upper bound applies to any event where the starting answers differ and each selected answer agrees with its own start. The lower bound requires persistence.
+
+\sub{A necessary growth rate for spatial complexity}
+At fixed offset $k$ we have $|\E[G A_a]|\le2\sqrt{\alpha(A_a)}+\|H_R\|$ by conditional centering. If the contrast stays bounded below in the ordered limits, XII (P5) thus bounds the sum in (E4) by a constant. At most $O(b^{1-\delta})$ offsets can admit $P_i\le(1-\delta)\log b$ for any fixed $0<\delta<1$. This restriction concerns the specified filling cost. It gives no lower bound on polynomial degree.
+
+\pagehead{CDLIV \quad / \quad 9}{Approximate readings also pay a cost}
+A persistent question might depend weakly on many additional links. At $r$ prescribed offsets after the start take approximate binary readings $\widetilde A_i$ of the local form in part 7, with $P_i\le P$ and mean mismatch
+\[
+ \Delta=\frac1r\sum_{i}\Pr(\widetilde A_i\ne A_i).
+\]
+In the two copies count an offset as bad if either approximation errs. For $0<\delta<1/2$ the probability of more than $\delta r$ bad offsets is at most $2\Delta/\delta$ by Markov. On $E$ and for each fixed set of at most $\delta r$ bad offsets, the remaining approximate answers agree with their respective opposite starts. Apply the disjoint-image argument to that event and just the good approximate readings. The event may contain arbitrary other constraints, since only the decoding of the exchanged indices is used.
+
+There are at most $\exp[r h(\delta)]$ possible sets, by the binomial bound with $h(x)=-x\log x-(1-x)\log(1-x)$. Thus
+\[
+ \boxed{2(1-\epsilon)\alpha(A_a)
+ \le \frac{2\Delta}{\delta}
+    +\exp\left[r\big(h(\delta)-\gamma(1-\delta)e^{-P}\big)\right].}\tag{E5}
+\]
+For bounded $P$ choose a fixed sufficiently small $\delta$ to make the exponent negative. Even mean mismatch tending to zero over a growing number of such offsets then forces the starting balance to vanish.
+
+\sub{Connection to the reflected field}
+If every record with starting contrast above $C_F e^{-\sigma k}$ has $\sum_i e^{-P_i}\ge c k$ through the ordered limits, then (E4) and (P5) give $W(k)=O_F(e^{-\min(\sigma,\gamma c/2)k})$. With uniform positive exponents this is sufficient for the decay argument of XII (B3).
+
+\status{No such spatial description is known here for arbitrary informative records. The per-link degree bound alone allows dependence on the entire slice. A collective physical signal can evade every bounded patch.}
+
+
+\pagehead{CDLIV \quad / \quad 10}{A necessary condition on the entire slice}
+There is also a test with no restriction on the graph of an answer. Use the original two copies and event $E$ of part 7. At each time $i>a$ choose a deterministic subset of the spatial links at that time, possibly all of them. Let $p_i^l$ be the conditional probability of answer one in copy $l$ given everything outside its chosen subset. Define
+\[
+         r_i^l=\min(p_i^l,1-p_i^l),\qquad
+         Z=\sum_{i>a}(r_i^1+r_i^2).
+\]
+Each quantity can depend on a different exterior. In particular the calculation permits all spatial interactions within a resampled slice.
+
+For one parity $J$ of times, condition on the exterior of all its chosen subsets in both copies. The subsets are conditionally independent because no plaquette contains spatial links two steps apart, and the copies share only $R$. Each conditional law is the same as with just that one subset removed. The two starts are known. The probability of agreeing with the starts on that parity is at most
+\[
+              \prod_{i\in J,\ l=1,2}(1-r_i^l)
+                \le\exp\left[-\sum_{i\in J,\ l=1,2} r_i^l\right].
+\]
+Dropping the other parity gives an upper bound for the conditional probability of $E$. Multiply by the inverse exponential and average. Cauchy--Schwarz for the two parities yields $\E[{\bf1}_E e^{Z/2}]\le1$. Hence
+\[
+          \boxed{\Pr(E,\ Z\ge t)\le e^{-t/2},\qquad
+               \E[Z\mid E]\le 2\log(1/z)\quad (z>0).}\tag{E6}
+\]
+This conclusion covers any prescribed family of full-slice events. A persistent bit of nonvanishing balance must typically withstand even a full conditional spatial redraw at most offsets on the event $E$. The estimate leaves open collective readings that are already almost determined by their two neighboring times.
+

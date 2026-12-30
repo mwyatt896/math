@@ -1,0 +1,223 @@
+\pagehead{CDXCVIII \quad / \quad 1}{Charge for the digits of the surviving coordinates}
+Rounding each retained group element at a fixed mesh can change an extensive log density. Instead split the positive Wilson weights into terms reading a variable number of digits and bound the transfer carried by long descriptions.
+
+\sub{Finite positive approximation}
+Use the Haar transfer $T$, $\lambda_0=\|T\|$ and $K=T/\lambda_0$. Fix $p>0$. For sufficiently large $h$, take
+\[
+ \begin{gathered}
+ \xi=h^{5/2},\qquad d=\lceil C_2\xi\log h\rceil,\quad n=d+2,\quad
+ L=\lceil vd/h^4\rceil,\\
+ \beta\ge C_1 h^{14}\log h,\qquad \min_i L_i\ge20h .
+ \end{gathered}
+\]
+Here $L_i$ are the three spatial periods, $v$ their product. Choose constants depending on $p$, the fixed compact connected group and its faithful action representation. There is a kernel $S$ on the physical slices, a finite sum of products of nonnegative functions, with
+\[
+ \boxed{\begin{aligned}
+ 0\le S(x,y)&\le T^n(x,y),\\
+ \|T^n-S\|&\le \lambda_0^n\,\tau,\qquad
+       \tau=h^{-p}\exp[-c L^{1/3}/\xi],\\
+ \log\operatorname{rank}_+(S)&\le C L\log(2+\beta).
+ \end{aligned}}\tag{B1}
+\]
+The first line is pointwise up to null sets. The second uses the $L^2$ operator norm. The last counts nonnegative product terms. The proof specifies $S$ by finite-volume integrals without the vacuum eigenfunction.
+
+\status{When $h=\lfloor\beta^\alpha\rfloor$ with $0<\alpha<1/14$, the log count is $O(vh^{-3/2}(\log h)^2)=o(v)$. Neither a polynomial number of states nor efficient evaluation of their weights follows.}
+
+\pagehead{CDXCVIII \quad / \quad 2}{Two observations with different jobs}
+Place the collar $[0,d]$ inside a slab $[-1,d+1]$, with ordinary Wilson weights and spatial half weights at the two outer ends. Call the complete outer slices $X,Y$. Use free Haar integration on these ends. This open measure has finite mass $\langle1,T^n1\rangle$. Its $(X,Y)$ density is precisely $T^n(x,y)$. We use conditional probabilities under the normalized law and restore the mass in all measure identities.
+
+\sub{The first observation separates}
+Use the original unrestricted seeds and the both-cap localization in CDXCII, parts 2--3. Let $Z$ consist of $W$, the active indices and the indicated first-cap values. The same proof of conditional independence works with the open endpoints. The added buffers are one-sided factors. Thus
+\[
+                       X\ \perp\ Y\mid Z. \tag{B2}
+\]
+Let $\mu$ be the unnormalized measure of $Z$. Later the distinction between active indices and proposed indices will be essential.
+
+\sub{The second observation is countable}
+We will construct a countable letter $Q$ by an additional randomization of this same physical experiment. Its defining property is
+\[
+                       Z\ \perp\ (X,Y)\mid Q . \tag{B3}
+\]
+The purpose of $Q$ is to reproduce what $Z$ tells us about either end. Equation (B3) need not make $X,Y$ independent given $Q$. We will need two conditionally independent draws of the letter given $Z$.
+
+\sub{Why there is a buffer on each end}
+Some of the coordinates used to construct $Z$ lie on the inner caps. A letter of finite precision cannot generally mediate an exact copy of a continuous cap variable. The two outer slices share no coordinates with the retained data, so all their dependence on these data can be passed through physical plaquette weights.
+
+
+\pagehead{CDXCVIII \quad / \quad 3}{Make the mask conditions separate}
+In the inner collar use the four-dimensional anchor coordinates of XV, CDLXXXIV. Retain the original forest labels as integration variables. Use the straight coarse products as individual group coordinates. For every other nonforest edge use the group coordinate
+\[
+                          x_e=A_e B_e^{-1}.
+\]
+At fixed coarse products this is a right translation, so all these coordinates have product Haar reference. Each $B_e$ is identity or a single coarse product. Recall the shrinking chart of XV, CDLXXXVII, part 4, with radius $\epsilon_*=K_0 h^2\sqrt{\log h/\beta}$. Knowing that edge $e$ is marked or unmarked restricts just $x_e$ to the complement of the chart ball or to that ball. A coarse face decision concerns the coarse products alone.
+
+\sub{Temporary list}
+Use $J$ for the set of proposed indices $(i,j)$ in CDXCII. Include the following continuous coordinates in a vector $u$.
+\begin{itemize}
+\item All coarse products.
+\item All $x_e$ in the frozen list.
+\item The remaining $x_e$ needed on both caps in the proposed balls.
+\end{itemize}
+Let $w$ denote everything else, including the two outer slices and the forest labels. At fixed masks and $J$, membership in the allowed field domain factors between $u$ and $w$. In particular this includes the constraints on \emph{unmarked} links. Given $J$, the proposal seeds are independent uniforms on their respective subintervals, independent of the field. The actual active indices are still undetermined.
+
+Once $u$ and the remaining seed values are known, the active decisions and $Z$ can be computed using the fixed discrete data. The log integrals in (A2) evaluate at specified cap values with the other free coordinates replaced by zero where appropriate. They do not read those other realized free coordinates.
+
+\status{Throughout the digit expansion, condition on proposals only. Conditioning first on the active pattern would introduce additional likelihood factors coupling the selected values.}
+
+\pagehead{CDXCVIII \quad / \quad 4}{A positive expansion for a single face}
+In these coordinates the weight is a product of face factors $a_f(u,w)>0$ (including half weights). Each factor depends on at most a fixed number of entries of $u$. Indeed a transformed interior face is a product of four transformed links. On an outer buffer a cap link additionally carries two forest paths made from $w$ alone. By unitarity the oscillation of $\log a_f$ when the participating selected values move distances at most $\delta$ is bounded by $C\beta\delta$. This estimate is per face even when a single coarse link occurs in many faces.
+
+Use nested dyadic cells in a fixed faithful matrix embedding, with deterministic tie rules. Choose the initial resolution with diameter at most $h^{-M}/(1+\beta)$, where $M$ will be sufficiently large depending on $p$. At depth $j\ge0$ the diameter is bounded by $C2^{-j}h^{-M}/(1+\beta)$. Let $\mathcal C_j$ be the joint cell of the participating selected inputs. On the full group cells before imposing masks put
+\[
+ \begin{aligned}
+ a_{f,j}(u,w)&=e^{-h^{-M}2^{-j}}\inf_{\tilde u\in\mathcal C_j(u)}
+                                                a_f(\tilde u,w),\\
+ a_{f,-1}&=0,\qquad \Delta_{f,j}=a_{f,j}-a_{f,j-1}.
+ \end{aligned}
+\]
+Only participating coordinates are varied. The continuous group-word formula extends to the whole cells. Closures give the same infima. Nesting and the prefactor give strictly positive increments and $\sum_{j\ge0}\Delta_{f,j}=a_f$.
+
+Given the field and proposal list, independently at each participating face sample a depth $H_f$ with probabilities $\Delta_{f,j}/a_f$. For the others use zero without a split. Then uniformly,
+\[
+ \Pr(H_f>j\mid\text{field},J)
+    =1-a_{f,j}/a_f\le C h^{-M}2^{-j} .\tag{B4}
+\]
+Choose the new randomness independently of all unused seed information.
+
+
+\pagehead{CDXCVIII \quad / \quad 5}{Use two copies of the digit letter}
+Define $Q$ to contain the masks, $J$, all the face depths and the cell of each selected coordinate at the maximum incident depth, with default depth zero. Keep the individual depths, even when a neighboring face requests more digits.
+
+At fixed letter, multiplying the weight by the selection probabilities replaces each participating face weight by its increment. This increment is constant in the selected variables on their specified cells. The other face factors use $w$ only. The remaining restrictions on $u$ concern just the cells and its own mask conditions. Those on $w$ are separate. Consequently $u$ and $w$ are conditionally independent, and the residual uniforms given $J$ are still independent of both. Since $Z$ uses only the selected side and these uniforms, (B3) follows. The same proof works under arbitrary positive endpoint weights.
+
+\sub{Disintegrate the open measure}
+For letters of positive mass write $\ell_q,r_q$ for the two conditional outer slice laws given $Q=q$, and $a_z(q)=\Pr(Q=q\mid Z=z)$. Conditional probabilities are defined on standard Borel spaces. Equations (B2)--(B3) give the exact countable expansion
+\[
+ \boxed{
+ T^n(x,y)\,dx\,dy
+   =\int \left(\sum_q a_z(q)\ell_q(dx)\right)
+          \left(\sum_{q'}a_z(q')r_{q'}(dy)\right)d\mu(z).
+ }\tag{B5}
+\]
+Indeed each bracket is a conditional marginal given $Z$, by (B3) and the tower property. Multiply them using (B2). All interchanges are positive. In particular the two occurrences of $Q$ are sampled independently given $z$. Identifying them could introduce spurious correlation.
+
+\status{This construction uses the open slab. No eigenfunction occurs in the measures on the right. The two end laws of a fixed letter have positive continuous densities, by integration of the bounded face increments, continuous in the outer variables. The cells and masks do not constrain those outer variables.}
+
+
+\pagehead{CDXCVIII \quad / \quad 6}{Count the letters before estimating the loss}
+For a set of indices $I$ let $a(I)=\sum_{(i,j)\in I}(1+j)^3$. Write $I_*$ for the active set and $N_f$ for the number of frozen noncoarse, nonforest links. We retain the following records and letters:
+\[
+ \begin{aligned}
+  Z\in F &\quad\Longleftrightarrow\quad N_f\le L,\quad a(I_*)\le L,\\
+  Q\in\mathcal Q &\quad\Longleftrightarrow\quad N_f\le L,\quad
+                    a(J)\le 2L,\quad \sum_f H_f\le L .
+ \end{aligned}\tag{B6}
+\]
+These are separate tests. The membership of $Q$ does not require reading the active indices. The set $\mathcal Q$ is finite.
+
+Each bad noncoarse link freezes itself, so its mask list costs $O(L\log h)$ bits by choosing at most $L$ locations among $O(vd)$. Here $vd/L\le h^4$. Face mask decisions use just $O(L)$ bits since each $B$-face is trivial or one of the coarse faces. For $J$ choose at most $2L$ centers among $O(v)$ and list radii in unary at each center. This costs $O(L\log h)$ bits by the same subset estimate and the radius charge. In each subset estimate if the budget exceeds the ambient size one can simply use a bit per location.
+
+The nonzero depths choose at most $L$ faces among $O(vd)$ and the depths themselves cost $O(L)$ bits once these positions are known. There are $O(L)$ selected values. Each base cell costs $O(\log(2+\beta)+M\log h)$ bits. The sum of maximum additional depths is at most $C\sum H_f$, since each face reads a bounded number of selected coordinates. Therefore
+\[
+                  \log|\mathcal Q|\le C L\log(2+\beta) .\tag{B7}
+\]
+The bound uses no factor of $\log v$ per input. The two-letter expansion can use up to $|\mathcal Q|^2$ pairs.
+
+
+\pagehead{CDXCVIII \quad / \quad 7}{Pay for large radii without a volume factor}
+Put $u_*=L^{1/3}/\xi$. For any fixed $P>p+3$ we can take $M$ sufficiently large that for independent indicators $B_{ij}$ with probabilities at most $C h^{-M}e^{-c_0j/\xi}$,
+\[
+  \Pr\Big(\sum_{i,j}(1+j)^3 B_{ij}>L\Big)
+                 \le h^{-P}e^{-c u_*} . \tag{B8}
+\]
+We allow at most $Cv$ centers. First sum the probabilities for $1+j>L^{1/3}$. The result is bounded by
+\[
+             C v h^{-M}\xi e^{-c_1 u_*}
+             \le C h^{4-M}\xi^4 u_*^3 e^{-c_1 u_*}
+\]
+since $v\le Lh^4$ and $L=u_*^3\xi^3$. Decrease the exponential rate to absorb the cube.
+
+For the remaining sum $D$ take $t=c_2/(\xi L^{2/3})$. Then $t(1+j)^3\le c_2(1+j)/\xi$. Use $e^x-1\le xe^x$ with $c_2<c_0/2$ to get
+\[
+ \log\E e^{tD}\le C t v h^{-M}\xi^4
+                    \le C h^{14-M}tL .
+\]
+Markov's inequality gives $e^{-c_2 u_*/2}$ for large $h$. The first moment also gives $Ch^{14-M}$. Taking the geometric mean and increasing $M$ proves (B8).
+
+\sub{The depth tail}
+Conditional on the field, the proposal set and all the old seeds, (B4) gives $\E e^{sH_f}\le1+Ch^{-M}$ for $s=(\log 2)/2$. The sum over $O(vd)$ faces has log moment at most $CL h^{4-M}$. Combine the exponential bound $e^{-sL/2}$ and the first moment as above. This proves the same right side of (B8) for $\sum H_f>L$.
+
+
+\pagehead{CDXCVIII \quad / \quad 8}{Rare physical records under repeated reflection}
+Let $T^n[E]$ be the original open kernel with event $E$ inserted, integrating over its randomization. No conditional copies are used in this notation. We prove
+\[
+   \lambda_0^{-n}\|T^n[Z\notin F]\|
+                     \le C h^{-P}e^{-c u_*} .\tag{B9}
+\]
+Tile a time ring by $2k$ slabs of length $n$, alternating the rule and its reflection. At a shared outer slice the two half weights combine. Independent private seeds give the probability of failure on all the slabs as
+\[
+       \frac{\tr[(D D^*)^k]}{\tr T^{2kn}},
+                       \qquad D=T^n[Z\notin F].
+\]
+The bounded kernel is Hilbert--Schmidt. Take $2k$-th roots and send $k$ to infinity at fixed parameters to get the left side of (B9). Thus we need a joint probability bound with no constant growing faster than exponentially in $k$.
+
+For $\ell$ prescribed slabs with $N_f>L$, the proof in XV, CDLXXXIX, part 3 requires at least
+\[
+        s=\left\lceil \ell\big(\lfloor L/(C h^4)\rfloor+1\big)/2\right\rceil
+\]
+distinct elementary faces with $V_f\ge c\epsilon_*^2/h^4$ among at most $C\ell vd$ candidates. Indeed each freeze has a witness within $Ch$ by the path filling, and only $Ch^4$ frozen links fit near one witness. The two buffers only help. The rough-face bound on prescribed faces gives $h^{-Ms}$ by increasing $K_0$ before $C_1,C_2$. The union bound thus costs $(Ch^{8-M})^s$. Since $\max(1,L/h^4)\ge L^{1/3}/\xi$, this is bounded by $(h^{-P}e^{-c u_*})^\ell$.
+
+Any remaining failures have $a(I_*)>L$. Apply (B8) conditionally on the whole field to their independent proposal sets, which contain the active sets. Sum over the two causes at each slab, then take roots. This proves (B9).
+
+
+\pagehead{CDXCVIII \quad / \quad 9}{Control copied letters under the correct law}
+There is a selection issue in (B5). Conditioning on $Z$ changes the proposal distribution. A bound for the unconditional probability of a large proposal would be insufficient.
+
+Fix the full Wilson field and $Z=z\in F$. Given the field, $Z$ reveals just the pattern of activations in addition to quantities determined by the field and that pattern. For an inactive index with activation probability $p_{ij}\le2t_j$, its independent uniform seed is now restricted to $(p_{ij},1]$. Its conditional probability of being proposed is
+\[
+           \frac{2t_j-p_{ij}}{1-p_{ij}}\le4t_j .
+\]
+These indicators are still independent. Every active index is proposed and $a(I_*)\le L$. Apply (B8) to inactive proposals and then the depth estimate of part 7. Uniformly for almost all such field and record pairs,
+\[
+       \Pr(Q\notin\mathcal Q\mid\text{field},Z=z)
+              \le \delta:=2h^{-P}e^{-c u_*}. \tag{B10}
+\]
+
+Denote by $\ell_z^Z,r_z^Z$ the brackets in (B5). For every nonnegative test of the left endpoint, (B3) and (B10) give the measure inequality
+\[
+       \sum_{q\notin\mathcal Q} a_z(q)\ell_q(dx)
+          =\Pr(X\in dx,Q\notin\mathcal Q\mid Z=z)
+                             \le \delta\ell_z^Z(dx) .
+\]
+The same holds on the right. Thus deleting either long letter at a fitting $z$ removes at most $2\delta$ times the product measure there. We never impose independence of the proposal indicator and the activated record.
+
+\sub{The actual exceptional event}
+For use with one physical observation, (B9)--(B10) also imply
+\[
+            \lambda_0^{-n}\|T^n[Q\notin\mathcal Q]\|\le\tau .\tag{B11}
+\]
+Indeed the bad-$Z$ part is dominated by (B9)'s kernel and the remaining part by $\delta T^n$. Pointwise domination of nonnegative kernels implies norm domination by testing absolute values.
+
+\pagehead{CDXCVIII \quad / \quad 10}{Close the positive factorization}
+Define the finite nonnegative matrix
+\[
+      A_{q q'}=\int_F a_z(q)a_z(q')\,d\mu(z),
+                   \qquad q,q'\in\mathcal Q.
+\]
+With conditional end densities taken relative to Haar, set
+\[
+                    S(x,y)=\sum_{q,q'\in\mathcal Q}
+                              \ell_q(x) A_{q q'} r_{q'}(y).
+\]
+Every retained term is positive or zero. Delete null letters. By (B5) the result is pointwise dominated by the original kernel. The loss from omitting $Z\notin F$ is precisely $T^n[Z\notin F]$ by (B2). By part 9 the other loss is bounded pointwise by $2\delta T^n$. Therefore
+\[
+       \lambda_0^{-n}\|T^n-S\|
+            \le C h^{-P}e^{-c u_*}+2\delta\le\tau .
+\]
+Collecting terms by their first label uses at most $|\mathcal Q|$ nonnegative products. This proves (B1). The same construction with a general endpoint source can be used for disintegration, but the displayed approximation is to the Haar operator itself.
+
+\sub{The role of the physical subspace}
+Individual dyadic cells need not transform covariantly. If desired replace $S$ by $\mathcal P S\mathcal P$ using the two vertex averages. They fix $T^n$, preserve nonnegative functions and have operator norm one. The comparison, the rank bound and the error survive. In the product formula simply average each end density over the corresponding gauge action. We use this averaged version below. For (B11) and the first-return construction keep the actual single-letter experiment.
+
+\status{The cost of computing $A$ includes disintegration over a continuous record and evaluation of conditional integrals. The finite number of surviving labels does not turn each such integral into an elementary operation.}
+

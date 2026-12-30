@@ -1,0 +1,52 @@
+\pagehead{DXXXIX \quad / \quad 1}{Use the whole available scale}
+Let $b\to\infty$, $b\le Cr$ for any fixed $C$. In (S8) and (S10) we can drop the condition $b^2/r\to0$. In fact for every $0\le a<x<\infty$,
+\[
+ \boxed{\lim b^8\langle g_i,(\Pi_{x/b}-\Pi_{a/b})g_j\rangle
+       =\frac{d(x^8-a^8)}{2\pi^4\,8!}\,\mathbf1_{\{i=j\}}.}        \tag{B1'}
+\]
+The $g_i$ are the six predictions at one site. The proof uses (A2) in place of (S9). At every lag asymptotic to $bt$, $t>0$ fixed, its error is $O_t(b^{-8-2\varepsilon})$. The temporal integral and positive moment argument on DXXXVIII.9--10 then apply without a change. The same substitution proves (S10) at this scale.
+
+In particular, for $b=\lfloor\beta^\alpha\rfloor$, any fixed $0<\alpha<1/4$, choose $r=b$ and $0<\zeta<1/\alpha-4$, with the required room in the spatial periods. The limiting relation is along the whole sequence. There is no excluded set of couplings in this result.
+
+\sub{Consequence for the finite cylinder}
+For every fixed positive $x$, the projection in (B1') for $a=0$ has positive weight for all sufficiently large parameters along the sequence. Its Gram matrix has rank six. If $\gamma$ is the infimum of the positive finite energies on the physical centered space, then $b\gamma\to0$. More generally each fixed open interval in the rescaled positive energy axis eventually contains at least six states, counting multiplicity, by using a strictly smaller closed subinterval.
+
+This is an upper constraint in lattice units. To infer a vanishing gap in physical units from it one would need control of the physical time $b\,a_{\rm lat}$ and of the surviving continuum states. Neither is supplied by the estimate.
+
+\pagehead{DXXXIX \quad / \quad 2}{An explicit limit for a spatial wave packet}
+Fix the spatial orientation $(1,2)$. Let $f$ be a complex, continuous, compactly supported function on $\R^3$. Use the spatial weights $w_y=b^{-3/2}f(y/b)$ in an unwrapped box and the prediction $g_w$ at time one. The result also holds for bounded Riemann integrable $f$ of bounded support. Use
+\[
+ Q(k)=\frac{k_1^2+k_2^2}{2|k|},\qquad
+ \widehat f(k)=\int e^{-ik\cdot y} f(y)\,\dd^3y ,
+\]
+setting $Q(0)=0$. For the same range of $a,x,b$ as on page 1,
+\[
+ \boxed{\begin{aligned}
+ &\lim b^5\|(\Pi_{x/b}-\Pi_{a/b})g_w\|_2^2\\
+ &\quad=\frac d2\int_{a<|k|+|l|\le x}
+       |\widehat f(k+l)|^2 Q(k)Q(l)\,\frac{\dd^3k\,\dd^3l}{(2\pi)^6}.
+ \end{aligned}}                                                   \tag{B2'}
+\]
+To prove this, take a lag asymptotic to $bt$ and use (A2) for every pair of base points. The sum of the absolute pair weights is $O_f(b^3)$, so the total scaled error is $O_{f,t}(b^{-2\varepsilon})$. DXXXVIII.9, with $k$ rescaled by $b$, gives the uniform limit of $b^4P$ on these pairs,
+\[
+ H_t(z)=\int e^{ik\cdot z-|k|t}Q(k)\,\frac{\dd^3k}{(2\pi)^3}.
+\]
+The variable $z$ is the rescaled spatial difference. Thus the limit of $b^5\langle g_w,K^{\lfloor bt\rfloor}g_w\rangle$ is
+\[
+       \frac d2\iint \overline{f(y)}f(y') H_t(y-y')^2\,\dd^3y\,\dd^3y'.
+\]
+All time offsets from reflection of a spatial face are bounded independently of $b$. The estimate uses the whole spatial packet, with no assumption on the signs of the weights.
+
+\pagehead{DXXXIX \quad / \quad 3}{What survives the spatial averaging}
+For $t>0$ both momentum integrals are absolutely convergent by $Q(k)\le |k|/2$. Expanding the square and applying Fubini produces the Laplace transform of the measure on the right of (B2'), with energy $u=|k|+|l|$. This measure is locally finite and has no atoms by radial integration. The compact moment argument on DXXXVIII.10 with exponent five proves (B2'), including the band next to zero. The exponent comes from $b^{-8}$ for a pair times $b^3$ for the sum at unit weight norm.
+
+If $f$ is nonzero in $L^2$, the band integral is positive on every nonempty interval. The domain contains open sets where $Q(k)Q(l)>0$. Vanishing there would force the continuous transform $\widehat f$ to vanish on an open set of sums, hence everywhere by real analyticity. Uniqueness of the Fourier transform gives the contradiction.
+
+\sub{Check at the bottom of the limiting band}
+For $a=0$, scale both momenta by $x$ on the right of (B2'). Its leading behavior as $x\downarrow0$ is
+\[
+    \frac{d}{2\pi^4\,8!}\left|\int f\right|^2 x^8+o(x^8).
+\]
+Indeed the angular integral of $Q$ including radial volume is $s^3\dd s/(6\pi^2)$, and $\int_{s+t\le1}s^3 t^3\,\dd s\,\dd t=(3!)^2/8!$ on the positive quadrant. When the mean vanishes, compact support gives $\widehat f(k)=O(|k|)$ and the band integral is $O(x^{10})$. This describes a change induced by the observation itself.
+
+\status{The limits are ordered. First $b$ tends to infinity under the Wilson hypotheses at fixed $x$, then $x$ can tend to zero in the limiting integral. No relative estimate has been proved for arbitrary $x=x_b$ tending to zero.}

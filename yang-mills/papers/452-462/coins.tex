@@ -1,0 +1,40 @@
+\pagehead{CDLV \quad / \quad 8}{Remove the numerical posterior from the test}
+Assume access to independent Wilson draws conditional on any observed prefix, with one such draw counted as one call. We give a sampling version of (L4) using no exact posterior values. To draw the initial $R$ take its ordinary law and draw two independent start labels given it. Repeat the whole experiment until they differ. The success probability is $2\alpha$ and the retained law is the required reweighting.
+
+At a prefix draw one label. Take fresh draws there until the opposite answer appears and use its next link as the proposal. This samples $Q$. At the proposed $y$ write $r=\pi_j(y)$. Independent labels after and before the link are coins of biases $r,\pi$. Repeat this pair until they differ, returning the first coin. Its bias is
+\[
+ c=\frac{r(1-\pi)}{r(1-\pi)+(1-r)\pi}
+   =\frac{P_1(y)}{P_1(y)+P_0(y)}.
+\]
+Set $u=c(1-c)$ and $D=u+\pi(1-\pi)(2c-1)^2$. The acceptance of part 6 is $a=u/D$.
+
+\sub{A race with a controlled loss}
+Choose integer $m\ge3$. In one round take the mean $t$ of $m$ independent $c$ coins and the equality indicator $I$ of two fresh $\pi$ coins. Accept or reject with respective probabilities
+\[
+ \frac{m-2}{m-1}t(1-t),\qquad
+ \frac{1-I}{2}(2t-1)^2+\frac{2I}{m-1}t(1-t).
+\]
+Otherwise repeat this round at the same $y$. The sum is at most one. Since $\E[t(1-t)]=(1-1/m)u$, $\E[(2t-1)^2]=(2c-1)^2+4u/m$ and $\Pr(I=0)=2\pi(1-\pi)$, the means of the two displayed probabilities are $(1-2/m)u$ and $D-(1-2/m)u$. Thus the eventual acceptance is $\gamma a$ with $\gamma=1-2/m$. A rejection ends the path. The new survival probability is $\gamma^n S_{\rm alive}$. Taking $m=4n$ keeps at least half by Bernoulli's inequality.
+
+\pagehead{CDLV \quad / \quad 9}{Rare prefixes cancel in the average cost}
+Near-deterministic labels could be expensive. At a proposed $y$ the success probability for one pair of coins in the construction of $c$ is $d=r(1-\pi)+(1-r)\pi$. Since $D=PQ/(P_1+P_0)^2$,
+\[
+ dD=\frac{\pi(1-\pi)Q}{P_1+P_0},\qquad
+       \int\frac{Q(y)}{d(y)D(y)}\,dy=\frac{2}{\pi(1-\pi)}.
+\]
+A round costs $2m/d+2$ calls on average, and terminates the race with probability $D$. By renewal the mean race cost is $(2m/d+2)/D$. Integrating over $Q$, using $d\le1$, bounds it by $(4m+4)/[\pi(1-\pi)]$. The proposal itself costs $1+\pi/(1-\pi)+(1-\pi)/\pi\le1/[\pi(1-\pi)]$ calls on average.
+
+After $j$ accepted links the unnormalized live prefix density relative to the \emph{ordinary} physical prefix law is
+\[
+         \gamma^j\pi_j(1-\pi_j)/\alpha .
+\]
+This follows from (L4), including the initial reweighting. It cancels the entire rare-answer denominator in the next step. Including the initial three draws per attempt, the expected number of calls per path satisfies
+\[
+ \boxed{\E N_{\rm calls}\le
+     \frac{3/2+n(4m+5)}{\alpha},\qquad m=4n.}\tag{L6}
+\]
+If $|G|\le2$, then $|\E[AG]|\le2\sqrt\alpha+\|\E[G\mid R]\|_2$ by subtracting $p$ from $A$. For a fixed positive contrast and vanishing far-only term this controls $1/\alpha$.
+
+With this oracle one may simply compare two labels given $Y,R$ to estimate $2\E[q(1-q)]$ and two given $R$ to estimate $2\alpha$ by disagreement. The value of the longer experiment is its link-by-link accounting.
+
+\status{This counts exact conditional draws for a specified question. At finite cutoff they exist by drawing unfixed links from Haar and accepting with probability $e^{-\beta S}$. That implementation can be exponentially expensive. No estimate of the cost of generating all informative questions or a positive uniform bound on survival follows.}

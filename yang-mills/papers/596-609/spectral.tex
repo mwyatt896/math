@@ -1,0 +1,237 @@
+\pagehead{DCI \quad / \quad 1}{The grid keeps more than zero momentum}
+Use the normalization of XXIV, DXC.7. The terminal vector $Z_h$ comes from
+\[
+   \frac{1}{h\sqrt v}\sum_y J(c_{hy})
+       =\frac{h^3}{\sqrt v}\sum_y h^{-4}J(c_{hy}),\qquad
+            J(c)=\frac{4\pi^2\beta}{d_\rho}\,q(c).
+\]
+Take $h/b\to\theta$, $s/b\to\phi$, using grids of common origin as in DXCVI, with nested dyadic spacings for multiple positive ratios, and put $u=b(-\log K)$ in the spectral calculus. Index $0$ denotes the fine limit, in particular $Z_1$. We calculate the band law from the following positive-separation input.
+
+For a temporal gap $N$ from the end of the first slab to the start of the second, suppose $N/b\to\tau>0$. The input is convergence of the $b^5$-scaled two-slab covariance to the grid sum of the separated Maxwell contractions described below for all sufficiently large fixed $\tau$. The terminal inner product with $K^N$ is the negative of this covariance by odd time reversal. We use no coincident-point Maxwell products.
+
+In the scaled coordinates, the quadratic reading for a cell of side $\theta$ is a sum over colors and $i=1,2,3$ of the product of two averages. Write $X_i=F_{i4}$ and $Y_i=F_{jl}$ for cyclic $i,j,l$. Average each field over its own square with probability area measure and then over the four parallel squares in the cell. These are the face integrals divided by $\theta^2$ in each slot. At $\theta=0$ use the point symbol.
+
+\status{This chapter evaluates the specified separated contractions and proves the passage from them to the bands. Applying the calculation to Wilson links requires the positive-separation comparison. Measure $N$ between nearest endpoints of the slabs.}
+
+\pagehead{DCI \quad / \quad 2}{Two transverse polarizations}
+Use spatial Fourier synthesis with phase $e^{ik\cdot y}$ and measure $\dd^3 k/(2\pi)^3$. Write $r=|k|$ and $[k]_\times c=k\times c$. At a positive center separation $t$, the potential kernel is $\delta_{\mu\nu}e^{-rt}/(2r)$ per color, obtained by inverting $-\partial_t^2+r^2$. This gives exactly (W4). In position space the scalar kernel is $G(z)=1/(4\pi^2|z|^2)$. Antisymmetrizing the two derivatives on its vector copies gives $\bigwedge^2(I-2zz^\top/|z|^2)/(\pi^2|z|^4)$, by
+\[
+   -\partial_i\partial_j G(z)=
+      \frac{\delta_{ij}-4z_i z_j/|z|^2}{2\pi^2|z|^4} .
+\]
+The spatial transform gives the following rule. Sum over an orthonormal real basis $a$ of $k^\perp$ and use the scalar kernel times the outer product of
+\[
+ \begin{array}{c|cc}
+             & X &Y\\ \hline
+ \text{later} & r a & i [k]_\times a\\
+ \text{earlier} & -r a & -i [k]_\times a .
+ \end{array}
+\]
+Indeed the $XX$ numerator is $kk^\top-r^2 I$, the $YY$ numerator is its negative and the $XY$ numerator is $ir[k]_\times$. The $YX$ numerator has opposite sign. These follow from the multipliers $(ik,-r)$ at the later point and $(-ik,r)$ at the earlier one. There are no contact terms at positive separation.
+
+Set $\operatorname{sinc} z=\sin z/z$ and $\operatorname{sinhc} z=\sinh z/z$ with value one at zero. For cyclic $i,j,l$ put $z=\theta k/2$, $v=\theta r/2$ locally. The two profiles relative to the near endpoint of a slab are
+\[
+ \begin{split}
+ e_i^\theta(k)&=e^{-v}\operatorname{sinhc}(v)
+                    \operatorname{sinc}(z_i)\cos z_j\cos z_l,\\
+ m_i^\theta(k)&=e^{-v}\cosh(v)
+                    \cos z_i\operatorname{sinc}(z_j)\operatorname{sinc}(z_l).
+ \end{split}                                                      \tag{S1}
+\]
+A continuous average gives a sinc or a hyperbolic sinc. Averaging two endpoints gives a cosine or hyperbolic cosine. The factor $e^{-v}$ moves the reference from the center to the near end. Both profiles are bounded by one in absolute value.
+
+\pagehead{DCI \quad / \quad 3}{The two momenta and the two grids}
+Write $p$ for the other momentum, $w=|p|$, $u=r+w$ and $H_k=[k]_\times/r$. For transverse vectors $a,c$ at $k,p$ respectively form the real symmetric-in-the-pair amplitude
+\[
+ T_\theta(a,c)=\frac12\sum_i
+ \left[e_i^\theta(k)m_i^\theta(p)a_i(H_p c)_i
+       +e_i^\theta(p)m_i^\theta(k)c_i(H_k a)_i\right].
+\]
+Symmetrization exchanges the two integration variables. Each end contributes $irw$ times this amplitude, by the table. The minus sign cancels the reversal sign. The two Wick pairings have equal weight after symmetrization. The product of propagators supplies $1/(4rw)$, leaving $d r w/2$ times the summed polarization product and $e^{-\tau u}$. Only matching colors contract.
+
+For positive $\theta,\phi$ put $\ell=\min(\theta,\phi)$. The two spacings have integer ratio in one order by dyadic compatibility. For a separated spatial kernel $C$, the displacement sum is
+\[
+  \ell^3\sum_{z\in\mathbb Z^3} C\big(\ell z+(\phi-\theta)\mathbf1/2\big).
+\]
+Indeed on a common torus each difference occurs once for each origin on the coarser grid, with weights proportional to $\theta^3\phi^3$. If either spacing tends to zero the sum becomes the spatial integral. These formulas also follow from the fine weights on page 1 since $b^5 b^{-8}=b^{-3}$.
+
+Consequently Poisson summation imposes $k+p=\xi$ in
+\[
+ \Gamma_\theta\cap\Gamma_\phi,\qquad
+ \Gamma_\theta=(2\pi/\theta)\mathbb Z^3,\qquad \Gamma_0=\{0\}.
+\]
+The phase is $e^{i(\phi-\theta)\xi\cdot\mathbf1/2}$. For $\theta>0$ its factor from this grid is $(-1)^{\sum n_j}$ where $n=\theta\xi/(2\pi)$. The separated kernel and its derivatives decay at least as $(1+|y|)^{-8}$ by differentiation of the four-dimensional Green function. The Fourier integrals converge absolutely for $\tau>0$, including the sum over $\xi$, by exponential decay in $r+w\ge|\xi|$.
+
+\pagehead{DCI \quad / \quad 4}{The center phase cancels an exact sign}
+For $k+p=\xi\in\Gamma_\theta$ set
+\[
+ A_\theta(u)=\frac{1-e^{-\theta u}}{\theta u},\qquad
+ D_{\theta,ii}(k,p)=\operatorname{sinc}(\theta p_i)
+                      \prod_{j\ne i}\operatorname{sinc}(\theta k_j),
+\]
+using $A_0=1$ and diagonal $D_\theta$. Including the center phase, $T_\theta(a,c)=a^\top T_\theta c$ gives the matrix
+\[
+ \boxed{\displaystyle B_\theta(k,p)=(-1)^{\sum n_j}T_\theta
+      =-\frac{u A_\theta(u)}{2rw}\,[k]_\times D_\theta(k,p).}       \tag{S2}
+\]
+At $\theta=0$ the sign is one. At $r w=0$ values are immaterial. Equation (S2) annihilates $p$ on the right and $k^\top$ on the left. Indeed $D_\theta p=-k\prod_j\operatorname{sinc}(\theta k_j)$. Hence the full Frobenius pairing sums just the transverse polarizations.
+
+For the sign check assume all components are nonzero and put $D=\operatorname{diag}(k_i/p_i)$, $M=\prod_j\operatorname{sinc}(\theta k_j)$. The spatial factors of $e_i^\theta(k)m_i^\theta(p)$ after the center phase are $M\det(D)/D_{ii}$. Those of $e_i^\theta(p)m_i^\theta(k)$ are $-M D_{ii}$. This follows from $\theta p_i/2=\pi n_i-\theta k_i/2$. Use
+\[
+      \det(D)D^{-1}[p]_\times=[k]_\times D,\qquad D_\theta=-M D .
+\]
+The second term in $T_\theta$ transposes a skew matrix. Both terms then have common matrix $M[k]_\times D$. Their scalar sum, writing $z=\theta r/2$, $y=\theta w/2$, is
+\[
+ \frac{e^{-z-y}}2\left[
+   \frac{\operatorname{sinhc}z\cosh y}{w}
+  +\frac{\operatorname{sinhc}y\cosh z}{r}\right]
+          =\frac{uA_\theta(u)}{2rw}.
+\]
+Continuity gives (S2) on the exceptional coordinate planes as well.
+
+\pagehead{DCI \quad / \quad 5}{A common positive band measure}
+For $0\le a<x$ put $P_{b;a,x}=\Pi_{x/b}-\Pi_{a/b}$, so $P_{b;0,x}=P_b$. The answer under the input of page 1 is
+\[
+ \begin{split}
+ b^5\langle P_{b;a,x} Z_h,P_{b;a,x} Z_s\rangle&\longrightarrow M_{\theta\phi}(a,x),\\
+ M_{\theta\phi}(a,x)&=\frac{d}{2(2\pi)^3}
+   \sum_{\xi\in\Gamma_\theta\cap\Gamma_\phi}
+      \int_{a<r+w\le x} r w\,\langle B_\theta,B_\phi\rangle_F\,\dd^3 k ,
+ \end{split}                                                       \tag{S3}
+\]
+where $p=\xi-k$ and $\langle C,D\rangle_F=\tr(C^*D)$. For any finite list of scales take the union of the reciprocal grids and extend each matrix by zero off its own grid. This gives a Gram matrix on each band. Only finitely many grid vectors occur at bounded energy. There is no atom at any prescribed energy, since a level set of $|k|+|\xi-k|$ is an ellipsoid, segment or point, or empty.
+
+For the filtered $\mathcal F_h$ of XXIV, DXCIV.2 replace $B_\theta$ by $B_\theta/A_\theta$. Indeed $Z_h=h^{-1}\sum_{j<h} K^j\mathcal F_h$, with $j$ starting at zero. The multiplier at $e^{-u/b}$ converges uniformly on compact bands to $A_\theta$, which is bounded below there. This rule applies separately to each entry of a pair.
+
+For $Z_h[P_\theta]$ of DXCVI.3 multiply the amplitude by $P_\theta(\theta k)$. The shift of the magnetic leg gives the bounded trigonometric polynomial at that momentum. Since $P_\theta$ is even and $2\pi$-periodic, $P_\theta(\theta p)=P_\theta(\theta k)$ on the allowed grid. Either leg gives the same multiplier before symmetrizing. The Gram formula uses the conjugate on the first slot. Later formulas without such factors refer to the original readings.
+
+\pagehead{DCI \quad / \quad 6}{Recover a band from separated gaps}
+The calculation through page 4 gives the integral of $e^{-\tau u}$ against the measure on the right of (S3). Here is why no unseen mass at the bottom of the band changes (S3). For the finite list of terminal vectors form the positive matrix measure of their $b^{5/2}$ multiples in $u=b(-\log K)$. Their means are zero by odd reflection. The kernel of $K$ is irrelevant to positive powers and finite bands.
+
+Fix an integer $m_0$ beyond the required separation. Multiply the measure by $e^{-m_0u}$ and push forward under $z=e^{-u}$ to $[0,1]$. For integer $b$ every moment $j\ge0$ is given by gap $(m_0+j)b$. The argument also works with integer parts at those gaps. The error goes to zero, since for $b$ large
+\[
+ |e^{-\lfloor b(m_0+j)\rfloor u/b}-e^{-(m_0+j)u}|
+                         \lesssim b^{-1}e^{-(m_0-1)u}.
+\]
+Take $m_0$ large enough to bound the trace at a still smaller positive gap by the input of page 1. Polynomial approximation and bounded total trace now give weak convergence on $[0,1]$. The limit is the tilted pushforward of the computed measure. Undo the tilt on $[0,x]$ and use absence of boundary atoms. This includes $a=0$.
+
+\sub{The sector with zero total momentum}
+For $\xi=0$ we have $p=-k$, $u=2r$, $B_0=-H_k$ and $\|B_0\|_F^2=2$. Write $k=(u/2)\omega$, with $\omega$ uniform on the unit sphere. Put
+\[
+ L_\theta(u,\omega)=A_\theta(u)\prod_j
+                    \operatorname{sinc}(\theta u\omega_j/2).
+\]
+Then $B_\theta=L_\theta B_0$, so the $\xi=0$ contribution is
+\[
+ \boxed{\displaystyle \frac{d}{64\pi^2}
+       \int_a^x u^4\,\E_\omega[L_\theta L_\phi]\,\dd u .}          \tag{S4}
+\]
+Indeed the radial weight is $d\,4\pi r^4\,\dd r/(2\pi)^3$.
+
+\pagehead{DCI \quad / \quad 7}{Exactly where additional momentum enters}
+For the cross with $Z_1$ use only (S4), with $L_0=1$. For two fine entries this gives $d(x^5-a^5)/(320\pi^2)$, the coefficient of XXIV (C11). If both limiting spacings are positive, (S4) alone is valid up to $x=2\pi/\min(\theta,\phi)$. Above that threshold include each common nonzero reciprocal vector $\xi$ with $Q=|\xi|<x$.
+
+For such a vector the density in $u$ vanishes below $Q$. Above $Q$ let $r$ run from $r_-=(u-Q)/2$ to $r_+=(u+Q)/2$, put $w=u-r$, and use the polar axis $\xi/Q$. The cosine of the angle of $k$ to this axis is $(r^2+Q^2-w^2)/(2rQ)$. Write $\lambda$ for the azimuth. The volume element becomes $(rw/Q)\dd r\,\dd u\,\dd\lambda$. Hence the contribution per unit energy is
+\[
+ \frac{d u^2 A_\theta(u) A_\phi(u)}{8Q(2\pi)^3}
+ \int_{r_-}^{r_+}\!\int_0^{2\pi}
+     \sum_i(r^2-k_i^2)D_{\theta,ii}D_{\phi,ii}\,
+                                       \dd\lambda\,\dd r .         \tag{S5}
+\]
+The density has a finite right limit at $Q$ by bounded convergence. There $k=(r/Q)\xi$ and $p=(1-r/Q)\xi$.
+
+For a diagonal entry every allowed nonzero vector contributes a strictly positive right limit. Indeed for almost every $0<r<Q$ none of the finitely many sinc factors vanishes, and $\sum_i(r^2-k_i^2)=2r^2$. Its weight on each open subband above $Q$ is positive by (S3). A nonzero polynomial multiplier can remove the jump when it vanishes along the collinear set, but cannot annihilate the weight on an open subband, by real analyticity in $k$.
+
+\pagehead{DCI \quad / \quad 8}{The first six additional terms}
+Take $\theta=\phi>0$ and $Q=2\pi/\theta$. At threshold for any axial vector of length $Q$ the sum in (S5) is $2r^2\operatorname{sinc}^2(\theta r)$. The contribution of each such vector therefore jumps from zero to
+\[
+                  \boxed{\frac{d(1-e^{-2\pi})^2}
+                                      {32\pi^2\theta^4}.}          \tag{S6}
+\]
+In fact $\int_0^Q 2\sin^2(\theta r)\,\dd r=Q$. For the filtered entry the jump per vector is $d/(8\theta^4)$. These are jumps of densities, not atoms.
+
+\sub{Unequal grids at their first common threshold}
+Suppose instead $0<\theta<\phi$ with integer ratio $\phi/\theta>1$. Again $Q=2\pi/\theta$. The jump of the cross density vanishes, but its additional terms are strictly positive immediately above $Q$. To see this take $\xi=Qe_3$, $c=k_3$ and $\rho^2=k_1^2+k_2^2$. Write $f(c)=\sin(\theta c)\sin(\phi c)$ and
+\[
+           W=\prod_{i=1,2}\operatorname{sinc}(\theta k_i)
+                                      \operatorname{sinc}(\phi k_i).
+\]
+The sum in (S5) equals
+\[
+          \frac{W f(c)}{\theta\phi}
+            \left[2+\rho^2\left(\frac1{c^2}
+                                  +\frac1{(Q-c)^2}\right)\right].
+\]
+Products at a removable singularity are extended by continuity. Indeed the first two terms use the sinc factors at $c$ and the last uses those at $Q-c$. At $u=Q$ this reduces to $2f(r)/(\theta\phi)$, whose integral vanishes by sine orthogonality. We next differentiate the integral at that endpoint.
+
+\pagehead{DCI \quad / \quad 9}{The first cross correction has a sign}
+Use $z\in[-1,1]$ with
+\[
+ r=\frac{u+Qz}{2},\qquad c=\frac{Q+uz}{2},\qquad
+             \rho^2=\frac{(u^2-Q^2)(1-z^2)}4 .
+\]
+The Jacobian $\dd r=(Q/2)\dd z$ is independent of $u$. At the threshold, $\partial_u c=c/Q-1/2$ and $\partial_u\rho^2=2c(Q-c)/Q$. The expansion
+\[
+            W=1-\tfrac16(\theta^2+\phi^2)\rho^2+O(\rho^4)
+\]
+is uniform in the azimuth. The two products $f(c)/c^2$ and $f(c)/(Q-c)^2$ are smooth through the endpoints. These observations justify differentiation under the integral.
+
+The derivative from $2 f(c)$ integrates to zero, by integration by parts and $\int_0^Q f=0$. The remaining right derivative of the integral, omitting the positive factor $2\pi/(\theta\phi)$, equals
+\[
+ \frac2Q\int_0^Q f(c)\left(\frac{Q-c}{c}+\frac{c}{Q-c}
+                 -\frac{\theta^2+\phi^2}{3}c(Q-c)\right)\dd c.
+\]
+It is strictly positive. Put $l=\phi-\theta$, $h'=\phi+\theta$. The difference of cosines gives
+\[
+ \begin{aligned}
+ \int_0^Q f(c)\frac{\dd c}{c}
+    &=\tfrac12\int_{lQ}^{h'Q}\frac{1-\cos y}{y}\,\dd y>0,\\
+ \int_0^Q c(Q-c) f(c)\,\dd c
+    &=-Q\big(l^{-2}-(h')^{-2}\big)<0 .
+ \end{aligned}
+\]
+Use $f(Q-c)=f(c)$ for the other endpoint. The scalar prefactor in (S5) is positive there and its derivative multiplies a zero integral. All six axial vectors give the same contribution. Thus the common threshold is sharp for the original cross as well, with linear onset in its extra density. No positivity is asserted for the cross everywhere above threshold.
+
+\pagehead{DCI \quad / \quad 10}{A single displacement realizes the projection}
+Take both spacings $h,2h$ with $h/b\to\theta>0$. Let $T_y$ translate the spatial origin by $y$ and let $R$ be the orthogonal projection onto the entire space of slice functions invariant under translations by $h$ along all three axes. This is a finite-group average and commutes with the transfer and its spectral projections. On any $2h$-periodic vector $V$,
+\[
+                  RV=\tfrac18\sum_{\varepsilon\in\{0,1\}^3}
+                                                T_{h\varepsilon} V .
+\]
+Write $p_*(y)=\prod_i\cos y_i$, so $Z_h[p_*]=Z_{h,(1,1,1)}$ in DXCVI.3. Define $\mathcal F_h[p_*]=A_h(K)^{-1}Z_h[p_*]$. Then
+\[
+ \boxed{\begin{aligned}
+ b^{5/2}\|P_b(R\mathcal F_{2h}-\mathcal F_h[p_*])\|&\longrightarrow0,\\
+ b^{5/2}\|P_b(RZ_{2h}-\tfrac12(I+K^h)Z_h[p_*])\|&\longrightarrow0 .
+ \end{aligned}}                                                   \tag{S7}
+\]
+For this use of (S3), spatial origins can also differ by $h\varepsilon$. Indeed (G2) of DC then uses the corresponding translated displacement grid. The collar estimate for a single grid is translation invariant, the bound on the number of near terms is uniform over the shift, and the local comparison uses the actual displacement. The resulting spatial sums on page 3 are translated by $\theta\varepsilon$ in scaled coordinates. Thus translation gives the Fourier phase $e^{i\theta\varepsilon\cdot\xi}$ in the Gram formula, with conjugation on the first entry. These phases are real signs on $\Gamma_{2\theta}$.
+
+The average keeps exactly the terms in $\Gamma_\theta$. On this common grid $\cos(\theta p_i)=\cos(\theta k_i)$ for every $i$. Hence the double-angle formula gives
+\[
+                    D_{2\theta}=p_*(\theta k)D_\theta .
+\]
+By (S2) the two filtered amplitudes in the first line of (S7) agree everywhere. Their projected squared difference tends to zero after scaling by (S3). The second line follows from the exact identity $A_{2h}(K)=(I+K^h)A_h(K)/2$.
+
+\pagehead{DCI \quad / \quad 11}{The least possible error at a doubling}
+The comparison in (S7) also has an optimality statement. Consider prediction of the $2h$ reading by any $h$-periodic slice vector on the same cylinder. For $V=\mathcal F_{2h}$ one has
+\[
+ \begin{split}
+ b^5\inf_{Rf=f}\|P_b(V-f)\|^2
+     &= b^5\|P_b(I-R)V\|^2\\
+     &= b^5\|P_b(V-\mathcal F_h[p_*])\|^2+o(1).
+ \end{split}                                                       \tag{S8}
+\]
+Indeed $P_b$ preserves both summands of the orthogonal splitting by $R$. The infimum is attained by $RV$, and the additional squared cost of the specified displacement is exactly the error in (S7) squared. This proof allows nonlinear functions of all the slice links in the competing space.
+
+The limit of (S8) is
+\[
+  \frac{d}{2(2\pi)^3}
+  \sum_{\xi\in\Gamma_{2\theta}\setminus\Gamma_\theta}
+    \int_{r+w\le x} r w
+       \left\|\frac{B_{2\theta}(k,\xi-k)}
+                         {A_{2\theta}(u)}\right\|_F^2\,\dd^3 k .
+\]
+The unfiltered version uses $V=Z_{2h}$ and competing vector $(I+K^h)Z_h[p_*]/2$ in the second line, omitting the division by $A_{2\theta}$. Both limits vanish for $x\le\pi/\theta$ and are strictly positive for $x>\pi/\theta$ since all six first reciprocal vectors of the coarser grid lie outside the finer one. Positivity follows from page 7.
+
+\status{The restriction on the competing vector is spatial periodicity. The shifted copies of the coarser reading need not themselves have that finer periodicity. All claims concern a fixed spectral band in the scaling window of DC.}

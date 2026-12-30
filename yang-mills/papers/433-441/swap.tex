@@ -1,0 +1,44 @@
+\pagehead{CDXXXVI \quad / \quad 6}{Transporting the exchange to four dimensions}
+There is a local version of the exchange in part 2 that charges the spatial action. Return to the physical four-dimensional ring. In one spatial endpoint slice choose a nonempty set $I$ of spatial links with no common plaquettes in pairs. Take periods at least four. Write $H=H_j$, $Q_A$ for the band residual, and assume $I\subset A$. Everything below uses the normalized Wilson law $\mu$.
+
+Transport the two temporal neighbors of a chosen spatial link $x$ back along its endpoint connectors, denoting them by $y,z$. The temporal action at $x$ is $V(y^{-1}x)+V(x^{-1}z)$. Exchange the two increments by
+\[
+      T_e x=y x^{-1}z,\qquad T_e^{-1}x=z x^{-1}y .
+\]
+These are Haar-preserving maps with exterior fixed. The first exchanges $g=y^{-1}x$ and $h=x^{-1}z$ by $(g,h)\mapsto(h,h^{-1}gh)$, so both directions preserve the temporal action. They need not coincide. Only four spatial faces can change.
+
+Propose either direction with probability $1/2$ and accept with probability
+$\alpha_e^\pm=\min(1,\exp[-\beta(S\circ T_e^{\pm1}-S)])$. Write $P_e$ for the resulting averaging operator, with rejection keeping $x$. Each $P_e$ is self-adjoint by pairing the two directions under change of variables, since the accepted mass is the smaller density. The operators commute because the links are in no common face.
+
+\sub{Removing a uniform acceptance assumption}
+Put $\delta_e^\pm H=H\circ T_e^{\pm1}-H$ and $B_e=\sum_{p\ni e} V_p$. For either direction
+\[
+                   \alpha_e^\pm\ge\exp(-16\beta B_e).
+\]
+Indeed the bi-invariant chord distance of the old and proposed link is at most the sum of the two temporal distances. Its square is at most four times the temporal action, since squared chord distance is twice $V$. The changed spatial action per face is at most twice the old action plus this squared displacement. Summing four increases proves the estimate.
+
+\pagehead{CDXXXVI \quad / \quad 7}{An information cost for the exchanged links}
+Use the uniform law on $e\in I$ and signs, independent of $\mu$, as reference $\nu$. Put
+\[
+ D=\sum_e\E_\mu\E_\pm|\delta_e^\pm H|^2,\qquad
+ M=\sum_{e\ne f}\E_\mu\E_{\pm,\pm'}|\delta_e^\pm\delta_f^{\pm'} H|^2
+\]
+using independent signs and ordered pairs. When $D>0$ let $J$ be the relative entropy against $\nu$ of the law with density $|I|\,|\delta_e^\pm H|^2/D$. For $0<t<1$, the subset estimate X, pp.~37--38 gives $\E_\nu\exp(t\beta B_e/2)\le C_t^3$. The entropy inequality and Jensen therefore imply
+\[
+ D_{\rm acc}:=\sum_e\E_\mu\E_\pm\alpha_e^\pm|\delta_e^\pm H|^2
+ \ge D\exp[-32(J+3\log C_t)/t] .
+\]
+This charges concentration of the actual change of the prediction jointly on fields and links.
+
+\sub{Sum the changes before squaring}
+Put $L_e=I_{\rm op}-P_e$. The sum $Z=\sum_e L_eH$ is centered conditional on $A^c$ by invariance at each link. Thus $\langle Q_A H,Z\rangle=D_{\rm acc}/2$. The diagonal sum of $\|L_eH\|^2$ is at most $D_{\rm acc}$ by conditional Jensen. For $e\ne f$,
+\[
+ \langle L_eH,L_fH\rangle
+ =\tfrac14\E_\mu\E_{\pm,\pm'}\alpha_e^\pm\alpha_f^{\pm'}
+                      |\delta_e^\pm\delta_f^{\pm'}H|^2 .
+\]
+Apply the reversible difference identity first at $e$ then at $f$. The other move and its acceptance factor are unchanged at either step. Cauchy--Schwarz gives the physical lower bound
+\[
+ \boxed{\|Q_AH\|^2\ge\frac{D^2}{4D+M}\exp[-64(J+3\log C_t)/t].}
+\]
+One can keep $D_{\rm acc}^2/(4D_{\rm acc}+M)$ directly. Assign zero at $D=0$. This test needs neither differentiability nor a positive worst-case acceptance. Its usefulness for (R) requires control of the mixed changes, signal size and concentration on the surviving fields.

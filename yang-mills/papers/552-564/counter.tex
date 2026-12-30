@@ -1,0 +1,95 @@
+\pagehead{DLXIII \quad / \quad 1}{Which comparison can fail?}
+The following example strengthens XXI, DXLVII.4--5. Two sequences of scalar covariances can agree in the full fixed-spacing infinite-volume limit with diagonal reflections, obey axial reflection positivity on the original cylinders, have the same susceptibility and the same two contact forms, and still differ by order $b^{-5}$ on a fixed rescaled positive energy band at exactly zero spatial momentum. Both admit a compact local splitting. This is a counterexample to an inference from two-point tests, with no Wilson realization claimed.
+
+Take integral $r\to\infty$, $b=\sqrt r$, $m=r^{-12}$ and even spatial periods $L_i\ge e^r$. For each fixed $r$ we also consider taking all $L_i\to\infty$ first. Use $d$ independent real one-forms $A$ with Gaussian density proportional to
+\[
+ \exp[-(\|\mathrm d A\|^2+m^2\|A\|^2)/2]
+\]
+on long periodic time rings, then on the stationary cylinder. Here $\mathrm d$ is the lattice exterior derivative. The curvature $X=\mathrm d A$ has covariance
+\[
+ P_m=\mathrm d\mathrm d^*(\Delta+m^2)^{-1}
+\]
+in each color by the identity $\mathrm d^2=0$. Use the centered cell $D$ with weight $1/4$ on each of its 24 faces, each face carrying $\tfrac12(|X_p|^2)^\circ$. By Wick pairing the cell covariance is the sum of $d|P_m(p,p')|^2/32$ over ordered constituent faces.
+
+The baseline is local. Only its scalar covariance will be used in the perturbation. For clarity one can realize the ultimate covariance by a centered Gaussian scalar process, changing higher moments. Throughout $q$ denotes spatial frequency, $t$ the temporal angle and $v=\prod_i L_i$.
+
+\pagehead{DLXIII \quad / \quad 2}{Axial and tilted reflection tests}
+In any one axial direction let $U,U'$ be successive transverse link arrays. Integrating the axial links $a$ gives the convolution factor
+\[
+ \int\exp[-(\|U'-U-\mathrm d_\perp a\|^2+m^2\|a\|^2)/2]\,\dd a .
+\]
+Its Fourier transform is nonnegative by Gaussian integration. Including the positive half weights for the two transverse slices gives a positive self-adjoint transfer. A unit cell is even under axial reversal. Its transverse Fourier insertion is symmetric under transposition. The squared matrix elements in XXI, DXLVI.2 therefore give the positive axial ratio representation, including adjacent slabs. Gaussian integrability justifies the polynomial insertions. One can first work on finite rings then take infinite time.
+
+For each fixed $m>0$ the infinite-lattice limit also satisfies the scalar diagonal tests (P5) in XXI. Indeed the massive curvature covariance has a continuous Fourier multiplier, so any expanding ordinary or tilted tori with diverging injectivity radii give identical local limits by trigonometric polynomial approximation. Use periods $L(e_i\pm e_j)$ and ordinary transverse periods for the tilted pair. Fix the links on the cuts. A crossing plaquette has factor $\exp[-(a-b)^2/2]$ where $a,b$ are line sums on the two reflected half paths. This is a positive kernel by its Gaussian transform. The mass weights and remaining plaquettes split by halves. This proves positivity for the squared curvature cells touching or lying beyond layer one.
+
+\sub{Susceptibility}
+The sum over all translated cells counts every face with weight one. Thus the baseline susceptibility is
+\[
+ \chi=\frac{3d}{2}\int
+   \left(\frac{Q}{Q+m^2}\right)^2,\qquad
+ Q=\sum_{i=1}^4(2-2\cos k_i).
+\]
+The integral uses uniform spatial frequencies and normalized time angle. It differs from $3d/2$ by $O(m^2)$ since $1/Q$ is integrable in four dimensions and spatial quadrature costs $O(1/(m\min L_i))$ by the derivative bound.
+
+\pagehead{DLXIII \quad / \quad 3}{The baseline retains the measured band}
+Let $E=-\log\lambda$ be spectral energy, with the cell convention $C_n(q)=\int\lambda^{n-1}\dd\mu_q$ for $n\ge1$. At zero spatial momentum and $n/b\to u>0$,
+\[
+            b^5 C_n(0)\longrightarrow3d/(8\pi^2 u^5).
+\]
+Here are details of the comparison. At fixed $n$ take the temporal Fourier coefficient of each entry of $P_m$ with its bounded face shifts. The coefficient and its massless counterpart are bounded by a constant since the multipliers are contractions. The integral of their absolute difference over spatial frequencies costs $O(m^2)$ by the same four-dimensional argument. For the massive coefficient the spatial derivative costs $O(1/m)$ by the rational multiplier, uniformly in $n$. Spatial Parseval on the sums of squares therefore reduces the answer to the infinite massless reference of XX, (M5), at cost $O(m^2+1/(m\min L_i))$. This is negligible after multiplying by $b^5$. For bounded shifts the same comparison also applies to local Fourier coefficients, with an additional quadrature cost $O(|y|/\min L_i)$ at spatial displacement $y$.
+
+The positive moment argument of XXI, DL.4 now gives the baseline rescaled density $d z^4\,\dd z/(64\pi^2)$ for $z=bE$. This conclusion also holds for the spatial packet limit taken after the fixed-$r$ volume limit, since the massive baseline is continuous in spatial frequency and each fixed lag passes.
+
+\sub{Poles available to move}
+Put $x=1-\cos t$, $w=\cosh E-1$, and let $\nu$ be the image at $q=0$ of $\tfrac12(\lambda^{-2}-1)\dd\mu_0$ in $w$. For each of $I_1=[1,2],I_2=[4,5],I_3=[8,9]$, the preceding limit gives
+\[
+           \nu(b^2w\in I_i)\asymp b^{-6}.
+\]
+Indeed $b^2w\sim(bE)^2/2$ and the multiplier is comparable to $b^{-1}$ on these intervals. The pole law can be discrete.
+
+\pagehead{DLXIII \quad / \quad 4}{A perturbation on existing levels}
+For the baseline, at any spatial frequency the scalar Green terms of positive slab lag $n$ at internal momentum $k$ are multiples of
+\[
+       \frac{e^{-(n+j)\omega(k)}}{2\sinh\omega(k)},\qquad
+       \cosh\omega(k)=1+(m^2+Q_{\rm sp}(k))/2,\quad |j|\le1.
+\]
+Indeed the two ends of each link in the cell enter the curl calculation only at times within its slab. Products and spatial convolution give finitely many exponents in $n$ at fixed spatial volume, strictly between transfer levels zero and one. The temporal Stieltjes representation of XXI, DXLVII.3 applies. The contacts are finite range. Continuing the scalar expression to $n=0,-1$ differs from each actual value at negative time argument $-l$ by $\sinh(l\omega)/\sinh\omega$, a fixed-degree spatial polynomial. Squaring at each displacement preserves finite support of the correction. Subtracting the continued $0$ term from $C_0$ gives $L$, and subtracting $C_1$ from continued $-1$ gives $B$.
+
+Draw the $a_i$ independently from the baseline distribution of $b^2w$ under $\nu$ conditioned on $I_i$. Modify only $q=0$ by adding
+\[
+       F(x)=\epsilon b^{-8}\E_a
+           \frac{x}{\prod_i(x+a_i/b^2)}\ge0.
+\]
+This fixes the susceptibility. By partial fractions the Stieltjes change is
+\[
+ \epsilon b^{-6}\E_a\sum_i
+ \frac{-a_i}{\prod_{j\ne i}(a_j-a_i)}\,\delta_{a_i/b^2}.
+\]
+The residues sum to zero, so $B$ is unchanged. There is no constant part, hence $L$ stays fixed. The signs are $-,+,-$ with magnitudes bounded above and away from zero. On each pole interval the absolute perturbation as a measure is dominated by $C\epsilon\nu$ by the mass bound on page 3. Small fixed $\epsilon>0$ therefore preserves temporal positivity even for atomic laws.
+
+\pagehead{DLXIII \quad / \quad 5}{Where the perturbed mass goes}
+The middle interval lies in the fixed band $2.7<b E<3.3$ for large $b$, and the others are disjoint from it. Its mass in $\mu_0$ increases by at least $c\epsilon b^{-5}$. At a single spatial site the variance increase is only
+\[
+ v^{-1}\int F(1-\cos t)\,\frac{\dd t}{2\pi}
+     \lesssim\epsilon b^{-5}/v ,
+\]
+since $F(x)\lesssim\epsilon b^{-4}(1+b^2x)^{-2}$. All spatial axial reflection inequalities at the covariance level persist. The addition at each fixed temporal frequency is constant in space with nonnegative coefficient, an equal-level contribution in every such direction. The covariance is positive definite. In the volume limit at each fixed $r$ the change vanishes on every local test. Thus even the diagonal tests in that limit and the subsequent packet limit stay intact.
+
+\sub{A true positive temporal transfer for the scalar data}
+At each momentum the new law of temporal moments has finitely many positive levels. Real orthogonal spatial modes can be used by symmetry. For a weight $a$ at $\lambda$, take a stationary unit Gaussian chain with lag covariance $\lambda^{|n|}$, and read
+\[
+         \frac{\sqrt a}{1+\lambda}(X_n+X_{n+1}).
+\]
+This gives $a\lambda^{n-1}$ for $n\ge1$. Sum independent copies over levels and modes. The remaining white variance per mode is exactly the modified temporal spectrum at $\pi$, nonnegative because the original spectrum and the added term are nonnegative. It can be supplied by independent slab noise. The Gaussian chain transfer is positive by factoring each step into two reversible steps with parameter $\sqrt\lambda$. At fixed volume the top level is isolated, as is also seen by the Hermite basis. This representation permits nonlocal spatial couplings. A uniformly small perturbation at each site can therefore alter the uniform mode even in a positive transfer model.
+
+\pagehead{DLXIII \quad / \quad 6}{An exact compact splitting at every scale}
+The example retains a version of XXI's two-point local splitting. For integers $2\le s\le r$ put
+\[
+ f_s(u)=\left(\frac{1-T_s(1-u/9)}{s^2 u/9}\right)^2,\qquad f_s(0)=1,
+ \qquad Y=f_s(\Delta+m^2) X ,
+\]
+where $T_s$ is the Chebyshev polynomial. This is a polynomial of degree $2s-2$. On $[0,17]$ it is nonnegative and bounded by $C(1+s^2u)^{-2}$ by the finite geometric sum for $\sin(s\theta/2)/\sin(\theta/2)$. The per-component variance of $Y$ is $O(s^{-4})$ by integrating the squared bound in four dimensions. Indeed each frequency ball of radius $\rho\ge1/s$ has normalized mass $O(\rho^4)$, and dyadic shells converge.
+
+Use centered squared $Y$ in the cells to form $W^0$. Since $1-f_s$ is divisible by $u$, both $P_m-f_sP_m$ and $P_m-f_s^2P_m$ have range at most $4s+O(1)$ by cancellation of the denominator. Thus the pair covariances of $D,D$, of $W^0,D$, and of $W^0,W^0$ coincide beyond that range. Moreover their mixed and residual absolute sums involving $W^0$ are $O(s^{-4})$ by Wick pairing and Parseval applied to $f_sP_m$ and $f_s^2P_m$.
+
+Add the same independent spatially constant noise with spectrum $\mathbf1_{q=0} F(x)$ to $D,W^0$, calling the results $D',W$. The difference $R=D'-W$ is unchanged. We have $\Var W\lesssim s^{-8}$, $\sup|S_{RW}|\lesssim s^{-4}$ and $S_{WW}(0)\lesssim s^{-4}$. Realize the joint covariance as Gaussian. Then $R$ at one site is independent of all remote pairs $(D',W)$ outside the stated range. These are statements about observations. No Markov law for the physical Wilson links or their collar kernels is asserted.

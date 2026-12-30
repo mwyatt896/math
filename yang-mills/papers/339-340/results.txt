@@ -1,0 +1,19 @@
+Scalar Gaussian checks passed
+twisted trace excess 0.0
+twisted trace excess 0.167826752
+twisted trace excess 0.354448163
+Projection and midpoint checks passed
+window size 16, sine 6.72385683, optimized 5.59967318
+window size 32, sine 2.00636141, optimized 1.66076478
+window size 64, sine 0.54939789, optimized 0.45401256
+window size 128, sine 0.14384197, optimized 0.11881731
+Transfer and scalar filter checks passed
+plane order 2, exact nonlinear residual 0.26284967
+plane order 3, exact nonlinear residual 0.53541668
+plane order 5, exact nonlinear residual 0.40285267
+plane order 7, exact nonlinear residual 0.39226723
+plane order 11, exact nonlinear residual 0.33369124
+Checks complete. Finite examples do not verify asymptotic Yang-Mills claims.
+Integer check passed: 0.45401255 < g_star(64) < 0.45401257
+Integer check passed: 64^4 / S(1/300) < 23/50
+The conditional Wilson window gap itself has not been computed.

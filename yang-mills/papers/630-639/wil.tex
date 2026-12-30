@@ -1,0 +1,118 @@
+\pagehead{DCXXXVI \quad / \quad 1}{A bound from the interacting Wilson law}
+We estimate the two-end variance directly, with a spatial-volume independent constant. The calculation allows large temporal plaquette weights if the magnetic coupling per time step is small enough. It also includes an isotropic strong-coupling region.
+
+Use the finite three-dimensional cubic torus of periods at least four. In temporal gauge write the unprojected Wilson transfer kernel relative to product probability Haar as
+\[
+ \widetilde T(x,y)=e^{-\beta_s(S_s(x)+S_s(y))/2}
+                   \prod_e w(x_e^{-1}y_e),\qquad
+ w(g)=\frac{e^{-\beta_t V(g)}}{\int e^{-\beta_t V}\,\dd g}.
+\]
+Here $S_s$ is the spatial plaquette sum, $V=1-\Re\tr\rho/d_\rho$, $\beta_t>0$, $\beta_s\ge0$. Use the normalized trace metric of XXVII, DCXX, with group diameter $D_G$. Let $K$ denote the physical, vacuum-normalized transfer. Write $d_n,v_n,c_n$ as in XXVII, DCXXIX.2, for the stationary law of $K$.
+
+\sub{A column of one spatial link through time}
+Choose an integer $b\ge1$ and put
+\[
+ \begin{aligned}
+ \tau&=\min\left\{(\tanh\beta_t)^b,\
+     \tanh\left(\frac{\beta_t D_G^2}{4b}+4(b-1)\beta_s\right)\right\},\\
+ A_j&=\tau^{\lfloor |j|/b\rfloor},\qquad
+ q(s)=12\tanh\beta_s\sum_{j\in\mathbb Z} A_j e^{sj}.
+ \end{aligned}
+\]
+Assume $s>0$, $\tau e^{sb}<1$ and $q(s)<1$. Set $C_s=e^{s(b-1)}/(1-q(s))$. Then at every integer stride $n\ge1$,
+\[
+ \boxed{d_n(f)\ge (1-C_s^2 e^{-2sn})\,v_n(f),\qquad
+                  \norm{K}_{\mathbf1^\perp}\le e^{-s}.}            \tag{WC1}
+\]
+This treats every square-integrable spatial orbit reading. No input bound on the centered spectrum is used.
+
+\pagehead{DCXXXVI \quad / \quad 2}{How far a column remembers its start}
+Fix the two raw end slices of an interval of length $N$. Conditional on all other columns, the trajectory of one link has transitions weighted by $w$ and site weights $h_i$ at interior times from four spatial faces. Thus $\operatorname{osc}\log h_i\le8\beta_s$. All estimates are uniform in the remaining columns.
+
+Two positive probability densities whose log ratio has oscillation at most $D$ have total variation distance at most $\tanh(D/4)$. Indeed for their likelihood ratio in $[a,c]$ of mean one, the chord bound gives expected excess above one at most $(1-a)(c-1)/(c-a)$. Maximize with $c/a\le e^D$, allowing a constant ratio separately.
+
+A transition with any common positive weight on the arriving site has row distance at most $\tanh\beta_t$, since $\operatorname{osc}\log w\le2\beta_t$. The arriving weight may include the integral over the future with its fixed end. Iterating the coupling gives the first choice in $\tau$.
+
+\sub{The alternative bound at $b$ steps}
+For the free convolution $w^{*b}$,
+\[
+              \operatorname{osc}\log w^{*b}\le\beta_tD_G^2/(2b).
+\]
+As in CDLVII.1, move partial products $p_i$ from $p_0=1$ to $p_b=g$ by $p_i\mapsto\exp(t iU/b)p_i$. Haar measure on interior variables is unchanged. Each increment varies by a conjugated rotation of speed $|U|/b$. The second derivative of the log integrand is at least $-\beta_t|U|^2/b$ by the normalized trace inequality. The log integral adds a nonnegative variance to the average derivative of order two. Join a maximum to a minimum with $|U|\le D_G$ and integrate twice from zero initial slope.
+
+Putting back $b-1$ site weights multiplies this free kernel by a factor between the products of their minima and maxima. Comparing rows and applying the log ratio bound gives the second choice in $\tau$. Arrival and future weights cancel in the ratio up to normalization. The argument works in either direction. Across $k$ steps, multiplication over complete $b$-blocks gives row distance at most $A_k$.
+
+\pagehead{DCXXXVI \quad / \quad 3}{Sum the magnetic influences without a volume loss}
+For raw slabs with different ends use the mismatch distance $D(x,x')=\sum_e\mathbf1_{x_e\ne x'_e}$. For any positive weights $l_t$, $1\le t<N$, minimize the coupled expected cost $\sum_t l_t D_t$, where $D_t=\E D(X_t,X'_t)$. A minimum exists by compactness and lower semicontinuity. Here $D_0,D_N$ are fixed.
+
+Changing one end of a column changes its marginal at time $t$ by at most $A_t$ or $A_{N-t}$ in total variation. Changing one site factor from a single spatial plaquette at time $u$ changes the marginal at $u$ by at most $\tanh\beta_s$ by page 2. Conditioning there and propagating outwards gives cost at most $A_{t-u}\tanh\beta_s$ at time $t$.
+
+\sub{A simultaneous coupling for those costs}
+To couple paths after changing the start, draw the two paths with common randomness whenever possible at the successive block anchors $b,2b,\ldots$ strictly before the final end. Use maximal coupling of the conditional anchor laws. Once the anchors agree take identical remaining paths. Inside each block draw the appropriate conditional interiors. If the initial anchors differ charge one for each interior mismatch. The probability of disagreement at time $t$ is therefore bounded by $A_t$, including at anchors. For an altered site factor first couple at $u$, then apply the construction outwards independently on the two sides. The common part of positive densities gives measurable maximal couplings.
+
+Telescope changes to both ends and all unequal neighbors, adding bounds for the weighted cost by gluing couplings. Resample a single column conditional on the paired exteriors. This preserves each full marginal. By minimality the old cost of the column cannot exceed the resulting bound. Sum this inequality over columns. Each neighboring link is counted twelve times with multiplicity, by the four spatial faces and three other links per face. Thus
+\[
+ l^\top D\le l^\top v+l^\top M D,\qquad
+ v_t=A_tD_0+A_{N-t}D_N,\qquad M_{tu}=12\tanh(\beta_s) A_{t-u},       \tag{WC2}
+\]
+where vectors on the two sides use interior times only. The minimizing coupling can depend on $l$.
+
+\pagehead{DCXXXVI \quad / \quad 4}{Choose the weights after fixing the target}
+The row sums of $M$ are at most $q(0)\le q(s)<1$ by symmetry. For a desired interior time $k$ take $l=(I-M^\top)^{-1}e_k$. Zero weights are allowed by the same minimization. From (WC2) the resulting coupling satisfies
+\[
+ D_k\le [(I-M)^{-1}v]_k
+     \le C_s(e^{-sk}D_0+e^{-s(N-k)}D_N).
+\]
+Indeed $A_t\le e^{s(b-1)}e^{-st}$ for $t\ge0$ and $M$ maps the vector $e^{-st}$ to at most $q(s)$ times itself. Apply the positive series for the inverse to both ends separately.
+
+\sub{Two kernels with a common estimate}
+On bounded functions let the seminorm $|f|_D$ be the supremum of $|f(x)-f(x')|/D(x,x')$ over different raw slices. It is finite since nonzero distances are at least one. Let $\widetilde K$ be the Markov normalization of $\widetilde T$, and $\widetilde B_n(x,z)$ its bridge midpoint kernel. Holding one end fixed at distance $n$ gives
+\[
+ |\widetilde B_n(x,\cdot) f|_D\le C_s e^{-sn}|f|_D,\qquad
+                 |\widetilde K^n f|_D\le C_s e^{-sn}|f|_D.         \tag{WC3}
+\]
+For the second inequality fix the same far end in both paths and let $N\to\infty$ with $k=n$. At fixed finite torus the continuous kernel is strictly positive and symmetric, hence compact with simple positive top eigenfunction and strict Perron separation. Its normalized powers converge to that projection uniformly in both endpoints by sandwiching between two continuous kernel rows in second norm. The conditional marginal therefore converges to $\widetilde K^n$. No rate uniform in volume is required for this limit.
+
+\status{The estimate first bounds differences of laws of entire slices. The mismatch distance is used upstairs only. The next step passes to conditional variance and removes the dependence on the number of links.}
+
+\pagehead{DCXXXVI \quad / \quad 5}{Contract the exact nonlinear predictor}
+In the stationary raw chain let $X,Y,Z$ be slices spaced by $n$. Fix $X=x$. On the associated conditional second-norm spaces define
+\[
+             Rf(z)=\E[f(Y)\mid X=x,Z=z].
+\]
+Then $Rf=\widetilde B_n(x,\cdot) f$ and $R^*g=\widetilde K^n g$ since $Z$ is conditionally independent of $X$ given $Y$. Both maps preserve means between their respective laws. By (WC3) the positive operator $R^*R$ contracts the mismatch seminorm up to the factor $u=C_s^2e^{-2sn}$. For bounded conditionally centered $f$,
+\[
+        \norm{(R^*R)^j f}_2\le (\#\text{ spatial links})\,u^j |f|_D.
+\]
+The norm is at most the oscillation since the mean remains zero. Taking $j$-th roots in the spectral representation excludes spectral support above $u$ for such $f$, hence on the centered space by density. Conditional variance decomposition gives
+\[
+ \E[\Var(f(Y)\mid X,Z)\mid X=x]\ge (1-u)\Var(f(Y)\mid X=x).
+\]
+This inequality handles arbitrary functions of the two endpoints in the prediction problem.
+
+\sub{Descend to the physical space}
+The raw transfer commutes with simultaneous vertex gauge transformations. Its positive top vector is gauge invariant by simplicity. Restricting to invariant functions agrees with applying the gauge projection, so the raw orbit process has the physical Markov law. For invariant $f$, the conditional mean given the initial raw slice depends only on its orbit. Passing from both raw ends to both orbits can only increase the averaged conditional variance. Integrating the inequality therefore proves the first part of (WC1).
+
+Finally for a centered physical eigenfunction of eigenvalue $r>0$, XXVII (W2) gives $c_n\le1/(1+r^{2n})$. Consequently $r^{2n}\le u/(1-u)$ for all sufficiently large $n$. Taking $2n$-th roots proves $r\le e^{-s}$. Positivity of the Wilson convolution follows from the normalized character power series and nonnegative coefficients. This completes (WC1).
+
+\pagehead{DCXXXVI \quad / \quad 6}{An explicit region with nonzero magnetic coupling}
+For $b=1$ one can use $\tau=\tanh\beta_t$. In particular $12\tanh\beta_s(1+\tau)/(1-\tau)<1$ suffices to choose a positive $s$. This covers equal small positive couplings.
+
+\sub{Temporal refinement at fixed spatial spacing}
+Take $\beta_t=\sigma/a$, $\beta_s=ga$, $\ell=\sigma D_G^2/2$ and $a=\ell/b$. For $g\ell\le1/64$ choose $s=1/(4b)$. Then $\tau\le\tanh(9/16)<.52$. Write $z=e^{1/4}$. The geometric sums yield
+\[
+ q(1/(4b))
+ \le \frac{12}{64}\left(
+ \frac{4(z-1)}{1-.52z}+
+ \frac{4(1-z^{-1})}{1-.52z^{-1}}\right)<.93 .
+\]
+Pair the two signs of each index, counting zero twice. On each block $kb,\ldots,kb+b-1$ the sum of $2\cosh(j/(4b))$ divided by $b$ is bounded above by the integral of $2\cosh(x/4)$ from $k$ to $k+1$ by monotonicity. Summing with weight $.52^k$ gives the bound. Thus $C_s\le e^{1/4}/.07$ for every $b$, and (WC1) gives $c_{14b}>.69$ uniformly, as well as
+\[
+             -a^{-1}\log\norm{K}_{\mathbf1^\perp}
+                            \ge 1/(4\ell) .
+\]
+With the fixed-torus convergence argument of CDLVII.5--6 this also gives a gap at least $1/(4\ell)$ for the continuous-time Hamiltonian $(2\sigma)^{-1}\sum_e\mathcal L_e+gS_s$, with positive metric Laplacians $\mathcal L_e$. The bound is common to the finite tori.
+
+At $g\ell=1/64$ the older CDLVII.1 criterion fails at every stride of physical duration $t$. Its sum $2\tanh(\ell/(2t))+88\tanh(gt)$ could be below one only for $t>\ell/\log3$ and $t<64\ell\,\artanh(1/88)$, incompatible requirements.
+
+\status{This comparison improves that particular sufficient test. Spatial spacing remains fixed. The method still charges absolute spatial influences. It supplies no isotropic weak-coupling lower bound or continuum construction on $\R^4$.}

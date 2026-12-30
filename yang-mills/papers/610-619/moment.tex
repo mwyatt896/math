@@ -1,0 +1,102 @@
+\pagehead{DCXIV \quad / \quad 1}{A uniform comparison at positive time}
+Use DCXII and DCXIII. In particular
+\[
+ T=\lfloor b^{1.004}\rfloor,\quad S=\lfloor b^{1.025}\rfloor,\quad
+ B=\sqrt\beta\ge b^{3.6},\quad L_{\min}\ge C_* S .
+\]
+Take $h=\theta b+O(1)$ dividing the even spatial periods for fixed $\theta>0$. Let $Z_i,Z_k$ be terminal predictions of single readings. Allow the fine geometric charge, the displaced readings of XXV, DXCVI and the centered, staggered readings of DCXVII, taking $h$ even when needed. Displacements in grid units have sup norm at most $b^{.001}$. Use coordinate transports within each slab as in DCXIII.
+
+Let $\mu_{ik}$ be the polarized model measure of XXV (S3), using width zero for the fine target and $\theta$ for the others. Keep the actual displacement indices at each $b$. Use the centered profiles and phases of DCXVII (C3) for that family. For an integer gap $m$ between the nearest slab endpoints and a real $\tau$ satisfying
+\[
+            C_0'b\le m\le b^{1.002},\qquad |m-\tau b|\le C b^{.001},
+\]
+we obtain, for sufficiently large fixed $C_0'$,
+\[
+ \boxed{\left|b^5\langle Z_i,K^m Z_k\rangle-
+         \int_0^\infty e^{-\tau u}\,\dd\mu_{ik}(u)\right|
+               \lesssim b^{-.01}.}                                \tag{WM}
+\]
+The bound is uniform in the indices and volume. The constant can depend on $\theta$, the transport length constant and the group data.
+
+\sub{Spatial count}
+Sum the two densities with weights $h_i^3/\sqrt V$ and $h_k^3/\sqrt V$, where $V$ counts spatial sites and $h_i,h_k$ are $1$ or $h$. Set $g=\gcd(h_i,h_k)$. Each difference $z$ of unshifted anchors on $g\mathbb Z^3/L$ occurs $V/\operatorname{lcm}(h_i,h_k)^3$ times. The transfer pairing is the negative of the density covariance sum with weight $g^3$ by odd time reversal. Actual shifts remain in the kernel.
+
+\pagehead{DCXIV \quad / \quad 2}{Remove the distant pairs without counting the volume}
+For each density take its exterior prediction $F$ at $n=T$ in (L), omitting a box symmetric about its first center. Its second norm is $O(T^{-4})$. The nearest-plaquette interaction gives a version supported on the boundary collar. The prediction is gauge invariant and odd under reflection through each coordinate center by the symmetry of the omitted region. Its width is $O(T)$ in every direction.
+
+On an even time ring, consider any one spatial axis as transfer time. The insertion of $F$ between slices equidistant from its center has a real skew-adjoint kernel $A$ by reversal. For two disjoint translates of the same slab with intervening gaps $p,q$ on the circle, the correlation has sign
+\[
+ \operatorname{Tr}(A U^p A U^q)
+       =-\|U^{p/2}A U^{q/2}\|_{\rm HS}^2\le0 ,
+\]
+up to the positive partition denominator, with $U$ the positive fine transfer in that axis. Take the slabs large enough to contain the collars strictly inside. This also applies to a transverse sum of translates, since the same reflection reverses every insertion. For a grid of spacing $h_i$, the variance of the axial sum divided by the square root of the number of terms equals the sum of its translate correlations. Only $O(1+T/h_i)$ terms can overlap, and each is bounded by the single second moment. Apply the estimate in the three successive axes, then take the cylinder limit. This gives
+\[
+  \left\|\frac{h_i^3}{\sqrt V}\sum_y F(y)\right\|_2^2
+       \lesssim h_i^3(1+T/h_i)^3T^{-8}\lesssim T^{-5}.
+\]
+For $|z|_\infty>C_1T$ in nearest lifts, the two boxes and collars are disjoint. Successive conditioning leaves the covariance unchanged when both readings are replaced by their predictions. Their full summed pairing costs $O(T^{-5})$ by Cauchy--Schwarz. Adding back the near prediction terms costs $O(g^3(1+T/g)^3 T^{-8})$. Thus the scaled remote contribution is $O((b/T)^5)=O(b^{-.02})$.
+
+\pagehead{DCXIV \quad / \quad 3}{Use the short margin inside the large box}
+For $|z|_\infty\le C_1 T$ both patches fit a common box of diameter $O(T)$, including the $O(b)$ margins of DCXIII. Choose $C_0'$ so these enlarged patches are disjoint in time, with room for the boundary collars, regardless of their spatial overlap. Write $J,J'$ for the centered densities, $Q,Q'$ for their centered quadratic defect approximations at $n=b$ in (L), and $\mathcal O,\mathcal O'$ for the two exteriors. Then
+\[
+\begin{aligned}
+ \E[JJ']-\E[QQ']&=
+    \E[\E[J-Q\mid\mathcal O]\,\E[J'\mid\mathcal O']]\\
+   &\quad+\E[Q\,\E[J'-Q'\mid\mathcal O']]
+      =O(b^{-9}).
+\end{aligned}
+\]
+Indeed $J-Q$ and $Q$ belong to the second exterior and the boundary prediction of $J'$ belongs to the first. This is why the conditional errors in (L) suffice.
+
+Each quadratic uses invariant color pairings, with total absolute coefficient norm $O(1)$. For each defect normalize its array as $f=b^2 e_i$. Its sup, two- and one-norms are $O(b^{-2}),O(1),O(b^2)$ respectively, and the support lies within $O(b)$ of its label. Its reading in a nearby tree has bounded fixed moments by (E7) at a fixed multiple of $b$.
+
+Transport both members of each invariant pair by a single connector to the common root. This leaves the pair exactly unchanged. In changing either transported reading to the common tree the difference between paths in that frame costs $O_p(T^{3/2}/B)$ by (E5), since their length is $O(T)$. Sum with the array one-norm and use the face moments. Thus each normalized reading changes by
+\[
+                     O_p(b^2 T^{3/2}/B)=O_p(b^{-.094}).
+\]
+The same comparison with a nearby tree proves bounded moments in the common frame. H\"older therefore gives the same error in the normalized centered product covariance.
+
+\pagehead{DCXIV \quad / \quad 4}{Derive the fourth moment with a second cutoff}
+In the common tree let $L_f=\langle f,X^v\rangle$ for one unit color. Use a cutoff equal to one through $3S$ about the root and zero past $5S$. Put $g_f=\chi_S G f$, $a_f=d^* g_f$ and let $D_f$ be the corresponding variation of DCXII. By the Green estimates there,
+\[
+ \|a_f\|_1+\|dg_f\|_1\lesssim b^2 S,\qquad
+ \|a_f\|_\infty\lesssim b^{-1},\qquad
+ \|f-\Delta g_f\|_\infty\lesssim b^2 S^{-4}.
+\]
+Indeed the first Green difference sums to $O(S)$ in the large box and $O(b)$ on the support of $f$ about any point. Cutoff derivatives at distance of order $S$ use $\|f\|_1\lesssim b^2$. Equations (E6)--(E7) now give
+\[
+ \|L_f-D_f M\|_p
+ \lesssim_p b^2 S^{3/2}/B+b^2/S^2
+ \lesssim_p b^{-.0625}+b^{-.05}.
+\]
+On all reading supports $da_f=P f$ for $P=dd^*G$. Using the derivative bound of DCXII.3 gives
+\[
+ \|D_f L_{f'}-\langle f',P f\rangle\|_p
+       \lesssim_p b^2 S/(b B)\lesssim_p b^{-1.575},
+\]
+where the pairing includes the color inner product.
+
+In a second or fourth moment replace one factor by $D_fM$ and integrate onto the remaining factors by the Haar divergence-free property. Each hit gives the deterministic contraction times the moment of degree two less, up to the displayed errors by H\"older. All contractions are bounded by the array two-norms. Thus the second and fourth moments obey the pair formulas to $O(b^{-.05})$. Centering leaves only the two cross pairings.
+
+\pagehead{DCXIV \quad / \quad 5}{Recover the squares and account for rounding}
+For a cross pair the contraction in face variables equals $b^4 P_{ij}$ exactly. Indeed $e_i=\delta_i-\Delta g_i$ in DCXIII, and $P\Delta=\Delta P=dd^*$ and $\Delta P\Delta$ have finite range. The two short cutoff supports are disjoint with ample margin. Undoing all four normalizations contributes $b^{-8}$. By DCXII.4 each cross kernel $P_{ij}$ differs from the continuum two-form kernel at the face bases by $O(b^{-5})$ against a second kernel of size $O(b^{-4})$. Thus the density covariance equals the two continuum cross contractions on the discrete signed squares up to $O(b^{-8-.05})$, uniformly on the near set.
+
+Work in fine lattice distance units. The product kernel and its first derivatives there are $O(b^{-8})$ and $O(b^{-9})$ respectively by time separation. Replacing each unit square by its uniform area distribution moves the evaluation by $O(1)$. The fine geometric quadratic may be collapsed to a point with the same positional error, using its constant-field coefficient of XXIV (T3). For the other readings keep the full square averages with either the parallel placements of XXV or the centered placements of DCXVII.
+
+Change the gap to $\tau b$ and replace the coarse widths by $\theta b$ at fixed fractional coordinates on each square. This moves labels by $O(b^{.001})$ including shifts by $h/2$ and displacements in grid units. The offsets relative to the grid origins, including the half-cell offset of a corner-based cube, are scaled with the widths.
+
+When both readings are coarse write $z=h l$ before the offsets. Replacing it by $\theta b l$ costs $O(T/b)$ in length. The weight $h^3$ changes by a relative $O(b^{-1})$. When a fine grid occurs, $g=1$ and the sum is replaced by an integral over the corresponding unit cubes, moving points by $O(1)$. These changes together cost $O(b^{-9+.004})$ per kernel product. The derivative bound holds along the interpolations since the minimum time separation stays of order at least $b$.
+
+\pagehead{DCXIV \quad / \quad 6}{Identify the measure before taking any band limit}
+The near sum has weight at most $C T^3$ since $g\lesssim b$. After multiplying by $b^5$, the accumulated errors from the four-face calculation and rounding are at most
+\[
+ C b^5T^3\big(b^{-8-.05}+b^{-9+.004}\big)
+                 \lesssim b^{-.038}+b^{-.984}.
+\]
+Extend the resulting continuum grid or integral to all space. Outside the retained set the unshifted spatial separation is at least $c T$, while the displacements are $O(b^{1.001})=o(T)$. Thus the product is bounded by a constant times the inverse eighth power of the separation. Counting dyadic spatial shells gives another $O(b^5 T^{-5})$ after rescaling.
+
+In lengths divided by $b$, the product contributes $b^{-8}$, the spatial weight or integral contributes $b^3$ and the original multiplier is $b^5$. The signed continuum sum is now the positive-separation Fourier integral in (WM) by XXV, DCI.2--5. In detail, the spatial sum imposes total momentum $2\pi l/\theta$ on two coarse readings and zero whenever one is fine. A grid origin shifted by $h w/2$ contributes $(-1)^{w\cdot l}$. Centering the faces removes the parallel-placement factors. A magnetic displacement by $h j$ averaged over signs contributes $\prod_\nu\cos(j_\nu\theta p_\nu)$ at magnetic momentum $p$, before exchanging the two legs. For half-integer displacements the two multipliers must be kept separately, exactly as in (C3). Positive separation gives absolute convergence. Combining these estimates with page 2 proves (WM).
+
+\sub{Lags on the original transfer}
+In $\langle K^{jh}Z_i,K^{m_0}K^{kh}Z_l\rangle$ the actual gap is $m_0+(j+k)h$. For $j+k\lesssim b^{.001}$, taking $\tau=m_0/b+(j+k)\theta$ satisfies the rounding bound whenever that gap lies in range. The slab time profiles already contain the endpoint factors.
+

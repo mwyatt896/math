@@ -1,0 +1,53 @@
+\pagehead{DLXIV \quad / \quad 1}{Why the scalar question survives}
+Write $Q=Q_1+Q_2+Q_3$ and use the spatially uniform normalized sums. For every $m\ge1$, reflection in any spatial axis gives
+\[
+ \ip{g_D}{K^{m-1}g_Q}=0.
+\]
+Every function of $K$ has the same orthogonality. Yet on the range where both spectral laws are established, their leading measures agree. This is a cancellation of two numbers from different symmetry sectors.
+
+There is an exact way to retain the missing information. With $C_m(A,B)$ denoting the real zero-momentum slab covariance, time reversal gives
+\[
+ C_m(D+Q,D+Q)
+       =\ip{g_D}{K^{m-1}g_D}-\ip{g_Q}{K^{m-1}g_Q}.
+\]
+The leading local term cancels at every separated scaled displacement by (O4) and the scalar trace calculation. At the level of the quadratic field, $D+Q$ measures the squared length of the sum of the two triples divided by $\sqrt2$. The observable has mixed time parity, so its covariance need not be positive.
+
+\sub{An audit of the remaining comparison}
+Take exterior predictions of $D,Q$ about the same cube center. Denote their normalized zero-momentum sums by $H_D,H_Q$. Subtract both collar covariances, then restore the nearby cube as in DLVIII.6. For $m/b\to u>0$,
+\[
+  b^5 C_m(D+Q,D+Q)=
+            b^5 \E[H_D(0) H_D(m)]+o(1).
+\]
+Here (O3) controls the $Q$ term. Proving that the left side vanishes for all positive $u$ would recover the missing scalar comparison. The identity alone gives no estimate of the right side. DLXIII explains why transferring a volume limit through this single momentum requires care.
+
+\pagehead{DLXIV \quad / \quad 2}{The next estimate on the original cylinder}
+The main outstanding scalar cost in DLIV is the variance of a translated conditional remainder. Let $R$ be the cell combination of $U_p-A_p$ from DLIV.1, and $R_0$ its normalized spatial sum. For $1\le h\le H$ put
+\[
+ \mathcal R_m(H)=\frac1H\sum_{h=1}^H
+                \|\Delta_h^m R_0\|_2^2 .
+\]
+There is a trap in using this expression by itself. Even when $\mathcal R_m$ is small, differencing the smooth part $A_p$ by the triangle inequality still leaves $v t^{-8}(H/t)^{2m}$. This is harmless only in restricted volume ranges.
+
+\sub{A target that retains cancellation}
+On the original Wilson rings, use instead the signed form of DLIII.4. Write $h_n=B_n-D_n^*$ on each line. For $|s-2q|\ge d/r$, the entire line error is bounded by a constant depending on $d$ times
+\[
+ r\left(|h_{n_0}|+\sum_{n=n_0}^{N-2}|h_{n+1}-h_n|\right).
+\]
+Here $n_0=\lceil40r\rceil$. Both the $q=0$ test and the omitted arc in DLIII.5 satisfy the separation condition with fixed positive constants. Thus the same replacement is valid throughout (H3)--(H4). Let $V_i$ denote the average of the parenthesis over the grids of stage $i$ as in (H4). A sufficient estimate on a common time subsequence is
+\[
+          \mathcal A\sum_{i=1}^3 r^i V_i\lesssim r^{-5},
+\]
+where $\mathcal A$ averages $\beta\in[\beta_0,2\beta_0]$. Fatou and (H6) then give the selected-coupling conclusion of DLIII.8. The next task is to estimate changes under one displacement of the two cuts. This sufficient condition remains unproved.
+
+\pagehead{DLXIV \quad / \quad 3}{Review record and comparison points}
+\sub{What was checked}
+The symbolic calculation in \texttt{rank.py} differentiates the quartic numerator in a coordinate basis and checks the rest form entry by entry. It verifies positive pivots at rest and unit momentum on $1<E<2$, and cumulative ranks 17, 20, 21 at $E=2,3,4$ for unit momentum. A change of plane order and phases in that file is unitary. The proof in DLX also gives the ranks without a determinant calculation.
+
+The other scripts check the signed minors, parity counts, gauge changes, coordinate reflections, arithmetic exponents, Fourier cuts on unequal periods and scalar pole redistributions. The power audit tests exponent arithmetic. It cannot verify the analytic estimates that supply those exponents. The smallest margins occur at (Y3)--(Y6) and (Y9). Neither the earlier local inputs nor the full argument have been formally certified.
+
+\sub{Original references and scope}
+\href{https://doi.org/10.1007/BF01614090}{M. L\"uscher (1977)} gives the classical positive lattice transfer construction. The transfer used here is the pure Wilson one described in the preceding volumes. \href{https://arxiv.org/abs/hep-lat/0504005}{I. Horv\'ath et al. (2005)} study the negative separated topological density correlator for a different discretization. In DLVIII the spatial sign is used for a conditional expectation on a finite collar.
+
+\href{https://arxiv.org/abs/1008.3263}{M. Laine, M. Veps\"al\"ainen and A. Vuorinen (2010)} study short-distance scalar and pseudoscalar correlators perturbatively. Their results provide a comparison for the channels. They do not supply the uniform Wilson error estimates here. No priority claim is made.
+
+\status{The \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten statement, p.~6} requires nontrivial continuum existence on four-space and a positive physical gap for every compact simple gauge group. This volume establishes neither requirement.}

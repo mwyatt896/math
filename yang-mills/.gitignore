@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.olean
+*.ilean
+.venv/
+.lake/
+papers/*/*.log
+papers/*/*.pdf

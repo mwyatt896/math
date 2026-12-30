@@ -1,0 +1,117 @@
+\pagehead{CDXII \quad / \quad 1}{An interacting test of the diagonal allowance}
+Work on the cubic spatial torus of side $M\ge3$ with $s=M^3$ vertices, $e=3s$ links and $L=Nb$ fine time steps. Use fundamental $\mathrm{SU}(2)$ with every spatial plaquette at fixed $\gamma>0$ and every temporal plaquette at $\beta$. Write $V$ for the spatial half weight and take the raw transfer $T=V H_\beta V$ with
+\[
+ H_\beta(x,y)=\int\prod_{\ell=1}^e p_\beta(x_\ell(g\cdot y)_\ell^{-1})\,dg,
+ \qquad p_\beta(z)=e^{-\beta(1-\tr(z)/2)} .
+\]
+Average the vertex gauges modulo the common center. One may additionally average the three spatial center twists. Their projection commutes with $T$, so using it at every fine step gives the projected stride transfer. Perron factors cancel on the ring and bridges.
+
+Use the bounded defect at threshold $v$ and its vector version, summing the quadratic forms over coordinates with pointwise Euclidean norm at most one and allowing any finite output dimension. Average both optima over the ring pins at times $0,nb$, $n=N-h\ge3$, $h\ge1$. Denote them by $D_{\rm sc}$ and $D_{\rm vec}$.
+
+\sub{Claim}
+There is a choice $\beta(b,N)$ with $M=Nb$ for which the limits in order $b,N,h\to\infty$ obey
+\[
+ D_{\rm vec}\longrightarrow \delta=\tfrac12-v,\qquad
+ D_{\rm sc}\longrightarrow d_*(v)\sim
+       \frac{\delta}{2\log(1/\delta)}\quad(\delta\downarrow0).
+\]
+Here $0<v<1/2$. The scalar limit is positive throughout this interval. The vector limit also holds for the mean diagonal cost $C_v$ with vanishing spin error. This exhibits a logarithmic separation within positive Wilson transfers.
+
+\status{The temporal coupling is chosen separately at each geometry. There is no assertion that this anisotropic sequence has the physical scale or continuum construction of the intended theory.}
+
+\pagehead{CDXII \quad / \quad 2}{A local Gaussian bridge on the orbit space}
+First fix the entire finite geometry and let $\beta\to\infty$. Use the round metric on unit quaternions and its product on links. Haar-almost every slice $a$ has a free orbit under the effective group. Indeed, fixing a spanning tree leaves independent Haar chord holonomies. Two noncommuting ones have only the center as common centralizer. A nonidentity twist changes some fundamental winding trace of nonzero value almost surely.
+
+Take an orthonormal normal space to this orbit at $a$, of dimension $q=3(e-s)$. The map $(u,g)\mapsto g\cdot x(u)$, $x(u)=\exp_a u$, has invertible derivative at $(0,1)$. By freeness and compactness, sufficiently small $u$ give a quotient chart and the induced Haar measure has smooth positive density there. Near identity the product distance between $x(u)$ and $g\cdot x(z)$ is bounded below by a positive multiple of $(|u-z|^2+|\log g|^2)^{1/2}$. Other group elements stay uniformly separated after shrinking the chart.
+
+Since $1-\tr(w)/2$ equals half the squared chord distance to identity, Taylor expansion gives
+\[
+ \beta^{3s/2} H_\beta(x(U/\sqrt\beta),x(Z/\sqrt\beta))
+    \longrightarrow c_a \exp(-|U-Z|^2/2),\qquad c_a>0 .
+\]
+Indeed, the gauge tangent is orthogonal to $U-Z$. Integrating the rescaled gauge variable gives the constant. The distance bounds give a majorant $C_a e^{-c'_a|U-Z|^2}$ on the scaled chart.
+
+Conditional on its initial pin, a ring based at $a$ leaving the chart in the quotient has at least one step of fixed positive quotient distance. Its contribution is exponentially small. Thus with
+\[
+ A=3sL/2+q(L-1)/2,
+\]
+$\beta^A T^L(a,a)$ tends to a finite positive limit. The rescaled quotient path given $a$ converges in total variation to a Gaussian walk with unit incremental covariance pinned at zero at both ends. This follows by multiplying the $L$ bounds, changing the $L-1$ interior variables and normalizing. The continuous positive spatial weights tend to a constant at each fixed rescaled point.
+
+\pagehead{CDXII \quad / \quad 3}{Why singular orbits do not take the mass}
+The ring density of $a$ is proportional to $T^L(a,a)$. We need an integrable majorant after the same scaling. Bound the spatial factors by a constant. Optional center averaging can only decrease the diagonal of $H_\beta^L$, by Cauchy--Schwarz for the positive semidefinite kernel and invariance under common twists. The unprojected electric convolution commutes with gauge averaging, so the latter is required just once.
+
+For geodesic distance $d$ on the group we have
+\[
+ p_\beta^{*L}(z)\le C \beta^{-3(L-1)/2}e^{-c\beta d(z,1)^2},
+ \qquad \beta\ge1 .
+\]
+Split the action equally. Use the triangle inequality on one half and integrate $L-1$ free increments on the other. All constants here may depend on the fixed geometry.
+
+Gauge-fix $a$ to identity on a tree. The sum of squared link displacements under a gauge dominates a constant times the sum of squared gauge increments on the tree plus $d(h_0,a_i h_0 a_i^{-1})^2$ for two chord values $a_i$, where $h_0$ is the root gauge. This is the triangle inequality along the tree paths to the endpoints of each chord. Integrating the tree increments costs $C\beta^{-3(s-1)/2}$.
+
+Let $u,w,z$ be the vector parts of $a_1,a_2,h_0$. The two root terms dominate $4z^\top Bz$ by quaternion conjugation, where
+\[
+ B=(|u|^2+|w|^2)I-uu^\top-ww^\top,\qquad
+ \det B=(|u|^2+|w|^2)|u\times w|^2 .
+\]
+The root integral costs at most $C\beta^{-3/2}/\sqrt{\det B}$. On $|z|<1/2$ bound the Haar density by a constant. On each ray the outer integral is controlled by the inner one by monotonicity. Consequently $\beta^A T^L(a,a)\le C/\sqrt{\det B}$. This is Haar integrable. The angular sine cancels. From the Haar radial factors $r^2/\sqrt{1-r^2}$, the remaining numerator $r_1 r_2/\sqrt{r_1^2+r_2^2}$ is bounded. Dominated convergence now allows the actual initial pin average.
+
+\pagehead{CDXII \quad / \quad 4}{A bounded contractible witness}
+At fixed $a$, write $X,Y,c$ for the slices at $b,2b,nb$. Gauge orientations can be removed by conditional averaging, which preserves predictions and decreases total variance. The optimum averaged over $c$ is the supremum over unit-ball readings $F(c,Y)$ of
+\[
+ (1-v)\inf_f\E|F-f(c)|^2-\inf_j\E|F-j(X,c)|^2 .
+\]
+Use a countable dense family of continuous readings with measurable choices by pin to exchange the supremum and pin integral. Here $|F|\le1$ in Euclidean norm. The two predictors can be confined to the same unit ball. Each loss is bounded by four. The value changes by at most $4(2-v)$ times total variation, uniformly in output dimension. The integrated error over $a$ tends to zero by the preceding domination of the normalized, varying pin densities. Chart complements can be kept as disjoint sets of vanishing probability.
+
+In the Gaussian bridge given $c$, subtract the linear interpolant. For each coordinate the covariance matrix of the two residuals is
+\[
+ b\begin{pmatrix}1-1/n&1-2/n\\1-2/n&2-4/n\end{pmatrix},
+ \qquad \lambda_n=\operatorname{Corr}^2=\frac{n-2}{2(n-1)} .
+\]
+For a fixed simple plaquette let $P$ be its normalized trace. Its gradient is horizontal and nonzero almost surely. Use the reading
+\[
+ \operatorname{clip}_{[-1,1]}
+ \frac{\sqrt\beta\,[P(Y)-P(a)-(2/n)(P(c)-P(a))]}
+      {R|\nabla P(a)|\sqrt{2b(1-2/n)}} .
+\]
+It tends in scaled coordinates to $\operatorname{clip}(Z/R)$ for a standard normal $Z$ in the gradient direction. Bounded convergence handles the varying reading in the two risks. Regression on the standardized first fluctuation and Gaussian integration by parts give the lower bound
+\[
+       \frac{\lambda_n\,\Pr(|Z|\le R)^2-v}{R^2}.
+\]
+At $v=.45$ and $R=3$ this exceeds $.00525$ in the large-$n$ limit. For each $b,N$ choose $\beta\ge b$ large enough that the two averaged optima differ from their Gaussian values by less than $1/b$ simultaneously for all $1\le h\le N-3$. The same choice can ensure this accuracy for the displayed witness at $R=3$.
+
+\pagehead{CDXII \quad / \quad 5}{The price of vector relaxation}
+For standardized Gaussian coordinates with correlation $\sqrt{\lambda_n}$, the prediction squared norm weights Hermite degree $j$ by $\lambda_n^j$. This follows by conditioning the Gaussian exponential generating function. Thus the vector optimum is at most $(\lambda_n-v)_+$. The unit direction $Z_q/|Z_q|$ of the standard second fluctuation has first-degree mass $(\E|Z_q|)^2/q\to1$ by rotational symmetry and concentration. Hence the ordered vector limit is $\delta$. Projection with vanishing $\eta$ changes the vector optimum by at most $2\sqrt\eta$, since the integrated sum of squares is at most one. The finite-rank vector optimum equals $C_v$ by the diagonal comparison.
+
+The scalar Gaussian optimum increases weakly with dimension and is uniformly continuous in $\lambda$ up to $1/2$, since $\sup_{j\ge1}j(1/2)^{j-1}<\infty$. Thus $d_*(v)$ is the supremum over dimensions at $\lambda=1/2$. The diagonal choice works for all thresholds by the uniform risk bound above. Taking $R$ large in the witness bound proves positivity.
+
+\sub{The leading constant}
+Write a bounded scalar reading as $m+\sigma Z_1+r$ after rotation, with $r$ perpendicular to constants and linear terms. For $v>1/4$ its excess is at most
+\[
+ \delta\sigma^2-(v-1/4)\|r\|^2,\qquad
+ \|r\|^2\ge \E(|m+\sigma Z_1|-1)_+^2\ge\sigma^2 H(1/\sigma)
+\]
+for $\sigma>0$, where $H(t)=\E(|Z_1|-t)_+^2$. The last inequality uses even convexity in $m$. Substitution $z=t+w/t$ in the Gaussian tail gives $H(t)\asymp e^{-t^2/2}t^{-3}$ for $t\ge1$. Positive excess forces $H(1/\sigma)<\delta/(v-1/4)$, hence $\sigma^2\le(1+o(1))/(2\log(1/\delta))$. The scalar lower bound at $R=\sqrt{2\log(1/\delta)}$ matches since the two-sided tail is $o(\delta)$.
+
+\status{Thus the vector certificate can exceed the scalar defect by a factor asymptotic to $2\log(1/\delta)$. The failure concerns a claim uniform in arbitrary temporal stiffness. The physical coupling path remains a separate test.}
+
+\pagehead{CDXII \quad / \quad 6}{What a single plaquette can resolve}
+Use the angle $\phi=\arccos P$ of the same simple plaquette. It is gauge and twist invariant. Almost everywhere $|\nabla\phi|^2=4$ because each of its four distinct link maps into the holonomy by isometries and the angle is round distance to identity. Let $X_j$ denote the spatial slice at stride $j$. For every fixed lattice, the local chart and pin domination give, as $\beta\to\infty$,
+\[
+  \sqrt{\beta/b}\,[\phi(X_j)-\phi(X_0)]
+         \ \Longrightarrow\ \mathcal N(0,4j(1-j/N)).
+\]
+Indeed the horizontal linear functional has squared length four at every regular pin where the angle is differentiable. The variance of a bridge coordinate at fine step $jb$ is $jb(1-j/N)$. We may strengthen the diagonal choice to make the bounded Lipschitz distance here less than $1/b$ simultaneously for $1\le j<N$.
+
+\sub{A boundary on the variation of a reading}
+For any unit-bounded function of this angle with Lipschitz constant $o(\sqrt{\beta/b})$ under refinement at fixed $N$, the one-stride difference tends to zero in $L^2$ by tightness and boundedness. All the predictions of this difference vanish in the same limit. Thus (R4) holds for this class at every $0<z<1$.
+
+Now take the unit-modulus slice reading $F_m=\exp(i\sqrt{\beta/b}\,\phi/m)$ for integers $1\le m\le b$. Reflection at its own slice gives complex conjugation. The constant phase cancels from the product. For each fixed $m,j$ the reflected moments satisfy
+\[
+   \E[\overline{F_m(X_0)}F_m(X_j)]
+     \ \xrightarrow[b\to\infty]{}\ e^{-2j(1-j/N)/m^2}
+     \ \xrightarrow[N\to\infty]{}\ e^{-2j/m^2}.
+\]
+A common $z<1$ in (R4) for all these readings would contradict (R5), since $e^{-2/m^2}>\sqrt z$ for sufficiently large $m$.
+
+\status{The limiting rates $2/m^2$ are in units of this model's stride. These cutoff-dependent readings have no established attachment to physical continuum fields. The example distinguishes two observation classes on the same interacting sequence.}

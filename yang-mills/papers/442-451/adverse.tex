@@ -1,0 +1,95 @@
+\pagehead{CDXLIV \quad / \quad 1}{A slow Fisher mode with a fast physical signal}
+In XI, CDXXXVII, changing the derivative rescued a test on a circle with an extra angle. Here even optimization over all vector fields in (P1) can miss the full decay rate. We can prescribe exactly how many fine transitions must be grouped before that test succeeds.
+
+For $b\ge2$ take the circle with probability Haar, stride one and fine spacing $1/b$. Choose any integers $2\le m=m_b=o(b)$. Put $\delta=b^{-3}$, $N=(2b^3)^m$, and let
+\[
+ p_t(x)=\sum_{n\in\mathbb Z}e^{-tn^2}e^{inx},\qquad
+ q(x)=p_{1/b}(x)\frac{1+\delta\cos(Nx)}{1+\delta e^{-N^2/b}} .
+\]
+The step kernel $q(y-x)$ is smooth, strictly positive and reversible. Its Fourier coefficients are positive, since its numerator has the heat coefficients plus two nonnegative translates. Each coefficient differs from its heat counterpart by $O(\delta)$. The largest nonconstant eigenvalue is therefore $e^{-1/b}+O(\delta)$ and the physical energy tends to one.
+
+\sub{The claim}
+Use the opposite cut of CDXLI, parts 8--12, with $F=\cos X_0$ and $G=F-\cos X_b$. Write $d$ for the distance in fine steps to the next outer pin and $s$ for that to the inner pin. At $d=1$ the slow projection of (P6) captures asymptotically all the centered prediction, for every $c>0$. This is uniform in the allowed $s$, including growing widths.
+
+For each $1\le d\le m$ take $s_j=\min(j,\lceil\sqrt{bm}\rceil)$ and use successive jumps $j\mapsto j+d$ ending at $kb$. Start at the unique $j_0\in[1,d]$ congruent to $kb$ modulo $d$. The exact band loss gives physical rate one throughout this range. The optimized lower bound in (P1) gives rate zero for $d<m$, and rate one at $d=m$ with regularizer one.
+
+\status{This is a control model. Its high angular frequency is allowed to grow very rapidly. It tests what follows from smoothness at each cutoff and the spectrum alone.}
+
+\pagehead{CDXLIV \quad / \quad 2}{The physical prediction hardly changes}
+Use a ring of $Tb$ steps with even integer $T>4k+6$. The near value is $X=X_{-j}$ and the fixed far one is $R=X_{(T/2-k)b}$. As in XI, write
+\[
+ \widehat H_j=\E[G\mid X,R],\qquad h_j=\widehat H_j-\E[G\mid R],
+ \qquad v_j=\|h_j\|^2 .
+\]
+Fix $k$, refine first, then send $T$ to infinity. All $o_*(1)$ terms below vanish in this order uniformly for $1\le j\le kb$.
+
+The likelihood ratio to the heat ring, and to the corresponding heat law on any pinned arc, is $1+O_T(b^{-2})$ uniformly. Multiply at most $Tb$ factors $1+O(b^{-3})$, and allow the same error in normalization. Denote the heat prediction by $\widehat H_j^0$. Thus $\|\widehat H_j-\widehat H_j^0\|_\infty=O_T(b^{-2})$.
+
+\sub{Keeping the return}
+With $t=j/b$, $r=T/2-k$ and far value $y$, the heat prediction at $x$ has numerator
+\[
+ P_t\big[\cos(\cdot)\,p_r(y-\cdot)\big](x)
+ -P_{t+1}\big[\cos(\cdot)\,p_{r-1}(y-\cdot)\big](x)
+\]
+and denominator $p_{t+r}(y-x)$, where $P_t$ is heat convolution. The long heat factors tend uniformly to one with their first derivatives tending to zero. Since $P_t$ commutes with differentiation and contracts the supremum norm, the heat prediction has uniformly bounded first derivative in $x$. The density $\nu$ of $X$ given $R=y$ in the perturbed ring is $1+o_*(1)$ by the same long-arc estimate on both sides. Thus
+\[
+ \widehat H_j=A_t\cos x+o_*(1),\quad
+ v_j=A_t^2/2+o_*(1),\quad A_t=(1-e^{-1})e^{-t}.
+\]
+In particular $\log(v_{j_0}/v_{kb})\to 2k$. The near slice has a nonvanishing centered signal for every fixed $k$.
+
+\pagehead{CDXLIV \quad / \quad 3}{The outer pin sees the oscillation}
+Put $q_n=q^{*n}$ and $I(f)=\int (f'/f)^2 f$. At fixed $X=x,R=y$ a pin $z$ at distance $d$ along an arc of length $n$ has density
+\[
+                 q_d(z-x)\frac{q_{n-d}(y-z)}{q_n(y-x)} .
+\]
+The Fisher information in $x$ is the variance of $(\log q_d)'(z-x)$ under this law. The derivative of the denominator supplies the centering. On the outer arc the last fraction is $1+o_*(1)$ for $d\le m$. The same holds on the inner arc for $s\le j$ with $d$ replaced by $s$. Minimizing over constant centers therefore compares the two variances to $I(q_d)$ and $I(q_s)$ with relative error $o_*(1)$. Given the cuts, the arcs are independent.
+
+For $d<m$, test the derivative against $\sin(Nx)$. Integration by parts and Cauchy--Schwarz give
+\[
+ I(q_d)\ge N^2\widehat q(N)^{2d}\ge
+ N^2\left(\frac{\delta/2}{1+\delta e^{-N^2/b}}\right)^{2d}\ge c_0 b^6
+\]
+for large $b$, with an absolute $c_0>0$. It follows that the coefficient $J^{-1}$ of the one-dimensional form of $\mathcal K_j$ in (P1) is $O(b^{-6})$ for every positive regularizer.
+
+\sub{The entire optimized test can fail}
+Let $B_j=\langle h_j,\mathcal K_j(I+\mathcal K_j)^{-1}h_j\rangle$. This contraction kills functions of $R$ alone. Its quadratic form on $\widehat H_j^0$ is bounded above by the $\mathcal K_j$ form, hence by $O_{k,T}(b^{-6})$. The perturbed prediction differs in norm by $O_T(b^{-2})$. Taking the triangle inequality after the positive square root gives $B_j=O_{k,T}(b^{-4})$. Consequently
+\[
+ 0\le v_j-e_j\le (1+b/c) B_j=O_{k,T,c}(b^{-3})
+\]
+at the cutoff $c/b$ of (P6), since $\mathcal K_j$ has only the constants in each fiber kernel. Even summing $B_j/v_{j+d}$ over all the jumps gives a vanishing bound. For $d=1$ the last term in (P6) tends to
+$\frac{c}{2}\int_0^k e^{-c(k-t)} A_t^2\,dt>0$.
+\pagehead{CDXLIV \quad / \quad 4}{Exactly when the Fisher cost falls}
+We claim $I(q_m)\le(1+o(1))b/(2m)$. Lift one increment to a real Gaussian of variance $2/b$, tilted by the same factor as the circle heat density. Its reduction modulo $2\pi$ has density $q$ relative to Haar by the Gaussian Fourier coefficients.
+
+For the sum of $m$ real increments, the density is Gaussian of variance $2m/b$ times $B(z)/(1+\delta e^{-N^2/b})^m$, where
+\[
+ B(z)=\sum_{\alpha\in\{-1,0,1\}^m}
+ (\delta/2)^{|\operatorname{supp}\alpha|}
+ \exp\left(iN\bar\alpha z-\frac{N^2}{b}
+          \|\alpha-\bar\alpha{\bf1}\|^2\right).
+\]
+Here $\bar\alpha$ is the average entry. Expand the product of tilts before conditioning the unperturbed Gaussian increments on their sum $z$. The conditional mean is $(z/m){\bf1}$ and the covariance is $2/b$ times projection perpendicular to $\mathbf 1$.
+
+Every nonconstant vector in the sum has squared deviation at least $(m-1)/m$, by summing pairwise squared differences and dividing by $m$. The total weight of all terms before the exponential is $(1+\delta)^m$. The two nonzero constant vectors have weight $(\delta/2)^m=1/N$ each. Thus $B=1+o(1)$ and $\|B'\|_\infty=O(1)$. In the lifted score, the Gaussian term has $L^2$ norm $(1+o(1))\sqrt{b/(2m)}$ and the added term is bounded. Reduction modulo $2\pi$ takes the conditional expectation of the score, proving the claim since $m=o(b)$.
+
+\sub{The inward pin}
+For $s\ge m$, divide its walk into $\lfloor s/m\rfloor$ independent full blocks and a remainder. The score of the sum is the conditional expectation of the score of any full block given the sum, by differentiating convolution. Averaging the independent centered scores yields
+\[
+             I(q_s)\le I(q_m)/\lfloor s/m\rfloor .
+\]
+At $s=\lceil\sqrt{bm}\rceil$ this is $o(b/m)$.
+
+\pagehead{CDXLIV \quad / \quad 5}{Recovering the physical rate}
+Take $d=m$ and discard the layers $j<\lceil\sqrt{bm}\rceil$, which occupy vanishing physical time. With regularizer one we have the uniform upper bound $J\le(1+o_*(1)) b/(2d)$. For the untouched heat chain the same estimate holds for \emph{every} $1\le d\le m$ on the retained layers. Indeed the heat increment is a reduced Gaussian with $I(p_{d/b})\le b/(2d)$ and $d/s\to0$.
+
+In either case use the test vector field $v(x)=-\sin x/\nu(x)$ at each fixed $R$, where $\nu$ is the conditional density in part 2. Then $\delta_\nu v=\cos x/\nu$. In (P1) the numerator is $(A_t/2+o_*(1))^2$ and the denominator is at most $(1+o_*(1))b/(4d)$ since $d=o(b)$. Therefore
+\[
+             B_j/v_{j+d}\ \ge\ (1+o_*(1))\,2d/b .
+\]
+Let $u_j$ be the exact expected variance of $\widehat H_j$ given the two pins and $R$. The outer pin gives $\widehat H_{j+d}$ by nested prediction, so $B_j\le u_j\le v_j-v_{j+d}$. Summing $\log(1+B_j/v_{j+d})$ along the jumps gives lower limit at least $2k$ and upper limit at most $\lim_*\log(v_{j_0}/v_{kb})=2k$. This proves recovery at $d=m$ and the heat comparison at all smaller $d$.
+
+\sub{The exact losses never required this repair}
+The perturbed and heat values of $u_j$ differ by $O_T(b^{-2})$. Indeed each is an infimum of squared errors over functions of the same pins and far value bounded by two. Both the target and the path density change by that order by part 2. The same comparison holds for $v_j$. At fixed $k$ and sufficiently large $T$ the denominators are bounded below, so even the sum over $kb$ steps changes by $o(1)$. The exact log losses thus give $2k$ throughout. Dividing by $2k$ yields the asserted physical rates.
+
+\status{Even a prescribed growing number of grouped steps may be necessary for the optimized Fisher test. The example changes the transfer with the cutoff. It supplies no estimate for the Wilson pin information.}

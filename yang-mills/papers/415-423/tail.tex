@@ -1,0 +1,105 @@
+\pagehead{CDXVIII \quad / \quad 1}{A distant copy defeats the local test}
+Consider the uncorrected comparison (10) of VIII. A positive conditional mean can occur at almost every outer boundary even when the signed criterion (R4) holds for every bounded reading. We give a Wilson example with fundamental $\mathrm{SU}(2)$ links and strictly positive inhomogeneous couplings. Its time dependence is translation invariant. This is a test of the method outside isotropic refinement.
+
+Use mesh $1/b$, one stride of $b$ steps, and period $Nb$ in all four directions, $N\ge4$. In each spatial slice choose a simple square of side $b$ links in the $xy$ plane at height zero. Translate this loop by each height $q$ up to $Q=\lfloor Nb/3\rfloor$. Use plaquette weights $\exp(a\tr(g)/2)$ in the following places.
+\begin{itemize}
+\item Each temporal face above an edge of the height-zero loop has $a=12b^2$.
+\item On each time slice the $4bQ$ faces sweeping the loop up the stack have $a=b^6$.
+\item All other faces have $a=b^{-8}$.
+\end{itemize}
+Write $\mu$ for the law and $\nu$ for the law dropping just the last set. Since there are at most $6(Nb)^4$ such faces,
+\[
+ e^{-\xi}\le \dd\mu/\dd\nu\le e^\xi,\qquad \xi=12N^4/b^4 .
+\]
+We take $b\to\infty$ at fixed $N$, then $N\to\infty$. The comparison would give no such conclusion with the limits reversed.
+
+\sub{A condition on the two regions}
+Take the two regions in (10) so that some common height $q\in[1,Q]$ leaves both translated square loops at times $r+1,r+2$ completely outside both regions. Every pair of boxes of bounded physical diameter qualifies for large $N$, as do boxes of transverse diameter $o(N)$ in physical units. The obstruction below permits arbitrary trial readings $s$ of the allowed slice.
+
+\pagehead{CDXVIII \quad / \quad 2}{The time dependence stays short}
+Let $F_q$ be half the trace around the loop at height $q$, and $F=F_0$. Under $\nu$ integrate each stack from its free end. The integral is independent of the base links. A cylinder of $m$ faces at coupling $a$ acts on the holonomy class by $m$ independent central increments of density proportional to $\exp(a\cos\theta)$, as in VIII, p.~42. Integration of the vertical connectors averages vertex gauges, leaving precisely this convolution on the class. Thus the anchored full-slice kernel relative to its stationary law depends only on the two base classes. On the base it is
+\[
+ K(x,y)=\sum_{j\ge0}\lambda_{j,b}\chi_j(x)\chi_j(y),\quad
+ \lambda_{j,b}=\left(\frac{I_{j+1}(12b^2)}{I_1(12b^2)}\right)^{4b^2}.
+\]
+Here the orthonormal characters have dimension $j+1$ and $\chi_1=2F$. The base marginal of the stationary law is Haar on classes. The ring includes its return factor. All other anchored variables are independent across slices given the base classes.
+
+\sub{Uniform bounds from the increment law}
+Write $p(a)=I_2(a)/I_1(a)=\E_a\cos\theta$. Put $\lambda_b=\lambda_{1,b}$. The density of $u=a(1-\cos\theta)$ is a gamma density of shape $3/2$ and rate one tilted by $(1-u/(2a))_+^{1/2}$. This decreasing factor lies between $1-u/(2a)$ and one. Gamma moments therefore give
+\[
+ 3/2-15/(8a)\le a(1-p(a))\le 3/2 .
+\]
+Bernoulli's inequality and $1-t\le e^{-t}$ imply
+\[
+ 1/2\le\lambda_b\le e^{-43/96}<2/3,\qquad
+ \lambda_b\longrightarrow\lambda=e^{-1/2}.
+\]
+The Bessel ratio comparison in VIII gives $\lambda_{j,b}\le\lambda_b^j$. It also follows from nonnegative two-row Toeplitz minors of the coefficients of $(1+at/(2n))^n(1+a/(2nt))^n$. Each linear factor gives a bidiagonal matrix with these minors nonnegative. Multiply by Cauchy--Binet and pass to the limit, whose coefficients are $I_j(a)$.
+
+\pagehead{CDXVIII \quad / \quad 3}{The signed test passes for all readings}
+For $d\ge1$ the character bound gives
+\[
+ |K^d-1|\le\Delta_d,\qquad
+ \Delta_d=\frac{1+(2/3)^d}{(1-(2/3)^d)^3}-1.
+\]
+For $d\ge15$ this is less than $.01$. With both $h,N-h-1\ge15$, conditioning on $C$ multiplies the stationary pair law of $X,Y$ by two transition factors at these distances, up to normalization. Under $\nu$ their product has maximum to minimum ratio at most $((1+\Delta_{15})/(1-\Delta_{15}))^2$. This applies to full slices because only the base classes enter the factors.
+
+The stationary pair has squared maximal correlation at most $4/9$. The ratio $\E\Var(g(Y)\mid X)/\Var(g(Y))$ for any nonconstant $g$ is a quotient of two least-squares risks. A change of density of ratio $R$ between its extreme values decreases the quotient by at most a factor $R$. The additional change from $\nu$ to $\mu$, including conditioning and marginalization, costs at most $e^{2\xi}$ in this ratio. Hence the squared maximal correlation given the pin is at most
+\[
+       1-\tfrac59\left(\frac{1-\Delta_{15}}{1+\Delta_{15}}\right)^2 e^{-2\xi}.
+\]
+At fixed admissible $N,h$ this is below $.465$ for all sufficiently large $b$. Thus (R4) holds for all the bounded readings of VIII at $z=9/11$.
+
+\sub{The spatial dependence has a different scale}
+For any $1\le q\le Q$ the stack transition to the translated loop has first multiplier $\eta=p(b^6)^{4bq}$. Hence $1-\eta\le 2N/b^4$. The two half traces differ in conditional mean square by at most $2(1-\eta)$ given the base loop. Indeed use the central increments before averaging orientations, bound the squared trace difference by squared normalized Hilbert--Schmidt distance and take the character expectation. The conditional estimate holds even with the time return because the stack is free at its upper end under $\nu$.
+
+\pagehead{CDXVIII \quad / \quad 4}{Almost every outer boundary can fail}
+Take $U=T^{r+1}(F-TF)$ and $V=T^{r+1}(F_q-TF_q)$ for a height outside both regions. The preceding bound gives
+\[
+ d=\|U-V\|_{L^2(\mu)}\le4e^{\xi/2}\sqrt N/b^2 .
+\]
+Since $V$ is measurable outside the inner region, $\|U-U_B\|_2\le d$. Thus
+\[
+ L_B=|U_B|^2-z|U|^2+z|s-U|^2,\qquad
+ \E_\mu L_B\ge(1-z)\E_\mu |U|^2-d^2 .
+\]
+In the ordered limits $\E_\mu |U|^2\to(1-\lambda)/2$ by character orthogonality, $\|F\|^2_{\rm Haar}=1/4$ and the uniform return estimate. At $z=9/11$ the lower bound tends to more than $.0357$.
+
+Let $\Xi$ record the exterior of the larger region. Both $U,V$ have modulus at most two and $V$ is $\Xi$-measurable. Consequently
+\[
+ \E_\mu\left[( (1-z)|U|^2-\E_\mu[L_B\mid\Xi])_+\right]\le12d .
+\]
+Replacing $|U_B|^2$ by $|U|^2$ costs at most $4d$ in $L^1$. Replacing the conditional mean of $|U|^2$ by $|U|^2$ via $|V|^2$ costs at most $8d$.
+
+For $N\ge16$, the adjacent base pair under $\nu$ has density at most $45(1.01)$ against two independent Haar classes by the bounds for $K,K^{N-1}$ and $\tr K^N\ge1$. A Haar half trace has density at most $2/\pi$. Therefore
+\[
+ \mu\{\E_\mu[L_B\mid\Xi]\le\epsilon\}
+ \le 60e^\xi\sqrt{2\epsilon/(1-z)}+12d/\epsilon
+\]
+for $\epsilon>0$, by splitting at $(1-z)|U|^2=2\epsilon$. In the ordered upper limits followed by $\epsilon\downarrow0$ this tends to zero. No choice of trial predictor can rescue these boxes in (10).
+
+\pagehead{CDXVIII \quad / \quad 5}{Two ways to remove the distant copy}
+For the real trace, reflection in time zero is denoted by $\Theta$. Apply the signed correction of CDXV. Since $U_B-U$ tends to zero in $L^2$ and reflection preserves the law,
+\[
+ \E_\mu |U_B|^2-\tfrac12\E_\mu |U_B-\Theta U_B|^2
+     \longrightarrow \E_{\rm lim}[(\Theta U)U]
+     =\lambda^{2r+2}(1-\lambda)^2/4 .
+\]
+Indeed each limiting two-point function of $F$ at separation $j$ equals $\lambda^j/4$. Taking $s=\lambda^r(1-\lambda)F(Y)$ gives a corrected mean excess of
+\[
+                  (\lambda^2-z)\lambda^{2r}(1-\lambda)^2/4<0
+\]
+in the limit at $z=9/11$ for every fixed $r$. This is a signed mean under the actual path law. The reflected correction cancels information that the exterior can recover about the time difference.
+
+At $r=0$, $N=36$, $b=2^{18}$, take $s=(1-\lambda_b)F(Y)$. On $[-2,2]$ the base path density under $\mu$ relative to the stationary base chain lies between $1/v$ and $v$, where
+\[
+ v=\frac{1+\Delta_{32}}{(1-\xi)(1-\Delta_{32})}<1.000019 .
+\]
+This follows by keeping the return and normalizing. Here $d<4\,10^{-10}$. The uncorrected mean is at least $(1-z)/(6v)-d^2>.030$. The corrected mean is at most $(4/9-z)/36+9(v-1)+4d<-.010$. Indeed replacing $U_B$ by $U$ in the reflected pairing costs $4d$ and the resulting signed integrand has modulus at most nine. Its stationary mean uses $\lambda_b$ in the displayed formula above.
+
+\sub{An alternative order of integration}
+Under $\nu$ first integrate all the spatial copies. For this $U$, each of the three projections defining $e_{r,h}$ in VIII, p.~49 then agrees with its base version, since the additional slice variables are independent given base classes. Changing the full law back to $\mu$ costs $o(1)$ at fixed $N$ in those squared norms by the least-squares characterization with predictors clipped at two.
+
+On the reduced ring use the two windows of VIII, pp.~51--52 with $k=20+2r$, $m=r+2+k$ and $s=\lambda_b^r(1-\lambda_b)F(Y)$. In its stationary law $A=\|U\|/\|s\|\le\sqrt6\,2^r$ and $\delta=\Delta_k\le .0013(2/3)^{2r}$, so $\delta A<.0032$. The bounds there give a left side below $.447$ and a right side above $.805$ after multiplying by $z$. This certifies the sign uniformly in both outer endpoints for the reduced ring.
+
+\status{The example separates the original two-region demand from (R4) at bounded physical sizes. It leaves open the spatial estimates at homogeneous isotropic couplings.}

@@ -1,0 +1,113 @@
+\pagehead{DCXII \quad / \quad 1}{The two passes through the Wilson law}
+We give a direct proof of the separated estimate used below. The earlier long-range local expansion in XXII--XXIV can be avoided in the present window. This changes the proof inputs. The problem of controlling a physical continuum scale remains.
+
+Put $B=\sqrt\beta$. Floors on the following scales are understood:
+\[
+ \begin{array}{c|l}
+  b&\text{observation scale in lattice units}\\
+  T=b^{1.004}&\text{truncate spatial sums and condition distant pairs}\\
+  S=b^{1.025}&\text{outer radius for the smooth moment calculation}
+ \end{array}
+ \qquad B\ge b^{3.6}.
+\]
+Use even spatial periods at least $C_* S$, with $C_*$ sufficiently large for the fixed enlargements. Work on even time rings as long as necessary and then take the cylinder limit at each $b$. All estimates are uniform in these volumes. For $R$ through any required fixed multiple of $S$,
+\[
+             B\gtrsim R^{7/2},\qquad B/S^{7/2}\longrightarrow\infty.
+\]
+We use the first inequality for scale-independent local estimates, and the available strict powers in DCXIV for the rate.
+
+\sub{What needs a second pass}
+A scaled face log in a coordinate frame has order one. The absolute sum of the errors from changing a frame over distance $R$ initially costs $R^2/B$. This only gives a bound $O(R^{-2}+R^2/B)$ on a signed face average with coefficients bounded by $R^{-4}$. This weaker inequality already controls sums along the strips making up the transformed links. Reinserting that control gives $O(R^{3/2}/B)$ for the frame change and closes the estimate at $R^{-2}$.
+
+The following derivation uses the elementary face estimate of XIV and the reflection argument of XXI, with the scale and the intermediate loss specified here. We repeat them to make the logical order explicit.
+
+\pagehead{DCXII \quad / \quad 2}{One face and one coordinate tree}
+Use normalized matrix distance in the given representation. Write $O_p(A)$ for bounds $C_p A$ in each fixed finite moment norm. For a plaquette $U_f$,
+\[
+                     B\,|U_f-I|=O_p(1).
+\]
+For completeness take an axis of that face as time. In its transfer layer replace its electric weight $w_\beta=e^{-\beta V}$ by $w_\beta*(w_{\beta/4}/z_{\beta/4})$, with $z_s=\int w_s$. Both convolutions are positive operators by the character power series, and the normalized second one is a contraction. Centrality gives commutation, including with the vertex gauge projection on the layer. Tensor with the other convolutions, then sandwich by spatial half weights. The modified layer is between zero and the original transfer in operator order. Tracing against the other layers, a positive power of the same transfer, cannot increase the partition function.
+
+Since $V(H^{-1}U)\le 2V(H)+2V(U)$, the replacement weight dominates $w_{\beta/2}(U)z_{3\beta/2}/z_{\beta/4}$. The ratio is bounded below by local Gaussian comparison at the unique nondegenerate minimum of $V$. Thus $\E e^{\beta V(U_f)/2}$ is bounded, proving the claim by $2V(U_f)=|U_f-I|^2$.
+
+On any box of radius $C R$, $1\ll R\le S$, choose coordinate paths from one root, with a fixed axis order. Denote the transformed links by $A_e=P_x U_e P_y^{-1}$ on $e=(x,y)$ with path products $P$. Each is $I+O_p(R/B)$. Indeed the last step of $P_x e$ moves through at most $C'R$ later-coordinate steps to give $P_y$, including possible cancellations. Each interchange costs one conjugated plaquette. In this tree write $X_f=B\ell(P_x U_f P_x^{-1})$ for the scaled smooth face log at base $x$, exact in a neighborhood of identity. Thus $X_f=O_p(1)$.
+
+\pagehead{DCXII \quad / \quad 3}{Estimates in the unconditioned law}
+Use the lattice exterior derivative $d$, $\Delta=dd^*+d^*d$ and $G=\Delta^{-1}$ on the infinite lattice. On every cube in the box,
+\[
+                      (dX)_{\rm cube}=O_p(R/B).
+\]
+To verify this, compare the path along the three positive axes to the path in reversed order by the two possible sequences of three adjacent swaps. These use the six different faces, the two sequences giving opposite boundaries after subtraction. Each swap contributes a plaquette or its inverse conjugated by a prefix of bounded length. Expanding the two equal products through first order gives the oriented sum above. Prefixes in the tree are $I+O_p(R/B)$ and each face differs from $I$ by $O_p(1/B)$. Quadratic errors after scaling cost $O_p(1/B)$. Higher face moments handle the chart complement.
+
+For a real link array $a$ and fixed unit color $v$, let $D_a$ vary each link by left insertion $a_e\ad_{P_x^{-1}}v/B$. It has zero product Haar divergence. When $P_x$ uses the edge being varied it ends in its inverse, and the insertion is right invariant instead. With $M=\beta\sum_f V(U_f)$, we have
+\[
+ D_aM=\langle da,X^v\rangle+O_p\big((R/B)\|a\|_1\big),\qquad
+ D_a X_j=(da)_j v+O_p\big((R/B)\|a\|_\infty\big).
+\]
+For the first formula differentiate the gauge-invariant face action with the tree frame held fixed at the evaluation point. Its scaled gradient is the scaled log plus $O_p(1/B)$ by the Hessian convention. Transporting the four signed insertions through the face costs $O_p(R/B)$ per unit coefficient. For the second formula differentiate the log in the same way and include the path derivative. This last term brackets $X_j$ with the generator of a path of length $O(R)$, bounded by $C R\|a\|_\infty/B$. The smooth cutoff has bounded derivatives.
+
+
+\pagehead{DCXII \quad / \quad 4}{Green cutoffs and smooth readings}
+For a lattice two-form $f$ set $g=\chi Gf$, $a=d^*g$, $e=f-\Delta g$ with a smooth cutoff in the working box. By page 3 and summation by parts,
+\[
+ \langle f,X^v\rangle=D_a M+\langle e,X^v\rangle
+       +O_p\big((R/B)(\|a\|_1+\|dg\|_1)\big).                    \tag{E2}
+\]
+Here and below the cutoff includes all the incident links with room to spare.
+
+The Green differences of order $j$ are bounded by $C_j(1+|x|)^{-2-j}$. Also $P=dd^*G$ agrees off the diagonal with the continuum two-form kernel $\mathcal P$ of XXV, DXCVIII.7 up to $O(|x|^{-5})$. Indeed the scalar multiplier is $1/(4\sum_i\sin^2(k_i/2))$. Localize to dyadic annuli of radius $\lambda$ near zero. After $j$ differences each piece is bounded in position by $C_M\lambda^{2+j}(1+\lambda |x|)^{-M}$ by rescaling and integration by parts. For $P$, subtract the principal symbol $(k\wedge)\iota_k/|k|^2$ with a smooth low-frequency cutoff. The error on rescaled annuli is $O(\lambda)$ with all fixed derivatives, giving exponent five after integration. Away from zero the smooth lattice part decays rapidly, as does the discarded continuum high-frequency part off the origin by summing annuli with $M>5$. Differentiating $1/(4\pi^2|x|^2)$ gives the kernel stated above.
+
+\sub{A smooth estimate to be used twice}
+Let $H_p(R)$ be the supremum of $\|\langle f,X^v\rangle\|_p$ for deterministic arrays of sup norm at most $R^{-4}$ in a box of radius $R$, over all roots in that box, axis orders and unit colors. We claim
+\[
+                          H_p(R)\lesssim_p R^{-2}+R^2/B.                 \tag{E3}
+\]
+This is the preliminary estimate. The last term is retained in this pass.
+
+\pagehead{DCXII \quad / \quad 5}{Absorb the distant part by reflection}
+Split by face orientation and into $O(A^4)$ pieces of side $\lfloor R/A\rfloor$ with $A$ large and fixed. Move each piece to a tree rooted at its lower corner, taking a spatial axis in its face plane last. A common rotation takes the new frame back to the old root. In the old tree each path of length $O(R)$ differs from identity by $O_p(R^2/B)$, so summing frame errors costs $O_p(R^2/B)$. For the rotated piece bound the vector norm by summing its components.
+
+For one component $Z$, reflect through the new root normal to that last axis. Given both separating planes of tangential links, $Z,\Theta Z$ are conditionally independent copies by the Wilson weight. If $q$ is their conditional mean, Jensen gives $\|q\|_p\le\frac12\|Z+\Theta Z\|_p$ and $\|Z+q\|_p\le\|Z+\Theta Z\|_p$. Thus $\|Z\|_p\le\frac32\|Z+\Theta Z\|_p$. The latter sum uses odd extended coefficients $f^*$ of zero total mass. Indeed the face orientation reverses and the base changes by one last-axis step. That step is a tree edge.
+
+Take $\chi$ in (E2) equal to one through $R/3$ about this root, zero past $2R/3$. On the transition shell the zero mass, one-norm $O(A^{-4})$ and diameter $O(R/A)$ give $|\nabla^j Gf^*|\lesssim A^{-5}R^{-2-j}$ for $j=0,1$ by telescoping. Thus $\|e\|_\infty\lesssim A^{-5}R^{-4}$ in the same box. Also $a,dg$ cost $O(R^{-3})$ in sup norm by the Green bounds. For $Y=Z+\Theta Z$ we have $\|D_aY\|_p\lesssim R^{-4}$ by page 3 and $\langle f^*,da\rangle=\langle f^*,Pf^*\rangle\le\|f^*\|_2^2$ since $P$ is an orthogonal projection. Integrating $Y^{p-1}D_a M$ for even $p$ gives
+\[
+ \|Y\|_p\le \|Y-D_a M\|_p+\sqrt{(p-1)\|D_aY\|_{p/2}} .
+\]
+Summing yields $H_p(R)\le C_A(R^{-2}+R^2/B)+(C/A)H_p(R)$. Absorb and increase moment orders to obtain (E3).
+
+
+\pagehead{DCXII \quad / \quad 6}{Improve a transformed link}
+The loss in (E3) is small enough for thin sets. In a box of radius $C R$, take $f$ on at most $C R$ signed faces, bounded coefficients and bounded multiplicities. Use a cutoff equal to one in a fixed enlargement of the box, supported at distance $O(R)$, with the transition at least $R$ from the labels. For $Y=\langle f,X^v\rangle$ we have
+\[
+ \|a\|_1+\|dg\|_1\lesssim R^2,\qquad \|a\|_\infty\lesssim R,
+                    \qquad\|e\|_\infty\lesssim R^{-3}.
+\]
+These follow by summing the single-face Green bounds. The defect contributes at most $C R(R^{-2}+R^2/B)$ by (E3) on a fixed enlargement. The contraction in $D_aY$ is bounded by $\|f\|_2^2\lesssim R$. The derivative error and the remainder of (E2) each cost $O_p(R^3/B)$. Thus the moment inequality of page 5 gives
+\[
+                         \|Y\|_p\lesssim_p \sqrt R .                 \tag{E4}
+\]
+
+In the coordinate frame a positive link in direction $i$ is an ordered product of signed face matrices on at most three strips. To see this, move the $i$ step past the later directions of the path, restoring those coordinates in their fixed order. In the $i,j$ strip, the two $j$ edges are tree edges since all coordinates later than $j$ are still at their root values. The two $i$ edges therefore differ by multiplication by the oriented unit face or its inverse. Negative runs use the same identity in reverse. The word has $O(R)$ letters and bounded multiplicity.
+
+Its linear term is $B^{-1}$ times such a sum, component by component. Telescoping twice and using unitarity bounds the remainder by a constant times the squared sum of the letter distances, plus the single-letter Taylor errors. By page 2 this costs $O_p(R^2/B^2)$, including bad charts via the exponential tail. Hence every transformed link is
+\[
+                            I+O_p(\sqrt R/B).                      \tag{E5}
+\]
+
+\pagehead{DCXII \quad / \quad 7}{Close the estimate without a circular step}
+Revisit page 3 with (E5). A prefix in a cube identity has bounded length. The same holds in a face gradient. We may therefore replace the factor $R/B$ in the closure and action bounds by $\sqrt R/B$, giving
+\[
+ \langle f,X^v\rangle=D_a M+\langle e,X^v\rangle+
+       O_p\big((\sqrt R/B)(\|a\|_1+\|dg\|_1)\big).                 \tag{E6}
+\]
+We retain the original bound $C_p(R/B)\|a\|_\infty$ on the error of $D_a X_j$. That derivative can see a path of length $O(R)$.
+
+A path of this length in the old tree is now within $O_p(R^{3/2}/B)$ of identity. For a change to a new coordinate tree use one common connector between the roots. The comparison of the two transports at any face is a path of length $O(R)$ in the old frame. The common connector rotates the sum without changing its vector norm.
+
+Repeat the absorption on page 5. Both the frame error and the remainder in (E6) for a reflected piece cost $O_p(R^{3/2}/B)$. The derivative bound is unchanged. With the same fixed large subdivision parameter,
+\[
+ \boxed{H_p(R)\lesssim_p R^{-2}+R^{3/2}/B\lesssim_p R^{-2}.}       \tag{E7}
+\]
+All steps apply to any fixed enlargement by starting with sufficiently large period margins. If the supremum in the absorption is taken on one finite ring, the translated and reflected source boxes belong to the same supremum. It is finite by the face moments before any absorption.
+
+\status{The first pass (E3) used only a sum of absolute face distances. The strip estimate (E4) used that weaker pass. Only after obtaining (E5) did we claim (E7). No independence of plaquettes, uniform mass gap or input smooth-test estimate was used.}

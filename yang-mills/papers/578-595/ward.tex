@@ -1,0 +1,59 @@
+\pagehead{DLXXXVIII \quad / \quad 1}{Stationarity tests a global fluctuation}
+On an even four-torus of sides at least $C_*t$, $\beta\ge t^{3.80}$, write
+\[
+    J_\Sigma=\sum_c J(c),\quad
+    \chi_J=\E J_\Sigma^2/\mathcal V,\quad
+    \mathcal V=\text{number of four-cells}.
+\]
+Under XXII and the finite expansion of XXIII, DLXXII.8--12, we obtain
+\[
+       \boxed{\chi_J\lesssim t^{-4},\qquad
+                       \chi_q\lesssim\beta^{-2}t^{-4}.}             \tag{W1}
+\]
+With $t=\lfloor\beta^{1/3.80}\rfloor$ this gives the power $58/19$ for $\chi_q$. This passes to the cylinder at each eligible spatial volume.
+
+For a gauge-invariant local reading $P$ write $\mathcal L(P)=\E[P J_\Sigma]$. Project by the determinant sign under all sixteen reflections about its center to get $P^-$. Then $\mathcal L(P)=\mathcal L(P^-)$. For support radius $Ct$,
+\[
+ |\mathcal L(P)|\le C t^2\|P^-\|_2\sqrt{\chi_J}.                  \tag{W2}
+\]
+Average over translations and use Cauchy--Schwarz. By (T5) in all four axes the variance of the sum divided by $\sqrt{\mathcal V}$ is at most $C t^4\|P^-\|_2^2$. Only $O(t)$ neighbors per axis can overlap. Constants vanish.
+
+\sub{The variation}
+Use the common tree point fields of XXIII, DLXXII.8. For a component $X_i$, let $D_i$ be its matching divergence-free variation. Haar integration gives
+\[
+ \mathcal L(X_i P)=\mathcal L((X_i-D_iM)P+D_iP)+\E[P D_i J_\Sigma].
+\]
+The last term costs exponentially little by (T2). The sum of absolute edge weights of $D_i$ is $O(t/B)$ and $J$ carries the factor $O(\beta)$. There is no volume factor. Apply (W2) only after contracting all colors.
+
+\pagehead{DLXXXVIII \quad / \quad 2}{The terminal expansion with a charge insertion}
+Expand $J(0)$ in its own tree as on DLXXX.3. Apply the preceding rule recursively, always leaving $J_\Sigma$ intact inside $\mathcal L$. Every term that differentiates this global insertion is paid immediately by (T2) and fixed moments. Use the two radii $t$ for original active logs and $R=\lfloor t^{.85}\rfloor$ for new ones, stopping as in XXIII, DLXXII.10. The total absolute coefficient sum before stopping is polynomial in $t$, so all differentiated-insertion errors together cost $O(e^{-c\beta})$.
+
+Here are the details of the other terms. The deterministic rules of XXIII, DLXXII.9--12 operate on $X_i-D_iM$ and $D_iP$ alone. They give a sum of constants and local readings supported in one box of radius $Ct$. The sum of the second norms of the nonconstant readings after collecting each surviving smooth array is $O(t^{-4})$.
+\begin{itemize}
+\item The Taylor order is cut at 20 and the number of positive steps on new logs at 300. Discarded terms have total second norm $O(t^{-14})$ or smaller by that calculation. One-log terminal tensors vanish by invariance and simplicity.
+\item For initial degree $k\ge3$ the two or more surviving smooth readings cost at most $C B^{2-k}t^{.10k}R^{-4}$. This includes $k=3$. It follows by summing untouched defect labels first and using the smooth moment bound in XXIII, DLXXII.2. No extensive action covariance estimate is needed.
+\item At degree two with no positive step, two survivors cost $Ct^{-4}$. Three or more after positive steps cost $Ct^{.20}R^{-6}$. For two survivors with positive steps use the first contraction saving of XXIII, DLXXII.11--12. The two initial slots may have distinct labels. If they contract with each other before any positive step, no slots remain. Otherwise the last generated label of the first contracted pair gives the same summation gain. The bound is $Ct^{.20}R^{-5}$ or $Ct^{-.60}R^{-4}$ for the other cases.
+\end{itemize}
+
+
+\pagehead{DLXXXVIII \quad / \quad 3}{A contact term and the inverse moment}
+Now $\mathcal L(J(0))=\chi_J$ by translation. Equation (W2) and the expansion give
+\[
+       \chi_J\le C t^{-2}\sqrt{\chi_J}+C e^{-c\beta}.
+\]
+Absorb half the left side to obtain (W1). The argument requires only derivatives of the total charge on the support of the individual variations. Using the probability that the entire configuration is admissible would have spoiled the volume estimate.
+
+Let $Y_1$ be the sum of $q(c)$ on one time slab divided by $\sqrt v$, and $g_1$ its terminal prediction. By (A1),
+\[
+\begin{aligned}
+ c_\epsilon e^{-(S_*+\epsilon)\beta}
+ &\le \|Y_1\|_2^2-2\int\frac{\dd\mu_{g_1}(\lambda)}{1-\lambda}\\
+ &\le C \beta^{-2}t^{-4}.                                          
+\end{aligned}\tag{W3}
+\]
+This is a two-sided estimate on a difference of quantities measured by the Wilson process. It does not determine how the inverse moment is distributed in energy.
+
+\sub{Correction to XXIII, DLXXII.15}
+In the order-zero calculation of the cell energy the second original slot can differentiate the inactive defect left by the first one. At a face $i$ this adds a term proportional to $\sum_j e_i(j)(da_i)_j$ in the notation there. Its magnitude is $O(t^{-4})$, since both factors cost $O(t^{-4})$ on the transition shell of $O(t^4)$ faces. Thus the direct contraction alone need not give the exact finite-scale constant. Its limit $3d/2$ and the precision in (V7) are unchanged. On the present page every constant pairs to zero against $J_\Sigma$.
+
+\status{The power in (W1) is conditional on the cited local analytic inputs. The patch lower bound and the identity (A1) have separate proofs. A large interval remains between the upper and lower bounds.}

@@ -1,0 +1,11 @@
+Temporal gauge shift passed on 3 quaternionic SU(2) lattices.
+48 U(1) quadratures passed for drift, mixed derivatives and the jump estimate.
+Odd and even rings passed the weighted energy identity, finite propagation bound,
+integrated dissipation, parity polynomial locality and simultaneous erasure.
+54 one-dimensional Gaussian resolvent controls passed.
+Fejer multipliers and positive-kernel deletion controls passed.
+SU(128) fundamental exponent 9.80682497, mixed exponents 5.92104702 and 0.04279296.
+Rational checks passed for all stated strict center thresholds.
+20 shared-path column checks passed with 81 outcomes per column.
+All midpoint overlap and support checks passed for 64 grids.
+All tests are finite checks. No numerical test establishes an interacting-limit estimate.

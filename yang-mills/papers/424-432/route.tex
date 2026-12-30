@@ -1,0 +1,94 @@
+\pagehead{CDXXXII \quad / \quad 1}{Measure the loss one boundary at a time}
+Return to $G=F-TF$ and use CDXXX with a new pair of boundary slices at each fine step. At index $j\ge1$ they lie $j$ steps beyond the two ends of the original slab containing $G$. The enlarged slabs for any fixed physical range fit once the periods are large enough. Keep $H_j=\E[G\mid B_j^c]$ and $V_j=\|H_j\|_2^2$. In this section $V_j$ denotes a prediction variance. The action still has its original Wilson law.
+
+Let $A_j\subset B_{j+1}$ be any fixed set of links. A useful choice is the pair of thin bands of $s$ spatial slices starting at the two endpoints and going inward, including the temporal links connecting those slices. Take $1\le s\le j$ to leave the original reading untouched. Write
+\[
+ u_j=\|Q_{A_j}H_j\|_2^2,\qquad
+ 0\le u_j\le V_j-V_{j+1}.
+\]
+The upper estimate follows by subtracting the exterior-measurable $H_{j+1}$. As $A_j$ increases the left side increases. At $A_j=B_{j+1}$ this is equality, since $\E[H_j\mid B_{j+1}^c]=H_{j+1}$. That last choice simply asks for the original prediction loss.
+
+\sub{A lower estimate from a chosen test}
+For any square-integrable test $Z_j$ with $\E[Z_j\mid A_j^c]=0$,
+\[
+     u_j\ge \frac{|\E[\overline{Z_j}H_j]|^2}{\E|Z_j|^2}
+\]
+with zero assigned for a zero denominator. This is projection and Cauchy--Schwarz. A test may depend on the exterior. One can use the generator in CDXXXI, solve in a finite span of conditional residuals or integrate a narrow band. It is the covariance with $H_j$ that enters. Replacing $H_j$ by $G$ here would require a further measurability or orthogonality argument.
+
+\status{The next step allows uneven losses across the layers. It only needs an aggregate amount per physical distance.}
+
+\pagehead{CDXXXII \quad / \quad 2}{A sufficient rate for the physical gap}
+Partition $1,\ldots,kb-1$ into consecutive intervals $[m,n)$. For each interval choose any certified lower bound $0\le L_{mn}\le\sum_{j=m}^{n-1}u_j$, for example (H3) for the two endpoint slices. If $V_n>0$ put
+\[
+ \mathcal L_k=\sum_{[m,n)}\log\big(1+L_{mn}/V_n\big).
+\]
+Use $\mathcal L_k=+\infty$ whenever $V_{kb}=0$. Products telescope to give $V_{kb}\le4 e^{-\mathcal L_k}$ because $V_1\le4$. Each lower bound may miss part of the available loss. No block contributes more than $\log(V_m/V_n)$.
+
+\sub{Substitute both conditional predictions}
+Take $\overline{JG}$ and $T^{2k}G$ on the full ring. The two enlarged slabs of margin $kb$ fine steps can share their common spatial endpoint at time $k\ell$. Their interiors are disjoint. Replace one insertion by its prediction and then the other. The first prediction, including the shared endpoint, remains exterior to the second interior. Reflection and translation preserve norms. Hence
+\[
+                     0\le D_{2k}\le V_{kb}\le 4 e^{-\mathcal L_k}.
+\]
+Positivity here follows from physical reflection positivity. This uses the unprojected ring with sufficient room on the return side.
+
+Suppose for each required fixed-accuracy bounded reading there are arbitrarily large integer offsets $k$ along which
+\[
+ \boxed{\liminf_{k\to\infty}\frac{1}{k}\liminf_*\mathcal L_k\ \ge\ \rho>0}
+ \tag{R}
+\]
+with the outer limit along those offsets and a common $\rho$. The star means refinement at fixed physical volume, then increasing volume on the chosen extraction. The conditional excluded energy interval is
+\[
+                            (0,\rho/(2\ell)).
+\]
+For instance, $L_{mn}\ge c V_n$ on at least $\alpha k$ disjoint intervals would yield rate $\alpha\log(1+c)$, even if all other estimates are zero. The field argument and its assumptions follow on the next page.
+
+\pagehead{CDXXXII \quad / \quad 3}{Why this tests a surviving field}
+Fix a compatible subsequence and a bounded replacement $F$ at a fixed accuracy. Use VII, p.~3 and VIII, pp.~8--12. The physical Wilson trace for two reflected slabs gives in the limit
+\[
+            D_{2k}=\int_{[0,1]} x^{2k}(1-x)^2\,d\mu_F(x)
+\]
+for a finite positive measure. In short, the matrix elements of the slab insertion enter as absolute squares. Diagonalizing the transfer on the ring gives nonnegative weights at ratios of eigenvalues. Uniform bounds on every fixed higher moment allow subsequence extraction with limiting support in $[0,1]$. Taking the time difference twice multiplies the weights by $(1-x)^2$.
+
+For any compact interval inside $(e^{-\rho/2},1)$ with positive mass, its left endpoint $x_0$ would give $D_{2k}\ge c x_0^{2k}$ with $c>0$. This contradicts (R) on the specified offsets. Thus no such interval carries mass. The endpoint one remains allowed.
+
+\sub{Conditions inherited from the field construction}
+Use literal reflected conjugates of bounded replacements of a total family of ordered positive-time words. Normalize each replacement at its fixed accuracy, take the ordered lattice limits first, restore its normalization and then take accuracy to zero using the separated product estimates of VI, pp.~8--11. In particular the limiting inequality $D_j\le e^{-\rho j/2}D_0$ is homogeneous. Phase continuity and full support extend the zero mass of nonnegative continuous tests in the open interval from the mixture to its supported phases. With the stated reconstruction and totality, $x=e^{-\ell E}$ gives the exclusion. One reading alone supplies no such totality.
+
+\sub{Audit against circularity}
+Taking full interiors and exact losses can reproduce the unknown decay in different coordinates. Condition (R) is useful only with a separate estimate, such as lower bounds for the two boundary covariances and control of mixed derivatives in (H3). The estimates in CDXXIV--XXIX do not establish (R) for nonvanishing physical field replacements.
+
+\pagehead{CDXXXII \quad / \quad 4}{A calibration with known physical energy}
+Consider only a stationary two-state chain with uniform signs $\sigma$ and transition $(1+x\sigma\sigma')/2$, $x=e^{-a m}$ with $m>0$. It has physical excitation energy $m$. Use $G=\sigma_0-\sigma_b$, $r=x^b$. Condition on the endpoints at $-j,b+j$. The kernel over $n$ steps is $(1+x^n\sigma\sigma')/2$. Multiplying the two kernels on either side of an intermediate spin and dividing by the endpoint kernel gives
+\[
+ H_j=\frac{x^j(1-r)}{1-r x^{2j}}(\sigma_{-j}-\sigma_{b+j}),\qquad
+ V_j=\frac{2(1-r)^2 x^{2j}}{1-r x^{2j}} .
+\]
+With equal endpoints the prediction vanishes. With opposite endpoints their joint denominator supplies the minus sign in the displayed fraction.
+
+\sub{How much does a band recover?}
+Resample $s\le j$ consecutive spins inward at each end, with no spin of $G$ touched. Given the other spins the two bands are independent. The expected conditional variance of one outer spin is
+\[
+ q_s=\frac{(1-x^2)(1-x^{2s})}{1-x^{2s+2}} .
+\]
+Indeed for neighbors $u,v$ at distances $1,s$ the conditional mean is $(xu+x^sv)/(1+x^{s+1}uv)$. Subtract its squared mean from one and average with weights $(1+x^{s+1}uv)/4$. Thus $u_j$ is twice $q_s$ times the squared coefficient in $H_j$, and
+\[
+ \boxed{\frac{u_j}{V_j-V_{j+1}}=
+ \frac{1-x^{2s}}{1-x^{2s+2}}\,
+ \frac{1-rx^{2j+2}}{1-rx^{2j}} .}
+\]
+At fixed $\ell=ab$, the second ratio tends to one uniformly in $j$. The first tends to $s/(s+1)$ for fixed $s$. It tends to one if $s\to\infty$ with $as\to0$. An update of vanishing physical size can therefore recover nearly the entire loss in this model.
+
+\pagehead{CDXXXII \quad / \quad 5}{Recovering the rate in the control model}
+Use single-step intervals and $L_{j,j+1}=u_j$ in the preceding model. For fixed $\ell$ the relative decrements $(V_j-V_{j+1})/V_{j+1}$ are uniformly $O(a)$, since $1-r>0$ is fixed. For any fixed $k$, the total error in replacing $\log(1+y)$ by $y$ over these steps is $O(kb a^2)$.
+
+Take $s_j=\min(j,s)$, letting $s$ be fixed or $s\to\infty$ with $as\to0$. The first $s$ terms cost $O(as)$. The remaining relative losses are a fraction tending uniformly to $\omega=s/(s+1)$ for fixed $s$, or to $\omega=1$ in the growing case. The full log decrement is $\log(V_1/V_{kb})$. Consequently
+\[
+  \lim_{k\to\infty}\frac1k\lim_{a\to0}\mathcal L_k
+        =2\omega m\ell .
+\]
+This follows directly by inserting the formula for $V_j$ with $x=e^{-am}$ and $ab=\ell$. A single spin at each end certifies half the exact energy. A growing band of vanishing physical size certifies the full rate. The stationary chain is a calibration, with no identification of its parameter $m$ with a Wilson energy.
+
+\sub{What to try next on the Wilson law}
+Choose a normalized field replacement with a separated signal, enlarge inward bands without crossing its support, and bound the projection of $H_j$ onto a tractable space of centered band tests. Compute both the squared overlap and the test norm. A useful estimate must survive the continuum scaling of that ratio. An estimate about only the fraction of available loss is insufficient when the total loss could be small.
+
+\status{The missing estimate is a positive lower rate in (R) for the required fields, independent of accuracy at a fixed physical stride for each group. The square correction, the amplitude report and the two-state calibration do not imply it.}

@@ -1,0 +1,26 @@
+--- 1236/YMTriangularRange.lean
++++ 1242/YMTriangularRange.lean
+@@ -22,8 +22,10 @@
+   have hbnd : ∀ c ∈ S, c ≤ D x / V x := fun c h => (le_div_iff₀ hv).mpr (h x)
+   have hu : BddAbove S := ⟨D x / V x, fun c h => hbnd c h⟩
+   have closed : IsClosed S := by
+-    unfold S
+-    rw [Set.ofPred_forall]
++    have eq : S = ⋂ y, {c : ℝ | c * V y ≤ D y} := by
++      ext c
++      simp [S]
++    rw [eq]
+     exact isClosed_iInter fun _ => isClosed_le (continuous_id.mul continuous_const) continuous_const
+   let c := sSup S
+   have hc : ∀ y, c * V y ≤ D y := closed.csSup_mem hn hu
+--- 1236/YMSeedIncident.lean
++++ 1242/YMSeedIncident.lean
+@@ -21,7 +21,7 @@
+   refine mem_biUnion.mpr ⟨⟨(i,j),h⟩,?_⟩
+   simp only [edges,square,mem_insert,mem_singleton] at he
+   rcases he with rfl|rfl|rfl|rfl <;>
+-    simp [planes,options,a,b,c,d,ne_of_lt h] <;> apply mem_filter.mpr <;> simp
++    simp [planes,options,a,b,c,d,ne_of_lt h]
+ 
+ theorem degree (e : Edge n) :
+     (univ.filter (fun p => e ∈ edges (square n hn p))).card ≤ 6 := by

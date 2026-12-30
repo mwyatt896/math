@@ -1,0 +1,47 @@
+\pagehead{DCIX \quad / \quad 1}{What must survive the next iteration?}
+A comparison for any fixed record does not give a comparison for a record whose coefficients are growing. Here is a quantitative test.
+
+Include the fine target as index zero of a finite list of lagged, displaced terminal vectors. Form their Gram matrix $G_b$ after projection and multiplication of each vector by $b^{5/2}$, and let $G$ be the matrix of (S3) with the same time and displacement factors. Put
+\[
+       \epsilon_b=\max_{ij}|(G_b-G)_{ij}|.
+\]
+For a decoder with total coefficient size $M$, include the target with coefficient $-1$ in its error vector $c$. Then
+\[
+          |c^*(G_b-G)c|\le\epsilon_b(1+M)^2 .                     \tag{V1}
+\]
+This follows by summing absolute values. At the price in (B1) a sufficient entrywise precision to transfer an error exponent $\gamma$ to the cylinder, with room to spare, is
+\[
+       \epsilon_b\le e^{-(4a+10\gamma+\delta)N}
+           \qquad(\delta>0).
+\]
+Indeed the squared target norm after rescaling has a strictly positive limit, and $M_N\le e^{(2a+4\gamma+o(1))N}$. This precision is sufficient, with no necessity claim. A direct bound on the particular quadratic form in (V1) could cost much less.
+
+\sub{A next Wilson test}
+For increasing displacement support and lag $N$, compare the signed error observable itself on the two collars in DC. Test whether the cancellations across the seam survive before applying the triangle inequality to the coefficients. Start with the two diagonal rows and one mixed row on DCVIII.4. The present proof permits diagonal choices of very large cylinders. It gives no explicit control of this experiment at a prescribed increasing $N=N(b)$.
+
+\pagehead{DCIX \quad / \quad 2}{The physical inference has a definite limit}
+Under the local inputs, (S4) at the fine grid gives positive limiting rescaled weight on every interval $0<a<x$ in $u=bE$. In particular the first positive lattice energy $E_{\min}$ obeys $bE_{\min}\to0$ on the window studied here. Indeed for any $x>0$ take $a=x/2$. For all sufficiently large cylinders the projected vector is nonzero, so $bE_{\min}\le x$.
+
+If a physical lattice spacing $\alpha$ has $\alpha b\to0$, this conclusion does not decide $E_{\min}/\alpha$. For example both $E_{\min}=\alpha$ and $E_{\min}=\alpha^2$ pass this elementary test. The local Gaussian examples in XXIV, DLXXXV give a stronger warning for quadratic measurements. Those examples lack the nonabelian gauge constraint.
+
+Likewise, sending the lag $N$ to infinity \emph{after} the band limit does not sample Wilson times outside the window. One would need estimates uniform along a physical scaling trajectory, and nonzero continuum observables there. Even a recovered mass in one charge channel could miss lighter states orthogonal to that channel.
+
+\sub{Why this matters for the puzzles manuscript}
+Draft 18, Study 00.2 asks how many distant observations must be summed. Here the answer enters through the factor $g^3$ and the two collar predictions in (G2)--(G3). Study 00.3 asks when different answers can share one record. The sign conflict of DCV.2 is an explicit pair of such requirements. DCVIII shows the price of distinguishing nearly coincident records after allowing new questions in time.
+
+\status{This is a statement about recoverability of one projected observable. Existence of a nontrivial continuum theory on four-dimensional Euclidean space and a strictly positive physical gap for every compact simple group remain unestablished.}
+
+\pagehead{DCIX \quad / \quad 3}{Sources and verification}
+\sub{Comparisons}
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories} (1977), gives the physical transfer framework. See XXIV for the geometric cell construction and its references.
+
+W. Bietenholz and U.-J. Wiese, \href{https://arxiv.org/abs/hep-lat/9510026}{Perfect lattice actions for quarks and gluons}, treat continuum blocking, including free gluons and composite fields. S. Christian and W. Detmold, \href{https://arxiv.org/abs/2501.05404}{Aspects of propagator sparsening in lattice QCD}, discuss the momentum folding induced by spatial subsampling. Our comparison retains the original transfer throughout.
+
+A. Aldroubi, J. Davis and I. Krishtal, \href{https://arxiv.org/abs/1312.3203}{Exact reconstruction of spatially undersampled signals in evolutionary systems}, use time measurements and Vandermonde matrices to resolve spatial undersampling. That mechanism is established. The questions here concern the two-particle energy sums, the one target column, the freedom to move observation times, and the coefficient norm. These comparisons do not establish priority.
+
+A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory}, p. 6, states the original objective.
+
+\sub{Scope of review}
+Internal reviewers separately checked the alias phases, the two-box calculation, the interpolation rank argument, the late-window exponent and the matching coefficient estimates. The six scripts in the archive test specific identities and examples. They include exact finite coefficients and numerical integration checks. They do not test nonperturbative scaling of actual Wilson fields. This is a private draft for further review, without formal proof verification.
+
+\status{For reproducibility the source package includes the local working arguments from volumes XV--XXIV. See the archive guide for the test commands and limitations.}

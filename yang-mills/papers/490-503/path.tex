@@ -1,0 +1,150 @@
+\pagehead{CDXCVII \quad / \quad 1}{A deterministic window for every slow reading}
+We can remove the auxiliary marks of XV from a persistence test by extending the observed grid in time. Keep its adaptive frozen values. Here the extension is logarithmic in the number of spatial sites. The estimate is relative even for events of arbitrarily small probability.
+
+Fix the Wilson group and representation as in XV. Use the four-dimensional mesh and chart radii there, with $v$ spatial sites, spatial periods at least $20h$, $h$ large and
+\[
+ \beta\ge C_1h^{14}\log h,\qquad
+ \epsilon_*=K_0h^2\sqrt{\log h/\beta}\le c_0h^{-5},\qquad \xi=h^{5/2}.
+\]
+Choose integers $d\ge4h$, $b=d+m$ and $m\ge 4h$. Repeat the mesh every $b$ rows with cuts at $jb,jb+d$. Take symmetric buffers of width $R\ge4h$ outside $[0,d]$, ending at mesh cuts, with $2R+4h\le m$. Such partitions with interval lengths in $[h,2h]$ exist by merging final remainders.
+
+Let $f$ be any real square-integrable reading of the links of $[0,d]$ including both spatial caps, with optional independent private seeds. Let $f'$ be its translate by $b$ with fresh seeds and $\mathcal E(f)=\tfrac12\E(f-f')^2$. Denote by $W_R$ the deterministic Wilson record specified next, without seeds. On the stationary cylinder we obtain
+\[
+ \boxed{\E\operatorname{Var}(f\mid W_R)\le
+  \frac{\mathcal E(f)}{(1-r)(1-(e^\delta-1)^2)}} ,\tag{H1}
+\]
+provided $\delta<\log 2$, where one may take
+\[
+ q=C h^{10}e^{-cm/\xi},\qquad r=\frac{q}{\sqrt{1+q^2}},\qquad
+ \delta=C v h^9\log h\,e^{-cR/\xi}.
+\]
+Taking $R=\lceil C_2\xi\log(vh)\rceil$ with $C_2$ sufficiently large makes the prefactor $1+o(1)$ if the buffers fit. No estimate of the mixing rate of the full Wilson transfer enters.
+
+\pagehead{CDXCVII \quad / \quad 2}{One forest around the entire ring}
+First work on the ring of $Nb$ time steps, $N\ge4$. Use the mesh above with axis order $4,1,2,3$ throughout, including the gaps. Write $P_x$ for the path from the lower corner of the half-open box to $x$ in that order. Retain the original forest labels as integration variables. Use $A_e=P_xU_eP_y^{-1}$ on all other links $e=(x,y)$. Set $A_e=1$ on the forest. The prefixes are themselves prescribed paths, including across the final temporal cut on taking periodic coordinates. In particular no edge from one box to the next is a forest edge.
+
+The new reference law is product Haar on the original forest labels and the nonforest $A_e$. All plaquette traces depend only on $A$. On any mesh cut, $P_x$ stays in that spatial slice. Thus the complete original reading on $[0,d]$ is measurable from the transformed links and forest labels of this slab. Reconstruction of a temporal link ending at the far cap needs only that cap's spatial forest. No private label is shared between the two measured slabs.
+
+\sub{Two nested records}
+Let $W$ consist of all straight coarse products, all bad-link and bad-face flags, and the indices and values of all frozen nonforest, nonretained links. Use exactly the two marking rules of XV, CDLXXIX, part 4, with radius $\epsilon_*$ and the four-dimensional $6h$ freeze neighborhood of CDLXXXIV. There are no directed auxiliary marks. Conditional on $W$, the remaining nonforest coordinates range in a product of Lie algebra balls. The forest labels stay independent Haar.
+
+Restrict these data to the slab $[-R,d+R]$, including both boundary spatial slices and every coarse edge within the slab, to define $W_R$. Include the freeze status of every candidate link there even if the triggering flag is outside. This record can be computed from the original links in a further $20h$ fringe on each side. Indeed the rules have radius $6h$ and the paths and reference products use adjacent boxes of widths at most $2h$. The fringe is for computing the flags. It is not stored.
+
+
+\pagehead{CDXCVII \quad / \quad 3}{The conditional Hessian on the periodic fine field}
+Condition on a permissible $W$ and use the free coordinates $u_e$ with $A_e=\exp(u_e)B_e$, where $B_e$ is the coarse step or identity. Write $H$ for the negative log density including the Haar chart. The four-dimensional filling proof of XV, CDLXXXIV, part 2 now has no boundary. For completeness, in any one filling each face is used at most once. A fixed face can enter only $Ch^3$ fillings, since one coordinate is fixed by the appended step or restricted to the few neighboring mesh cuts. A link in a varying prefix can occur in the neighborhoods of at most $Ch^4$ fillings.
+
+All faces in a free link's filling are within the protective freeze radius. Differentiating each of the $O(h^2)$ adjacent interchanges costs the face derivative plus $C\epsilon_* h$ times the largest nearby coordinate speed, since each prefix conjugates a face within $C\epsilon_*$ of identity. For a free variation $w$ we therefore have
+\[
+ \|w\|^2\le Ch^5\sum_p\|\dot A_p\|^2+C\epsilon_*^2h^{10}\|w\|^2 .
+\]
+Absorb the last term by the choice of $c_0$. The nonquadratic face error in the second variation of the action costs at most $C\beta\epsilon_*\|w\|^2$ since each varying link touches at most six faces. The Haar correction costs $C\|w\|^2$. Hence uniformly in $W$,
+\[
+                  \nabla^2 H\ge a I,\qquad a=c\beta h^{-5}.\tag{H2}
+\]
+The proof continues to hold on tripled balls and with any subset pinned.
+
+The \href{https://doi.org/10.1016/0022-1236(76)90004-5}{Brascamp--Lieb variance inequality} gives Poincar\'e constant at most $1/a$ for the free law, its marginals and the marginals after pinning. Indeed approximate the product balls by the global convex penalties in XV, CDLXXIX, part 8 on the tripled chart, then take the limit for smooth tests on the closed balls. Marginals follow by testing functions independent of the other coordinates.
+
+\pagehead{CDXCVII \quad / \quad 4}{From field curvature to an unrestricted correlation}
+Write $X,Y$ for the free link blocks in the two measured slabs, at fixed $W$. Their minimum periodic separation is at least $m$. The log of their marginal density $p(x,y)$ satisfies
+\[
+        \|\partial_x\partial_y\log p\|_{\rm op}
+                          \le L=C\beta h^5 e^{-cm/\xi}. \tag{H3}
+\]
+To check this use the proof of (A3) in XV, parts 8--11 of CDLXXIX, with the complementary coordinates as interior. The proof uses just (H2), the nearest-face support and block row bounds $C\beta$ for the off-diagonal Hessian, and the product domains. The exponential weight is distance to $X$ on the periodic lattice. Its logarithm changes by at most $c/\xi$ on a face. Thus the cost of taking the symmetric part is $C\beta/\xi^2$, absorbed by (H2) with a small exponent. Apply the mixed difference bound and differentiate along unit directions. Marginalization is smooth on the closed balls by finite integration.
+
+For bounded measurable $g(Y)$ write $G(x)=\E[g(Y)\mid X=x,W]$. Differentiation in a unit direction $u$ gives the conditional covariance of $g$ with $\partial_u\log p$. The conditional variance of that score is at most $L^2/a$ by (H3) and the pinned Poincar\'e bound. Taking the supremum over $u$ before integration,
+\[
+ \|\nabla G(x)\|^2\le (L^2/a)\operatorname{Var}(g\mid x,W),\qquad
+ \operatorname{Var}(G\mid W)\le(L/a)^2\E[\operatorname{Var}(g\mid X,W)\mid W].
+\]
+Variance decomposition shows that the maximal correlation at fixed $W$ is at most $r$ in part 1, since $L/a\le q$. Truncation extends the result to all square-integrable readings. Independent original forest labels and private seeds cannot increase the correlation, by integrating them first. Empty free blocks give zero correlation.
+
+
+\pagehead{CDXCVII \quad / \quad 5}{The all-time bound and its localization}
+Conditional on $W$ the covariance of $f,f'$ is at most $r$ times the arithmetic mean of their conditional variances. Their conditional means need not agree. Squaring the difference and then averaging, the two variance contributions agree by translation by $b$. Thus on every such ring
+\[
+                 (1-r)\E\operatorname{Var}(f\mid W)\le\mathcal E(f).\tag{H4}
+\]
+The estimate applies even if the two readings depend on all the cap coordinates simultaneously.
+
+\sub{Compare exterior laws with the local record fixed}
+Fix $W_R$. Condition further on $W$ and on the two free outer spatial cap lists $x,y$ at the ends of $[-R,d+R]$. The law of the complete central slab in transformed coordinates $u$, including forest labels and independent seeds, now has density of the form
+\[
+             \text{constant}\ \cdot Z_-(x,u_-)\, Z_+(u_+,y)
+\]
+against a common positive finite reference depending only on $W_R$. Here $u_-,u_+$ are its two free spatial caps. The reference contains the central action and chart factors and the independent labels. The two $Z$'s integrate the free buffer interiors, excluding the spatial actions at their endpoints. The outer arc integrates to a scalar. This formula uses the common mesh cuts. All frozen interior data and reference steps are specified in $W_R$. At fixed $W$ the remaining support is a product, so no extra constraints from flags beyond the buffer are imposed on $u$.
+
+For two choices of the additional conditioning data, the oscillation in $u$ of the log density ratio is at most
+\[
+                   C\beta h^5 v\epsilon_*^2 e^{-cR/\xi}=\!O(\delta).
+\]
+Indeed use the two opposite-cap mixed differences of XV, (A3) with the four-dimensional mesh. Each list changes by at most $C\sqrt v\,\epsilon_*$. The constants in $\delta$ are chosen to absorb this bound. Normalization then places the density ratio itself in $[e^{-\delta},e^\delta]$. This estimate includes the cases with no free cap links.
+
+\pagehead{CDXCVII \quad / \quad 6}{A variance estimate without an additive floor}
+Mixtures preserve both directions of the likelihood comparison of part 5. In particular at almost every $W$, the conditional central law given $W$ has density $D$ relative to that given $W_R$ with $|D-1|\le e^\delta-1$. Subtract the local conditional mean before applying Cauchy--Schwarz to obtain
+\[
+  |\E[f\mid W]-\E[f\mid W_R]|^2
+       \le(e^\delta-1)^2\operatorname{Var}(f\mid W_R).
+\]
+By nested variance decomposition,
+\[
+ (1-(e^\delta-1)^2)\E\operatorname{Var}(f\mid W_R)
+                         \le \E\operatorname{Var}(f\mid W).
+\]
+Together with (H4) this proves (H1) on the ring, with constants independent of the number of repetitions.
+
+\sub{Pass to the stationary physical law}
+Only the finite-window variables appear in (H1). At fixed parameters, enclose them and their computational fringes in a fixed slab. On this slab the periodic law has density relative to the stationary law equal to the stationary return density of the unused steps between its endpoint slices divided by $\tr K^{Nb}$. This density tends uniformly to one. Indeed the unused normalized transfer power converges in operator norm to the ground projection, and a single continuous kernel on each side gives uniform convergence of the kernels. The positive ground function has a positive minimum at fixed volume.
+
+The least squared error over all functions of $W_R$ therefore converges by the two-sided density comparison, as does the energy. This proves (H1) on the cylinder. The estimate uses no uniform bound on the rate of this last convergence. For an invariant reading the conditional mean is invariant by covariance of the deterministic record, or one can average it over the vertex gauges.
+
+\status{The full conditioned grid in (H4) is a proof device. The final estimator in (H1) uses a finite observation. Most importantly, the centering in the density comparison controls its relative loss even for questions rarer than the error of the likelihood estimate itself.}
+
+
+\pagehead{CDXCVII \quad / \quad 7}{A gap criterion on deterministic observations}
+Let $A_R$ denote the prefactor in (H1). Define
+\[
+   \gamma_R=\inf_{g=g(W_R),\,\operatorname{Var}(g)>0}
+                   \frac{\mathcal E(g)}{\operatorname{Var}(g)}
+\]
+using the true joint law of the two translated windows. Suppose $m>2R+40h$ and put $s=m-2R-40h$. The entire data used by the two windows are at least $s$ steps apart. By the physical Markov property and centered contraction,
+\[
+     1-\lambda_1(K)^s\le\gamma_R,\qquad
+     1-\lambda_1(K)^b\ge
+     \frac{\gamma_R}{A_R\gamma_R+(1+\sqrt{2A_R})^2}. \tag{H5}
+\]
+For the second bound take $f$ to be a normalized centered first excited eigenfunction read on the initial slice. Then $\mathcal E(f)=1-\lambda_1(K)^b$. For $g=\E[f\mid W_R]$ apply (H1) and the triangle inequality for the energy seminorm. Since $\mathcal E(f-g)\le2\|f-g\|^2$,
+\[
+  \mathcal E(g)\le (1+\sqrt{2A_R})^2\mathcal E(f),\qquad
+  1\le A_R\mathcal E(f)+\mathcal E(g)/\gamma_R .
+\]
+This proves the claim. The same conclusion holds on invariant questions. The observed windows need not be Markov.
+
+In particular if $b a_{\rm lat}\to\ell\in(0,\infty)$, $\liminf s/b>0$ and $A_R$ stays bounded, then
+\[
+   \liminf\gamma_R>0\quad\Longleftrightarrow\quad
+                      \liminf m_{\rm lat}/a_{\rm lat}>0.
+\]
+One may equivalently use just binary tests of $W_R$ by the level-set argument of XV, (E6), which uses equal one-point marginals alone. No uniform lower bound on $\gamma_R$ is asserted.
+
+\pagehead{CDXCVII \quad / \quad 8}{The cost of removing the directed marks}
+The window has time length $T=d+2R$. For $K_0$ sufficiently large and then $C_1$ large the rough-face argument gives probability at most $h^{-M}$ for each flag causing a freeze, with any prescribed fixed $M>16$. Each flag affects at most $Ch^4$ links. Thus
+\[
+  \E N_{\rm group}\le C vT(h^{-4}+h^{4-M}),\qquad
+  H(\text{discrete masks})\le C vT h^{4-M}\log h .
+\]
+The second estimate follows by subadditivity, including the possible extra freeze indicators near the fringe. The coarse positions are deterministic. These are costs under the physical law. No word length is assigned to a group value.
+
+For $d$ of order $\xi\log h$ and $R$ of order $\xi\log(vh)$, this gives expected group count at most
+\[
+                         C v h^{-3/2}\log(vh) .
+\]
+It is sublinear in $v$ if $\log(vh)=o(h^{3/2})$. In the example $v$ of order $b^3$, $\beta$ of order $\log b$, $h=\lfloor\beta^\alpha\rfloor$ with $0<\alpha<1/14$, the buffers still occupy $o(b)$ rows, but this last bound is larger than one slice. The method trades the directed auxiliary marks for a potentially more expensive observation of the true Wilson field.
+
+\sub{Which obstruction remains?}
+The seedless record still contains adaptive exceptions as well as the straight coarse products. Conditioning on all those data supplied a global convex law for the unobserved coordinates. No such convexity of the observed marginal has been deduced. In particular the bound with just the original straight coarse products on $[0,d]$ from page 114 of XV is stronger than (H1).
+
+\status{For the gap test, the full lattice can be replaced by a finite piece of the deterministic observed process at the price stated above. The remaining dynamical estimate concerns that observed process, including events inside its atypical regions.}
+

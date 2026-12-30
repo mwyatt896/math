@@ -1,0 +1,64 @@
+\pagehead{REVIEW \quad / \quad 1}{Four places where the proof can go wrong}
+\sub{Two conditional independences}
+A common failure is to infer $X\perp Y\mid Q$ from (B2)--(B3). Conditioning on more information can destroy independence. The product in (B5) uses two copies given the same $Z$. In five finite tests the version using a single shared letter gave the wrong physical transfer each time.
+
+\sub{The variance constant}
+Bounding the two endpoint variances separately by their sum and then bounding $\|Hu\|^2$ independently would give $q^{-1}+1/2$ in (A4). The smaller coefficient printed there uses a different calculation. Predict the average $(u(L)+u(R))/2$ first. The conditional covariance vanishes at the exact separator before the budget restriction. This gives the factor $1/4$ on the sum of the variances. This correction matters to the constants in the trial-space and first-return arguments.
+
+\sub{One bad letter versus a lost kernel}
+In CDXCVIII the event operator (B11) refers to a single physical observation. The discarded part of (B5) uses two copied letters. A small marginal probability would not justify either operator estimate. The first uses repeated reflection of the physical record. The second also requires (B10) after fixing the activation pattern. Testing the wrong kernel in (R1) could invalidate the return argument.
+
+\sub{Where the long direction is paid for}
+The short open-slab result (C2) incurs an absolute error on each step. DIII instead uses a very long periodic integral to obtain relative accuracy through (V1). A proof of a positive physical mass gap cannot use the finite-volume refresh rate in (V1) as though it remained positive along the scaling sequence.
+
+\status{All principal calculations are at finite volume or on a stationary cylinder taken at fixed spatial volume. No uniform convergence of that cylinder construction was assumed.}
+
+\pagehead{REVIEW \quad / \quad 2}{Reproducible checks}
+The source archive contains ten offline suites and a driver. Run \texttt{python3 -B check.py} with NumPy and SciPy. The scripts use finite examples to check algebra, constants and failure cases. The output is recorded in \texttt{results.txt}.
+
+{\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{flags} & 912 conditional product identities, 12 variance forms, 48 spectral comparisons and 336 deterministic questions.\\
+\textbf{defect} & Joint label kernels, transfer bounds and a signal copied to many rare locations.\\
+\textbf{coarse} & Irregular grid with 52 edges, 29 chord currents, 4,096 Fourier samples and seven segment lengths.\\
+\textbf{gauss} & 310 checks of aliasing, temporal smoothing, Hermite comparisons and angular interpolation.\\
+\textbf{edge} & Extremal moments, squared minors, 48 exact rational moment comparisons and 23 stochastic examples.\\
+\textbf{path} & 60 Gaussian comparisons, 12 periodic laws on 65,536 paths each and 24 reversible examples.\\
+\textbf{digits} & Five positive finite transfers with 258 letters each, 35 truncations, 140 power comparisons and the deliberately incorrect single-copy rule.\\
+\textbf{censor} & 48 return operators, 76 relative brackets and 17 biased paths.\\
+\textbf{tilt} & 24 reflected exponential norms, 72 cyclic inequalities, 320 rare exits and 25 adaptive tests.\\
+\textbf{strong} & 84 transcript norm tests and 252 finite-ring comparisons after eliminating nonfitting letters.
+\end{tabularx}}
+
+\status{All ten suites passed in the preparation environment. Separate derivations checked the operator products and the costs of the masks. The dimension-independent estimates still require mathematical review. The work has no proof-assistant certification or independent external refereeing.}
+
+
+\pagehead{REVIEW \quad / \quad 3}{Connections with existing methods}
+\sub{Transfer and reflection}
+See \href{https://doi.org/10.1007/BF01614090}{L\"uscher (1977)} and \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Osterwalder and Seiler (1978)} for positive transfer in lattice gauge theory. For reflection and repeated estimates on Gibbs systems see \href{https://www.math.caltech.edu/SimonPapers/93.pdf}{Fr\"ohlich, Israel, Lieb and Simon (1978)}. An important order of operations in DI is to reflect the exponential in space on a closed ring, then take roots in the number of time repetitions. Arbitrary endpoint weights could spoil the spatial reflection if introduced first.
+
+\sub{What a finite alphabet measures}
+The optimization in \href{https://arxiv.org/abs/1402.0062}{Kumar, Li and El Gamal, Exact Common Information} concerns shared randomness for generating a joint law. Positive mixtures and conditional independence also occur here. Our objective in (B1) is a uniform transfer error for an individual Wilson lattice. We do not identify an optimal common information rate.
+
+For the activation mechanism compare \href{https://arxiv.org/abs/cond-mat/0602325}{Mak} and \href{https://arxiv.org/abs/0710.1177}{Sasaki and Matsubara}. CDXCVIII uses a second positive expansion at the level of individual face weights. It retains enough digits to recover a product decomposition after disintegration, with explicit tails.
+
+\sub{Which approximation is certified?}
+\href{https://arxiv.org/abs/2110.06942}{Tong, Albert, McClean, Preskill and Su} control local quantum-number truncations and real-time simulation for Hamiltonian models. Our estimates concern powers of the Euclidean transfer and their normalized levels. They supply no gate bound. For the variational principle behind the reversible comparison see \href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch3.S6.html}{Aldous and Fill, Chapter 3}. Equation (R3) follows here by direct minimization.
+
+\status{These are targeted comparisons. No claim of mathematical priority is made. The proposed estimates specific to this construction are (B1), its use in (C2), the relative comparisons (R5) and (V2), and the patch bounds (X1)--(U6).}
+
+\pagehead{REVIEW \quad / \quad 4}{The outstanding collective estimate}
+Fix a scaling family such as that on page 66. In the short-slab representation let $w$ be the positive unit vector of $M$ and $P$ the resulting reversible transition on at most $\exp(o(v))$ labels. At a fixed physical duration, $j=\lfloor b/(2n)\rfloor$. The remaining finite-volume test is to keep the flow out of every set of at most half the mass at least a fixed fraction of that mass after $j$ steps. This formulation alone is equivalent to the gap bound for that family by (C3).
+
+\sub{A narrower experiment for the next iteration}
+Consider a centered, invariant, unit slice function $f$ supported at energies up to $1/b$. Reveal spatial patches sequentially, writing $W_i$ for the observation so far and $g_i=\E[f\mid W_i]$. For an admissible separated transcript of $r$ patches and $s$ as in (U5), the orthogonal projection increments obey
+\[
+      \sum_{i=1}^r \|g_i-g_{i-1}\|^2
+             =\|g_r\|^2\le 6 r\eta e^{s/b},\qquad g_0=0 .
+\]
+The first equality uses the nested sigma fields. The second follows from (U5). This gives a test of how the total captured variance changes when more of the original coarse links are observed.
+
+A concrete next calculation is to control these increments when an entire spatial array of separated boxes is revealed, including the regime $r\eta\ge1$. A bound would need to exploit how the errors for different boxes interact. The copied-bit example on page 20 rules out an argument based solely on how unlikely each individual mark is. A result for one array would still leave adjoining boxes and the frozen data to address.
+
+\sub{Original problem}
+The \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten problem} also requires existence and identification of a nontrivial theory on $\R^4$, appropriate axiomatic properties and a positive physical gap for every compact simple gauge group. One needs a justified scaling and reconstruction argument. None of these continuum conclusions follows from the present comparisons.
+

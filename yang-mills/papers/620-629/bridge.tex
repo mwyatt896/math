@@ -1,0 +1,132 @@
+\pagehead{DCXXVIII \quad / \quad 1}{Measure the response of the middle slice}
+Take the Wilson transfer $\mathcal T$ of XXVI, DCX.1, at fixed finite spatial periods. Let $X$ be the space of spatial link configurations modulo vertex gauge transformations. Use the sum of link distances in the bi-invariant normalized trace metric upstairs. Downstairs let $D$ be the minimum distance between representatives. The gauge group acts isometrically and is compact, so $D$ is a metric on the compact orbit space. Write $m$ for the image of product Haar measure.
+
+Let $T_n(x,y)$ be the continuous strictly positive kernel of $\mathcal T^n$ on $X$ relative to $m$, including the gauge projection. For $n\ge1$ define the middle-slice law of a bridge of length $2n$ and its response to one boundary by
+\[
+ \begin{aligned}
+ B_n(x,z;\dd y)&=\frac{T_n(x,y)T_n(y,z)}{T_{2n}(x,z)}\,m(\dd y),\\
+ a_n&=\sup_{x\ne x',z}\frac{W_1(B_n(x,z),B_n(x',z))}{D(x,x')}.
+ \end{aligned}                                                    \tag{B1}
+\]
+Here $W_1$ is the supremum of differences of expectations over real functions of Lipschitz constant at most one. Symmetry gives the same bound at the other end. The smooth lifted kernels have bounded derivatives and strictly positive minima at fixed cutoff, so $a_n$ is finite. The argument uses no uniform lower bound for a kernel.
+
+\sub{The vacuum cancels exactly}
+For the ground-state normalization $K$, the transition density at time $n$ relative to $m$ is $T_n(x,y)\psi(y)/(\Lambda^n\psi(x))$. The factors telescope in (B1). Thus we can test the physical transfer using only finite slabs with fixed ends.
+
+\status{The target is $a_n<1/2$. The factor two accounts for two moving boundaries. This is a Dobrushin comparison on entire slices. The response uses the full interacting bridge, including all intermediate links.}
+
+\pagehead{DCXXVIII \quad / \quad 2}{Glue two bridges and solve for the feedback}
+Fix endpoints $x,z$ at times $0,4n$. Let $Y$ be the midpoint and $U,V$ the two quarter points. Given $Y=y$, the quarter points have independent laws $B_n(x,y)$ and $B_n(y,z)$. Given $U=u,V=v$, the midpoint has law $B_n(u,v)$. Both assertions follow by factoring the product of four kernels.
+
+For a one-Lipschitz function $f$ put
+\[
+ \begin{aligned}
+ F(u,v)&=\int f(w) B_n(u,v;\dd w),\\
+ H_{x,z}(y)&=\int F(u,v) B_n(x,y;\dd u) B_n(y,z;\dd v).
+ \end{aligned}
+\]
+Averaging first over the quarter points and then over $Y$ gives
+$B_{2n}(x,z) f=B_{2n}(x,z) H_{x,z}$. Each argument of $F$ has Lipschitz constant at most $a_n$. Varying the two factors in $H$ one at a time gives
+\[
+ \operatorname{Lip}_y H_{x,z}\le 2a_n^2,\qquad
+ \|H_{x,z}-H_{x',z}\|_\infty\le a_n^2 D(x,x').
+\]
+Write $W=W_1(B_{2n}(x,z),B_{2n}(x',z))$. Subtract the two averaging identities and take the supremum in $f$. We obtain $W\le a_n^2 D(x,x')+2a_n^2 W$, hence
+\[
+ \boxed{a_{2n}\le \frac{a_n^2}{1-2a_n^2}\quad(2a_n^2<1).}        \tag{B2}
+\]
+If $0<a_n<1/2$, set $\gamma=\operatorname{arcosh}(1/(2a_n))$. The right side of (B2) is $1/(2\cosh(2\gamma))$. Iterating the increasing bound gives
+\[
+             a_{2^j n}\le \frac{1}{2\cosh(2^j\gamma)}.           \tag{B3}
+\]
+Equivalently, the quantity $n^{-1}\operatorname{arcosh}(1/(2a_n))$ cannot decrease on doubling once it is positive. This is a lower estimate on a decay rate, as the next page shows. It is computed from bridge responses at a single scale.
+
+Zero response propagates exactly. At $a_n=1/2$ the bound gives no strict improvement.
+
+\pagehead{DCXXVIII \quad / \quad 3}{Remove the volume factor before taking limits}
+For any Lipschitz $f$, $K^k f(x)$ is the average of $B_k(x,z)f$ over the terminal law $K^{2k}(x,\dd z)$. Comparing any two pairs of endpoints gives
+\[
+       \operatorname{osc}(K^k f)\le 2 a_k\operatorname{diam}(X)
+                                           \operatorname{Lip}(f).
+\]
+Every eigenfunction for a nonzero eigenvalue is Lipschitz. Indeed the smooth kernel upstairs maps the stationary second-norm space into functions with bounded derivatives at fixed cutoff, and invariant functions descend with the quotient Lipschitz bound. Apply the display to a nonconstant real eigenfunction of eigenvalue $r>0$ and set $k=2^j n$. Divide by its oscillation and take $2^j$-th roots in (B3). Compact self-adjointness and positivity give
+\[
+ \boxed{\|K^n\|_{\mathbf 1^\perp}\le e^{-\gamma},\qquad
+                E_{\min}\ge\gamma/n.}                           \tag{B4}
+\]
+If $a_n=0$ the centered operator vanishes at time $n$. In particular every centered state $A$ with $C(j)=\langle A,K^j A\rangle$ satisfies $C(j+n)\le e^{-\gamma}C(j)$ at every integer $j\ge0$, by the spectral theorem. The root limit is taken at each fixed volume. Neither the diameter nor the eigenfunction regularity constant needs to be uniform.
+
+\sub{A necessary cost at short times}
+Rearranging (B4), with the inequality automatic for $a_n\ge1/2$, gives
+\[
+             a_n\ge [2\cosh(n E_{\min})]^{-1}.                   \tag{B5}
+\]
+For $m_*=\lfloor b q^\nu/2\rfloor$, $0<\nu<.002$, XXVI (G1) gives $m_* E_{\min}\le5\log 2+o(1)$ by comparing times $m_*,2m_*$. More generally (J5) under (J1) for the centered fine state gives $E_{\min}\le C/(TN)$ since a state can miss the lowest mode. Thus
+\[
+             (1/2-a_n)_+\le C'(n/(TN))^2 .
+\]
+Here $T,N$ are from DCXXIV and we used $1-1/\cosh w\le w^2/2$ for $w\ge0$. A fixed margin is impossible at $n=o(TN)$. A shrinking margin could still suffice if it is large enough relative to $(n\alpha)^2$ at lattice spacing $\alpha$.
+
+\pagehead{DCXXVIII \quad / \quad 4}{A local insertion for the exact response}
+The derivative of a bridge expectation can be taken before the integral over the hidden links. Use representatives of both boundary orbits. Orient a variation of one initial link $e$ by left multiplication by $\exp(tA)$, with $A$ of unit length for the normalized trace metric of XXVI. Write $\partial_e$ for the derivative at zero. Let $S$ be the conditional slab action in the Haar integral with fixed spatial ends and all temporal links integrated. Spatial plaquettes on the ends have half weight. Then
+\[
+    \partial_e B_n(x,z) f
+      =-\Cov_{x,z}\big(f(Y),\partial_e S\big),                  \tag{B6}
+\]
+where $Y$ denotes the slice at time $n$. Compactness and smooth weights justify differentiation. The reference for the internal links is independent of the endpoints. The spatial terms at the fixed end are constant under this covariance. Only the temporal plaquette $p_e$ incident to the varied link remains. In particular
+\[
+ \boxed{a_n=\beta\sup_{x,z,e,A,f}
+       |\Cov_{x,z}(f(Y),\partial_e V(U_{p_e}))|,\qquad
+                           \operatorname{Lip}(f)\le1.}           \tag{B7}
+\]
+The supremum includes all representatives and unit directions. To see equality, a unit link variation projects to speed at most one. Conversely join minimizing representatives by moving each link in turn along a shortest geodesic. Integration of the directional bound costs exactly the sum distance. This proof avoids differentiating on singular orbits.
+
+A sufficient estimate is $\beta^2\sup\Var_{x,z}(f(Y))\sup\Var_{x,z}(\partial_e V)<1/4$, with the suprema as above. It loses the separation of the insertion and the test. A sharper target retains their covariance.
+
+\sub{A quantitative target at physical thickness}
+For $n\alpha\to t_0>0$, bounding the right side of (B7) by $1/2-\epsilon$ uniformly would imply a lower physical gap bound $\operatorname{arcosh}(1/(1-2\epsilon))/t_0$ in the limit inferior of the regulated spectra. This asks for decay from one boundary plaquette to the entire middle slice under arbitrary fixed ends. The measured two-point law (G1) does not give this bound.
+
+\pagehead{DCXXVIII \quad / \quad 5}{Check the criterion in a Wilson regime}
+A direct test is possible at small $\beta$ on spatial tori of periods at least four. Here use the larger, unprojected, temporal-gauge transfer of CDLVII.1. Denote its response in the sum metric by $\widetilde a_1$. Its strictly positive Perron vector is gauge invariant by uniqueness. Projection commutes with the transfer and preserves the top eigenvalue. Thus a centered norm bound upstairs also bounds the physical norm. We do not compare the two bridge responses.
+
+For fixed ends $x,z$, the raw middle-slice density is proportional to
+\[
+ e^{-\beta S_s(y)}\prod_e
+       e^{-\beta[V(x_e^{-1}y_e)+V(y_e^{-1}z_e)]},
+\]
+with $S_s$ the spatial plaquette sum. A single-link conditional law changes in $W_1$ by at most $c$ times one neighboring link displacement per shared plaquette, where $c=\beta\operatorname{diam}(G)/2$. Indeed $|\partial V|\le1$ by normalized trace Cauchy--Schwarz and bi-invariance. A one-Lipschitz single-link test has range at most $\operatorname{diam}(G)$. The covariance bound by one quarter the product of ranges gives $c$. The same bound holds for the matching boundary link.
+
+\sub{Sum the effects}
+By Kantorovich duality $W_1$ on this compact space is the minimum expected distance. Couple middle laws for $x,z$ and $x',z$ optimally in the sum metric. Write $D_e$ for the expected distance at link $e$. Resample one corresponding pair of links optimally given the others. This preserves both marginals, so minimality bounds $D_e$ by the expected conditional transport cost. Optimal conditional costs can equally be approached by measurable couplings using finite partitions of vanishing mesh and finite transportation plans, then drawing within the cells. Each spatial link occurs in four faces with three partners each. Summing gives
+\[
+ \sum_e D_e\le 12c\sum_e D_e+cD(x,x'),\qquad
+           \widetilde a_1\le c/(1-12c)\quad(12c<1).
+\]
+Thus $14c<1$ suffices in (B4). This is a strong-coupling check. For Dobrushin comparison see CDLVII.3 and \href{https://arxiv.org/abs/1308.4117}{Rebeschini and van Handel (2014)}.
+
+\pagehead{DCXXVIII \quad / \quad 6}{A sharp bound with a costly worst case}
+Take two states at distance one and a positive reversible transition with stationary probability $p$ of state one and second eigenvalue $0<r<1$. At time $n$ put $s=r^n$. The probabilities of reaching one from zero and one are respectively
+\[
+             u=(1-s)p,\qquad v=s+(1-s)p .
+\]
+The symmetric transfer density is the transition kernel divided by the stationary weight at its destination. Direct conditioning gives the probabilities of a midpoint one for endpoint pairs $00,01,11$ as
+\[
+ \frac{u(1-v)}{(1-u)^2+u(1-v)},\qquad
+ \frac{v}{1+s},\qquad
+ \frac{v^2}{v^2+(1-v)u}.
+\]
+For $p=1/2$ the middle value is $1/2$ and the outer values differ from it by $s/(1+s^2)$. Thus $a_n=1/(2\cosh(n|\log r|))$ and both (B2) and (B4) are sharp even on a compact two-point space.
+
+\sub{A gap can survive a failed test}
+Fix $M>0$, take $r=e^{-M\alpha}$, $p\to0$ and $n\alpha\to t_0>0$. The physical gap equals $M$ throughout. The difference between the last two probabilities tends to
+\[
+                      \frac1{1+e^{-Mt_0}}>\frac12 .
+\]
+In fact the last difference is $sv/[(1+s)(p+(1-p)s^2)]$. It is below $1/2$ exactly when $(1-p)s^2<p$, by cancelling $1-s$. Interchanging the labels tests the other difference. For $0<p\le1/2$ the exact threshold is
+\[
+            a_n<1/2\quad\Longleftrightarrow\quad
+            n\alpha>\frac1{2M}\log\frac{1-p}{p}.
+\]
+Every fixed positive physical thickness eventually fails the test. One may tensor with an independent balanced copy at the same $r$ to retain a nonvanishing centered observation of energy $M$. The product has the same gap and the first coordinate still gives this lower bound in the sum metric.
+
+\status{This is a reversible-chain counterexample to necessity, not a Wilson example. Rare boundary conditions can obstruct a uniform supremum. Uniform subcriticality in (B7) at physical thickness, nontrivial continuum existence and the continuum gap remain open here.}

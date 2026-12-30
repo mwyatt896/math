@@ -1,0 +1,172 @@
+\pagehead{CDXL \quad / \quad 1}{Let neighboring slices follow the test}
+Return to the original Wilson law. Let $X_0=S_j$ carry $H=H_j$. Write $X_q=S_{j-q}$ for the inward spatial pairs, $q=0,\ldots,s-1$, with pins $X_{-1},X_s$. Use $s\le j$. Take a real smooth test $h=h(X_0)$ and real $H$. Test complex readings by components.
+
+In the Lie coordinates of CDXXXV, reveal all links outside the moving spatial pairs, including all time connectors, and the earlier pairs $X_0,\ldots,X_{q-1}$. Call this record $\mathcal P_q$. Set $W_0=\nabla h$. At $q\ge1$ take any bounded $\mathcal P_q$-measurable velocity $W_q$ on $X_q$. Each can use $W_0$ without seeing its own spatial slice.
+
+\sub{Change the cost while preserving the pairing}
+With the Laplacian nonpositive in Haar measure, take
+\[
+ Z_0=-\Delta h+\beta\langle\nabla_0 S,W_0\rangle,\quad
+ Z_q=\beta\langle\nabla_q S,W_q\rangle\ (q\ge1),\quad
+ Z=\sum_{q=0}^{s-1}Z_q .
+\]
+Each term integrates to zero in its own slice with the other links fixed. Thus $\E[Z\mid A^c]=0$. Integration by parts gives
+\[
+ C:=\E[HZ]=\E\langle\nabla H,\nabla h\rangle,\qquad
+ u_{j,s}\ge C^2/N,\qquad N=\E Z^2.
+\]
+All later terms have zero pairing with $H$. The numerator stays fixed as they are optimized. Smoothness of the finite prediction follows by integration against the positive smooth conditional kernel. Square-integrable velocities on the later pairs follow by truncation at fixed cutoff.
+
+\status{This changes the test under a fixed measure. Both the transfer operator and the Boltzmann weight remain unchanged.}
+
+\pagehead{CDXL \quad / \quad 2}{A tridiagonal cost in physical time}
+Let $S''$ be the Riemannian Hessian in all moving spatial links with the other variables fixed. Use the product of bi-invariant metrics. Define
+\[
+ A_h=\E|W_0|^2,\qquad
+ B_h=\E\big[\|\nabla^2 h\|_{\rm HS}^2+\operatorname{Ric}(W_0,W_0)\big].
+\]
+Then
+\[
+ \boxed{N=B_h+\beta\E S''[W,W].}\tag{M1}
+\]
+\sub{Proof without differentiating a future choice}
+With all but $X_0$ fixed, the symmetric generator is $L=\Delta-\beta\nabla_0 S\cdot\nabla$. Integrate the Bochner identity
+\[
+ \tfrac12 L|\nabla h|^2-\langle\nabla h,\nabla Lh\rangle
+ =\|\nabla^2h\|_{\rm HS}^2+(\operatorname{Ric}+\beta S''_{00})[W_0,W_0].
+\]
+The left integral is the conditional second moment of $Z_0=-Lh$. For $q\ge1$ integrate $Z_q Z_r$ in $X_q$ for $r\le q$. At $r=q$ the direction is constant in $X_q$ and follows a geodesic. At $r<q$ every earlier velocity and $-\Delta h$ are constant in the variable of differentiation with all other links fixed. In both cases the contribution is $\beta\E S''_{qr}[W_q,W_r]$. Sum the terms with both off-diagonal orders to get (M1).
+
+No plaquette meets slices more than one step apart. In orthonormal Lie frames write, for $q\ge1$,
+\[
+ D_q=\beta\E[S''_{qq}\mid\mathcal P_q],\qquad
+ C_q=-\beta\E[S''_{q,q-1}\mid\mathcal P_q].
+\]
+With $N_0=\E Z_0^2$ we obtain
+\[
+ N=N_0+\sum_{q=1}^{s-1}\E\big[W_q^*D_q W_q-2W_q^* C_q W_{q-1}\big].
+\]
+The conditional expectation in each matrix is essential. The pointwise Hessian need not be positive.
+
+\pagehead{CDXL \quad / \quad 3}{Eliminate the cost from the inside out}
+For $s\ge2$ add $\eta\sum_{q\ge1}\E|W_q|^2$ to $N$, with $\eta>0$. Starting at the last moving pair form
+\[
+ \begin{split}
+ R_{s-1}&=D_{s-1}+\eta I,\\
+ R_q&=D_q+\eta I-
+   \E[C_{q+1}^*R_{q+1}^{-1}C_{q+1}\mid\mathcal P_q]
+       \quad(1\le q<s-1).
+ \end{split}
+\]
+For fixed $h$ the minimum penalized cost and the velocities achieving it are
+\[
+ \boxed{N_\eta=N_0-\E\big[(C_1 W_0)^*R_1^{-1}(C_1 W_0)\big],
+ \qquad W_q=R_q^{-1}C_q W_{q-1}.}\tag{M2}
+\]
+\sub{Why each inverse is safe at fixed penalty}
+At the last pair $D_{s-1}\ge0$ by the squared score identity tested against any velocity supported on any event in $\mathcal P_{s-1}$. Complete its square. The subtracted quadratic form in $W_{s-2}$ must be averaged given the record available for that velocity. This yields the indicated conditional matrix when $s-2\ge1$.
+
+Inductively set all velocities before $q$ to zero, using $h=0$ for this tail test. For any $\mathcal P_q$-measurable $W_q$, optimize the later squares using the already available inverses. The remaining expectation $\E W_q^*R_q W_q$ is a squared norm plus penalties and is at least $\eta\E|W_q|^2$. Localizing on arbitrary record events and testing a countable dense set of directions gives $R_q\ge\eta I$ almost surely. Bounded coefficients at fixed cutoff keep these finite recursions admissible. Restoring $W_0$ gives (M2).
+
+As $\eta\downarrow0$ the minima decrease to the unpenalized infimum. Compare with each fixed admissible sequence and then take its infimum. The bound $u_{j,s}\ge C^2/N_\eta$ holds already at positive $\eta$.
+
+\status{The recursion is exact within this class of motions. Computing its conditional matrices is an additional integration problem. The next choice bypasses that computation.}
+
+\pagehead{CDXL \quad / \quad 4}{Transport down a temporal strip}
+For each moving spatial link with source $x$, transport its initial generator to the next inward source by $\operatorname{Ad}_{U^{-1}}$ along the oriented time link $U$ from $x$. Use the reversed connector on the opposite band. Write $\Pi_q$ for accumulated transport and choose
+\[
+ W_q=a_q\Pi_qW_0,\qquad a_{-1}=a_s=0,\quad a_0=1.
+\]
+The profile is deterministic and all connectors are in the record. Let $S_{{\rm sp},q}$ sum purely spatial faces on $X_q$. Keep the signed number
+\[
+ M_q=\E\,\nabla^2 S_{{\rm sp},q}[\Pi_qW_0,\Pi_qW_0].
+\]
+With $\lambda$ from CDXXXV the following denominator gives a lower bound,
+\[
+ \begin{aligned}
+ \mathcal D(a)={}&B_h+\beta\lambda A_h
+       \left(1+\sum_{q=0}^{s-1}(a_q-a_{q+1})^2\right)
+       +\beta\sum_{q=0}^{s-1}a_q^2 M_q,\\
+ &\hspace{28mm}\boxed{u_{j,s}\ge C^2/\mathcal D(a).}
+ \end{aligned}\tag{M3}
+\]
+Here $N\le\mathcal D(a)$. A zero denominator forces $C=0$ and earns zero.
+
+\sub{Proof}
+For a temporal face write its product as $x_q U_{\rm target}x_{q+1}^{-1} U_{\rm source}^{-1}$. Left multiplication of the two spatial links inserts exponentials with the transported generators. Moving the last insertion past $U_{\rm source}^{-1}$ and cycling the trace combines them into a single exponential with coefficient $a_q-a_{q+1}$. The pinned outer face has just one insertion.
+
+For generator $X$ and unitary product $U_p$ the absolute normalized second trace is bounded by $\tr(-d\rho(X)^2)/d\le\lambda|X|^2$. Sum over strips and use (M1). The pins account for the two ends of the discrete difference energy.
+
+\status{The temporal contribution of $a_q=1-q/s$ is $1+1/s$ in units of $\beta\lambda A_h$. It minimizes the temporal cost by Cauchy--Schwarz.}
+
+\pagehead{CDXL \quad / \quad 5}{How much can spatial plaquettes cost?}
+In four dimensions each spatial link meets four spatial faces. The absolute face Hessian is at most $\lambda(\sum_{i\in p}|W_i|)^2$ by trace Cauchy--Schwarz for mixed insertions and the single-insertion estimate. Thus $M_q\le16\lambda A_h$.
+
+For a common upper bound $M_q\le m\lambda A_h$, $m\ge0$, replace the profile part of (M3) by its best such upper estimate. In units of $\beta\lambda A_h$, it is
+\[
+ 1+t_s,\qquad t_1=1+m,\qquad t_r=m+\frac{t_{r-1}}{1+t_{r-1}} .
+\]
+Indeed the inward tail at amplitude $x$ costs $t_r x^2$. Paying $mx^2$ and minimizing $(x-y)^2+t_{r-1}y^2$ gives $y=x/(1+t_{r-1})$. This constructs the deterministic profile as well as the bound. At $m=0$, $t_s=1/s$. For $m>0$ it decreases to the positive root
+\[
+                 t_\infty=\frac{m+\sqrt{m^2+4m}}{2}.
+\]
+The recurrence is increasing as a function of its input and maps the interval from this root to $1+m$ into itself, with first step decreasing.
+
+\sub{A decision about the next estimate}
+At $m=16$ the factor decreases from $18$ to $9+4\sqrt5\simeq17.944$. Even infinitely many layers barely help this bound. A useful improvement here needs a smaller cost on the directions actually used.
+
+For unequal nonnegative bounds $m_q$ use the same backward recursion starting from $1+m_{s-1}$, adding $m_q$ at each earlier step. In particular a short initial stretch of cheap directions can be used by pinning the profile to zero before an expensive region. The crude upper bound always permits one slice.
+
+\status{Even with vanishing spatial cost, the test must pair with the field. No optimization of this denominator alone establishes (R).}
+
+\pagehead{CDXL \quad / \quad 6}{The spatial cost seen by a moving field}
+Assume $A_h>0$. For face $p$ in $X_q$, move the four oriented generators to the base using preceding link products. A reversed link contributes the negative generator conjugated through its inverse. In the representation the resulting path is
+$\prod_{i=1}^4\exp(tX_i)\rho(U_p)$, with skew-Hermitian $X_i$. Put
+\[
+ w_p=\sum_{e\in p}|(\Pi_qW_0)_e|^2,\quad
+ K_q=\E\sum_{p\subset X_q}d^{-1}\left\|\sum_i X_i\right\|_{\rm HS}^2 .
+\]
+$K_q$ measures squared covariant circulation. If there are $n_q$ faces, tilt the joint law of the Wilson field and a uniform face by $n_q w_p/(4A_h)$ and call its relative entropy $J_q$. This is normalized since every link occurs four times.
+
+For $0<t<1$ the subset estimate (G1), recalled in the proof notes, gives
+\[
+ \boxed{\big|M_q-K_q\big|\le16\lambda A_h
+           \sqrt{\frac{2d(\log C_t+2J_q)}{t\beta}} .}\tag{M4}
+\]
+Here $d$ is the representation dimension.
+
+\sub{Proof}
+The second matrix derivative before multiplication by $\rho(U_p)$ is
+\[
+ B_p=\Big(\sum_i X_i\Big)^2+\sum_{i<l}[X_i,X_l].
+\]
+Taking $-\Re\tr B_p/d$ yields the squared circulation. By the trace norm product bound, $\|B_p\|_1/d\le(\sum_i\|X_i\|_{\rm HS})^2/d\le4\lambda w_p$. Also $\|\rho(U_p)-I\|_{\rm op}\le\sqrt{2dV_p}$. This bounds the residual per face by $4\lambda w_p\sqrt{2dV_p}$.
+
+By (G1) the reference mean of $\exp(t\beta V_p/2)$ is at most $\sqrt{C_t}$. The relative entropy inequality gives tilted mean face cost at most $(\log C_t+2J_q)/(t\beta)$. Sum the residual and use Jensen under the tilted law.
+
+\status{At fixed representation and large $\beta$, $J_q=o(\beta)$ controls the error relative to $\lambda A_h$. The circulation itself needs a separate estimate.}
+\input{curvature}
+
+\pagehead{CDXL \quad / \quad 11}{A quantitative choice of strip width}
+Assume the invariant test of part 10 and $A_h>0$. Put
+$\delta=\mathcal C_0/(\lambda A_h)$. Assume that $L_q$ and, when $q>0$, both temporal averages of part 10 are at most $\epsilon$ for $0\le q<S\le j$. If no sharper information is available they are at most two. Parts 9--10 yield
+\[
+ \frac{M_q}{\lambda A_h}\le4\delta+(152q^2+56)d\epsilon .
+\]
+Indeed use $(x+y)^2\le2x^2+2y^2$ on the curl and add the divergence. The entropy bounds allow the three averages to be estimated separately with the original measure.
+
+For any $1\le s\le S$ insert the linear profile in (M3). The sums of $a_q^2$ and $q^2 a_q^2$ are $(s+1)(2s+1)/(6s)$ and $(s^4-1)/(30s)$, respectively. Consequently
+\[
+ \boxed{\frac{\mathcal D(a)-B_h}{\beta\lambda A_h}\le
+ 1+\frac1s+4\delta s+d\epsilon\left(56s+\frac{152}{30}s^3\right).}\tag{M7}
+\]
+Choosing $s$ of order $\min(S,\delta^{-1/2},(d\epsilon)^{-1/4})$ gives for $\delta,d\epsilon\le1$ an upper bound
+\[
+              1+O(S^{-1}+\sqrt\delta+(d\epsilon)^{1/4}).
+\]
+Round down, keep at least one slice, and read negative powers of zero as infinity. The constants are independent of volume.
+
+\sub{An order-of-limits alternative}
+If $\delta\to0$ and the weighted face costs vanish for each fixed $q$ at fixed representation, take any fixed $s$ first. The limiting upper bound is then $1+1/s$. Let $s$ increase afterwards. This conclusion needs no uniform estimate on a growing strip.
+
+\status{This is a conditional bound for the spatial and temporal part of the cost. It still leaves $B_h$, the overlap $C$ and the normalization $V_j$ to be controlled together.}

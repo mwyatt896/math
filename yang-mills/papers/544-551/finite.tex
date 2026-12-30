@@ -1,0 +1,115 @@
+\pagehead{DXLV \quad / \quad 1}{A finite record on a Wilson collar}
+Fix one radius $s=s_j$. Write $D,W$ for the centered cell and residual at the origin, $H=H_j$ for their common exterior prediction and $I_j=\E H^2$. By Wilson locality, $H$ depends only on the exterior links of plaquettes meeting the interior links. Call this graph the collar. It has $O(s^3)$ links even with wrapping. Indeed the site count at radius $u$ is $(2u+1)\prod_i\min(L_i,2u+1)$ for the closed ball. A bounded change of $u$ costs $O((1+u)^3)$.
+
+\sub{Claim}
+Write $\kappa$ for the number of collar links outside a spanning forest. For small $\delta>0$ there is a finite record $A_j$ on the collar, with at most $(C/\delta)^{d\kappa}$ values. Put $f_j=\E[D\mid A_j]=\E[W\mid A_j]$. Then
+\[
+ \boxed{\ell_j=I_j-\|f_j\|_2^2=\|H_j-f_j\|_2^2
+            \ \lesssim\ r^{-8}\beta\sqrt\kappa\,\delta^2.}       \tag{F1}
+\]
+Independent random choices are allowed and can also be fixed by existence. The estimate uses (U1) of XX and the uniform second moments of the scaled faces. No decay across collars is assumed.
+
+\sub{Remove the tree variables}
+The conditional integral for $H$ is invariant under vertex gauge transformations on the collar. Extend the vertex values to the lattice and change the interior integration variables, using invariance of Haar, plaquette actions and $D$. In each component choose one root and gauge the forest edges to identity. Thus $H$ is a function of the remaining $\kappa$ transformed links $c$. When $\kappa=0$, centering gives $H=0$.
+
+\pagehead{DXLV \quad / \quad 2}{One local observation and redraw}
+Let $X$ consist of all original links except the $\kappa$ edges used for $c$. This includes the raw forest links. The residual $W=W(X)$ is supported strictly inside by XX (U1). For fixed $X$, each change to $c_e$ is left and right multiplication by fixed elements. Product Haar and metric derivatives are preserved. Write $q(c\mid X)$ for the conditional density. It is proportional to the Wilson weight of the plaquettes meeting these edges.
+
+\sub{A reversible channel $P$ on one group copy}
+Use a smooth nonnegative partition of unity $\chi_\alpha$ with compact supports in finitely many charts. In chart coordinates $u$, assign label $(\alpha,i)$, $i\in\mathbb Z^d$, with probability
+\[
+ \phi_{\alpha i}(u)=\chi_\alpha(u)
+             \prod_{k=1}^d (1-|u_k/\delta-i_k|)_+ .
+\]
+Extend by zero. Redraw from Haar weighted by $\phi_{\alpha i}/\int\phi_{\alpha i}$. Omit zero labels. This gives a symmetric kernel for Haar, with $O(\delta^{-d})$ labels and displacements $O(\delta)$.
+
+For any smooth test $g$, Taylor expansion gives
+\[
+ |Pg-g|(u)\lesssim\delta^2
+   \sup_{B(u,C\delta)}(|\nabla g|+|\nabla^2g|).                  \tag{F2}
+\]
+Indeed, within a chosen chart the weighted mean of nodes $\delta i$ equals $u$ by linear interpolation. If $\chi_\alpha(u)\ge C_0\delta$ with $C_0$ large, the redraw mean differs from its node by $O(\delta^2/\chi_\alpha(u))$. Subtract the constant value at the node of the Lipschitz factor $\chi_\alpha$ times the Haar Jacobian, using symmetry of the tent and a denominator $\gtrsim\delta^d\chi_\alpha(u)$. For smaller $\chi_\alpha(u)$ the crude $O(\delta)$ shift suffices after weighting by the chart probability. All coordinate changes have bounded derivatives on the enlarged supports.
+
+\pagehead{DXLV \quad / \quad 3}{A one-edge density estimate}
+Write $P_e$ for the channel acting on coordinate $e$. Throughout, integration in $c$ uses product Haar and the outer average uses the true marginal of $X$. With $a=\beta\delta^2$ we claim
+\[
+ \boxed{\E_X\int \frac{(P_e q-q)^2}{P_e q+q}\,\dd c
+         \lesssim a^2.}                                           \tag{F3}
+\]
+For $a$ bounded below use $\int(P_e q+q)\,\dd c=2$. Otherwise let $B_e=\beta\sum_{p\ni e}V(U_p)$. In the link variable $c_e$,
+\[
+ |\nabla\log q|\lesssim\sqrt{\beta B_e},\qquad
+ |\nabla^2\log q|\lesssim\beta,\qquad
+ \operatorname{Lip}(\sqrt{B_e})\lesssim\sqrt\beta .
+\]
+These follow from bounded incidence and the squared chordal formula for $V$. Each plaquette word containing $e$ varies by translation and possibly inversion. The forest products are fixed here.
+
+On $B_e\le 1/a$, the variation of $\log q$ in the ball of (F2) is $O(\sqrt{aB_e}+a)=O(1)$. The derivatives of $q$ there therefore give
+\[
+      |P_e q-q|\lesssim a(1+B_e)q .
+\]
+The integral on this set is $O(a^2)$ after averaging, since $\E B_e^2\lesssim1$. On the complement bound the integrand by $q+P_e q$. A redraw that reaches $B_e>1/a$ must start at $B_e>1/(4a)$ for sufficiently small $a$, by the Lipschitz estimate. Both tail integrals are thus $O(a^2)$ by the same moment bound. This proves (F3) without assuming a uniform conditional moment at every fixed exterior.
+
+\pagehead{DXLV \quad / \quad 4}{Interpolate all readings together}
+Given $X,c$, draw $y_e$ independently from $P_{e,t}=(1-t)\mathrm{Id}+tP_e$ at $c_e$. The conditional density of $y$ given $X$ is $q_t=(\prod_e P_{e,t})q$ by symmetry. For $0<t<1$ put
+\[
+ b_e=\left.\frac{P_e q-q}{P_{e,t}q}\right|_{(y_e,c_{-e})},
+ \qquad
+ \partial_t\log q_t(y\mid X)=
+         \E\left[\sum_e b_e\,\middle|\, X,y\right].            \tag{F4}
+\]
+For the identity, integrate $b_e$ against the joint law. Integrating out $c_e$ gives density $P_{e,t}q$ in $(y_e,c_{-e})$ and cancels its denominator. Applying the other channels to the numerator produces the $e$ term of the product derivative.
+
+The same calculation gives $\E[b_e\mid X,c_{-e},y_{-e}]=0$, since the numerator integrates to zero in $y_e$. If $e,f$ share no plaquette then $b_f$ is measurable with respect to this conditioning. All factors independent of $c_f$ cancel from its ratio, and the remaining factors ignore $c_e$. Hence $\E b_e b_f=0$ in this case.
+
+Bound $P_{e,t}q$ below by $\min(t,1-t)(P_eq+q)$. By (F3) and bounded degree of plaquette adjacency,
+\[
+  \E b_e^2\lesssim\frac{a^2}{\min(t,1-t)},\qquad
+  \|\partial_t\log q_t(y\mid X)\|_2
+     \lesssim\frac{\sqrt\kappa\,a}{\sqrt{\min(t,1-t)}} .         \tag{F5}
+\]
+Only the observation channel was varied. The expectation still starts from the stationary Wilson law at the given coupling.
+
+\pagehead{DXLV \quad / \quad 5}{Charge the loss of the observation}
+Write $H_t^*=\E[W\mid y]$ and $R(t)=\E(W-H_t^*)^2$ in the preceding experiment. The optimal prediction obeys
+\[
+ R'(t)=\E\left[(W-H_t^*)^2\partial_t\log q_t(y\mid X)\right].
+\]
+Indeed $W$ is fixed given $X$. The derivative of the prediction contributes zero by orthogonality. At each fixed volume, radius and coupling the finite conditional density $q$ is bounded above and away from zero uniformly in $X$ by bounded plaquette actions. Those bounds persist under the channels. The densities are polynomial in $t$, so differentiation and continuity up to the endpoints hold before taking any limits.
+
+By (U1), $\|W-H_t^*\|_4\le2\|W\|_4\lesssim r^{-4}$. Cauchy--Schwarz and (F5) yield
+\[
+     R(1)-R(0)\lesssim r^{-8}\sqrt\kappa\,a
+                \int_0^1\frac{\dd t}{\sqrt{\min(t,1-t)}} .
+\]
+At zero the observer sees $c$ exactly and $H_0^*=H$. At one the redraws use only the vector $A_j$ of finite labels. Keeping the labels can only decrease the risk. Orthogonality now proves (F1) for the explicit randomized encoder. Revealing all independent encoding seeds can only decrease the risk again. Averaging over seeds gives a deterministic choice with at most the original risk.
+
+\sub{Allocate the precision}
+For $\kappa_j>0$ take, with a small fixed constant $c_0$,
+\[
+ \delta_j=c_0\beta^{-1/2}\kappa_j^{-1/4}8^{-j/2}(1+j)^{-1}.
+\]
+Thus $\sum_{j=0}^J8^j\ell_j\lesssim r^{-8}$ uniformly, including the last shell. This bounds the alphabet size for exact holonomy inputs. It gives no efficient algorithm to compute conditional means from the labels.
+
+\pagehead{DXLV \quad / \quad 6}{Transport between finite records}
+For $k>j$ let $T_{jk} f=\E[f(A_j)\mid A_k]$ under the actual joint law, using independent seeds at different radii. This is a finite matrix with rows indexed by the positive-probability labels of $A_k$. We do not assume that one label determines the other.
+
+The exact exteriors are nested. The outer record lies in the inner exterior enlarged by independent randomness. Hence
+\[
+ f_k-T_{jk}f_j=\E[H_j-f_j\mid A_k],\qquad
+ \|f_k-T_{jk}f_j\|_2\le\sqrt{\ell_j}.
+\]
+The relation uses conditional expectation of the original $W$. It does not multiply a sequence of binned transition matrices.
+
+\sub{A sufficient finite test}
+Suppose for fixed $m\ge1$ and $0\le\rho<1$, uniformly at all these scales,
+\[
+       \|T_{j,j+m} f_j\|_2\le\rho\,8^{-m/2}\|f_j\|_2 .           \tag{F6}
+\]
+Only the displayed direction is tested. For $k=j+m$ this gives
+\[
+ \sqrt{I_k}\le\rho\,8^{-m/2}\sqrt{I_j}+\sqrt{\ell_j}+\sqrt{\ell_k}.
+\]
+For any $\rho^2<\theta<1$, squaring by Young's inequality yields $I_k\le\theta 8^{-m}I_j+C_{\theta,\rho}(\ell_j+\ell_k)$. The errors are summable with weights $8^k$ by page 5 and fixed $m$. Thus the finite test would suffice for the spatial variance estimate. In fact one can add errors of weighted square sum $O(r^{-8})$ on the right of (F6) by the same calculation.
+
+\status{The finite approximation and error bounds use XX's local inputs. Establishing (F6), or an adequate replacement, remains open. Controlling the precision of a record does not bound how much it predicts.}

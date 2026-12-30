@@ -1,0 +1,37 @@
+\pagehead{DXVII \quad / \quad 1}{What the source calculation can miss}
+Take a real reading. Write $A=H_0$, $V_0=\E A^2$ and $|F|\le B_0$, so $|A|\le L=B_0\sqrt N$. For an independent copy $A'$ define
+\[
+ Q(t)=\frac{\E e^{tA}\E e^{-tA}-1}{t^2}
+    =\E\frac{\cosh(t(A-A'))-1}{t^2}\ge V_0.
+\]
+A bound at fixed $t>0$ would control the variance. It can require far more. At $t=c/L$ we have instead
+\[
+  V_0\le Q(t)\le\frac{\cosh(2c)-1}{2c^2} V_0
+\]
+by the nonnegative series for $\cosh$. The source on the unnormalized sum is then $c/(B_0N)$. The required error in the symmetric partition ratio is $O(1/N)$. Changing source scale gives a stable test, but supplies no estimate of that error.
+
+\sub{A time average can also ask too much}
+Write $A_j=A(X_j)$ for the stationary time series. By spectral positivity,
+\[
+ s^{-1}\Var\Big(\sum_{j=0}^{s-1}A_j\Big)
+ = V_0+2\sum_{j=1}^{s-1}(1-j/s)\Chat_j(0)
+ \ge s\Chat_s(0).
+\]
+An $o(s)$ upper bound suffices. For a test that removes the equal-time contribution, average over two disjoint time windows of length $n$, the first starting at 0 and the second at $2n$. The covariance of these two averages lies between $\Chat_{3n-1}(0)$ and $\Chat_{n+1}(0)$ by monotonicity. This avoids paying for dynamic modes that vanish before either window can see the other.
+
+The next examples explain why the fixed-strength source and the single-window test cannot be imposed as necessary conditions. They are comparison laws, separate from the Wilson conclusions.
+
+\pagehead{DXVII \quad / \quad 2}{Tests with a shared signal}
+Take a hidden variable $X=0,\pm1$ with masses $1-p,p/2,p/2$, omitting zero when $p=1$. At each time retain it with probability $\rho$ and otherwise redraw it. Conditional on the current value, refresh $N$ independent signs of mean $X/h$. The full transfer is a positive linear combination of projections onto constants and onto functions of the hidden state. Given the state the probes have squared Hellinger cost $O(h^{-2})$ relative to fair signs. For their normalized sum,
+\[
+ V_0=1+(N-1)p/h^2,\qquad
+ \Chat_s(0)=Np\rho^s/h^2\quad(s\ge1).
+\]
+Use $N=h^6$ and $s=20h^2$. At $p=1$, $\rho=e^{-1/h^4}$ the ratio tends to one. With $\rho=1/2$ the lag covariance tends to zero even though $V_0/s$ diverges. At $p=e^{-h}$, $V_0\to1$ but each fixed positive or negative source of magnitude $t$ has expectation at least $p e^{t h^2}/2$ by conditional Jensen. Every fixed moment still converges to its fair-sign Gaussian limit since the rare part costs at most $pN^{j/2}$ at order $j$.
+
+\sub{Locality and reflection alone}
+On a periodic spatial row of $N$ spins write $d(x)$ for the disagreeing bonds and $D$ for Hamming distance. Take
+\[
+ T_{xy}=\exp[-J\{(d(x)+d(y))/2+D(x,y)\}],\qquad J=4N .
+\]
+This nearest-neighbor transfer is positive by the two-state tensor product and diagonal scaling. Use fresh probes of means $x_j/h$. Spatial reflection positivity follows by conditioning on the two cuts, also in the presence of independent site emissions. The Perron eigenvalue is at least one. Summing $v_x T_{xy}v_y$ for its unit positive vector, with $\|v\|_1^2\le2^N$, bounds the probabilities of a nonconstant row and of a row change by $2^Ne^{-J/2}$ and $2^Ne^{-J}$. Hence the row mean has lag product expectation at least $1-2^N(e^{-J/2}+2se^{-J})$. The probe covariance ratio again tends to one. These examples lack the Wilson action.

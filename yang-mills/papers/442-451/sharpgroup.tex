@@ -1,0 +1,40 @@
+\pagehead{CDXLIII \quad / \quad 6}{Beyond a single angular coordinate}
+There is a second proof with a wider scope. Take any compact connected group $G$ with simple Lie algebra and faithful unitary Wilson action $\rho$ of dimension $d_\rho$. Fix a bi-invariant metric. Let $\Lambda>0$ satisfy
+\[
+  -\tr(d\rho(A)^2)/d_\rho=\Lambda\|A\|^2 .
+\]
+Simplicity gives this scalar form. Denote the character Laplacian eigenvalues by $\kappa_p$, irreducible dimensions by $d_p$, and the smallest positive eigenvalue by $\kappa_*$. Keep $d$ spatial links. With $\mathcal L$ the group Laplacian taken positive on class functions, (CY) holds with error $o_*(1)$ and
+\[
+                       \alpha=(bd/\beta)\omega_s/\Lambda .
+\]
+
+\sub{The kernel and its tail}
+A central Wilson increment has density proportional to $\exp(\beta\Re\tr\rho(g)/d_\rho)$. Its scalar Fourier multiplier $a_p$ is real by inversion symmetry. For fixed $p$,
+\[
+ a_p=1-\frac{\kappa_p}{2\beta\Lambda}+o(\beta^{-1}),\qquad
+ |a_p|^2\le(1+\kappa_p/(\beta\Lambda))^{-1}.
+\]
+For the expansion, faithfulness gives a unique maximum at identity. In exponential coordinates scaled by $\sqrt\beta$, the density converges with moments to a Gaussian of covariance $\Lambda^{-1}I$, by a local quadratic majorant for the exponent and exponential decay off the chart. Expand the normalized character to second order and use the Casimir identity. The upper bound follows from X, CDXXV, part 1 with one face factor. Equivalently, bound the score covariance by $\beta\Lambda I$ by integration by parts and project each centered column of the representation on the scores.
+
+The angle kernel of part 1 now uses $\chi_p(x)\overline{\chi_p(u)}$ and $\lambda_p=a_p^d$. For $h\ge C b$ with $C$ sufficiently large, half the power of $|a_p|^{dh}$ gives exponential decay in $h/b$ off constants. The other half is bounded by $(1+\kappa_p)^{-r}$ for fixed integer $r>\dim G/2$ by Bernoulli's inequality. The sum weighted by $d_p^2$ converges by the compact Laplacian Weyl bound. This proves the uniform long-kernel comparisons of part 1.
+
+\pagehead{CDXLIII \quad / \quad 7}{Invert only the finitely many tested modes}
+The product motion of part 2 gives Fisher information at most $\beta\Lambda/(dt)$ in a unit holonomy direction. The holonomy differential has squared operator norm $d$. Thus on the full slice the information is at most $\beta\Lambda/t$ before the long-kernel tilt. Gauge averaging reduces the form as before. On the gauge complement $\mathcal B$ costs at least $b\kappa_*/4$, and on classes
+\[
+ B[f]\ge (1-o_*(1))\alpha\langle f,\mathcal L f\rangle .
+\]
+All inner products on the right use probability Haar. No estimate near a singular conjugacy class is needed for the reverse comparison.
+
+For a finite character sum $f=\sum_p f_p\chi_p$ let $g_t=\sum_p f_p\lambda_p^{-t}\chi_p$. For fine meshes every retained multiplier is positive. Under the untilted pin law $\E[g_t\mid X]=f(X)$. Pairing $g_t$ with the directional score and using Cauchy--Schwarz gives
+\[
+ |v\cdot\nabla f|\le
+ (\operatorname{Var}(g_t\mid X)\, v^*\mathcal I_t^0 v)^{1/2}
+\]
+for real or complex directions, with untilted information $\mathcal I_t^0$. Combine the two derivative identities with weights $w_-=\omega_s,w_+=1/(s+1)$ on the two sides, counting both when $s=1$. Cauchy--Schwarz, the tilt comparison and optimization over $v$ give
+\[
+ B[f]\le(1+O(\eta))b
+ \sum_p |f_p|^2\left[w_-^2(\lambda_p^{-2}-1)+w_+^2(\lambda_p^{-2s}-1)\right].
+\]
+Here integrated conditional variance under Haar is $\|g_t\|^2-\|f\|^2$. On each fixed finite span the right side equals $\alpha\langle f,\mathcal L f\rangle+o_*(1)\|f\|^2$ uniformly for $s=o(b)$.
+
+In the resolvent proof of part 4, truncate the test $h$ to $\kappa_p\le M$. The omitted value costs at most $(1+\alpha M)^{-1}\|f\|^2$. First take the ordered limits and then $M\to\infty$. This proves the norm assertion. The late threshold is $\tau\omega\kappa_*/\Lambda$. For a normalized character $F$ at $\kappa_*$ the bridge prediction is $(1-\lambda_p^b)\lambda_p^jF+O(\eta)$ by replacing the long kernels by one. This gives positive overlap above the threshold as in part 5.

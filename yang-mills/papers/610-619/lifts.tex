@@ -1,0 +1,106 @@
+\pagehead{DCXIII \quad / \quad 1}{Exterior estimates with a short time margin}
+Use the scales of DCXII. The density $J$ denotes a fine charge density or a single displaced product of two coarse plaquette readings. In this section call the side length $h$ in both cases, so $h=1$ for the fine charge. Put $D=0$ in the fine case. Otherwise $D\le b^{.001}$ bounds the displacement in grid units. Take coordinate connectors with at most $C(1+D)h$ fine links and put $H=(1+D)h$. Then $H=O(b^{1.001})=o(T)$.
+
+Enclose the support, its reflected copies and a root in a spatial box of width $O(H)$, with the time interval of the slab. For $n=b$ or $T$ let $\mathcal O_n$ retain the links outside this box enlarged on every side by $C_0 n$. Here $C_0$ is a sufficiently large fixed constant. An even larger omission is allowed. For a geometric cell take its lower corner as root.
+
+Let $X$ be the scaled fine face logs in this tree. At each face $i$ put
+\[
+ g_i=\chi_{i,n}G\delta_i,\quad e_i=\delta_i-\Delta g_i,\qquad
+ Y_i=\langle e_i,X\rangle ,
+\]
+where $\chi_{i,n}$ is one through $3n$ and zero past $5n$ in a smooth scaled cutoff. Let $Q(X)$ be the normalized quadratic in the actual signed square averages, including all orientation signs. Write a circle for centering. We claim
+\[
+ \begin{aligned}
+ \|\E[(J-Q(Y))^\circ\mid\mathcal O_n]\|_2
+       &\lesssim n^{-4}b^{-1},\\
+ \|Q(Y)^\circ\|_2+\|\E[J^\circ\mid\mathcal O_n]\|_2
+       &\lesssim n^{-4}.                                       
+ \end{aligned}\tag{L}
+\]
+In particular the spatial diameter of the reading can be much larger than its temporal margin when $n=b$. We keep a common tree of diameter $O(T)$ throughout.
+\pagehead{DCXIII \quad / \quad 2}{Expand the two square factors first}
+Set $\lambda=H^2/B$, $\alpha=h^2/B$. The extra scale separation gives
+\[
+       \alpha\le\lambda\lesssim b^{-1.59}.
+\]
+Gauge-transform by a common coordinate tree within the lifted box. Each unit edge is a product of $O(H)$ signed fine plaquettes in that frame by telescoping successive coordinate strips. A path of length $O(H)$ therefore uses $O(H^2)$ letters, with repetitions allowed. In particular this applies to the long connector.
+
+For each oriented coarse square $P$, exchange two monotone routes across it one fine square at a time, as in XXV, DXCIX.8. The difference of successive route products is a prefix times a signed plaquette increment times the second local route and the remaining suffix. Multiplication by the reverse final route gives the exact boundary increment. Each of the $h^2$ fine squares is used once. Transport to a different corner only changes the outside paths.
+
+Use a real parameter $z\in[0,1]$, replacing every signed letter by $\exp(z\sigma X_i/B)$. Represent the boundary increment by
+\[
+    U_P(z)=\sum_{j\in P} A_j(z)
+                     \big(\exp(z\sigma_j X_j/B)-I\big) C_j(z) .
+\]
+Here $A_j,C_j$ are the corresponding path products after strip expansion. At $z=1$ this is exact if all fine logs are in chart. At zero $U_P=0$ and $U'_P(0)=B^{-1}\sum_{j\in P}\sigma_j X_j$. Intermediate $z$ need not describe a consistent lattice field.
+
+For each fixed $p<\infty$, use the one-face moment bounds, the product rule and unitarity. A path product differentiated $q$ times costs $O_p(\lambda^q)$ in $L^p$, uniformly in $z$. The middle increment costs $O_p(B^{-1})$ at order zero and $O_p(B^{-j})$ at each order $j\ge1$. Thus
+\[
+   \|\partial_z^q U_P(z)\|_p\lesssim_{p,q}
+                   \alpha\lambda^{\max(q-1,0)} .
+\]
+
+\pagehead{DCXIII \quad / \quad 3}{Absolute sums with no displacement factor}
+Extend the bounded smooth plaquette log to the ambient real matrix space with bounded derivatives, using a tubular projection near the compact group and a cutoff. Applied to $I+U_P(z)$ it satisfies the same moment bounds by the chain rule, $\alpha\le\lambda$ and vanishing at identity. Average under simultaneous conjugation if needed. Multiply two such readings with the intervening transport and divide by $\alpha^2$ as prescribed in the density.
+
+For the fine geometric charge subtract the actual averaged complementary-log product on that cell. By XXV (SQ3) their underlying smooth functions of the links agree through order two. Expand the difference in the transformed unit edges, with a bounded number of signed letters. It starts at degree three with coefficients $O_k(B^{2-k})$ after normalization and order-eight remainder $O_2(B^{-6})$. This avoids choosing an extension of a quadratic away from closed two-forms.
+
+In either case the derivative of order eight in $z$ costs $O_2(\lambda^6)$, where the subscript denotes second norm. Two factors each give $\alpha$ and at most one free derivative apiece. The remaining derivatives each give $\lambda$. At $z=0$ the two factors must both be differentiated. At order $k$ each selected square contributes $h^2$ choices for its first differentiated middle letter. Each further derivative has at most $O(H^2)$ choices, including repeated hits. The degree-$k$ coefficient sum after normalization is therefore at most
+\[
+         C_k\,\alpha^{-2}h^4 H^{2(k-2)} B^{-k}
+                       =C_k\lambda^{k-2},\qquad 2\le k\le7 .
+\]
+Color tensors can be averaged under simultaneous rotation. At degree two the transport is identity and each square gives its actual signed sum, defining $Q(X)$. Corrections on bad fine-log charts have superpolynomially small second norm by the one-face tail, a union bound over $O(H^4)$ faces and the $O(B^2)$ bound for the density and its bounded extension. Taylor's integral remainder costs $O(b^{-9.54})$.
+
+\pagehead{DCXIII \quad / \quad 4}{Integrate one face in the common frame}
+Let $F$ be a centered exterior test of second norm at most one. For a slot $X_i^v$ of color $v$ put $a_i=d^*g_i$, and use the variation $D_i$ inserting $a_i(x,y)\ad_{P_x^{-1}}v/B$ on the left of $U_{xy}$. It has zero Haar divergence, since $P_x$ either misses this link or ends with its inverse, making the insertion a fixed multiplication on the other side with all other links held fixed. For a product $W$ of remaining slots,
+\[
+ \E[F X_i^v W]=\E\big[F\{(Y_i^v+R_i^v)W+D_i W\}\big],
+ \quad R_i^v=X_i^v-Y_i^v-D_i M .
+\]
+Here $M$ is the action. The variation misses $F$ by the support check below. One can integrate with the exterior fixed. In the notation of (E2) the remainder is exactly
+\[
+ R_i^v=\langle da_i,X^v\rangle-D_iM+\langle dg_i,dX^v\rangle .
+\]
+The Green bounds give $\|a_i\|_1+\|dg_i\|_1\lesssim n$, $\|a_i\|_\infty\lesssim1$ and $\|e_i\|_\infty\lesssim n^{-4}$ on support of size $O(n^4)$.
+
+For fixed input labels the following are absolute sums of the deterministic coefficients of products of scaled logs. Order $j$ includes $B^{-j}$.
+\[
+\begin{array}{lcc}
+\toprule
+  \text{term}&\text{number of new logs}&\text{bound}\\
+\midrule
+ Y_i^v&1&C\\
+ R_i^v,\ 1\le j\le3&j+1&C_j n(T/B)^j\\
+ D_i X_l,\ 0\le j\le3&j&C_j(T/B)^j\\
+\bottomrule
+\end{array}
+\]
+The order-zero derivative is $(da_i)_l v$. The errors after these expansions obey the respective order-four bounds in every fixed moment norm. We verify the bounds next.
+
+\pagehead{DCXIII \quad / \quad 5}{Count the extra face letters}
+Every bounded-length prefix in transformed links is a product of $O(T)$ signed face letters by the coordinate strips on DCXII.6. In a Taylor expansion through any of the fixed orders here, each extra power of $B^{-1}$ from such a product inserts one scaled log with $O(T)$ choices. The corresponding finite-order remainder bound follows by differentiating the unitary products with real parameter $z$ as on page 2. Bad charts cost less than any required power by the one-face tail and a union bound. The following expansions are pointwise substitutions into exact identities.
+
+For the action use its face gradient with the frame fixed. At each incident edge the normalized gradient, before transport, is $X_l$ plus terms homogeneous of degrees $j+1$ with factors $B^{-j}$ for $j\ge1$. This follows by Taylor at $\exp(X_l/B)$ and the Hessian normalization. Conjugating the insertion along the face adds only the prefix factors above. The leading sum cancels $\langle da_i,X^v\rangle$. The incidence sum costs $C\|a_i\|_1$.
+
+For a cube equate the two products of three swaps taking the ordered path to its reverse, as in DCXII.3. Each swap factor is a conjugate of $\exp(\pm X_l/B)$ by a bounded-length prefix. Write each factor as identity plus its conjugated increment. The constants cancel. After multiplication by $B$ the linear term is the oriented $dX$, up to overall sign. Each remaining term has at least one explicit increment letter and $j$ extra letters at order $j$, including those on the prefixes. This costs $C_j(T/B)^j$ per cube, summed with $\|dg_i\|_1$.
+
+For $D_i X_l$ the direct log differential uses four signed insertions and the same prefix expansion. The path derivative adds the commutator with $X_l$ of the generator
+$B^{-1}v\sum_{e\in P_l}\pm a_i(e)$, since each tree prefix transports the insertion to $v$. This costs $O(T/B)$ in coefficients. These arguments include the first omitted order by Taylor with bounded derivatives and the fixed face moments.
+
+\pagehead{DCXIII \quad / \quad 6}{Stop after four positive orders}
+Start with the invariant tensors on pages 2--3 and mark all slots active. Integrate the next active slot by position, independently of label and color. A $Y_i$ replacement creates one inactive slot with weights $e_i$. A derivative can hit any remaining slot, including an inactive one. It removes both involved slots. All new logs from positive orders are active.
+
+Stop and discard on reaching total positive order at least four or encountering a Taylor remainder. Before stopping, at most three positive steps occur. Every other step lowers the active count, so the number of steps is bounded. Each adds at most $5n+O(1)$ to the current coordinate margins. Paths and strips stay between these enlarged coordinates and the root. Thus fixed $C_0$ suffices, the variations miss $F$, and all tree lengths are $O(T)$.
+
+Set $\delta=nT/B\lesssim b^{-1.59}$. Each positive order $j$ costs $O_j(\delta^j)$ and every zero order costs $O(1)$. Discarded terms cost $O(\delta^4)$ by summing the bounds on page 4 in reverse order and using H\"older with fixed moments. A remainder is never differentiated.
+
+At termination a surviving inactive label occurs only in its own weight and log. Sum it first to get $Y_i=O_p(n^{-2})$ by (E7). Indeed changing to a local tree costs $O_p(T^{3/2}/B)$ by DCXII.7 since $\|e_i\|_1=O(1)$, and this is $O_p(n^{-2})$. Constants vanish against $F$. First average $F$ over global conjugation, preserving its pairing with the initial invariant monomial. A single surviving vector then has invariant pairing, zero by simplicity.
+
+Two or more survivors cost $O(n^{-4})$. At degree two the only such term without positive orders is $Q(Y)$. Higher degrees have total initial cost $O(\lambda)$. Thus the first error in (L) is bounded by
+\[
+ C\big[n^{-4}(\delta+\lambda)+\delta^4+b^{-9.54}\big]
+                   \lesssim n^{-4} b^{-1}
+\]
+by exterior duality. The bounded quadratic coefficient sum and fourth moments of $Y_i$ give the remaining bounds in (L).
+

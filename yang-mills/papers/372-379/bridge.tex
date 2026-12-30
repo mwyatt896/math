@@ -1,0 +1,427 @@
+\input{style}
+\def\numtag{CCCLXXII--CCCLXXIX}
+\hypersetup{pdftitle={Three Wilson intervals and the periodic vacuum}}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ac}{\operatorname{arcosh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vac}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\begintext
+\pagehead{OVERVIEW \quad / \quad PERIODIC WILSON TIME, IV}{Three Wilson intervals and the periodic vacuum}
+How can two nearby conditional predictions control the energy of a field in a periodic Wilson limit? There are two costs. The first measures memory across three time intervals. The second measures what survives winding around the time circle. An example on p.~10 passes the first test exactly and still has gapless mixed correlations.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Step & Result & Scope\\ \midrule
+CCCLXXII & Retain time slices and localize the loss of a prediction. & Finite Wilson law\\
+CCCLXXIII & Convert a conditional angle to a transfer rate. & Sharp test\\
+CCCLXXIV & Pay for the periodic boundary with two partition functions. & Conditional\\
+CCCLXXV & Identify a component under bounded thermal trace. & Conditional\\
+CCCLXXVI & Separate a stationary gap from gapless periodic data. & Counterexample\\
+CCCLXXVII & Test the bridge by derivatives and check strong coupling. & Fixed cutoff\\
+CCCLXXVIII & Price remote loss by a change in logarithmic energy. & Finite operators\\
+CCCLXXIX & Restrict a late measurement to low time frequencies. & Conditional\\
+\bottomrule
+\end{tabularx}}
+
+\sub{Decision}
+The first test to pursue is the conditional correlation in (3) at a fixed physical stride. In parallel one can test the raw partition ratio (9). For one component a bounded normalized trace suffices under the hypotheses on pp.~8--9. The full mixed law takes more care.
+
+\status{Working proofs for review. No interacting weak-coupling bound of the required strength is established here. The continuum conclusions have explicit hypotheses. This is not a proof of the Clay conjecture.}
+
+\pagehead{SETUP \quad / \quad OBJECTS AND LIMITS}{One transfer, two ways to close time}
+Let $G$ be compact and connected, with faithful unitary representation $\rho_G$ of dimension $d$. On a periodic four-dimensional hypercubic lattice use product Haar measure and the action
+\[
+ \beta\sum_p\left(1-d^{-1}\op{Re}\tr\rho_G(U_p)\right).
+\]
+At each finite spatial cutoff let $S$ be the time transfer with its largest eigenvalue divided out, conjugated to the stationary slice probability $\pi$. Thus $S\vac=\vac$, $S=S^*$, $0\le S\le I$. The eigenvalues are $1=\lambda_0>\lambda_1\ge\cdots\ge0$, with zero modes harmless. Use the kernel $k_j$ of $S^j$ relative to $\pi$ and $Z_j=\tr S^j$ for positive integers $j$.
+
+The temporal convolution is positive by expansion of the exponential of the real character. Spatial weights act on both sides, and gauge averaging is a commuting projection. A continuous strictly positive kernel on the compact slice gives a simple positive top eigenfunction. These statements use finite spatial volume. The trace formula follows from the cyclic product, where ground-state factors cancel.
+
+\sub{Two limits}
+Take fine spacing $a$ and $b$ fine time steps per stride, with $ab\to\ell>0$. Write $P$ for the full fine time period and $N=P/b$ for its length in strides. First remove the cutoff at fixed physical volume. Then take the chosen large-volume subsequence. A strict uniform inequality below means a fixed margin eventually in these ordered limits.
+
+For the stationary test only, the time circle can be arbitrarily long at each fixed spatial lattice. A bound on $\lambda_1^b$ is then a statement about that very same finite transfer. Pages 6--10 address separately the original periodic law, whose circumference cannot be changed silently.
+
+\sub{The field interface}
+Use a gauge-invariant word within a finite time slab, including the endpoints of all temporal links used. We require a kernel insertion, reflection giving the adjoint, translation by integer strides and positive padding away from contacts where specified. The limiting field must have the stated moment convergence. These requirements have to be checked for the renormalized lattice family.
+
+\pagehead{CCCLXXII \quad / \quad 1}{Keep a sequence of spatial slices}
+Choose at least five retained spatial slices, called anchors. Integrate the temporal connectors and all the unretained spatial links. If successive spacings are $L_1,\ldots,L_m$, the joint law is exactly
+\[
+ \frac{1}{Z_P}\prod_{i=1}^m k_{L_i}(x_i,x_{i+1})\prod_{i=1}^m\pi(\dd x_i),
+ \qquad x_{m+1}=x_1 . \tag{1}
+\]
+Conditionally on those slices the intervening paths are independent. For two readings using disjoint sets of intervening paths, prediction from the anchors preserves their pairing exactly and contracts their ordinary norms. Enlarge each support to its bracketing anchors. Divergent initial norms may still be a problem.
+
+\sub{Change the auxiliary dynamics}
+Let $P_i$ predict from all anchors except $i$, $Q_i=I-P_i$, and $A=\sum_i Q_i$. Use $u_t=e^{-tA}f$ on the centered subspace. The density in (1) is positive and bounded above and below at fixed cutoff. Equivalence to the product measure implies that only constants belong to all prediction ranges. Thus $u_t\to0$. Put
+\[
+ w_i(f)^2=2\int_0^\infty\|Q_i u_t\|^2\,\dd t .
+\]
+Differentiating the squared norm and polarizing gives
+\[
+ \sum_i w_i(f)^2=\|f\|^2,\qquad
+ |\langle g,f\rangle|\le\sum_i w_i(g)w_i(f).                 \tag{2}
+\]
+These statements concern the anchor law. No commutation with the earlier diffusion is asserted.
+
+\sub{A three-interval quantity}
+For exterior endpoints $a_0,c_0$ take the density proportional to
+\[
+ k_{L_-}(a_0,x)k_{L_0}(x,y)k_{L_+}(y,c_0)
+ \quad\text{relative to }\pi(\dd x)\pi(\dd y).
+\]
+Define
+\[
+ \rho_*=\sup_{a_0,c_0}\ \sup_{h,l}|\op{Corr}(h(X),l(Y))| .       \tag{3}
+\]
+Use square-integrable real functions with positive variance. For variable spacings take the maximum over the triples used. The two endpoints stay fixed during each test.
+
+\pagehead{CCCLXXII \quad / \quad 2}{From a bridge to dissipation}
+For neighbors $i,j$, conditioning on the remaining slices gives
+\[
+ \op{Re}\langle Q_i u,Q_j u\rangle\ge
+       -\rho_*\|Q_i u\|\,\|Q_j u\| .                          \tag{4}
+\]
+Here is a proof on one conditional fiber. Subtract the constant. The two prediction ranges have mutual correlation bounded by $\rho_*$. If $P,Q$ are their orthogonal projections, then $PQP\le\rho_*^2P$. On the range of $P$, take a unit eigenvector $v$ of $PQP$ with eigenvalue $s^2>0$. Put $w=Qv/s$. The two ranges on this plane are lines with cosine $s$, as are their orthogonal complements. The residual orthogonal subspaces contribute nonnegative terms or zero. Compactness follows from the bounded conditional density relative to the marginals. Summing the plane bounds and integrating over the exterior uses Cauchy--Schwarz twice. Nonadjacent projections commute by conditional independence and give a nonnegative inner product of the defects.
+
+If $i$ is off the support of $f$, the squared norm of $Q_i u_t$ is zero at both ends of time. Its integrated derivative gives
+\[
+ 0=2\int_0^\infty\op{Re}\langle Q_i u_t,A u_t\rangle\,\dd t .
+\]
+Using (4) and dividing when $w_i>0$ yields
+\[
+ \boxed{w_i\le \rho_*(w_{i-1}+w_{i+1}).}                         \tag{5}
+\]
+One can instead impose (4) in integrated form on the two actual trajectories, with right side $-\rho_*w_iw_j$ after integration against $2\,\dd t$. This weaker test suffices for (5). It need not control every stationary mode.
+
+\sub{Price by distance}
+Suppose $0<\rho_*<1/2$ and $t_*=\ac(1/(2\rho_*))$. On a complementary interval of length $D$ between support sites, $\|f\|(e^{-t_*j}+e^{-t_*(D-j)})$ satisfies equality in (5) and dominates both ends. A positive interior maximum of the excess contradicts $2\rho_*<1$. Thus $w_i\le2\|f\|e^{-t_*{\rm dist}(i,I_f)}$. For $\rho_*=0$ the loss vanishes off support.
+
+\pagehead{CCCLXXIII \quad / \quad RATE}{The sharp stationary test}
+For bounded support size and separation $R$ in anchor steps, (2) and (5) bound the covariance by $C_s\|f\|\|g\|e^{-sR}$ for every $s<t_*$. Indeed use $d_f(i)+d_g(i)\ge R$, extract $e^{-sR}$, and sum $e^{-(t_*-s)d_f(i)}$ on the circle. For bounded ordinary costs along the physical limits this is already useful. We now isolate a consequence independent of those costs.
+
+\sub{Stationary theorem}
+Use equal strides $b$ in (3) at one fixed spatial cutoff. If $\rho_*\le r<1/2$ with $r>0$, then
+\[
+ \boxed{\lambda_1^b\le e^{-\alpha},\qquad
+          \alpha=\ac(1/(2r)).}                              \tag{6}
+\]
+Use a centered unit eigenfunction of $S^b$ with positive eigenvalue $p$. It is continuous and bounded at this cutoff. Send the number of anchors to infinity at fixed separation $R$. The joint distribution tends to the stationary one, since $k_n\to1$ uniformly by the spectral gap at this fixed cutoff and two continuous kernel end factors. Thus $p^R\le C_s e^{-sR}$. Take roots, then $s\uparrow\alpha$.
+
+\sub{Independent derivation}
+Expanding $A^2$ using (4) gives $A^2\ge(1-2r)A$. Its gap is at least $1-2r$. For a sum of $m$ consecutive copies of the eigenfunction, take the stationary limit first. The variance divided by $m$ tends to $(1+p)/(1-p)$ as $m\to\infty$. Each site loss is at most $(1-p^2)/(1+p^2)$, the residual from predicting with the two neighbors times $p/(1+p^2)$. Therefore $1-2r\le(1-p)^2/(1+p^2)$, again (6).
+
+For a fair sign with transition density $1+p x y$, the conditional mean of the middle sign given its neighbors is their sum times $p/(1+p^2)$. Both regression slopes in (3) equal this number. A binary marginal has one centered dimension, so the bound is attained. This checks the factor of two.
+
+\pagehead{CCCLXXIV \quad / \quad 1}{What the periodic boundary costs}
+Let $B$ be the transfer insertion for a word in a slab of $w$ steps, $w/b$ bounded, $P>4w$. Include fixed positive physical padding. Write $B_{li}$ in the $S$ eigenbasis, $M=P-2w$, and let $C_j$ be the periodic reflected correlation at additional separation $jb$. For $0\le jb<M$,
+\[
+ C_j=\frac{\tr(B^*S^{jb}B S^{M-jb})}{Z_P}
+    =\sum_{i,l}\nu_{li}\left(\frac{\lambda_l}{\lambda_i}\right)^{jb},
+ \quad \nu_{li}=\frac{\lambda_i^M|B_{li}|^2}{Z_P}.               \tag{7}
+\]
+The sum excludes zero baselines $\lambda_i=0$ and is used for $jb<M$. Write $C_{\rm rev}$ for the trace at $jb=M$, including all zero modes. Define $H=B S^{M/2}/\sqrt{Z_P}$. Then $\|H\|_{\rm HS}^2=C_0$. Its columns, regarded together as a vector-valued single-slice reading, have stationary correlation $D_j=\tr(H^* S^{jb}H)$.
+
+\sub{One extra separated correlation}
+Put $Q=B^*B$, $F_4=\tr(Q^2 S^{P-4w})/Z_P$. This is a correlation of four padded copies. Its boundedness uses separated data, even if the ordinary second moment of a raw word diverges. For any spectral weights $v_i$,
+\[
+ \left|\sum_{i,l}v_i\nu_{li}\right|^2
+ \le F_4\sum_i\frac{\lambda_i^P}{Z_P}|v_i|^2 .                \tag{8}
+\]
+Apply Cauchy--Schwarz to $\lambda_i^{P/2}v_i$ and $\lambda_i^{P/2-2w} Q_{ii}$, using $Q_{ii}^2\le (Q^2)_{ii}$. For $\delta=\sum(1-\lambda_i^b)\nu_{li}$ this gives $\delta^2\le F_4(1-Z_{P+b}/Z_P)$. Also
+\[
+ 0\le C_j-D_j\le j\delta+(jb/M)C_{\rm rev}.
+\]
+Indeed $1-y^j\le j(1-y)$ for $y=\lambda_i^b$. For $x=\lambda_l/\lambda_i>1$ the excess $x^{jb}-1$ is at most $(jb/M)x^M$ by convexity.
+
+\pagehead{CCCLXXIV \quad / \quad 2}{A joint sufficient condition}
+Use the raw partition function $\mathcal Z_t$ on the \emph{same spatial lattice} with temporal period $t$. Keep all couplings fixed. Put $h=\lfloor P/2\rfloor$, $h'=P-h$. The leading eigenvalue cancels in
+\[
+ \mathcal G_P=\log\frac{\mathcal Z_h\mathcal Z_{h'}}{\mathcal Z_P}
+           =\log\frac{Z_h Z_{h'}}{Z_P}.                       \tag{9}
+\]
+Suppose (6) holds with a fixed $\alpha>0$ and
+\[
+ \limsup_N\limsup_b \mathcal G_P/N < \alpha .                  \tag{10}
+\]
+Then $Z_P\to1$ in the ordered sense. Indeed
+\[
+ \frac{Z_P-1}{\sqrt{Z_P}}\le
+ e^{-\alpha h/b}\frac{Z_{h'}}{\sqrt{Z_P}}
+ \le \exp\left(-\alpha h/b+\mathcal G_P/2\right).
+\]
+This permits a linear cost with a strict slope margin. The calculation only requires (6) on the specified spatial lattices.
+
+\sub{Physical consequence}
+Assume $C_0,C_{\rm rev},F_4$ stay bounded and each $C_j$ converges to $\int x^j\,\dd\mu(x)$ with $x=e^{-\ell E}$, $\mu$ finite and positive. By (8), $C_j-D_j\to0$ at each fixed $j$. Since $D_j$ is a positive moment supported on $[0,e^{-\alpha}]\cup\{1\}$, polynomial density on $[0,1]$ passes this support to $\mu$. Hence
+\[
+                       \boxed{\mu(0<E<\alpha/\ell)=0.}        \tag{11}
+\]
+The conclusion holds on a total family with the same rate. In this display the argument of the measure denotes the indicated energy event.
+
+For even $P$ there is a useful quantitative check. If $\mathcal G_P\le (\alpha-\epsilon)N$, the nonvacuum probability is at most $e^{-\epsilon N/2}$. In (8) choose the indicator of $i\ne0$. The total corresponding insertion weight is at most $\sqrt{F_4}\,e^{-\epsilon N/4}$. This separates the cost of hidden multiplicities from that of the field.
+
+\status{This route uses no uniform ordinary norm of the inserted word. Its new obligations are control of the conditional angle and the same-volume partition ratio. Equation (10) is sufficient. A small relative trace shift in (8) is enough as well.}
+
+\pagehead{CCCLXXV \quad / \quad 1}{Bounded trace can select a component}
+There is an intermediate conclusion when one only knows $\limsup Z_P\le C<\infty$. This section assumes (6) uniformly and an ordered limit of padded words. Take a countable list closed under adjoints, fixed integer gaps, concatenation and finite rational complex combinations, padding to common widths as needed. Require convergence of the corresponding separated periodic correlations to a mixture with phase law $\nu$. For each word $U$ assume bounded measurable phase means $s_\xi(U)$, reflection positivity, and clustering of each component in time. Require the same assertions for the finite products used below. The identity is included.
+
+\sub{A finite inequality}
+Let $B$ represent $U$, let $m$ be its periodic mean, and put $p_i=\lambda_i^P/Z_P$, $b_i=B_{ii}/\lambda_i^w$ on positive eigenvalues. Then $m=\sum p_i b_i$ and $C_j(U)\ge\sum p_i |b_i|^2$ by retaining the diagonal in (7). In particular,
+\[
+ |B_{00}-m|^2\le (Z_P-1)(C_j(U)-|m|^2),\qquad
+ |B_{00}|^2\le Z_P C_j(U).                                   \tag{12}
+\]
+The first inequality pairs $b-m$ against $\mathbf{1}_{\{0\}}/p_0-1$ in $L^2(p)$. The second retains a single term. If the mixture clusters, the first identifies the two limits by taking $j$ large last.
+
+\sub{Without clustering of the mixture}
+Extract simultaneous limits $v(U)$ of $B_{00}$, by (12) and diagonal subsequences respecting the order of limits. For each fixed $j$ pass the second inequality to the limit, then let $j\to\infty$. Component clustering and domination by the reflected zero-separation norms give
+\[
+                  |v(U)|^2\le C\int|s_\xi(U)|^2\,\dd\nu .      \tag{13}
+\]
+The domination is integrable by the assumed mixture identity at zero additional separation with positive padding. Thus $v$ is a bounded evaluation on the span of these phase readings. The next page identifies its location.
+
+\pagehead{CCCLXXV \quad / \quad 2}{An atom in the joint readings}
+By (13) and Hilbert space duality there is a complex density $g\in L^2(\nu)$, $\|g\|_2\le\sqrt C$, such that
+\[
+                 v(U)=\int g(\xi)s_\xi(U)\,\dd\nu(\xi).
+\]
+For two words separated by $j$ strides, the vacuum limit satisfies
+\[
+ |v(U\, [j]\, V)-v(U)v(V)|\le K_{U,V} e^{-\alpha j}.
+\]
+Indeed subtract the vacuum projection in $S^{jb}$ and use (6). Both end-vector norms are bounded since $\|B\vac\|^2\le Z_PC_0(B)$ and likewise for the adjoint.
+
+For each $\xi$, the phase mean of this concatenation tends to $s_\xi(U)s_\xi(V)$. Its absolute value is bounded by the product of the two reflected state norms. For fixed end words this is bounded uniformly in $\xi$ by the hypotheses on padded products. Thus one may pass through the integral against $g$. For more factors, take outer gaps to infinity first with the internal gaps fixed. Repeat, retaining the already separated bounded factors. Using adjoints as well, we obtain
+\[
+ p(v(U_1),\ldots,v(U_d))
+  =\int g\,p(s_\xi(U_1),\ldots,s_\xi(U_d))\,\dd\nu
+\]
+for every polynomial in the readings and their conjugates.
+
+Take $p=(1-\sum_{i\le d}|z_i-v(U_i)|^2/L)^n$ with $L$ larger than the essential maximum of the sum on the phase readings. Let $n\to\infty$, then $d\to\infty$. Dominated convergence gives $\int_E g\,\dd\nu=1$, where
+\[
+ E=\{\xi:s_\xi(U)=v(U)\ \text{for every listed }U\},
+ \qquad \boxed{\nu(E)\ge 1/C}.                                \tag{14}
+\]
+Here Cauchy--Schwarz gives the bound. This is an atom in the \emph{readings}. Separation of characters would identify a single character. On $E$, reflected moments equal vacuum limits and inherit (11) by (6). Nontriviality on $E$ and identification with a particular selected phase require separate evidence.
+
+\pagehead{CCCLXXVI \quad / \quad COUNTEREXAMPLE}{Many excited states can survive}
+Fix $m>0$, $N$ integral, $P=Nb$, and $n=\lfloor e^{mN}\rfloor$. One slice consists of $n$ independent pairs of signs. Pair $r$ has fine-step correlations $e^{-m/b}$ and $e^{-(m+x_r)/b}$ where $x_r=r/n$. Use the product of the fair-sign transitions of p.~5. Then $\lambda_1^b=e^{-m}$ and the exact value in (3) is $e^{-m}/(1+e^{-2m})<1/2$. Indeed conditional bridges factor and nonconstant singular values of the prediction operator are products with at least one nonconstant factor. The largest is the largest individual one.
+
+With $q=e^{-mN}$ the normalized trace satisfies
+\[
+ Z_P=(1+q)^n\prod_{r=1}^n (1+q e^{-Nx_r})\longrightarrow e,
+\]
+since $nq\to1$ and $\sum_r qe^{-Nx_r}\le nq/N$. On the subspace spanned by the $2n$ single-sign eigenfunctions define $J$ to swap the two eigenfunctions of each pair. Set it to zero on the orthogonal complement. This is a real one-edge word, with value equal to its kernel divided by the strictly positive fine transition kernel. It is a collective spatial measurement. The operator norm is one.
+
+For insertions starting $jb$ steps apart, the intervening powers have lengths $jb-1$ and $P-jb-1$. The trace divided by $Z_P$ is
+\[
+ \frac{e^{2m/b}}{Z_P}\sum_r q
+ \left(e^{-(j-1/b)x_r}+e^{-(N-j-1/b)x_r}\right)
+ \ \longrightarrow\ e^{-1}\int_0^1 e^{-jx}\,\dd x.
+\]
+All fixed separated moments stay bounded. Odd traces vanish, and an even trace of order $k$ costs at most $2nq e^{km/b}/Z_P$. Fixed extra padding only shifts the time argument. The second difference weights the measure by $(1-e^{-x})^2$, leaving support arbitrarily close to zero.
+
+\status{Even moments alternate between the two states on each occupied pair. Taking the same Riemann sums gives weight $e^{-1}$ on two-level systems with uniform gaps $x$ and the rest on a zero reading. The mixture is gapless. This finite transfer family is not a Wilson counterexample. It shows why (14) and a gap throughout the mixture are distinct conclusions.}
+
+\pagehead{CCCLXXVI \quad / \quad A SECOND CONTROL}{The cost of folding across half a circle}
+A tempting repair is to predict a word from the slices at the beginning and halfway around the ring. For an insertion with padding up to $H=P/2$, this gives $B_H/k_H$ with squared norm $\|B_H\|_{\rm HS}^2/Z_P$ by (1). Here the subscripts on kernels count fine steps. Two such predictions can lose the separated signal.
+
+\sub{A path with rare transitions}
+For even $n\to\infty$ set $b=n^{5n}$, $\varepsilon=n^{-2}$, and $V=\op{diag}(0,\sqrt n,\ldots,\sqrt n,\mu)$ on vertices $0,\ldots,n$ with $\mu>0$ fixed. Let $D$ be path adjacency, $J$ swap the endpoint basis vectors and vanish on the interior. Take the positive transfer
+\[
+ K=e^{(-V+\varepsilon D)/b}+b^{-2}J,\qquad K_t=K^{bt}.
+\]
+Here $t$ is physical time and powers are integral. $K$ has positive entries and is positive definite for large $n$. Use counting measure, with normalization canceling in ring ratios. For fixed $t>0$, telescoping costs $O_t(1/b)$ relative to the unperturbed exponential in operator norm as an additive error. The first path and the series over additional steps give
+\[
+ e^{-t\sqrt n}\frac{(t\varepsilon)^n}{n!}\le
+ (e^{t(-V+\varepsilon D)})_{0n}
+ \le\frac{(t\varepsilon)^n}{n!}e^{2t\varepsilon}.
+\]
+For the upper bound choose $n$ forward steps among $n+r$ and allow two choices for each extra step. The lower bound is $b^{-3/5+o(1)}$. Thus $(K_s)_{0n}/(K_t)_{0n}\to0$ for fixed $0<s<t$. At the same time $K_t$ converges in Hilbert--Schmidt norm to its two diagonal endpoint entries $1,e^{-t\mu}$, by the operator error $O_t(\varepsilon+1/b)$ from the diagonal exponential and the decaying interior.
+
+Use the edge reading $J_{xy}/K_{xy}$, bounded by $b^2$. Its insertion is $J$. In the ordered limits its two-point function tends to $e^{-\mu j}$ at separation $j>0$, by the two surviving entries. The next page checks precisely what folding changes.
+
+\pagehead{CCCLXXVI \quad / \quad THE LOSS}{A bounded fold with vanishing correlation}
+Work in physical units on a circle of circumference $2H$, with fixed integer times for simplicity. Choose left padding $p>0$ and a unit shift with $p+1<H-1/b$. For a time difference, the half-period insertion and its prediction are
+\[
+ B_H=K_p J K_{H-p-1/b}-K_{p+1}J K_{H-p-1-1/b},
+ \qquad G(x,y)=(B_H)_{xy}/(K_H)_{xy}.
+\]
+In $L^2$ one can replace $B_H$ by its two off-diagonal endpoint entries. Indeed the squared error equals the squared Hilbert--Schmidt error divided by $\tr K_{2H}$. The limiting $n0$ entry of $B_H$ is $e^{-\mu p}(1-e^{-\mu})$. The prediction has nonvanishing norm.
+
+Pair $G$ on times $(0,H)$ with its reflected translate on $(-j,H-j)$ for $0<j<H$. The four kernel lengths around the circle are $j,H-j,j,H-j$. With the replaced numerators, opposite endpoints must disagree. Every surviving term has two transitions across the path, both of length $j$ or both of length $H-j$. After dividing by the two denominators each is bounded by a constant times
+\[
+ \left((K_j)_{0n}/(K_H)_{0n}\right)^2+
+ \left((K_{H-j})_{0n}/(K_H)_{0n}\right)^2\longrightarrow0 .
+\]
+The original, unfolded time difference has limiting pairing $e^{-(2p+j)\mu}(1-e^{-\mu})^2$ after $H\to\infty$. Hence equality of norms at zero extra separation alone cannot justify the fold.
+
+\sub{Stopping short}
+For padding only to a fixed width $w$ with $p+1<w<H$, the squared norm of the endpoint prediction contains the $n0$ term
+\[
+ \frac{|(B_w)_{n0}|^2}{\tr K_{2H}}\,
+ \frac{(K_{2H-w})_{0n}}{(K_w)_{0n}}\longrightarrow\infty .
+\]
+This model defeats both shortcuts while $Z_P\to1$ in the ordered limits after top normalization. The stationary comparison on pp.~6--7 avoids dividing by a pointwise transition density.
+
+For $H=4$, $p=j=1$, $\mu=0.4$ and $n=24$, finite matrix powers give $0.0629086$ before folding and $0.0001734$ afterwards. The small ratio is a check on this example, independent of the analytical limit.
+
+\pagehead{CCCLXXVII \quad / \quad CALIBRATION}{An interacting strong-coupling check}
+Use temporal gauge on an open time interval with the \emph{unaveraged} transfer. Its one-step kernel uses identity temporal connectors and the usual half spatial actions at each end. It commutes with simultaneous site gauge transformations. Its simple positive top eigenfunction is invariant, so the physical transfer, obtained by projecting onto invariants, has the same top normalization. An upper bound on the nonconstant spectrum of this larger transfer applies to the physical one.
+
+Use the metric $|X|^2=d^{-1}\tr(\dd\rho_G(X)^*\dd\rho_G(X))$ and let the Ricci lower bound on the group be $r_0>0$. Assume nondegenerate plaquettes and spatial periods at least four. Condition on two exterior slices with two free slices $X,Y$ between them. The Hessian of the action in either slice is bounded below by $-18\beta I$. Each link meets four spatial plaquettes with four moving links apiece and two temporal plaquettes with one moving link apiece. A second derivative between unit directions costs at most one per plaquette by trace Cauchy--Schwarz and unitarity. This also bounds same-link derivatives along geodesics. Between slices the mixed Hessian has norm at most $\beta$ since only matched links interact.
+
+Set $l=r_0-18\beta>\beta$. The conditional Poincar\'e constant of $Y$ given $X$ is at most $1/l$ by the integrated Bochner formula. The marginal on $X$ has curvature at least $l-\beta^2/l$, by differentiating the integrated density twice and bounding the conditional variance of the directional force by $\beta^2/l$. For $p(X)=\E[h(Y)\mid X]$,
+\[
+ |\nabla p|^2\le(\beta^2/l)\Var(h(Y)\mid X)
+\]
+by the same directional estimate. Apply the marginal Poincar\'e inequality and total variance to obtain $\rho_*\le\beta/l$. Thus (6) at one fine step yields
+\[
+ 0<\beta<r_0/20\quad\Longrightarrow\quad
+ -\log\lambda_1\ge\ac\left(\frac{r_0-18\beta}{2\beta}\right).
+\]
+This check uses a different transfer before gauge projection. It does not estimate the coarse conditional angle of the integrated Wilson kernel at weak coupling.
+
+\pagehead{CCCLXXVII \quad / \quad A LOCAL ALTERNATIVE}{The response along an evolved field}
+There is a route when a worst-exterior angle is too costly. Use the actual marginal (1), with connectors integrated. On its compact product use the nonnegative diffusion $L=\sum_i\nabla_i^*\nabla_i$. Let $u=e^{-tL}f$ and $w_i^2=2\int_0^\infty\|\nabla_i u\|^2\dd t$. Identity (2) holds with these losses. Let $P_j$ predict from the exterior of $j$. For neighbor $i$, put
+\[
+ K_{ji}u=\nabla_iP_j u-P_j\nabla_i u
+       =\E[(u-P_j u)\nabla_i\log p(X_j\mid X_{\ne j})\mid X_{\ne j}].
+\]
+Use left-invariant frames. This response vanishes for nonneighbors other than $j$. For $j$ off the source, differentiate $\|(I-P_j)u\|^2$. Its initial and terminal values vanish. Integrating gives
+\[
+ w_j^2+2\int_0^\infty\sum_{i\ne j}\|(I-P_j)\nabla_i u\|^2\dd t
+ =2\int_0^\infty\sum_{i\sim j}
+       \op{Re}\langle K_{ji}u,P_j\nabla_i u\rangle\,\dd t .       \tag{15}
+\]
+This follows by substituting the displayed derivative of $P_j u$ in the energy pairing. Use smooth local inputs first. Compactness, ellipticity and the bounded conditional scores at fixed cutoff justify taking limits by centered $L^2$ approximation within the support.
+
+For both trajectories it suffices to bound
+\[
+          2\int_0^\infty \|K_{ji}u\|^2\,\dd t\le c^2 w_j^2,
+             \qquad c<1/2.
+\]
+Then (5) holds with $c$. This inequality need only hold along actual fields outside their supports. It still requires a uniform ordinary cost for this path. For a fixed exterior and unit direction, a stronger bound is obtained by solving the conditional Poisson equation $L_j v=\partial_i\log p$ with centered $v$. Integration by parts gives coefficient $\|\nabla_j v\|_2$ by conditional Cauchy--Schwarz. That stronger test sees every exterior and every input.
+
+\pagehead{CCCLXXVIII \quad / \quad LOGARITHMIC COST}{Double only the remote update rates}
+Here is a static alternative for the anchor generator. On its centered subspace at fixed cutoff write $A=\sum A_i$, $A_i=Q_i$, $A_J=\sum_{i\in J}A_i$. The gap at fixed cutoff is positive by comparing the density to product measure and tensorizing variance. No uniform gap is needed. Define
+\[
+ S_J(f)=\int_0^\infty\|A_J^{1/2}(A+xI)^{-1}f\|^2\,\dd x .
+\]
+The scalar integral $\int_0^\infty\lambda/(\lambda+x)^2\,\dd x=1$ gives $\sum_i S_{\{i\}}(f)=\|f\|^2$. Polarization gives (2) with $w_i=\sqrt{S_{\{i\}}}$. For $x>0$ let $v=(A+xI)^{-1/2}f$ and $B=(A+xI)^{-1/2}A_J(A+xI)^{-1/2}$. The change of the resolvent quadratic form under doubling is $\langle v,B(I+B)^{-1}v\rangle$. Since $0\le B\le I$, integration gives
+\[
+ \boxed{\tfrac12 S_J(f)\le
+ \langle f,[\log(A+A_J)-\log A]f\rangle\le S_J(f).}            \tag{16}
+\]
+Only scalar spectral calculus for each logarithm is needed. No commutation between $A$ and $A_J$ is assumed. If the cost on the remote half of each probe is at most $K e^{-2sR}$ at separation $R$, (2) and Cauchy--Schwarz on the two halves give $O(e^{-sR})$ for bounded norms.
+
+\sub{Why the integral matters}
+For $A=\op{diag}(1,4)$ let $C$ project onto $(1,1)/\sqrt2$, $A_J=A^{1/2}CA^{1/2}$ and $f=(1,-1)/\sqrt2$. The single inverse compression is $C$ and costs zero. The exact heat integral $2\int e^{-tA}A_J e^{-tA}\dd t$ has diagonal $1/2$ and off-diagonal $2/5$, costing $1/10$. The resolvent integral gives $1/2-(\log4)/3>0$. They are different positive decompositions of the identity. The logarithmic comparison uses the latter.
+
+\pagehead{CCCLXXIX \quad / \quad INDEPENDENT ROUTE}{Look only near zero time frequency}
+Return to the spatial generator $A$ of CCCLXIV--CCCLXXI, (1) and (7), on the full periodic law. Its coefficients are invariant under coarse translation $T$, so $A$ commutes with $T$. Take a fixed pair of local representatives $f,g$ with norm product bounded by $M$, uniformly bounded individual norms, and separation at least $k-C$ in coarse units between $g$ and $T^k f$ in the ordered limits. Require the \emph{same} pair to give all sufficiently distant readings
+\[
+ c_k=\lim\langle g,T^k f\rangle=\int_{[0,1]}x^k\,\dd\sigma(x),
+ \qquad \sigma\ge0 .
+\]
+For a reflected time difference $\dd\sigma=(1-x)^2\dd\mu$. Separate pairings constructed anew at every distance are insufficient here.
+
+Let $\nu$ be a simultaneous vague limit of the joint cross spectral measure of $A,T$ for $g,f$ on $[0,\infty)\times\mathbb T$. Its total variation is at most $M$. The propagation identity (9) of CCCLXVI gives, for any $\gamma>0$, $0<u<k-C$ and every integer $j\ge0$,
+\[
+ c_{k+j}=\int z^{k+j}H_u(\lambda)\,\dd\nu,\qquad
+ H_u(\lambda)=\frac{\cos(u\sqrt{\lambda-\gamma})}{\cosh(u\sqrt\gamma)}.
+\]
+One may use real probes or complexify the cross identity. This invocation is on the limiting measures with the early-time estimate of the preceding note. It does not exchange an oscillatory limit with a cutoff. Below $\gamma$ the weight has modulus at most one, above it at most $\sech(u\sqrt\gamma)$.
+
+\sub{A weaker diagnostic than full relaxation}
+Suppose $|\nu|$ vanishes where $\lambda<\gamma$ and $|\arg z|<\theta$, $0<\theta<\pi$. It suffices to prove, with $\Pi$ the spectral projection of $T$ onto that arc,
+\[
+ \limsup_b\langle\Pi f,e^{-s_N A}\Pi f\rangle\le C_f e^{-\gamma s_N},
+ \qquad s_N\to\infty .
+\]
+Keep $s_N$ fixed at the first limit. Exhaust the low region by compact subsets and apply spectral positivity and Cauchy--Schwarz. The nonlocal projection enters only this test.
+
+\pagehead{CCCLXXIX \quad / \quad FORWARD TRANSLATIONS}{The price of a missing arc}
+Take a smooth even function $0\le\psi\le1$ supported inside the arc. On the unit disk put
+\[
+ H(z)=\int_{-\pi}^\pi\psi(t)\frac{e^{it}+z}{e^{it}-z}\frac{\dd t}{2\pi},
+ \qquad F(z)=\exp[-u\sqrt\gamma(1-H(z))].
+\]
+The power series has only forward powers and converges absolutely on the closed disk by smoothness of the boundary data. The real part of $H$ is the Poisson extension of $\psi$, so $|F|\le1$, with value in modulus $e^{-u\sqrt\gamma}$ off the arc. For real $x\in[0,1)$, $F(x)$ is positive.
+
+Apply the preceding identity termwise to this series. On the low auxiliary spectrum use the missing arc, and on the rest use the bound on $H_u$. Thus
+\[
+ 0\le\int x^k F(x)\,\dd\sigma(x)
+       \le3M e^{-u\sqrt\gamma}.
+\]
+Take $u=k-C-1$ and let $k\to\infty$. Any mass on a compact interval with $-\log x<\sqrt\gamma H(x)$ contradicts the inequality, by dividing by $e^{-u\sqrt\gamma}$ and bounding below there. Exhaust the arc by smooth cutoffs. Integrating the Poisson kernel gives the following exclusion at $s=\ell E>0$:
+\[
+ \boxed{\quad s<\sqrt\gamma\,\frac{2}{\pi}
+       \arctan\!\left(\coth(s/2)\tan(\theta/2)\right).\quad}    \tag{17}
+\]
+The right side decreases from $\sqrt\gamma$ to $\sqrt\gamma\,\theta/\pi$, giving a unique positive crossing. A full arc recovers the earlier $\sqrt\gamma$ rate. This is a conditional alternative when slowly updated modes are present at high temporal frequency. A time-independent part at $x=1$ is killed by differencing.
+
+\status{A hole in the joint low-energy and low-frequency spectrum still needs proof. Analyticity of the original physical correlation across its spectral edge could already contain the desired conclusion. The projection test above is posed on the auxiliary law.}
+
+\pagehead{CONTINUUM INTERFACE \quad / \quad PHASES}{A channel that can detect a physical state}
+Let the phase law have full support on a compact character space. Suppose the reflected difference moments of one fixed reading are continuous in $\xi$, average to the mixed moments and have positive measures $\sigma_\xi$ on $[0,1]$. Their masses are uniformly bounded by continuity of the zeroth moment. Polynomial approximation gives weak continuity, whence
+\[
+ \supp\sigma_{\rm mix}
+       =\overline{\bigcup_\xi\supp\sigma_\xi}.
+\]
+Indeed any nonnegative continuous test with positive integral in one component has positive integral throughout a neighborhood. The converse follows by averaging. Thus a mixed exclusion passes to every such component. The atom result on p.~9 goes in a different direction.
+
+\sub{A first physical channel}
+The November assessment [1, Thm.~7.1] reports that the centered stress trace in its selected component has a short-distance two-point function asymptotic to $3\dim_{\R}(\mathfrak g)/(\pi^4 r^8\log^2(1/r))$ at distance $r$. Take the trace with fixed centering in every phase. With one point at positive time $r/2$ and the reflected point at $-r/2$, the first correlation grows without bound as $r$ decreases. The next two, shifted by fixed strides $\ell$ and $2\ell$, stay bounded by separated smoothness. Hence the second difference is positive at a fixed small $r$. By continuity in positions it remains positive for a sufficiently concentrated, smooth, nonnegative unit-mass smearing. A finite nonzero measure on finite positive energies then gives a positive difference at every finite separation.
+
+For this scalar smearing with times at least $\delta>0$, reflection Cauchy--Schwarz bounds its two-point integrand by the uncentered reflected diagonal at time separation $2\delta$, using translation invariance and positive time evolution. For the fixed centered label use its own diagonal. Pointwise character continuity and compactness bound this diagonal uniformly. Dominated convergence therefore gives character continuity and the mixture identity for the smeared moments.
+
+\status{This identifies a nonzero continuum test under the cited reconstruction results. It does not identify the atom in (14) with that component or verify the transfer insertion assumptions for the entire field family.}
+
+\pagehead{NEXT TRANSFORMATION \quad / \quad TWO MEASUREMENTS}{Turn the angle into a cycle integral}
+At equal strides write $K=k_b$, $K_2=k_{2b}$. For each pair of exterior values $a_0,c_0$, normalize the joint bridge density by the square roots of its marginals. Cancellation gives the following kernel on $L^2(\pi)$:
+\[
+ D(x,y)=K(x,y)\sqrt{\frac{K(a_0,x)K(y,c_0)}
+                              {K_2(x,c_0)K_2(a_0,y)}}.
+\]
+At fixed cutoff it is Hilbert--Schmidt. The two unit top vectors are the square roots of the marginals. After removing these vectors the norm is exactly the conditional maximal correlation $\rho(a_0,c_0)$, by writing centered tests in the two marginal $L^2$ spaces. Define $T_m=\tr((D^*D)^m)-1$. The trace before subtracting one is the integral against $\pi^{2m}$ of
+\[
+       \prod_{i=1}^m D(x_i,y_i)D(x_i,y_{i+1}),\qquad y_{m+1}=y_1.
+\]
+Consequently for $T_m>0$,
+\[
+ \sqrt{T_{m+1}/T_m}\ \le\ \rho(a_0,c_0)\ \le\ T_m^{1/(2m)} .
+\]
+Both bounds converge to the same value at fixed cutoff by summing powers of the nonleading singular values. Zero $T_m$ means independence. For an upper certificate, any $m$ with $\sup T_m\le r^{2m}$ works. A large upper bound alone is inconclusive.
+
+\sub{Why the power may need to grow}
+For $d$ independent identical sign bridges of angle $r_0$, the trace is $(1+r_0^{2m})^d$. Thus $T_1$ can diverge at fixed $r_0<1/2$. For $r_0<r<1/2$ it suffices to choose $2m\log(r/r_0)\ge\log(2d)$, since $e^y-1\le2y$ for $0\le y\le1$. This diagnoses a cost due solely to multiplicity.
+
+On the thermal side, for even $P$, $\mathcal G_P$ in (9) equals $-\log\tr(\omega^2)$ for $\omega=S^{P/2}/Z_{P/2}$. The two cycle tests use different operators. The conditional one prices the strongest transmitted direction. The thermal one counts how many directions remain populated.
+
+\pagehead{REVIEW \quad / \quad SCOPE AND SOURCES}{What still has to be proved}
+\textbf{First.} Evaluate (3) at one fixed physical stride on the actual sequence. For fixed endpoints this is the second singular value of the joint-density operator divided by the square roots of its two marginal densities, acting between the reference $L^2$ spaces. Page 19 gives upper and lower certificates. The whole spatial lattice is still present. Equality on signs demonstrates that a worst-case estimate can carry the entire stationary gap problem.
+
+\textbf{Second.} Estimate (9) with matching spatial size and coupling. A sublinear cost suffices, and (10) permits more. If only $Z_P$ is controlled, check whether the readings in (14) distinguish the desired component and whether a nontrivial channel survives there. No inference from the mixed short-distance behavior to an arbitrary atom is valid without that check.
+
+\textbf{Third.} Verify support, adjoints, padding, rounded translations and multiword convergence for the lattice representatives. Then show that the tested words and their time translates span the requisite physical space, with one strictly positive rate per group. A gap on a single channel cannot do this. Neither uniqueness of a vacuum in a mixture nor all the axioms of a continuum theory follow from (11).
+
+\sub{References and status}
+{\small
+[1] Yang--Mills group, \href{https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf}{\emph{Validation of the OpenAI Yang--Mills construction}}, 10 November 2026, sections 4--7. See also \href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/main/ChallengeSpec.lean}{ChallengeSpec.lean} and \href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/main/PublicWilson.lean}{PublicWilson.lean}. Separated-test convergence alone does not certify the extra slab interfaces here.
+
+[2] R. Peyre, \href{https://arxiv.org/abs/1004.1602}{\emph{Tensorizing maximal correlations}}. [3] H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{\emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling}}. Conditional correlation techniques and strong-coupling decay have substantial precedent. No novelty claim is made.
+
+[4] Internal notes CCCLI--CCCLVI (thermal trace), CCCLVII--CCCLXIII (field cost), CCCLXIV--CCCLXXI (propagation, especially pp.~3--9, 22--23). Draft 18, pp.~108, 276 and 301 motivate the loss overlap, cost and projection tests.
+
+Independent derivations and finite tests are documented in the source bundle. We did not rebuild the external formalization or formally verify these arguments.}
+\end{document}

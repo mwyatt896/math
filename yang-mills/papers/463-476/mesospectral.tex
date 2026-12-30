@@ -1,0 +1,49 @@
+\pagehead{CDLXXIII \quad / \quad 3}{Momentum sectors on the growing scale}
+The spatial difference method of (T10) also works with (P12). Take $r\to\infty$, $r^7/\beta\to0$ and spatial periods at least $10r^2$ as in (P8). Write $S$ for the normalized transfer and $U_x$ for translations as in (T7). Identify stationary vectors with Haar vectors by $b_r\mapsto h b_r$. Use the physical boundary vector $b_r$ obtained by inserting the centered past observation in the ground state up to time zero. Its reflected copy is the future observation. Write
+\[
+ F_{r,j}(x)=\ip{b_r}{S^{jr}U_x b_r},\qquad j=0,1,\ldots
+\]
+For every $x/r\to y\in\R^3$, the proof of (P12) gives $F_{r,j}(x)\to D(j,y)$ with $D(j,y)$ given by $D_0(j)$ there after inserting $e^{ip\cdot y}$ in (P11). Indeed, attach the translated paths to zero by a common connector, which drops out of the norm. In the original frame each resulting path has $O(r)$ transformed links, each within $O(\sqrt{r/\beta})$ of identity in mean square norm by (P2). Cauchy--Schwarz with the bounded second moment of $X$ and $\|f_r\|_1=O(r^2)$ bounds the change from using the original paths by $O(r^{7/2}/\sqrt\beta)$ in mean. The observation has bounded gradient.
+
+For fixed $s>0$ put $h=\lfloor sr\rfloor$ and write $\Delta_{i,h}$ for the forward difference of stride $h$. Then
+\[
+ \left|\prod_{i=1}^3\Delta_{i,h}^4 F_{r,j}(x)\right|
+ \le C_s(1+\|x\|_\infty/r)^{-4}.
+\]
+Repeat the proof of (T10) in the largest spatial coordinate. Each insertion occupies a slab of width $O(r)$ in that direction. The eigenvalue ratio factor becomes $(1-z^h)^4\le h^4(1-z)^4$ for $0\le z\le1$. Outside a fixed multiple of $r$ both gaps, even after the four shifts, are comparable from below to $\|x\|_\infty$. Inside, use boundedness. The bound is integrable in the rescaled coordinates.
+
+\pagehead{CDLXXIII \quad / \quad 4}{An interval of energies at each momentum}
+Let $\alpha$ be the finite measure on $(E,p)$ given by the positive density in (P11) at $t=0$ on $E=|p|$. With $d p/(2\pi)^3$ as momentum reference, define
+\[
+ N=\sum_{\ell\ge1}
+ \frac{(D/2)_\ell}{\ell!(1+V)^{D+2\ell}}\,\alpha^{*2\ell}.
+\]
+The sum converges since $\alpha(1)=C(0)<1+V$. Its Fourier--Laplace transform at $(y,j)$ is $D(j,y)$. The $j$th exponential moment densities are continuous by boundedness of the one-factor density and summability. Let $N_p$ denote the resulting momentum density as a measure in energy, obtained by fixing the last momentum in each convolution.
+
+For grid momenta $k$ with $rk\to p$ and all $p_i\ne0$,
+\[
+ \frac{v}{r^3}\ip{b_r}{S^{jr}P_k b_r}\longrightarrow
+ \int e^{-jE}\,N_p(dE).
+\]
+Indeed choose $s$ so no $sp_i$ is a multiple of $2\pi$. Multiply the Fourier sum by $\prod_i(e^{ihk_i}-1)^4$ and apply dominated convergence to its step functions on cells of side $1/r$. Fourier inversion of the integrable difference gives the desired density times the limiting multiplier. Divide and use moment determinacy on $[0,1]$.
+
+Already the two-factor convolution has support $[|p|,\infty)$ at fixed $p$, since $|q|+|p-q|$ has that range with strictly positive weight on a dense open set. Thus for each open $I$ strictly above threshold the number of distinct levels of $r(-\log S)$ in $I$ per such sector diverges, uniformly on compact momentum boxes away from the planes with $|p|<\inf I$. Counting multiplicities, the total in $I$ divided by $v/r^3$ diverges.
+\pagehead{CDLXXIII \quad / \quad 5}{A volume count at the endpoint exponent}
+We can recover a quantitative scale from the qualitative momentum result without claiming convergence at the endpoint. Fix $0<a<b<\infty$ and a compact rectangular box $J\subset\R^3$ of nonempty interior avoiding the coordinate planes with $\max_{p\in J}|p|<a$. Fix a positive integer $q$. Then there exist $c>0$ and $\beta_0$ such that, with
+\[
+         r=\lfloor c\beta^{1/7}\rfloor,\qquad
+         \beta\ge\beta_0,\qquad \min_i L_i\ge10r^2
+\]
+and even spatial periods $L_i$, every sector $rk\in J$ contains at least $q$ distinct energy levels satisfying
+\[
+                    \boxed{a/r<E_{\rm lat}<b/r.}\tag{P16}
+\]
+The constants may depend on the box, the interval, $q$, the fixed group and representation, and the choice of profiles.
+
+\sub{Proof by testing a possible failure}
+If no such $c$ worked, for $c_m=1/m$ choose failures at arbitrarily large $\beta_m$, ensuring $r_m\ge m$. Then $r_m^7/\beta_m\le m^{-7}$, and the bad scaled grid momenta have a convergent subsequence in $J$. Part 4 gives positive limiting mass in each of $q$ disjoint open subintervals of $(a,b)$ for this subsequence. Positivity of the individual spectral measures forces at least one level in each, a contradiction. The same argument gives the conclusion for all sufficiently small fixed $c$, with a threshold that can depend on $c$.
+
+The grid count is $(|J|/(2\pi)^3+o(1))\,v/r^3$ uniformly under the period requirement. Distinct momentum sectors are orthogonal. Thus, counting multiplicities, at least $c' v\beta^{-3/7}$ physical excitations lie in an energy band of order $\beta^{-1/7}$, for suitable fixed band constants. Degeneracies across sectors are allowed.
+
+\status{This strengthens the single-vector conclusion of (P14). It gives no lower bound on the first excitation and leaves lower-energy states unrestricted.}
+

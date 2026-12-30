@@ -1,0 +1,9 @@
+Sections,Subject,Checked,Remaining
+1549-1550,Triangular vacuum coordinates,Paper,Signed inverse estimates
+1551-1552,Wick subtraction,Paper,Uniform cumulant bounds
+1553-1554,Seam response,C1560 scalar checks,Connected seam estimates and operator proof
+1555-1556,Restricted variance,D1560 scalar checks,Swept test bounds and spectral passage
+1557-1558,Signed kernel,Paper,Physical projection and longer times
+1559-1560,Vacuum overlaps,Exact Python replay,Formal integral and error arguments
+Synthesis,Induced Schur metric,Schur1560 scalar checks,Full operator and recursive metric proof
+Synthesis,Four larger geometries,Collective.py rational tests,Truncation errors not included

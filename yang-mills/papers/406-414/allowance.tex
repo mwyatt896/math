@@ -1,0 +1,144 @@
+\pagehead{CDXIII \quad / \quad 1}{A diagonal bound from a path event}
+Here is an interacting Wilson example where the squared angle exceeds $.45$ at typical pins, yet a diagonal allowance for the entire bounded test has vanishing ring mean. The construction permits a center-invariant witness. It uses fundamental $\mathrm{SU}(2)$ plaquettes, sparse couplings and strongly separated scales.
+
+\sub{Lift the allowance through a conditional law}
+Fix the pins. On any probability space carrying the bridge let $G$ be an event, $p=\Pr(G^c)$ and $s=1-p$. Suppose under $G$ the squared maximal correlation between $X$ and $Y$ is at most $u$. For $s>0$ set
+\[
+ w(y)=2(1-u)\left[\Pr(G^c\mid Y=y)+
+                         \frac{p}{s}\Pr(G\mid Y=y)\right].
+\]
+For $s=0$ take $w=1-u$. Then for every real square-integrable $g(Y)$,
+\[
+ \Var(\E[g\mid X])-u\Var(g)\le \E[w(Y)g(Y)^2],
+ \qquad \E w\le 4(1-u)p.                                      \tag{A1}
+\]
+Indeed write the left side as $(1-u)\Var(g)-\E\Var(g\mid X)$. The second term before subtraction is at least $s\E_G\Var_G(g\mid X)$ by restricting a least-squares error. For the first use the trial mean $\E_G g$. The good contributions cancel or give a nonpositive sum. On $G^c$ use $(g-\E_G g)^2\le2g^2+2\E_G g^2$.
+
+Thus an event on hidden links or on a lifted path also supplies a weight on the observed slice. After averaging over the true endpoints the cost is at most $4(1-u)$ times the actual ring probability of failure. This proof works directly on all readings and spends no spin truncation error.
+
+\status{At no stage is the full angle controlled by deleting the event. The rare complement will carry a highly correlated, normalized reading.}
+
+\pagehead{CDXIII \quad / \quad 2}{A stack made of intersecting cylinders}
+Use a four-dimensional torus with even $x,y$ periods $\ell_x,\ell_y\ge4$, time period $Nb$ and an open stack in the periodic $z$ direction. Omit the wrapping stack wall. Use $k$ successive triples of levels $S,S',F$, adding unused levels if needed. At each level mark the winding $x$ loop at one fixed $y$. At times divisible by $b$ call its half trace $z=\cos\theta$, with semicircle law $\lambda$ given by $(2/\pi)\sin^2\theta\,\dd\theta$ under Haar.
+
+\sub{Retained fundamental Wilson plaquettes}
+At every fine step include the temporal strips over the $S,F$ loops at respective couplings $B,\beta_f$. At anchor times include the whole $xy$ torus on each $S,S'$ level with coupling $A$. Also include the $xz$ strips between neighboring marked loops, with coupling $\Gamma$ on $S,S'$ and $\gamma$ elsewhere. All unlisted couplings vanish.
+
+Let $D_{a,m}$ denote the normalized class kernel for a cylinder of $m$ faces of coupling $a$. Its action on the trace is multiplication of the initial group element by $m$ independent increments of density $e^{a\cos\theta}/Z_a$ relative to Haar, followed by reading its trace. Indeed integration in each strip projects the convolution on the loop links onto class functions. The eigenvalue on character $\chi_j$ is $(I_{j+1}(a)/I_1(a))^m$ as in VII, p.~28.
+
+Put $L=b\ell_x$ and $P=\ell_x\ell_y$. Write $D_B,D_f,D_\Gamma,D_s$ for the four kernels with parameters $(B,L),(\beta_f,L),(\Gamma,\ell_x),(\gamma,\ell_x)$. Cutting a torus along its marked loop gives the factor
+\[
+                         f(z)=D_{A,P}(z,z).
+\]
+The surfaces meet only on the marked loops and their vertices. Thus the trace law is exactly the product of these factors on sites and edges against product $\lambda$, normalized by its ring integral. Given the trace rows, other anchor links are conditionally independent between rows. The ring corresponds to the positive transfer with half spatial weights. Its bridge law includes the full return.
+
+\pagehead{CDXIII \quad / \quad 3}{Tuning fast transport and slow reversals}
+Let $L\to\infty$, with $P$ at most polynomial in $L$. Use
+\[
+ B=L^3,\qquad \epsilon=B^{-2},\qquad A=e^{24B},\qquad
+                         \Gamma=\ell_x^2 A^2 .
+\]
+Choose the first nonconstant multipliers of $D_f,D_s$ equal to $1/8192,1/16$ respectively. They exist since the one-step multiplier is $\E_a\cos\theta$, strictly increasing from zero to one. Also $\gamma=O(\ell_x)$ by $\E_a\theta^2\le C_0/a$ for $a\ge1$ and Bernoulli's inequality. For this moment bound integrate $\theta^4 e^{-2a\theta^2/\pi^2}$ and use $Z_a\ge c e^{a-1/2}a^{-3/2}$ by the cap of radius $1/\sqrt a$, where $c=8/(3\pi^3)$.
+
+As in VI, the Bessel coefficient comparison gives $|D-1|\le (1+q)/(1-q)^3-1$ for first multiplier $q$. Thus $R_f=\max D_f/\min D_f<1.002$ and $R_s<3$. Both interactions persist. Even given its neighbors, a fast site has variance at least $1/(4R_f^2R_s^2)$ by density comparison with $\lambda$.
+
+\sub{Sign reversal on one cylinder}
+Changing one boundary angle by $t$ changes $\log D_{a,m}$ by at most $a|t|$ by changing only the last factor of the convolution and averaging orientations. The global ratio is at most $e^{2a}$. For $r_{a,m}=D_{a,m}(1,-1)/D_{a,m}(1,1)$,
+\[
+ e^{-2a}\le r_{a,m}\le (m^6/c)^{m-1}
+                         e^{-a(2/m-1/(2m^2))}.                 \tag{A2}
+\]
+For product $-I$, the step angles sum to at least $\pi$, so $\sum(1-\cos\theta_i)\ge2/m$. For product $I$ put the first $m-1$ steps in caps of radius $m^{-2}$, each of Haar mass at least $c m^{-6}$. The final angle is at most $(m-1)m^{-2}$ and the sum of the losses is at most $1/(2m^2)$. Divide these two bounds.
+
+\pagehead{CDXIII \quad / \quad 4}{Concentration of a paired slow site}
+Write $d(z)=\arccos|z|$. Conditional on its exterior a slow pair has reference law proportional to
+\[
+               f(z) f(z')D_\Gamma(z,z')\,\dd\lambda(z)\dd\lambda(z').
+\]
+External weights have ratio at most $e^{4B+4\gamma}$ from the two temporal and at most two spatial neighbors. The same estimate holds with a temporal twist.
+
+\sub{Upper tail of the numerator}
+The character multipliers lie in $[0,1]$, hence $f\le D_{A,1}(z,z)$. Averaging the relative orientation of two equal-angle elements gives
+\[
+ D_{A,1}(z,z)=\frac{e^A}{Z_A}
+             \frac{1-e^{-2A\sin^2\theta}}{2A\sin^2\theta}.
+\]
+Consequently $\int f\,\dd\lambda\le C\sqrt A$ and $\sup_{d(z)>\epsilon} f(z)\le C\sqrt A/\epsilon^2$. Integrate the $D_\Gamma$ transition in its first variable after taking this supremum. The numerator for either angle failing is at most $CA/\epsilon^2$. Constants $C$ can change between displays.
+
+\sub{Lower bound on the integral}
+Put $t=4\sqrt{C_0}P/\sqrt A$. From an angle at most $t$, after $P/2$ steps the angle is at most $2t$ with probability at least $1/2$ by the triangle inequality and Markov's inequality. Reversibility and Cauchy--Schwarz on this cap give $f(z)\ge c_1t^{-3}$. From angle at most $t/2$ the $D_\Gamma$ transition lands within $t$ with probability at least $1/2$ since $\ell_x\sqrt{C_0/\Gamma}=o(t)$. Restricting to these two caps gives normalization at least $c_2t^{-3}$. In particular the conditional failure probability is at most
+\[
+ \tau=C e^{4B+4\gamma}\frac{P^3}{\epsilon^2\sqrt A}
+     =o(r^2),\qquad r=r_{B,L}\ge e^{-2B}.                       \tag{A3}
+\]
+This also controls interior pairs when the two endpoint rows are fixed.
+
+\pagehead{CDXIII \quad / \quad 5}{Count bad paths with their ring probability}
+For the untwisted ring, condition on the magnitudes of the half traces. Their signs then have a zero-field ferromagnetic Ising law. Here is a proof of the needed sign property.
+
+Identify $\mathrm{SU}(2)$ with the unit three-sphere. The convolution of two nonnegative increasing functions of the inner product is again increasing in that inner product. Indeed compare two terminal points by reflecting the integration variable in their bisecting hyperplane. On the hemisphere containing the nearer terminal point, the initial point lies on that same side. Pairing reflected points gives a product of two nonnegative differences. Iterate from $e^{a\cos\theta}$. Averaging endpoint orientations evaluates the resulting function at
+\[
+             zz'+\sqrt{1-z^2}\sqrt{1-{z'}^2}\,\xi
+\]
+with $\xi$ uniform on $[-1,1]$. This favors equal signs. The diagonal site factor is even.
+
+Remove an edge. The remaining correlation of its endpoint signs is nonnegative by expanding the product of $1+t_{ij}\sigma_i\sigma_j$ with $t_{ij}\ge0$ and summing signs. Thus after reinserting the edge its mismatch probability is at most the opposite-to-same weight ratio. For two good magnitudes on an edge $(a,m)$ this ratio is at most $r_{a,m}e^{4a\epsilon}$ by (A2) and angle variation.
+
+Let $G$ require both slow traces of each pair to lie throughout the pinned bridge in the $\epsilon$ cap around that column's initial $S$ sign. The event includes both pins. The previous estimates charge every slow temporal change and every replica mismatch. On averaging over the actual pins,
+\[
+  \Pr(G^c)\le kN[\tau+r e^{4B\epsilon}
+                       +r_{\Gamma,\ell_x}e^{4\Gamma\epsilon}].     \tag{A4}
+\]
+This tends to zero even for $kN\le e^{L^2}$ by (A2)--(A3), since $\ell_x\epsilon\to0$. In particular one may first refine for fixed physical period and then increase the period. No estimate independent of the scalings on page 3 of this step is implied.
+
+\pagehead{CDXIII \quad / \quad 6}{Contraction with all fast interactions retained}
+For pins with $\Pr(G)>0$ the restrictions of $G$ on the interior are a product of caps. Group each slow pair into a single site, leaving each fast trace as one site. The large aligning coupling is now internal. Define
+\[
+       \alpha=2\max\{e^{2B\epsilon}-1,R_f^2-1\}
+                       +2(e^{2\gamma\epsilon}-1).
+\]
+The matrix $C$ of upper bounds on single-neighbor influences in total variation can be taken symmetric with row and column sums at most $\alpha$. On a slow temporal edge the resampled conditional likelihood ratio before normalization has log oscillation at most $2B\epsilon$. A spatial edge costs at most $2\gamma\epsilon$ in log oscillation, using the slow angle even when the fast site changes. On a fast temporal edge the ratio of extreme likelihood ratios is at most $R_f^2$. Normalization gives the displayed bounds by subtracting one.
+
+\sub{A row comparison}
+Fix one interior row and compare boundary values differing at site $j$ only. Couple the conditional laws of the remaining sites $I$ by uniform random single-site heat-bath updates with maximal couplings, starting with the correct marginals. The vector $p$ of disagreement probabilities evolves with
+\[
+       p'\le\left(I_{\rm mat}-\frac{I_{\rm mat}-C_{II}}{|I|}\right)p
+                       +\frac{C_{Ij}}{|I|}.
+\]
+For $\alpha<1$, iterating gives $\limsup\sum_i p_i\le\alpha/(1-\alpha)$ by the column sum bound. Thus the maximum single-site oscillation of a conditional row prediction is at most this factor times that of the reading. Apply in both directions between $X$ and $Y$. The conditional kernels on the compact trace supports are continuous with positive densities. Nonconstant eigenfunctions of the conditional round trip at positive eigenvalues are continuous and have nonzero oscillation. Hence
+\[
+                  \rho_G^2\le [\alpha/(1-\alpha)]^2<.45
+\]
+eventually. Independent reconstruction of the remaining anchor links preserves this bound. Equations (A1) and (A4) give the claimed vanishing cost for $u=.45$.
+
+\pagehead{CDXIII \quad / \quad 7}{Why the unrestricted angle fails}
+Take a single triple and a fixed bridge length $n=N-h\ge14$. With ring probability tending to one, the endpoint slow magnitudes lie in the caps and the $S$ signs agree. At such pins all interior slow magnitudes are good except with probability $O_n(\tau)=o(r^2)$ by (A3). Do not condition their signs.
+
+Compare paths with a specified sequence of $S$ signs to paths with constant $S$ sign. Wherever the $S$ sign differs from its initial value, reverse all three signs at that time. This is a measure-preserving change of the reference coordinates, preserving every spatial interaction and site factor. It changes just the temporal bonds crossing the reversals. With good magnitudes the cost per changed bond, including the fast link, lies in
+\[
+           [r e^{-4B\epsilon}/R_f,\ r e^{4B\epsilon} R_f].
+\]
+Thus each specified two-change sequence has probability between $(1-o(1))r^2/R_f^2$ and $(1+o(1))r^2 R_f^2$. All sequences with at least four changes have total probability $O_n(r^4)$ on good magnitudes. The estimates are uniform in the indicated pins at fixed $n$.
+
+Let $U,V$ indicate disagreement with the initial $S$ sign in the first and second interior rows. A single reversed interval corresponds to two change times $1\le i<j\le n$. There are $n-1$ choices giving $U=1$, $2(n-2)$ giving $V=1$, and $n-2$ giving both. Applying the bounds to the joint probability from below and both marginals from above gives
+\[
+ \liminf_{L\to\infty}\rho^2\ \ge\
+ \liminf_{L\to\infty}\operatorname{Corr}(U,V)^2
+ \ \ge\ \frac{n-2}{2(n-1)(1.002)^8}>.45 .                       \tag{A5}
+\]
+The product of the two marginal probabilities is $O_n(r^4)$ and drops out of the leading covariance.
+
+\status{This is a failure at typical pins. Normalizing the indicators costs order $1/r$ at fixed $n$. Their bounded versions contribute vanishing variance.}
+
+\pagehead{CDXIII \quad / \quad 8}{A neutral witness on the same torus}
+Place two copies of the interacting triple on one torus with no wall between copies. The spatial center acts simultaneously on both winding traces. Use the neutral transfer of VII, pp.~12--13. On the trace rows the action is a simultaneous sign flip. The other center directions leave these traces invariant. Expanding the seam averages and moving the flips successively gives the sum of untwisted and terminally twisted weights with a common factor. Interior representatives are independently randomized by simultaneous flips. At fixed endpoints the two lifted bridge choices terminate at $c$ or its flip with their actual relative partition weights.
+
+\sub{The weighted upper bound}
+For one triple let $Z_-,Z_+$ here denote the twisted and untwisted integrals respectively. A twisted ring path has at least one $S$ mismatch including the seam. On good magnitudes choose any such bond and flip all three signs from its far end to the terminal point. This gives an untwisted path with weight ratio at most $r e^{4B\epsilon}R_f$ for original over image, and is injective for fixed bond. Bad magnitudes cost at most $N\tau$ under the twisted law by (A3), so
+\[
+                 (1-N\tau)Z_-\le N r e^{4B\epsilon}R_f Z_+ .
+\]
+The two-copy ratio is its square. In the lifted bridge require both copies good as on p.~5 of this step. This fixes the terminal twist uniquely when possible. The probability of failure averaged over neutral pins is bounded by (A4) for two copies plus the net twisted probability, placing the seam outside the bridge. Independent flips can only decrease the good conditional angle. Thus (A1) still applies.
+
+\sub{The lower bound}
+Read the product of the two $S$ signs. For typical pins this product agrees at both ends. Choose the lift aligning both terminal signs with the initial ones. The other lift reverses both. Each pair of distinct change times now admits four assignments to copies, terminating in the appropriate lift. The sign change of p.~7 applies copy by copy including the terminal point. Simultaneous changes leave the product unchanged and affect only normalization to order $r^2$. Hence all three leading counts acquire the same factor four, preserving (A5). This sparse family separates the two tests even on neutral readings. It provides no bound for the isotropic four-dimensional sequence.

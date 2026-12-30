@@ -1,0 +1,91 @@
+\input{style}
+\def\numtag{CDXXXIII--CDXLI}
+\hypersetup{pdftitle={What does a Wilson boundary forget?}}
+\linespread{1.22}
+\begintext
+\setlength{\parskip}{7pt}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\pagehead{PERIODIC WILSON TIME \quad / \quad XI}{What does a Wilson boundary forget?}
+We tested how much of a field prediction a Wilson boundary forgets with each step. The clearest result came from a failure. For the third character on the two-dimensional $\mathrm{SU}(2)$ cylinder the symmetric prediction recovers only $11$ of $15$ units of decay, even with the entire prediction loss available.
+
+\sub{Change where the boundaries meet}
+Fix one cut opposite the reflection plane and move only the near cut. At the intended separation the squared prediction norm is now \emph{exactly} the original reflected pairing. A separate estimate removes the part predictable from the far cut alone, without assuming any mass gap. Both statements hold on the four-dimensional Wilson ring. See pp.~49--50.
+
+The revised test recovers all $15$ units on the cylinder and works for every fixed character. The four-dimensional question becomes a bound on how much of the time difference can lie in slowly varying functions of the near slice when the far slice is given. The precise remaining term is on pp.~52--53.
+
+\sub{How to measure a step}
+A second calculation transports a boundary motion inward along time links. Its covariance stays fixed while the cost can be minimized recursively. The four-dimensional spatial cost admits a bound using covariant curl, divergence and the plaquettes weighted by the actual motion.
+
+\sub{Guide to the argument}
+{\renewcommand{\arraystretch}{1.27}\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{433--434} & Physical criterion and a gapped transfer that evades it.\\
+\textbf{435--436} & Ordered scores, the Wilson cylinder and local exchanges.\\
+\textbf{437--438} & Failures of a derivative test and of thin loop readings.\\
+\textbf{439} & A dual test and the price of propagating information.\\
+\textbf{440--441} & The motion recursion, its calibration and the open estimate.
+\end{tabularx}}
+
+\status{Finite Wilson identities and a two-dimensional scaling calculation. The four-dimensional rate for a total family of physical fields is open. No construction of the required four-dimensional continuum theory is claimed.}
+
+\pagehead{CDXXXIII \quad / \quad 1}{The prediction being tested}
+Take the periodic four-dimensional Wilson measure with independent normalized Haar reference on oriented links and density proportional to $e^{-\beta S}$,
+\[
+ S=\sum_p V_p,\qquad V_p=V(U_p),\qquad
+ V(u)=1-d^{-1}\Re\tr\rho(u).
+\]
+Here $U_p$ is the ordered plaquette product, $\rho$ a faithful unitary representation of dimension $d$ of a compact connected Lie group, and $\beta>0$. Periods are at least four and long enough to avoid overlap around the return. Use the full measure without a sector cut. Later control models state their own laws and notation.
+
+A stride consists of $b$ steps of size $a$ with $\ell=ab$ fixed. Let $T$ shift a reading forward by one stride and $J$ reflect through time zero, without conjugation. Take $|F|\le1$ gauge invariant on $[0,W]$ in strides. Put
+\[
+ G=F-TF,\qquad D_n=\E[\overline{JG}\,T^nG].
+\]
+Extend $[0,(W+1)b]$ by $j$ fine steps on each side. The two endpoint spatial slices form $S_j$. The interior $B_j$ contains all spatial links strictly between them and the time links connecting through the slab, including those incident to the endpoints. Wilson locality and nested conditional expectation give
+\[
+ H_j=\E[G\mid B_j^c]=\E[G\mid S_j],\quad V_j=\|H_j\|_2^2,\quad
+ \Delta_j= V_j-V_{j+1}=\|H_j-H_{j+1}\|_2^2 .
+\]
+Face costs use $p$ as index. Prediction norms use a time index.
+
+For $1\le s\le j$, take both open bands between the pin pairs $S_{j+1}$ and $S_{j-s}$, including their time connectors. Their union $A$ includes $S_j$. For $Q_A=I-\E[\,\cdot\mid A^c]$ and $\E[Z\mid A^c]=0$,
+\[
+ \frac{|\langle H_j,Z\rangle|^2}{\|Z\|_2^2}
+ \ \le\ u_{j,s}:=\|Q_AH_j\|_2^2\ \le\ \Delta_j.
+\]
+Use zero for the null test. The upper bound follows by subtracting $H_{j+1}$, which is measurable off $A$.
+
+\pagehead{CDXXXIII \quad / \quad 2}{From a band to a physical rate}
+Recall X, CDXXXII. Partition $[1,kb)$ in fine steps. For each interval use a certified $0\le L_{mn}\le\sum_{j=m}^{n-1}u_{j,s_j}$. Then
+\[
+ \mathcal L_k=\sum_{[m,n)}\log(1+L_{mn}/V_n),\qquad
+ 0\le D_{2k}\le V_{kb}\le4e^{-\mathcal L_k}.
+\]
+Use $+\infty$ if $V_{kb}=0$. Each log is at most $\log(V_m/V_n)$ and $V_1\le4$. The reflected and shifted enlarged slabs touch only at a spatial endpoint. Replace each insertion successively by its exterior prediction and use Cauchy--Schwarz. Positivity follows from the reflected transfer trace.
+
+\sub{A sufficient condition from note X}
+With the ordered limits indicated below, ask for a common $\rho_0>0$,
+\[
+ \boxed{\liminf_{k\to\infty}k^{-1}\liminf_*\mathcal L_k\ge \rho_0.}
+ \tag{R}
+\]
+The star refines at fixed physical volume and then increases volume on a compatible extraction. At fixed replacement accuracy the positive transfer moments in VII--VIII have the limiting form
+\[
+ D_{2k}=\int_{[0,1]} x^{2k}(1-x)^2\,d\mu_F(x).
+\]
+Any compact interval of positive mass in $(e^{-\rho_0/2},1)$ contradicts the exponential upper bound by using its left endpoint. This argument also works on unbounded offsets. Energy zero is left untouched.
+
+To infer a physical gap of at least $\rho_0/(2\ell)$ requires the rate for bounded replacements of a total family of positive-time words. Restore their fixed normalizations before taking the accuracy limit by separated-product comparison. The phase continuity, full support, reconstruction and totality assumptions of X, pp.~33--34, are required for the passage to $x=e^{-\ell E}$ in each target phase.
+
+\status{Exact losses over full interiors could simply restate the unknown decay. The following sections test what can be learned from smaller updates and independently chosen witnesses.}
+
+\input{band}
+\input{scores}
+\input{physical}
+\input{swap}
+\input{counter}
+\input{coarse}
+\input{dual}
+\input{lift}
+\input{rate}
+\input{notes}
+\end{document}

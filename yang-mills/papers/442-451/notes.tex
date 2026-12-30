@@ -1,0 +1,59 @@
+\pagehead{PROOF INPUT \quad / \quad 1}{The rough-face estimate on the full ring}
+For any fixed set $S$ of distinct faces on the four-dimensional ring and $0<t<1$, the estimate from IX and X is
+\[
+ \E\exp\left(\tfrac{t\beta}{2}\sum_{p\in S}V_p\right)\le C_t^{|S|/2},
+ \quad C_t=\frac{Z_{(1-t)\beta/2}}{Z_{(2-t)\beta}},\quad Z_s=\int e^{-sV(g)}\,dg .
+ \tag{G1}
+\]
+ Write $f_\beta=e^{-\beta V}$ and $\sigma=(1-t)/2$. Choose one axis as time and consider first a set of faces containing that axis. On these faces replace $f_\beta$ by
+\[
+                   f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta}).
+\]
+Convolution by $f_\beta$ is positive semidefinite by the power series of the exponential of a positive definite real character average. The second convolution is also positive semidefinite and is a contraction by mass one. They commute by centrality. Thus each new link convolution lies in quadratic order between zero and the old convolution.
+
+In one layer the electric operator is a tensor product of the link convolutions, commuting with vertex gauge averaging. Sandwiching with the unchanged spatial half weights preserves order. The new layers therefore obey $0\le T_i\le T$ even when their selected links differ. For time period $n$ the continuous kernels are Hilbert--Schmidt, and Schatten H\"older and eigenvalue monotonicity give
+\[
+ |\tr(T_1\cdots T_n)|\le\prod_i(\tr T_i^n)^{1/n}\le \tr T^n .
+\]
+No order of a product of noncommuting positive operators is used.
+
+By the matrix triangle inequality $V(h^{-1}g)\le2V(h)+2V(g)$. Substitution in the convolution with $f_\beta(h)$ in the first factor bounds the changed weight below by
+\[
+        \frac{Z_{(1+2\sigma)\beta}}{Z_{\sigma\beta}}
+                  f_{2\sigma\beta}(g)=C_t^{-1} f_{(1-t)\beta}(g).
+\]
+Comparison of partition functions now gives the moment bound with $t\beta$ and $C_t^{|S|}$ for this axis. For general $S$ take the four sublists of faces containing each axis. A face occurs twice. Apply H\"older with four equal exponents to the fourth roots of the four exponentials. This proves (G1), including its factor of one half.
+
+For fixed $t$ this constant is bounded uniformly as $\beta$ grows. Faithfulness gives a unique minimum with positive definite Hessian, so $Z_s\asymp s^{-\dim G/2}$ as $s\to\infty$.
+
+\pagehead{CHECKS \quad / \quad 1}{Scope of the evidence}
+Run \texttt{python3 -B check.py} with NumPy and SciPy. The archive records the output. These are finite checks of the analytical derivations.
+
+\sub{Tests of the earlier route}
+The cylinder calculation was compared with a 13-mode approximation on 30 two-pin examples. For the fundamental example at unit scaling and $b=64$, the computed first values at widths one, two and four were $1.532$, $2.056$ and $2.479$. The limiting values predicted by the forms are $1.5$, $2$ and $2.4$.
+
+Separate tests cover Fourier perturbations, finite translations, $97$ pin channels, unitary motions, sparse exchanges and $720$ noncommuting windows. The shell calculation for the transfer example was checked by enumerating reduced words through length nine and integrating the resulting continuous law. At $k=100,1000,10000,100000$ the ratios to the leading term of (T3) are approximately $0.9242$, $0.9920$, $0.9992$ and $0.9999$.
+
+\sub{Tests of the binary route}
+Twelve three-state rings were summed over all $59{,}049$ paths per ring with complex readings. The reflection and projection calculations agreed. On $72$ weighted trees we checked the threshold intervals and integrated estimates, including $36$ cases of small loss. There are $45$ positive truncation checks and $120$ tests of the mixture bounds and both expressions for the action cost. The residual calculation was checked on $64$ likelihood tables and four sizes of the row and column example.
+
+\status{The proofs use ordered limits. The examples test constants, finite identities and failures of possible inferences. They do not certify the general analytical proofs by formal verification, supply a uniform four-dimensional estimate or demonstrate continuum convergence.}
+
+\pagehead{CHECKS \quad / \quad 2}{Relationship to earlier work}
+\sub{The manuscript and preceding supplements}
+In \emph{A Mathematical Theory of Puzzles and Intelligence}, draft 18, Appendix F.7--10 (PDF pp.~337--340) treats gauge relaxation and the spatial problem. Appendix I.1--7 (pp.~358--364) develops nested prediction and comparisons for groups of updates. These supply a way to account for losses. Neither calculation estimates the amount that can be matched across opposite field answers at a distant physical time.
+
+Periodic Wilson Time XI, CDXLI, parts 8--12, supplies the opposite-slice identities revisited on pp.~2--4. We extend the prediction past the reflection plane, while the reflected source is still outside. That extra interval makes a small loss useful for the original field. The direct argument starts on p.~40.
+
+\sub{Mathematical antecedents}
+{\small
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{\emph{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}} (1977). Transfer positivity is the spectral input.
+
+R. Zamir, \emph{A proof of the Fisher information inequality via a data processing argument} (1998), and M. Tsang, \href{https://arxiv.org/abs/2007.04849}{\emph{Physics-inspired forms of the Bayesian Cram\'er--Rao bound}} (2020). Conditional scores and optimized information inequalities underlie (P1).
+
+H. Kesten, \href{https://sites.math.northwestern.edu/~auffing/papers/KRW.pdf}{\emph{Symmetric random walks on groups}} (1959). The tree spectrum is classical. The conjugated law and the time-difference factor determine the edge power here.
+
+G. Lawler and A. Sokal, \emph{Bounds on the $L^2$ spectrum for Markov chains and Markov processes} (1988). The threshold argument follows the tradition of conductance inequalities. Our comparison tracks one prescribed source and errors through a whole stride.
+\par}
+\status{These comparisons establish no priority. The target is the full \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten problem}, including nontrivial existence on $\mathbb R^4$ and a positive mass gap for every compact simple gauge group. Both requirements remain open in this work.}
+

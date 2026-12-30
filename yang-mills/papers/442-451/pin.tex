@@ -1,0 +1,109 @@
+\pagehead{CDXLV \quad / \quad 1}{Move the boundary a finite distance}
+Use the opposite cut of XI, CDXLI, parts 8--12. Fix the far slice $R$. Given it, denote the near slice $X_j$ by $X$, its two pins by $U=(X_{j+1},X_{j-s})$ and the conditional law by
+\[
+ \nu(x)p_x(u)\,dx\,du.
+\]
+All reference measures here are probability Haar. Retain the actual return. Write $Tf(x)=\E[f(U)\mid X=x,R]$ and $H(x)=\widehat H_j(x,R)$. The band loss at this far slice is $\E[\operatorname{Var}(H\mid U,R)\mid R]$ by the Markov property. Its average over $R$ enters the physical rate.
+
+Choose two Haar-preserving moves $x\mapsto x_+,x_-$ on the near slice, independent of the realized pins. At each base point $x$ set
+\[
+ A=\nu(x_+),\quad B=\nu(x_-),\quad q_+=A p_{x_+},\quad q_-=B p_{x_-},
+ \qquad c=\frac{AB}{A+B},\quad J=\int\frac{q_+q_-}{q_++q_-}\,du .
+\]
+For any pin reading $f$, write $\operatorname{Var}_{\pm}$ for its variance under $p_{x_\pm}$. Then $0<J\le c$ and
+\[
+ \boxed{A\operatorname{Var}_+ f+B\operatorname{Var}_- f
+        \ \ge\ \frac{cJ}{c-J}|Tf(x_+)-Tf(x_-)|^2.} \tag{F1}
+\]
+At $J=c$ the difference vanishes and any finite coefficient is valid.
+
+\sub{Proof by a binary experiment}
+Choose a sign with probabilities proportional to $A,B$ and draw its pins. The indicator of a plus sign has variance $c/(A+B)$. Its expected variance after seeing the pins is $J/(A+B)$ by Bayes' rule. Its covariance with $f$ is $c(Tf(x_+)-Tf(x_-))/(A+B)$ up to conjugation. Replace the indicator by its posterior mean inside that covariance. Cauchy--Schwarz bounds the squared covariance by $(c-J)/(A+B)$ times the total variance of $f$. The latter is
+\[
+ \frac{A\operatorname{Var}_+ f+B\operatorname{Var}_- f
+             +c|Tf(x_+)-Tf(x_-)|^2}{A+B}.
+\]
+Rearrangement gives (F1).
+
+\pagehead{CDXLV \quad / \quad 2}{A finite difference information operator}
+Take a nonnegative bounded weight $w(x)$ no greater than $cJ/(c-J)$. The bound on $w$ may depend on the cutoff. Define a positive operator $K$ on $L^2(\nu)$ by
+\[
+ \langle g,Kg\rangle_\nu=\tfrac12\int w(x)|g(x_+)-g(x_-)|^2\,dx .
+\]
+One may average such forms over a prescribed distribution of moves, with a common finite bound on the weights. Boundedness at fixed cutoff follows from the strictly positive minimum of $\nu$. Integrating (F1) and changing variables on each side gives
+\[
+ \|Tf\|_\nu^2+\langle Tf,KTf\rangle_\nu\le\|f\|^2 .
+\]
+Consequently $TT^*\le(I+K)^{-1}$. For the band loss this proves
+\[
+ \boxed{\E[\operatorname{Var}(H\mid U,R)\mid R]
+       \ge \langle H,K(I+K)^{-1}H\rangle_\nu .} \tag{F2}
+\]
+The same inequality holds for any square-integrable near reading. No derivative of the pin density enters. For an arbitrary collection of moves the null space can exceed the constants. Include \emph{all} of $[0,c_0/b)$ in the slow projection on centered readings when using the analogue of (P6) at threshold $c_0/b$.
+
+\sub{A second use of the same comparison}
+Pointwise minimization of $q_+|H(x_+)-h|^2+q_-|H(x_-)-h|^2$ over $h$ at each pin, and integration, gives the simpler lower bound
+\[
+ \tfrac12\int J|H(x_+)-H(x_-)|^2\,dx.
+\]
+The amplification in (F1) is useful when the two pin laws are close. Writing $D=\int\sqrt{p_{x_+}p_{x_-}}\,du$, Cauchy--Schwarz yields $J\ge cD^2$. Moreover $D$ increases on widening the inward band at fixed $X,R$. Indeed the pins at the larger width are obtained by a common conditional channel from the earlier pins. Apply Cauchy--Schwarz inside that channel. The affinity estimate can be used even if the more precise $J$ is unavailable.
+
+\pagehead{CDXLV \quad / \quad 3}{An explicit Wilson cost for moving a path}
+Let a Haar-preserving deformation $\Phi_v$ with $\Phi_0=I$ move $x$ and, optionally, additional band links, fixing all pins and off-band variables. The move on $x$ depends only on $x$ at fixed $R$. Assume the other variables undergo a Haar-preserving change for each $x$. Put $x_\pm=\Phi_{\pm t/2}x$ on the near slice. Suppose along every lifted trajectory
+\[
+                      \frac{d^2}{dv^2}\beta S(\Phi_v)\le C
+               \qquad (|v|\le t/2).
+\]
+The geometric mean of the two shifted Wilson densities is at least $e^{-Ct^2/8}$ times the original density, by the second difference bound on their logarithms. Integrate at fixed $x,U,R$ using Cauchy--Schwarz and then integrate in $U$. Thus
+\[
+ \int\sqrt{q_+q_-}\,du\ge e^{-Ct^2/8}\nu(x),\qquad
+ \frac{J}{c}\ge e^{-Ct^2/4}\frac{\nu(x)^2}{AB}. \tag{F3}
+\]
+Combining the simpler bound of part 2 with (F3) and $\int(A+B)=2$ gives a test requiring no near marginal density ratio,
+\[
+ \E[\operatorname{Var}(H\mid U,R)\mid R]
+       \ \ge\ \tfrac14 e^{-Ct^2/4}
+                  \left(\E_\nu |H(x_+)-H(x_-)|\right)^2 .
+\]
+
+\sub{One choice on the four-dimensional lattice}
+Take an ordered path of $L$ distinct spatial links and a unit Lie generator $D_0$ for the bi-invariant metric. Let $p_i$ be its successive products starting at $p_0=I$. Send $p_i$ to $\exp(viD_0/L)p_i$. The $i$th path factor moves by left multiplication with generator $\operatorname{Ad}_{p_{i-1}^{-1}}D_0/L$, fixed along this motion. This triangular map preserves Haar. Each link travels on a geodesic at speed $1/L$, also for reversed orientations. Keep every other link fixed. With $\lambda=\sup_{|D|=1}\tr(-d\rho(D)^2)/\dim\rho$ the face bound of XI, CDXXXV gives $C=18\beta\lambda/L$.
+
+This is a cost bound on an actual Wilson move. An observable can fail to respond, or its apparent response can disappear under normalization. Neither (F3) nor a small $C$ supplies a surviving field.
+
+\pagehead{CDXLV \quad / \quad 4}{A test against rapid small ripples}
+For $b\ge2$ consider a circle heat step of duration $1/b$ with a multiplicative ripple. For probability Haar write $p_v(x)=\sum_{n\in\mathbb Z}e^{-vn^2}e^{inx}$ in this example only. Let the one-step kernel be proportional to
+\[
+ p_{1/b}(x)\big(1+b^{-3}\cos(\omega_b x)\big),\qquad \omega_b\in\mathbb N.
+\]
+This includes $\omega_b=(2b^3)^{m_b}$ of CDXLIV. Denote its normalized density by $q$. Here $N$ counts strides. Take a ring of $Nb$ steps with the cut $R_*=Nb/2-kb$ of (P4), $1\le j<kb$ and $1\le s\le j$. First refine at fixed $N>2k+4$, then increase $N$ at fixed $k$. Use translations $x_\pm=x\pm t/2$, $1/b\le t\le2/b$.
+
+\sub{Estimate the overlap before differentiating}
+For a product of at most $Nb$ steps its density relative to the heat model is $1+O_N(b^{-2})$, pointwise. The same comparison holds after integrating hidden variables, normalizing and conditioning on $R$. For the heat model the joint density at fixed $R$ of $x$ and the neighboring pins $y,z$ is proportional to
+\[
+ p_{1/b}(y-x)\,p_{s/b}(z-x)\,a_R(y)\,d_R(z).
+\]
+The two return kernels $a_R,d_R$ run from the pins to $R$. Their factors are independent of $x$. By the wrapped Gaussian representation,
+\[
+ \sqrt{p_v(u+t/2)p_v(u-t/2)}\ge e^{-t^2/(16v)}p_v(u).
+\]
+Indeed pair identical translates of the real Gaussian in the two sums, then apply Cauchy--Schwarz. Thus the geometric mean of the two shifted joint densities is at least $e^{-b(1+1/s)t^2/16-O_N(b^{-2})}$ times the central density.
+
+The heat marginal of $x$ is proportional to the product of two heat kernels from $x$ to $R$ at durations summing to $N$, both at least $N/2-k$. Its log has bounded second derivative at fixed $N,k$. Hence for the perturbed law $AB/\nu(x)^2=\exp[O_{N,k}(t^2+b^{-2})]$ by density comparison. No derivative of the ripple is used.
+
+\pagehead{CDXLV \quad / \quad 5}{Recover all near frequencies at one step}
+Set $B_s=b(1+1/s)$. Squaring the affinity bound from part 4 and using part 2 gives, uniformly in the stated shifts and sites,
+\[
+ J/c\ge\exp[-B_s t^2/8-O_{N,k}(b^{-2})].
+\]
+The heat marginal tends uniformly to one as $N\to\infty$ by the Fourier series, so $c\ge(1-o_*(1))/2$. Here errors vanish in the ordered limits uniformly in $R$ and $1\le j<kb$. Since $B_s t^2$ is of order $1/b$, we may use weights at least $(1-o_*(1))\,4/(B_s t^2)$ in part 2, truncated at this finite scale. Average uniformly over the indicated shifts.
+
+On probability Haar the averaged squared difference divided by $t^2$ has multiplier
+\[
+              m_n=b\int_{1/b}^{2/b}\frac{4\sin^2(nt/2)}{t^2}\,dt .
+\]
+For $1\le|n|\le\sqrt b$ this is at least $1-O(1/b)$ by Taylor expansion. For $\sqrt b<|n|\le b$, the chord bound gives at least $4n^2/\pi^2$. For $|n|>b$ the multiplier is at least $b^2$ times $\int_1^2\sin^2(nv/(2b))\,dv$, uniformly bounded below after division by $b^2$ by continuity, strict positivity and the limit $1/2$. A single fixed shift could miss entire frequencies.
+
+Thus $\langle g,Kg\rangle_\nu\ge(1-o_*(1))(2/B_s)\operatorname{Var}_\nu g$, using $\sup\nu\le1+o_*(1)$ to compare variances. For growing $s_j=\min(j,\lfloor\sqrt b\rfloor)$, (F2) and the one-sided telescope give the lower log rate $2$ per stride. Indeed the centered variance at each step is at most the preceding one divided by $1+(1-o_*(1))2/B_{s_j}$. The first $\sqrt b$ steps have negligible effect. The far-only part vanishes by (P5), since the Fourier multipliers of $q$ are nonnegative. For $F=\cos x$ the ordered limiting $D_{2k}$ is $(1-e^{-1})^2e^{-2k}/2$ by the same density comparison and the heat eigenfunction. Therefore the rate is sharp.
+
+\status{The comparison recovers the full rate with the original single outer step in this model. The analogous uniform response or conductance estimate on physical four-dimensional readings remains open.}

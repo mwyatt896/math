@@ -1,0 +1,68 @@
+\pagehead{CDXXVIII \quad / \quad 7}{How many answers must the observer send?}
+Study D.8 asks how choosing a question changes the cost of answering it. Keep the segment and notation of parts 1--6. Let $\mathcal F_0$ omit both the segment and its companions. Thus $\mathcal F_0\subset\mathcal F$. Each site now hides seven parallel links. No plaquette touches two different groups, since the longitudinal coordinates differ. The groups are conditionally independent given $\mathcal F_0$.
+
+A sender sees everything except the original segment. A receiver sees $\mathcal F_0$. The sender transmits one of $K$ possible labels. The receiver produces a scalar $h$ from the label and the record. Count worst-case labels with no side channel. Computation and real precision are free. For each fixed $0<\epsilon<1$, the minimum alphabet for $\E|hD-1|^2\le\epsilon$ satisfies, uniformly in $L$ and all sufficiently large $\beta$,
+\[
+ \boxed{K_\epsilon\asymp_\epsilon S_*,\qquad S_*=1+\sqrt L/\beta^2.}
+\]
+The lower bound even grants both parties the original segment and permits independent shared randomness. The upper bound uses neither. The construction is gauge invariant and the multiplier is measurable outside the segment.
+
+\sub{Upper bound}
+Write $Y_i=\log(r_*/A_i)$, $X=\sum_iY_i=\log(r_*^L/D)$ and $\mu=\E[X\mid\mathcal F_0]$. Off $B_i$, part 4 and $\E S_i^2=O(\beta^{-2})$ give $\E[Y_i^2{\bf1}_{B_i^c}]=O(\beta^{-4})$. On $B_i$ use $Y_i^2\le C A_i^{-1}$, Cauchy--Schwarz, the inverse second moment and the exponential probability estimate. Consequently
+\[
+ \E|X-\mu|^2=\sum_i\E\operatorname{Var}(Y_i\mid\mathcal F_0)
+ \le C L/\beta^4=\sigma^2 .
+\]
+Both parties can form $\mu$ from seven-link integrals. Round $X-\mu$ down on $[-R\sigma,R\sigma]$ to mesh $d>0$. Send an overflow symbol outside. Decode a rounded value $x$ by $h=r_*^{-L}\exp(\mu+x)$ and overflow by zero. The risk is at most $(1-e^{-d})^2+R^{-2}$. Choose $d$ small and $R$ large depending only on $\epsilon$. At most $2+\lceil2R\sigma/d\rceil$ labels suffice.
+
+\pagehead{CDXXVIII \quad / \quad 8}{Why a smaller alphabet fails}
+We prove a uniform spread bound given the larger record $\mathcal F$. Constants below do not depend on the conditioned values.
+
+\sub{Change two companions independently}
+At one site take independent copies $v_1',v_2'$ of companions $v_1,v_2$ at their respective tilts $s_1,s_2$. Hold the other four at their common draws. The mixed difference of $\|m_i\|^2$ over these four choices is
+\[
+ Z=2(v_1-v_1')\cdot(v_2-v_2').
+\]
+Put $u=(1+s_1)(1+s_2)$. Part 5 gives $\E[Z^2\mid\mathcal F]=16\tr(\Sigma_1\Sigma_2)\ge c/u$ using the two common transverse directions. Also $\E[Z^4\mid\mathcal F]\le C/u^2$. Indeed a tilted unit quaternion has fourth distance moment from its pole at most $C/(1+s)^2$ by part 2 and boundedness at small tilt. Apply the triangle inequality and independence. Cauchy--Schwarz after truncation below half the second moment gives
+\[
+ \Pr(|Z|\ge c'/\beta\mid\mathcal F)\ge p_0>0 ,
+\]
+since both tilts are at most $6\beta$.
+
+For $0<x\le36$, the magnitude of the derivative of $\log A(\beta\sqrt x)$ is at least $c/\beta$ by part 2. If all four $Y_i$ values belong to a common interval of length $d_0/\beta^2$, the four squared norms belong to an interval of length at most $C d_0/\beta$. Their mixed difference is at most $2C d_0/\beta$. Choose $d_0$ sufficiently small. Each of the four values has the same conditional marginal, so a union bound proves
+\[
+ \sup_{|I|\le d_0/\beta^2}\Pr(Y_i\in I\mid\mathcal F)\le 1-p_0/4 .
+\]
+This controls concentration even when all six tilts point in nearly the same direction. A variance lower bound alone would not give this conclusion.
+
+\pagehead{CDXXVIII \quad / \quad 9}{The price of a joint report}
+At each site sample two independent copies of $Y_i$ and switch between them by a fair coin. This preserves the conditional product law. By part 8 each pair differs by at least $d_0/(2\beta^2)$ with probability at least $p_0/4$. Except on an event of probability $O(1/L)$, at least $cL$ pairs have such a difference, by the variance bound for independent indicators.
+
+Fix the pairs and all other coins. Orient each active coin toward its larger value. In an interval shorter than the minimum active difference, sets of upper choices yielding sums in the interval form an antichain. Among $n$ active coins the probability of an antichain is at most $2^{-n}\binom{n}{\lfloor n/2\rfloor}\le C/\sqrt n$. Indeed a chain from a uniform random permutation visits at most one member and visits a set of size $k$ with probability $1/\binom nk$. Cover an interval of fixed length $w$ by $O_w(\beta^2)$ shorter intervals. Using also the trivial bound one gives
+\[
+ \sup_{|I|\le w}\Pr(X\in I\mid\mathcal F)\le C_w/S_* .
+\]
+Choose $\sqrt\epsilon<\alpha<1$. On $|hD-1|\le\alpha$, each nonzero decoder value allows just one interval of length $\log((1+\alpha)/(1-\alpha))$ for $X$. Given the record and random seed, take the union over the $K$ values. Success has probability at least $1-\epsilon/\alpha^2$ by Markov. This proves the lower bound in part 7.
+
+\sub{If only individual sites may be inspected}
+Instead allow adaptive revelation of at most $L-U_0$ entire companion groups. The optimal squared error is between $1-e^{-cU_0/\beta^4}$ and $1-e^{-C U_0/\beta^4}$. For the lower bound grant $\mathcal F$. Unseen groups retain independence and their original tilts given a transcript based only on observed data. Apply part 5 to each unseen group. For the upper bound leave any fixed $U_0$ sites unread and divide out observed factors. Under $\mathcal F_0$ the remaining sites are conditionally independent. The one-site lower bound on the mean passes down by the tower property, and the same comparison with $1/r_*$ bounds the mean one-site risk. Repeat the Jensen argument of part 5.
+
+\pagehead{CDXXVIII \quad / \quad 10}{What one additional bit buys}
+Write $R_K$ for the infimal squared error with $K$ labels. For $K\ge2$,
+\[
+    1-R_K\asymp \min(1,K/S_*) .
+\]
+For one fixed decoder value put $g=(1-|hD-1|^2)_+$. Then $g\le 2|h|D$ and $g=0$ for $|h|D\ge2$. Split $(0,2]$ into intervals $(2^{-j},2^{1-j}]$ for $j\ge0$. Each costs at most $C/S_*$ in probability by part 9, and its gain is at most $2^{2-j}$. Sum and then allow $K$ choices. For the reverse bound use part 7 with $R=6,d=1/8$. Of the $O(S_*)$ bins keep the $K-1$ most likely under the marginal law of $X-\mu$, or all if fewer. Their total mass is at least $c\min(1,K/S_*)$ by averaging. Use zero elsewhere. Each retained bin gives gain at least $63/64$.
+
+At $K=1$ the inspection calculation gives $1-R_1=\exp[-\Theta(L/\beta^4)]$. At $K=2$ it is of order $1/S_*$. This measures the reduction of mean squared error compared with always outputting zero.
+
+\sub{Expected length with a prefix code}
+For fixed $0<\epsilon<1$ and $S_*\to\infty$ the least expected number of bits is
+\[
+                (1-\epsilon+o(1))\log_2 S_* .
+\]
+Under the conditional product of $X,h$ given the record and shared randomness, the previous bound gives $\E g\le C/S_*$. By convexity $\E S_*^g\le1+C$. Under the true joint law $\E g\ge1-\epsilon$. The entropy inequality of CDXXVII yields conditional mutual information at least $(1-\epsilon)\log S_*-\log(1+C)$ nats. Data processing and the prefix inequality bound this by the expected length times $\log 2$.
+
+Conversely take $R=\sqrt{\log S_*},d=1/R$. The risk is at most $2/\log S_*$. With independent probability $\epsilon-2/\log S_*$ send only an erasure flag and output zero. Otherwise send the other flag and a fixed-width label among $O(S_*\log S_*)$ choices. This proves the claim.
+
+\status{The cost counts transmission. The sender still observes and combines the inputs. The result calibrates only the scalar amplitude. It does not recover the physical direction.}

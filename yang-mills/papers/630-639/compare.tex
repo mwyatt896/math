@@ -1,0 +1,119 @@
+\pagehead{DCXXXIV \quad / \quad 1}{Can binary tests replace all midpoint functions?}
+There is a trap in reducing the variance test of XXVII to indicators. The answer changes if the indicators are first evolved for a controlled time. We give a criterion using one fixed evolution length for all events, including rare events. A version with only three scalar times avoids the nonlinear predictor entirely.
+
+Write $S=K^n$ for a positive self-adjoint Markov contraction in the sense of both order and spectrum. As in XXVII, let $d_n(f)$ and $v_n(f)$ be the mean conditional variances of the middle reading given both ends and given one end, respectively. Put $R=S^2$. For a slice event $A$, set $f=\mathbf1_A$ and
+\[
+ F_j(A)=\ip{f}{R^j(I-R)f},\quad
+ H_k(A)=\sum_{j=0}^{k-1}F_j(A)=\ip{f}{(I-R^k)f}.
+\]
+For $0<\delta<1$ take $k=\lceil5/\delta\rceil$ and $P=R^k$. At each fixed cutoff assume $P$ has positive conductance, with no uniform lower bound assumed. This holds for the finite Wilson cylinder by the strictly positive minimum of its continuous stationary kernel. Consider events with
+\[
+        0<\pi(A)\le1/2,\qquad H_k(A)\le \pi(A)/16.                 \tag{C1}
+\]
+It suffices to verify either of the following inequalities for every such event:
+\[
+ \begin{aligned}
+    d_n(P f)&\ge (1+\delta)v_n(P f)/2,\\
+    F_{2k+1}(A)&\le (1-\delta)F_{2k}(A).
+ \end{aligned}                                                    \tag{C2}
+\]
+Either condition implies
+\[
+ \boxed{\norm{K^n}_{\mathbf1^\perp}\le(511/512)^{1/(2k)}.}          \tag{C3}
+\]
+The second condition uses the same event at times $4kn,(4k+2)n,(4k+4)n$ paired with time zero. Subtracting consecutive correlations cancels the vacuum. The price is evolution for order $1/\delta$ steps of length $n$.
+
+\pagehead{DCXXXIV \quad / \quad 2}{Extract the information from one block}
+The first condition in (C2) implies the second. For every $g$ the additive predictor in XXVII (W3) gives
+\[
+   2d_n(g)-v_n(g)\le
+      \ip g{(I-R)^2(I+R)^{-1}g}\le\ip g{(I-R)^2g}.
+\]
+With $g=P f$ the right side equals $F_{2k}-F_{2k+1}$ and $v_n(g)=F_{2k}$.
+
+Since $F_j$ is a moment sequence on $[0,1]$ with weight $(1-x)$ times the spectral measure of $f$ for $R$, its successive ratios are nondecreasing by Cauchy--Schwarz when positive. Under the second test all ratios through the tested one are at most $1-\delta$. For $0\le j<k$,
+\[
+           F_{2k+j}\le F_{2k}\le (1-\delta)^k F_j .
+\]
+If $F_{2k}=0$, the left side vanishes as well. Summing proves
+\[
+ \mathcal E_P(P f)\le e^{-5}\mathcal E_P(f),\qquad
+                 \mathcal E_P(h)=\ip h{(I-P)h}.                   \tag{C4}
+\]
+Crucially, the block $P$ is used for both Dirichlet forms. Comparing a single final difference to a single initial difference would lose information about the total escape during the smoothing time.
+
+\sub{A third test}
+It even suffices to check (C4) with any constant $\theta<1/144$ in place of $e^{-5}$. This uses the scalar times $2kn,4kn,6kn$ and the event probability. The converse holds up to universal constants after choosing the block length. Indeed a bound $\norm{K^n}_{\mathbf1^\perp}^2\le1-\delta$ implies the second test in (C2) for \emph{every} event by spectral calculus. Consequently the time price in (C3) preserves the order of a small spectral deficit $\delta$ up to absolute factors. No converse for the nonlinear test is needed.
+
+\status{Checking the three times on one charge or on a fixed finite list does not suffice. The proof uses a nearly minimal conductance cut, which may depend on the entire cylinder.}
+
+\pagehead{DCXXXIV \quad / \quad 3}{Why a narrow cut resists smoothing}
+Let $J(\dd x,\dd y)=\pi(\dd x)P(x,\dd y)$, and let $\Phi$ be the infimum of $\mathcal E_P(\mathbf1_A)/p$ over $p=\pi(A)\in(0,1/2]$. Suppose $0<\Phi<1/16$. Choose events satisfying (C1) with $h/p\to\Phi$, where $h=\mathcal E_P(f)=J(A,A^c)$.
+
+Put $g=P f$. Then $0\le g\le1$ and $\norm{g-f}_1=2h$. For $t\in[1/4,3/4]$, $\{g>t\}$ differs from $A$ by mass at most $8h$. Both sides of this cut have mass at least $p-8h$. Clip $u=2g-1/2$ to the interval $[0,1]$. By integrating the indicators of its superlevel sets we obtain
+\[
+              \int |u(x)-u(y)|\,\dd J\ge2\Phi(p-8h).
+\]
+A nonzero integrand requires $f(x)\ne f(y)$ or $|g-f|\ge1/4$ at one endpoint. These have union probability at most $2h+16h=18h$. The clipping map is two-Lipschitz, so by Cauchy--Schwarz,
+\[
+          4\Phi^2(p-8h)^2\le 18h\cdot8\mathcal E_P(g).
+\]
+In particular along these cuts
+\[
+       \liminf\frac{\mathcal E_P(P f)}{\mathcal E_P(f)}
+                \ge\frac{(1-8\Phi)^2}{36}>\frac1{144}.
+\]
+This contradicts (C4) since $e^{-5}<1/144$. Thus $\Phi\ge1/16$.
+
+For completeness, if $w\ge0$ has support of mass at most half, integrate the cuts of $w^2$ to get $2\Phi\norm w_2^2\le\int|w(x)^2-w(y)^2|\,\dd J$. Cauchy--Schwarz bounds the latter by $\sqrt{8\mathcal E_P(w)}\norm w_2$. Apply to the positive and negative parts about a median. Their energies sum to at most the full energy, and their squared norms sum to at least the variance. Hence $\mathcal E_P\ge(\Phi^2/2)\Var$. As $P=K^{2nk}$ has nonnegative spectrum, this proves (C3).
+
+\pagehead{DCXXXIV \quad / \quad 4}{A finite alphabet can give a false margin}
+To test the unsmoothed alternative take the stationary Gaussian transition $X\mapsto sX+\sqrt{1-s^2}\,\xi$ on $\R^d$ with independent standard Gaussian noise, $0<s<1$. Let $n=1$. A linear coordinate has eigenvalue $s$, so the gap can approach zero. Nevertheless every nonconstant $f$ with at most $m\ge2$ distinct real values satisfies
+\[
+       \boxed{\frac{d_1(f)}{v_1(f)}
+           \ge\frac12+\frac{1}{2(4(m-1)^2-1)}.}                  \tag{C5}
+\]
+In particular every event passes an unsmoothed test with threshold $2/3$.
+
+For independent standard Gaussians $X,\xi$ define
+\[
+ D(z)=\tfrac12\E|f(X)-f(z X+\sqrt{1-z^2}\,\xi)|^2 .
+\]
+On $0\le z\le1$ this function is concave, since its Hermite expansion is $\sum_{\ell\ge1}a_\ell(1-z^\ell)$ with $a_\ell\ge0$. This follows by applying the Gaussian transition to the coefficients of $\exp(t\cdot X-|t|^2/2)$ and using completeness. Write $u=s^2$ and $t=2u/(1+u)$. Conditional independent midpoint replicas sharing one end have coordinate correlation $u$. Replicas sharing both ends have correlation $t$, since their conditional mean is $s(X+Z)/(1+s^2)$ for ends $X,Z$ with correlation $u$. Hence the ratio is $D(t)/D(u)$.
+
+\sub{A discrete fact about repeated values}
+For any real sequence $b_0,\ldots,b_r$ using at most $m$ values,
+\[
+              |b_r-b_0|^2\le (m-1)\sum_{j=1}^r|b_j-b_{j-1}|^2 .
+\]
+Delete the segments between repeated values until the remaining path is simple. The two endpoints retain their values and the sum of squared increments cannot increase. At most $m-1$ increments remain. Apply Cauchy--Schwarz.
+
+\pagehead{DCXXXIV \quad / \quad 5}{Subdivide the angle and return to Wilson time}
+Put $\alpha=\arccos u$, $r=2(m-1)$ and $w=\cos(\alpha/r)$. Apply the preceding inequality to $b_j=f(X\cos(j\alpha/r)+\xi\sin(j\alpha/r))$. Every adjacent Gaussian pair has correlation $w$, and the endpoint pair has correlation $u$. Averaging yields
+\[
+                    D(w)\ge D(u)/(r(m-1)).
+\]
+We have
+\[
+ \frac{1-w}{1-u}
+  =\frac{\sin^2(\alpha/(2r))}{\sin^2(\alpha/2)}
+       \le\frac{2}{(1+u)r^2}
+\]
+by $\sin x\le x\le \tan x$ for $0\le x<\pi/2$. Thus
+\[
+      0\le\lambda=\frac{t-u}{w-u}
+      \le\frac{u}{1+u-2/r^2}\le\frac1{2-2/r^2}<1 .
+\]
+Concavity now gives
+\[
+ \frac{D(t)}{D(u)}\ge 1-\lambda+\frac{\lambda}{r(m-1)}
+       \ge\frac12+\frac1{2(r^2-1)} .
+\]
+This proves (C5) uniformly in dimension, even if the events use arbitrarily many independent copies.
+
+\sub{Scope for the physical transfer}
+For the finite Wilson cylinder one may use a generating algebra of invariant events in (C1)--(C2), for instance finite Boolean combinations of balls from a countable base of the compact metric orbit space. They are dense in event probability by the monotone class argument. Indicators then converge in second norm. All forms here are continuous in that norm, and a strict cut inequality persists under approximation. If the approximant has mass above half take its complement. The proof needs cuts strictly below the threshold only.
+
+At $n$ of fixed physical thickness a common $\delta>0$ yields a uniform regulated gap by (C3). The unsmoothed finite-alphabet obstruction is an example for the Gaussian semigroup. It does not establish failure for Wilson. The event comparison with the required uniformity is unproved for Wilson in the continuum regime.
+
+\status{The last step on page 3 is the usual conductance argument, as in Volume XV. The extra step here is to control the escape of a smoothed cut at the same block length as its normalization.}

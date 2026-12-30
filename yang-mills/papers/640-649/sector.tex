@@ -1,0 +1,109 @@
+\pagehead{DCXLV \quad / \quad 1}{An orbit can hide a common boundary variable}
+A fixed raw end and a fixed gauge orbit give different bridge tests. We construct connected spatial cell complexes with the fundamental $\mathrm{SU}(2)$ Wilson action, unit time stride, any fixed finite $\lambda=\beta_s\ge0$ and
+\[
+                      0<\beta=\beta_t\le e^{-\lambda}/512 .
+\]
+On a sequence of these complexes the physical transfer has a uniform positive gap, every raw bridge passes the two-site test, and yet
+\[
+                \sup_{r\ge0}\Delta_r^{\rm orbit}\longrightarrow -1 .
+                                                               \tag{G1}
+\]
+The vertices can have large degree. We give a separate estimate for the ordinary cubic lattice on page 6 of this section.
+
+\sub{Spatial geometry}
+Join a root to one other vertex by $16M$ internally disjoint paths of two edges each. Pair these paths and fill each designated four-cycle with a single plaquette. Call this collection a fan. Join $L$ fans at the root, keeping their remaining vertices disjoint. Each spatial link belongs to exactly one plaquette. Use the electric kernel $p(x,y)\propto\exp(\beta x\cdot y)$ on each link, viewing unit quaternions as $S^3$ with $x\cdot y=\Re\tr(x^{-1}y)/2$. Use spatial weights $\exp(\lambda Q)$ for the normalized real trace $Q$ of each plaquette, split equally across consecutive time steps.
+
+\sub{Raw gap and bridge}
+The raw transfer is a product over plaquettes. Even with any common positive arrival weight, two transition rows on a four-link block have log ratio oscillation at most $16\beta$. Their total variation distance is at most $\tanh(4\beta)$ by DCXXXVI.2. This applies to the ground transform and to either conditional direction of a raw two-site bridge. Iterating the oscillation contraction for the reversible chain, or for the two conditional kernels in succession, bounds the centered eigenvalue or maximal correlation by $\tanh(4\beta)$. The kernels are compact and smooth. Conditional operators tensorize, with the largest centered norm attained on a single factor. The physical transfer is a restriction, so its energy gap is at least $-\log\tanh(4\beta)$.
+
+\pagehead{DCXLV \quad / \quad 2}{Keep the relative orientation of the ends}
+The physical sector is nontrivial. A plaquette trace has positive variance in the product ground measure, and its centered Rayleigh quotient for the normalized transfer is strictly positive and independent of $M,L$. Indeed the series of $\exp(\beta x\cdot y)$ tests all polynomial moments with positive weights, and polynomials are dense. The spatial half weights are invertible. Thus the gap also has a finite upper bound at fixed parameters.
+
+\sub{Path coordinates}
+At a degree-two internal vertex, quotienting the two consecutive links gives their product. The pushforward of Haar is Haar. The product of the two electric transitions induces $p^{*2}$ on this coordinate since the increments are central and independent. The plaquette weight depends only on the two path products $U=(u_1,u_2)$ through $Q(U)=u_1\cdot u_2$. Hence a path pair has electric kernel
+\[
+              k(U,V)=p^{*2}(u_1,v_1)p^{*2}(u_2,v_2).
+\]
+For a bridge the interior reference on each pair is proportional to $e^{\lambda Q(U)}\,\dd U$. Denote the normalized law by $\nu$.
+
+\sub{Physical endpoint conditioning}
+Start all paths at $1$. Fix representatives at the final end after three transitions. To obtain the physical bridge, average the unnormalized raw path measure over vertex gauges of the final end, then normalize. Indeed the transfer commutes with simultaneous gauge changes, so successive gauge projections combine into one at the end when the insertions are gauge invariant. The fixed starting representative is immaterial.
+
+In one fan let the root gauge be $a$ and the other gauge $b$. Simultaneously conjugating by $a^{-1}$ preserves the start, all weights and all physical readings. The final path $azb^{-1}$ becomes $zh$ with $h=b^{-1}a$. For several fans these variables have independent Haar priors. Their path integrals factor, so the conditional laws still factor across fans for the local plaquette readings. Within one fan all pairs share $h$.
+
+\pagehead{DCXLV \quad / \quad 3}{A plaquette measures the hidden orientation}
+Consider a pair starting at $(x,x)$ and ending at $(z,z)$. Write $t=x\cdot z$, $m=\E_\nu Q$ and $v=\Var_\nu Q$. The conditional mean of $Q$ is the same at both interior times by reversal and an orthogonal transformation interchanging $x,z$. Write it as $f(t)$. At $c=\beta^2/4$ we have
+\[
+ f(t)=f_0+A c^3t+R(t),\qquad
+ A=(1+m)v/8,\qquad |R(t)|\le8000c^4 .                          \tag{G2}
+\]
+The constant $f_0$ is independent of $t$. In particular $A\ge e^{-2\lambda}/32$ since symmetry gives $m\ge0$, $\nu$ dominates $e^{-2\lambda}$ times Haar product, and the reference variance is $1/4$.
+
+\sub{Derivation}
+Use independent $U,V\sim\nu$. Form the three factors $k((x,x),U)$, $k(U,V)$ and $k(V,(z,z))$. Expand their product in the deviations $k-1$. Every term missing one deviation gives an integral independent of $t$, with or without the insertion $Q(U)$. For example, omitting the middle deviation separates the two integrations. The linear coefficients in $c$ of the three deviations are
+\[
+       x\cdot(u_1+u_2),\qquad
+       u_1\cdot v_1+u_2\cdot v_2,\qquad
+       z\cdot(v_1+v_2).
+\]
+The product of these three coefficients has integral $Bt$ with $B=(1+m)^2/8$. With insertion $Q(U)-m$ its integral is $At$. Indeed for $i=1,2$ the matrix $\E[(u_1+u_2)u_i^\top]$ is $(1+m)I/4$ by orthogonal invariance and its trace. With the centered insertion it is $vI/4$. Contracting these matrices and summing over $i$ proves both coefficients.
+
+\pagehead{DCXLV \quad / \quad 4}{Uniform control and a pair of readings}
+For $\beta\le1/4$ the unnormalized convolution integral is
+\[
+ \int e^{\beta(x+y)\cdot u}\,\dd u
+    =1+\beta^2|x+y|^2/8+R_1,\qquad |R_1|\le4\beta^4/3 .
+\]
+Use evenness and the fourth-order bound $(2\beta)^4\cosh(1/2)/24$. Its normalizer, the average over $y$, is at least one. Division gives $|p^{*2}(x,y)-1-c\,x\cdot y|\le48c^2$. Each pair deviation has error at most $100c^2$ after the linear term and size at most $4c$, since $c\le1/64$. The product of the three deviations has error at most $100(16+8+4)c^4=2800c^4$.
+
+Let $S$ be the expanded product omitting the triple deviation and $D$ the full integral. Both $S$ and the full product differ from one by at most $13c$ and exceed $.8$. Thus $f_0=\E[Q(U)S]/\E S$ satisfies $|f_0|\le1$, $|f_0-m|\le33c$. Subtract $f_0$ before dividing by $D$. The error in (G2) is at most
+\[
+      (5600+33|B|+13A)c^4/.8\le8000c^4 .
+\]
+
+\sub{Balanced ends}
+Take $M$ pairs ending at each of the eight signed basis quaternions $\pm e_j$, the two paths of a pair always equal. After averaging gauges, the four numbers $t_j=1\cdot(e_jh)$ are orthogonal coordinates of $h$. Their posterior is invariant under signed permutations because each end contributes the same pair integral evaluated at $\pm t_j$. Consequently $\Var(t_1)=1/4$. By (G2) and the chosen $\beta$,
+\[
+       \sqrt{\Var(f(t_1))}\ \ge A c^3/2-8000c^4\ge A c^3/4 .
+\]
+The variance on this line is over the common relative orientation after conditioning on the end orbits.
+
+\pagehead{DCXLV \quad / \quad 5}{Failure at every averaging depth}
+On each interior slice average the $M$ plaquette traces from the group ending at $+e_1$. Call the readings $F,G$. Given $h$ the pairs are independent and the conditional means of both readings equal $f(t_1)$. Their conditional variances are at most $1/M$, and reversal gives equal marginal variances. With $w=(A c^3/4)^2>0$ this yields
+\[
+   \Var(F)\ge w,\qquad
+   \E(F-G)^2\le 4/M,\qquad
+   \gamma_{\rm orbit}\le 2(1-\mathrm{Corr}(F,G))\le 4/(Mw).
+\]
+Both readings use physical loops. The shared information is observable after the gauge quotient.
+
+\sub{From one exceptional orbit to a typical occurrence}
+Fix $\eta>0$ and take $M$ so large that the last bound is strictly below $\eta$. By positivity and continuity of the finite kernels the same test certifies $\gamma_{\rm orbit}<\eta$ on an open neighborhood of the chosen final configuration, keeping the start fixed. The probability $p_*>0$ of that neighborhood for a single raw fan after one ground-transformed step from the identity is independent of $L$. For the whole graph a hit in any fan suffices by the factorization on page 2. Under the raw transition the fans are independent.
+
+Let $x$ be the identity orbit and $P$ the normalized physical transition. In (N2) take $y=x$ and $u=1$, then average the far endpoint with law $P^{r+1}(x,\cdot)$. The first interior point has law $P(x,\cdot)$, the raw one-step law pushed to orbits. For all $r$, including zero by taking the minimum,
+\[
+        -1\le\Delta_r^{\rm orbit}
+          \le\int\gamma_{\rm orbit}(x,z)P(x,\dd z)-1
+          \le\eta+2(1-p_*)^L-1 .
+\]
+Increasing $L$ after choosing $M$ proves (G1) by a diagonal sequence. No claim about the size of the neighborhood is needed. The full raw bridge estimate remains uniform throughout.
+
+\pagehead{DCXLV \quad / \quad 6}{What bounded vertex degree restores}
+For the ordinary cubic torus at unit stride we can keep the last gauge variables and prove a positive physical test at small couplings. Use $d=6$, $b=\tanh\beta_t$, $q=12\tanh\beta_s$ and
+\[
+              D=1-q-\frac{2db^2}{1-db}.
+\]
+When $db<1$ and $D>0$ the physical two-site bridge satisfies
+\[
+                \rho_{\rm orbit}\le b/\sqrt{(1-q)D}.              \tag{G3}
+\]
+This applies to the normalized trace potential of DCXXXVI. At $b\le1/10$, $q\le1/4$ the right side is below $.18$.
+
+\sub{Proof}
+Fix raw representatives of both ends and integrate the final vertex gauges $h$. Denote the interior raw slices by $U,V$. Given $V$, the conditional law of $U$ does not involve $h$. For two inputs $V,V'$ couple the outputs to minimize expected link mismatches $D_U$. Resampling each link conditionally in that coupling and summing as in (WC2) gives $D_U\le qD_U+bD_V$, where $D_V$ counts the input mismatches.
+
+In reverse, given $U$, couple $(V,h)$ by minimizing total link and vertex mismatches. Each affected plaquette or electric factor changes the one-variable conditional law by at most $\tanh$ of its coupling, by the log ratio bound. Each final link touches two gauges. Each gauge sees at most $d$ links and $d$ neighboring gauges. Summing by the source of a change gives
+\[
+ D_V\le qD_V+bD_U+dbD_h,\qquad D_h\le 2bD_V+dbD_h.
+\]
+This gives $D_V\le bD_U/D$. The two conditional kernels in succession contract the link mismatch Lipschitz seminorm by $b^2/((1-q)D)$. On centered tests the resulting operator is positive self-adjoint, with continuous kernel. Its nonzero eigenfunctions are bounded and their seminorms are finite, giving (G3) by restriction to orbit readings. The high-degree example violates the degree control used here.

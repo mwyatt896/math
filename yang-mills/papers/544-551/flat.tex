@@ -1,0 +1,35 @@
+\pagehead{DXLVI \quad / \quad 8}{Delete the whole local cube exactly}
+The 27 frequencies in (Q8) can be replaced by a bounded signed average supported away from each coordinate plane. We can then make the spatial weight vanish on the entire support of $DD-WW$, with no divisibility requirement on the periods.
+
+On each axis use $H=20r$, period $L$ and circular distance $|y|$. The original size hypothesis implies $L/H\to\infty$. For $4H<L$ put
+\[
+ \Phi(y)=2(1-|y|/(2H))_+-(1-|y|/H)_+,\qquad
+ K_0(q)=L^{-1}\sum_y\Phi(y)e^{-iq y}.
+\]
+Thus $0\le\Phi\le1$, $\Phi=1$ through $H$ and $\Phi=0$ from $2H$ on. Each triangle has nonnegative Fourier weights of sum one by autocorrelation. Hence $\|K_0\|_1\le3$, $\|K_0\|_\infty\le4H/L$. Convolution below uses counting measure. Let $P_0$ keep $|q|<c/H$. For $c=1/10$ and $L/H$ sufficiently large,
+\[
+ \|P_0(a*K_0)\|_1\le(1+cL/(\pi H))\|K_0\|_\infty\|a\|_1
+                         \le\tfrac14\|a\|_1.
+\]
+Iterate $m_0=P_0 K_0$, $m_{j+1}=P_0(m_j*K_0)$. Then $m=\sum_jm_j$ has $\|m\|_1\le1/3$ and
+\[
+ J=K_0+m*K_0-m,\quad P_0J=0,\quad \|J\|_1\le13/3 .
+\]
+Write $\widehat m(y)=\sum_q m(q)e^{iqy}$. All these arrays are real and even. The multiplier
+\[
+ w(y)=\widehat J(y)=\Phi(y)-(1-\Phi(y))\widehat m(y)
+\]
+lies in $[-1/3,1]$ and equals one through $H$, so $\sum J=1$.
+
+\pagehead{DXLVI \quad / \quad 9}{The comparison retains its normalization}
+Use the product of the three $J$ arrays as a signed averaging operation $\mathcal J$. The real-space weight for $Z-\mathcal J$ is $1-\prod_i w_i(y_i)$. It is nonnegative, zero throughout the cube of radius $20r$ and between $2/3$ and $4/3$ outside radius $40r$. By (U1),
+\[
+       (Z-\mathcal J)S_{DD}=(Z-\mathcal J)S_{WW}                  \tag{Q9}
+\]
+exactly at every temporal frequency. This holds without separate reflection symmetry for $W$.
+
+For $A\ge1$, $\sum_{|q|>A/H}|J(q)|\le C/A$. Indeed a triangle of width $H$ has weights $|\sum_{j=1}^H e^{ijq}|^2/(LH)\le C/(LHq^2)$ away from zero. Sum the tail for both widths and use the support of $m$.
+
+To show $\mathcal J T_b\to3d/(512\pi)$, first restrict to $c\le H|q_i|\le A$ on every axis. The proof of (Q7) is uniform there by the sequence criterion. For the remaining frequencies with every $H|q_i|\ge c$ we need only $T_b(q)\le C$. The equal-time bound on page 5 is unchanged. For $1\le n\le b$, (M4)'s absolute estimates give $C_n(q)\le C n^{-5}$ since (S3) costs $O(r^3)$ and the principal sum is bounded by its phase-free sum. With $n=\lfloor b/h\rfloor$, $1\le h\le b$, this implies $b^5\mu_q(u\le h)\le C h^5$ by $\lambda^{n-1}\ge e^{-1}$ there. Apply page 6's dyadic bound. The product tail costs $O(1/A)$. Send $A\to\infty$ last.
+
+Thus (Q8) with $\mathcal J$ replacing $E$ suffices. The change identifies an exact distant contribution. Its size and sign after the temporal test remain open.

@@ -1,0 +1,122 @@
+\pagehead{DCXXXII \quad / \quad 1}{An exact test of the color quotient}
+Use the noncompact Maxwell reference of XVI, CDXCV.2, on the spatial torus of side $N$ with infinite discrete time. Take $d$ independent copies, identified with the Lie algebra of a compact connected group of simple Lie algebra and dimension $d$, in an invariant orthonormal basis. First quotient by linear gradients and remove all spatially constant modes on each slice. Next quotient each slice by a \emph{single} common adjoint color rotation of all its modes. This is a global symmetry of the reference process. It is not the local nonabelian Wilson law.
+
+The question is how much knowing the relative orientation of the two boundary slices changes XXVII's averaged criterion. Let $X,Y,Z$ denote standardized slices spaced $n$ steps apart. Write $[X]$ for the color orbit. For any nonconstant invariant square-integrable $f$, put
+\[
+ \begin{aligned}
+ v(f)&=\E\,\Var(f(Y)\mid [X]),\\
+ d_{\rm orb}(f)&=\E\,\Var(f(Y)\mid [X],[Z]),\\
+ d_{\rm full}(f)&=\E\,\Var(f(Y)\mid X,Z).
+ \end{aligned}
+\]
+Write $c_{\rm orb},c_{\rm full}$ for the infima of the corresponding ratios to $v$. In both infima the midpoint test is invariant. Allowing separate orbit representatives at the two ends conceals their relative orientation.
+
+\sub{Result in the large spatial box}
+Put $\omega_*=2\arsinh(\sin(\pi/N))$, $\tau=n\omega_*$, $q=e^{-2\tau}$. Uniformly as $n/N\to0$, $n\ge1$,
+\[
+ \boxed{c_{\rm full}=\frac{1+3q}{(1+q)^3},\qquad
+      c_{\rm orb}-c_{\rm full}\asymp \tau^3 .}                    \tag{G1}
+\]
+In particular $c_{\rm orb}=1/2+3\tau/4+O(\tau^3)$. The constants may depend on the fixed group. The infimum includes arbitrarily high nonlinear degrees.
+
+\status{The earlier Maxwell calculation tested prediction from one coarsened record. Here the two records are full transverse slices with their color frames independently hidden. Their orientation matters, but its loss does not restore a uniform margin.}
+
+\pagehead{DCXXXII \quad / \quad 2}{Resolve all the Gaussian degrees}
+Index real transverse modes by $i$, counting polarizations and using real sine and cosine coordinates for conjugate pairs. For spatial momentum $k=2\pi j/N\ne0$ set
+\[
+ \omega_i=2\arsinh\left(\sqrt{\sum_\ell\sin^2(k_\ell/2)}\right),
+ \quad t_i=n\omega_i,\quad q_i=e^{-2t_i}.
+\]
+Indeed the action is half the squared discrete curl summed over faces. The transverse constraint removes the longitudinal cross term in the time differences. Each remaining spatial mode has precision diagonal $2+4\sum_\ell\sin^2(k_\ell/2)$ and time neighbors $-1$. The inverse at lag $u$ is $e^{-\omega_i|u|}/(2\sinh\omega_i)$ by substitution. Standardizing gives independent $d$-vectors with identity covariance and correlations $\sqrt{q_i}$ across each step of the triple, $q_i$ across the two ends. Regression gives a reversible Markov chain, which descends to orbits since the transition commutes with the common rotation. Thus $\E[f(Y)\mid X]$ is already orbit measurable.
+
+For one coordinate, the conditional mean given both ends is
+$\sqrt{q_i}(X_i+Z_i)/(1+q_i)$ with variance $b_i=2q_i/(1+q_i)$. For each multivariate Hermite monomial of squared norm one, let $m_i$ count its degree in color block $i$. Then
+\[
+   v=1-e^{-2T},\qquad d_{\rm full}=1-\prod_i b_i^{m_i},
+             \qquad T=\sum_i m_i t_i .                          \tag{G2}
+\]
+Both forms are diagonal. Indeed two independent samples given the same conditioning variables have cross covariance $q_i$ or $b_i$ respectively. Pairing Gaussian generating functions $\exp(u\cdot Y-|u|^2/2)$ gives the exponential of the cross pairing in the parameters, proving the assertion by coefficients. Gaussian polynomials are dense by uniqueness of the Fourier transform applied to an orthogonal function times Gaussian density, whose Laplace transform is entire.
+
+There is no invariant linear test, since a fixed vector would be central. The centered squared norm of a slowest mode is invariant and has degree two. Thus the exact first orbit energy is $2\omega_*$ by the same Hermite calculation on the one-step transfer.
+
+\pagehead{DCXXXII \quad / \quad 3}{Isolate the slow quadratic space}
+Let $\mathcal V$ be the invariant degree-two space supported on modes of energy $\omega_*$. By (G2) its ratio is $c_2=(1+3q)/(1+q)^3$. This equals $1/2+(3\tanh\tau-\tanh^3\tau)/4$. Away from this space every Hermite term of degree at least two has ratio $r$ with
+\[
+                r-c_2\gtrsim\min(T,1).                          \tag{G3}
+\]
+Here and below $\tau$ is sufficiently small. Indeed $b_i=e^{-t_i}/\cosh t_i$, so $r\ge1/(1+e^{-T})$. For $T\ge4\tau$ this suffices. Near zero use the expansion $1/2+T/4+O(T^3)$ and $3\tau/4\le3T/16$, and away from zero use monotonicity. For $T<4\tau$ the degree is bounded. Taylor expansion in (G2) gives
+\[
+ r=\tfrac12+\tfrac14\left(T+\sum_i m_i t_i^2/T\right)+O(T^2).
+\]
+The sum divided by $T$ is at least $\tau$. The second distinct frequency is at least $5\omega_*/4$ for large $N$, since its ratio to $\omega_*$ tends to $\sqrt2$ by the dispersion on page 2. Thus $T\ge(2+1/4)\tau$ outside the slow pairs. This proves (G3) and $c_{\rm full}=c_2$.
+
+\sub{Control cancellations with all other tests}
+Write $Rf=\E[f(Y)\mid X,Z]-\E[f(Y)\mid [X],[Z]]$. Orthogonality gives $d_{\rm orb}=d_{\rm full}+\|Rf\|_2^2$. For invariant centered $h\perp\mathcal V$ put $D(h)=d_{\rm full}(h)-c_2v(h)$. Then
+\[
+      D(h)\gtrsim\tau v(h),\qquad \|Rh\|_2^2\lesssim D(h).
+\]
+Indeed the best additive predictor from XXVII (W3) is orbit measurable. Its error minus $d_{\rm full}$ has multiplier $(1/(1+e^{-2T})-r)(1-e^{-2T})$, at most $C\min(T,1)(1-e^{-2T})$ by $r\ge1/2$. Apply (G3). The splitting preserves invariance because rotations preserve the slow subspace and Hermite degrees.
+
+\pagehead{DCXXXII \quad / \quad 4}{Use other modes to register the two ends}
+Take a slowest block $X_0,Y_0,Z_0$ and the test $f=|Y_0|^2-d$. Its full predictor equals a constant plus
+\[
+             \frac{q}{(1+q)^2}
+           (|X_0|^2+|Z_0|^2+2Z_0^\top X_0).
+\]
+Only the cross term needs an alignment. Choose $M\asymp\tau^{-3}$ independent other real modes with $t_i$ between fixed positive constants. Indeed for representatives $-N/2\le j_\ell<N/2$, $\omega_i\asymp |j|/N$. Use $N/(8n)\le|j|\le N/(4n)$, counting real modes. Then the $q_i$ are bounded below uniformly. Form
+\[
+      A=\frac1M\sum_i Z_i X_i^\top/q_i,\qquad
+      O=A(A^\top A)^{-1/2}.
+\]
+The matrix $A$ is almost surely invertible for $M\ge d$, by the joint density and a nonzero determinant polynomial. Under independent orthogonal rotations of the two ends, $O$ transforms as $O\mapsto U_Z O U_X^\top$. Thus $Z_0^\top O X_0$ is a function of the two orbits. On singular matrices use zero for the estimator.
+
+Since $\E A=I$, entrywise independence across modes and bounded fourth moments give $\E\|A-I\|_F^p\lesssim M^{-p/2}$ for $p=2,4$. The same holds for $O-I$ since the polar factor minimizes Frobenius distance to $A$ among orthogonal matrices by singular value decomposition. Write $Z_0=qX_0+\sqrt{1-q^2}\,G$ with independent standard Gaussian $G$. The symmetric part of $O-I$ equals $-(O-I)^\top(O-I)/2$. Independence of the auxiliary modes now gives
+\[
+   \E|Z_0^\top(O-I)X_0|^2\lesssim M^{-2}+(1-q^2)/M\lesssim\tau^4 .
+\]
+Thus $\|Rf\|_2^2\lesssim\tau^4$. Since $v(f)=2d(1-q^2)\asymp\tau$, we have $c_{\rm orb}\le c_2+C\tau^3$. Using an unconstrained estimate of the relative rotation would lose a power here.
+
+\pagehead{DCXXXII \quad / \quad 5}{A rotation derivative prices the missing angle}
+Every unit vector $u$ in $\mathcal V$ has the form
+\[
+          u(Y)=\sum_{a,b} C_{ab}(Y_a^\top Y_b-d\,\delta_{ab}),
+ \qquad C=C^\top,\qquad 2d\|C\|_F^2=1 ,
+\]
+with slow indices only. Indeed a commuting symmetric color matrix is scalar since its eigenspaces are ideals. A commuting skew matrix $J$ satisfies $[Jx,y]=J[x,y]$. The latter map in $y$ is symmetric as a product of commuting skew matrices and also skew, hence zero. Thus $J=0$. The normalization follows by diagonalizing $C$.
+
+The only term of the full predictor lost on the orbits is the unpredictable part of $F=\sum C_{ab}X_a^\top Z_b$, times $2q/(1+q)^2$. Rotate all $Z_i$ by the same one-parameter adjoint rotation with nonzero skew generator $H$ of Frobenius norm one. Let $\partial$ be its derivative, $h=\partial F$. The derivative of the log joint density is
+\[
+             U=\sum_i \frac{q_i}{1-q_i^2} X_i^\top H Z_i .
+\]
+Indeed the quadratic marginal terms are rotation invariant. For any square-integrable orbit estimator $g$, the rotation preserves $g$ and Lebesgue measure. Differentiating the integral of $(F-g)h$ times the joint density gives
+\[
+            \E[(F-g)(\partial h+hU)]=-\E h^2 .
+\]
+First use bounded $g$ by change of variables in the integral, then approximate in second norm.
+
+The same Gaussian decomposition as on page 4 gives $\E h^2=(1-q^2)\|C\|_F^2\asymp\tau$ because the part using only $X$ cancels by skewness. Also $\|\partial h\|_2=O(1)$, and
+\[
+ \E U^2=\sum_i (e^{4t_i}-1)^{-1}\lesssim\tau^{-3}.
+\]
+Sum the shells of integer radius $j\ge1$, with $O(j^2)$ modes and $t_i\gtrsim \tau j$. Up to $1/\tau$ use $C/(\tau j)$, then exponential decay.
+
+\pagehead{DCXXXII \quad / \quad 6}{What survives projection and perturbation}
+The fourth norms of $h$ and $U$ are bounded by a constant times their second norms. Indeed diagonalize a centered Gaussian quadratic as $\sum_j a_j(G_j^2-1)$ in independent standard normals. Expanding the fourth moment leaves only single indices and pairs, with total at most $C(\sum a_j^2)^2$. Hence
+\[
+ \|\partial h+hU\|_2\lesssim 1+\sqrt{\tau}\,\tau^{-3/2}\lesssim \tau^{-1}.
+\]
+By Cauchy--Schwarz on page 5, $\|F-g\|_2^2\gtrsim \tau^4$. Thus for every $u\in\mathcal V$,
+$\|Ru\|_2^2\gtrsim\tau^4\|u\|_2^2\gtrsim\tau^3 v(u)$.
+
+For a centered invariant $f=u+w$ split orthogonally at $\mathcal V$. By page 3,
+\[
+ d_{\rm orb}(f)-c_2v(f)=D(w)+\|Rf\|_2^2
+     \gtrsim D(w)+\|Ru\|_2^2
+     \gtrsim\tau^3 v(f).
+\]
+The middle inequality uses $\|Ru\|_2\le\|Rf\|_2+C\sqrt{D(w)}$. This prevents high nonlinear terms from cancelling the alignment loss. It proves (G1).
+
+\sub{Physical scale and robustness}
+With lattice spacing $\alpha$, $n\alpha$ fixed in the limit and $N\alpha\to\infty$, the margin above one half vanishes. The energy lower estimate (W2) equals $(3/2+o(1))\omega_*$ in lattice units, three quarters of the actual first orbit energy. Even the exact orbit reduction cannot produce a positive limiting mass here.
+
+For any perturbed stationary orbit triple with joint density relative to this one between $a>0$ and $b<\infty$, its constant lies between $(a/b)c_{\rm orb}$ and $(b/a)c_{\rm orb}$. Indeed each expected conditional variance is an infimum of squared prediction errors over the same measurable tests, so each comparison costs one density factor. Thus $b/a=1+o(\tau)$ preserves the leading margin, even for non-Gaussian laws. The ratio bound requires global control on the triple. Agreement of finitely many moments or a local expansion of the Wilson action does not supply it.

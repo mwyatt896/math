@@ -1,0 +1,158 @@
+\pagehead{DV \quad / \quad 1}{Uniform moments inside the slab}
+Here and below $C$ may change between occurrences. For an insertion $F$ write $\langle u,T_Fv\rangle=\E[\bar u(X_-)Fv(X_+)]$. For bounded nonnegative $F$,
+\[
+ \|T_F\|=\lim_{l\to\infty}\Big(\E_{\rm ring}\prod_{j=1}^{2l}F_j\Big)^{1/(2l)}.
+\]
+Reverse alternate slabs on the ring of length $2ls$. The expectation is $\tr[(T_F T_F^*)^l]/\tr K^{2ls}$ by the kernel formula. Take roots at fixed parameters. In particular every deterministic convex average $B$ of interior $\beta V(U_p)$ satisfies
+\[
+                   \E_w e^{cB}\le C. \tag{2}
+\]
+Indeed the ring copies of an interior face are distinct. Apply the rough-face moment bound of XVI, p. 4, with $0<2c<1$, then Jensen for the average.
+
+\sub{The input from the ring}
+For clarity, that bound follows by choosing one axis as time and replacing each selected temporal weight $f_\beta=e^{-\beta V}$ by $f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta})$, $Z_x=\int f_x$, $\sigma=(1-2c)/2$. Normalized convolution is a positive contraction commuting with the original one. Thus each modified transfer is between zero and the original in quadratic order. Schatten H\"older around the ring and eigenvalue monotonicity bound the partition function from above by the original one.
+
+The triangle inequality gives $V(h^{-1}g)\le2V(h)+2V(g)$. The changed weight is at least $f_{(1-2c)\beta}(g) Z_{(1+2\sigma)\beta}/Z_{\sigma\beta}$. The ratio is bounded below by a positive constant for large $\beta$ by the unique nondegenerate minimum at identity. Apply this comparison in each of four directions, then H\"older with exponents four. Each selected plaquette occurs twice, giving the asserted exponent $c$ per face and a constant to the power of the number of faces.
+
+\pagehead{DV \quad / \quad 2}{Transport and differentiation}
+Use signed coordinate paths from a root in one fixed order, writing $P_x$ for transport to $x$. Put $A_e=P_xU_e P_y^{-1}$ for $e=(x,y)$ and
+$X_p=\sqrt\beta\,\ell(P_x U_pP_x^{-1})$ at the base $x$ of a positive face. Here $\ell$ is a smooth equivariant truncated logarithm, exact near identity and odd under inversion. With $\rho_x=1+|x|_\infty$ in root coordinates,
+\[
+ |X_p|\le C\sqrt{\beta V(U_p)},\qquad
+ d(A_e,1)\le C\rho_x(1+B)^{1/2}/\sqrt\beta.
+\]
+Slide the unit step across the later coordinate segments, using at most $C\rho_x$ faces, and apply Cauchy--Schwarz. In each inequality $B$ may be a different deterministic average as in (2). Sums with deterministic absolute weights can use one such average.
+
+For deterministic edge data $a$, use the sum $D_a$ of variations $U_e\mapsto P_x^{-1}\exp(ta_e/\sqrt\beta)P_xU_e$. If the path to $x$ uses $e$, it ends with its inverse and gives a fixed right translation. Otherwise it gives a fixed left translation. Thus $D_a$ has zero Haar divergence. For interior variations,
+\[
+ |D_a(\beta S)-\langle da,X\rangle|+|\langle z,dX\rangle|
+ \le \frac{C(1+B)}{\sqrt\beta}
+ \sum_x \rho_x(|a_x|+|z_x|).                                      \tag{3}
+\]
+Here $d$ in the pairings is the ordinary lattice exterior derivative and $z$ a deterministic three-form. The left gradient of $V$ differs from $\ell$ by $O(d(g,1)^2)$. Moving each insertion to the face base costs at most a constant times the sum of its transformed link distances times $|X_p|$. For a cube, the six signed face products transported to one corner multiply to identity in the boundary cancellation order. The error in adding their logarithms is bounded by a constant times the sum of squared face distances, by Taylor expansion and compactness. Removing the short transports has the same link cost. These are the pointwise versions of XIV, CDLXX.
+
+\pagehead{DV \quad / \quad 3}{Cancellation on distant shells}
+Set $H=kh^{3/2}$ and $\gamma=H/R^2=1/(k\sqrt h)$. Consider a deterministic face test $f$ supported within $C_0R$ of the root, with $\|f\|_\infty\le C_0 H/R^4$. Here $C_0$ is fixed, and constants may depend on it. Its one- and two-norms are at most $CH$ and $C\gamma$. First impose zero total and zero first moments separately on each orientation and color.
+
+On the infinite lattice let $G_0=\Delta^{-1}$ denote the Green convolution for $\Delta=dd^*+d^*d$. Put
+\[
+ g=\chi_M G_0f,\quad a=d^*g,\quad z=dg,\quad \epsilon=f-\Delta g ,
+\]
+where $\chi_M$ is a smooth rescaled cutoff, one to radius $M=R^2$, zero beyond $2M$. These are local tests embedded into the cylinder. The Green kernel has differences of orders $j=0,1,2,3$ bounded by $C_j(1+|x|)^{-2-j}$. On Fourier shells of radius $\rho$ near zero, scaling and six integrations by parts bound each contribution by $C\rho^{2+j}(1+\rho|x|)^{-6}$. Sum dyadically and use smoothness away from zero.
+
+Beyond twice the support radius, subtraction of the constant and linear terms gives $|\nabla^j G_0 f(x)|\le CHR^2\rho_x^{-4-j}$ for $j=0,1$. Indeed, telescope along unit lattice paths and subtract the increments at the starting site. The remainder costs at most $CR^2$ times the supremum of the next two differences. In the inner ball sum the first differences against $\|f\|_\infty$. Consequently
+\[
+ \|a\|_\infty\le CH/R^3,\quad
+ \sum_x\rho_x(|a_x|+|z_x|)\le CHR^2(1+\log M),\quad
+ \|\epsilon\|_1\le CHR^2/M^2 .
+\]
+Each outer dyadic shell costs $O(HR^2)$ in the middle bound. In the last bound the cutoff commutator uses $M^{-2}|G_0 f|+M^{-1}|\nabla G_0 f|$ on $O(M^4)$ sites.
+
+\pagehead{DV \quad / \quad 4}{The smooth test under tilted weights}
+For $Y_f=\langle f,X\rangle$ under the moment restrictions, use $f=da+d^*z+\epsilon$ and (3) to get
+\[
+ |Y_f-D_a(\beta S)|\le
+ C\left(\frac{HR^2(1+\log M)}{\sqrt\beta}+\frac{HR^2}{M^2}\right)(1+B)
+ \le C\gamma(1+B).
+\]
+The ratio of the first coefficient to $\gamma$ is $O(R^4(1+\log M)/\sqrt\beta)$, bounded in both ranges of DIV. Differentiating an arbitrary test $f$ in a box of radius $C_0R$ yields
+\[
+ |D_aY_f-\langle f,da\rangle|
+ \le C\|f\|_1R\|a\|_\infty(1+B)/\sqrt\beta.                        \tag{4}
+\]
+The differential of the log has error of order the face distance, and the rotations of the inserted generators have the link error in (3). Differentiating the transport to a face contributes at most $CR$ generators acting by commutator on $X_p$. For the $a$ on the preceding page, $\langle f,da\rangle\le\|f\|_2^2$ since $dd^*G_0$ is an orthogonal projection and the cutoff is constant around the support. Thus $|D_aY_f|\le C\gamma^2(1+B)$.
+
+For $L(t)=\E_w e^{tY_f}$, Haar integration by parts, leaving the ends fixed, gives
+\[
+ L'(t)=\E_w e^{tY_f}\{Y_f-D_a(\beta S)+t D_aY_f\}.
+\]
+For $0\le t\le c_1/\gamma$ use $xy\le x\log x-x+e^y$ at $x=e^{tY_f}, y=cB$. By (2),
+$L'\le C\gamma(L+tL'/c+C')$. Absorb for small $c_1$ and integrate from $L(0)=\tau\le1$. Negating $f$ gives both exponential moments at scale $\gamma$. Positivity of the insertion kernels makes these bounds operator norm bounds.
+
+\pagehead{DV \quad / \quad 5}{Two displaced reflection planes}
+We now drop both moment conditions. This also works for a face containing time. Take one orientation, one scalar color coefficient array and a spatial in-plane axis $j$. Split at the plane through the root. On the positive side a face center has $j$ coordinate $a=x_j+1/2>0$. At each site write $t=a/R$ and split its unit mass into
+\[
+ F_1=(1+t)^2\delta_x-t(1+t)\delta_{x+Re_j},\qquad F_2=\delta_x-F_1.
+\]
+The first part has zero first moment about plane $0$. The second has zero first moment about plane $-R$ since its mass is $-t$ and its moment about zero is $a$. Indeed the two centered moments divided by $R$ are $t(1+t)^2-t(1+t)^2$ and $(t+1)[1-(1+t)^2]+(t+2)t(1+t)$, both zero. Each lies entirely on the positive side of its own plane. Reverse the directions for the negative half. All new coefficients obey the same size bounds up to fixed factors. Reflect each part with a minus sign about its plane. The resulting odd extension has zero mass and all first moments zero, including in the transverse coordinates.
+
+\sub{Why the reflected sign is correct}
+For each part put the root on its plane and $j$ last in the coordinate path. Reflection reverses the face and shifts its base one step along $j$. The edge conjugating the inverse face is exactly the extra final path step. Thus $Y_F+\theta Y_F$ is the signed extension just constructed. All paths for $F$ lie in the chosen half, including the cut.
+
+Apply the full-ring identity of DV to $e^{tY_F}$. The product $D$ of all insertions is in one spatial half. Given the plane links and the opposite cut, the two halves are independent mirror images, by locality of the plaquette action. Thus $(\E_{\rm ring}D)^2\le\E_{\rm ring}D\theta D$. Spatial reflection commutes with the alternate time reversals. Taking roots gives
+\[
+             \|T_{\exp(tY_F)}\|^2\le\|T_{\exp(t(Y_F+\theta Y_F))}\| .
+\]
+The right side is bounded by the previous page for $|t|\le c_1/\gamma$.
+
+\pagehead{DV \quad / \quad 6}{Returning to the original frame}
+For a part with shifted root, connect the old root to the new root by a common straight path. Relative to the original paths, this connector followed by the new path to a given face differs by at most $CR^2$ elementary interchanges and cancellations. The holonomy error in the vector sum is bounded by
+\[
+                  CHR^2(1+B)/\sqrt\beta .
+\]
+Indeed each interchange contributes a face distance times the magnitude of the scaled field being rotated. Apply the arithmetic-geometric mean inequality to the two scaled face distances and sum with deterministic weights.
+
+The connector also gives a common random adjoint rotation. Bound the norm of the sum in the new frame using a fixed orthonormal basis in the Lie algebra. Rotating this vector preserves its norm. This step allows us to use the fixed-color estimate without inserting a field-dependent color into the reflection argument. Take one original scalar coefficient array at a time and sum over the finitely many colors, orientations, signs and planes. Exponential bounds for each part imply all fixed moment bounds. We have proved
+\[
+ \boxed{\quad\|\langle f,X\rangle\|_{L^q(\mu_w)}\le C_q\gamma,\qquad
+       1\le q<\infty .\quad}                                       \tag{5}
+\]
+The hypotheses are support in $C_0R$ and sup norm at most $C_0 H/R^4$. The ratio of the frame error to $\gamma$ is $O(R^4/\sqrt\beta)$. The $O(R)$ shifts fit the $10M$ margins for large $h$.
+
+\status{The far fields are used only to prove (5). Their supports can overlap across queries. All variations of the actual reported coordinates below use much smaller neighborhoods. The estimate averages over the boundary data under the specified weights. It makes no assertion for an arbitrarily fixed outside configuration.}
+
+\pagehead{DVI \quad / \quad 1}{Each chord needs only a strip}
+Keep the links outside sup radius $11R/2$ of the root, using link tails to define the interior. Denote this exterior by $\OO$. Use a coordinate-path spanning tree of the coarse patch. If $W_e$ is a coarse product and $e=(x,y)$ a nontree edge, write
+\[
+      C_e=P_xW_eP_y^{-1},\qquad Y_e=\sqrt{\beta/h}\,\ell(C_e).
+\]
+Use $i$ to index chord and color, with $n\le Ck^d$ coordinates. Conditional on $\OO$, the tree products are independent Haar and independent of the chord holonomies. Indeed rotations at nonroot coarse vertices leave the latter fixed and act transitively on the tree products with product Haar as the invariant law. Attach the tree only after comparing the loops.
+
+For the extra edge in coordinate $j$, commute its at most $2h$ steps past the later segments in the path to $x$, then cancel. The crossed strips have at most $Ckh^2$ fine faces. Give those signed faces coefficient $1/\sqrt h$ in the chosen color. The resulting $f_i$ has
+\[
+  \|f_i\|_1\le CH,\qquad d^* f_i=J_i,
+\]
+where $J_i$ is the based loop current divided by $\sqrt h$. Set
+\[
+ Q_{ij}=\langle J_i,G_0 J_j\rangle .
+\]
+Use this exact covariance, including all interactions inside the patch. It is a scalar chord matrix tensored with the color identity. As $\Delta\le16I$ and each chord has its own disjoint coarse edge of length at least $h$, $Q\ge I/16$. Also $Q_{ii}\le Ck$ by summing the Green kernel along the bounded number of straight segments of total length $O(R)$. The comparison law $\nu$ exponentiates $\sqrt{h/\beta}\,Z$ for $Z\sim N(0,Q)$, attaches the Haar tree and undoes the rotations. If there are no chords the comparison is exact.
+
+\pagehead{DVI \quad / \quad 2}{A local variation with a small derivative error}
+Let $\chi$ be one within $3R$, zero beyond $5R$, with smooth transition at scale $R$. Put
+\[
+ g_i=\chi G_0 f_i,\quad a_i=d^*g_i,\quad
+ z_i=dg_i,\quad e_i^0=f_i-\Delta g_i,\quad D_i=D_{a_i}.
+\]
+The residual $e_i^0$ is on the transition shell up to one stencil width. There $|\nabla^jG_0 f_i|\le CH/R^{2+j}$ for $0\le j\le2$ by separation from the source. Hence
+\[
+ \|e_i^0\|_\infty\le CH/R^4,\quad
+ \sup_{\operatorname{supp}e_j^0}|da_i|\le CH/R^4,\quad
+ \|a_i\|_1+\|z_i\|_1\le CHR.
+\]
+For the last inequality sum the first differences within $O(R)$ of each source, including the cutoff derivative. Also $\|a_i\|_\infty\le C/\sqrt h$. Indeed the term with no cutoff derivative is $\chi G_0J_i$ up to a commutator of size $CH/R^3$. The sum of $(1+|x-y|)^{-2}$ along each straight segment is bounded. Every varied link and all paths specifying its direction are interior to $\OO^c$.
+
+Write $T_i^0=\langle e_i^0,X\rangle$, $e_i=Y_i-D_i(\beta S)$ and $L_{ij}=D_iY_j-Q_{ij}$. For every fixed finite $q\ge1$ we will use the following bounds in $L^q(\mu_w)$.
+\[
+\begin{aligned}
+ \|T_i^0\|_q&\le C_q\gamma,&
+ \|D_jT_i^0\|_q&\le C_q\gamma^2,\\
+ \|e_i-T_i^0\|_q&\le C_q A,&
+ \|L_{ij}\|_q&\le C_q B_1,\\[-1mm]
+ A&=R^4/\sqrt{\beta h},& B_1&=R^3/(h\sqrt\beta).
+\end{aligned}                                                       \tag{6}
+\]
+The first is (5). By (4) the second costs $CH^2/R^4$ for the leading inner product on the shell and $C_qHR/\sqrt{h\beta}$ for the remainder. Both fit $C_q\gamma^2$.
+
+\pagehead{DVI \quad / \quad 3}{Checking the nonlinear remainders}
+In the common frame each of the $O(R)$ transformed links in the word for $C_e$ has distance from identity of $L^q(\mu_w)$ size at most $C_q R/\sqrt\beta$. The difference between the truncated logarithm of a word and the sum of the signed link logarithms is bounded by a constant times the square of the sum of distances. Near identity this follows by differentiating a product of unitary matrices twice along short paths. Each pair of slots has bounded second derivative. If the sum is bounded below, compactness and the linear bound on individual logarithms give the same inequality.
+
+The linear terms cancel between the word and the face sum by $d^*f_i=J_i$. With the respective normalizations, the word remainder costs $C_q R^4/\sqrt{\beta h}$ and the face remainders cost at most $C_q H R^2/\sqrt\beta$. Use moments of order $2q$ in each square. Applying (3) to $g_i$ costs another $C_q H R^2/\sqrt\beta$ and leaves $T_i^0$ with positive sign in $e_i$. Since $H R^2/\sqrt\beta\le A$, the third estimate follows.
+
+\sub{The fourth estimate}
+Differentiate the actual word, including its two tree paths. Each insertion is transported by a transformed prefix, with one extra link for inverse orientation. The differential of the log and these rotations each differ from the leading answer by at most $C_qR^2/\sqrt\beta$ in the same norm. There are $O(R)$ insertions of size at most $C/h$ after normalization. Their leading sum is
+\[
+ \langle J_j,a_i\rangle=\langle J_j,G_0J_i\rangle ,
+\]
+since $\chi=1$ on a stencil around all these edges. This proves the last bound in (6). The moment estimates are taken with the exterior still random. Dividing any of these estimates by the probability of a rare reply would lose the uniformity we need.
+

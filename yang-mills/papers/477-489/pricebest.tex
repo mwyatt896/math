@@ -1,0 +1,76 @@
+\pagehead{CDLXXXV \quad / \quad 5}{Use the full length of a coarse link}
+Suppose additionally that all four periods are even and at least $100h^2$. In the setting of (B7) the logarithm of the coarse mesh size in the cost per chord can be removed. Two different uses of the geometry of the original links are needed. Put $W_c$ equal to all the coarse products, before any tree rotations.
+
+\sub{A product density bound}
+For each unrotated coarse link, condition on all other coarse links and $X_0$. Its conditional density with respect to probability Haar is at most
+\[
+                     C(1+\beta/h)^{D/2}. \tag{B8}
+\]
+Indeed we can condition instead on all fine links except the $m\ge h$ consecutive fine links making up its product. These links occur in no other recorded coarse product. No plaquette contains two of them. Their conditional weight is a product of one-link weights with log Hessians bounded by $C\beta$ along unit speed geodesics.
+
+For a Lie vector $v$, put $P_i=U_1\cdots U_i$, $P_0=1$ and perform the change
+\[
+         U_i\ \longmapsto\ P_{i-1}^{-1}\exp(v/m)P_{i-1}U_i .
+\]
+This triangular map preserves product Haar. The new prefix of length $i$ is $\exp(iv/m)P_i$ where $i$ here is the integer index. Thus it transports a fiber of the product $x$ to that of $\exp(v)x$, preserving the conditional Haar measures by disintegration. Compare the two signs of $v$ at each original configuration. By the Hessian bound and the arithmetic--geometric mean inequality, the product density $p$ satisfies
+\[
+        p(\exp(v)x)+p(\exp(-v)x)
+                  \ge 2p(x)\exp(-C\beta |v|^2/m).
+\]
+Integrating over a chart ball of radius $c(1+\beta/h)^{-1/2}$ proves (B8). Averaging back over the additional conditioning preserves the bound.
+
+\pagehead{CDLXXXV \quad / \quad 6}{A short perimeter estimate by reflection}
+For any rectangle with sides at most $2h$ in a coordinate plane,
+\[
+                  \E d_\rho(U_{\rm rect},1)^2\le C h/\beta
+                  \qquad(\beta\ge h^{14}).\tag{B9}
+\]
+Use the full periodic law, with normalized chord metric $d_\rho$. Place a corner at zero with in-plane axes $i,j$ positive. Use the common frame and scaled logarithms $X$ of XIV, CDLXX, with these two axes last in order $i,j$. Let $Y_+$ sum one color component of the oriented $ij$ faces. Let $Y_-$ sum the same orientation and color on the patch reflected in $x_j=0$. Reflection reverses orientation, and its base shift is precisely absorbed by the final straight transport along $j$. Given the two cuts the sums are independent negatives in law. Therefore
+\[
+         2\E Y_+^2\le \E(Y_+-Y_-)^2,\qquad
+         Y=Y_+-Y_-=\langle f,X\rangle .
+\]
+The projected variance $\|\Pi f\|_2^2$ on the infinite lattice is at most $Ch$. Indeed it equals $\langle d^* f,\Delta^{-1}d^* f\rangle$. The two boundaries consist of eight segments counting multiplicity. Each boundary point sees a summable bound on each segment by the Green estimate $C(1+|x|)^{-2}$ of XIV, CDLXXVI.
+
+Put $M=h^2$, $g=\chi(\cdot/M)\Delta^{-1}f$, $a=d^*g$, $z=dg$ and $\epsilon=f-\Delta g$, as in (Q9). The common cutoff gives $\langle f,da\rangle=\|\Pi f\|^2$. The same Green bounds give $B(a)+B(z)\le Ch^2 M^{3/2}$ and $\|a\|_\infty\le Ch^2$. On the cutoff annulus, pairing each test point with its opposite at distance $O(h)$ improves $|\nabla^k\Delta^{-1} f|$ to $C h^3 M^{-3-k}$ for $k=0,1$ by one further difference. The cutoff commutator thus gives $|\epsilon|\le Ch^3 M^{-5}$, supported only on that annulus.
+
+\pagehead{CDLXXXV \quad / \quad 7}{The dipole fits a shorter time period}
+Sum the line norms along $j$ exactly as in (Q9). Each of $O(M^3)$ lines has length $O(M)$, with the straight-transport sign for distinct faces. Split the weights by sign. This gives
+\[
+          \|\langle\epsilon,X\rangle\|_2
+          \le C M^3\sqrt M\,h^3 M^{-5}=C .
+\]
+For $y=\|Y\|_2$ the Ward calculation of XIV (P25) now gives
+\[
+ y^2\le Ch+Cy+\frac{C h^4 M^{3/2}}{\sqrt\beta}
+                      +\frac{C h^5}{\sqrt\beta}\le C'(h+y).
+\]
+Indeed the residual is paired by Cauchy--Schwarz. In (P5) and (P3) each rotation error contains a transformed link distance, a scaled face distance and $Y$. Use exponents $2,4,4$ with (P2), (G1) and $\|Y\|_4\le Ch^2$ by summation. The second-order face errors have the same bound by H\"older. For (P6) the $O(h^2)$ faces have paths of length $O(h)$ and $\|a\|_\infty\le Ch^2$, giving the last term. Thus $\E Y_+^2\le Ch$.
+
+In this frame the $j$-links and the bottom $i$-links are identity. Multiplying the faces in each column from bottom to top telescopes to the inverse top link. Multiplying columns in reverse order therefore gives the exact boundary holonomy. For any such ordered product the error of replacing the product minus identity by the sum of the increments is bounded by $C(\sum_p d_\rho(U_p,1))^2$ by unitarity and telescoping. Replacing each increment by the linear Lie term costs at most the same order. By (G1) the combined $L^2$ error is $O(h^4/\beta)$. Using the bound for $Y_+$ in every color yields
+\[
+               \|d_\rho(U_{\rm rect},1)\|_2
+                 \le C(\sqrt{h/\beta}+h^4/\beta).
+\]
+This proves (B9) with the stated period requirement.
+
+\pagehead{CDLXXXV \quad / \quad 8}{Combine the two scales before revealing the masks}
+Charge first for the entire coarse grid $W_c$ alone. In its tree gauge the chord coordinates satisfy (B8) conditional on $X_0$ and the other chord coordinates. Indeed one may first condition on the tree products as well, then rotations of the chord by these products preserve its density bound. The tree products themselves are independent Haar, independent of the rotated chords and $X_0$ by the gauge argument of part 3.
+
+Use the $O(m_e^5)$ coarse faces of part 3 and (B9) to get
+\[
+           \E D_e^2\le C m_e^{10}h/\beta .
+\]
+Thus in part 4 we may replace $s_e$ by $(1+\beta/h)/m_e^{10}$ and the cost per chord by $\log[C(1+\beta/h)^{D/2}]$. The net cost per nonreference chord is at most $C(1+\log m_e)$. In particular
+\[
+                  I(X_0;W_c)\le C N_c+3D\log(1+\beta/h).
+\]
+Next, given $W_c$, use (B4) on the masks and exceptional values alone. The unselected exceptional links still have the former density bound $B_\beta$ given $X_0,W_c$ because they are distinct nonforest coordinates there. Use the mask reference law conditional on $W_c$. This adds at most $H(S)+\E N_{\rm extra}\log B_\beta$, even if the mask reveals information about the coarse products. Reversing the order of observation could fix individual fine factors in the coarse products and invalidate the proof of (B8).
+
+Combining with (B3) on the scales in part 2 gives
+\[
+     \boxed{ I(X_0;Y_0)/v\le C\left(h^{-3/2}\log h+
+                        \frac{\log(1+\beta/h)}{v}\right) .}\tag{B10}
+\]
+This refinement uses the larger period requirement specifically to fit the point-source cutoffs. It remains an estimate on information per spatial site.
+

@@ -1,0 +1,22 @@
+--- test_filter ---
+Exact binomial and monomial evaluations 1632
+Minorant, tail factor and exact cancellation checks passed
+Power accounting for 101 choices of log(q)/log(b) passed
+--- test_geometry ---
+Generic two-column ranks 1260 triple cancellation max residual 3.56e-17
+All four shortest surviving reciprocal lengths passed
+Contact geometry and radial derivatives at three thresholds passed
+--- pairs ---
+DCXVII.B four-column span checks 1792 minimum augmented singular value 6.68824e-06
+DCXVII.B 48 pairs, cancellation and triple residuals below 1e-11
+--- radial ---
+Centered and native inverse identities at 4096 momenta passed
+Axial grid RMS of residual with one or two times, normalized r^4 weight
+m  max_frequency   one_time   two_times
+  4         12     0.002773     0.003243
+  8         24    0.0004891    0.0003642
+ 16         48    5.093e-05    8.744e-06
+ 32         96    8.581e-06    4.259e-08
+ 64        192    1.404e-06    1.748e-11
+128        384    2.229e-07    3.972e-16
+Kernel flat passband, support and pointwise product checks passed

@@ -1,0 +1,195 @@
+
+\pagehead{CDXXII \quad / \quad 1}{An all-distance bound on the full action}
+Use the four-dimensional isotropic action for $\mathrm{SU}(2)$ with factors $\exp(\beta\tr(g_p)/2)$, on a spatial cubic torus with all periods at least four. Fix both spatial endpoints of an open strip of $nb$ fine steps, $n\ge3$, $b\ge1$. Write $Y_j$ for the entire spatial slice at fine time $j$. Then for $0\le\beta\le1/4$,
+\[
+ \boxed{\quad \rho^2(Y_b,Y_{2b}\mid Y_0=a,Y_{nb}=c')
+       \le\begin{cases}.30 & b=1,\\ (.20)^b & b\ge2.\end{cases}\quad} \tag{S1}
+\]
+Here $\rho$ is maximal correlation, the supremum of absolute correlations over nonconstant square-integrable functions under the indicated bridge law. Both the volume and the pin values are arbitrary. We use the original unprojected transfer. This argument is independent of the local trial of CDXX and of the small-$\beta$ series of VIII.
+
+\sub{Keep the last layer of temporal links}
+Apply gauge transformations at successive interior vertices to set all temporal links except the last layer to identity. Keep the last connectors as variables. At fixed temporal links through the penultimate layer the changes of the other variables preserve Haar. Integrating the removed links gives one. This construction leaves the two prescribed endpoints in place.
+
+The original pair law is invariant under independent gauge transformations on the two interior slices. Averaging any two centered tests over those transformations preserves their covariance and decreases their norms. Thus a bound in the changed coordinates for all tests controls the original pair, since the averaged tests have the same values in both gauges.
+
+\sub{Where the gain comes from}
+The estimates below keep the full single-link fields, including the other five plaquettes. They control a conditional pair first, then an entire spatial cut. No uniform cost of inversion on the full lattice is assumed.
+
+\pagehead{CDXXII \quad / \quad 2}{Recenter two interacting links}
+Represent each link by a real unit quaternion. Condition on all variables except two. If they share no plaquette they are independent. Otherwise they share exactly one. Indeed distinct spatial links in a layer share at most one spatial face, across consecutive layers only matching links interact, and two last connectors share only their common spatial edge if adjacent. A connector interacts only with the last interior spatial links incident to its vertex.
+
+Normalized trace of a quaternion product is its real part. Left and right multiplication by a unit quaternion and quaternion conjugation are orthogonal. Thus after an orthogonal change at one site the conditional density relative to two uniform three-spheres is proportional to
+\[
+          \exp(a\cdot X+b'\cdot Y+\beta X\cdot Y),\qquad
+                          |a|,|b'|\le5\beta.
+\]
+Here $X,Y$ are single links. All other incident faces contribute linear fields even beside the fixed endpoints.
+
+Choose independent laws $\mu,\nu$ with linear tilts $a+\beta n'$ and $b'+\beta m$, respectively, where $m=\E_\mu X$, $n'=\E_\nu Y$. Such choices exist by the continuous mean map on two closed unit balls and Brouwer's theorem. Both tilt lengths are at most $3/2$. With $u=X-m$, $v=Y-n'$ the true pair law is
+\[
+                   H\,\dd\mu\,\dd\nu/Z,\qquad
+               H=e^{\beta u\cdot v},\quad Z=\E_{\mu\nu}H\ge1 .
+\]
+Both unnormalized marginals are at least one by conditional Jensen.
+
+Take real $f,g$ centered and unit in the respective independent laws, which can always be achieved by shifts and rescaling. True variances are at least $1/Z$ by minimizing over constants. Thus, writing expectations on the right in the independent laws,
+\[
+       |\op{corr}(f,g)|
+       \le|\E fgH|+|\E fH|\,|\E gH|/Z .                         \tag{S2}
+\]
+The second term retains the change of centering caused by the interaction.
+
+\pagehead{CDXXII \quad / \quad 3}{Three tilted-sphere estimates}
+For a uniform three-sphere tilted by $e^{ht}$ in its first coordinate $t$, let $m_1=\E t$, $u=X-m_1 e_1$. All expectations on this page use the tilted law. For $0\le h\le3/2$ we use
+\[
+\begin{split}
+ 0\le m_1\le3/8,\qquad &\|\E uu^\top\|_{\oo}\le C=.251,\\
+ \|\Cov(u^{\otimes2})\|_{\oo}&\le T_2=.095,\qquad
+ \|\E |u|^2 uu^\top\|_{\oo}\le M=.26 .
+\end{split}                                                      \tag{S3}
+\]
+The tensor space has its Euclidean norm. Here is a finite rational proof of the constants, with the interval loop supplied in \texttt{sphere.py}.
+
+Write $v=t-m_1$, $w=1-t^2$, $p=\E v^2$, $q=\E w$, and
+\[
+                A=\E v^4,\quad B=\E v^2 w,\quad D=\E w^2 .
+\]
+Given $t$, the transverse vector is uniform on the two-sphere of radius $\sqrt w$. The eigenvalues for the first and last matrix bounds in (S3) are respectively $p,q/3$ and $A+B,(B+D)/3$. For the quadratic covariance the scalar block on $e_1e_1^\top$ and the normalized transverse identity is
+\[
+        \begin{pmatrix}
+             A-p^2 &(B-pq)/\sqrt3\\
+             (B-pq)/\sqrt3 &(D-q^2)/3
+        \end{pmatrix}.
+\]
+The mixed and transverse traceless eigenvalues are $2B/3$ and $2D/15$. The antisymmetric sector vanishes. Indeed the unit two-sphere has coordinate second moment $1/3$, fourth moment $1/5$ and mixed square moment $1/15$ by uniformity of its first coordinate and the sum of squares. Substitute these in the quadratic form against a symmetric matrix. Odd transverse moments vanish, leaving exactly these blocks.
+
+\pagehead{CDXXII \quad / \quad 4}{A rational check with no sampling gap}
+Let $m_j=\E t^j$ and $c_{2l}=\binom{2l}{l}/((l+1)4^l)$, $c_{2l+1}=0$, the untilted moments. Define
+\[
+ J_j(x)=\sum_{i=0}^{20}c_{i+j}x^i/i!,\qquad
+ \epsilon=\frac{(3/2)^{21}}{21!}\frac1{1-(3/2)/22}.
+\]
+All series coefficients are nonnegative. Divide $[0,3/2]$ into $2048$ equal closed intervals. On each $[a,b']$ enclose $m_j$ for $1\le j\le4$ by
+\[
+       \frac{J_j(a)}{J_0(b')+\epsilon}
+             \le m_j\le\frac{J_j(b')+\epsilon}{J_0(a)} .
+\]
+Use the endpoints separately on the positive and negative monomials in
+\[
+ \begin{split}
+ p&=m_2-m_1^2,\qquad q=1-m_2,\\
+ A&=m_4-4m_1m_3+6m_1^2 m_2-3m_1^4,\\
+ B&=m_2-m_4+2m_1m_3-m_1^2(1+m_2),\quad D=1-2m_2+m_4.
+ \end{split}
+\]
+In each interval check the scalar bounds of (S3), then $2B/3,2D/15<T_2$ using the upper endpoints. For the remaining block set
+\[
+ a_*=T_2-A_++p_-^2,\qquad b_*=3T_2-D_++q_-^2 .
+\]
+Both are positive and their product exceeds
+$\max\{|B_--p_+q_+|,|B_+-p_-q_-|\}^2$. Subscripts indicate interval endpoints. These rational tests prove (S3) over the whole range.
+
+\status{Only the finite list of rational inequalities is computer assisted. The interval widths and the series cutoff are justified by these inequalities and the displayed tail. The script uses the Python standard library.}
+
+\pagehead{CDXXII \quad / \quad 5}{A bound on the conditional angle}
+Set $R=11/8$, so $|u|,|v|\le R$. For any function $f$ of independent-law norm one, including a constant, and integer $j\ge3$,
+\[
+        \|\E f u^{\otimes j}\|^2\le M R^{2j-4}.
+\]
+Indeed for any unit tensor $D$, contract its first coordinate with $u$. Squaring the resulting pairing with $u^{\otimes(j-1)}$ costs at most $R^{2j-4}|u|^2\|D(u,\cdot)\|^2$. Integrate using (S3) and use Cauchy--Schwarz against $f$. This gives the claimed bound by duality. The same estimate holds on the other sphere.
+
+For centered unit tests the degree-one and degree-two squared norms are bounded by $C$ and $T_2$ by (S3). For a constant test of value one the degree-one vector vanishes, and the degree-two tensor has norm at most $2C$ by its four eigenvalues. Expand $H$ in (S2) and pair tensors of like degree. With $\beta_0=1/4$ the common tail beyond degree two costs at most
+\[
+              E_*=\frac{\beta_0^3 M R^2}{6(1-\beta_0R^2/4)} .
+\]
+Combining both changed means gives the uniform estimate
+\[
+ \begin{split}
+ \rho(X,Y\mid\text{other links})
+   &\le\beta_0 C+\beta_0^2T_2/2+E_*+
+                 (\beta_0^2 C\sqrt{T_2}+E_*)^2 \\
+   &<.067211< c,\qquad c=27/400 . 
+ \end{split}                                                    \tag{S4}
+\]
+Use $\sqrt{T_2}<.309$ for the rational check. Real tests suffice, since the norm of a real conditional expectation operator is unchanged by complexification.
+
+\status{The single shared face produces a bilinear coupling. All remaining incident fields were retained. Replacing the reference means by the means of the untilted Haar variables would invalidate the cancellation of the linear term in the marginal estimates.}
+
+
+\pagehead{CDXXII \quad / \quad 6}{From two links to a cut}
+Let $Q_i$ subtract the conditional mean on link $i$ with all other variables fixed. It is an orthogonal projection. If the conditional pair correlation of links $i,j$ is bounded by $c_{ij}$, then for every real $h$,
+\[
+      \langle Q_i h,Q_j h\rangle\ge
+                   -c_{ij}\|Q_i h\|\|Q_j h\| .                    \tag{S5}
+\]
+To see this, restrict to the pair with the others fixed. The common orthogonal complement of the two single-variable spaces makes a nonnegative contribution, since both projections act on it as the identity. On their sum, modulo constants, write $h=x(i)+y(j)$. Let $T$ predict a centered function of $i$ from $j$. The two residuals are $x-Tx$ and $y-T^*y$. Put $x'=(I-T^*T)^{1/2}x$, $y'=(I-TT^*)^{1/2}y$. The residual norms are $\|x'\|,\|y'\|$ and their inner product is $-\langle Tx',y'\rangle$ by expansion and the intertwining of the square roots. Approximation gives the same assertion on the closed span. Integrate the resulting inequality over the other variables and apply Cauchy--Schwarz. For nonneighbors take $c_{ij}=0$.
+
+\sub{A block comparison}
+Divide all variables into blocks $A,B$. Put $D_A=\sum_{i\in A}Q_i$ and similarly for $D_B$. Suppose for every $h$,
+\[
+     \langle D_A h,D_B h\rangle
+                   \ge-\delta\|D_A h\|\|D_B h\|,\qquad 0\le\delta<1 .
+\]
+Then the maximal correlation of the two blocks is at most $\delta$. We prove this for the finite positive-density law here.
+
+On the centered space $D_A+D_B$ has a bounded inverse at each fixed cutoff. Indeed compare variance and each mean conditional variance by the upper and lower bounds on density relative to product Haar, using minimum squared risks. The product variance is bounded by the sum of the one-link risks by the orthogonal tensor expansion. The density ratio may be arbitrarily poor.
+
+\pagehead{CDXXII \quad / \quad 7}{Retain the cross term in the inverse}
+Take centered real unit functions $f(A),g(B)$ with $\alpha=\langle f,g\rangle\ge0$, changing sign if needed. Strict positivity gives $\alpha<1$, since equality would make the variables equal also under product Haar. Solve
+\[
+ (D_A+D_B)h=f+g,\qquad u=D_Ah-f=g-D_Bh .
+\]
+Since $D_Ag=D_B f=0$, the exact pairings are
+$\langle u,f\rangle=\alpha$, $\langle u,g\rangle=-\alpha$. In particular the residual need not be orthogonal to the given tests. For $t=\|u\|^2$, testing against $f-g$ gives $t\ge2\alpha^2/(1-\alpha)$. Consequently
+\[
+  \delta\ge
+  \frac{-\langle D_Ah,D_Bh\rangle}{\|D_Ah\|\|D_Bh\|}
+     =\frac{\alpha+t}{1+2\alpha+t}\ge\alpha .
+\]
+The fraction increases with $t$ and equals $\alpha$ at its lower bound. This finishes the block comparison. All dependence on the norm of the auxiliary inverse has dropped out.
+
+\sub{Count the interactions}
+Cut between interior spatial layers $j,j+1$. Put layers through $j$ on the left, the rest and the final connectors on the right. Write $x_i^2$ for the sum of $\|Q_e h\|^2$ on spatial layer $i$, $y^2$ for the corresponding connector sum, and $m=nb-1$. Set $d=1-12c=.19$.
+
+A spatial link meets four spatial plaquettes, with three other links each. Two neighboring layers interact only through the matching link at each position. A last connector meets six other connectors and six spatial links. Each last spatial link meets two connectors. Thus the incidence matrix between them has norm at most $\sqrt{12}$ by the row and column bound. Applying (S5), each internal neighboring pair occurs twice in the norm square. The cross term $\langle D_Ah,D_Bh\rangle$ sees the matching just once, giving the lower bound $-c x_j x_{j+1}$.
+
+\pagehead{CDXXII \quad / \quad 8}{Eliminate the two halves separately}
+The left norm square is bounded below by
+\[
+ d\sum_{i=1}^j x_i^2-2c\sum_{i=1}^{j-1}x_i x_{i+1}.
+\]
+The right norm square has the corresponding spatial sum from $j+1$ through $m$, with the extra terms
+\[
+                 (1-6c)y^2-2c\sqrt{12}\,x_m y .
+\]
+Eliminating $y$ leaves a last diagonal coefficient $e=d-12c^2/(1-6c)>.098$. Eliminating a spatial endpoint with positive coefficient $a$ replaces the next coefficient by $P(a)=d-c^2/a$, by completing a square. Since $P$ increases and
+\[
+      d>.159,\qquad P(.159)>.159,\qquad P(.098)>.1435,
+\]
+we get $\|D_A h\|^2\ge.159 x_j^2$ and $\|D_B h\|^2\ge.098 x_{j+1}^2$. With at least two spatial layers on the right the latter coefficient improves to $.1435$.
+
+Thus every interior cut has squared block correlation at most
+\[
+           c^2/(.159\cdot .098)=6075/20776<.30 .
+\]
+With at least two layers on the right it is at most $c^2/(.159\cdot .1435)<.20$. For $b\le j<2b$ there are at least $b$ layers on the right. Return to the original slice law by the gauge argument in part 1. In this law the sequence of spatial slices with the endpoint pins is Markov after integrating the temporal links. Composing the $b$ centered conditional expectations across the cuts proves (S1).
+
+\sub{Fixed-coupling consequence}
+At fixed spatial volume send both distances from a single cut to the pins to infinity. Both endpoint coefficients tend to $a_*=(d+\sqrt{d^2-4c^2})/2$ by the displayed iteration. Kernel positivity and compactness give convergence to the stationary pair at that volume. Thus the centered transfer norm is at most $c/a_*<.418$ uniformly in spatial size. The limiting transfer conclusion is in lattice units at the stated couplings.
+
+\pagehead{CDXXII \quad / \quad 9}{A limit of the single-link method}
+The same comparison works with any certified conditional bounds $c_{ij}$ if the two quadratic forms in part 8 give sufficiently positive endpoint coefficients relative to the cross term. This formulation makes it possible to test a proposed change of variables. There is also a reason to change variables before seeking a continuum result.
+
+Consider the pair of matching spatial links at two consecutive layers well inside a long strip in the same temporal gauge. Hold all other links fixed. It is possible to make the two external fields of part 2 zero. At either layer the four spatial staples use disjoint sets of other spatial links. Choose one factor of each staple to prescribe its linear functional on the chosen quaternion. The fifth functional comes from the temporal neighbor on the other side. These choices are disjoint between the two layers. Five unit vectors of a regular pentagon in a real two-plane sum to zero. All choices can be made away from both endpoint slices.
+
+The conditional pair then has density proportional to $e^{\beta X\cdot Y}$ on two spheres. Its marginals are uniform. Its conditional mean is
+\[
+                 \E[Y\mid X]=\frac{I_2(\beta)}{I_1(\beta)}X .
+\]
+This follows by rotational symmetry and the derivative of the one-link partition function. As $\beta\to\infty$ this multiplier tends to one by concentration near $X=Y$. Any corresponding lower bound on the correlation from a coordinate test persists up to arbitrarily small error on an open set of positive probability. Thus the essential supremum of the conditional pair correlation tends to one for this type of pair.
+
+\sub{What this excludes}
+A common small coefficient for every individual neighbor, as used in (S5) and the degree counts, cannot persist in this gauge at arbitrarily large $\beta$. This counterexample uses a specially chosen environment. It gives no lower bound on an averaged physical reading. It also leaves open methods that keep signed contributions or remove interior variables before the comparison.
+
+\status{The finite-coupling theorem and its obstruction concern the same physical action. The bound in lattice units is restricted to $\beta\le1/4$. No conversion of that interval to a continuum limit is used.}
+

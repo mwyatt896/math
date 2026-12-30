@@ -1,0 +1,85 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XVII}{Collective observations of the Wilson field}
+How much of a very slow fluctuation can one recover by choosing where to look next? The last page of XVI asks this question when the observation count has already exhausted the single-patch estimate.
+
+\sub{Main result of this working argument}
+Let $h$ be the fine length scale of a coarse link. Fix the number of coarse intervals in each patch. On a stationary finite-volume Wilson cylinder with a compact connected group of simple Lie algebra, the argument below gives
+\[
+  \boxed{\quad\|\E[f\mid W]\|_2^2
+        \ \le\ \min\{1,C r h^{-2}\exp(sE)\}.\quad}
+\]
+Here $f$ is a centered unit slice reading supported at energies at most $E$. The transcript $W$ contains up to $r$ adaptively selected, separated spatial patches on that slice. The two time boundaries are $s$ steps apart. The next pages give the geometry, parameter restrictions and growing-patch version.
+
+\sub{Why the square appears}
+The principal error in the loop coordinates is a Lie-algebra vector. Once the outside links are fixed, a gauge rotation at the root still rotates that vector. Its conditional prediction from noisy loop coordinates has zero average in a suitable Gaussian space. An integration by parts then charges a derivative of the error and products of two small errors. This step uses the absence of fixed color vectors.
+
+The second part studies observations with no separation rule and, separately, arbitrarily many translates of a local reading. Their conclusions are weaker and specify where collective information could remain.
+
+\status{Research draft. These are finite-lattice arguments with stated inputs and reproducible checks. There is no uniform lower bound here for the full physical gap and no construction of a nontrivial continuum theory.}
+
+\pagehead{DIV \quad / \quad 1}{The Wilson experiment}
+Fix a compact connected positive-dimensional Lie group $G$, a faithful unitary representation $\rho$ of degree $d_\rho$, normalized Haar measures and
+\[
+ V(g)=1-\Re\tr\rho(g)/d_\rho,\qquad S=\sum_p V(U_p),\qquad
+ \dd P\ \propto\ e^{-\beta S}\prod_e\dd U_e .
+\]
+This is the finite-ring formula. On the cylinder use the stationary limit below, with $S$ in a variation denoting the local action on the affected faces. Use one orientation of each plaquette. Write $d(g,h)^2=2V(gh^{-1})$ for chordal distance squared, with its trace metric at identity. Use even periodic spatial sides and infinite time. All limits to this cylinder are at fixed spatial volume and coupling.
+
+\sub{Operator and law}
+Between full spatial slices the Haar transfer is $T=R_0 H R_0\mathcal P$, with half spatial weights $R_0$, product convolution $H$ by $e^{-\beta V}$ on the links, and gauge projection $\mathcal P$. Both $R_0$ and $H$ commute with $\mathcal P$. The central convolution is positive semidefinite by the character expansion of the exponential. The kernel is continuous and strictly positive pointwise. If $h_0$ is its positive unit ground state, use the stationary Markov operator
+\[
+ K u=\frac{T(h_0u)}{\lambda_0(T)h_0},\qquad \pi(\dd x)=h_0(x)^2\dd x .
+\]
+Energies are in fine lattice units. Positive spectral levels have energy $-\log\lambda$ for $K$-eigenvalue $\lambda$. We use $b$ for a physical stride in fine steps and often take $E=1/b$.
+
+\sub{Boundary weights}
+For a slab with full end slices $X_-,X_+$ and length $s$, let $\mu_w$ be the law weighted by $w=u(X_-)v(X_+)$ for arbitrary nonnegative $L^2(\pi)$ functions of norm at most one. Its mass $\tau=\langle u,K^s v\rangle$ is at most one. Write $\E_w$ for integration against this finite measure. We never charge an inverse power of $\tau$.
+
+\pagehead{DIV \quad / \quad 2}{Patch geometry and theorem}
+A patch is a rectangular coarse grid with at most $k$ intervals on each of $d$ axes, including all its straight edge products, with interval lengths in $[h,2h]$. Use $d=3$ on one spatial slice and $d=4$ for spacetime. A zero extent is allowed. Take $h$ a large integer and $k$ an integer with $k\ge1$. Put
+\[
+ R=kh,\quad M=R^2,\quad a_d=k^{d-2}/h,\quad
+ p=\begin{cases}2&\text{if }\mathfrak z(\mathfrak g)=0,\\
+                  1&\text{otherwise.}\end{cases}
+\]
+Use either of these sufficient ranges.
+\[
+\begin{array}{lll}
+ \beta\ge h^{14}, & k\le\sqrt h,& d=3,4,\\
+ \beta\ge h^{18}, & k\le h,&d=3 .
+\end{array}
+\]
+The shortest spatial period is at least $100\max(h^{7/2},M)$. Lower corners are roots. Require at least $10M$ steps from each root to either time boundary and pairwise root distances greater than $12R$ in the periodic spatial and ordinary temporal sup metric. Require this along every path of a query rule. Each choice may use prior answers and independent coins. There is no initial field-dependent advice.
+
+\sub{Squared prediction bounds}
+For the transcript $W$ of at most $r$ queries and any centered gauge-invariant $f$ of slice norm one with energy support in $[0,E]$, we obtain
+\[
+ \|\E[f\mid W]\|_2^2\le
+ \begin{cases}
+ C r a_3^p e^{sE} &\text{central spatial slice, even }s,\\
+ C(r a_4^p+sE) &\text{spacetime, target slice inside the slab.}
+ \end{cases} \tag{1}
+\]
+Each bound can be capped at one. Constants are independent of volume, lattice parameters and query count, for the fixed group and representation. The center here is the Lie algebra center. A finite center of the group does not change $p=2$.
+
+\pagehead{DIV \quad / \quad 3}{What each comparison has to preserve}
+Use the convention
+\[
+ \HH^2(P,Q)=\int(\sqrt{\dd P}-\sqrt{\dd Q})^2
+\]
+with any common dominating measure understood. For positive measures of equal mass, $\HH^2\le2\TV$ with $\TV$ the supremum over events. Hellinger distance contracts under a common probability kernel by Cauchy--Schwarz. These facts apply to the unnormalized boundary weights.
+
+\sub{Proof route}
+{\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{DV} & Use two displaced spatial reflection planes to control a smooth face test under both boundary weights.\\
+\textbf{DVI} & Realize every coarse loop as a strip and differentiate its near field. The residual has a small derivative as well as a small amplitude.\\
+\textbf{DVII} & Convert those two estimates into an exterior-averaged squared Hellinger bound. Gauge symmetry enters before averaging.\\
+\textbf{DVIII} & Compose adaptive choices by keeping the same underlying field in a comparison experiment.\\
+\textbf{DIX} & Use both time boundaries to control normalized readings of any probability. Recover the ordered prediction comparison.\\
+\textbf{DX} & Add local frozen records and permit arbitrary neighboring cell requests at a weaker rate.\\
+\textbf{DXI} & Control a class of spatial Fourier sums for all array sizes.\\
+\textbf{DXII--DXIII} & Test the obstruction and state the next physical question.\\
+\end{tabularx}}
+
+\sub{Scale check}
+For the central spatial case with $E=1/b$, fixed $k$, $s=20R^2$, $h^2=o(b)$ and $r=\lfloor h^{3/4}\rfloor$, (1) gives $O(h^{-5/4})$ for simple Lie algebra. The earlier $O(rh^{-1/8})$ estimate required a longer minimum slab and became vacuous at this query count. The comparison of rates can also be made on that longer slab when $s/b$ stays bounded. Neither estimate covers all patches in a macroscopic spatial box.

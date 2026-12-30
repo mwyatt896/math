@@ -1,0 +1,63 @@
+\pagehead{CDLXXI \quad / \quad 1}{A test whose support grows with the coupling}
+The fixed-support limit (P4) has no rate. To extract a spectral bound we need quantitative control. Use a fixed smooth compactly supported two-form $\phi$ on $\R^4$, real or Lie-algebra valued. For an integer $r\ge 10$, let $\nabla_i$ be an unscaled forward difference and define
+\[
+       f_r(x)=r^6\nabla_3^8[\phi(\cdot/r)](x),
+       \qquad F=\partial_3^8\phi .
+\]
+This is a spatial filter. Repeated integration gives $\|f_r\|_\infty\le C r^{-2}$, $\|f_r\|_1\le C r^2$ and $r^2 f_r(x)=F(x/r)+O(r^{-1})$. Its order suppresses low frequencies in an auxiliary inverse. It leaves the Wilson action unchanged.
+
+\sub{Growing test estimate}
+For all sufficiently large $r$ and even periods at least $10r^2$,
+\[
+ \boxed{\left|\E e^{i\langle f_r,X\rangle}
+              -\exp(-\|\Pi f_r\|_2^2/2)\right|
+ \le C_\phi\left(r^{-2}+r^{7/2}/\sqrt\beta\right).}\tag{P8}
+\]
+Here $\Pi$ acts on the infinite lattice. The tests are embedded in the torus, with paths based at zero. For fixed finite families and real linear combinations, $C_\phi$ is bounded by a polynomial of degree at most two in the absolute coefficients. This matters when passing to nonlinear invariants.
+
+As $r\to\infty$ the comparison variance tends to
+\[
+ V(F)=\frac{1}{(2\pi)^4}\int_{\R^4}
+       \left|\frac{\xi\wedge\iota_\xi}{|\xi|^2}\widehat F(\xi)\right|^2
+         \,d\xi .\tag{P9}
+\]
+Here $\iota$ means contraction. In particular $r^7/\beta\to0$ suffices for joint Gaussian convergence for these transported tests.
+
+\pagehead{CDLXXI \quad / \quad 2}{Scale the inverse before estimating it}
+Write $g=\Delta^{-1}f_r$ on $\mathbb Z^4$ by Fourier inversion, with symbol $q(p)=\sum_i|e^{ip_i}-1|^2$ for the component Laplacian. For products of $j=0,1,2$ forward or backward differences,
+\[
+       |\nabla^j g(x)|\le C_\phi r^{-j}(1+|x|/r)^{-8}. \tag{P10}
+\]
+Take the Fourier convention $e^{-ix\cdot\xi}$ and set
+\[
+ m_i=r(e^{i\xi_i/r}-1),\quad
+ A_r(\xi)=\sum_{n\in\mathbb Z^4}\widehat\phi(\xi+2\pi r n),\quad
+ Q_r=[-\pi r,\pi r]^4 .
+\]
+Poisson summation gives $\widehat f_r(\xi/r)=r^2m_3^8 A_r(\xi)$. The inverse integral for $\nabla^j g$ on $Q_r$ has prefactor $r^{-j}(2\pi)^{-4}$, oscillation $e^{ix\cdot\xi/r}$ and amplitude
+\[
+                  m^{(j)}m_3^8 A_r(\xi)/|m|^2 ,
+\]
+where $m^{(j)}$ is a product of $j$ scaled symbols, allowing signed conjugates. All fixed derivatives of $A_r$ decay faster than any power uniformly on $Q_r$ by the Schwartz bounds and summation over translates. Also $|m|\asymp|\xi|$ there.
+
+At zero, derivatives of order $k\le 8$ of the amplitude are $O(|\xi|^{6+j-k})$. These are integrable in four dimensions. Excising a ball of radius $\varepsilon$ produces boundary terms bounded by $O(\varepsilon^{2+j})$ or smaller for eight integrations by parts. At opposite outer faces the terms cancel by periodicity for lattice $x$. Integrating along a largest coordinate of $x$ proves (P10), using the plain integral for $|x|\le r$.
+
+The lattice projector has symbol $m\wedge\iota_{\bar m}/|m|^2$. Parseval, the same rescaling and dominated convergence give (P9), since the projector norm is one away from zero.
+
+\pagehead{CDLXXI \quad / \quad 3}{Charge all the errors to the same scale}
+Choose a smooth cutoff $\chi$ equal to one on the unit sup-norm ball and zero off the ball of radius two. Put
+\[
+ g_c(x)=\chi(x/r^2)g(x),\quad h=d^*g_c,\quad z=dg_c,
+ \qquad \epsilon=f_r-\Delta g_c .
+\]
+The arrays and a margin of several edges embed within the stated periods. The residual is supported on an annulus of order $r^2$ with $O(r^8)$ sites. By (P10), second differences of $g$ there are $O(r^{-10})$. One or two differences falling on the cutoff give at least as much decay. Hence $\|\epsilon\|_1\le C r^{-2}$. Both $h$ and $z$ obey the first-difference bound of (P10), including on the annulus. Thus
+\[
+ B(h)+B(z)\le C r^{-1}\sum_x(1+|x|)^{1/2}(1+|x|/r)^{-8}
+              \le C r^{7/2}.
+\]
+In (P6), $\|h\|_\infty=O(1/r)$ and the paths to the support of $f_r$ have length $O(r)$. The two sums are respectively $O(r^{3/2})$ and $O(r^2)$. In particular, the second sum does not carry the volume of the auxiliary cutoff box.
+
+On the support of $f_r$, $dd^*g_c=dd^*g=\Pi f_r$ exactly for large $r$. Consequently $a_{f_r}=\|\Pi f_r\|_2^2$ is nonnegative. Substitution in (P7) proves (P8). All deterministic estimates on $g$ are linear bounds, and only (P6) uses a bilinear bound. This proves the asserted coefficient dependence.
+
+\status{Two regimes. At $r=o(\beta^{1/7})$ the error goes to zero as $r$ grows. At $r=\lfloor c\beta^{1/7}\rfloor$ the error can be made smaller than a fixed positive tolerance by a sufficiently small fixed $c$. Only the first assertion is a convergence result.}
+

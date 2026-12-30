@@ -1,0 +1,27 @@
+--- scale ---
+DCXXXI path recursion, direct conditional matrices: 144
+DCXXXI scalar coefficients, rational checks: 288
+DCXXXI two-state formula, rational checks: 180
+--- gauss ---
+Gaussian exact Hermite tests: 4980
+Gaussian rotation score: 31 exact covariance settings, 186 integration identities.
+--- fail ---
+DCXXXIII rational polynomial checks: 231
+DCXXXIII semigroup, spin, and path tests: 44
+--- compare ---
+Cut comparisons with exact rational arithmetic: 639
+Finite-alphabet interpolation estimates: 7905
+Gaussian half-line samples: 999
+--- mart ---
+DCXXXV exact three-state ratios and 200 Gaussian sweeps passed.
+--- wil ---
+Wilson column test. Rational enclosures give q < 0.93, c_(14b) > 0.69.
+At g ell = 1/64 the CDLVII.1 stride inequalities are incompatible.
+--- limits ---
+m <= 1/64 q < 197/200 c > 181/250 rate x ell = 1/3
+m <= 1/48 q < 499/500 c > 359/500 rate x ell = 1/25
+Uniform positive rate threshold of the envelope between .02095931 and .02095932.
+--- slab ---
+159 weighted windows and critical Gaussian eigenvectors.
+Two-state conditional inverse bound below .493, gamma(1,1) below .965.
+Ring expansions and inferred inequality verified numerically.

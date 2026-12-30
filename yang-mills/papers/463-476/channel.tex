@@ -1,0 +1,240 @@
+\pagehead{CDLXVIII \quad / \quad 1}{Reveal an ordinary Wilson sample continuously}
+In XIII, CDLV the proposal at each link reversed the two posterior weights. We give a different criterion using one physical sample, a change of weight at the start only and independent observation noise. We also prove an explicit finite observation time sufficient for the criterion.
+
+Use the periodic Wilson law. The distinct slice records $X,Y,R$ have $X$ inside the chosen arc from $Y$ to $R$. In the contrast tests below the target $G$ uses no marked link. For $A=A(X,R)$ binary put $p=\Pr(A=1\mid R)$ and $q=\Pr(A=1\mid Y,R)$. Set
+\[
+ \alpha=\E[p(1-p)]>0,\qquad
+ \Phi=\E[q(1-q)],\qquad \Phi\le\psi=\E\min(q,1-q)\le2\Phi .
+\]
+Embed the $n$ links of $Y$ by the faithful representation as a real vector $y$ of real and imaginary entries divided by $\sqrt{d_\rho}$. Thus $|y|^2=n$. Let $B_t$ be independent standard Brownian motion in these coordinates and observe
+\[
+               Z_t=t y+B_t,\qquad
+ \pi_t=\Pr(A=1\mid R,(Z_v)_{0\le v\le t}).
+\]
+This $t$ measures observation precision. It has no units of physical Wilson time. The posterior given the entire observed path equals that given $R,Z_t$, since the density on a finite time interval relative to Brownian motion is $\exp(Z_t\cdot y-tn/2)$. In particular $\pi_t\to q$ almost surely by martingale convergence, since $Z_t/t\to y$.
+
+\sub{The initial weight}
+Let $p_A$ denote the prior probability of the realized answer, either $p$ or $1-p$. Put
+\[
+                d\mathbb P^\dagger=(1-p_A)^2\,d\mathbb P/\alpha .
+\]
+This is a probability law. An equivalent experiment takes three independent copies given the same $R$ and accepts when the first answer differs from both others. It succeeds with probability $\alpha$. After this initial choice draw the observation noise without further reweighting.
+
+\pagehead{CDLXVIII \quad / \quad 2}{The price along the observed path}
+Write $m_i(t)=\E[y\mid R,Z_t,A=i]$ and $r_t$ for the physical posterior probability of the realized answer, either $\pi_t$ or $1-\pi_t$. Only $0<p<1$ occurs under $\mathbb P^\dagger$. At finite cutoff strict positivity gives the required conditional laws. Define
+\[
+ D_t=m_A(t)-m_{1-A}(t),\qquad
+ K_T=\int_0^T r_t|D_t|^2\,dt,\quad
+ U_T=\frac{1-r_T}{1-p_A}.
+\]
+With $\Phi_T=\E[\pi_T(1-\pi_T)]$, ordinary conditional expectation gives
+\[
+ \boxed{\E_\dagger U_T=S_T:=\Phi_T/\alpha,\quad
+        \E_\dagger U_T^2=S_T.}\tag{L7}
+\]
+For the first identity average $(1-p_A)(1-r_T)$ given $R,Z_T$. The two terms sum to $\pi_T(1-\pi_T)$. For the second average $(1-r_T)^2$ instead, yielding the same sum. The second moment bound protects against an extremely unlikely answer.
+
+\sub{A martingale under the realized label}
+Given $R,A$ the path law is unchanged by the initial weight. In the observation filtration including $R,A$, $dI_t=dZ_t-m_A(t)\,dt$ is Brownian noise. Indeed the conditional drift vanishes by the tower property and the quadratic variation is the identity times $dt$. The normalized likelihood for the answer uses the ratio of the label integral of $\exp(Z_t\cdot y-tn/2)$ to its unrestricted integral. Differentiating that ratio by It\^o's formula gives
+\[
+ dr_t=r_t(1-r_t)D_t\cdot dI_t+r_t(1-r_t)^2 |D_t|^2\,dt .
+\]
+Equivalently the two integrals have stochastic differentials equal to their values times their respective posterior means dotted with $dZ_t$. The denominator uses the mean $r_tm_A+(1-r_t)m_{1-A}$.
+
+\pagehead{CDLXVIII \quad / \quad 3}{An exact bounded-cost condition}
+Taking the logarithm in part 2 gives
+\[
+ \log U_T=-M_T-J_T,\quad M_T=\int_0^T r_tD_t\cdot dI_t,\qquad
+ J_T=\int_0^T r_t(1-r_t/2)|D_t|^2\,dt .
+\]
+Thus $K_T/2\le J_T\le K_T$ and $\langle M\rangle_T\le K_T$. For $s=\mathbb P^\dagger(K_T\le L)$, $L\ge0$, we obtain
+\[
+ \boxed{s e^{-L-\sqrt{2L\log(1/s)}}\le S_T
+                       \le s+2 e^{-L/8}.}\tag{L8}
+\]
+Use zero on the left when $s=0$.
+
+\sub{Proof of both implications}
+On finite intervals the integrands are bounded. Exponential martingales give $\E_\dagger[U_T^{-\lambda}\exp(-(\lambda+\lambda^2/2)K_T)]\le1$ for $\lambda>0$. H\"older on $\{K_T\le L\}$ yields $S_T\ge s^{1+1/\lambda}\exp[-(1+\lambda/2)L]$. Optimize, allowing endpoint limits. In the other direction,
+$\E_\dagger[\sqrt{U_T}\,{\bf1}_{K_T>L}]\le e^{-L/8}$ by the exponential martingale of $-M/2$ and $J_T/2-\langle M\rangle_T/8\ge K_T/8$. Therefore by interpolation and (L7),
+\[
+ S_T\le S_T^{1/3}(\sqrt{s S_T}+e^{-L/8})^{2/3}.
+\]
+Rearranging proves the upper bound. Both inequalities extend to $T=\infty$ by monotonicity of $K_T$ and bounded convergence for $\Phi_T$.
+
+\status{A uniform positive lower bound on $\psi/\alpha$ is equivalent to a bounded $K_\infty$ on a positive fraction of these paths. This permits rare labels. The posterior means still involve constrained Wilson integrals.}
+
+\pagehead{CDLXVIII \quad / \quad 4}{Stop the observation at finite precision}
+The following bound uses the nearest-time Wilson interaction. Fix $R$ and condition on $Y$. Only the arc containing $X$ is needed for $q$. Boundary-only factors and the other arc cancel in the odds. Write the two unnormalized answer integrals as
+\[
+       H_i(y)=\int e^{\beta y\cdot C(u)}\,d\nu_i(u),\qquad
+                      q(y)=H_1(y)/(H_1(y)+H_0(y)).
+\]
+The $n$ adjacent spatial links transported back by the time links make the vector $C$ in the same entry normalization, with $|C|^2=n$. Each selected temporal plaquette costs $1-y_e\cdot C_e$. All other weights, including the restriction to answer $i$, are absorbed in $\nu_i$. The formula extends $q$ to arbitrary real vectors.
+
+Use $q(Z_T/T)$ as a trial estimate of $q(y)$. Given $Y,R$ let $\mu_i$ be the normalized law in $H_i$, $\mu=q\mu_1+(1-q)\mu_0$, $c=\E_\mu C$. At $Z_T/T=y+\xi/\sqrt T$ the new weights relative to the old, after a common rescaling, are
+\[
+       J_i=\E_{\mu_i} \exp[\beta \xi\cdot(C-c)/\sqrt T] .
+\]
+Here $\xi$ is standard Gaussian. Jensen gives $qJ_1+(1-q)J_0\ge1$. Consequently the squared error in the trial estimate is bounded by
+$2q^2(1-q)^2[(J_1-1)^2+(J_0-1)^2]$.
+
+Use Jensen for each square and integrate the noise. For a centered Gaussian $Z$ of variance $v$, $\E(e^Z-1)^2\le e^{2v}-1$. Hence the conditional squared error is at most
+\[
+       2q(1-q)\E_\mu\left[\exp\{2\beta^2|C-c|^2/T\}-1\right].
+\]
+On deterministic initial fibers the error is zero.
+
+
+\pagehead{CDLXVIII \quad / \quad 5}{Linear precision in the number of links}
+By nested prediction, $\Phi_T-\Phi=\E|q-\pi_T|^2$. Since $\pi_T$ is the best predictor of $q$ given $Z_T,R$, part 4 and $|C-c|^2\le4n$ give
+\[
+               \Phi_T\le(2e^{8\beta^2 n/T}-1)\Phi .
+\]
+This estimate already works at arbitrary values of $R$. For the full ring, write $S_\partial=\tfrac12|C-y|^2$ for the sum of the $n$ temporal face costs. Jensen over an independent $C'$ from $\mu$ replaces $|C-c|^2$ in part 4 by $|C-C'|^2$. This is at most $4(S_\partial+S'_\partial)$. Convexity once more gives
+\[
+       \Phi_T\le 2\E[q(1-q)e^{16\beta^2 S_\partial/T}]-\Phi .
+\]
+Use (G1) with $t=1/2$ from XIII on the distinct faces. Put $B=\tfrac12\log C_{1/2}$ and $\theta=64\beta/T\le1$. Jensen under the density $q(1-q)/\Phi\le1/(4\Phi)$ bounds the exponential average in that law by $(e^{Bn}/(4\Phi))^\theta$. In particular take
+\[
+ \boxed{\begin{aligned}
+ T&=128\beta\{1+Bn+\log(1/(4\alpha))\},\\
+ \frac{S_T^2}{4e}&\le\frac{\Phi}{\alpha}\le S_T .
+ \end{aligned}}\tag{L9}
+\]
+Indeed $\theta\le1/2$ and $S_T\le2e^{1/2}(\Phi/\alpha)^{1-\theta}$. One can replace $\alpha$ in the time prescription by any known positive lower bound.
+
+\status{For this finite horizon, (L8) gives both directions of the uniform positive-loss criterion. The precision estimate does not bound simulation time or the cost of obtaining the conditional means.}
+
+\pagehead{CDLXVIII \quad / \quad 6}{Which high frequencies disappear at a slice?}
+We now verify the criterion for a family of genuinely spatial readings. The spatial reach and number of loops can grow, and the nonlinear four-dimensional action is unchanged. Take a set of marked links at $X$, no two in the same face. Assign to each a prescribed spatial loop traversing that link once and no other marked link. Loops may share all their other links. Condition on the exterior $\mathcal H$ of the marked links. The loop holonomies $W_i$ are then independent. Each has density relative to Haar proportional to
+\[
+       \exp\{\beta S(W_i)\},\qquad
+       S(h)=\sum_{j=1}^{6}\Re\tr(A_j\rho(h))/d_\rho ,
+\]
+where the unitary matrices $A_j$ depend on the exterior. Indeed the change of coordinate from each link is by translations and possibly inversion. The six incident faces give the displayed form by cyclicity and inversion symmetry.
+
+Choose coordinates $\theta$ of period $2\pi$ on a maximal torus of rank $r$. Write $\nu$ for probability Haar on this torus pushed to conjugacy classes. This is the \emph{flat torus} reference. For integer $m\ge1$ let $L_i$ be the conditional density of the class of $W_i^m$ relative to $\nu$. We claim, for constants depending only on the group, representation and coordinates, that
+\[
+ \boxed{\|L_i-1\|_\infty\le
+ \delta_m=C(1+u)^h e^{-cu},\qquad
+ u=\min(m^2/(1+\beta),m)\ge1 .}\tag{L10}
+\]
+Here $h$ is the number of positive roots. This holds at every exterior, including atypical ones. It permits all compact connected Lie groups of positive dimension in the preceding setup. The proof must account for the zeros of the Weyl density at singular classes.
+
+\pagehead{CDLXVIII \quad / \quad 7}{An angular estimate uniform in the exterior}
+By Weyl integration, at a fixed conjugating frame the unnormalized angular density is
+\[
+        F(\theta)=D(\theta)e^{\beta S(\theta)},\qquad
+        D(\theta)=\prod_{\alpha>0}(2-2\cos(\alpha\cdot\theta)).
+\]
+In this paragraph $\alpha$ denotes a root. The function $S$ in that frame has integer frequencies of Euclidean length at most $M$, the maximum of one and the largest weight length, with sum of absolute Fourier coefficients at most six. Diagonalize the torus representation and bound each diagonal entry of a unitary by one.
+
+For any real unit vector $v$ and $0\le t\le1/M$,
+\[
+ \int |D(\theta-itv)|e^{\beta S(\theta)}\,d\theta
+ \le C(1+(1+\beta)t^2)^h \int F(\theta)\,d\theta .
+\]
+Indeed put $a=(1+\beta)^{-1/2}$ and $d_\alpha$ the distance of $\alpha\cdot\theta$ to $2\pi\mathbb Z$. Each shifted factor has modulus at most $C(d_\alpha^2+t^2)$, by the sine half-angle formula. Within the ball $|w|\le a$, restrict to $\nabla S(\theta)\cdot w\ge0$. The Hessian bound gives $e^{\beta S(\theta+w)}\ge c_0 e^{\beta S(\theta)}$ there. Remove the strips where any shifted root angle has distance below $\epsilon a$ from $2\pi\mathbb Z$. Their volume fraction is at most $C\epsilon$ by projection onto the finitely many fixed root directions.
+
+For small fixed $\epsilon$ a fixed positive fraction remains. On that fraction each new distance is at least $c_1(d_\alpha+a)$, using also the triangle inequality when $d_\alpha>2|\alpha|a$. The shifted integrand in the claimed bound is thus controlled pointwise by $C(1+t^2/a^2)^h$ times the ball average of $F(\theta+w)$. Integrate by translation invariance.
+
+\pagehead{CDLXVIII \quad / \quad 8}{The square-root frequency scale}
+For $\ell\in\mathbb Z^r\setminus\{0\}$ shift the Fourier integral at $m\ell$ by $-it\ell/|\ell|$. Periodicity and holomorphy justify the shift. The change in the real part of $S$ is at most $6(\cosh(Mt)-1)\le6M^2t^2$. Part 7 gives
+\[
+ \frac{|\widehat F(m\ell)|}{\widehat F(0)}
+ \le C(1+(1+\beta)t^2)^h \exp\{-mt|\ell|+6\beta M^2t^2\}.
+\]
+Choose $t=\min(m/(1+\beta),1)/(12M^2)$. The exponent is at most $-u|\ell|/(24M^2)$ and $(1+\beta)t^2\le u$. Under multiplication of the angles by $m$ modulo $2\pi$ only these Fourier coefficients survive. Their absolute sum over nonzero $\ell$ gives (L10) for each normalized angular law. Mixing the frames with their correct masses and taking conjugacy classes preserve the bound.
+
+\sub{A check from the other side}
+For a single elementary spatial face take $W=U_p$. By (G1) and Jensen, $\E V(W)\le C/\beta$. The matrix triangle inequality gives
+\[
+                  \E V(W^m)\le C m^2/\beta.
+\]
+When $m=o(\sqrt\beta)$ and $\beta\to\infty$, the class concentrates at the identity by faithfulness. When $m/\sqrt\beta\to\infty$, (L10) implies convergence to the flat torus class law, even conditionally on the other links. This shows the order of the frequency at which the two conclusions separate. No assertion at a fixed nonzero limiting ratio is required.
+
+\status{Taking powers here folds the torus angles. A polynomial of high degree can contain important low frequencies. Its degree by itself gives no such independence estimate.}
+
+
+\pagehead{CDLXVIII \quad / \quad 9}{Any bit of many powered classes}
+Take $N_0$ marked loops as in part 6 and any binary function of the classes of $W_i^m$ and $R$. In particular the bit need not be a product. Assume $\delta=\delta_m<1$ and let $\zeta=4N_0\delta^2/(1-\delta)$. Then
+\[
+ \boxed{\frac{\psi}{\alpha}\ge\frac{\Phi}{\alpha}
+                   \ge\frac{2}{1+e^\zeta}.}\tag{L11}
+\]
+This verifies the bounded-cost condition of part 3 whenever $\zeta$ stays bounded, at arbitrary stride.
+
+\sub{Proof}
+Given $R$ take independent exteriors $H,H'$ and denote their conditional laws of the class vector by $\mu_H,\mu_{H'}$. By (L10) the one-coordinate $\chi^2$ divergence in either direction is at most $4\delta^2/(1-\delta)$. By independence, one plus the divergence multiplies. For $p_H=\E[A\mid\mathcal H]$ evaluated at $H$, Cauchy--Schwarz applied to $A-p_H$ gives
+\[
+ (p_H-p_{H'})^2\le p_H(1-p_H)\chi^2(\mu_{H'}\Vert\mu_H)
+ \le p_H(1-p_H)(e^\zeta-1).
+\]
+Averaging yields $2\E\operatorname{Var}(p_H\mid R)\le(e^\zeta-1)\E[p_H(1-p_H)]$. Total variance and measurability of $Y,R$ in $\mathcal H$ give (L11).
+
+Since $G$ is also exterior, $\E[GA]=\E[pH_R]+\E[G(p_H-p)]$, where $H_R=\E[G\mid R]$. Consequently
+\[
+ |\E[GA]|\le\|H_R\|_2+2\sqrt{\alpha\tanh(\zeta/2)} .
+\]
+The contrast vanishes in the ordered limits if $\zeta\to0$. The exterior may affect the loops arbitrarily through the unmarked links.
+
+\pagehead{CDLXVIII \quad / \quad 10}{A parity that also includes an exterior sign}
+Choose a class sign $b$ balanced under $\nu$, for instance the sign of the real trace minus its median. This trace is nonconstant analytic on the torus by faithfulness, so its level sets have measure zero. Let $D$ be any gauge-invariant sign of unmarked links at $X$ and of $R$. Put
+\[
+ 2A-1=D\prod_{i=1}^{N_0}b(W_i^m),\qquad \Delta=\delta^{2N_0}.
+\]
+By independence and (L10), $|2p_H-1|\le\sqrt\Delta$. Hence
+\[
+ \boxed{\Phi\ge(1-\Delta)/4,\qquad
+ |\E[GA]|\le\sqrt\Delta,\quad
+ \E_\dagger K_\infty\le128\Delta\quad(\Delta\le1/2).}\tag{L12}
+\]
+The first two follow by conditioning and $\E G=0$, $|G|\le2$.
+
+For the third, $|2q-1|\le\sqrt\Delta$. Since $\pi_t=\E[q\mid R,Z_t]$, $|2\pi_t-1|\le\sqrt\Delta$ simultaneously for all $t$ by continuity. In the observation filtration without the label, the ratio calculation of part 2 gives the martingale bracket
+\[
+ \E\int_0^\infty \pi_t^2(1-\pi_t)^2 |D_t|^2\,dt
+  =\E(q-p)^2\le \Delta/4 .
+\]
+Here $\pi_t(1-\pi_t)\ge1/8$ and the initial density is at most eight. Thus $\E_\dagger K_\infty\le128\Delta$.
+
+\status{For $m\ge C_0\sqrt{1+\beta}$ with $C_0$ sufficiently large, $\delta$ is uniformly below one. The parity estimate improves as more loops enter. Collective bits built from low angular frequencies remain outside this argument.}
+
+\pagehead{CDLXVIII \quad / \quad 11}{A lower density even below the square-root scale}
+There is a complementary bound, useful when the right side of (L10) exceeds one. Let $\nu_m$ be the class law of the $m$th power of a Haar group element. For all $m\ge1$,
+\[
+ \boxed{\lambda_m\le \frac{d\,\mathrm{Law}([W_i^m]\mid\mathcal H)}{d\nu_m}
+         \le\lambda_m^{-1},\qquad
+ \lambda_m=c\,e^{-C\beta/m^2}.}\tag{L13}
+\]
+For $m$ beyond the maximum frequency of the trigonometric polynomial $D$, the reference $\nu_m$ equals $\nu$ by part 8 with $\beta=0$. For any bounded range of $m$ the original link density lies between $e^{-12\beta}$ and $e^{12\beta}$, sufficient after increasing $C$.
+
+\sub{A regular preimage}
+Take $m$ sufficiently large. The preimages of any torus point form a translated grid $\Gamma$ of mesh $2\pi/m$. For every angle $z$ we claim that some $\theta\in\Gamma$ satisfies
+\[
+  |\theta-z|\le L/m,\quad \nabla S(z)\cdot(\theta-z)\ge0,\quad
+  d_\alpha(\theta)\ge c_1(d_\alpha(z)+1/m)
+\]
+for every positive root, with $L$ fixed. Use local lifts, with $m$ larger than $L$. In the ball of radius $L/m$ discard an outer layer of width $a_0/m$, where $a_0=\pi\sqrt r$. Keep the inward half in the gradient direction, with Euclidean margin $a_0/m$ from the separating plane. Omit this cut for zero gradient. Discard also root strips of angular distance below $(1+|\alpha|a_0)/m$. Each discarded strip costs fraction $O(1/L)$ as in part 7. A point remains for large fixed $L$. Round it to the nearest grid point. The errors are at most $a_0/m$, and the root claim follows using also the triangle inequality.
+
+\pagehead{CDLXVIII \quad / \quad 12}{Many loops can suppress even fixed frequencies}
+By Taylor's bound and part 11, every $z$ satisfies
+\[
+ F(z)\le C e^{C\beta/m^2}\!
+       \sum_{\theta\in\Gamma:\,|\theta-z|\le L/m} F(\theta).
+\]
+Integrating bounds the normalized grid sum $m^{-r}\sum_\Gamma F$ from below relative to $\int F$ in normalized angle measure. For the upper bound, average about each grid point over a ball of radius $1/m$, keeping the gradient half and avoiding root strips as in part 7. On a fixed fraction, $F$ is at least $c e^{-C\beta/m^2}$ times its central value. The balls are disjoint. This gives the reverse comparison and proves (L13) after mixing frames.
+
+For any bit as in part 9, the product density comparison gives $p_H\ge\lambda_m^{2N_0}p$ by comparing to every other exterior. Multiply by $1-p_H$ and average. Thus
+\[
+              \Phi/\alpha\ge\lambda_m^{2N_0}.
+\]
+This works for bounded $N_0$ and any fixed positive lower bound on $m/\sqrt\beta$.
+
+For the parity in part 10, balance $b$ under $\nu_m$. The minorization in (L13) bounds each conditional absolute mean by $1-\lambda_m$. Thus (L12) applies with
+\[
+       \Delta=(1-\lambda_m)^{2N_0}
+           \le\exp[-2c N_0 e^{-C\beta/m^2}].
+\]
+If $N_0\to\infty$ and $\beta\le B_0\log N_0$, any fixed integer $m>\sqrt{CB_0}$ suffices for vanishing contrast and for $\Phi\to1/4$. This is a conditional scaling statement. Independence given the exterior and the parity form are both essential to this proof. No coupling law for the continuum limit has been assumed elsewhere.

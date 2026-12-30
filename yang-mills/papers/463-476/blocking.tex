@@ -1,0 +1,221 @@
+\pagehead{CDLXV \quad / \quad 1}{Condition on the walls of two collars}
+Use the full isotropic Wilson ring of XIII, CDLII. The probability density relative to product Haar is proportional to $\exp(-\beta\sum_p V_p)$, with $\beta>0$ and $V_p=1-\Re\tr\rho(U_p)/d_\rho$ in a faithful unitary representation of a positive-dimensional compact connected Lie group. Take two disjoint time intervals of $d\ge2$ steps each. Both intervening arcs have positive length. Call their complete link records $X,Y$, including the spatial links on their respective caps. Orient both collars from $X$ to $Y$.
+
+Partition each spatial circle in each collar into at least two intervals of integer lengths in $[h,2h]$, $h\ge2$. Keep the grid fixed through that collar. Share spatial links lying in the resulting cut planes and time links at plane vertices. Denote this combined record by $W$. It includes the wall links on both caps.
+
+\sub{Finite screening estimate}
+Let $M$ count spatial cells across both grids, $n=d-1$, $C_*=\sup_{\beta>0}Z_{\beta/4}/Z_{3\beta/2}$, $Z_s=\int e^{-sV(g)}dg$ and $L=8(1+45\log C_*)$. Then
+\[
+\begin{aligned}
+ \E\,d_{\rm TV}(P_{XY|W},P_{X|W}\otimes P_{Y|W})&\le\eta,\\
+ \eta&=M\left[e^{-n\exp(-130Lh^6)}+e^{-nh^3}\right].
+\end{aligned}\tag{S1}
+\]
+With total variation defined by the supremum over events, bounded $A(X,W)$ and $B(Y,W)$ satisfy
+\[
+ |\E[AB]-\E[\E[A|W]\E[B|W]]|
+ \le 2\eta\|A\|_\infty\|B\|_\infty .
+ \tag{S2}
+\]
+\status{The estimate averages over the physical walls. There is no restriction on the observables beyond support and boundedness.}
+
+\pagehead{CDLXV \quad / \quad 2}{Two copies in a common boundary frame}
+Draw two conditionally independent Wilson rings given $W$. In each cell identify the spatial coordinates with a box $[0,H_x]\times[0,H_y]\times[0,H_z]$. For every spatial row strictly between caps, gauge fix the incoming positive $x$-link of each strictly interior vertex to identity. Proceed in increasing $x$ from the wall at $x=0$. Keep all other vertex frames fixed.
+
+These gauge changes preserve $X,Y,W$. For fixed forest labels they act on each other link by fixed left and right translations. Thus Haar on those links is unchanged. In the transformed action the original forest labels disappear by gauge invariance, and we integrate them out. The two copies now have product Haar reference on their remaining private coordinates, tilted by the two actions.
+
+\sub{A deterministic comparison within one spatial row}
+Write $r(g)=\sqrt{V(g)}=\|I-\rho(g)\|_{\rm F}/\sqrt{2d_\rho}$. By unitarity,
+\[
+ r(gh)\le r(g)+r(h),\qquad r(aga^{-1})=r(g)=r(g^{-1}).
+\]
+For each spatial link $e$ let $\Delta_e=r((U_e^1)^{-1}U_e^2)$ in these frames. We claim
+\[
+ \sum_{e}\Delta_e^2\le32h^3\sum_{f}(V_f^1+V_f^2),
+ \tag{S3}
+\]
+where $f$ ranges over spatial faces of that closed cell in the same row. All wall links and all fixed links have $\Delta_e=0$.
+
+\status{Gauge fixing at the end caps would alter the records whose law is compared in (S1). We leave those frames untouched and spend one transition at the end of each chain.}
+
+\pagehead{CDLXV \quad / \quad 3}{Count the uses of a filling face}
+For a private $y$- or $z$-link at coordinate $x$, compare it with the path back to $x=0$, across the corresponding wall link and forward again. The two long sides are products of identity links or shared wall links. The comparison path is therefore common to the copies. Its filling is an $x$-strip at most $2h$ faces long.
+
+The remaining private $x$-links are terminal steps into $x=H_x$. The complete line product equals its last link. Compare this product with the path from its start along the end wall to $y=0$, along the shared $x$-line there and back on the other end wall. Its rectangular filling contains at most $4h^2$ faces.
+
+\sub{Bound the matrix of strip incidences}
+The oriented rectangle product is a product of conjugated faces, by successively adjoining squares. Apply the triangle inequality twice. For the zero-one incidence matrix $B$ of links against filling faces,
+\[
+ \Delta_e\le\sum_f B_{ef}(\sqrt{V_f^1}+\sqrt{V_f^2}).
+\]
+An $xy$ face can enter at most $2h$ transverse comparisons at its fixed $y,z$ and $2h$ terminal comparisons at its fixed $z$. For $xz$ faces only the first count applies. Thus
+\[
+ \|B\|_{2\to2}^2\le\|B\|_1\|B\|_\infty\le(4h)(4h^2).
+\]
+Squaring the first inequality and summing proves (S3). These estimates are pointwise. They use neither small logarithms of group elements nor commutativity of parallel transport.
+
+\pagehead{CDLXV \quad / \quad 4}{The exact distribution of the swaps}
+Group the remaining private variables into nodes. One node consists of $X$ minus its shared coordinates together with the first outgoing private time links in both collars. One consists of $Y$ minus its shared coordinates. For each cell and each intermediate time, take a node containing the spatial row and its outgoing private time links.
+
+No plaquette meets private variables of different cells inside either collar. All spatial plaquettes live in a single node or the walls. A temporal plaquette at transition $t$ involves the node on its starting side and at most one spatial link on the next side. Here $0\le t<d$ always runs from $X$ to $Y$.
+
+Reveal the unordered pair of values of each node. Label the two values by any measurable ordering. A sign $s_i$ chooses which goes in copy one. Before the Wilson tilt these signs are independent and fair. Ties can carry dummy fair signs. For each cell $c$ let $S_+,S_-$ denote the paired sums of temporal face costs at one transition with equal and opposite signs respectively. Omit wall-only faces. Then
+\[
+ J_{ct}=\frac{\beta}{2}(S_- - S_+),\qquad
+ P(s\mid\text{pairs},W)\propto
+ \exp\left(\sum_{c,t}J_{ct}s_{ct}s_{c,t+1}\right).
+ \tag{S4}
+\]
+Indeed simultaneous interchange preserves each paired sum. Terms within one node drop out. All chains have common endpoint signs $s_X,s_Y$. Summing their internal signs yields
+\[
+ P(s_X,s_Y\mid\text{pairs},W)\propto\prod_c(1+r_c s_Xs_Y),
+ \qquad r_c=\prod_{t=0}^{d-1}\tanh J_{ct}.
+ \tag{S5}
+\]
+Expand each exponential into its even and odd parts. Only the empty and complete chain have even degree at every internal vertex.
+
+\pagehead{CDLXV \quad / \quad 5}{Bound the actual interaction across a row}
+For $t<n$ consider the actual assignment of the two copies. Write $S$ for the corresponding paired sum at this transition and $S'$ for the sum after swapping the next node. The only changed factor on each temporal plaquette is its next spatial link. Thus
+\[
+ S'\le 2S+4\sum_e\Delta_e^2 .
+\]
+Indeed each copy pays at most $(\sqrt{V_p}+\Delta_e)^2$ per face, and each next spatial link belongs to just one such face. Put $U_{ct}$ equal to the two-copy sum of costs over all temporal plaquettes of the cell at this step and all spatial plaquettes of its next row. Including wall faces is harmless. By (S3),
+\[
+ 2|J_{ct}|=\beta|S'-S|\le 130\beta h^3 U_{ct}.
+ \tag{S6}
+\]
+There are at most $3(2h)(2h+1)^2+3(2h)^2(2h+1)\le90h^3$ distinct faces per step. For one cell these sets are disjoint in $t$.
+
+\sub{The only probabilistic input}
+For any list $T$ of distinct faces, XIII, (G1) gives $\E\exp(\beta\sum_T V_p/4)\le C_*^{|T|/2}$ with $C_*<\infty$. Each copy has this original marginal before pairing. Cauchy--Schwarz across the copies therefore gives
+\[
+ \E\exp\left(\frac\beta8\sum_{t<n}U_{ct}\right)
+ \le C_*^{45nh^3},\qquad
+ \Pr\left(\beta\sum_{t<n}U_{ct}>Lnh^3\right)\le e^{-nh^3}.
+ \tag{S7}
+\]
+This is unconditional. Conditioning the rough-face estimate on an arbitrary wall configuration would require an additional argument.
+
+\pagehead{CDLXV \quad / \quad 6}{Averaging the endpoint test}
+On the good event of (S7), use $1-\tanh u\ge e^{-2u}$ for $u\ge0$. Bound the last bond by one. Jensen and (S6) give
+\[
+ |r_c|\le\exp\left(-\sum_{t<n} e^{-2|J_{ct}|}\right)
+       \le \exp[-n\exp(-130Lh^6)] .
+\]
+The absolute product is determined by the unordered pairs. The event used to bound it may depend on the actual ordering. Averaging under the actual pair law suffices.
+
+By (S5) the conditional endpoint correlation is
+\[
+ \rho_*=\tanh\left(\sum_c\artanh r_c\right),\qquad
+ |\rho_*|\le\sum_c|r_c|.
+\]
+This follows by monotonicity and the addition formula for nonnegative arguments, even when the original chain couplings have mixed signs.
+
+\sub{Return to physical exterior records}
+Given the unordered data, the endpoint signs have probabilities $(1+s_Xs_Y\rho_*)/4$. Flipping $s_Y$ changes this law in total variation by $|\rho_*|$. Projecting onto the original exterior coordinates cannot increase the distance. Before the flip these coordinates are $(X^1,Y^1)$, after it they are $(X^1,Y^2)$. Averaging over the unordered data at fixed $W$ gives the joint and the conditionally independent laws, respectively. Hence
+\[
+ \E\,d_{\rm TV}(P_{XY|W},P_{X|W}\otimes P_{Y|W})
+ \le \E|\rho_*|\le\sum_c\E|r_c|\le\eta .
+\]
+This proves (S1). The sum costs one factor of the number of cells, with no assumption of independence among their random couplings.
+
+\pagehead{CDLXV \quad / \quad 7}{A vanishing fraction within a thin collar}
+Let $b$ fine steps represent one fixed physical stride. At fixed physical periods take all spatial side lengths of order $b$, with $v$ vertices per slice. For sufficiently large $b$, choose
+\[
+ h=\max(2,\lfloor(\log b)^{1/7}\rfloor),\qquad
+ d=1+\lceil e^{130 L h^6}(\log b)^2\rceil .
+ \tag{S8}
+\]
+Intervals of lengths in $[h,2h]$ exist by absorbing a final remainder. Since $M\le2v/h^3$ and $h^6=o(\log b)$,
+\[
+ d=b^{o(1)},\qquad d/b\longrightarrow0,\qquad
+ \eta=o(b^{-p})\quad\text{for each fixed }p>0 .
+\]
+This holds uniformly in $\beta$. Inside each collar only an $O(1/h)$ fraction of links are shared, by counting vertices on the grid planes. The wall record can still be much larger than one full time slice.
+
+\sub{A nonzero physical residual}
+Take a cap plaquette on the $X$ side with at least one link $e$ outside the grid planes. For $A=\mathbf1_{\{\beta V_p<1\}}$ and $A^\circ=A-\E[A|W]$, XIII, (E2) and (S2) imply, for large $\beta$,
+\[
+ \E |A^\circ|^2\ge\E\operatorname{Var}(A|e^c)\ge c>0,\qquad
+ \sup_{|B(Y,W)|\le1}|\E[A^\circ B]|\le2\eta.
+\]
+Both the bit and its conditional residual are gauge invariant. The subtraction uses the wall law. Unconditional correlation of the original plaquette with the opposite exterior can still pass through the walls.
+
+\pagehead{CDLXV \quad / \quad 8}{Move both cuts of the physical observable}
+Return to the reading of XIII, CDLII. Let the even time period be $P=Nb$ with $N/2>3k+w+3$, $k\ge2$. For a gauge-invariant $|F|\le1$ supported on $[0,wb]$ put
+\[
+ G=F-TF,\quad G'=\Theta_{-kb}G,\quad D=\E[\overline G G'] ,
+\]
+where $T$ shifts by $b$ steps and $\Theta$ is linear time reflection. For $0\le i\le(k-1)b$ let $\mathcal H_i$ record the exterior of the interval
+\[
+ [-kb-i,\ P/2-kb+i],
+\]
+including both spatial caps. These records decrease. $G'$ remains exterior. Put $H_i=\E[G|\mathcal H_i]$, $v_i=\E|H_i|^2$. Locality and reflection give $v_0=D$ as in XIII. Since $\E[\overline H_i G']=D$ and $|G'|\le2$,
+\[
+ D^2/4\le v_i\le D.
+\]
+Use both collars between cuts $i$ and $i+d$ whenever these indices are allowed. Let $W_i$ be their joint walls and $L_i=\E[G|W_i]$. The predictors have gauge-invariant versions by averaging over the vertex gauge group. Because $W_i\subset\mathcal H_i$, (S2) on $\overline G,H_{i+d}$ gives
+\[
+ \begin{aligned}
+ v_{i+d}&\le\|L_i\|_2\sqrt{v_{i+d}}+8\eta,\\
+ \|H_i-L_i\|_2^2&\le v_i-v_{i+d}+16\eta.
+ \end{aligned}\tag{S9}
+\]
+For the second line bound the product by half the sum of squares and use orthogonality. The price of the projection is now charged to an actual decrease of the predictor energy.
+
+\pagehead{CDLXV \quad / \quad 9}{Simultaneous predictions on disjoint walls}
+For each stride starting at $j=mb$, $0\le m\le k-2$, take $q=\lfloor b/(d+1)\rfloor\ge2$ disjoint collar pairs. Their starting indices are $i_r=j+r(d+1)$, $0\le r<q$. The grids can differ on every pair as long as they are fixed in advance. Use the largest $\eta$ in (S1).
+
+Write $\Delta=v_j-v_{j+b}$, $V_0=v_j$. Applying the $L^2$ Doob inequality in reverse index order to $H_{i_r}-H_{j+b}$ yields
+\[
+ \left\|\max_r|H_j-H_{i_r}|\right\|_2\le3\sqrt\Delta .
+\]
+Here the terminal norm is $\sqrt\Delta$ by nested projections. The differences $v_{i_r}-v_{i_r+d}$ sum to at most $\Delta$. Thus by (S9),
+\[
+ Z=\max_r |H_j-L_{i_r}|,\qquad
+ \E Z^2\le20\Delta+32q\eta .
+ \tag{S10}
+\]
+Only the error from the cell chains is multiplied by $q$. In (S8), $q$ grows while $q\eta$ still vanishes faster than any inverse power of $b$.
+
+\sub{When the decrease is small}
+Fix $0<\epsilon\le1/2$ independently of $k$ and the limits and set $\delta=(\epsilon/1024)^2$. Suppose
+\[
+ V_0>0,\qquad \Delta\le\delta V_0,\qquad 32q\eta\le\delta V_0 .
+ \tag{S11}
+\]
+Then $\E Z^2\le21\delta V_0$. We now extract one answer that can be read separately from every disjoint wall record. Balancing against a common distant slice is unnecessary because the distant cut has also moved.
+
+\pagehead{CDLXV \quad / \quad 10}{The same question at every wall}
+Take a real or imaginary component $f$ of $H_j$ with $\E f^2\ge V_0/2$ and corresponding components $f_r$ of $L_{i_r}$. All are centered. For each sign $\sigma$ and $0<t<2$ put $A_*=\mathbf1_{\{\sigma f>t\}}$, $A_r=\mathbf1_{\{\sigma f_r>t\}}$, and $p=\Pr(\exists r:A_r\ne A_*)$. Write $\int_*$ for the sum over signs and integral against $2t\,dt$.
+\[
+ \int_*\operatorname{Var}(A_*)\ge V_0/4,\qquad
+ \int_*p\le24\sqrt\delta V_0.
+\]
+Indeed use an independent copy $\tilde f$ and $\phi(x)=x|x|$. The first integral is $\tfrac12\E|\phi(f)-\phi(\tilde f)|$, with $|\phi(x)-\phi(y)|\ge (x-y)^2/2$. The second is the expected range of $\phi$ on $f,f_0,\ldots,f_{q-1}$, at most $4\E[(|f|+Z)Z]$. Use (S11) and Cauchy--Schwarz.
+
+Discard levels where $p>\epsilon\operatorname{Var}(A_*)/2$. At least $V_0/8$ integrated variance remains. Since $\sum_\sigma\int_0^2 2\,dt=8$, choose a remaining level with $t\operatorname{Var}(A_*)\ge V_0/64$. Variances change by at most $p$, so
+\[
+ \Pr(\exists r:A_r\ne A_0)\le\epsilon\operatorname{Var}(A_0),\qquad
+ \min_r|\E[G A_r]|\ge V_0/128 .
+ \tag{S12}
+\]
+The last bound uses $|\E[G A_r]|\ge t\Pr(A_r)$ by conditional expectation. Every $A_r$ uses its own wall pair only.
+
+\pagehead{CDLXV \quad / \quad 11}{The remaining information on the walls}
+Let $J_{\rm w}$ be the supremum over the strides and gauge-invariant binary readings $A_r(W_{i_r})$ satisfying the first inequality of (S12), of $\min_r|\E[G A_r]|$. Fix the grids before taking the supremum. Then
+\[
+\begin{aligned}
+ J_{\rm w}&\le\tfrac12\sqrt D,\\
+ D^2/4&\le\max\{(1-\delta)^{k-1}D,\ 32q\eta/\delta,\ 128J_{\rm w}\}.
+\end{aligned}\tag{S13}
+\]
+For the first line center the bit and project $G$ onto $\mathcal H_0$. For the second, either every stride loses at least the fraction $\delta$ of predictor energy, or on a slow stride the energy is below the error threshold or (S12) applies. In every case $v_{(k-1)b}\ge D^2/4$.
+
+With (S8), take upper limits first in refinement at fixed physical periods, then in volume for fixed $k$. Writing stars for these ordered upper limits,
+\[
+ D_*(k)\le\max\{4(1-\delta)^{k-1},\sqrt{512J_{{\rm w},*}(k)}\}.
+\]
+Exponential decay for this reading is equivalent to exponential decay of the corresponding wall test, allowing changed rates. This is a measurable test. No efficient construction or degree bound on the bits is assumed.
+
+\status{The remaining question is how the marginal wall law transmits an answer through many disjoint pairs. Integrating out the cells can induce long interactions on that law. Reapplying (S1) directly to it would assume the very structure that must be justified. Neither continuum existence nor a mass gap follows here.}

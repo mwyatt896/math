@@ -1,0 +1,126 @@
+\pagehead{DCXXXV \quad / \quad 1}{Reveal the two slices together}
+Use the stationary Wilson slices $X,Y,Z$ at times $0,n,2n$ and the variances $v_n,d_n$ of XXVII, DCXXIX. Reveal the midpoint as blocks $Y_1,\ldots,Y_p$ and the right end as blocks $Z_1,\ldots,Z_q$. Blocks may be links of representatives lifted independently from each orbit by the invariant probability on it. The full lists recover the orbits. The lift adds no information about the midpoint orbit given the two end orbits. $X$ remains an orbit, and $f$ is a real square-integrable function of the midpoint orbit.
+
+For each $f$ form the rectangular array
+\[
+ F_{ij}=\E[f(Y)\mid X,Y_{\le i},Z_{\le j}],\qquad
+       0\le i\le p,\quad 0\le j\le q .
+\]
+An empty list reveals nothing. All norms use the full stationary probability. Across a single cell write
+\[
+ \begin{array}{ll}
+ U=F_{i,j-1}-F_{i-1,j-1},& V=F_{i-1,j}-F_{i-1,j-1},\\
+ C=F_{i,j}-F_{i-1,j},    & D=F_{i,j}-F_{i,j-1}.
+ \end{array}
+\]
+They depend on $f$. Choose $0\le r_{ij}<1$ satisfying
+\[
+       \ip U V\le r_{ij}\norm U\norm V\quad\text{for every }f.       \tag{R1}
+\]
+The one-sided test matters. It only compares innovations of the \emph{same} observable, averaged over actual histories. A negative pairing costs nothing.
+
+\sub{Two ways to bound a cell}
+One may upper bound $r_{ij}$ by the essential supremum of the conditional maximal correlation of $Y_i,Z_j$ given the common past $X,Y_{<i},Z_{<j}$. Centering conditional on that past and Cauchy--Schwarz prove sufficiency. Alternatively, for every $\lambda>0$ check the quadratic form
+\[
+       2\ip U V\le r_{ij}(\lambda\norm U^2+\lambda^{-1}\norm V^2).
+\]
+Minimizing recovers (R1). For finite models these are matrix tests on midpoint functions. No worst-boundary supremum is required in this version.
+
+\pagehead{DCXXXV \quad / \quad 2}{An exact two-variable comparison}
+Write $a,b,c,d$ for the norms of $U,D,C,V$, respectively. Put $r=r_{ij}$, $s=\sqrt{1-r^2}$. We claim
+\[
+    \boxed{\begin{pmatrix}a\\d\end{pmatrix}
+         \le \frac1s\begin{pmatrix}1&r\\r&1\end{pmatrix}
+                      \begin{pmatrix}c\\b\end{pmatrix}}             \tag{R2}
+\]
+componentwise. Indeed $W=U+D=V+C$ and the summands on each side are orthogonal. Thus $a^2+b^2=c^2+d^2$. If $a d>0$, put $t=\ip UV/(ad)\le r$. Then
+\[
+         d=\ip W{V/d}\le t a+\sqrt{1-t^2}\,b
+\]
+because $D$ is orthogonal to $U$ and $C$ to $V$. When $t\le0$, $d\le b$ and $a\le c$. The same conclusion holds if $a d=0$.
+
+For $0<t\le r$ it suffices to consider $d>b$. Set $s_t=\sqrt{1-t^2}$. Squaring $d-s_tb\le t a$ and eliminating $a^2$ gives
+\[
+                       (s_t d-b)^2\le t^2 c^2 .
+\]
+It follows that $d\le(b+r c)/s$. By symmetry $a\le(c+r b)/s$. No assumptions about commutation of the two conditional expectations were used.
+
+\sub{Why read the array backwards?}
+In (R2) the inputs are the two increments \emph{after} the other variable was revealed. The outputs are the increments before. This orientation produces nonnegative coefficients, so every later comparison preserves the inequality. In particular a joint effect that first appears after both variables were revealed cannot invalidate the bound.
+
+The matrix in (R2) has entries $\cosh\theta$ on the diagonal and $\sinh\theta$ elsewhere for $\theta=\artanh r$. It preserves the difference of squares. This is the elementary hyperbolic addition law behind the following recursion.
+
+\pagehead{DCXXXV \quad / \quad 3}{A finite matrix for the complete sweep}
+Let $u_{ij}=\norm{F_{ij}-F_{i-1,j}}$ and $v_{ij}=\norm{F_{ij}-F_{i,j-1}}$ when defined. Initialize $p$ entries with $u_{i q}$, and $q$ entries with $v_{p j}=0$ since $F_{p j}=f(Y)$. In decreasing order of $i+j$, (R2) takes $u_{ij},v_{ij}$ to upper bounds on $u_{i,j-1},v_{i-1,j}$. Cells with equal $i+j$ use disjoint entries. Applying the matrices with equality defines a nonnegative linear map. Write $H$ for the $q$ by $p$ block from the first input to the second output.
+
+The squared norm of the first input is $d_n(f)$ by martingale orthogonality. The actual second output has squared norm
+$\sum_j v_{0j}^2=v_n(f)-d_n(f)$ by the same argument. Thus
+\[
+ \boxed{c_n\ge\frac{1}{1+\norm H^2},\qquad
+                 \norm{K^n}_{\mathbf1^\perp}\le \min(1,\norm H).}    \tag{R3}
+\]
+Here $\norm H$ is the Euclidean operator norm. The second inequality uses XXVII (W2) when $\norm H<1$. One may bound the norm by row and column sums, computing both with just a forward and transposed sweep.
+
+\sub{A spatially summable test}
+Set $\Theta=\sum_k\max_{i+j=k}\artanh r_{ij}$. At each level $k$ the two vector norms grow by at most the two-by-two matrix of page 2 at that level's largest angle, by triangle inequality and the disjoint pairing. Hence $\norm H\le\sinh\Theta$. A sufficient threshold is $\Theta<\arsinh 1$.
+
+Order equal spatial block lists in opposite lexicographic directions. Each physical offset contributes to at most one value of $i+j$ on a box, or at most eight on a three-dimensional torus by wraparound choices. Thus a summable envelope in spatial offset for the conditional angles gives a volume-independent bound. Its size and its validity under the required partial conditioning remain to be proved in the weak-coupling regime.
+
+\pagehead{DCXXXV \quad / \quad 4}{Sharpness with prescribed ordered correlations}
+For general joint laws with only the ordered conditional maximal correlations specified, the first inequality of (R3) is sharp. Here we allow constant $X$ and no stationarity requirement. Take independent standard normal $Y_i$. Having chosen $Z_{<j}$, let $T_i$ be the successive standardized innovations of $Y_i$ after $Z_{<j},Y_{<i}$. They are independent standard normals independent of $Z_{<j}$ by Gaussian orthogonality. For $s_{ij}=\sqrt{1-r_{ij}^2}$ let
+\[
+      Z_j=\sum_i r_{ij}\left(\prod_{k<i}s_{kj}\right)T_i+
+                         \left(\prod_k s_{kj}\right)\xi_j
+\]
+with a fresh independent standard normal $\xi_j$. The innovation variance of $Z_j$ given $Z_{<j},Y_{<i}$ equals $\prod_{k<i}s_{kj}^2$ by telescoping. The conditional correlation in cell $i,j$ is exactly $r_{ij}$. This is also the maximal correlation, since for standardized Gaussian variables of correlation $r$ the normalized Hermite bases have diagonal cross moments $r^k$ by the exponential generating function. Degree zero is excluded after centering.
+
+\sub{Realize every input}
+For linear $f$ replace the four increment norms on page 2 by the \emph{signed} coefficients along the corresponding standardized innovations. If the two initial directions are $T,L$ with correlation $r$, the later directions are $(T-rL)/s,(L-rT)/s$. Consequently $c=(a-rd)/s$ and $b=(d-ra)/s$ in the signed notation. Equation (R2) is now equality.
+
+The signed input on the $Y$ side can be prescribed arbitrarily. Its directions are the orthonormalized residuals of $Y$ after $Z$, with invertible change of coordinates since the joint covariance is positive definite. Take an input attaining $\norm H$. Martingale orthogonality gives equality in the variance bound.
+
+\status{This is an optimal comparison with the stated ordered data. The Gaussian array does not assert realizability by a stationary Wilson transfer. Further improvements can use restrictions on which tests or joint laws are available.}
+
+\pagehead{DCXXXV \quad / \quad 5}{Measure a mixed boundary response}
+One concrete sufficient test for a cell uses its conditional density $p(u,v)$ for the next two blocks given the common past. Assume a positive continuous density on compact blocks relative to full-support probability references. Write
+\[
+ \Delta=\sup_{u,u',v,v'}
+ \left|\log\frac{p(u,v)p(u',v')}{p(u,v')p(u',v)}\right|.
+\]
+Then the conditional maximal correlation is at most $\tanh(\Delta/4)$. Indeed the laws of the second block at two values of the first have likelihood ratio in an interval $[l,h]$ with $l\le1\le h$ and $h/l\le e^\Delta$. Their total variation distance is at most
+\[
+       (h-1)(1-l)/(h-l)\le\tanh(\Delta/4)
+\]
+by bounding the positive part above one by its chord and optimizing at $lh=1$. The constant-ratio case has zero distance. Thus each conditional averaging operator contracts oscillation by the stated factor. Their composition on one block has largest centered eigenvalue equal to the squared maximal correlation by adjointness and compactness. Every eigenfunction with nonzero eigenvalue is continuous by the kernel formula. Applying the oscillation bound twice proves the assertion.
+
+\sub{Apply to Wilson links}
+Use disjoint link blocks and the raw gauge-invariant lift. For fixed initial orbit the joint density of the lifted slices is proportional to
+$\mathcal T^n(x,y)\mathcal T^n(y,z)\psi(z)$
+in Haar reference. Integrate the hidden links to get $p$. The vacuum factor here must be retained. For unit variations of the two blocks and $n\ge2$,
+\[
+       \partial_u\partial_v\log p(u,v)
+                 =\Cov(\partial_u M,\partial_v M\mid{\rm pins}),
+\]
+where $M$ is the slab action including the extra term $-\log\psi(z)$, and the pins include both prefixes and both current values. Differentiate the slab integral. The mixed derivative of $M$ vanishes because the blocks share no plaquette and the vacuum term only depends on the final slice. Its first derivative can depend on hidden final links and must remain inside the covariance. Equivalently attach a long free future and take its limit by smooth Perron convergence at fixed volume. Integrating along shortest paths bounds $\Delta$ by the mixed derivative supremum times both diameters.
+
+\pagehead{DCXXXV \quad / \quad 6}{Why retain the common observable?}
+On three states consider a symmetric transfer with positive entries and its row normalization
+\[
+     W=\begin{pmatrix}26&1&6\\1&26&6\\6&6&3\end{pmatrix},
+     \quad S=\operatorname{diag}(W\mathbf1)^{-1}W .
+\]
+The stationary weights are $(33,33,15)/81$. The transfer on this weighted space is reversible and positive since $W$ has positive leading minors. Use one step. Given the third initial state, the sign $(1,-1,0)$ at $Y$ and $Z$ has squared correlation $3125/5544>1/2$. Thus a worst-past one-cell maximal correlation cannot pass (R3).
+
+For any midpoint test, the one-cell increments satisfy $V=\E[U\mid X,Z]$. The least constant in (R1) consequently has square $1-c_1$. In this example
+\[
+        c_1=\min\left\{\frac{13935751}{24561376},
+                   \frac{10681277695}{12396719328}\right\}>.56 .
+\]
+Indeed the sign and $(1,1,0)$ diagonalize both forms modulo constants by exchange symmetry. Evaluate $v_1$ by the usual one-step formula and use
+\[
+   d_1(f)=\E f^2-\sum_{x,z}\pi_x
+         \frac{(\sum_y S_{xy}f_y S_{yz})^2}{(S^2)_{xz}}.
+\]
+For any number of independent copies with one pair of corresponding coordinates in each matched cell, unmatched innovations pair to zero by conditional independence. In a matched cell average over all other coordinates, leaving their revealed history fixed. The effective test on this coordinate is the same for both innovations, so (R1) holds with the same constant. The matrix $H$ is a scaled permutation and (R3) is exact by testing a single factor.
+
+\status{For general tensorization of maximal correlations see R. Peyre, \href{https://arxiv.org/abs/1004.1602}{Tensorizing maximal correlations}, Theorems 3.3.1 and 3.3.10. Here the certificate uses a chosen rectangular order and can retain the same-test restriction. No priority claim is made.}

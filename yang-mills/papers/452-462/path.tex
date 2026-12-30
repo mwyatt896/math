@@ -1,0 +1,182 @@
+\pagehead{CDLIX \quad / \quad 1}{A comparison along whole link paths}
+Use the anisotropic kernel $K$ in CDLVII and put $H_*=\lambda D_G^2$. We now allow larger spatial weights. Resample the \emph{whole time path of one spatial link}. Its time dependence is one-dimensional conditional on its neighbors.
+
+For any integer $m\ge1$ and $s>0$ define
+\[
+ \begin{aligned}
+ \omega&=\beta_t H_* /(2m)+8(m-1)\beta_s,\qquad
+ q=\tanh(\omega/2),\\
+ u(d)&=q^{\lfloor d/m\rfloor},\qquad
+ B_s=\frac{\sum_{i=0}^{m-1}e^{si/m}}{1-qe^s},\\
+ \eta&=12\tanh(\beta_s)(2B_s-1),\qquad
+ C=\frac{e^s}{1-\eta}.
+ \end{aligned}
+\]
+The two tests throughout this section are
+\[
+                         qe^s<1,\qquad \eta<1 . \tag{W1}
+\]
+We prove the following bound for both the unprojected and the gauge-invariant transfer spectra at every finite spatial volume,
+\[
+                   \boxed{\lambda_1(K)/\lambda_0(K)\le e^{-s/m}.}\tag{W2}
+\]
+On a ring we will also estimate correlations at fixed $R$, including its unknown relative gauge rotation. This second assertion requires a sufficiently long return. The prefactors in the ring estimate are independent of the spatial volume.
+
+\sub{Why this change matters}
+We charge the effect of changing a neighboring link to its time of arrival. The sum of the charges costs a correlation length along one link. This avoids multiplying the oscillation on an entire time block by the number of links in its temporal description.
+
+\pagehead{CDLIX \quad / \quad 2}{The response along a single path}
+Consider an open path on $[0,L]$ with endpoints fixed. Freeze all spatial links except one edge $e$ at interior times. The conditional law along $e$ uses the kinetic factors $f$ of CDLVII and one site weight per time from the four incident spatial faces. Each site weight lies in $[e^{-8\beta_s},1]$.
+
+\sub{A change at one end}
+Integrate $m-1$ consecutive internal values, holding both ends of this short interval fixed. Its conditional path integral lies between $e^{-8(m-1)\beta_s}f_m$ and $f_m$, with endpoint weights excluded. By (A1) its log oscillation over both ends is at most $\omega$. Two different starting points thus give laws at distance $m$ differing in total variation by at most $q$, even after weighting both by any common positive terminal message. This is the likelihood ratio bound of CDLVII, part 2.
+
+Couple the values at successive multiples of $m$ maximally until agreement, then use identical futures. Sample the intermediate bridges identically whenever both of their endpoint pairs agree. A final shorter segment has no contraction requirement. At distance $d$ the disagreement probability is at most $u(d)$. This also works backwards from the other end.
+
+\sub{A change on a neighboring path}
+A single neighboring link changed at time $j$ affects just one spatial face of the conditional law. The log ratio at that time has oscillation at most $4\beta_s$, so its marginal changes by at most $\tanh\beta_s$ in total variation. Couple first at $j$. Given those two values, apply the preceding argument on each side. At time $i$ the probability of disagreement is at most
+\[
+                           \tanh(\beta_s)\,u(|i-j|).
+\]
+These bounds hold simultaneously over the times of the path. For several changes, glue the pair couplings along a finite list of single changes and use a union bound. One can use the same construction for each fixed pair of exterior configurations by measurable disintegration.
+
+\pagehead{CDLIX \quad / \quad 3}{Control the propagation between paths}
+Write $e\sim f$ for distinct spatial edges sharing a plaquette, with twelve neighbors per edge. On the interior indices define the nonnegative matrices
+\[
+ B_{ei,fj}={\bf1}_{e\sim f}\tanh(\beta_s)\,u(|i-j|),
+ \quad U^L_{ei,f}={\bf1}_{e=f}u(L-i),\quad
+ U^0_{ei,f}={\bf1}_{e=f}u(i).
+\]
+Let $W^a=(I-B)^{-1}U^a$ for $a=0,L$. For a fixed time $i$ write $W^a(i)$ for the matrix with only those rows. For each of the row and column sum norms,
+\[
+                 \boxed{\|W^a(i)\|\le C e^{-s|i-a|/m}.}\tag{W3}
+\]
+Indeed each $B$ step charged $e^{s|i-j|/m}$ has total row mass at most $\eta$ by the geometric series defining $B_s$. The endpoint step has weighted mass at most $e^s$. The triangle inequality and the Neumann series give the row bound. At fixed $i$ each term is a nonnegative scalar times a power of the symmetric spatial adjacency matrix, giving the same column bound.
+
+\sub{Why this bounds an actual coupling}
+Given two boundary pairs, denote the disagreement indicators there by $d^0,d^L$. Start with any coupling of the two conditional interior laws. Resample a uniformly chosen whole edge path in both samples by part 2. Both marginals stay fixed. The next disagreement vector satisfies, with $n$ spatial edges,
+\[
+ p'\le (1-1/n)p+n^{-1}\big(Bp+U^0d^0+U^Ld^L\big).
+\]
+The homogeneous part has row norm below one. Iteration gives an upper limit $W^0d^0+W^Ld^L$. A weak limit of a subsequence of couplings exists by compactness, and disagreement is open. The limit obeys all bounds simultaneously. Alternatively finite iterations suffice with a uniformly vanishing error, useful when the boundary pairs are random.
+
+\pagehead{CDLIX \quad / \quad 4}{Read the transfer eigenvalue from the path}
+Place two observation slices at distance $d\ge1$ strictly inside a longer path with fixed ends. The conditional law at one given the other is the appropriate open bridge up to the remaining endpoint. By (W3), a change of the conditioning slice transmits at most $w=C e^{-sd/m}$ times the largest per-link disagreement probability. This works in both directions.
+
+To see the $L^2$ consequence, let $T$ denote conditional expectation from the second slice to the first. For a bounded function let $|f|_{\rm osc}$ be the sum of its single-link oscillations. The matrix comparison gives
+\[
+       |Tf|_{\rm osc}\le w |f|_{\rm osc},\qquad
+       |T^*g|_{\rm osc}\le w |g|_{\rm osc}.
+\]
+Indeed for a change at one input edge, sum the output oscillations times the corresponding column of $W$, then sum over inputs. For bounded centered $f$ we have $\|(T^*T)^l f\|_2\le w^{2l}|f|_{\rm osc}$. The spectral theorem and density imply centered maximal correlation at most $\min(1,w)$, by the power argument of (A3).
+
+\sub{Remove the ends, then increase the separation}
+At fixed spatial volume and fixed $d$ send both ends to infinity. The central pair law tends to the stationary pair law in CDLVII, part 4. With fixed ends the first kernel application to a point gives a bounded function and the leading eigenfunction is strictly positive, justifying the same limit. Thus
+\[
+               (\lambda_1/\lambda_0)^d\le C e^{-sd/m}.
+\]
+Taking $d$th roots and sending $d$ to infinity proves (W2). Gauge projection retains the leading vector.
+
+\status{Passing to infinite time at each fixed lattice is sufficient for this eigenvalue statement. The periodic field test takes limits in a different order. Its conditional distribution at finite time must include the gauge rotation at the return.}
+
+
+\pagehead{CDLIX \quad / \quad 5}{A mixed difference with no fine-step penalty}
+Let $L>m$. For two endpoint configurations $x,y$ denote by $\Delta^x_e$ replacement of link $e$ followed by subtraction of the original value. The mixed difference of the log kernel satisfies
+\[
+ \begin{split}
+ |\Delta^y_f\Delta^x_e \log K^L(x,y)|&\le J_{ef},\\
+ J_{ef}&=e^{2\omega}\left(2\omega W^L_{ef}(m)+
+ 4\beta_s\sum_{i=1}^{m-1}\sum_{g\sim e}W^L_{gf}(i)\right).
+ \end{split}\tag{W4}
+\]
+Both row and column sums are at most
+\[
+       j_L=e^{2\omega}\big(2\omega+48(m-1)\beta_s\big)
+                     C e^{-s(L-m)/m}.
+\]
+This avoids a derivative costing the large temporal coupling on the first link.
+
+\sub{Proof}
+In the kernel ratio for the changed $x_e$, remove the ratio of purely initial spatial factors, independent of $y$. Integrate just edge $e$ at times $1,\ldots,m-1$. The remaining ratio is the expectation under the original bridge of the ratio $r$ of these two short path integrals, including kinetic factors through $m$. Part 2 shows $|\log r|\le\omega$.
+
+The oscillation of $\log r$ at the link at $m$ is at most $2\omega$. At every interior neighbor it is at most $4\beta_s$, since each integral involves one affected face per such change. All other coordinates are absent. Compare expectations at the same $x$ as $y_f$ changes. Use the coupling of part 3. Converting oscillations of $\log r$ to those of $r$, then taking the logarithm of its mean, costs $e^\omega$ twice. This gives (W4). The row and column bounds use (W3) and regularity of the edge adjacency graph.
+
+\pagehead{CDLIX \quad / \quad 6}{The relative rotation costs a second crossing}
+For an arc with endpoints $x,y$ in physical gauges, the conditional law in temporal gauge uses the vertex rotation $g$ with density proportional to $K^L(x,g\cdot y)$ against product Haar. This follows by integrating the temporal links in sequence. Partial products have product Haar reference and rotate the successive spatial slices. An invariant reading at an intermediate slice is unchanged.
+
+Consider a change $g_v\mapsto h_v g_v$ at one vertex. By simultaneous gauge invariance this moves to $x\mapsto h_v^{-1}\cdot x$ in the numerator of the conditional odds. Thus a change at another vertex $w$ alters these log odds by at most
+\[
+                   \sum_{e\ni v,\ f\ni w}J_{ef}
+\]
+by telescoping on the two ends. For a change of input edge $e$ instead, leave the variation at $v$ on the right, giving $\sum_{f\ni v}J_{ef}$. The TV bounds divide these estimates by four, since a log ratio with oscillation $D$ gives TV at most $\tanh(D/4)$. There are six incidences per vertex and two per edge.
+
+The inter-vertex influence matrix therefore has row norm at most $3j_L$, and the input matrix has row norm at most $3j_L/2$. If $3j_L<1$, single-vertex resampling and the same iteration as part 3 bound the response of $g\cdot y$ to changes of $x$ by a nonnegative matrix of row norm at most
+\[
+                       \frac{3j_L}{1-3j_L}.
+\]
+Here we used both endpoints of a rotated edge. The statement concerns disagreement probabilities, with $y$ fixed.
+
+\status{Moving one rotation to the opposite end before applying (W4) is essential. Treating it as a direct change of the terminal spatial links would charge the short-distance interaction at that end.}
+
+\pagehead{CDLIX \quad / \quad 7}{Condition on the actual return}
+Pin $R$. Let $X,Y$ be two other slices separated by $d$ steps on the arc avoiding $R$. Write $L_1$ for the distance from $X$ through $Y$ to $R$, and $L_2$ from $Y$ through $X$ to $R$. If $L_i>m$, $L_i\ge2d$ and $3j_{L_i}\le1/2$ for $i=1,2$, then on gauge-invariant functions the centered maximal correlation at fixed $R$ is at most
+\[
+                        \boxed{\min\{1,2Ce^{-sd/m}\}.}\tag{W5}
+\]
+Indeed, given $X,R$ use part 6 on the arc of length $L_1$. First couple the relative rotations and then the path interiors. The conditional influence at $Y$ has row sum at most
+\[
+ C e^{-sd/m}+C e^{-s(L_1-d)/m}\frac{3j_{L_1}}{1-3j_{L_1}} .
+\]
+The other conditional operator uses $L_2$. Both conditional expectations preserve gauge invariance, so the oscillation and power argument of part 4 applies on the invariant spaces. The bounded invariant functions are dense there.
+
+\sub{Two consequences}
+For a binary reading of $X,R$ this gives $\psi\ge(1-4C^2 e^{-2sd/m})\alpha$. For a field choose $X=X_0,Y=X_{kb}$ and $d=kb$. The reading lies on the other arc between $X_0,R$. Conditional independence and (P4) then give
+\[
+      D_{2k}\le\|H_R\|_2^2+16C^2 e^{-2skb/m}.
+\]
+For families obeying (W1) with uniform margins, bounded $\omega$ and $\beta_s m$, fixed $s>0$ and $\liminf b/m>0$, the two arc conditions hold at each fixed $k$ for sufficiently large periods in stride units. The far term vanishes by (P5). No rate of growth of the spatial periods is needed.
+
+\pagehead{CDLX \quad / \quad 1}{A volume-independent Hamiltonian estimate}
+Fix a compact connected group with simple Lie algebra, a faithful action representation and the metric of CDLVII. Take the temporal continuum limit with spatial lattice spacing fixed. Set
+\[
+ \beta_t=\sigma/a,\quad \beta_s=g a,\quad
+ A=\beta_t H_*,\quad B=\sigma g H_*,\qquad H_*=\lambda D_G^2,
+\]
+with $\sigma>0$ and $g\ge0$. On every spatial torus of periods at least four take the positive link Laplacians $\mathcal L_e$ and
+\[
+                \mathcal H=\sum_e\mathcal L_e/(2\sigma\lambda)+g S_s .
+\]
+For either the full space or its gauge-invariant subspace we obtain
+\[
+ \boxed{B\le1/24\quad\Longrightarrow\quad
+        E_1(\mathcal H)-E_0(\mathcal H)\ge\frac{1}{375\,\sigma H_*}.}\tag{W6}
+\]
+This is a sufficient strong-coupling estimate with all spatial plaquettes present for $g>0$. No optimality for the Hamiltonian is asserted.
+
+\sub{Proof with numerical margins specified}
+Set $m=\lceil3A/8\rceil$, $s=1/1000$. Then $\omega\le4/3+1/8=35/24$ and $q\le\tanh(35/48)<623/1000$. Since $e^s<1002/1000$,
+\[
+ \limsup_{a\downarrow0}\eta
+ \le\frac{(3/8)(1002/1000)}{1-(623/1000)(1002/1000)}<1 .
+\]
+Here we used $B_s\le m e^s/(1-qe^s)$ and $24\beta_s m\to9 B$. The scalar exponential bounds also follow by the Taylor series with a geometric tail after degree ten. By (W2) the transfer gap in temporal units is at least $s/(am)$, tending to $1/(375\sigma H_*)$. Apply (A4) at each fixed volume. The same margins give the pinned estimate (W5) in this scaling.
+
+\pagehead{CDLX \quad / \quad 2}{Where this particular comparison ends}
+For the preceding scaling one can optimize the whole-path test itself. Require a fixed $s>0$ and a strict uniform margin in (W1). Then the exact admissible range of $B$ for this test, allowing $m$ to vary with $a$, is
+\[
+ \boxed{0\le B<B_*,
+ \quad B_*=\max_{w>0}
+ \frac{w-2/[3(1+e^w)]}{6(1+e^w)}
+ \ \simeq\ 0.041919 .}\tag{W7}
+\]
+The exact expression is used here. The decimal is indicative only.
+
+For $B>0$, $qe^s<1$ bounds $m/A$ away from zero. Also $B_s\ge m$ and $\eta<1$ bound $m/A$ from above. Take any subsequential limit $u$ of this ratio. At $s=0$ the limiting row bound is
+\[
+       12u B\left(1+\exp\{1/(2u)+8uB\}\right).
+\]
+It must be strictly below one since the bound only grows with $s$. Conversely a strict inequality at zero gives some fixed $s>0$ by continuity, using $m=\lceil u A\rceil$. The case $B=0$ is immediate. For fixed $u$ the row bound rises strictly from zero to infinity with $B$. At equality write $w=1/(2u)+8uB$. Then $uB=1/[12(1+e^w)]$, so $1/(2u)=w-2/[3(1+e^w)]$. Every positive value in the maximum parametrizes such a boundary. The objective is continuous, negative at zero and tends to zero at infinity.
+
+\sub{Limits of the conclusion}
+For the isotropic lattice $\beta_t=\beta_s=\beta\to\infty$, even $\eta\ge12\tanh\beta$ eventually fails the test, regardless of $m$. The temporal limit in (W6) keeps spatial links and a bounded magnetic coupling in lattice units. It gives no joint construction on $\mathbb R^4$. Improving the block length alone cannot remove this restriction.
+

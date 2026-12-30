@@ -1,0 +1,55 @@
+\pagehead{CDLXXXIV \quad / \quad 1}{Thin the time direction as well}
+In CDLXXIX the grid still stores all the intervening rows at its spatial corners. A second application of the construction permits a comparable spacing of the anchors in all four directions. The key issue is whether a new power of the grid spacing is lost when a filling is used by many edges.
+
+\sub{Four-dimensional construction}
+Use a collar of $d\ge 4h$ fine steps and spatial volume $v$, with spatial periods at least $20h$. As in CDLXXIX use integral intervals of lengths in $[h,2h]$ in each spatial direction. Subdivide $[0,d]$ into such intervals too. Use half-open boxes in four dimensions, treating the cap $t=d$ as its own terminal time layer. Use the order $4,1,2,3$ for paths $P_x$ from lower corners to sites. On each cap these paths stay on the cap. The two collars can use independent grids.
+
+The same change of coordinates gives $A_e=P_x U_e P_y^{-1}$ on an edge from $x$ to $y$. Keep original forest labels, and set $A_e=1$ on that forest. Record the straight products between consecutive coarse sites in all four directions. Each product is one transformed terminal link. For an edge staying within a box set $B_e=1$. For an edge crossing a box face set $B_e$ to the corresponding recorded product. The number of recorded links across two collars is at most
+\[
+                         C v d/h^4 . \tag{B1}
+\]
+Indeed there are $O(v/h^3)$ spatial corners and $O(d/h)$ rows of time corners.
+
+Keep the masks of CDLXXIX with $\epsilon=c_0h^{-5}$ but freeze the entire neighborhood of radius $6h$ in \emph{all four} coordinates around each mark, clipped to its collar. The expected number of extra stored link values and the mark probability at each candidate location satisfy
+\[
+       \E N_{\rm extra}\le Cvd h^4 p_h,\qquad
+       p_h=\min\{1,Ch^2 e^{-c\beta/h^{14}}\}. \tag{B2}
+\]
+This follows from the same $O(h^2)$ fillings and (G1).
+
+\pagehead{CDLXXXIV \quad / \quad 2}{Count the edges that can use one face}
+For each positive $i$-edge compare $P_x e$ with the coarse step, if any, followed by $P_y$. Lift through any periodic seam. The two words have the same starting point and the same multiset of coordinate steps. Move the appended step to the position of coordinate $i$. For a crossing edge slide the resulting full string of $i$-steps to the front. Each interchange produces one plaquette containing direction $i$. The paths are monotone. The two ordinals of the interchanged steps specify the in-plane coordinates of the face, so the filling can be made without repetitions.
+
+Each filling uses $O(h^2)$ faces. A fixed face can occur for only $O(h^3)$ edges.
+\begin{itemize}
+\item For an edge staying inside its box the $i$-coordinate at which the interchange occurs is exactly $x_i$. The three remaining coordinates have only $O(h)$ choices each.
+\item For a crossing edge, $x_i$ is the last site before a grid cut. Only $O(1)$ such cuts occur within $O(h)$ of the face. Again there are $O(h^3)$ choices for the other coordinates.
+\end{itemize}
+There are at most two possible choices of $i$ for a given face. Terminal caps only reduce these counts.
+
+\sub{Consequences for the Hessian}
+Use the differentiated path identity of CDLXXIX, part 6. Include any spatial cap faces in the fillings, with derivative zero when the variation fixes the caps. Their smallness is ensured by the enlarged freeze neighborhoods. The main sum of squared derivatives therefore costs $Ch^5$. A fixed link can now be in $O(h^4)$ of the larger neighborhoods in the prefix error. Thus for an interior tangent vector $w$,
+\[
+    \|w\|_2^2\le Ch^5\sum_p\|\dot A_p\|^2+
+                         C\epsilon^2 h^{10}\|w\|_2^2 .
+\]
+The last coefficient is at most $1/2$ on decreasing $c_0$. The negative curvature error $C\epsilon\|w\|^2$ is absorbed separately by the same choice. The bound (A4) follows for $\beta\ge C h^5$.
+
+\pagehead{CDLXXXIV \quad / \quad 3}{An information bound per site}
+For fixed retained data the off-diagonal Hessian blocks in the fine coordinates still couple only links sharing a face. The proof of (A3) therefore applies with the same length scale $h^{5/2}$. Let $W$ denote the four-dimensional record. For the two exterior arcs $X,Y$ we have the following averaged estimate, with information measured in nats:
+\[
+             I(X;Y\mid W)\le C v h^9 e^{-c d/h^{5/2}} .\tag{B3}
+\]
+At fixed $W$ write the conditional density relative to the two exterior references as a constant times a product of one-sided functions and the two collar factors $Z$. Denote the conditional joint measure by $P$ and the product of its marginals by $Q$. Then
+\[
+ {\rm KL}(P\|Q)+{\rm KL}(Q\|P)=
+             \int \sum_{\rm collars}\log Z(a,b)\,(dP-dQ).
+\]
+One-sided terms cancel. All these terms can also be taken relative to the product of the two normalized one-sided weights, since the collar factors are positive and bounded above and below for each fixed finite system. Draw two independent conditional pairs $(a,b),(a',b')$. Each integral on the right is half the expectation of
+\[
+    \log Z(a,b)+\log Z(a',b')-\log Z(a,b')-\log Z(a',b).
+\]
+Apply (A3) to the full opposite cap sets. After averaging over $W$, either cap has $\E\|a\|_2^2\le C v h^4/\beta$ by the elementary filling estimate in CDLXXIX, part 5. Cauchy--Schwarz gives (B3), indeed the same bound on the averaged sum of both relative entropies.
+
+\status{An upper bound on conditional information survives per spatial site even if the total error exceeds one. Using a whole-volume total variation estimate first would lose this feature.}
+

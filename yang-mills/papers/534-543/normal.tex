@@ -1,0 +1,106 @@
+\pagehead{DXXXVI \quad / \quad 1}{A Gaussian component at arbitrary volume}
+For real, finitely supported face arrays $a,c$ with $\|a\|_2=1$, $\|c\|_2\le1$, use (U1) to write
+\[
+       F_a=\sum_p a_p E_p^\circ=R_a+W_a,\qquad
+       W_c=\sum_p c_p W_p .
+\]
+There is no bound on the diameter or cardinality of their supports. Let $V_a$ be the quadratic form with kernel $(d/2)|P_{pq}|^2$ periodized by summing over the spatial images of the second face. Squaring comes before periodization. For $N_a$ centered normal of variance $V_a$, independent of $W_c$, we claim
+\[
+ \boxed{\sup_{\operatorname{Lip}(H)\le1}
+  |\E H(R_a,W_c)-\E H(N_a,W_c)|
+        \le C\big(r^{-2}+\|a\|_\infty\big).}                     \tag{N1}
+\]
+The test is jointly Lipschitz on $\R^2$. This is a Wasserstein bound of order one. The law of $W_c$ can depend on volume and need not be tight. For $c=a$ and a test of the sum, the action law is close to the convolution of that residual law with the normal.
+
+\sub{A uniform reference variance}
+First work on $\mathbb Z^4$ with a diagonal matrix $B$ of finitely supported real face weights. Then
+\[
+ \sum_{p,q}a_p a_q |P_{pq}|^2=\|P B P\|_{\rm HS}^2.
+\]
+For the lattice curl $d_1$ we have $P d_1=d_1$, $\|d_1\|\le4$. In $d_1^*B d_1$ each chosen pair of opposite parallel edges has entry $\pm a_p$ because only one face contains both. Thus $\|a\|_2^2\le 4^4\|P B P\|_{\rm HS}^2$. The squared row sum of $P$ is $1/2$, giving the upper bound. Repeat the weights on a growing box of spatial period copies and divide by the copy count. Absolute convergence gives $0<c_0\le V_a\le C_0$ on the cylinder.
+
+\pagehead{DXXXVI \quad / \quad 2}{The derivative acts on the physical action}
+For each $p$ use its own root and the same cutoff as for $R_p$. Write $A_p=d^*(\chi_r G_0\delta_p)$ for its uncolored edge array, $D_p$ for the variation in one basis color and $J_{qp}=(d A_p)_q$. The latter is zero outside the embedded support. The estimates of XIX, DXXVII.3--4, give
+\[
+ \begin{aligned}
+ &\sum_p\|D_p F_a\|_2^2\le C,\\
+ &\|D_p^2 F_a-\textstyle\sum_q a_q J_{qp}^2\|_1
+       \le C\beta^{-1}\sum_{s_{pq}\le 6r}|a_q|s_{pq}^{-5}.
+ \end{aligned}                                                     \tag{N2}
+\]
+Here $s_{pq}=1+\operatorname{dist}_\infty(p,q)$, using base vertices and periodic distance. To check the global first estimate, replace $P_{qp}$ in the leading insertion by $J_{qp}$, bounded by $Cs_{pq}^{-4}$ throughout its support including the cutoff shell. Apply XIX (B5) at $\alpha=3/2$ in the root box. The resulting three terms are bounded by a constant times
+\[
+ (\textstyle\sum_q a_q^2 J_{qp}^2)^{1/2},
+ \qquad r^{-3/2}\!\sum_{s_{pq}\le6r}|a_q|s_{pq}^{-4},
+ \qquad \beta^{-1/2}\!\sum_{s_{pq}\le6r}|a_q|s_{pq}^{-5/2}.
+\]
+Their two-norms over $p$ are bounded by column summability and convolution, uniformly for arbitrary support. The same-color Hessian gives the second estimate in (N2). Its kernel is summable in both variables.
+
+Since $J_{qp}=P_{qp}$ on the inner region, the absolute row and column sums of the difference between $J_{qp}^2$ and the periodized square are $O(r^{-4})$ by summing the four-dimensional tail of $s^{-8}$. Therefore
+\[
+           \tfrac d2\sum_{p,q}a_pa_q J_{qp}^2=V_a+O(r^{-4}).
+\]
+These are estimates of derivatives of $F_a$. We will avoid differentiating an arbitrary large sum of residuals.
+\pagehead{DXXXVI \quad / \quad 3}{Keep the distant residual in the test}
+Take a smooth $f(x,y)$ with $f,f_x,f_y,f_{xx},f_{xy}$ bounded by one. We show
+\[
+  \left|\E\{R_a f(R_a,W_c)-V_a f_x(R_a,W_c)\}\right|
+                  \le C(r^{-2}+\|a\|_\infty).                    \tag{N3}
+\]
+Partition spacetime into boxes $B$ with sides between $r$ and $2r$, using only boxes meeting the support of $a$. Let $B^+$ include all faces within $20r$ of $B$. The enlargement has bounded overlap. Use subscripts $B$ and $+$ for restriction to these sets, and a superscript $-$ for removal of $B^+$. Then
+\[
+ \|R_{a,B}\|_2\lesssim\|a_B\|_2,\qquad
+ \|W_{a,+}\|_2+\|W_{c,+}\|_2
+      \lesssim r^{-2}(\|a_+\|_2+\|c_+\|_2).
+\]
+Use XIX (P2) on a fixed enlargement with a smaller positive exponent, and (U1) with Cauchy--Schwarz on $O(r^4)$ faces. The bounds hold for boxes crossing a periodic seam by unwrapping.
+
+In the summand $\E R_{a,B} f(R_a,W_c)$ replace the test by
+\[
+                    f_B=f(F_a-W_a^-,W_c^-).
+\]
+The total cost is $O(r^{-2})$ by the two displays and Cauchy--Schwarz over boxes. For every $p$ in $B$ the two distant residuals are unchanged along $D_p$. This holds throughout the variation because all their links and transport paths lie outside its support.
+
+From the adjoint formula of (U1), then applying $\E[Z A]=\E[\tau A+D_p A]$ once, we have the exact equality
+\[
+             \E R_p f_B=\sum_u\E\,[\tau D_p f_B+\tfrac12D_p^2 f_B].
+\]
+Only $F_a$ has to be differentiated in the arguments of this test. We have used neither independence of adjacent boxes nor a bound on the size of the distant residual.
+
+\pagehead{DXXXVI \quad / \quad 4}{A normal approximation with a random parameter}
+Write $f_{B,x}$ for $f_x$ evaluated at the arguments of $f_B$, and similarly for higher derivatives. Thus $D_p f_B=f_{B,x}D_pF_a$. Its pairing with $\tau$ costs $O(r^{-2})$ after summing against $a_p$, by (N2) and the root estimate in XIX. The second derivative contains $f_{B,xx}(D_pF_a)^2$, whose total cost is $O(\|a\|_\infty)$ by (N2). In the other term $f_{B,x}D_p^2F_a$ replace the Hessian by its deterministic part. This costs $O(1/\beta)$ by the summable error in (N2).
+
+It remains to restore $f_x(R_a,W_c)$ in place of $f_{B,x}$. The block error in mean is at most $C r^{-2}$ uniformly by the bounds on the removed residuals. The absolute sum of the deterministic weights $a_p a_q J_{qp}^2$ is bounded by row and column summability. This proves (N3).
+
+\sub{Solve in one variable}
+For a smooth joint test $H$ of Lipschitz constant one solve
+\[
+ V_a f_x(x,y)-xf(x,y)=H(x,y)-\E H(N_a,y).
+\]
+The required five sup norms are bounded by an absolute constant depending only on the variance bounds. To see this, scale to variance one. For centered right side $h$ the solution at $x\ge0$ is
+\[
+                 f(x)=-\int_0^\infty h(x+t)e^{-xt-t^2/2}\,dt .
+\]
+Reflect for $x<0$. For Lipschitz $h$, $|h(x+t)|\le C(1+|x|+t)$, giving $|f|\le C$ and $|f_x|\le C/(1+|x|)$ by differentiation. Then $f_{xx}=f+xf_x+h'$ is bounded. For the differentiated equation in $y$ the right side is bounded by two, so $|f_y|\le C/(1+|x|)$ and $f_{xy}$ is bounded by the equation. Apply (N3), then use smooth convolution to approximate arbitrary Lipschitz tests. This proves (N1).
+
+\status{All estimates concern the joint law tested against Lipschitz functions. A bound in total variation, or a bound uniform over conditioning on atypical residual values, would require another argument.}
+
+\pagehead{DXXXVI \quad / \quad 5}{When can a box of readings look normal?}
+Let $n$ be the number of nonzero coefficients. Taking $c=a$ gives
+\[
+ d_1(\mathcal L(F_a),N(0,V_a))\lesssim
+            \|a\|_\infty+r^{-2}+\sqrt n\,r^{-4},                 \tag{N4}
+\]
+where here $d_1$ denotes Wasserstein distance. The last term follows from summing (U1). Thus the comparison holds for every diffuse family with $n=o(r^8)$ regardless of the shape or separation of the observed region. In particular the support may be many times larger than the local four-volume $r^4$.
+
+For all six orientations on a side-$m$ spacetime cube, take the centered sum divided by $m^2$. Suppose $m\to\infty$, $m=o(r^2)$, and the spatial sides are at least $2m$. Then its law approaches $N(0,3d/2)$. Indeed normalize the six arrays jointly, apply (N4) and restore the constant $\sqrt6$. The trace calculation in (T11) gives the limiting variance of the reference. Nontrivial spatial images cost $O(m^4L_{\min}^{-8})$ in this quadratic form by the image sum.
+
+\sub{Beyond that range}
+Take any sequence with $\|a\|_\infty\to0$, $r\to\infty$ and $V_a\to V$. Along any subsequence for which $W_a$ has a weak limit $Y$, (N1) gives
+\[
+                 (R_a,W_a)\ \Longrightarrow\ (N,Y),\qquad
+                  N\sim N(0,V),\quad N\text{ independent of }Y .
+\]
+In fact $F_a$ converges to $N(0,V)$ if and only if $W_a$ converges to zero in probability. For the reverse inference test characteristic functions in (N1). Divide by $e^{-t^2 V_a/2}$ for each fixed $t$, then use the characteristic-function continuity theorem. This inference concerns weak convergence. A small probability of a very large value may still affect the variance or the third derivative of pressure.
+
+The same argument for linear combinations gives joint convergence of finitely many diffuse score sums when their reference covariance matrices converge. Combinations with vanishing coefficient two-norm go to zero by the covariance bound for $R$ from (U1), finite range and the local box estimate.

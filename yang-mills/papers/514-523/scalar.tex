@@ -1,0 +1,241 @@
+\pagehead{DXX \quad / \quad 1}{Repeated differentiation along one color}
+Work under XVII, DIV, on one spatial square of side $h$, with $k=1$, $\beta\ge h^{14}$ and the stationary cylinder law. Use the DVI notation $Y=\sqrt{\beta/h}\,\ell(W)$, $W$ the square holonomy, $d=\dim G$, $Q=qI_d$, $\gamma=h^{-1/2}$. The exterior $\mathcal O$ is that of DVI. Write $f_0$ for the oriented square filling with coefficients $\pm h^{-1/2}$, $g=\chi G_0 f_0$, $a=d^*g$ and $e^0=f_0-\Delta g$. Here $d$ acting on forms is the lattice derivative. For a unit color $u$ put
+\[
+ D=D_{a\otimes u},\quad Y_u=u\cdot Y,\quad
+ \tau=u\cdot e=Y_u-D(\beta S),\quad L_u=u^\top Lu=DY_u-q.
+\]
+With $T^0$ the annular vector of XVII, (6) gives
+\[
+ \|\tau-u\cdot T^0\|_p\lesssim_p h^{-7/2},\qquad
+ \|T^0\|_p\lesssim_p \gamma,\qquad \|L_u\|_p\lesssim_p h^{-5}.
+\]
+All $L^p$ estimates here are averaged over the physical field, for fixed finite $p\ge1$.
+
+\sub{Why the higher derivatives stay small}
+Each prefix of a coordinate path is a tree path. In the root frame its individual tree links are identity, so $(DP_x)P_x^{-1}$ is a signed sum of multiples of $u$. Thus $\operatorname{Ad}_{P_x^{-1}}u$ stays fixed along the flow. Each forward occurrence of edge $e'$ acquires the factor $\exp(t a_{e'}u/\sqrt\beta)$ on its left in the original root frame, with inverse order and sign for a reversed edge. Invariant face traces and the loop based at the root can both use these fixed frames.
+
+For $m\ge1$, smoothness of the truncated logarithm and the $O(h)$ loop length give
+\[
+ |D^m Y_u|\lesssim_m \sqrt{\beta/h}
+      \left(\sum_{e'\in\partial\square}|a_{e'}|/\sqrt\beta\right)^m
+ \lesssim_m (h/\beta)^{(m-1)/2}.
+\]
+For $m\ge3$ the bounded incidence of faces gives
+\[
+ |D^m(\beta S)|\lesssim_m \beta^{1-m/2}\sum_{e'}|a_{e'}|^m
+ \lesssim_m h^2(\beta h)^{-(m-2)/2},
+\]
+since $\|a\|_\infty\lesssim h^{-1/2}$ and $\|a\|_1\lesssim h^{5/2}$ by XVII, DVI.
+
+\pagehead{DXX \quad / \quad 2}{The quadratic term and a recursion}
+The second variation on a face with transformed links set to identity is $|(da)_p|^2$ in the trace metric. By smoothness its error is bounded by a constant times
+$\sum_{e'\in p}a_{e'}^2\sum_{e'\in p}d(A_{e'},1)$.
+The distance estimate in XVII, DV, and $\sum_{e'} a_{e'}^2\lesssim h^2$ give
+\[
+ D^2(\beta S)=\|da\|_2^2+O_{L^p}(h^3/\sqrt\beta),\qquad
+ \|da\|_2^2=\langle da,\Delta g\rangle=q-\alpha,\quad
+ \alpha=\langle da,e^0\rangle.
+\]
+Indeed $d(da)=0$ and $\langle da,f_0\rangle=q$ by the cutoff choice. The shell bounds give $|\alpha|\lesssim h^{-1}$. Hence $D\tau=\alpha+O_{L^p}(h^{-4})$. Combining all derivative orders yields, for fixed $m\ge0$,
+\[
+ \|D^m\tau\|_p\lesssim_{m,p}\gamma^{1+m},\qquad
+ \|D^m L_u\|_p\lesssim_{m,p}\gamma^{2+m}.
+\]
+
+\sub{A finite expansion with controlled remainder}
+Replace $u$ by $\xi\in\mathbb R^d$ and $q$ in $L_u$ by $q|\xi|^2$. With $D,\tau,L_\xi$ so extended, set
+\[
+ \Phi_P(t)=\mathbb E[P\exp(it\xi\cdot Y-(1-t^2)q|\xi|^2/2)\mid\mathcal O].
+\]
+Conditional Haar integration by parts, using zero divergence and interior support in XVII, gives the exact identity
+\[
+ \Phi'_P(t)= i\Phi_{\tau P+DP}(t)-t\Phi_{L_\xi P}(t).
+\]
+Start at $\Phi_1(1)$. Integrate each derivative from zero to its parent time. The first child increases the homogeneous degree in $\xi$ by one, the second by two. Stop at degree at least $2J$ for a fixed integer $J\ge1$. Each insertion is a sum of products of $D^m\tau$ and $D^mL_\xi$. H\"older and the displayed bounds give $\|P\|_2\lesssim_J(\gamma |\xi|)^w$ at degree $w$. The exponential has modulus at most one. Thus all terminal integrals together have $L^2$ norm at most
+$C_J h^{-J}(|\xi|^{2J}+|\xi|^{2J+1})$.
+
+\pagehead{DXX \quad / \quad 3}{Which scalar survives the first pass?}
+Let $G_q\sim N(0,qI_d)$. Fourier inversion for a smooth rapidly decreasing $f$ sends every internal endpoint $\Phi_P(0)$ of degree $w$ to a linear combination of
+$\E\partial^\nu f(G_q)$ for $|\nu|=w$. Its random coefficients have $L^2$ norm $O_J(h^{-w/2})$. This follows by expanding the homogeneous polynomial in $\xi$ in a fixed monomial basis, using equivalence of norms on that finite-dimensional space. The integrated terminal error is $O_{L^2}(h^{-J})$ for uniformly bounded Schwartz seminorms at fixed $J$. The constant endpoint equals $\E f(G_q)$.
+
+For even $f$ all odd degrees disappear. The degree-two term before Fourier inversion is
+\[
+ -\tfrac12 e^{-q|\xi|^2/2}
+       \E[\tau^2+D\tau+L_\xi\mid\mathcal O].
+\]
+The two first-child integrations supply $1/2$, and the second child contributes $\int_0^1 t\,dt$. Thus for radial $f$, whose mean Hessian is scalar, the expansion with $J=2$ reads
+\[
+ \E[f(Y)\mid\mathcal O]=\E f(G_q)
+    +\frac{\E\Delta f(G_q)}{2d}
+       \E[|T^0|^2+d\alpha\mid\mathcal O]+O_{L^2}(h^{-2}).
+\]
+Here $\Delta$ is the ordinary Euclidean Laplacian. The replacement of $\tau$ by $\xi\cdot T^0$ in the quadratic term uses the fourth moments on the first page.
+
+\sub{The ordinary trace cutoff}
+For fixed $\lambda>0$ this applies to $e^{-\lambda\beta V(W)/h}$ with $f(y)=e^{-\lambda |y|^2/2}$. The probability of leaving a fixed small word chart is $O_A(h^{-A})$ for every fixed $A$, by the all-order word distance estimate in XVII. Within it the exponent error is $O((h/\beta)|Y|^4)$ by inversion symmetry. All fixed moments of $Y$ are bounded, by using
+$\E Y_u^m=\E[\tau Y_u^{m-1}+(m-1)(q+L_u)Y_u^{m-2}]$
+for even $m$ and H\"older. The scalar coefficient here equals
+$-\lambda(1+\lambda q)^{-d/2-1}/2$.
+The deterministic $\alpha$ disappears on centering. The spatial sum of the residual scalar correlations still requires control.
+
+\pagehead{DXX \quad / \quad 4}{A fixed even function of scaled energy}
+Set $q_*=4\sum_{n\in\mathbb Z} G_0(ne_1)$. Then
+$|q-q_*|\lesssim(1+\log h)/h$. Indeed each same-side sum has weights $(1-|n|/h)_+$, opposite sides contribute $O(1/h)$ and perpendicular sides lie in distinct edge components. Use $G_0(x)\lesssim (1+|x|)^{-2}$.
+
+For each fixed $J\ge2$ choose $J+1$ equally spaced $t_j$ in $[1/4,3/4]$, indexed from zero. Put
+\[
+ \lambda_j=\frac{1/t_j-1}{q_*},\quad
+ c_j\propto\frac{(-1)^j\binom Jj}{t_j^{d/2}(1-t_j)},\quad
+ \sum_j |c_j|=1,\qquad
+ B_J(v)=\sum_{j=0}^{J}c_j e^{-\lambda_j v}.
+\]
+We claim the centered exterior prediction of $B_J(\beta V(W)/h)$ is $O_{L^2,J}(h^{-J})$. For $J=1$ use any single exponential.
+
+\sub{Cancelling all required Gaussian derivatives}
+Let $r=\sqrt{h/\beta}$, $f_{r,\lambda}(y)=\eta(ry)e^{-\lambda V(\exp(ry))/r^2}$ with smooth even cutoff $\eta$ equal to one near zero, supported inside a small chart. At zero parameter use $e^{-\lambda |y|^2/2}$. All fixed mixed $r,y$ derivatives have uniform Schwartz bounds. The exponent before multiplication by $-\lambda$ is
+$\int_0^1(1-s)D^2(V\circ\exp)(sry)[y,y]ds$,
+bounded below by $c|y|^2$ on the support, with polynomial derivative bounds. Returning from the chart costs $O_A(h^{-A})$ in $L^2$ for any fixed $A$.
+
+For $2\le w=|\nu|<2J$ even, take the $(a,b)$ derivatives in $(q,r)$ of $\E\partial^\nu f_{r,\lambda}(G_q)$ at $(q_*,0)$ with $a+b\le J-w/2$. Integrate the spatial derivatives onto the Gaussian density. Including $a$ variance derivatives leaves a polynomial of degree at most $w+2a$ multiplying that density. Odd $b$ gives zero. For even $b$ the $r$ derivative yields a sum of
+$e^{-\lambda|y|^2/2}\lambda^l P_{b+2l}(y)$,
+where $P_m$ is homogeneous of degree $m$ and $0\le l\le b/2$, by the even Taylor expansion of the potential.
+
+\pagehead{DXX \quad / \quad 5}{What the filter buys on a grid}
+Write $t=(1+q_*\lambda)^{-1}$. A degree $k$ monomial from the density polynomial contributes zero if $k$ is odd. For even $k$, integrating against the narrower Gaussian gives a constant times
+\[
+ \lambda^l t^{d/2+(b+2l+k)/2}
+ =q_*^{-l}t^{d/2}(1-t)^l t^{(b+k)/2}.
+\]
+After factoring out $t^{d/2}$, the degree is at most $b+w/2+a\le J$. The full polynomial vanishes at $t=1$ since $\lambda=0$ makes the tested function locally constant at $r=0$ to all orders. Hence after division by $t^{d/2}(1-t)$ the degree is less than $J$. The order-$J$ finite difference with the displayed $c_j$ kills it.
+
+Taylor's theorem now bounds every required Gaussian derivative of the combination by $O_J(((1+\log h)/h)^{J-w/2+1})$. Multiplication by $O_{L^2,J}(h^{-w/2})$ absorbs the logarithms. The degree-zero endpoint is deterministic and is removed on centering. The terminal error therefore proves the claim.
+
+One can instead use $q$ in the rates, $J$ nodes and order $J-1$ differences. Expand only in $r$ at fixed $q$ to order $J-1-w/2$. Then the polynomial degree is at most $J-1$, and $r\le h^{-13/2}$ suffices. The first version keeps the entire function fixed across scales.
+
+\sub{Consequences and limits}
+The limiting variance is strictly positive by XVII (11) and the linear independence of distinct exponentials modulo constants on $(0,\infty)$. Normalize the centered reading to unit variance. For $N$ separated translates, the common exterior and Cauchy--Schwarz give at every frequency
+\[
+  |\widehat C_0(q')-1|\le C_J(N-1)h^{-2J},\qquad
+  0\le\widehat C_s(q')\le C_J N h^{-2J}.
+\]
+Indeed off-diagonal equal-time covariances equal those of the exterior predictions. For the second bound project the normalized Fourier sum onto the half-lag slice inside the exterior. For $s$ even with $s/2>11h/2$, any prescribed polynomial array growth is covered by choosing $J$ once. No estimate uniform in $J$ or unrestricted volume follows. Filtering changes the observation and leaves the original scalar channel available to other readers.
+
+\pagehead{DXX \quad / \quad 6}{Repeat the recursion at the larger radius}
+The same derivative hierarchy survives moving the boundary. Keep $\beta\ge h^{14}$ and $h\le r\le h^2$, and write $\gamma_r=h^{3/2}/r^2$. Define $D,\tau,L_u$ using the variation of DXIX. We claim
+\[
+ \|D^m\tau\|_p\le C_{m,p}\gamma_r^{1+m},\qquad
+ \|D^mL_u\|_p\le C_{m,p}\gamma_r^{2+m}                           \tag{11}
+\]
+for all fixed $m\ge0$. Equations (R4)--(R6) already give $\tau,D\tau,L_u$.
+
+\sub{The two borderline derivatives}
+Use the fixed frames along a same-color variation from DXIX.7. At the reference configuration with \emph{all} transformed links in the word equal to identity, the logarithm of the varied word is linear near zero, since every generator is collinear. In particular $D^2Y_u$ vanishes there. Similarly, at identity face links, $D^3(\beta V)$ is zero by inversion symmetry. Tree links alone being identity would not suffice.
+
+A first-order error estimate thus gains the summed word distance for the second derivative and the local face distance sum for the third. For the word, each pair of insertions has a bounded smooth coefficient depending on the products between and around them. Their distances from identity are bounded by the total word distance. Sum absolute insertion weights as on DXX.1. With the rough bounds $O_{L^p}(h^2/\sqrt\beta)$ for the word and $O_{L^p}(r/\sqrt\beta)$ per face, this gives
+\[
+ \|D^2Y_u\|_p\le C_p\sqrt{h/\beta}\,h^2/\sqrt\beta\le C_p h^{-23/2},
+ \qquad
+ \|D^3(\beta S)\|_p\le C_p h^3(\beta h)^{-1/2}r/\sqrt\beta
+                   \le C_p h^{-19/2}.
+\]
+Here $\sum_e a_e^2\le Chr\le Ch^3$. For $j\ge3$ the earlier word bound is $C_jh^{-13(j-1)/2}$, and for $j\ge4$ the action bound is $C_j h^{3-15(j-2)/2}$. Substitution proves (11), since $\gamma_r\ge h^{-5/2}$.
+
+\pagehead{DXX \quad / \quad 7}{A bound on the number of surviving directions}
+Fix $P$ distinct positive rates $\lambda_i$ and a positive integer $J$. For coefficients $c\in\mathbb C^P$, center the following reading under the physical law:
+\[
+ U_c=\sum_{i=1}^P c_i\left(e^{-\lambda_i\beta V(W)/h}-
+                   \E e^{-\lambda_i\beta V(W)/h}\right).
+\]
+Put $t_i=(1+q_h\lambda_i)^{-1}$. Impose just these $J-1$ linear constraints, none for $J=1$:
+\[
+        \sum_i c_i\,t_i^{d/2}(1-t_i)t_i^p=0,\qquad 0\le p\le J-2 .
+                                                                    \tag{12}
+\]
+For all such $c$, the exterior prediction satisfies
+\[
+  \|\E[U_c\mid\mathcal O_r]\|_2\le C_{P,J}\|c\|_2\gamma_r^{2J}.
+                                                                    \tag{13}
+\]
+Indeed use (11) in DXX.2. Hold $q_h$ fixed and expand only in $z=\sqrt{h/\beta}$ at zero. At even degree $w$ with $2\le w<2J$, through parameter order $J-1-w/2$ the polynomial after extracting $t^{d/2}$ has degree at most $J-1$ and vanishes at one. Thus (12) kills it. The remainder costs at most $C\gamma_r^w z^{J-w/2}\le C\gamma_r^{2J}$, since $z\le h^{-13/2}\le\gamma_r^2$. The chart error can be taken smaller than any fixed power. Constants may depend on the rates. All constraints are independent of $r$.
+
+\sub{A single scalar when $J=2$}
+The first constraint is proportional to $\sum_i c_i\lambda_i(1+\lambda_i q_h)^{-d/2-1}=0$. This cancels exactly the response of the conditional quadratic scalar on DXX.3. With two fixed rates the coefficients can be chosen as the second weight and the negative first weight. Higher orders iterate the same cancellation on the derivative terms that survive.
+
+\pagehead{DXX \quad / \quad 8}{A spectral consequence for a fixed family}
+At each momentum $q'$ write $A_c$ for the normalized Fourier sum of translates of $U_c$. Let $S_{q'}$ and $P_{q'}$ be the Hermitian matrices of $\|A_c\|^2$ and $\|\Pi_{1/b}A_c\|^2$. The following conclusions concern the generalized eigenvalues relative to $S_{q'}$.
+
+The single-site centered Gram matrix converges to that of the distinct exponentials of $|G_{q_*}|^2/2$, by XVII (11) and the small chart estimate. It is positive definite by linear independence modulo constants. The local prediction variance is $O(\|c\|^2/h^2)$ by XVII (11) at radius $11h/2$ since the family is fixed. Equation (1) therefore implies $S_{q'}\ge c_* I$ uniformly for large $h$.
+
+For $c$ satisfying (12) use (13) at $r=h^2$ and project each site separately as in (8). This gives
+\[
+ \langle c,P_{q'}c\rangle
+ \le C_{P,J}e^{20h^2/b} N h^{-10J}\|c\|^2.
+\]
+The rank of (12) is $\min(P,J-1)$ by the Vandermonde determinant. The variational principle yields, in decreasing order for $1\le J\le P$,
+\[
+ \boxed{\lambda_J(P_{q'},S_{q'})
+     \le C_{P,J}' e^{20h^2/b} N h^{-10J}.}                     \tag{14}
+\]
+The same conclusion holds for lagged covariance at $20h^2$ without the exponential factor. On the constraint kernel the difference between the equal-time form and the single-site form is at most $C_{P,J}\|c\|^2(h^{-2J}+Nh^{-10J})$ by the pairwise shells of DXIX.9.
+
+\status{For example, if $N=o(h^{20})$ and $h^2=O(b)$, at most one independent direction can retain order-one slow weight at each momentum in any fixed finite family of these cutoffs. There can be many momenta. No uniformity in the number of rates or the order of cancellation is claimed.}
+
+\pagehead{DXX \quad / \quad 9}{Can the moment calculation alone do better?}
+Here is a comparison model in which every power in (14) is attained. Fix $P$ distinct positive rates and $d$ coordinates. Take a stationary standard Gaussian vector $X$ with one-step autoregression coefficient $\rho=e^{-1/(2Pb)}$. Refresh independent standard Gaussian vectors $Z_i$ at every site and time. In the full state $(X,(Z_i))$ measure
+\[
+     Y_i=\sqrt\eta\, X+\sqrt{1-\eta}\,Z_i,\qquad \eta=h^{-5},
+     \qquad e^{-\lambda_j |Y_i|^2/2}.
+\]
+The transfer is reversible and positive, since it is the square of the same construction with coefficient $\sqrt\rho$. The shared Gaussian is part of the state. This has no Wilson plaquette action.
+
+Set $t_j=(1+\lambda_j)^{-1}$, $(v_n)_j=t_j^{d/2}(1-t_j)^n$, and let $a_n$ be the coefficient of $z^n$ in $(1-z)^{-d/2}$. For two standard Gaussian inputs of scalar correlation $u$, the matrix of centered cutoff covariances is
+\[
+ B(u)_{jk}=(t_jt_k)^{d/2}\left[(1-u^2(1-t_j)(1-t_k))^{-d/2}-1\right],
+ \quad B(u)=\sum_{n\ge1}a_n u^{2n}v_n v_n^\top .
+\]
+This is the two-vector Gaussian determinant. The single-site conditional prediction variance given $X$ is given by $B(\eta)$, of order $h^{-10}$ for each cutoff. For the normalized sum at zero momentum the equal-time and lag-$s$ matrices are
+\[
+ S=B(1)+(N-1)B(\eta),\qquad C_s=N B(\eta\rho^s),\qquad s\ge1 .
+\]
+All positive time moments agree with the matrix measure placing mass $N a_n\eta^{2n}v_nv_n^\top$ at $\rho^{2n}$. The remaining mass at zero is $B(1)-B(\eta)\ge0$. These measures are determined by their moments on $[0,1]$, by polynomial approximation applied to each quadratic form. Thus slow projection at $1/b$ keeps exactly $1\le n\le P$.
+
+\pagehead{DXX \quad / \quad 10}{A check on the volume exponent}
+Let $U$ have columns $v_1,\ldots,v_P$ and put $D=\operatorname{diag}(N a_n\eta^{2n})_{n=1}^P$. The projected covariance of the uniform sum is exactly $U D U^\top$. The matrix $U$ is a nonsingular Vandermonde matrix after row scaling. Also $B(1)$ is positive definite and $B(\eta)-UDU^\top/N$ has norm $O(\eta^{2P+2})$. The latter bound follows by summing the convergent tail at any fixed $\eta_0<1$. Consequently
+\[
+             S\asymp I+U D U^\top
+\]
+as quadratic forms, uniformly for $N\ge1$ and sufficiently small $\eta$. For the lower comparison use $S=B(1)-B(\eta)+NB(\eta)$ and $B(1)-B(\eta)\ge cI$. For the upper comparison absorb the tail $O(N\eta^{2P+2})I$ into $UDU^\top$, whose least eigenvalue is at least $cN\eta^{2P}$.
+
+The variational principle now gives for the $J$th largest generalized eigenvalue
+\[
+ \boxed{\displaystyle
+  \lambda_J(UDU^\top,S)\asymp
+         \frac{N h^{-10J}}{1+N h^{-10J}},\qquad 1\le J\le P.}
+\]
+Indeed the ordered eigenvalues of $UDU^\top$ are comparable to those of $D$ by the fixed extremal singular values of $U$. The function $x/(1+x)$ is increasing. All constants can depend on $P,d$ and the rates.
+
+\sub{Implication for the next transformation}
+At the threshold $N\asymp h^{10J}$ the $J$th direction can retain order-one weight. The first $J-1$ constraints remove precisely the span of coefficient responses $v_1,\ldots,v_{J-1}$ in this example. Raising the cancellation order controls other directions without proving any loss on the first one.
+
+\status{This is sharpness in a shared Gaussian comparison experiment. It is not a lower bound on slow Wilson weight. The Wilson-specific spatial structure of the first scalar response is the next issue.}
+
+\pagehead{DXX \quad / \quad 11}{One reference reading for a smooth family}
+The surviving direction for $J=2$ can be identified without first choosing a finite set of exponential rates. Let $g$ be smooth and rapidly decreasing on $[0,\infty)$, with the same property for all derivatives, and put
+\[
+ f_g(y)=g(|y|^2/2),\qquad
+ w_h(g)=\frac1{2d}\E\,\Delta f_g(G_{q_h}),\qquad g_0(v)=e^{-v}.
+\]
+Write $H_{g,q'}$ for the normalized Fourier sum of the centered values of $g(\beta V(W)/h)$, with no division by the standard deviation. Then
+\[
+ \boxed{\left\|\Pi_{1/b}\left(H_{g,q'}-
+   \frac{w_h(g)}{w_h(g_0)}H_{g_0,q'}\right)\right\|
+    \le C_g e^{10h^2/b}\sqrt N\,h^{-10}.}                         \tag{15}
+\]
+In particular the reference denominator $w_h(g_0)=-\tfrac12(1+q_h)^{-d/2-1}$ stays away from zero. The constants are uniform on families with bounded required Schwartz seminorms.
+
+\sub{Proof}
+Apply DXX.2 with (11) at $r=h^2$ through degree three. The constant term disappears on centering and odd derivatives have mean zero. By rotation invariance the degree-two mean Hessian is $2w_h(g) I_d$. Consequently subtracting the indicated multiple of the reference kills the entire degree-two contribution, regardless of its random coefficients. The terminal bound is $C_g\gamma_r^4=C_gh^{-10}$ in $L^2$.
+
+The exact chart error is $O_g(h/\beta)$ by the mean value theorem, since both arguments of $g$ are comparable to $|Y|^2$ on a sufficiently small chart and the fourth power is absorbed by decay of $g'$. The complement has arbitrarily small polynomial probability by the high moment bound on the word. These errors fit $O_g(h^{-10})$. Project onto the common future slice, sum by the triangle inequality and invert the transfer only on the indicated spectral interval.
+
+\status{For $N=o(h^{20})$ and $h^2=O(b)$ the projected vectors approach a single line at each momentum. Its length is still unknown in the range beyond (10). This is an absolute approximation, without normalizing by any possibly tiny projected norm.}

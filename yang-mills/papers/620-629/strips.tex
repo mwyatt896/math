@@ -1,0 +1,146 @@
+\pagehead{APPENDIX B \quad / \quad 1}{Keep a strip together until it is needed}
+Use Appendix A through page 8 and the geometry of XXVI, DCXIII--DCXIV, including the same support, reflection, volume and grid requirements. We propose the endpoint replacement for (A9)
+\[
+ \boxed{B\ge b^2q^{.10},\qquad 1\ll q\le b,\qquad
+ T=bq^{.004},\quad S=bq^{.025}.}                                \tag{U1}
+\]
+Floors are understood. Take $n=b$ or $T$, square side $h\asymp b$ for coarse readings and $h=1$ for the fine charge. Put $H=(1+D)h$ with displacement $D\le q^{.001}$, zero in the fine case. Write
+\[
+ \alpha=h^2/B,\qquad \lambda=H^2/B\lesssim q^{-.098},\qquad
+ \delta=nT/B\lesssim q^{-.092}.
+\]
+In particular $H=O(T)$ and $T^2\lesssim B$. The required exterior estimate for each density $J$ with normalized quadratic $Q$ is
+\[
+ \begin{aligned}
+ \|\E[(J-Q(Y))^\circ\mid\mathcal O_n]\|_2
+       &\lesssim n^{-4}q^{-.092},\\
+ \|Q(Y)^\circ\|_2+\|\E[J^\circ\mid\mathcal O_n]\|_2
+       &\lesssim n^{-4}.                                          
+ \end{aligned}\tag{U2}
+\]
+Here $Y_i=\langle e_i,X\rangle$ is the radius-$n$ defect in the common tree, and $\mathcal O_n$ omits the patch and a fixed margin $C_0n$ on every side. The circle denotes centering.
+
+A fixed power of $\delta$ can be much larger than $n^{-4}$. The large first correction in a point integration contains a sum over a strip of faces. We retain that sum as a single factor. It either gives a moment gain, is hit by a derivative, or is opened when no ordinary factors remain. We count these three cases separately.
+
+\pagehead{APPENDIX B \quad / \quad 2}{Differentiate the interpolated paths}
+Use the interpolation of DCXIII.2. In a product for a transformed unit link replace each signed face letter by $\exp(z\sigma_i X_i/B)$, $0\le z\le1$. Denote the result by $A_e(z)$. The word has $O(T)$ letters with bounded multiplicities on coordinate strips. By (A3) with $\sigma=O(T^{-3/2})$,
+\[
+ A'_e(0)=O_p(\sqrt T/B),\qquad
+ \partial_z^j A_e(z)=O_p((T/B)^j)\quad(j\ge2).
+\]
+The second statement follows by unitarity and the product rule. Integrating the second derivative gives $A'_e(z)=O_p(\sqrt T/B)$ uniformly, since $T^2/B^2\lesssim\sqrt T/B$.
+
+For any product $V(z)$ of $O(T)$ such links and inverses,
+\[
+                \partial_z^j V(z)=O_p(T^{-j/2})\quad(j\ge1).        \tag{U3}
+\]
+Indeed each group of $m$ derivatives on one link costs, including its location, $O_p(T^{3/2}/B)$ for $m=1$ and $O_p(T(T/B)^m)$ for $m\ge2$. These bounds are $O_p(T^{-m/2})$. Apply H\"older at fixed orders. No consistency of an interpolated gauge field is needed.
+
+For a coarse square use the boundary increment
+\[
+ U_P(z)=\sum_{j\in P}V_j(z)(\exp(z\sigma_j X_j/B)-I)W_j(z)
+\]
+from exchanging the two monotone routes, with $h^2$ summands. The middle factor costs $O_p(B^{-1})$ at order zero and $O_p(B^{-m})$ at order $m\ge1$. Thus for $j\ge2$,
+\[
+           \partial_z^j U_P(z)=O_p(\alpha T^{-(j-1)/2}).            \tag{U4}
+\]
+In fact at most one derivative on the middle factor fails to gain $T^{-1/2}$ beyond its initial $B^{-1}$. The number of summands is already included in $\alpha$.
+
+\pagehead{APPENDIX B \quad / \quad 3}{Control the log before taking Taylor coefficients}
+The loose bound $U'_P(z)=O_p(\alpha)$ would lose the decay in (U4) when differentiating a nonlinear log many times. At zero, both outer paths are identity. By (A3) the actual signed sum satisfies
+\[
+ U'_P(0)=B^{-1}\sum_{j\in P}\sigma_j X_j
+       =O_p((h+h^2T^{-3/2})/B)=O_p(\alpha T^{-1/2}),
+\]
+since $\sqrt T\lesssim h\lesssim T$ for the coarse squares here. Integrate (U4) at $j=2$ and use $U_P(0)=0$. Both $U'_P(z)$ and $U_P(z)$ have this last bound uniformly in $z$.
+
+It follows that the smooth ambient log at $I+U_P(z)$ costs $O_p(\alpha T^{-j/4})$ at all orders $0\le j\le20$. At order zero use vanishing at identity. At positive orders apply the chain rule, (U4) and $\alpha\lesssim1$. The extension with bounded derivatives is as in DCXIII.3. Two such factors, divided by $\alpha^2$ and paired using (U3), have twentieth derivative $O_2(T^{-5})$.
+
+At zero keep the absolute coefficient count of DCXIII.3. The degree-$k$ term in scaled face logs has coefficient sum bounded by
+\[
+        C_k\alpha^{-2} h^4 H^{2(k-2)} B^{-k}
+              = C_k\lambda^{k-2},\qquad 2\le k\le19.
+\]
+Here the initial paths use the original $O(H)$ box. Each square needs a first differentiated middle letter, and each further derivative has $O(H^2)$ choices. Degree two is $Q(X)$.
+
+For the fine charge use the fixed cell expansion of DCXIII.3 and XXV (SQ3) instead. The degree-two term is the same prescribed quadratic, higher coefficients cost $O_k(B^{2-k})$, and the remainder costs $O_2(B^{-18})$. The one-face exponential tail covers chart failures on all boxes. Thus in either case we start with at most nineteen ordinary face factors per term and error $O_2(b^{-5})$.
+
+\pagehead{APPENDIX B \quad / \quad 4}{One integration and its first correction}
+Pair with a centered exterior test $F$ of second norm at most one. Average $F$ over simultaneous conjugation, preserving its pairing with invariant readings. Use the common-tree variation of DCXIII.4, now with $a_i=d^*g_i$, $g_i=\chi_{i,n}G\delta_i$ at radius $n$. For one ordinary factor $X_i^v$ and remaining product $W$,
+\[
+ \E[F X_i^v W]=\E[F\{Y_i^v W+R_i^v W+D_i W\}],\qquad
+ R_i^v=X_i^v-Y_i^v-D_i M .
+\]
+Here $D_i=D_{a_i}^v$. We check the margin on page 6. Expand $R_i^v$ and $D_iX_l$ through order five in $B^{-1}$ by DCXIII.4--5. At order $j\ge1$ the absolute coefficient sums are respectively
+\[
+        C_j n(T/B)^j,\qquad C_j (T/B)^j .                         \tag{U5}
+\]
+They create $j+1$ and $j$ ordinary factors. Each extra letter in a bounded prefix has $O(T)$ choices, and the first bound uses $\|a_i\|_1+\|dg_i\|_1\lesssim n$. The order-six remainders obey the corresponding estimates in fixed moments, hence cost $O_p(T^{-5})$. Stop on a remainder.
+
+\sub{Separate the first order of the residual}
+At order one of $R_i^v$, terms without a prefix letter cost $O(n/B)$, as there are boundedly many local choices per incidence. All other terms have one explicit face $X_l$ from the action gradient or a swap increment, and one differentiated prefix. Its linear term is a bounded sum of signed strip sums divided by $B$. Thus these terms create one ordinary factor and one factor
+\[
+                 S_\Gamma^u=T^{-1}\sum_{k\in\Gamma}s_k X_k^u ,
+\]
+with total absolute weight $O(nT/B)$ outside those factors. The coefficients $s_k$ are bounded, on $O(T)$ faces with bounded multiplicities. The strip is fixed by the incidence and path, independently of its internal summation label.
+
+\pagehead{APPENDIX B \quad / \quad 5}{Keep unused summation labels separate}
+A term has $a$ ordinary factors $X_i^v$, $s$ unopened factors $S_\Gamma^u$, and $y$ inactive factors $Y_i^v$. All its outer indices are fixed for the moment. The internal labels of unopened and inactive factors occur only in their own sums. By (A3) and Appendix A, page 8,
+\[
+             S_\Gamma^u=O_p(T^{-1/2}),\qquad Y_i^v=O_p(n^{-2}).
+\]
+Each internal weight has one-norm $O(1)$ and two-norm at most $C T^{-1/2}$ or $C n^{-2}$ respectively.
+
+Whenever $a>0$, integrate an ordinary factor first. If $a=0<s$, expand just one unopened factor by its weights into an ordinary factor. Never select an inactive factor for integration. A derivative in the product rule can still hit any remaining factor. Expand only the affected sum in that case. Freeze the selected index in each summand before proceeding. Choice by position and type avoids imposing restrictions on any unused label, even if two labels can coincide.
+
+\sub{Steps which gain at least a half power}
+Count one gain for any of the following steps. Each costs $O(b^{-1/2})$ or less in absolute coefficient sum, uniformly for the fixed input indices.
+\begin{itemize}
+\item A positive derivative order, a residual order $j\ge2$, or a first-order residual without a prefix letter. Indeed $T/B\lesssim T^{-1}$, $n(T/B)^j\lesssim T^{1-j}$ and $n/B\lesssim T^{-1}$.
+\item An order-zero derivative hitting an unopened strip or inactive sum. Its contraction is $(da_i)_l$ times a color inner product. The array has bounded two-norm by the Green estimates. Cauchy--Schwarz with the affected weight gives the gain even after absolute summation.
+\end{itemize}
+All other steps have bounded cost. They are opening a strip, replacing by $Y_i$, contracting two ordinary factors at order zero, and the first-order residual creating a strip. The last costs $O(\delta)$, but we count no half power for it.
+
+\pagehead{APPENDIX B \quad / \quad 6}{A uniform stopping rule}
+Let $m$ count the gains on page 5. Stop and discard a term if
+\[
+                  m\ge10\qquad\text{or}\qquad s+4y\ge10 .
+\]
+The cost is $O(b^{-5})$ by the coefficient gains or by H\"older on the still grouped factors. If $a=s=0$ and no discard applies, retain the terminal expression. A Taylor remainder stops its branch immediately.
+
+To justify these estimates uniformly, put
+\[
+      \Psi=s+3y+2(a\bmod 2)-\lfloor a/2\rfloor .
+\]
+Between gains every step increases $\Psi$ by at least one. In detail,
+\[
+\begin{array}{lcc}
+\toprule
+ \text{step}&(\Delta a,\Delta s,\Delta y)&\Delta\Psi\\
+\midrule
+ \text{open a strip at }a=0 &(1,-1,0)&1\\
+ \text{replace by }Y_i &(-1,0,1)&1\ \text{or}\ 6\\
+ \text{contract two ordinary factors}&(-2,0,0)&1\\
+ \text{create a strip and one ordinary factor}&(0,1,0)&1\\
+\bottomrule
+\end{array}
+\]
+The new ordinary factor in the last row replaces the integrated one. Initially $a\le19$. Each gain increases $a$ by at most five, and openings occur only at zero, so $a\le69$. Until stopping we have $-35\le\Psi\le11$. Thus the number of steps, the moment orders required by H\"older and the number of choices of factor positions and order types are bounded independently of $b,q$.
+
+Each step increases the coordinate margins by at most $5n+O(1)$. Tree paths and strips stay between the current extremes and the root. A fixed sufficiently large $C_0$ therefore ensures that all variations miss $F$ and that all path lengths are $O(T)$. This proves the support claim without a dependence of the step count on the size of the margin.
+
+\pagehead{APPENDIX B \quad / \quad 7}{Close the exterior estimate}
+For each bounded sequence of factor positions and order types, sum conditional absolute coefficient bounds in reverse order over the indices already selected. This multiplies the costs on pages 4--5. The untouched strip and inactive weights stay inside their factors until a hit, an opening or termination. Consequently discard estimates, including the first Taylor remainders, sum to $O(b^{-5})$. This argument uses moments of the unconditioned law against an exterior test. It requires no independence among the logs.
+
+In a retained term only inactive factors remain. A constant vanishes against the centered test. One vector also vanishes, since its pairing with the averaged test is fixed by the adjoint action and the simple Lie algebra has zero center. At least two inactive factors together cost $O(n^{-4})$. For initial degree two, the only term with two survivors and no positive order is $Q(Y)$. Any positive order carries at least one factor $O(\delta)$ by (U5), including when a strip is created. For initial degree at least three there is already a factor $O(\lambda)$ by page 3. Hence
+\[
+ \big|\E[F(J-Q(Y))]\big|
+   \lesssim n^{-4}(\lambda+\delta)+b^{-5}
+   \lesssim n^{-4} q^{-.092}.
+\]
+The last inequality uses $n\le T$ and $q\le b$. Exterior duality gives the first part of (U2). The bounded quadratic coefficient sum and the fourth moments of $Y_i$ give the second part.
+
+\sub{Consequence and limits}
+Now Appendix A, page 10 applies with $\epsilon=0$. We have $T^2/B\lesssim q^{-.092}$, $S^2/B\lesssim q^{-.05}$ and $bS/B\lesssim q^{-.075}$. Subject to the unchanged inputs of XXVI, the near and remote errors in the scaled comparison are $O(q^{-.038})$ and $O(q^{-.020})$. This removes the extra fixed power of $b$ in (A9) under the same geometric conditions, with sufficiently large fixed margins.
+
+The argument still needs $T^2\lesssim B$ for the path estimates and $S^2/B$ small for the moment comparison. It neither reaches a fixed physical distance nor bounds the physical gap from below.

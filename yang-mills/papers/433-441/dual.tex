@@ -1,0 +1,75 @@
+\pagehead{CDXXXIX \quad / \quad 1}{Measure a band without its unknown forecast}
+Use the unprojected Wilson ring of X, CDXXXII. At a fixed index $j$ let $P=\E[\,\cdot\mid B_j^c]$, $Q=I-\E[\,\cdot\mid A_j^c]$ and $u_j=\|QPG\|^2$. Norms and inner products use the true periodic law. In particular the return around the torus is retained. For $z\in\operatorname{ran}Q$, $t\in\operatorname{ran}P$, $c\in\ker P$, set
+\[
+ {\cal B}(t,c,z)=\Re\langle t,G+z\rangle-\tfrac12\|t\|^2
+                 -\tfrac12\|G-z-c\|^2-\|z\|^2 .
+\]
+Then
+\[
+ \boxed{\begin{aligned}
+ u_j-{\cal B}(t,c,z)
+   &=\|QPG-z\|^2+\tfrac12\|P(G+z)-t\|^2\\
+   &\quad+\tfrac12\|(I-P)(G-z)-c\|^2 .
+ \end{aligned}} \tag{U1}
+\]
+Indeed, the two half squares arise from an exterior prediction of $G+z$ and an interior correction of $G-z$. With both errors zero their contribution to the score is $\tfrac12(\|P(G+z)\|^2-\|P(G-z)\|^2)=2\Re\langle PG,z\rangle$. Completing the last square proves the identity and attainability in the unrestricted spaces.
+
+\sub{Which quantities can be computed?}
+For a compact connected matrix group with Wilson log weight $W$, use sums of $D_e f+f D_e W$ for $z$ on links in $A_j$ and for $c$ on links in $B_j$. Here $D_e$ is an invariant derivative running through a full orthonormal Lie basis. The support of $f$ can extend outside the updated links. Conditional centering follows by integrating $D_e(f e^W)$ in its own link. Take $t$ polynomial on exterior links. This gives a test using only ordinary joint moments for polynomial $G$. The moment evaluation still has to be bounded.
+
+For any $[m,n)$, the sum of positive parts of these scores is an admissible $L_{mn}$ of X. An upper bound for its denominator $V_n$ is $\|G-c_n\|^2$ for any interior correction on $B_n$. A zero upper bound forces $V_n=0$.
+
+\pagehead{CDXXXIX \quad / \quad 2}{A uniformly conditioned last step}
+Choose finite-dimensional spaces $U\subset\operatorname{ran}P$, $W_0\subset\ker P$ and $Z\subset\operatorname{ran}Q$. Write $P_U,P_{W_0},P_Z$ for the orthogonal projections and set $E=I-P_U-P_{W_0}$. This is a projection since $U\perp W_0$. Optimize (U1) in these spaces. At fixed $z$ the choices $t=P_U(G+z)$ and $c=P_{W_0}(G-z)$ give
+\[
+ 2\Re\langle P_U G,z\rangle-\|z\|^2-\tfrac12\|E(G-z)\|^2 .
+\]
+Put $b_0=P_Z(P_U+E/2)G$ and $M=I_Z+\tfrac12 P_Z E|_Z$. A final square gives
+\[
+ \boxed{\sup{\cal B}=\langle b_0,M^{-1} b_0\rangle
+                         -\tfrac12\|EG\|^2,\qquad I_Z\le M\le\tfrac32 I_Z .} \tag{U2}
+\]
+The maximizer in $Z$ is $M^{-1}b_0$. For a certified lower bound replace the inverse by the first $n$ terms of $\tfrac23\sum_{l\ge0}(I_Z-2M/3)^l$. The missing gain is nonnegative and at most $3^{-n}\|b_0\|^2$ by the spectral interval. The conditioning statement uses the true Hilbert metric. It does not bound recovery of the three projections from their Gram matrices.
+
+\sub{Completeness at fixed cutoff}
+With all links allowed and increasing degrees the polynomial witnesses from part 1 are dense in the three required spaces. For the two centered spaces, first approximate a function by a continuous one and subtract its conditional mean, continuous by positivity and compactness. Multiply by $e^W$ to obtain a function of zero Haar mean in the updated block. Approximate by polynomials and subtract that Haar mean again. On each finite degree space the sum of squares of the block derivatives is self-adjoint in Haar measure. Its kernel consists of functions constant in the block by connectedness. Solve for the centered polynomial and multiply its derivative components by $e^{-W}$. Taylor approximation of that factor through first derivatives gives the desired weighted divergences as in IX, CDXX. Thus (U1) is sharp in the degree limit at fixed cutoff. No uniform degree is implied.
+
+\pagehead{CDXXXIX \quad / \quad 3}{The cost moves to the interior}
+Suppose the band misses the reading, so $G\perp Z$. Every $z\in Z$ has zero pairing with the raw $G$ even when $\langle PG,z\rangle$ is nonzero. Using $P_U=I-P_{W_0}-E$ in the optimized score of part 2 gives
+\[
+ -2\Re\langle P_{W_0}G,z\rangle-\|z\|^2-\tfrac12\|E(G+z)\|^2 .
+\]
+Consequently $(\sup{\cal B})_+\le\|P_ZP_{W_0}G\|^2$. No exterior trial alone can produce a positive score.
+
+Write $D$ for the synthesis map of the chosen interior controls $w_i$. Join two distinct indices when $\langle w_i,w_l\rangle\ne0$. Let $d$ be the graph distance from $\{i:\langle w_i,G\rangle\ne0\}$ to $\{i:P_Zw_i\ne0\}$. A disconnected pair of sets gives score at most zero. Otherwise let $\kappa$ be the ratio of largest to smallest positive eigenvalues of $D^*D$. For $d\ge1$,
+\[
+ (\sup{\cal B})_+
+ \le 4\|G\|^2\left(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\right)^{2d}. \tag{U3}
+\]
+Indeed $P_Z D p(D^*D) D^*G=0$ for every polynomial of degree $<d$, by the graph support of matrix powers. On the positive spectrum $[\lambda,\Lambda]$ approximate the projection by this operator before applying $P_Z$. More precisely, the error of $D p(D^*D)D^*$ relative to $P_{W_0}$ has norm bounded by $\sup|1-xp(x)|$ on the interval. Take
+\[
+ 1-xp(x)=T_d\left(\frac{\Lambda+\lambda-2x}{\Lambda-\lambda}\right)
+ \bigg/T_d\left(\frac{\Lambda+\lambda}{\Lambda-\lambda}\right).
+\]
+The Chebyshev recurrence gives $|T_d|\le1$ on $[-1,1]$ and $T_d((r+r^{-1})/2)=(r^d+r^{-d})/2$. This proves (U3), using the constant inverse if $\Lambda=\lambda$.
+
+\pagehead{CDXXXIX \quad / \quad 4}{What a short correction can miss}
+On the Wilson lattice let each $w_i$ be a divergence on one link supported within radius $R$ of that link, including the incident faces. Take $R\ge1$ in the periodic lattice metric on link starting points. By conditional centering two controls are orthogonal if either derivative link is absent from the other support. Each graph edge therefore advances at most $R$. A control paired with $G$ must differentiate in its support. A control paired with a band test must differentiate in the support of some test.
+
+Consider at most $C b$ layers, where $b$ is the number of fine steps per physical stride. Suppose all their band tests are supported at distance at least $c b$ from $G$, with $c>0$ fixed, and $G$ stays bounded. Write $\kappa$ and $R$ for upper bounds over these layers. With disconnected graphs contributing zero, (U3) bounds the sum of positive scores by
+\[
+                  C' b\exp[-4 c b/(R\sqrt\kappa)] .
+\]
+Here $\log((v-1)/(v+1))\le-2/v$ for $v>1$. In particular if the sum stays bounded below by a positive constant, then $R\sqrt\kappa=\Omega(b/\log b)$. This restriction applies to these finite witnesses. A change of basis that improves conditioning can increase support. The claim does not apply to all possible certificates of (R).
+
+The same bound holds up to a factor $e^4$ if only the band itself is separated by $cb$. Indeed $P_Z w_i\ne0$ forces the support of $w_i$ to hit the band by conditional centering of $Z$. Thus $dR\ge cb-R$. This allows tests depending on arbitrary exterior data.
+
+\sub{A separate ceiling on the band itself}
+For the inward band of width $s<j$ in X, both $H_{j-s}$ and $H_{j+1}$ are measurable off the band. Put $l=V_{j-s}-V_j$ and $r=V_j-V_{j+1}$. Orthogonality of the nested increments gives
+\[
+ u_j=\frac{lr}{l+r}-
+ \left\|(I-Q)H_j-\frac{rH_{j-s}+lH_{j+1}}{l+r}\right\|^2
+\]
+when $l+r>0$, and $u_j=0$ otherwise. Subtract the displayed interpolant from $H_j$, expand in the two increments and project. Equal losses per step give at most the fraction $s/(s+1)$ of the last loss. Even an optimal test inherits this ceiling.
+
+\status{A practical next comparison should include controls extending toward the reading, or a hierarchy with quantified radii and Gram conditioning. Good conditioning of the final solve (U2) alone cannot bridge a macroscopic separation.}

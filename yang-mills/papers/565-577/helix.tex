@@ -1,0 +1,136 @@
+\pagehead{DLXVI \quad / \quad 1}{Use the whole strip at once}
+We return to XXII, DLIII and DLXIV.2, on the original time rings. The cost of moving the far cut, $B_n$, can be removed completely from the line estimate. The change is to polarize a weighted sum of cells on opposite strips before taking any absolute values. A signed response to exchanging a temporal and a spatial segment remains.
+
+\sub{One fixed pair of cuts}
+Use the scales of DLIII and $L=2m$ in the selected axis $x$, with $L_i\mid T$ for every spatial period. The layer $j$ has $x-t=j\bmod L$. Use the Gaussian augmentation of DLIII.1 and $P=P_{0,m}$, the projection onto the two cuts. For transverse coordinates $y$, transverse volume $v_\perp$ and frequencies $s,p$, set
+\[
+ Y_j=(Tv_\perp)^{-1/2}\sum_{t,y}e^{i(st+p\cdot y)}D(t,t+j,y),
+ \quad F(u)=S_{WW}(s-u,u,p),\quad M=\operatorname{av}_{u}F(u).
+\]
+Here $u$ ranges over $Q_L=2\pi\mathbb Z/L\bmod 2\pi$. Put $n_0=\lceil40r\rceil$, $N=\lfloor L/16\rfloor$ and assume $N\ge16$, $n_0<N$. For $a,b$ between $n_0+1$ and $n_0+2N-1$ define
+\[
+ f_a=e^{-ias/2}PY_{-a},\qquad g_b=e^{ibs/2}PY_b,\qquad
+ c_k=\operatorname{av}_u e^{ik(s/2-u)} F(u).
+\]
+Then
+\[
+              \boxed{\ip{f_a}{g_b}=c_{a+b}.}                    \tag{J1}
+\]
+Indeed the two cells are in opposite strips. Conditional independence gives the inner product without the projections. Their layer separation $a+b$ is at least $2n_0$ and below $m$. Exterior cancellation therefore permits replacing both readings by $W$, and discrete orthogonality gives (J1). The same cancellation gives $\|f_a\|^2,\|g_a\|^2\le M$.
+
+\pagehead{DLXVI \quad / \quad 2}{A positive kernel built from strip weights}
+Let $\rho=e^{-16/N}$. For $0<z<1$, use $a=n_0+j$ with $1\le j<2N$ and write
+\[
+ w_a(z)=\rho^a(1-z) z^{j-1}\min(j,2N-j),\quad
+ W_z(x)=\sum_a w_a(z)e^{iax}.
+\]
+The symbol $W_z$ on this page is a scalar polynomial. By squaring a finite geometric series, with $u=z\rho e^{ix}$,
+\[
+ W_z(x)=(\rho e^{ix})^{n_0+1}(1-z)\frac{(1-u^N)^2}{(1-u)^2}.
+\]
+Define a real even kernel by
+\[
+ \mathcal K(x)=1+2\sum_{k=1}^{2n_0+1}\rho^k\cos(kx)
+                    +6\Re\int_0^1 W_z(x)^2\,\dd z .
+\]
+Here and below $\mathcal K$ denotes only this kernel. Replacing $(1-u^N)^2$ by one in $W_z$ gives exactly the Poisson kernel $(1-\rho^2)/|1-\rho e^{ix}|^2$. Indeed for $h\ge2$,
+\[
+  3\sum_{j=1}^{h-1}j(h-j)
+                \int_0^1(1-z)^2z^{h-2}\,\dd z=1.
+\]
+This supplies every coefficient from index $2n_0+2$ on.
+
+Let $\delta=|1-\rho e^{ix}|$. Since $|1-u|\ge\delta/2$ and $|(1-u^N)^4-1|\le15|u|^N$, the change costs at most
+\[
+       \frac{2880\,e^{-16}}{N^3\delta^4}.
+\]
+We used $\int_0^1(1-z)^2z^N\dd z\le2/N^3$. Divide by the Poisson kernel and use $N(1-\rho)\ge8$. The relative cost is below $1/2$. In particular $\mathcal K\ge0$ everywhere and $\mathcal K(0)\gtrsim L$.
+
+\pagehead{DLXVI \quad / \quad 3}{The cancellation before the norm}
+Set $\theta=s/2-q$ and define the line response for any real $\theta$ by
+\[
+ \mathcal D(s,p;\theta)=
+ \int_0^1\left\|\sum_a w_a(z)\sin(a\theta)(f_a-g_a)\right\|_2^2\dd z .
+\]
+Then for $q\in Q_L$,
+\[
+ \boxed{F(q)\lesssim\big(r+\min(N,|\sin\theta|^{-1})\big)M
+                          +\mathcal D(s,p;\theta).}                \tag{J2}
+\]
+Indeed test $F(u)$ against the mean of $\mathcal K(s/2-u\pm\theta)$. This dominates a fixed positive multiple of $F(q)$ by the term $u=q$. The initial coefficients cost $O(rM)$. By (J1) the remaining terms are six times the $z$ integral of
+\[
+         \sum_{a,b}w_aw_b\cos((a+b)\theta)\Re c_{a+b}.
+\]
+Replace $\cos((a+b)\theta)$ by $\cos((a-b)\theta)-2\sin(a\theta)\sin(b\theta)$. For the sine part use $-2\Re\ip{X}{Y}\le\|X-Y\|^2$ on the two weighted vectors. This gives exactly the response bound above.
+
+The difference-angle term is bounded in absolute value by
+\[
+ M\sup_x |W_z(x+\theta)W_z(x-\theta)|.
+\]
+Each factor is at most $C\min(N,(1-z)^{-1})$ by its coefficients. At least one denominator $|1-z\rho e^{i(x\pm\theta)}|$ is $\ge|\sin\theta|/2$ by the triangle inequality. That factor costs at most $C(1-z)/\sin^2\theta$. Thus the product is bounded by
+$C\min(N^2,(1-z)^{-2},|\sin\theta|^{-2})$. Its integral gives (J2).
+
+\status{The signed cross terms in the response are retained. No term measuring a change in the location of the far boundary occurs.}
+
+\pagehead{DLXVI \quad / \quad 4}{The omitted arc costs less at long distances}
+Define $d_a=f_a-g_a$, and, on each line, set
+\[
+ \mathcal J(s,p)=\mathcal D(s,p;s/2)+
+            \sum_{j=1}^{2N-1}\frac{r}{r+j}\|d_{n_0+j}\|_2^2.
+\]
+For fixed $0<d\le1$, $|s|\ge d/r$, the analogue of XXII (H3) is
+\[
+ F(0)\lesssim_d r\operatorname{av}_{u}
+   \mathbf1_{\{|s-u|\ge cd/r\}} F(u)+\mathcal J(s,p)               \tag{J3}
+\]
+with $c>0$ sufficiently small. Distances of angles are circular. On the omitted arc $|s-2u|\ge(1-2c)d/r$. Thus the part of (J2) proportional to $M$ contributes at most $C(cd/r+1/L)(r/d)M$ to the average. Absorb it as $L/r\to\infty$, then use (J2) at zero.
+
+It remains to pay $r$ times the arc average of the response. Split the sum inside its squared norm at $j=r$. For the first part use
+\[
+ 3\int_0^1 w_{n_0+j}w_{n_0+k}\,\dd z
+       \le \frac{6jk}{(j+k)^3-(j+k)} .
+\]
+The row sums are bounded by splitting at $k=j$. Thus this part costs $C\sum_{j\le r}\|d_{n_0+j}\|^2$ pointwise, by the elementary product inequality. The arc has normalized length $O(1/r)$ on the grid.
+
+For $j>r$ extend the average to the whole grid. The sines of $a(s/2-u)$ are orthogonal in $u$ since $0<a,b<L/2$. Their squared averages are $1/2$. The same integral bound on the diagonal now gives $C\sum_{j>r}(r/j)\|d_{n_0+j}\|^2$ after paying $r$. This proves (J3).
+
+\pagehead{DLXVI \quad / \quad 5}{Two exchanged segments through one point}
+Apply (J3) in spatial order $i=1,2,3$, as in XXII, DLIII.5. In each stage retain $s$ and earlier momenta and set later momenta to zero. Use its partial sum
+\[
+ U_{t,x}=\left(\prod_{k>i}L_k\right)^{-1/2}
+            \sum_{y_{>i}} D(t,0_{<i},x,y_{>i}),\qquad
+ X_a^\pm=U_{0,\pm a}-U_{\pm a,0}.
+\]
+Denote the full average of $\mathcal J$ in $s,q_{<i}$ by $\mathfrak J_i(T)$. Then
+\begin{align*}
+ \mathfrak J_i(T)
+ =&\ \tfrac14\int_0^1
+   \left\|P\sum_a w_a(z)(X_a^-+X_a^+)\right\|_2^2\dd z\\
+ &+\sum_{j=1}^{2N-1}\frac{r}{r+j}\|P X_{n_0+j}^-\|_2^2.         \tag{J4}
+\end{align*}
+Indeed at $\theta=s/2$,
+\[
+ 2i\sin(a\theta)d_a=P\left(Y_{-a}-e^{ias}Y_a+
+                                      Y_a-e^{-ias}Y_{-a}\right).
+\]
+Parseval gives the first term. For the second, multiply $d_a$ by $e^{ias/2}$ before Parseval. Translation along the helix and the earlier axes preserves both cuts, so each equal-index norm equals the norm at index zero. In particular there is no half-angle restriction on the frequency grid.
+
+\sub{Comparison with the earlier positive cost}
+Translation by $(a,a)$ sends $X_a^-$ to $-X_a^+$ without moving the cuts. The bounded row sums on page 4 therefore give
+$\mathfrak J_i(T)\lesssim\sum_a\|P X_a^-\|^2$. This is bounded by a constant times just the mismatch part of XXII (H5), over a shorter range. The gain from the signed sum can be larger.
+
+\pagehead{DLXVI \quad / \quad 6}{The new sufficient estimate and its limits}
+The proof of XXII (H4)--(H6) now gives, on each physical cylinder,
+\[
+ \Var\Big(v^{-1/2}\sum_y W(0,y)\Big)
+ \lesssim r^{-5}+r^{-1} S_{WW}(0,0)
+    +\liminf_{T\to\infty,\ L_i\mid T\ \forall i}
+          \sum_{i=1}^3 r^{i-1}\mathfrak J_i(T).                    \tag{J5}
+\]
+Indeed only the line estimate changed, and the same permutations of the time grid and the fixed-cylinder transfer limit apply. Under XXI (P4), a coupling mean of the joint liminf of order $O(r^{-5})$ would give XX (M3) for selected couplings with $b=o(r)$, without an upper volume restriction. The estimate on (J4) is open. The diagonal terms of (J4) alone cost at most
+$C r\log(2+L/r)(\prod_{k>i}L_k)r^{-8}$ after taking infinite time, by XX (U1). The first term still permits coherent accumulation.
+
+\sub{A test of the cancellation}
+As an algebraic diagnostic take one line with $s=\pi/2$, $8\mid L$, and $F(u)=L\mathbf1_{\{u=u_*\}}$. Let $Y_j=e^{-iju_*}Z$ with $\E|Z|^2=1$ and every cut revealing $Z$. This gives (J1) with $f_a=e^{-ia\phi}Z$, $g_a=e^{ia\phi}Z$, $\phi=s/2-u_*$. It tests the polarization only.
+
+For $u_*=-\pi/4$, $\sum_a\|d_a\|^2$ has order $L$. Yet $\mathcal D(s,p;s/2)=O(1)$ since its sine product uses only $W_z$ at angles $\pm\pi/4,\pm3\pi/4$, bounded by $C(1-z)$ there. In contrast $u_*=0$ forces $\mathcal D(s,p;s/2)\gtrsim L$ by (J2) when $L/r\to\infty$. Thus the signed test can suppress even a fully coherent signal at the wrong frequency. It cannot exclude a signal at the tested frequency without further Wilson information.

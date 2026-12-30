@@ -1,0 +1,80 @@
+\pagehead{DCXVII.C \quad / \quad 1}{When two band balls just touch}
+There is a separate answer at the three internal thresholds
+\[
+               a=\pi\sqrt{j+1},\qquad j=0,1,2 .
+\]
+For arbitrarily accurate one-slab recovery in the centered family, all three class counts are those of the row \emph{below} the threshold. The lower bounds follow by restriction to any strict subband in that row. Use precisely the subgroup $H$ of DCXVII.4 for that row, with all origin and relative classes in $H$. The relative norm error in this subgroup, at a sufficiently large fixed coefficient budget, has order
+\[
+                  \boxed{e_{\rm contact}(D)\asymp D^{-2}.}         \tag{C9}
+\]
+Here $D$ is Euclidean support radius. This rate claim fixes the subgroup. Access to the next, larger subgroup permits the faster rate of (C2) at this same energy.
+
+Indeed the ball of radius $a$ just touches its nearest translates by $\Lambda^*$, whose shortest vectors $Q$ have length $2a$. The only overlaps are the isolated points $Q/2$, identified with $-Q/2$. Mixed rows with $|2\pi n|=2a$ have measure zero in the band. All shorter ones are removed by the uniform origin average. Thus the task is to extend $F=1/L_c$ from the closed ball to a function on the reciprocal torus.
+
+\sub{Geometry at a contact}
+Use $e=Q/(2a)$ and write the local point as $ae+te+w$, $w\perp e$. The two requested analytic functions are
+\[
+ F_\pm(t,w)=F(\pm ae+te+w).
+\]
+For small $t,w$, the positive-center formula is required when $t\le-\psi(w)$, the negative-center one when $t\ge\psi(w)$, where
+$\psi(w)=a-\sqrt{a^2-|w|^2}\asymp |w|^2$. At zero the values agree. Their transverse first derivatives also agree and vanish. Indeed the active coordinates of $ae$ are all $\pm\pi$, the others zero, and the target is symmetric under signed permutations.
+
+\pagehead{DCXVII.C \quad / \quad 2}{Construct an extension across the narrow gap}
+Use $F_++\chi(t/\psi(w))(F_--F_+)$, where $\chi$ is smooth, zero through $-1$ and one from $1$ onward. For $w=0$ use the indicated side and the common value at the center. Use smooth local cutoffs, otherwise extending separately from points of the ball with only one lift. A finite smooth partition combines these functions on the torus. Finally average sign reflections. The functions agree wherever prescribed.
+
+On an annulus $t^2+|w|^4\asymp s^2$, with dyadic $s\downarrow0$, the nonsmooth part, after a smooth partition into such annuli, has the form
+\[
+                     s\,A_s(t/s,w/\sqrt{s}),
+\]
+where all scaled derivatives are bounded uniformly on a fixed compact set. This follows by Taylor expansion from the agreement of the values and transverse gradients. In the transition region $|w|\asymp\sqrt s$. Elsewhere the interpolating factor is constant, including near the axis away from the origin.
+
+In an orthonormal normal and transverse frame each such piece has Fourier coefficients bounded by
+\[
+             C_k s^3(1+s|m_\parallel|+\sqrt{s}|m_\perp|)^{-k}.
+\]
+This follows by change of variables and integration by parts. Their absolute sum is $O(s)$ since the number of lattice frequencies in the rescaled unit box is $O(s^{-2})$ by covering with bounded cells. Summing larger boxes dyadically proves the same estimate with the decaying factor. Thus the whole extension has summable coefficients, including the radial cusp at the origin by (C5).
+
+Each piece has second norm $O(s^2)$ and order-$k$ derivative norm at most $C_k s^{2-k}$. Truncating beyond $D$ loses at most $C_k s^2\min(1,(Ds)^{-k})$ in second norm. Summing over $s$ for $k>2$ costs $O(D^{-2})$. The origin term lies in $H^2$ and obeys the same upper bound. This proves sufficiency at the counts and price asserted on page 1.
+
+\pagehead{DCXVII.C \quad / \quad 3}{A missing interval in each radial test}
+For the lower bound use only the zero-momentum term. The summed spatial polynomial $P$ is periodic under $Q$, so both requested pieces see the same function of $t$. Define the piecewise target $J_w=F_+$ for $t<0$ and $F_-$ for $t\ge0$, extended by a smooth outer cutoff supported near zero. On a fixed small interval $[-r_0,r_0]$ the cutoff is one. Let $R(w)$ be the second norm of $P-J_w$ there, excluding $|t|<\psi(w)$. In the following estimates $P$ denotes its restriction to the line at $w$.
+
+Take $|w|\le\delta D^{-1/2}$, with small fixed $\delta$. Let $F_*=F(ae)$ and $A=\partial_t F_+(0,0)>0$. Positivity follows because $2r/(1-e^{-2r})$ strictly increases and the reciprocal sinc factors increase along the active coordinates. Then
+\[
+     J_w(t)=F_*-A|t|+O(t^2+|w|^2)\quad (|t|\le r_0).
+\]
+Choose a real even Schwartz function $\varphi$ with nonnegative nonzero smooth Fourier transform supported in $2<|\xi|<3$. The integral of $|t|\varphi(t)$ is nonzero by differentiating $|t|$ twice distributionally. Every frequency of $P$ along the line has absolute value at most $D$. Thus
+\[
+ \int_{\R} P(t)\varphi(Dt)\,\dd t=0,\qquad
+ \left|\int_{\R} J_w(t)\varphi(Dt)\,\dd t\right|\ge c D^{-2}
+\]
+for small fixed $\delta$ and large $D$. The remainder is $O(D^{-3}+\delta^2D^{-2})$ and the constant integrates to zero up to rapidly decaying tails.
+
+Outside the small excluded interval the difference contributes at most $C D^{-1/2}R(w)+O(D^{-4})$, using Cauchy--Schwarz inside $[-r_0,r_0]$ and the bounded price outside. To handle the missing interval we need a better estimate there than the global price.
+
+\pagehead{DCXVII.C \quad / \quad 4}{Recover control inside the missing interval}
+Choose a Schwartz kernel $\kappa$ with Fourier transform one on $[-1,1]$ and smooth compact support. Then $P-F_*$ is reproduced by convolution on the line with $D\kappa(Dt)$. Let $H$ be its supremum in the gap of half-width $\psi(w)\le C\delta^2/D$. For a point in that gap, the convolution over the gap is at most $C\delta^2 H$. On the rest of $[-r_0,r_0]$ split the integrand as $P-J_w$ and $J_w-F_*$. Their contributions are bounded by $C\sqrt D R(w)$ and $C/D$ respectively, by the kernel norm and page 3. The remaining tails decay faster than every power. Absorbing gives
+\[
+                  H\le C(\sqrt D R(w)+D^{-1}).
+\]
+Thus the missing integral on page 3 is bounded by
+$C\delta^2(D^{-1/2}R(w)+D^{-2})$. Choose $\delta$ small once more. This forces $R(w)\ge c D^{-3/2}$ on a transverse disk of area comparable to $1/D$. The two ball weights there are bounded below. Integration and square root give the lower bound in (C9).
+
+\sub{Threshold counts on the cylinder}
+At these three thresholds the lower counts transfer using (F3) on a fixed smaller band. For the upper counts fix each finite approximant, send $b$ to infinity, then increase the index slowly. There is no model atom at the threshold. This gives growing-list recovery with bounded price. The rate (C9) was proved in the model. A fixed positive energy buffer crosses the contact and cannot directly transfer that rate.
+
+At $a=2\pi$ the centered inverse reaches its first sinc zero. Even unrestricted origins give a limiting one-slab error at least $c/M$ by the cap argument in XXV, DCV.4. The full eight origins remove all aliases below that cutoff. Substituting $v=2y$ into the cap construction there, using $4|y|/(1-e^{-4|y|})$ in place of its radial factor, gives the matching order. For $a>2\pi$ the responses repeat under $4\pi e_1$ while $L_c$ has opposite signs on two translated balls, so the one-slab error stays positive.
+
+\pagehead{DCXVII.C \quad / \quad 5}{A shrinking buffer at a contact}
+The preceding obstruction to using a fixed buffer can be removed for slow growth. Take $J$ as on DCXV.2 and $\sigma=J^{-1/3}$. For bounded price, fixed $x>0$ and one slab, we have
+\[
+                 \big|\mu_b([0,x])-\mu([0,x])\big|
+                          \lesssim_x J^{-1/3}.                    \tag{C10}
+\]
+This estimate permits the growing displacements of (WM).
+
+Indeed, the two binomial cutoffs on DCXV.3 have probability margins at least $c_x\sigma$. The exponential moment bound on DCXV.2 with parameter of order $\sigma$ gives tails $\exp(-c_x J\sigma^2)$ by Taylor expansion of the logarithm with bounded second derivative. To extract $z^m$ in (F2), take $m$ a fixed integer larger than the fixed lower comparison gap. The monotonicity inequality there holds since $m/J=o(\sigma)$. Dividing by $z_-^m$ at the endpoint has bounded cost. Thus (F3) holds with this shrinking buffer and a remainder smaller than any fixed negative power of $J$.
+
+It remains to compare the two nearby model bands. In a compact energy range there are finitely many total momenta. The amplitudes are bounded by the price times a fixed constant using (C3). For each nonzero total momentum $\xi$, the pushforward of volume to $u=|k|+|\xi-k|$ has bounded density there. Indeed the sublevel set above $|\xi|$ is an ellipsoid of volume $\pi u(u^2-|\xi|^2)/6$. The formula follows from semiaxes $u/2$ and $\sqrt{u^2-|\xi|^2}/2$ twice. Below threshold its volume is zero. For zero total momentum use the ball. Hence the mass in the buffer is $O_x(\sigma)$ uniformly. This proves (C10).
+
+Consequently (C9) holds also on Wilson cylinders for $D\to\infty$ with $D=o((\log b)^{1/12})$. Indeed (C10) is then $o(D^{-4})$ for the squared error. This argument does not supply a power-of-$b$ displacement radius at contact.

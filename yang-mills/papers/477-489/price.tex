@@ -1,0 +1,80 @@
+\pagehead{CDLXXXV \quad / \quad 1}{Price the information in a continuous record}
+Take two exterior readings $X_0,Y_0$ using only complete links strictly outside the two collars, with no shared coordinates with the record. They may include entire slices a step beyond the caps. The quantity $I(X_0;W)$ does not equal the entropy of a vector of real numbers. Here is a bound that charges adaptive selection.
+
+\sub{A density calculation}
+Write the record as $(S,U_S)$ where $S$ is the mask pattern and $U_s$ is a specified list of $k_s$ transformed nonforest group coordinates once the pattern is known. Include the coarse links in that list. Before imposing any masks, condition on all other coordinates, keeping the original forest labels in the change of variables. The conditional density of $U_s$ relative to product probability Haar is bounded by $B_\beta^{k_s}$, with
+\[
+                B_\beta=C(1+\beta)^{D/2},\qquad D=\dim G.
+\]
+For one coordinate the log weight involves at most six plaquettes with uniformly bounded second derivatives before multiplication by $\beta$. This includes cap coordinates, since a fixed cap forest acts by fixed translations on that link. A ball of radius $c(1+\beta)^{-1/2}$ at a maximum gives the one-coordinate bound. Integrating out unnamed coordinates preserves each bound, so the sequential chain rule gives the product bound. The same estimate holds conditional on $X_0$ alone.
+
+The joint subprobability for pattern $s$ and $U_s$ given $X_0$ is dominated by this unselected density. Compare the conditional record law to the reference that chooses $s$ with its actual probability and uses independent Haar for its values. The expected relative entropy to any such fixed reference dominates mutual information by the chain rule. Hence
+\[
+                  I(X_0;W)\le H(S)+\E k_S\log B_\beta .\tag{B4}
+\]
+No conditional independence of the masks is used. The bound need not hold if $X_0$ includes a retained continuous coordinate.
+
+\pagehead{CDLXXXV \quad / \quad 2}{A bound smaller than the area of a slice}
+The data processing inequality and (B3) give
+\[
+      I(X_0;Y_0)\le I(X_0;W)+I(X;Y\mid W).
+\]
+Use subadditivity on the $O(vd)$ mask bits. For $p_h\le1/2$ we obtain
+\[
+ \begin{aligned}
+ \frac{I(X_0;Y_0)}{v}\le C\big[&
+     d(h^{-4}+h^4p_h)\log(2+\beta)\\
+   &+d\,p_h\log(e/p_h)+h^9 e^{-c d/h^{5/2}}\big].\end{aligned}\tag{B5}
+\]
+The proof charges both the observed data and the remaining conditional dependence. A small conditional dependence alone would give no bound of this kind.
+
+\sub{Choose an actual slab}
+For large integer $h$ let
+\[
+       \beta\ge C_1 h^{14}\log h,\qquad
+       d=\lceil C_2 h^{5/2}\log h\rceil .
+\]
+Choosing $C_1,C_2$ sufficiently large gives $p_h\le h^{-30}$ and makes the last term at most $h^{-10}$. Then
+\[
+             \boxed{\frac{I(X_0;Y_0)}{v}
+                \le C h^{-3/2}\log h\log(2+\beta).}\tag{B6}
+\]
+For any fixed $0<\alpha<1/14$ and $h=\lfloor\beta^\alpha\rfloor$, the right side vanishes. The expected number of recorded group elements divided by $v$ is $O(h^{-3/2}\log h)$. The estimate works even when $v$ is so large that a union bound over all sites would give nothing.
+
+\status{These estimates apply to two whole exterior arcs with an unused margin on each side of the collars. They are uniform in the exterior lengths. The dependence on the inverse coupling in (B6) can be reduced by accounting for frame redundancy.}
+
+\pagehead{CDLXXXV \quad / \quad 3}{A refined price using the geometry of the coarse grid}
+Let $X_0,Y_0$ have no vertices on the collars and let $N_c$ count the coarse links. On opening the spatial seams, use the dyadic tree of CDLXXX, part 3 on each complete coarse grid. For nonseam chords this gives scales with $\sum_e\log m_e\le C N_c$ by random shifts and a deterministic choice achieving the mean bound. Indeed any adjacent endpoints are separated at side $2^j$ with probability at most $2^{-j}$.
+
+Change frames at the coarse vertices to set the tree links to identity. This can be implemented on the original links by rotating all vertices assigned to a given corner by that corner's rotation, leaving vertices outside the collars fixed. Rotate fine forest labels, frozen values and links joining the collar to its exterior as well. This preserves the exterior readings, the masks and product Haar on the remaining coordinates for fixed tree labels. The latter labels are independent Haar, absent from the resulting action, and convey no information about $X_0$. Thus (B4) can be applied in these coordinates. The same one-link density bound holds with the coarse tree and the fine forest fixed. In particular a chord is still one unfixed transformed link in the action.
+
+For a nonseam chord $x_e$, put $D_e=d_\rho(x_e,1)$. The tree loop has $O(m_e^4)$ coarse steps and can be commuted to a corner one step at a time using $O(m_e^5)$ coarse faces.
+
+For each seam direction connect its crossing links by a tree of their transverse positions with no transverse wrap, including adjacent time rows. Choose one reference crossing per tree, at most six in total. For each child crossing $e$, take $D_e$ to be the distance to identity of the coarse square formed with its parent and the two transverse connectors. These connectors are nonseam links. Set $m_e=1$ here. Given the nonseam links and parent, $D_e$ is a translated chordal distance in the child variable. This avoids charging a long comparison for every crossing.
+
+Each coarse face costs $O(h^2)$ elementary faces. Thus by (G1),
+\[
+                 \E D_e^2\le C h^4 m_e^{10}/(1+\beta).
+\]
+
+\pagehead{CDLXXXV \quad / \quad 4}{Cancel the local precision price}
+In the comparison distribution used in (B4), choose the reference chords and exceptional links by probability Haar. For each nonreference chord use a conditional density proportional to
+\[
+            \exp[-s_e D_e^2],\qquad
+                 s_e=(1+\beta)/(h^4 m_e^{10}).
+\]
+Generate references, nonseam chords, then seam children in parent-first order. Haar invariance makes each normalization independent of their values. The normalizer is bounded above by $C(1+s_e)^{-D/2}$ by the chord metric and compactness. When the record pattern is chosen with its actual marginal probability, the negative log of this comparison density contributes in expectation at most
+\[
+          C-\tfrac D2\log(1+s_e)
+\]
+per nonreference chord, excluding the pattern cost. This uses the unconditional second moment on the preceding page. Each of these chords is included for every pattern, so no conditional energy estimate is needed.
+
+Combined with the former $\log B_\beta$ per chord, the result is bounded by $C(1+\log h+\log m_e)$. The summation over $m_e$ costs $O(N_c)$. The rare-link term satisfies $d h^4 p_h\log(2+\beta)\le C h^{-10}$ on increasing $C_1$ in part 2, since $p_h$ has an exponential tail in $\beta/h^{14}$. We obtain
+\[
+ \boxed{\frac{I(X_0;Y_0)}{v}\le
+       C\left(h^{-3/2}(\log h)^2+\frac{\log(2+\beta)}v\right).} \tag{B7}
+\]
+For very unequal periods (B6) is always available. A uniform bound with no charge for global windings has not been used.
+
+\status{The trace application below can use (B6) alone on polynomial scales of the coupling. Equation (B7) is especially useful when the grid scale increases slowly relative to the coupling.}
+

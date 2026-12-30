@@ -1,0 +1,44 @@
+\pagehead{CDXXVII \quad / \quad 1}{When the field chooses the question}
+Let $V$ be the vector of $M$ listed face costs. Use the estimate IX (G1) with $0<t<1$, $\lambda=t\beta/2$, and every specified subset $S$ of the list,
+\[
+ \E e^{\lambda\sum_{i\in S} V_i}\le C_t^{|S|/2},\qquad
+ C_t=Z_{(1-t)\beta/2}/Z_{(2-t)\beta},\qquad
+ Z_s=\int e^{-sV(g)}\,dg .
+\]
+The constants are bounded for fixed representation and $t$. For fundamental $\mathrm{SU}(2)$ one can use $(1-t)^{-3/2}$. Fix $N$ deterministic probability profiles $v^j$ on the list. Select $J_*$ from them after observing the field. Randomization is allowed. Set $w=v^{J_*}$ or its conditional mixture given the entire field. With $\tau_j=\max_i v_i^j$ and natural logarithms, define
+\[
+ A_*=\sum_j\Pr(J_*=j)\tau_j
+  D_{\rm KL}(\mathcal L(V\mid J_*=j)\,\|\,\mathcal L(V))
+ \le(\max_j\tau_j)\log N .
+\]
+Omit indices of zero probability. The inequality follows by bounding mutual information by the entropy of the selected index. Then
+\[
+ \boxed{\E\sum_i w_i V_i\le(\log C_t+2A_*)/(t\beta).}
+\]
+
+\sub{Proof}
+For laws $P\ll Q$ and score $Z$ use $\E_P Z\le\log\E_Q e^Z+D_{\rm KL}(P\|Q)$ by Jensen after inserting the likelihood ratio. Given $J_*=j$, apply this to the score $\lambda\sum_{i\in S_s}V_i$ with $S_s=\{i:v_i^j>s\}$ and the unconditional reference law. Integrate in $s$ from zero to $\tau_j$. The integral of $|S_s|$ is one, so the entropy charge receives precisely the factor $\tau_j$. Average over $j$.
+
+\status{A menu chosen from the same field has to be included in the selection model. The choice of a mean-zero correction also needs its own centering check. Choosing the larger of two opposite fair signs gives one.}
+
+\pagehead{CDXXVII \quad / \quad 2}{Selected clusters and small cycles}
+Put $B_i={\bf1}_{V_i\ge u}$ for $u>0$, $q=\sqrt{C_t}\,e^{-\lambda u}<1$ and $p=\E\sum_i w_iB_i$. For $\theta>0$ the subset estimate gives
+\[
+ \E\prod_{i\in S}B_i\le q^{|S|},\qquad
+ \theta p\le\log(1+q(e^\theta-1))+A_*.
+\]
+Indeed expand $\prod_{i\in S}(1+(e^\theta-1)B_i)$ and apply the same entropy proof. Let $K_i$ be the size of the rough component at $i$, zero on good faces, joining faces sharing a link anywhere on the torus. When $80qe^\gamma<1$ and $\gamma\ge0$, for any integer $k\ge1$,
+\[
+ \E\sum_i w_i{\bf1}_{K_i>0}e^{\gamma K_i}
+ \le e^{\gamma(k-1)}p+
+ \left(\sum_i\max_j v_i^j\right)
+ \frac{80^{k-1}(qe^\gamma)^k}{1-80qe^\gamma}.
+\]
+The first term covers $K_i<k$ and can be deleted for $k=1$. For larger sizes sum IX (G2), $\Pr(K_i\ge m)\le80^{m-1}q^m$, against the deterministic envelope. The count uses at most 20 neighbors and $4^{m-1}$ rooted ordered tree shapes.
+
+\sub{What if a remaining cycle encloses very few faces?}
+After CDXXVI, suppose each residual cycle $j$ admits a word decomposition into $n_j$ conjugated face holonomies or inverses. Give the reading coordinate Lipschitz constants $l_j$ in $d(g,h)=\|\rho(g)-\rho(h)\|_{\rm HS}/\sqrt{\dim\rho}$. Telescoping and bi-invariance bound the change on replacing all cycle variables by identity by $\sum_j l_j\sum_{p\in j}\sqrt{2V_p}$ with repetitions. Thus its mean is at most
+\[
+       \sqrt{2\log C_t/(t\beta)}\sum_j l_j n_j .
+\]
+Here the filling is fixed and we used (G1) on individual faces. A small geometric cycle can still give a sensitive reading if its Lipschitz constant grows. This estimate identifies which normalization needs checking.

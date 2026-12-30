@@ -1,0 +1,37 @@
+--- product ---
+DCXLI: 684 exact bridge identities, one-copy success and all-depth failure from 14 copies.
+--- depth ---
+Depth two at p=.18. All 32 pointwise comparisons exceed 1.008.
+All-depth obstruction at p=.01 and depth-zero success at p=.25 checked.
+Conditional RMS cuts on 195 positive finite bridges passed.
+--- wil ---
+m <= 1/40 rate x ell = 1/20 upper sum < 1249/1250 raw bridge gamma > 5/4 at t/ell = 48
+m <= 1/48 rate x ell = 7/25 upper sum < 493/500 raw bridge gamma > 5/4 at t/ell = 9
+m <= 1/64 rate x ell = 43/100 upper sum < 971/1000 raw bridge gamma > 5/4 at t/ell = 6
+All partitions hit the row bound ceiling for m >= 13/500
+--- messages ---
+DCXLIV. Depth 3 fails, adjacent pairs pass at depth 4.
+DCXLIV. Nine rational dual bounds exclude singleton certificates at all depths.
+--- sector ---
+DCXLV: 128 rational orientation contractions, Taylor bounds and cubic gauge estimate passed.
+--- sectorstride ---
+DCXLV: 72 scaled finite-subgroup stride checks passed.
+--- block ---
+DCXLVI rational Wilson and tilted binary bounds, including d >= 30 obstruction.
+DCXLVI three finite sweep checks at 256 states, with overlap and interaction tests.
+--- label ---
+L1 and sharpness, direct product pairs: 84
+L4 one-factor inverse trial passes, threshold 1.08.
+--- su ---
+1/12 1/2 0.9876691751332071 < 99/100
+1/16 3/2 0.873433431237211 < 22/25
+1/24 12/5 0.7942112211525293 < 4/5
+1/64 1 0.1510375184755272 < 4/25
+SU(2) orbit bridge rho < .15, m <= 1/64 t/ell = 6
+diameter orbit bridge rho < .15, m <= 1/512 t/ell = 14
+--- flux ---
+Flux configurations (sources, simultaneous neighbors) on periods 4 and 8: (192, 2304) (1536, 18432)
+S3 angular numerical checks: 208
+Isotropic unit couplings satisfy (S9) by a rational lower bound.
+--- spatial ---
+Spatial test, 3888 four-state conditional matrices passed. Minimum 0.10235713

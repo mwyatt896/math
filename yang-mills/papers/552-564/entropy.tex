@@ -1,0 +1,73 @@
+\pagehead{DLXII \quad / \quad 1}{A cut without a second boundary}
+Start at fixed $\beta$ with a translation-invariant Gibbs law for the Wilson links on $\mathbb Z^4$. Fix distinct axes $i,j$ and use the layers $n=x_i-x_j$. Sites in a layer have tangential coordinates $z=(x_j,x_k,x_l)$ for the other axes $k,l$. The map $x\mapsto(n,z)$ is unimodular. Orient the advancing edges along $e_i,-e_j$ and let $Y_n$ collect their link variables. The remaining links lie inside layers.
+
+A plaquette crossing the layer has two paths between $x$ and $x+e_i+e_j$ in that layer. Let $u,v$ be their representation matrices, one via $x+e_i$ and one via $x+e_j$. Use the real matrix inner product $\langle u,v\rangle=\Re\tr(uv^*)$. For $c=\beta/d_\rho$ and a standard Gaussian $Z_x$ in this real matrix space,
+\[
+ e^{c\langle u,v\rangle}
+  =e^{-c d_\rho}\E\exp\!\big(\sqrt c\,\langle Z_x,u+v\rangle\big).
+\]
+Augment the link law by the independent conditional Gaussian variables of mean $\sqrt c\,(u+v)$ and identity covariance. Equivalently split each crossing term by the above identity. Let $X_n$ comprise the tangential links and all $Z_x$ on layer $n$.
+
+Each interaction depends on a single triple $(X_n,Y_n,X_{n+1})$. The augmented law $\nu$ is Gibbs for the split factors by the finite conditional change of density. Conversely, an augmented Gibbs law projects to a Wilson Gibbs law by integrating the finitely many sensors incident to a local change. All expectations of individual $|Z_x|$ are bounded at fixed parameters. At an ordinary axial cut one may instead take $X_n$ to consist of all in-plane links, $Y_n$ the advancing links, with no Gaussian variables.
+
+\pagehead{DLXII \quad / \quad 2}{The entropy cost of retaining one transition}
+Take the stationary law $\widehat\nu$ obtained by starting with the $X_n$ marginal of $\nu$ and iterating the conditional kernel for $(Y_n,X_{n+1})$ given $X_n$. Standard Borel disintegration and consistency give the two-sided law. It preserves all adjacent triples, is invariant under tangential translations by uniqueness of the construction, and makes the two halves conditionally independent given the separator.
+
+We show that $\widehat\nu$ is itself Gibbs. Index the reference product of Haar and standard Gaussian probabilities by the sites of $R_n=(Y_n,X_{n+1})$. Write $\pi$ for this product and $D$ for relative entropy. For any stationary law $\lambda$, set
+\[
+ h(\lambda)=\sup_Q |Q|^{-1} D(\lambda_Q\Vert\pi_Q)
+\]
+over finite rectangular boxes in these coordinates. By superadditivity on disjoint sets and tiling, normalized box entropies converge to this supremum as every side diverges. They are finite and bounded per site for $\nu$ by the local comparison on the next page.
+
+For any transverse rectangle $A$ put
+\[
+ d_A=\E_\nu D\big(\nu(R_{0,A}\mid X_0)\Vert\pi_{0,A}\big).
+\]
+Then $d_A\le |A|h(\nu)$. First condition only on a finite portion $B$ of $X_0$. Tile a large transverse rectangle by translates of $A$ whose corresponding $B$ also lie inside it. Apply the chain rule layer by layer on a long box. Except on the first layer the preceding layer contains the translated $B$. Conditioning on more variables increases expected relative entropy, giving at least the finite-$B$ cost per retained translate. Send all side lengths to infinity. Increase $B$ to the full plane by monotone convergence of relative entropy on increasing sigma fields.
+
+For $\widehat\nu$, conditioning on the entire past at each step gives exactly $d_A$, by construction. Restricting the conditioning to the observed history only decreases this cost. The chain rule gives $h(\widehat\nu)\le h(\nu)$.
+
+\pagehead{DLXII \quad / \quad 3}{Why the new law satisfies the Gibbs equations}
+Let $G_Q$ be the finite law with only factors internal to $Q$. The log of each local factor is bounded in modulus by a fixed constant times one plus the norms of its incident sensors. Free sensor means conditional on the links are bounded even when some linear factors have been omitted. Therefore
+\[
+             D(\nu_Q\Vert G_Q)\le C|\partial Q|.
+\]
+Indeed, condition on the exterior. The density relative to $G_Q$ is $e^J/\E_{G_Q}e^J$ for the sum $J$ of the omitted crossing log factors. Jensen bounds the log normalizer below by $\E_{G_Q}J$. The integrated absolute expectations of $J$ under both laws cost at most the indicated boundary order. Apply convexity to remove conditioning. The same argument with all internal factors compared to $\pi_Q$ gives the asserted finite entropy per site.
+
+All internal log factors have equal means under the two stationary laws by preservation of the triples. Hence
+\[
+ \begin{split}
+ D(\widehat\nu_Q\Vert G_Q)-D(\nu_Q\Vert G_Q)
+ &=D(\widehat\nu_Q\Vert\pi_Q)-D(\nu_Q\Vert\pi_Q),\\
+ D(\widehat\nu_Q\Vert G_Q)&=o(|Q|).
+ \end{split}
+\]
+For the last line divide by $|Q|$ and use nonnegativity and the preceding page.
+
+Fix a finite block and a larger finite neighborhood containing every interacting site. Place disjoint translates of the neighborhoods inside $Q$ at positive density with no interaction between the central blocks. Given the remaining sites, $G_Q$ factors on these blocks into the exact Gibbs kernels. By the chain rule and superadditivity its relative entropy cost under $\widehat\nu_Q$ is at least the sum of the expected block costs. Conditioning only on each surrounding neighborhood lowers these costs by convexity. By stationarity and the subvolume bound each such local cost is zero. Increase the neighborhood to all exterior sites to obtain the Gibbs equations. This argument uses no uniqueness of infinite-volume states.
+
+\pagehead{DLXII \quad / \quad 4}{What the crossing construction preserves}
+Suppose the original law is invariant under exchanging axes $i,j$. This can be arranged on the infinite lattice by averaging its images under coordinate permutations. The Gaussian augmentation preserves the exchange since it swaps the two half paths. The exchange reverses the layer index, acting by deterministic relabelings within each separator and bridge. It fixes the separator at zero pointwise. The reflected law of $\widehat\nu$ is again Markov across the separators and has the same triples, so the two laws agree. Thus for any square-integrable reading $F$ on the closed positive half,
+\[
+        \E_{\widehat\nu}[\overline{\Theta F} F]
+                 =\E_{\widehat\nu}|\E_{\widehat\nu}(F\mid X_0)|^2 .
+\]
+In particular XXI (P5) holds for the link projection of this new law in the chosen direction. The construction does not yet establish (P5) for the original law, or for several directions simultaneously.
+
+\sub{A sufficient identification test}
+Let $\mathcal P_n$ contain all separators through $n$ and bridges strictly before $n$. Suppose the law of $(X_n,Y_n,X_{n+1})$ and the local specification determine the full conditional law of $(Y_n,X_{n+1})$ given $\mathcal P_n$ as a function of $X_n$. Then the original law equals $\widehat\nu$.
+
+One way to prove this is by induction on the slab width. Suppose two stationary Gibbs laws agree up to $X_n$ on a slab beginning at $X_a$, $a<n$. Vary finitely many coordinates of $X_n$. The marginal Radon--Nikodym ratios on the observed slab are equal. By the Gibbs rule these are the conditional expectations of the full interaction ratios. Cancel the known factors involving only the observed slab. If the remaining forward tests determine the conditional law of the new bridge and next separator, equality extends through $X_{n+1}$. Equality of triples starts the induction. The next page verifies this criterion on ordinary axial cuts.
+
+\pagehead{DLXII \quad / \quad 5}{Axial inversion without fixing a gauge}
+At a site layer normal to a coordinate axis, denote the old and new in-plane links by $U_e,V_e$. Let $Y_x$ be the advancing links, and $Z_e=Y_xV_eY_y^{-1}$ for the edge $e=xy$. The forward interaction involving $U_e$ is $k(U_e Z_e^{-1})$, with $k(g)=\exp[-\beta V(g)]$ in the notation for the plaquette potential. Changing the observed links on a finite set $A$ by left multiplication gives the forward tests
+\[
+          \prod_{e\in A} k(U'_e Z_e^{-1})/k(U_e Z_e^{-1}) .
+\]
+Use a countable dense family of multipliers and continuity, so these are known for every replacement simultaneously on a common set of full measure.
+
+Each Peter--Weyl multiplier of $k$ is strictly positive by XXI, DXLVII.2. Indeed the two conjugate representations together generate every irreducible in tensor powers by faithfulness and the exponential series has positive coefficients. Thus the product transform determines the finite marginal of $Z_A$ after reweighting by $\prod_{e\in A}k(U_e Z_e^{-1})^{-1}$. Undo the bounded positive reweighting and exhaust all finite sets.
+
+Finally, finite gauge changes on the new slice preserve all observed data and all $Z_e$, and act by independent right multiplications on $Y_x$. Gauge invariance follows for every Wilson Gibbs law by the local Gibbs kernel. Thus conditionally on the observed slab and $Z$, the $Y_x$ are product Haar. This determines $V$ and proves the induction. In particular each translation-invariant Wilson Gibbs law is Markov across full axial layers at fixed finite $\beta>0$.
+
+\status{The proof uses product kernels on the ordinary cut. At a diagonal cut each tangential link has two forward plaquettes. Inverting the product as if the two replacement parameters were independent is unjustified.}

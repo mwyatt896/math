@@ -1,0 +1,8 @@
+Sections,Scope,Lean status,Remaining
+1513-1514,Ground state cancellation,Paper,Unitary transformation and min-max
+1515-1516,Tensor ranks,Paper,Gram conditioning and cut estimates
+1517-1518,Grid gain,Paper,Uniform conditional moments
+1519-1520,Block refinement,D1524 three scalar checks,Conditional decomposition and spectral passage
+1521-1522,Matrix test,E1524 three scalar checks,Integral and inertia arguments
+1523-1524,Prior audit,F1524 four scalar checks,Conditional projections
+Synthesis,Vertex gauge orbit,Orbit1524 two scalar checks,Angular proof and integration

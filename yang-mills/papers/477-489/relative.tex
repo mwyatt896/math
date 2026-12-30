@@ -1,0 +1,219 @@
+\pagehead{CDLXXXI \quad / \quad 1}{One transition on two thin walls}
+We derive a source-specific test using the same two walls translated by a physical stride. Its inputs are the one-step joint law of those walls and one initial prediction. A positive measure from the original Wilson transfer controls the resulting iteration. We never assume that successive wall observations form a Markov chain.
+
+\sub{Ring and scales}
+Use the full isotropic Wilson ring of XIV, CDLXIII. A stride of $b$ fine time steps has duration $\ell$. There are $N$ strides, $N$ even. Let $U_t$ translate by $t$ fine steps and $T=U_b$. Use a bounded gauge-invariant reading $|F|\le1$ supported on $[0,wb]$, where $w$ is a fixed integer. Put
+\[
+ G=F-TF,\qquad Y_j=T^{j+1}G,\qquad Z=\Theta_0Y_0,
+\]
+where $\Theta_0$ is linear time reflection. The translation difference removes a strictly static contribution. For each fixed $j$ take $j+w+6<N/4$.
+
+Draw $h$ uniformly from $I=\{\lceil N/4\rceil,\ldots,\lfloor N/3\rfloor\}$ independently of the field. Record it once and keep it unchanged under translation. Write $H_h$ for the full history on $[-hb,0]$ including the spatial caps. Within this history keep only a pair $W_h$ of grid walls of thickness $d$, one in $[-hb,-hb+d]$ and one in $[-d,0]$, as in XIV, CDLXV. Use $2d\le b$ and fixed grids independent of the field. Write $P_h,Q_h$ for conditional expectation on $H_h,W_h$ respectively.
+
+Use the maximum error $\eta$ of XIV, (S1), for these grids. In particular one can take the scales (S8) there. We need only $d/b\to0$ and $\eta\to0$ as $b\to\infty$ at fixed physical periods. Send the periods to infinity afterwards. Norms without a subscript include the uniform average over $h$, unless a fixed history is indicated.
+
+\pagehead{CDLXXXI \quad / \quad 2}{Moving a cut by a fraction of a stride}
+Let $\nu_{b,N}$ denote the finite positive measure for reflected moments of $G$. With $P_-$ conditioning on the negative half ring and $p$ any polynomial of bounded degree fitting on the positive half,
+\[
+  \|P_-p(T)G\|_2^2=\int |p(x)|^2\,d\nu_{b,N}(x),\quad
+  \E[\overline Z\,Y_j]=\int x^{j+2}\,d\nu_{b,N}(x).
+\]
+Here and below the norm of a field alone uses ordinary Wilson expectation. Indeed the two half rings are independent reflected copies given both caps. For the fine time transfer with eigenvalues $\lambda_i$, put $m=(w+1)b$ and let $B$ be the insertion kernel of $G$ through $m$ steps. In the transfer eigenbasis the atoms are
+\[
+ x=(\lambda_i/\lambda_l)^b,\qquad
+ \frac{|B_{il}|^2\lambda_l^{Nb-2m}}{\sum_s\lambda_s^{Nb}} .
+\]
+Omit zero denominators. Translating the insertion by $t$ multiplies its entry in the half-ring kernel by $(\lambda_i/\lambda_l)^t$. This proves the formulas and allows fractional powers $x^{t/b}$. All moments used below are at most four by reflection or bounded insertions. Finite atoms can exceed one.
+
+For $0\le t\le b$ this gives
+\[
+ \|P_-(U_t-I)Y_j\|_2^2
+ =\int x^{2j+2}|x^{t/b}-1|^2\,d\nu_{b,N}
+ \le 8(t/b)^2 . \tag{J1}
+\]
+For $x\le1$ use $x^{j+1}|\log x|\le1$ with the product extended at zero. For $x>1$ use $x^{j+2}\log x\le x^{j+3}$. In particular moving the source by a thin collar costs little in predicted norm, even if it changes the original reading strongly.
+
+\pagehead{CDLXXXI \quad / \quad 3}{Thin walls retain each separated prediction}
+Set $V_h=\|P_h Y_j\|_2^2$ at fixed $h$. Let $P'_h$ condition on the shorter interval $[-hb+d,-d]$. Translate it by $d$ to end at zero. The translated history contains $H_{h-1}$ and is inside the negative half ring. Applying (J1) before taking the difference of squared norms gives
+\[
+             V_h-\|P'_h Y_j\|_2^2\le V_h-V_{h-1}+12d/b .
+\]
+This estimate controls both cuts even in the presence of the periodic return.
+
+In XIV, (S2), use $Y_j$ in one exterior and $\overline{P'_hY_j}$ in the other. Their norms in supremum are at most two. Hence
+\[
+ \|P'_hY_j\|_2^2
+ \le \|Q_hY_j\|_2\,\|P'_hY_j\|_2+8\eta
+ \le \tfrac12\big(\|Q_hY_j\|_2^2+\|P'_hY_j\|_2^2\big)+8\eta .
+\]
+This does not require the two smaller records to be nested. Since $W_h$ lies in $H_h$, projection orthogonality gives, at fixed $h$,
+\[
+        \|P_hY_j-Q_hY_j\|_2^2\le V_h-V_{h-1}+12d/b+16\eta .
+\]
+Use nesting of histories and $V_h\le4$ to telescope. Denote by $P,Q$ the projections with $h$ included, and by $P^+$ the direct sum of $P_{h+1}$. Then
+\[
+ \boxed{\|P Y_j-QY_j\|\le\|P^+Y_j-QY_j\|\le \varepsilon_*,\quad
+     \varepsilon_*^2=8/|I|+12d/b+16\eta .}\tag{J2}
+\]
+The extra history costs only the average of $V_{h+1}-V_h$. The $1/|I|$ term is paid by sending physical time volume to infinity. No pointwise assertion for every remote cut is needed.
+
+\pagehead{CDLXXXI \quad / \quad 4}{Iterate the actual wall transition}
+On $L^2$ of $(h,W_h)$ let
+\[
+ Cg=Q\,Tg,\qquad a=QY_0,\qquad b_-=QZ .
+\]
+Thus $Cg$ is the regression of the very same function evaluated one stride later. It requires just a pair of translated wall records with their true joint law. It is a contraction in $L^2$ and in supremum norm. It preserves gauge-invariant functions by the gauge symmetry of the two records, and preserves centering at each $h$ by stationarity. No self-adjointness of $C$ is claimed.
+
+The translated longer history is $[-hb,b]$, so $QT=QT P^+$. Consequently
+\[
+ \|QY_{j+1}-C QY_j\|\le\|P^+Y_j-QY_j\|\le \varepsilon_*.
+\]
+By induction and (J2),
+\[
+ \begin{aligned}
+ \|C^j a-QY_j\|&\le j\varepsilon_*,\\
+ \|C^j a-PY_j\|&\le (j+1)\varepsilon_*,\\
+ \left|\ip{b_-}{C^j a}-\int x^{j+2}\,d\nu_{b,N}\right|
+             &\le 2(j+1)\varepsilon_*. \end{aligned}\tag{J3}
+\]
+The last step uses $Z\in H_h$ for all tested histories and $\|Z\|\le2$. This is where the field at the opposite time enters. Its projection is generally different from the initial vector.
+
+\sub{Changing grids in the middle}
+At each iteration one can use a different predetermined grid. For projections $Q_i$ indexed by such a list, take $a_0=Q_0 Y_0$ and $a_{i+1}=Q_{i+1} T a_i$. The first two estimates of (J3) still hold with $Q_j,a_j$ at step $j$. The last uses $Q_jZ$. The same proof works because the one-step error charges only the old grid. This assertion concerns predicted expectations, not the law of every path of walls.
+
+\pagehead{CDLXXXI \quad / \quad 5}{An exact decay rate from one pair law}
+Pass to a common extraction in the ordered limits for all fixed reflected moments of both $F$ and $G$ and scalar products of $C^j a$. The limiting measure $\nu$ is supported on $[0,1]$, since every fixed nonnegative moment is eventually bounded by four, and higher moments give uniform integrability. If $\int x^2d\nu=0$, all separated pairings in (J3) vanish. Otherwise put
+\[
+                    r=\sup\operatorname{supp}\nu\in(0,1] .
+\]
+For each real $s\ge0$ define the finite-lattice function
+\[
+  f_s=e^{s(C-I_{\rm op})}a
+      =e^{-s}\sum_{j\ge0}\frac{s^j}{j!}C^j a,\qquad
+  V(s)=\|f_s\|^2,\quad v(s)=\lim_* V(s).
+\]
+Here $I_{\rm op}$ is the identity operator. The Poisson parameter $s$ smooths the number of strides. The series converges uniformly for bounded $s$ by contractivity. It is evaluated at finite cutoff before taking limits.
+
+By (J3), Cauchy--Schwarz and enlargement from $P$ to $P_-$,
+\[
+ \frac14\left(\int x^2e^{-s(1-x)}\,d\nu\right)^2
+    \le v(s)\le\int x^2e^{-2s(1-x)}\,d\nu .\tag{J4}
+\]
+First truncate the series at fixed degree. The lower pairing uses $b_-$ and the upper bound uses the half-ring norm of the corresponding polynomial applied to $Y_0$. Only after passage to the limiting measure do we remove the truncation. No exponential moment of the finite spectral ratios is assumed.
+
+The two bounds have the same exponential rate. Restrict the lower bound to any sufficiently small interval ending at $r$, where $x^2d\nu$ has positive mass, then shrink the interval. Therefore
+\[
+                     \lim_{S\to\infty}-\frac{\log v(S)}{2S}=1-r .
+\]
+
+\pagehead{CDLXXXI \quad / \quad 6}{A relative loss with no comparison constants}
+For $V(s)>0$ define
+\[
+ d(s)=\frac{\E|f_s-T f_s|^2}{2V(s)},\qquad
+ \bar d(S)=\frac1S\int_0^S d(s)\,ds .
+\]
+These are finite-ring quantities, including the average over $h$. Along the nonzero extraction of part 5, $V(0)>0$ eventually. The operator exponential is invertible at finite $s$, so the denominator stays positive. Because $Q f_s=f_s$,
+\[
+ V'(s)=2\Re\ip{f_s}{(C-I_{\rm op})f_s}
+      =-\E|f_s-T f_s|^2 .
+\]
+Integration followed by (J4) yields
+\[
+     \boxed{\bar d(S)=\frac{\log V(0)-\log V(S)}{2S},
+       \qquad \lim_{S\to\infty}\lim_*\bar d(S)=1-r.}\tag{J5}
+\]
+This equality bypasses any spectral mapping from $C$ to the physical transfer. The two operators can act on quite different spaces.
+
+\sub{Interpreting the rate}
+Time in the original reflected moments advances by a duration $\ell$ per stride. The lower edge seen by the separated source is $-\log(r)/\ell$. A common lower bound $\alpha\in(0,1)$ on the limit in (J5) would exclude energies in $(0,-\log(1-\alpha)/\ell)$ for those difference readings. The uniformity over a sufficient family and the connection to reconstructed fields still have to be proved.
+
+The difference source suppresses $x=1$. Indeed for the original insertion of $F$ the difference multiplies its half-ring kernel by $1-x$. Its measure thus acquires $(1-x)^2$, with the same shift conventions and fixed-degree moment limits. This removes a strictly static component while retaining the edge of any positive energies approaching zero.
+
+\pagehead{CDLXXXI \quad / \quad 7}{Read the loss from binary changes}
+The relative score in (J5) can be read using only binary changes once $f_s$ is fixed. Its real components $u=\Re f_s,\Im f_s$ are bounded by two. For $-2<t<2$ write $A_t=\mathbf1_{\{u>t\}}$. For each component use exactly the same threshold and function on the translated wall pair. Let $D_t$ be the event that $A_t$ differs from $T A_t$. Let $D_t'$ compare $A_t$ instead with an independent Wilson copy at the same $h$.
+
+For any two values $u_1,u_2$ in $[-2,2]$ the length of the interval of disagreeing thresholds is $|u_1-u_2|$. Squaring that length gives
+\[
+ d(s)=
+ \frac{\displaystyle\sum_u\int_{-2}^2\int_{-2}^2
+                \Pr(D_t\cap D_z)\,dt\,dz}
+      {\displaystyle\sum_u\int_{-2}^2\int_{-2}^2
+                \Pr(D_t'\cap D_z')\,dt\,dz} . \tag{J6}
+\]
+The sum counts both components, even if equal. Centering holds separately at each $h$, so the denominator is $2V(s)$. Two nested binary questions per component suffice for this exact formula in the sense of averaging over their thresholds.
+
+\sub{A single threshold per component}
+Let $p(s)$ be the ratio after replacing each double integral by
+$\int_{-2}^2 2|t|\Pr(D_t)\,dt$ or its independent counterpart. Each integral now measures the expected absolute difference of $\phi(u)=u|u|$. Since
+\[
+ \tfrac12|x-y|^2\le|\phi(x)-\phi(y)|
+       \le\min\{x^2+y^2,(|x|+|y|)|x-y|\},
+\]
+the denominator lies between $V(s)$ and $2V(s)$. Cauchy--Schwarz on the numerator gives
+\[
+                    d(s)/2\le p(s)\le 2\sqrt{2d(s)} .
+\]
+Thus positivity of the long-time mean deficit can equally be tested with one threshold, allowing absolute constants.
+
+\pagehead{CDLXXXI \quad / \quad 8}{Which questions must visibly change?}
+For a given $s$ draw $h$, a real component and a threshold with weights proportional to
+\[
+         |I|^{-1}\,2|t|\,2\operatorname{Var}(A_t\mid h)\,dt .
+\]
+Levels of zero variance are ignored. For this draw let
+\[
+                  q=\frac{\Pr(D_t\mid h)}{2\operatorname{Var}(A_t\mid h)} .
+\]
+Its expectation is exactly $p(s)$. Since the two bits have equal means, their disagreement is at most twice the smaller marginal mass, so $0\le q\le 2$. Also draw $s$ uniformly in $[0,S]$ and denote the resulting probability of $q\ge\epsilon$ by $B_\epsilon(S)$. For every $\epsilon>0$,
+\[
+ \boxed{\frac{\bar d(S)/2-\epsilon}{2}\le B_\epsilon(S)
+       \le \frac{2\sqrt{2\bar d(S)}}{\epsilon}.}\tag{J7}
+\]
+Indeed $\epsilon B_\epsilon(S)\le S^{-1}\int_0^S p(s)\,ds\le
+\epsilon+2B_\epsilon(S)$. Apply part 7 and Jensen.
+
+If $r=1$ then for every fixed $\epsilon>0$ the upper limit of $B_\epsilon(S)$ in the ordered limits, followed by large $S$, vanishes. Conversely, if $1-r\ge\alpha>0$, then the lower limit of $B_{\alpha/4}(S)$ is at least $\alpha/8$. This quantifies the required fraction of levels using the source's own thresholds. No constraint is placed on an arbitrary slow bit orthogonal to the source.
+
+\status{Only the pair of observed walls, its rigid translation, and the initial conditional expectation $a$ enter the score. The initial expectation and the action of $C$ may require large Wilson integrals. No low-cost algorithm for obtaining them follows.}
+
+\pagehead{CDLXXXI \quad / \quad 9}{A finite bound before the ordered limits}
+For any $S>0$, $0<u\le1$ and integer $J\ge0$ with $J+w+6<N/4$, set $\pi_j(t)=e^{-t}t^j/j!$ and $\tau_J(t)=\sum_{j>J}\pi_j(t)$. The finite positive measure of part 2 obeys
+\[
+\begin{split}
+  u^2 e^{-(1-u)S}(1-\tau_J(uS))\,
+                  \nu_{b,N}([u,\infty))
+  \ \le\ &2\sqrt{V(0)}\,e^{-S\bar d(S)}\\
+       &+2\varepsilon_*(S+1)+4\tau_J(S).
+\end{split}\tag{J8}
+\]
+Here $\varepsilon_*$ denotes the error in (J2). When $a=0$, replace the first term by zero.
+
+\sub{Proof}
+Multiply the moment identity with error (J3) by $\pi_j(S)$ and sum through $J$. On the spectral side, for $x\ge u$,
+\[
+ \sum_{j=0}^J \pi_j(S)x^{j+2}
+      \ge u^2 e^{-(1-u)S}(1-\tau_J(uS)).
+\]
+The integrand elsewhere is nonnegative. The errors sum to at most $2\varepsilon_*(S+1)$. On the wall side restore the missing tail at cost at most $4\tau_J(S)$, since $\|a\|,\|b_-\|\le2$. Apply Cauchy--Schwarz and (J5) to the resulting $\ip{b_-}{f_S}$.
+
+This inequality includes ratios above one on the periodic transfer. Taking a fixed $S$, then the ordered limits, then $J\to\infty$ removes both errors. In a simultaneous limit an extra price must be paid. The error after division includes $\varepsilon_*(S+1)e^{(1-u)S}$. Thus an apparently small one-step error can still dominate an attempted very-long-time exclusion.
+
+\pagehead{CDLXXXI \quad / \quad 10}{A false shortcut and its failure}
+A compression to arbitrary records need not preserve a physical rate. Take a stationary reversible sign chain $X$ with nonconstant eigenvalue $0<\lambda<1$. Given $X$, draw conditionally independent observed signs $O$ with $\E[O_t\mid X]=\rho X_t$ for $0<\rho\le1$. The joint chain $(X,O)$ has a positive semidefinite transfer. Indeed its quadratic form is the form of the original chain on functions averaged over the observation at fixed hidden state.
+
+For $F=X_0$ use $G=F-TF$. The reflected moments and the initial predictions from the record $O_0$ are
+\[
+ \E[\overline Z Y_j]=\lambda^{j+2}(1-\lambda)^2,\qquad
+                 b_-=a=\rho\lambda(1-\lambda)O_0 .
+\]
+The observed pair transition satisfies $C O_0=\rho^2\lambda O_0$. Its iterated pairing therefore gives
+\[
+       \ip{b_-}{C^j a}
+           =\rho^{2j+2}\lambda^{j+2}(1-\lambda)^2 .
+\]
+At fixed $\rho<1$ the loss estimates $1-\rho^2\lambda$, whereas the physical value is $1-\lambda$. For instance the covariance of $X_{-1},X_1$ conditional on $O_0$ is $\lambda^2(1-\rho^2)$, so this record leaves an unscreened path between the two sides.
+
+Even if $\rho\uparrow1$, the relative error need not vanish for $j$ of order $(1-\rho)^{-1}$. The Wilson argument used vanishing errors at every fixed horizon followed by the long-time limit. This example shows the danger of skipping that order.
+
+\status{The remaining estimate is a uniform positive lower bound for the source-weighted relative loss on physical families, or a positive fraction of the changing levels in (J7). Short memory of a wall law alone gives neither. A Markov chain can have memory one and eigenvalue arbitrarily close to one.}
+

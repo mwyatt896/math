@@ -1,0 +1,39 @@
+\pagehead{DLXXX \quad / \quad 3}{The constant-field coefficient}
+Put $B=\sqrt\beta$ and $J=(4\pi^2/d_\rho)\beta q(c)$. In a coordinate tree write $X$ for the scaled oriented face logs in that frame. Near the flat field,
+\[
+ J=\sum_{k\ge2}B^{2-k}J_k(X),\qquad
+ \boxed{J_2(X_{ij}(x)\equiv F_{ij})=
+    \sum_{(i,j,k)\ {\rm cyclic}}\langle F_{i4},F_{jk}\rangle .} \tag{T3}
+\]
+Here $F$ is an alternating Lie-algebra-valued form, and the inner product is the normalized trace metric. The $J_k$ are homogeneous invariant polynomials. Indeed transformed links are fixed products of signed face words by XIX, DXXIV.3. The contour formula is analytic in the link increments, uniformly with the required cell derivatives, and the cutoff is constant near identity. The curvature vanishes at the flat field, so its square starts at degree two. For unit fine cells truncation after degree $m$ costs $O_p(B^{1-m})$ in each fixed moment norm by Taylor's bound and the face moments, using higher moments on chart complements.
+
+To compute the quadratic, use $U_{vw}=\exp(\varepsilon F(v,w)/2)$ on edges. The square variation is $F_{ij}$ up to the common sign from using transport opposite to edge traversal. This sign drops out of the quadratic form. For any two vertices the path average has first variation $F(v,w)/2$ as well. The extra signed terms from pairs of steps cancel by averaging their two orders. Tree gauge leaves the linear face data unchanged up to common conjugation.
+
+Let $\bar v=\sum_v l_v^2v$. The orthonormal frame $P l(l^*Pl)^{-1/2}$ has blocks $l_v(I+\varepsilon F(v,\bar v)/2)$ to first order. Indeed $l^*M'l=0$ and $P'l=M'l$ at zero. Its connection form starts with $\varepsilon F(\bar v,d\bar v)/2$, hence its curvature with $\varepsilon\sum_{i<j}F_{ij}\,d\bar v_i\wedge d\bar v_j$. Each $\bar v_i=\sin^2\theta(z_i)$ runs from zero to one. The trace of the squared curvature pairs each complementary pair twice, giving (T3).
+
+\pagehead{DLXXX \quad / \quad 4}{A face formula for exact doubling}
+Write the parent as $C=[0,2]^4$ with sixteen unit children. Parent links are products of the two successive child links. Choose $\delta_0>0$ small enough that child plaquette distances at most $2\delta_0$ put both levels strictly below $\delta$. Each parent plaquette is a product of four conjugated child plaquettes. Commuting steps puts all links of this fixed grid within $O(\delta_0)$ of identity in one tree gauge.
+
+Use the ambient direct sum over $\{0,1,2\}^4$. Let $l^0$ be the child vector of page 1 on each child, extended by zeros to that grid, and $l^1$ the parent vector at $z/2$ on the sixteen corners, also extended by zeros. The child vectors glue smoothly by flatness. For $0\le u\le1$ normalize $(1-u)l^0+u l^1$ to unit length. Its initial length is at least $1/\sqrt2$ by nonnegativity.
+
+For all pairs use shortest-path averages on the full child grid. For pairs of parent corners mix these averages linearly, with parameter $u$, into the parent shortest-path averages along doubled edges. Form $M$ with the normalized vector as on page 1. In the common gauge it stays $O(\delta_0)$ from the corresponding flat projection, so the contour defines a smooth projection throughout. At $u=0$ active pairs in each child have all their shortest paths there. At $u=1$ one recovers the parent. On a boundary face all active vertices and all their paths stay in that face. Thus the entire side projection is constructed from shared data.
+
+For a face $F$ use increasing tangential coordinate order and put $b(F)=\int_{F\times[0,1]}\omega(P)$, with differential in all parameters. Stokes on $C\times[0,1]$ gives
+\[
+ \boxed{q(C)-\sum_{c\subset C}q(c)
+          =\sum_{i=1}^4(-1)^i\big[b(F_i^+)-b(F_i^-)\big].}       \tag{T4}
+\]
+The sum on the left runs over children. In particular the upper time face has positive sign.
+
+\pagehead{DLXXX \quad / \quad 5}{Localize the failure of the face formula}
+Extend $b(F)$ by a smooth product cutoff on the child plaquettes of $F$, one through $\delta_0$ and zero by $2\delta_0$, as on page 2. The face construction on page 4 works independently in the three-dimensional face with the same contour margin. Use zero off its chart. This gives a bounded smooth gauge-invariant reading. In fact $|b(F)|\lesssim\max_{p\subset F}\operatorname{dist}(U_p,I)^2$ over child plaquettes, since the curvature vanishes at flat links even along the interpolation.
+
+Write $e(C)$ for the left side of (T4) minus the right side with these extended readings. It is bounded and vanishes unless at least one child plaquette has distance at least $\delta_0$. Under a tangential reflection $b(F)$ changes sign by pullback. Under reflection in a normal axis the two parallel terms exchange places. Thus $e(C)$ is odd under every axis reflection through the center. On either time boundary $b(F)$ is odd under all three spatial reflections.
+
+\sub{Sum on the original Wilson torus}
+Let $Z$ be $e(C)$ or the spatial face flux $b(F_4^\pm)$ on a grid of parent spacing $h$ in fine units dividing each spatial period. Put $v_h=\prod_i(L_i/h)$. At every grid frequency,
+\[
+       \left\|v_h^{-1/2}\sum_y e^{iq\cdot y} Z(hy)\right\|_2^2
+                            \le 6^3\|Z(0)\|_2^2 .                 \tag{T5}
+\]
+Here $y$ runs over the spatial grid indices. Indeed at each axis a transverse Fourier sum has width $h$. On a long even time ring its insertion is antisymmetric under transpose. Beyond adjacent grid translates on both sides the correlations are nonpositive by XXII, DLVIII.4, with transfer powers $(m-1)h$ and $L_i-(m+1)h$. This uses the fine transfer. Pass to infinite time. The zero-frequency variance bounds the absolute remote sum by the three near terms, each bounded by the second moment. Thus every frequency costs at most six times that moment. Iterate over the three axes. With all fine translates instead, the identical argument absorbs $2h+1$ near terms per axis.

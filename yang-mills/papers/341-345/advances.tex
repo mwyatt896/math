@@ -1,0 +1,364 @@
+\input{style}
+\def\numtag{CCCXLI--CCCXLV}
+\hypersetup{pdftitle={Wilson windows and the spectrum seen by local observables}}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\Var}{\operatorname{Var}}
+\begintext
+\pagehead{OVERVIEW \quad / \quad FIVE TRANSFORMATIONS}{Wilson windows and the spectrum seen by local observables}
+A single link had ruled out small windows for the comparison used in CCCXL. The obstacle can be bypassed even before imposing gauge invariance. The crucial change is to retain correlations between the local defects when estimating a square. A second change is to test only those modes that can arise from local observations.
+
+\sub{What changed}
+{\small\sffamily\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}Xp{.21\linewidth}@{}}
+\toprule
+Step & Result & Scope\\
+\midrule
+CCCXLI & With up to three updates removed, only constants remain in the invariant kernel. This yields an explicit strong-coupling transfer estimate. & Finite spatial lattice, pp. 2--4\\
+CCCXLII & A positive semidefinite correction lowers the sufficient 64-center threshold from about $0.454013$ to $0.018646$. & Exact geometry, pp. 5--6\\
+CCCXLIII & Four rectangular correlation tests suffice. A separate repair test targets only the deficient modes. & Conditional, pp. 7--9\\
+CCCXLIV & Typical windows exclude an interval of auxiliary energies as seen by bounded local functions. A zero mode can still survive. & Conditional limit, pp. 10--11\\
+CCCXLV & A surviving time-dependent zero mode produces exponentially slow local differences. Ruling these out gives a continuum spectral test. & Conditional limit, pp. 12--13\\
+\bottomrule
+\end{tabularx}}
+\sub{The practical decision}
+For a global lattice estimate, test a 16-center window at $g=1/4$, or a 64-center window at $g=1/50$. For the local continuum route, test typical windows and ask whether time differences can be nearly unchanged by every local update. These inputs have distinct quantifiers.
+
+\status{Working proofs for review. The geometric thresholds are sufficient conditions. No interacting weak-coupling window bound or nontrivial four-dimensional continuum construction is claimed.}
+
+\pagehead{CCCXLI \quad / \quad 1}{Fix the physical and auxiliary operators}
+Take a periodic four-dimensional lattice with each period at least four. Let $G$ be a compact connected simple Lie group, with faithful unitary representation $\rho$ of dimension $d$. Relative to independent Haar links the isotropic Wilson law has density proportional to
+\[
+ \exp[-\beta\textstyle\sum_p v(U_p)],\qquad
+ v(g)=1-d^{-1}\op{Re}\tr\rho(g),\qquad \beta\ge0.
+\]
+Sum over one orientation of each plaquette. All link-conditionals have strictly positive densities at finite $\beta$. For any link set $A$, let $P_A$ be expectation given its exterior and $Q_A=I-P_A$. The squared norm of $Q_A f$ measures information lost on erasing $A$. These projections commute with site gauge transformations since each exterior algebra and the measure are preserved. We use rate one per set in auxiliary time. In block arguments the spacing divides the periods, and the grid is taken modulo those periods.
+
+\sub{Two distinct spectra}
+A sum $H=\sum_iQ_i$ is a positive auxiliary operator. Here $i$ can index individual links or overlapping blocks. Its energy is $\En(u)=\sum_i\|Q_i u\|^2$. The physical one-step transfer $S$ is the positive Wilson transfer on the gauge-invariant slice space divided by its leading eigenvalue. We use its stationary probability representation, so correlations of slice functions $h$ at separation $j$ are $\langle h,S^j h\rangle$. This follows by conjugating with the positive leading eigenfunction and taking time extent to infinity at fixed spatial torus. See CCCXXXIX, p. 2. Write $\Delta$ for the bottom excitation energy in lattice time steps, with eigenvalues $e^{-E}$ and physical spacing $a$.
+
+\sub{The single-link ceiling revisited}
+For block spacing $b\ge2$, a block $B_k$ consists of positive links starting within coordinate radius $b-1$ of $bk$. Write $Q_k=Q_{B_k}$. Each $m^4$ window of centers has union $W_i$, defect $R_i=Q_{W_i}$ and $M=m^4$. The averaged condition in CCCXL was
+\[
+ \tag{1} g\sum_i\|R_i u\|^2\le M\En(u).
+\]
+A nonconstant function of one link starting at $bk$ activates just $Q_k$. The $M$ windows containing $k$ each have $R_i\ge Q_k$, so $g\le1$ on the unrestricted space. In a \emph{conditional} window even an invariant test has this ceiling. Choose a plaquette at $bk$ extending along two positive axes at their terminal corner. Of its three active centers $k,k+e_i,k+e_j$, only $k$ lies in the window. Its trace has nonzero variance by full support. This last argument does not impose $g\le1$ on the averaged invariant test.
+
+\pagehead{CCCXLI \quad / \quad 2}{A four-stage gauge estimate}
+In this section update individual links. Put $r=\tanh\beta$ and assume $18r<1$. Each link has six incident plaquettes and eighteen distinct neighboring links. Nonneighbor updates commute by conditional independence. Each adjacent pair shares a single plaquette.
+
+\sub{A conditional angle}
+Freeze all links except a neighboring pair. Changing one link tilts the conditional law of the other by a log weight with oscillation at most $4\beta$, since $0\le v\le2$. For a likelihood ratio in $[l,h]$ with mean one, total variation is at most $(h-1)(1-l)/(h-l)$ by convexity, with the constant case trivial. Maximizing for $h/l\le e^{4\beta}$ gives $\tanh\beta$. Both conditional directions therefore contract oscillation by $r$. On each fiber the composition on one link is a positive self-adjoint Markov operator. For centered bounded $f$ the $n$th power has sup norm at most $r^{2n}\op{osc}(f)$. Spectral moments and density bound its centered norm by $r^2$. Thus maximal correlation is at most $r$.
+
+For two defects $A,B$ write $C=A+B$. On the centered fiber, the two complementary projection ranges have angle cosine at most $r$. The addition map from their direct sum has squared norm at most $1+r$ by Cauchy--Schwarz. Hence the spectrum of $C$ is contained in $\{0\}\cup[1-r,2]$. The identities
+\[
+ \{A,B\}=C(C-I),\qquad ABA+BAB=C(C-I)^2
+\]
+give $\{A,B\}\ge-rC$ and $\{A,B\}\ge ABA+BAB-r(1+r)C$ by the scalar inequality $x-x^2\ge-r(1+r)$ for $-r\le x\le1$. Use $r=0$ for commuting pairs.
+
+\sub{Delete up to three links}
+Let $H_F=\sum_{i\notin F}Q_i$. Its kernel consists of functions of the deleted links by equivalence to product Haar. For $|F|\le3$ their graph is a forest. Site gauges act transitively there by successively removing leaves. Thus only constants survive on invariant functions. With three deletions the first pair bound gives $H_F^2\ge(1-18r)H_F$. With fewer deletions the second gives
+\[
+ H_F^2\ge [1-18r(1+r)]H_F+
+ \sum_{i\notin F}Q_i H_{F\cup\{i\}}Q_i .
+\]
+Every $Q_i u$ stays invariant and centered for invariant $u$. Three substitutions give the centered invariant gap bound
+$\gamma=\max\{1-18r,\,4-72r-54r^2\}$, retaining the first pair bound throughout.
+
+\pagehead{CCCXLI \quad / \quad 3}{Convert a local gap to transfer energy}
+Suppose $H\ge\gamma I$ on the centered invariant space and $J$ is a signed sum of the same updates with $J^2\le H^2+\sigma H$. For a centered physical slice observation $f$, take
+\[
+ h=\sum_{j=0}^{n-1}f(X_{jb}),\qquad
+ z=\sum_{j=0}^{n-1}(-1)^j f(X_{jb}).
+\]
+Use $b=1$ for individual links. Center under each torus law, with even time lengths greater than $2nb$ and bounds independent of the time length. If $Jz=Hh$, testing against $y=(H+\sigma I)^{-1}h$ gives
+\[
+ |\langle h,Hy\rangle|^2\le \|z\|^2\langle y,H(H+\sigma I)y\rangle,
+ \quad
+ \|z\|^2\ge\frac{\gamma}{\gamma+\sigma}\|h\|^2 .
+\]
+For a nonvacuum eigenmode take time extent to infinity at fixed $n$, then $n\to\infty$. Its sampled covariance is proportional to $x^{|i-j|}$ with $x=e^{-bE}$. Summing the two geometric series gives the limiting ratio $((1-x)/(1+x))^2$. Hence
+\[
+ \tag{2}\Delta\ge(2/b)\arsinh\sqrt{\gamma/\sigma}.
+\]
+\sub{Actual Wilson application}
+For individual links let $J$ use weights $w_e=(-1)^t$ for spatial links starting at time $t$ and zero on temporal links. Temporal updates annihilate every slice observation, giving $Jz=Hh$. In $J^2-H^2$ the diagonal weights are $w_e^2-1$ and the pair coefficients are $-(1-w_e w_j)$. Use the first pair inequality on page 3. The temporal row costs at most $-1+18r\le0$. Each spatial row sees two opposite spatial neighbors at cost $2r$ each and four temporal neighbors at $r$ each. Thus for $0<r<1/18$
+\[
+ \boxed{\Delta\ge 2\arsinh\sqrt{\frac{\max\{1-18r,4-72r-54r^2\}}{8r}}.}
+\]
+At $\beta=0$ the normalized transfer has rank one. This explicit strong-coupling calculation is uniform in spatial size within its stated range.
+
+\sub{Block application}
+For blocks take $w_k=(-1)^{k_0}$. Only time layer $j$ acts on $f(X_{jb})$. Each center has 54 opposite-sign potential neighbors, with two units per pair by $\{A,B\}\ge-(A+B)$. Hence $\sigma=108$ in (2). The block gap is the missing dynamical input in this use of the comparison.
+\pagehead{CCCXLII \quad / \quad 1}{Retain correlations between block defects}
+Assume $m\ge16$ and center periods divisible by 12 and at least $m+4$ in every direction. Use a unit vector $u$ on the $m$-point interval proportional to $j(N-j)$, $1\le j\le m$, $N=m+1$. Take the product weight $v=u^{\otimes4}$ on the window, zero elsewhere. Let
+\[
+ A_i=\sum_k v(k-i)Q_k,\qquad s=\sum_k v(k),\quad
+ c=\frac{s^2}{M}=\left(\frac{5N(N^2-1)}{6m(N^2+1)}\right)^4 .
+\]
+The one-axis open autocorrelation at displacement $j$ is
+\[
+ c_j=\frac{(N-j-1)(N-j)(N-j+1)(N^2+3jN+j^2+1)}{N(N^4-1)}
+ \quad(0\le j\le m).
+\]
+Both formulas follow by summing powers. Define
+\[
+ t=c_1,\quad A=\frac{t(1+t)^3}{8},\quad
+ B_0=(1-t)(1+t)^3,\quad \epsilon=c_2-t^4,\quad B=B_0+\epsilon .
+\]
+\sub{Main comparison}
+With $H=\sum_k Q_k$, the correction on page 6 proves
+\[
+ \tag{3}\sum_i A_i^2\le A H^2+B H.
+\]
+Since $R_i A_i=A_i$ and $\sum_i A_i=sH$, Cauchy--Schwarz gives
+\[
+ s^2\En(f)^2\le\Big(\sum_i\|R_i f\|^2\Big)
+ \Big(A\|Hf\|^2+B\En(f)\Big).
+\]
+Combining with (1), with the zero-energy case automatic, gives
+\[
+ \boxed{\quad H^2\ge\Gamma H,\qquad
+ \Gamma=(cg-B)/A,\qquad g_{\rm req}=B/c .\quad}
+\]
+The argument also works restricted to invariant functions since all projections preserve that space. Coverage and full support make the kernel constant. Strictly exceeding the displayed threshold gives a positive gap. Equation (2) then applies with $\gamma=\Gamma$, $\sigma=108$ when the assumption is uniform in time extent.
+
+\status{The previous 43-center cutoff concerned the bound from a different square estimate. Even the unrestricted version of (1) can pass the present test below that size.}
+
+\pagehead{CCCXLII \quad / \quad 2}{A positive semidefinite correction}
+Let $C(d)$ be the periodic product autocorrelation of $v$. For $z=0,1/2,1$ define $F_z(d)$ by choosing uniformly two of the four coordinates. Multiply $(-1)^{d_i}$ on those two and $\cos(d_i\arccos z)$ on the rest, then average over the six choices. Put
+\[
+\begin{split}
+ q_0&=t(1-t)(3t^2-4t+5)/4,\quad q_{1/2}=t(1-t)(1+4t-t^2),\\
+ q_1&=t(1-t)(9t^2-4t-1)/8,\qquad w=\sum_z q_z=A+B_0-1,\\
+ K(d)&=\sum_z q_z F_z(d)+\epsilon\prod_i\cos(\pi d_i/2).
+\end{split}
+\]
+All coefficients are nonnegative. Every factor is an average of torus characters, by divisibility by 12. Thus $K$ is positive semidefinite. In the quadratic form of $\sum_i A_i^2$ on the vector array $(Q_k f)_k$, adding $K$ to $C$ can only increase the value.
+
+\sub{Finite algebraic certificate}
+At displacement zero, $C+K=A+B$. On the other offsets with digits in $\{0,1\}$ after taking absolute periodic distances, $C+K=A$ by expansion. On all other offsets $C+K\le A$. These last pairs commute, so $\op{Re}\langle Q_i f,Q_j f\rangle=\|Q_i Q_j f\|^2\ge0$. Replacing their coefficients by $A$ proves (3).
+
+Here are details of the inequality check. One-axis periodic autocorrelation is nonincreasing to half the period. Decompose the weights into indicators of nested centered intervals of equal parity of lengths. The overlap of two such intervals decreases with circular distance by ordinary interval intersection when their lengths sum to at most the period. Otherwise pass to both complements, changing overlap by a constant. Distances up to four have no wrap contribution. With $|K|\le w+\epsilon$, use
+\[
+ c_2\le t^2,\qquad \max(c_4,c_3 t,c_2^2 t^2)\le A-w-\epsilon .
+\]
+Only sorted patterns $0002,0003,0012,0112,1112,0022,0122$ remain. Substitute each in $A-C-K$. For these seven differences, the preceding scalar bounds and the nonnegative coefficients, substitute $m=16+X$. After cancellation each numerator and denominator has nonnegative coefficients, with positive denominator constant. The supplied \texttt{check.py} performs these exact polynomial operations. Pattern $0002$ gives equality.
+
+\pagehead{CCCXLIII \quad / \quad 1}{Reduce a window to four plane tests}
+{\sffamily\small
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Centers per axis & Earlier threshold & New $B/c$ & Example sufficient $g$\\
+\midrule
+16 & 5.599673 & 0.2320382 & $1/4$\\
+32 & 1.660765 & 0.0686213 & $1/10$\\
+64 & 0.454013 & 0.0186459 & $1/50$\\
+128 & 0.118817 & 0.0048584 & $1/200$\\
+\bottomrule
+\end{tabular}
+\end{center}}
+Thresholds are rounded. The exact comparisons give $\Gamma>1/100$ for the 16-center example and $\Gamma>1/1500$ for the 64-center example. In the latter case (2) gives $\Delta/a>1/(202ab)$ by $\arsinh x\ge x/\sqrt{1+x^2}$. Each fixed window contains a growing number of fine links when $b$ grows.
+
+\sub{Four rectangular families}
+In the following shapes all dimensions count centers. For each of
+\[
+ (2,m,m,m),\quad(1,2,m,m),\quad(1,1,2,m),\quad(1,1,1,2)
+\]
+split the indicated pair of layers. Take their unions of link blocks, called $U,V$. Given the exterior of $U\cup V$, let $\eta$ bound the maximal correlation of functions of $U\setminus V$ and $V\setminus U$. Require the bound for every placement and almost every exterior. The overlap is integrated out. The nearest-layer Markov property reduces this to the facing planes of starts separated by $b$ fine steps. Indeed the wings end at $ib$ and begin at $(i+1)b$, and no plaquette spans more than one start step. Conditioning on their facing planes screens the remaining wings, so conditional expectation onto these planes contracts the correlation.
+
+In a rectangle, take $D_i$ the defect for resampling the entire $i$th layer of centers jointly. The pair argument of page 3 gives $\{D_i,D_{i+1}\}\ge-\eta(D_i+D_{i+1})$. More distant layers commute. Thus $(\sum D_i)^2\ge(1-2\eta)\sum D_i$. Its kernel consists of exterior functions by full support. For $\eta<1/2$ one obtains a gap $1-2\eta$ relative to the union. Apply this along successive axes inside each remaining layer and sum. It gives (1) with
+\[
+ g=(1-2\eta)^4.
+\]
+For example $m=64$ and $\eta\le5/16$ give $g=81/4096>B/c$. This is a sufficient conditional estimate. The Markov property alone does not bound $\eta$.
+
+\pagehead{CCCXLIII \quad / \quad 2}{Charge only a window's deficient modes}
+For one window write $R=R_i$ and $H_W=\sum_{k\text{ in window}}Q_k$. For a trial $g>0$ set
+\[
+ D=(R-H_W/g)_+ .
+\]
+Here $RH_W=H_W R=H_W$, so $0\le D\le R$ and $R\le H_W/g+D$. The positive part keeps just the shortfall below the proposed gap. Choose $n$ positive pieces $D_j\le R$ with $\sum_jD_j\ge D$ and one repair block per piece with defect $Q^{(j)}$. Translate all choices with the window. Set
+\[
+ c_j^2=\sup_{\substack{v\in\ker Q^{(j)}\\Rv\ne0}}
+ \frac{\langle v,D_jv\rangle}{\|Rv\|^2},\qquad p=\sum_j c_j^2 .
+\]
+Use zero for empty suprema. This tests only functions unaffected by the repair update. The choice $D_1=D$ is allowed. If $D$ vanishes on good exteriors, a disjoint partition of the others gives pieces $\ind_{E_j}D$. Multiplication by an exterior indicator commutes with the window operators.
+
+\sub{The estimate}
+Let $J_j$ project onto the closure of $R\ker Q^{(j)}$. Then
+$\|D_j^{1/2}J_j\|\le c_j$ and
+$\|(I-J_j)Ru\|\le\|Q^{(j)}u\|$ by comparison with $R(I-Q^{(j)})u$. Write $Z^2=\sum_i\|R_i u\|^2$ and sum over all translates. Each repair type counts every update once. The triangle inequality for the stacked vectors $D_j^{1/2}Ru$ gives
+\[
+ Z^2\le M\En(u)/g+\left(\sqrt p\,Z+\sqrt{n\En(u)}\right)^2 .
+\]
+Solving this quadratic gives (1) for $p<1$ with
+\[
+ \boxed{g_{\rm eff}=
+ \left(\frac{1-p}{\sqrt{pn/M}+\sqrt{(1-p)/g+n/M}}\right)^2 .}
+\]
+The test can be restricted to invariant functions when the pieces respect the symmetry. Uniform control of the overlaps at weak coupling is open.
+
+\status{An exterior that is rare in equilibrium may carry nearly all the variance of an unrestricted test function. Its probability alone is insufficient for the global argument. Page 10 changes the class of functions being tested.}
+
+\pagehead{CCCXLIII \quad / \quad 3}{An obstruction at a repair corner}
+One tempting substitute for the restricted overlaps is to bound maximal correlation between all exclusive variables on either side of a repair. A Wilson plaquette obstructs that replacement for a particular geometry. This example also explains the use of separated planes on page 7.
+
+Use a window with starts $[1-b,mb-1]^4$, and a repair block $B'$ centered at $(-b,b,0,0)$. Take a torus large enough that the following coordinates do not wrap across this neighborhood. Divide the link starts into $U=W\setminus B'$, $V=B'\setminus W$ and $Z=(W\cup B')^c$, leaving the overlap unobserved. Put
+\[
+ x=(1-b,1,0,0),\qquad y=x-e_1-e_2.
+\]
+Both links from $y$ in the first two directions are in $Z$. The incoming links to $x$ from $x-e_2$ and $x-e_1$ belong to $U$ and $V$ respectively. All links incident to $x$ belong to the union.
+
+\sub{Two open transports}
+Given $Z$, gauge rotation at $x$ makes the two path transports from $y$ to $x$ individually Haar. They can be formed from $(U,Z)$ and $(V,Z)$. Remove trivial summands from $\rho$, leaving dimension $d'>0$. The path matrices have zero mean and squared Hilbert--Schmidt norm $d'$. The real trace of their relative product has conditional mean $d'-d\,\E[v(U_p)\mid Z]$. Entrywise Cauchy--Schwarz thus gives the conditional maximal correlation bound
+\[
+ \eta_Z\ge 1-\frac{d}{d'}\E[v(U_p)\mid Z].
+\]
+This tends to one in probability, uniformly in volume. Indeed for the probability-Haar partition function $\mathcal Z$, concavity of $-\log\mathcal Z$ gives $\beta\E\sum_p v_p\le-\log\mathcal Z$. Restrict all links to radius $\beta^{-1/2}$ about identity. The loss of log Haar mass is $O(\log\beta)$ per link and each plaquette has cost $O(1/\beta)$. Translation invariance, nonnegativity and Markov's inequality finish the claim.
+
+\sub{Scope}
+This rules out a uniform angle strictly below one for these unrestricted corner variables. The test uses open transports. It does not establish that the same obstruction persists for invariant tests. Nor does it apply to consecutive whole layers with separated exclusive faces. No step on pages 5--8 uses this corner angle as a required hypothesis.
+\pagehead{CCCXLIV \quad / \quad 1}{Which auxiliary energies can local probes see?}
+Take a sequence of compatible tori with $a\to0$, $ab\to\ell>0$ and all physical periods tending to infinity. A bounded local family has a uniform sup norm and depends only on links in a cube of fixed side in center units. The cube may be translated. All limits below keep radii, polynomial degrees and separations fixed first.
+
+\sub{A typical-window hypothesis}
+Fix $m\ge16$ and $g>B/c$. Suppose the conditional gap of $H_W$ relative to $R$ is at least $g$ except on a set of exteriors of probability $o(1)$ for a given window. Translation invariance gives the same probability for each translate. For a bounded local family $f$ only boundedly many windows can have $R_i f\ne0$. On good boundaries use the conditional inequality. On the others use $|R_i f|\le2\|f\|_\infty$. Consequently
+\[
+ g\sum_i\|R_i f\|^2\le M\En(f)+o(1).
+\]
+No union bound over the whole torus is needed. This local estimate itself suffices in place of the typical-window hypothesis.
+
+\sub{A spectral exclusion}
+For any such $f$, all subsequential limits of its auxiliary spectral measure are supported on
+\[
+ \boxed{\{0\}\ \cup\ [\Gamma,\infty),\qquad \Gamma=(cg-B)/A.}
+\]
+To prove it, each fixed $p(H)f$ is still bounded and local. An update of one block can introduce dependence only on that block and its plaquette neighborhood. In an ordered product of $j$ defects, the first nonzero step has at most $s_0$ choices, and each further step adds at most 81 candidate centers. Indeed a block whose starts have center distance at least two in any axis has a full intervening start plane. Each defect has sup norm at most two. Hence
+\[
+ \|H^j f\|_\infty\le\|f\|_\infty\, 2^j\prod_{i=0}^{j-1}(s_0+81i)\le C L^j j!
+\]
+for fixed $C,L$. The measures have a uniform exponential moment. All polynomial moments therefore pass to weak limits. Apply page 5 to $p(H)f$ with the local $o(1)$ error. After taking limits, cancel its energy if positive, with the zero case automatic. This yields $\int x(x-\Gamma)|p(x)|^2d\nu(x)\ge0$. Polynomials are dense in $L^2((1+x^2)d\nu)$ since an orthogonal vector would define a measure with exponential moment and all moments zero, hence zero by Laplace uniqueness. Approximating interval indicators proves the exclusion.
+
+\pagehead{CCCXLIV \quad / \quad 2}{From local updates to finite propagation}
+Order the 16 parity classes lexicographically, time parity first, even before odd. Apply every $P_k=I-Q_k$ once in this order, obtaining $R_{\rm sw}$, abbreviated here as $S_0$. Members of a class commute. Put $D=S_0^*S_0$. Both sweeps and their reverses contract the sup norm. The following bound is a version of the detectability lemma:
+\[
+ \En(S_0 z)\le 59^2(\|z\|^2-\|S_0z\|^2).
+\]
+After its update a defect is zero. Each later commuting update contracts its norm. A later noncommuting update adds at most the norm of the discarded component by the triangle inequality. Between colors $i<j$ the incidence matrix has row and column sums at most $U_{ij}=2^{\op{popcount}(i\ {\rm xor}\ j)}$. Thus the vector of output defect norms grouped in $\ell^2$ by color is bounded componentwise by $U$ times the vector of grouped loss norms, taking $U_{ij}=0$ otherwise. Squared losses telescope. For $V=U^\mathsf TU$, $v=V^2\ind$ is positive except at its first coordinate, whose row vanishes. The integer check $Vv\le59^2v$ gives the norm bound by weighted row sums.
+
+\sub{The possible atom}
+Let $F=\ind_{[0,\Gamma/2]}(H)$ and $w_f=Ff$. Page 10 gives $\En(w_f)\to0$. For $z=p(D)f$, both $z$ and $S_0z$ are bounded local families at fixed degree. Each differs from $p(1)f$ by a bounded finite sum of terms $Q_k y_k$ by telescoping. This uses the finite support growth of one color. Each such term has vanishing $F$ component. In fact $\|\ind_{[0,\delta]}(H)Q_k\|\le\sqrt\delta$ by $Q_k\le H$, and the remaining band up to $\Gamma/2$ has vanishing mass for the local term by page 10.
+
+Pass to a subsequence with $\|w_f\|^2\to h$ and $D$-spectral measure of $f$ converging to $\mu$. For $S_0 z$, page 10 bounds the limiting energy below by $\Gamma$ times the limiting squared norm outside $F$, passing to a further subsequence if necessary. Thus with $q=59^2/(59^2+\Gamma)$,
+\[
+ \int(x-q)|p(x)|^2\,d\mu\le(1-q)|p(1)|^2 h .
+\]
+Testing $p(1)=0$ excludes $(q,1)$ by polynomial approximation. Testing $p=x^n$, then $n\to\infty$, bounds $\mu\{1\}$ by $h$. Conversely $\|F D^n f\|^2\to h$ for each fixed $n$, so $\mu\{1\}\ge h$. The unit atom is exactly the surviving auxiliary zero mass.
+
+\pagehead{CCCXLV \quad / \quad 1}{A test for information frozen by the updates}
+Let $T$ shift the configuration by one coarse time step. It commutes with $H$ and $F$, but need not commute with $D$. For any bounded local $f$ let $d_f=(I-T)f$. A time-independent component cancels here. The obstruction relevant to page 13 is
+\[
+ \limsup_{a\to0}\|F d_f\|>0 .
+\]
+This condition would produce a sequence of unusually stable local observations.
+
+\sub{Dichotomy}
+On any subsequence where the displayed norm tends to $h_0>0$, define $u_n=(I-T)D^n f$. These are time differences, uniformly bounded by $2\sup_a\|f\|_\infty$. They have support of radius at most $R_0+32n+2$ in center units, since one color can enlarge the set of touching centers by at most one step. Page 11 gives
+\[
+ \limsup_{a\to0}\|D^n f-F f\|\le q^n\sup_a\|f\|_2 .
+\]
+Indeed the cross term with $Ff$ tends to its squared norm and all other limiting spectral mass lies in $[0,q]$. The bound follows along any subsequence by further extraction. Therefore $u_n$ approximates $F d_f$ with twice that error. For all sufficiently large fixed $n$ along the chosen subsequence,
+\[
+ \liminf_{a\to0}\|u_n\|\ge h_0/2,\qquad
+ \limsup_{a\to0}\En(u_n)\le C_f(1+n)^4 q^{2n}.
+\]
+Only $O_f((1+n)^4)$ defects can act on $u_n$. For each, bound the norm by the approximation error plus $\|Q_k Fd_f\|\le\sqrt{\En(Fd_f)}\to0$. This proves the second inequality. All constants are independent of $n$ apart from the factors displayed.
+
+\sub{A sufficient local hypothesis}
+For time differences $u=(I-T)y$ of bounded local families within radius $R$, it suffices that $\liminf_{a\to0}[\En(u)-c_R\|u\|^2]\ge0$, with $0<c_R\le1$ and $-\log c_R=o(R)$. This contradicts the two bounds above. Even just excluding such slowly changing sequences of time differences with nonvanishing norms is enough. This test allows polynomial deterioration with radius. It remains an additional physical hypothesis.
+
+\status{An exclusion of the open interval $(0,\Gamma)$ alone permits a zero atom. Dropping this qualification would leave a gap in the proof.}
+
+\pagehead{CCCXLV \quad / \quad 2}{What reaches the continuum spectrum}
+Assume the local estimate on page 10. Assume convergence of reflection correlations to a reconstructed vacuum theory with Hamiltonian $H_{\rm phys}\ge0$. Use bounded positive-time local lattice families $f$ whose limiting vectors $v_f$ and their time translates have dense span in the centered physical space. Subtract means if necessary. Require $\|F d_f\|\to0$ for these probes, for example by page 12. Use the reflected probe $\theta f$ with complex conjugation supplied by the Euclidean inner product.
+
+\sub{Finite propagation and filtering}
+For translated $d_f$, all limiting $D$ measures are supported in $[0,q]$ by page 11, since $F$ commutes with translations. Let $r_0$ be the temporal separation of the sets of centers touching the two probes, in coarse steps. If $r_0>2n+1$ then
+\[
+ \langle\theta f,D^j T^k d_f\rangle=\langle\theta f,T^k d_f\rangle,\qquad 0\le j\le n ,
+\]
+where $r_0$ is measured after translation by $k$. Indeed $D^n$ has at most $2n+1$ consecutive runs of time parity after adjacent matching runs are merged. In a run, active layers can add only opposite-parity temporal neighbors. No second temporal step is possible within that run. Every discarded term pairs to zero with the untouched probe by self-adjointness of $Q_i$.
+
+With $\mathcal T_n$ the Chebyshev polynomial use $p_n(x)=\mathcal T_n(2x/q-1)/\mathcal T_n(2/q-1)$. It fixes one. On $[0,q]$ its absolute value is at most $2\exp[-2n\arsinh(\sqrt{\Gamma}/59)]$. Apply it above and take the scaling limit for fixed $k,n$. Uniform bounds on the probe norms yield, with $\mu_f$ the physical spectral measure of $v_f$,
+\[
+ \int e^{-k\ell E}(1-e^{-\ell E})\,d\mu_f(E)
+ \le C_f \exp[-k\arsinh(\sqrt{\Gamma}/59)].
+\]
+Here $r_0\ge k-O_f(1)$, so one can take $2n=k-O_f(1)$ for large $k$. The hypotheses include convergence at these rounded times. Positivity excludes every compact spectral interval strictly inside $(0,m_*)$, where
+\[
+ \boxed{m_*=\ell^{-1}\arsinh(\sqrt{\Gamma}/59).}
+\]
+Spectral projections commute with physical time translation, so density extends the exclusion. The factor $1-e^{-\ell E}$ leaves zero untouched. Vacuum uniqueness and the construction of the theory remain separate.
+\pagehead{RESEARCH DECISION \quad / \quad GEOMETRY}{How much is left in this square estimate?}
+The new threshold is about 24 times smaller at $m=64$ than the scalar threshold of CCCXL. A test on abstract projections shows why the next major effort should address the Wilson law.
+
+\sub{A lower bound at fixed weights}
+Fix the product weights of page 5. Consider any estimate of the form
+\[
+ \sum_i A_i^2\le A' H^2+B'H
+\]
+valid for all families of orthogonal projections with the stated commutations beyond neighboring centers, with $A'$ finite and independent of those projections. Then $B'\ge B_0$.
+
+Set all projections to zero except on a single $2^4$ cube. Its centers are pairwise neighbors. At vertex $k\in\{0,1\}^4$ project in $\mathbb R^2$ onto the line through $e_1+h(-1)^{k_1}e_2$, $h>0$. For $f=e_2$ the energy is $16h^2/(1+h^2)$ and $Hf$ is this scalar times $f$. In the limit $h\downarrow0$, the normalized array $(Q_k f)_k/\sqrt{\En(f)}$ tends to $((-1)^{k_1}e_1/4)_k$. The autocorrelation restricted to this cube is
+\[
+ \begin{pmatrix}1&t\\t&1\end{pmatrix}^{\otimes4}.
+\]
+The limiting vector has eigenvalue $(1-t)(1+t)^3=B_0$. Divide the estimate by $\En(f)$ and take the limit to prove the claim.
+
+For these weights $B_0\sim40/m^2$ and $B-B_0=\epsilon=O(m^{-3})$ by the formulas on page 5. Thus the coefficient of $H$ is asymptotically sharp at fixed weights in this abstract class. This leaves open changes of weights, identities specific to conditional probabilities and estimates on a smaller subspace. The two-dimensional example is not a Wilson construction.
+
+\sub{A distinction for the next experiment}
+The cost of erasing a window depends on the conditional measure. A better geometric estimate changes the sufficient price. It cannot evaluate that price in a weakly coupled ensemble. In particular, increasing $m$ also changes the problem on which the conditional estimate has to be proved.
+
+\pagehead{RESEARCH DECISION \quad / \quad NEXT TESTS}{Two ways to test the remaining hypotheses}
+\sub{A finite integral for the plane test}
+On a fixed exterior of one rectangle of page 7, take $p(x,y)$ to be the joint density of the two facing planes against probability Haar measures. Write $p_X,p_Y$ for the marginals. With
+$K(x,y)=p(x,y)/\sqrt{p_X(x)p_Y(y)}$, the integral operator $K$ is the conditional expectation operator after unitary changes of measure. Its leading singular value is one with singular vectors $\sqrt{p_X},\sqrt{p_Y}$. The next is the maximal correlation $\eta$. For finite lattices all densities are positive continuous and $K$ is Hilbert--Schmidt.
+
+For $n\ge1$ put $y_{n+1}=y_1$. Multiplying the kernels gives
+\[
+ I_n=\op{Tr}[(K^*K)^n]
+ =\int\prod_{j=1}^n
+ \frac{p(x_j,y_j)p(x_j,y_{j+1})}{p_X(x_j)p_Y(y_j)}
+ \prod_{j=1}^n dx_j\,dy_j.
+\]
+The nonleading eigenvalues give $\eta^{2n}\le I_n-1$ and $(I_n-1)^{1/(2n)}\to\eta$. For the 64-center route it suffices to show $I_n-1\le(5/16)^{2n}$ for some $n$ on each required fiber. This is a sufficient finite certificate. At exact equality of the correlation threshold no such finite $n$ need work. Independent parallel channels multiply $I_n$ even when the largest nontrivial singular value stays fixed. A fixed moment can therefore be a poor test in large dimension.
+
+\sub{An alternative static test for the possible atom}
+For a bounded local time difference $d$, let $\Pi_L$ predict it from outside a cube of $L$ centers around its support. Suppose $\lim_{L\to\infty}\limsup_a\|\Pi_L d\|=0$. Assume for each such fixed $L$ that the conditional cube gap is below $\xi$ with probability $p_{L,a}(\xi)$ satisfying $\lim_{\xi\downarrow0}\limsup_a p_{L,a}(\xi)=0$. No uniform rate in $L$ is required. For $v=\ind_{[0,\delta]}(H)d$,
+\[
+ \|v\|\le \|\Pi_Ld\|+\|d\|\sqrt{\delta/\xi}
+       +2\|d\|_\infty\sqrt{p_{L,a}(\xi)} .
+\]
+Indeed split $\|v\|^2=\langle d,v\rangle$ into the exterior prediction and its residual. On good exteriors apply the conditional gap to $v$, and on bad exteriors bound the residual of $d$ in sup norm. Divide by $\|v\|$ if positive. Take limits in order $a\to0$, $\delta\downarrow0$, $\xi\downarrow0$, $L\to\infty$. Together with page 10 this gives $\|Fd\|\to0$.
+
+\pagehead{PROVENANCE \quad / \quad VERIFICATION}{Scope and checks}
+\sub{What the arguments establish}
+The strong-coupling estimate on page 4 concerns the physical transfer spectrum at fixed spatial lattice, uniformly in the number of sites. Pages 5--8 give sufficient finite-lattice inequalities. Pages 10--13 are a separate route that requires local estimates along a physical trajectory and a reconstructed limiting theory. A typical-window hypothesis cannot simply replace the almost-everywhere bound inside the four successive conditioned plane comparisons.
+
+The central open questions are the interacting estimates at weak coupling and the construction of a nontrivial local theory on $\mathbb R^4$ with the required axioms for each compact simple group. The local argument also requires a total family with the stated bounded approximations or a justified extension. None of these issues is resolved by moving to larger windows or by a spectral identity.
+
+\sub{Selected comparisons}
+\small
+\textbf{Physical target and lattice theory.} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, section 4. M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Commun. Math. Phys. 54 (1977)}, for the positive transfer framework. H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, derive decay under their own group and coupling assumptions. The normalizations differ. We make no priority claim for strong-coupling decay.
+
+\textbf{Local squares.} M. Lemm and D. Xiang, \href{https://arxiv.org/abs/2112.07756}{Quantitatively improved finite-size criteria for spectral gaps}, develop weighted finite-size estimates for frustration-free systems. The correction on page 6 is checked for the specific overlap graph here.
+
+\textbf{Local propagation.} A. Anshu, I. Arad and T. Vidick, \href{https://arxiv.org/abs/1602.01210}{A simple proof of the detectability lemma and spectral gap amplification}, and D. Gosset and Y. Huang, \href{https://arxiv.org/abs/1509.06360}{Correlation Length versus Gap in Frustration-Free Systems}, supply the projection-sweep and polynomial-filter precedents. Pages 10--13 use only limiting spectral measures on local families and retain the possible zero atom.
+
+\sub{Verification record}
+The arguments received internal cross-checks in separate research branches. Run \texttt{python3 check.py} with SymPy for polynomial certificates, threshold fractions and the 16-color bound. The code does not prove the analytic arguments, test convergence of a lattice sequence or measure any Wilson gap. The material extends CCCXXXIX and CCCXL. It has not received external review or formal proof verification.
+\end{document}

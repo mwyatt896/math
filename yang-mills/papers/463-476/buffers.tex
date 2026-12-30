@@ -1,0 +1,204 @@
+\pagehead{CDLXIV \quad / \quad 1}{The buffer can grow with the coupling}
+In XIII, CDLXI--CDLXII, a pair of gauge-invariant probes detected the mismatch of independent proposals after deleting a fixed number of layers. For a growing separation, a difference of two elementary plaquettes loses most of its covariance. Here we change the spatial size and frequency of the probe with the separation.
+
+\sub{Statement for the isotropic Wilson law}
+Use the full periodic four-dimensional Wilson law at inverse coupling $\beta$, a positive-dimensional compact connected Lie group and a fixed faithful unitary action representation $\rho$. Let the spatial torus have $v$ vertices. Two records give access to the spatial links, or just their gauge classes, on two slices $j\ge1$ fine steps apart. Write $P$ for their joint law and $Q$ for the first marginal. Put $r_j=j\log(2j)$. There are constants $c,C>0$ depending only on the fixed group and action such that
+\[
+ \begin{gathered}
+ \beta\ge C r_j^8,\qquad
+ \min_{\mu=1,\ldots,4}\{\text{period in direction }\mu\}\ge C r_j\\[2pt]
+ \Longrightarrow\quad
+ \boxed{\sup_\eta\operatorname{Aff}(P,Q\otimes\eta)
+       \le C\exp[-c\,v/r_j^3].}\tag{D1}
+ \end{gathered}
+\]
+Here $\eta$ ranges over all second-record laws and affinity integrates the geometric mean of densities in a common reference. The records may carry extra data.
+
+For the independent minimum recursion of XII, CDLI, the accepted mass per round is at most the square of the left side by XIII (U1) and its proof. Thus the obstruction persists, for example, at $j=\lfloor\beta^\xi\rfloor$ for any fixed $0<\xi<1/8$ when the periods suffice. The exponent is useful when $v/r_j^3$ grows.
+
+\status{This bounds a particular proposal mechanism. The estimates below compare a few local observables. They neither prove Gaussianity of the entire lattice field nor control decay across a fixed physical interval.}
+
+\pagehead{CDLXIV \quad / \quad 2}{A spatial filter that retains covariance}
+Take integers $m,j\ge1$. On $\mathbb Z^3$ set
+\[
+ b_j(x)=j^{-1}\prod_{a=1}^3 (1-|x_a|/j)_+,\qquad
+ f=m^{1/4}\big[(I-S_3^j)/2\big]^m b_j ,
+\]
+where $S_3^j$ translates the support by $j e_3$. Use $f$ as weights of faces in directions 1 and 2 at time zero or $j$. It has $\|f\|_1\le j^2m^{1/4}$. With $\xi=jp$ and the Fourier sum convention $\widehat f(p)=\sum_x f(x)e^{-ip\cdot x}$,
+\[
+ |\widehat f(p)|=j^2m^{1/4}|\sin(\xi_3/2)|^m
+     \prod_{a=1}^3\left|\frac{\sin(\xi_a/2)}{j\sin(\xi_a/(2j))}\right|^2 .
+\]
+The triangular factors follow by convolving finite intervals. Throughout, Fourier integrals use normalized measure $dp/(2\pi)^d$ in dimension $d$.
+
+\sub{A uniform bound for three integrals}
+On $[-\pi j,\pi j]^3$ each squared ratio is at most $C(1+|\xi_a|)^{-2}$. Consequently for $k=-1,0,1$,
+\[
+ \int_{[-\pi j,\pi j]^3}
+       |\xi|^k j^{-4}|\widehat f(\xi/j)|^2\,\frac{d\xi}{(2\pi)^3}
+       \le C .\tag{D2}
+\]
+Indeed on $|\xi|\le1$ the factor $\sqrt m|\sin(\xi_3/2)|^{2m}$ is bounded and $1/|\xi|$ is integrable. Elsewhere bound the weight by $1+\sum_a|\xi_a|$ and partition the third axis into periods of $2\pi$. The integral of $\sqrt m|\sin(t/2)|^{2m}$ on each period is bounded by comparison around its maximum with a Gaussian of width $m^{-1/2}$. The remaining suprema on successive periods are summable after integration in the first two variables. In particular $\|f\|_2^2\le C j$.
+
+\pagehead{CDLXIV \quad / \quad 3}{A comparison with the free curvature}
+On unit lattice forms let $d$ use forward differences and $d^*$ their counting-measure adjoint. The Fourier symbol of $\Delta=dd^*+d^*d$ is $q=\sum_{a=1}^4q_a$ times identity with $q_a=2-2\cos p_a$. This follows from exterior multiplication and contraction by the difference vector. Off zero frequency $\Pi=dd^*/q$ projects onto curls. In the $12$ component its diagonal is $(q_1+q_2)/q$.
+
+For Lie-algebra vectors $a,b$ take the two-form $F$ with component 12 equal to $af$ at time zero and $bf$ at time $j$, zero elsewhere. Use the trace metric $|A|^2=-\tr(d\rho(A)^2)/d_\rho$. Put $L=|a|+|b|$. We have
+\[
+ \|\Pi F\|_2^2 = C_0(|a|^2+|b|^2)+2 C_1\langle a,b\rangle,\qquad
+                c\le C_1<C_0\le C .\tag{D3}
+\]
+These constants $C_i$ depend on $j,m$ and differ from the elementary-face constants in XIII. With $p$ now spatial, set $A=2+\sum_{a=1}^3q_a$ and $z=(A-\sqrt{A^2-4})/2$. Integrating the time frequency by the geometric series gives
+\[
+ C_i=\int |\widehat f(p)|^2
+            \frac{q_1+q_2}{\sqrt{A^2-4}}\,z^{ij}\,\frac{dp}{(2\pi)^3}.
+\]
+The fraction is at most $C|p|$, so (D2) bounds $C_0$. Restrict to $1\le\xi_1,\xi_2\le2$, $\pi-1/\sqrt m\le\xi_3\le\pi$. There the fraction is at least $c/j$, $z^j\ge c$ since $-\log z\le C|p|$, and $|\widehat f|^2\ge c j^4\sqrt m$. This proves the lower bound. The same time integral without the numerator and (D2) for $k=-1$ give
+\[
+                     \int |\widehat F|^2/q\le C L^2 j^2.
+\]
+
+\pagehead{CDLXIV \quad / \quad 4}{Resolve the singularity by a finite polynomial}
+Set $N=mj$, $R=8N+10$ and $\ell=j^{-2}$. Use the Chebyshev polynomial $T_N$ of the first kind. Define
+\[
+ E_N(x)=\frac{T_N((16+\ell-2x)/(16-\ell))}
+               {T_N((16+\ell)/(16-\ell))},\qquad
+ p_N(x)=\frac{1-E_N(x)}{x}.
+\]
+The numerator in $p_N$ vanishes at zero. Thus $p_N$ is a polynomial of degree at most $N-1$. On $[0,16]$ the residual $E_N$ has modulus at most one and on $[\ell,16]$ at most $2e^{-m/2}$, since
+$\operatorname{arcosh}((16+\ell)/(16-\ell))=2\operatorname{artanh}(1/(4j))\ge1/(2j)$.
+
+Write $h=d^*p_N(\Delta)F$, $w=dp_N(\Delta)F$ and $r=E_N(\Delta)F$. Finite propagation places these forms and their first differences within the cube of radius $R-3$. The spectral estimates give
+\[
+ \begin{aligned}
+ F&=dh+d^*w+r,\\
+ \|h\|_2+\|w\|_2&\le C L j,\qquad
+ \|h\|_1+\|w\|_1\le C L jR^2,\\
+ \|r\|_2&\le C L\sqrt j\,m^{1/4}e^{-c m}.
+ \end{aligned}\tag{D4}
+\]
+For the second line use $q|p_N(q)|^2\le4/q$ and part 3. For the last, when $q<\ell$ the frequencies obey $|jp_a|\le\pi/2$, so $|\sin(jp_3/2)|\le1/\sqrt2$. The spatial frequency volume there is at most $C j^{-3}$. Elsewhere apply the Chebyshev bound and $\|F\|_2\le C L\sqrt j$.
+
+\status{On the source subspace the notch in the spatial filter suppresses the part near zero. No uniformly accurate polynomial approximation to an inverse Laplacian on arbitrary inputs is required.}
+
+\pagehead{CDLXIV \quad / \quad 5}{Work in a frame respecting both observations}
+Condition on the exterior of a cube containing all links in $[-R,R]^4$. Suppose each face in this cube satisfies $\E\beta V_p\le M$ under the conditional law, with $M\ge1$. Here and through part 8 all averages are conditional. Put $V(g)=1-\Re\tr\rho(g)/d_\rho$. Use the chord distance $d_c(g,1)^2=2V(g)$.
+
+Take paths $P_x$ from the lowest corner to $x$, moving in positive coordinate order $4,1,2,3$. Write $U'_e=P_x U_e P_y^{-1}$ on each positive edge from $x$ to $y$. The loop for $U'_e$ is filled by commuting the last step across at most $8R$ steps. Each exchange costs one face in the bi-invariant distance and hence
+\[
+  \|d_c(U'_e,1)\|_{L^2}\le C R\sqrt{M/\beta},\qquad
+  \|d_c(W'_p,1)\|_{L^2}\le C\sqrt{M/\beta}.
+\]
+Here $W'_p$ is the transformed face. Use the smooth map $\pi$ from complex matrices to the Lie algebra obtained by real orthogonal projection onto $d\rho(\mathfrak g)$ and inversion of $d\rho$ there. For the normalized Hilbert--Schmidt metric $\pi$ has norm one. Define
+\[
+ X_p=\sqrt\beta\,\pi(\rho(W'_p)-I),\qquad
+ Y_i=\sum_x f(x) X_{12}(x,i),\quad i=0,j .
+\]
+In particular $\|X_p\|_{L^2}\le\sqrt{2M}$. The initial temporal part of every path in a given slice is the same. Its only effect on the sum is a common adjoint rotation, and the remaining paths use only that slice. Equivariance of $\pi$ gives gauge-invariant, single-slice observables $|Y_i|$.
+
+\status{All expansion errors below use products of two quantities controlled in mean square. No uniform flatness assumption is made on a conditioned configuration.}
+
+\pagehead{CDLXIV \quad / \quad 6}{The two nonlinear errors}
+Use matrices in the action representation and suppress $\rho$. For positive $i,j$ define
+\[
+ B_{ij}(x)=U'_i(x)U'_j(x+e_i)-U'_j(x)U'_i(x+e_j)
+          =(W'_{ij}(x)-I)U'_j(x)U'_i(x+e_j).
+\]
+By expanding the six ordered products, the cyclic sum over distinct $i,j,k$ of
+$U'_i(x)B_{jk}(x+e_i)-B_{jk}(x)U'_i(x+e_j+e_k)$
+vanishes. Replacing each exterior multiplier of $W'-I$ by identity costs at most a constant times the product of its face distance and the sum of edge distances in that cube. Project by $\sqrt\beta\,\pi$ and use part 5. For every relevant cube $c$,
+\[
+                            \E |(dX)_c|\le C R M/\sqrt\beta .
+\]
+
+\sub{A derivative preserving the reference}
+Let $\partial_h$ be the sum over oriented positive links $e=(x,y)$ of derivatives in the original link $U_e$ by left multiplication with
+$P_x^{-1}\exp(t h_e/\sqrt\beta)P_x$.
+The path to the tail avoids $e$ and the generator depends only on other links. The sum has zero Haar divergence. When differentiating the action, freeze the frame at the current configuration, permissible by gauge invariance. The derivative of a transformed face is then a sum of inserted signed generators. Replacing the surrounding factors by identities gives the matrix representing $(dh)_p/\sqrt\beta$. The error is bounded by
+\[
+ (C/\sqrt\beta)\sum_{e\in p}|h_e|\sum_{e'\in p}d_c(U'_{e'},1).
+\]
+Using $V(W)=\|W-I\|_{\rm HS}^2/(2d_\rho)$, the linear term in the action derivative is exactly $\langle X,dh\rangle$. Thus, writing $S$ for the unscaled action,
+\[
+ \E|\partial_h(\beta S)-\langle X,dh\rangle|
+         \le C\|h\|_1 R M/\sqrt\beta .
+ \tag{D5}
+\]
+
+\pagehead{CDLXIV \quad / \quad 7}{Differentiate the measured field too}
+For the measured field the frame varies. On face $p$ the extra derivative is a conjugation from the path to its base, bounded after scaling by
+$C d_c(W'_p,1)\sum_{e\in P_{\rm base}} |h_e|$.
+This follows by differentiating the two copies of the path in $P W_p P^{-1}$, using the commutator with $W'_p-I$. The frozen-frame derivative uses the face estimate of part 6. Each path has length at most $8R$. Thus
+\[
+ \begin{aligned}
+ \E|\partial_h\langle X,F\rangle-\langle dh,F\rangle|
+ &\le C\|F\|_1\|h\|_\infty R\sqrt{M/\beta}\\
+ &\le C L^2 j^3 m^{1/4} R\sqrt{M/\beta}.
+ \end{aligned}
+\]
+Also $dh=\Pi(F-r)$ on the infinite lattice and hence
+$|\langle dh,F\rangle-\|\Pi F\|^2|\le C L^2\sqrt j\,m^{1/4}e^{-cm}$
+by (D3)--(D4).
+
+\sub{The characteristic function}
+Set $Z=\langle X,F\rangle$ and $\varphi(t)=\E e^{itZ}$. Equations (D4)--(D5) give
+\[
+ \E|Z-\partial_h(\beta S)|\le C L
+ \big(jR^3 M/\sqrt\beta+R^2\sqrt{Mj}\,m^{1/4}e^{-cm}\big)
+\]
+by moving $d$ onto $X$ in the pairing with $d^*w$ and using $\|r\|_1\le C R^2\|r\|_2$. Call the quantity in parentheses $\mathcal E$. Integration by parts gives $\E[e^{itZ}\partial_h(\beta S)]=it\E[e^{itZ}\partial_h Z]$. Since $j^2 m^{1/4}\le R^2$, for $0\le t\le1$ this yields
+\[
+      |\varphi'(t)+t\|\Pi F\|^2\varphi(t)|
+                         \le C(L+L^2)\mathcal E .
+\]
+The scalar equation has contracting propagator. Integration from zero gives the same bound on $|\varphi(1)-e^{-\|\Pi F\|^2/2}|$.
+
+\pagehead{CDLXIV \quad / \quad 8}{Two probes with order-one separation}
+Let $D$ be the dimension of the group. Use the single-slice readings
+\[
+ B_i=\exp[-|Y_i|^2/(2C_0)],\qquad
+ p=2^{-D/2},\qquad i=0,j .
+\]
+By the Gaussian Fourier identity, integrate the estimate of part 7 in independent centered normal $a,b$ with covariance $I/C_0$, or with one vector zero. By (D3) the needed Gaussian moments are uniformly bounded. Direct Gaussian integration yields
+\[
+ \begin{aligned}
+ |\E B_i-p|&\le C\mathcal E,\\
+ \E[(B_0-p)(B_j-p)]&\ge
+       (4-(C_1/C_0)^2)^{-D/2}-2^{-D}-C\mathcal E .
+ \end{aligned}
+\]
+The first two terms in the lower bound have sum at least a fixed $\delta>0$ by (D3). We may take $\delta<1$.
+
+\sub{Specify the scales}
+Take $M=K\log(2R)$ with $K$ a fixed sufficiently large constant chosen on the next page. Set
+\[
+        m=\lceil A\log(2j)\rceil,\qquad R=8mj+10.
+\]
+For sufficiently large fixed $A$ the second term of $\mathcal E$ is arbitrarily small, uniformly for $j\ge1$. Indeed $j\le e^{m/A}$ and $m\ge A\log 2$. Now require $\sqrt\beta\ge C_* R^4$. Since $jM/R$ is bounded with these choices, taking $C_*$ large makes the first term arbitrarily small too. Thus on every exterior satisfying the energy hypothesis of part 5,
+\[
+       |\E B_i-p|\le\delta/8,\qquad
+       \E[(B_0-p)(B_j-p)]\ge3\delta/4 .
+\]
+The constants in this argument are independent of the separation once the displayed scales are used. The probes occupy spatial regions growing with $j$, so this conclusion has no conflict with the decay of the original elementary-face covariance.
+
+\pagehead{CDLXIV \quad / \quad 9}{Count the boxes and separate the laws}
+Pack $n\ge c v/R^3$ cubes of radius $R$ centered on the spatial slice of time zero, with the cubes themselves separated by at least three steps. The period hypothesis permits this after enlarging its constant. Condition on the exterior $\mathcal F$ of all their internal link sets. No face meets two sets, so their conditional laws are independent.
+
+A cube is bad when some internal face has $\E[\beta V_p\mid\mathcal F]>M$. For any $l$ cubes the probability that all are bad is bounded by
+\[
+            (C R^4 e^{-M/4})^l .
+\]
+Indeed sum over one face in each cube, then use conditional Jensen and XIII (G1) at parameter $1/2$ on the $l$ distinct faces. With $\theta=\delta/16$, choose $K$ so $2(C R^4 e^{-M/4})^\theta\le1/2$ uniformly for $R\ge1$. A union bound shows that having at least $\theta n$ bad cubes costs at most $2^{-n}$.
+
+Consider the event
+\[
+     E=\left\{\sum_{a=1}^n (B_{0,a}-p)(B_{j,a}-p)
+                                      \ge \delta n/2\right\}.
+\]
+For the true joint law, off the exceptional exteriors the conditional mean per term averaged over all cubes is at least $3\delta/4-2\theta$. For the product draw, sample a whole auxiliary Wilson ring for the first record. Condition on its exterior and the unrelated second output. The centered coefficients supplied by the second output have magnitude at most one, and the average conditional mean of the products is at most $\delta/8+\theta$. In both cases the terms are conditionally independent and bounded by one. Hoeffding's inequality gives
+\[
+            P(E^c)+(Q\otimes\eta)(E)\le C e^{-cn}.
+\]
+Splitting the affinity over $E$ and its complement proves (D1).
+
+\status{Only the conditional energy event uses a probabilistic estimate external to the chosen boxes. A proposed comparison at much longer distances needs genuinely different control of the nonlinearity or of the information that is retained.}

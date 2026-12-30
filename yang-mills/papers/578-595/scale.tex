@@ -1,0 +1,118 @@
+\pagehead{DXC \quad / \quad 1}{Iterate up to the square-root scale}
+Use the rectangle estimate (R1) of DXCI, based on the local inputs of XXII. Impose the additional size condition $L_{\min}\ge C_*\beta^{1/4}$. Use dyadic $h$ dividing all spatial periods with $2h\le L_{\min}$ and $h\le B=\sqrt\beta$. For any fixed $k>2$ we obtain
+\[
+ \boxed{
+ \left\|H^{(h)}-\frac1{\sqrt h}\sum_{j=0}^{h-1}
+                  H^{(1)}_{[j,j+1]}\right\|_2
+      \le C_k h^{-2}(h/B)^k .}                                   \tag{C4}
+\]
+Indeed $p_s^{1/2}\le C_k(s/B)^k$ by (R1) at moment $2k$ and Markov's inequality. Apply (C2) and sum $C_k B^{-k}s^{k-2}$ over dyadic $s<h$. There is no extra logarithm in the cost. We may choose $k$ large but fixed. Uniform bounds as $k\to\infty$ are unnecessary for the following consequence.
+
+For every fixed $0<\epsilon<1/2$ and every $A<\infty$, the error is $O_{\epsilon,A}(\beta^{-A})$ simultaneously at $h\le\beta^{1/2-\epsilon}$ subject to the grid conditions. In particular, at the same volume the susceptibility of the long-link charge per fine four-volume has the upper bound of (W1) to this precision whenever its hypotheses hold. The claim compares one observable of two descriptions of the very same paths. Integrating out the other variables does not turn the long-link process into a Markov chain.
+
+\status{The estimate holds even if the side lengths are so large that a union bound over the entire lattice sees many bad cells. The constants concern a variance per fine four-volume.}
+
+\pagehead{DXC \quad / \quad 2}{Return to the physical energy variable}
+A change of slab width changes the units of the terminal vector. To compare equal units define
+\[
+     D_s(\lambda)=\frac{\sqrt{s}}{1+\lambda+\cdots+\lambda^{s-1}},
+           \qquad \widetilde g_s=D_s(K)g_s.
+\]
+Since $D_{2s}(\lambda)(1+\lambda^s)/\sqrt2=D_s(\lambda)$, (A4) shows that
+\[
+ \widetilde g_h-g_1=(1-K)\sum_{s<h}\sqrt{2s}\, f_s+E_h,\qquad
+                \|E_h\|\lesssim_k h^{-3/2}(h/B)^k ,               \tag{C5}
+\]
+where $s$ is dyadic. Indeed $D_{2s}(\lambda)(1-\lambda^{2s})=\sqrt{2s}(1-\lambda)$ and $\|D_{2s}(K)\|\le\sqrt{2s}$. Use the same error sum as for (C4).
+
+By DLXXX.5 and (R1), $\|b(F)\|_2\lesssim s^2/\beta$. Thus $\|f_s\|\lesssim1/\beta$. It follows for every $x>0$ that
+\[
+ \|\Pi_x(\widetilde g_h-g_1)\|
+              \lesssim_k \min(1,x)\sqrt h/\beta+
+                                 h^{-3/2}(h/B)^k.                  \tag{C6}
+\]
+The boundary can also be retained explicitly. Subtracting the displayed boundary correction in (C5) leaves only $E_h$ on the entire physical Hilbert space.
+
+\sub{Precision at low energy}
+For bounded $x$ on a scale $1/b$, the boundary cost in (C6) is $O(\sqrt h/(\beta b))$. This can dominate a putative signal of norm $b^{-5/2}/\beta$. The invariant in (C4) was insensitive to any boundary difference. Its absolute accuracy alone cannot justify ignoring that same difference at positive energy.
+
+\pagehead{DXC \quad / \quad 3}{Predict the boundary before discarding it}
+We can improve (C6) within the proven observation range. Let $b$ be an integer tending to infinity with $b\le t$, $\beta\ge t^{3.80}$ and $L_{\min}\ge C_*t$. We allow dyadic $h\le b^{.72}$ dividing the spatial periods. Write $g_Q$ for the normalized rest terminal vector of the original total odd probe. We will prove for fixed $x>0$
+\[
+ \boxed{
+ b^{5/2}\left\|\Pi_{x/b}
+    \left(\frac{4\pi^2\beta}{d_\rho}\,\widetilde g_h-g_Q\right)\right\|
+          \lesssim_x b^{-.04}+h/b .}                             \tag{C7}
+\]
+This is a comparison of projected vectors in the same physical Hilbert space. The boundary flux in (C1) is retained throughout the calculation.
+
+\sub{A local input for polynomials}
+Use a common tree based at a point of the measurement. For any fixed $k\ge2$ consider a bounded invariant tensor on $k$ scaled face logs anywhere within $O(b^{.72})$ of this point. We bound its centered prediction given the exterior beyond distance $C_0 b$, for $C_0$ a sufficiently large fixed constant. The following costs are uniform over the locations:
+\[
+ \begin{array}{ll}
+ k=2 & O(b^{-4})\ \text{with a specified leading term},\\
+ k\ge3 & O_k(b^{-3.56}).
+ \end{array}                                                       \tag{C8}
+\]
+All boxes only require a fixed enlargement of $C_*$. Use the same finite rule as on DLXXXVIII.2 but against a centered exterior test of unit second norm. No derivative reaches this test. A constant terminal vanishes upon pairing. A terminal with one log vanishes after invariant contraction. The initial tensor need only have bounded coefficients. The Taylor factors $B^{2-k}$ are not included in (C8).
+
+\pagehead{DXC \quad / \quad 4}{The part shared by all quadratic readings}
+For $k\ge3$ use radius $R=\lfloor b^{.89}\rfloor$ for every active log. Strips have length at most $Cb$. Each positive Taylor order on page 9 of XXIII, DLXXII costs at most $C b^{-.01}$ since $Rb/B\le b^{-.01}$. Stop at 1000 positive steps or the first Taylor remainder of order 20. Total discarded second norm is $O_k(b^{-10})$. The count of steps is fixed. Each surviving smooth reading costs $C R^{-2}$ by XXII, DLVI.1, changing to a nearby tree by (Y2) at scale $Cb$ with coefficient two-norm $O(R^{-2})$. This proves the second line of (C8).
+
+For $k=2$ use the two radii $b,b^{.85}$ as in DLXXXVIII.2. The only nonconstant contribution without positive orders is the original product with both logs replaced by their smooth defect readings at radius $b$. The rest costs $O(b^{-4-.05})$. In detail, the first strip contraction costs $O(b^{.20-.85-3.40})$. In the alternative case of a positive derivative or a term without a strip, the exponent is at most $.20-.90-3.40$. For an order at least two in the action error the factor $b^{-.80}$ if acting on an original consumes one of the two possible $b^{.10}$ factors. If acting on a new slot it costs $b^{-.95}$. The exponent is therefore at most $-.80+.10-3.40$. Three or more survivors cost $O(b^{.20-5.10})$. This proves the first line. The leading product is understood inside the exterior pairing.
+
+At a bounded set of fixed initial offsets we may use one common smooth reading per orientation in that product. Translating the smooth defect stencil by a bounded distance costs $O(b^{-3})$ in coefficient two-norm by the Green difference estimates. By (Y1) the change costs $O(b^{-2.88})$ in fourth norm. Hence the product error is $O(b^{-4.88})$. Only the constant-field quadratic symbol survives at leading order.
+
+\pagehead{DXC \quad / \quad 5}{The flux as a growing polynomial}
+By (T3) the two fine readings $J$ and $Q$ have the same constant-field quadratic symbol, taking the same tree. The fixed offsets on the preceding page therefore cancel. Terms of degree at least three cost $O(B^{-1}b^{-3.56})$ by (C8) after expansion through any sufficiently large fixed order. Thus
+\[
+       \|\E[J-Q\mid\text{exterior}]\|_2\lesssim b^{-4-.05}.       \tag{C9}
+\]
+
+Next take the unscaled temporal boundary flux in (C1) on a face of side $2s$, $s\le b^{.72}$. Use a fine coordinate tree based at one corner. Each of the boundedly many child links in that frame is a word of at most $Cs^2$ signed transported elementary plaquettes. This follows by moving its $s$ individual steps through straight segments of length $O(s)$ as in XIX, DXXIV.3. The word is in a single common frame. Equivariance removes the endpoint frame changes from the flux.
+
+As a function of those boundedly many link matrices the flux is smooth and starts at degree two by DLXXX.5. Insert the words, Taylor expanding in the elementary scaled face logs. At degree $k$ the absolute coefficient sum is at most $C_k(s^2/B)^k$. Indeed each differentiation chooses a letter, with bounded derivatives of the outer function and unitary partial products. At order 24 the remainder in second norm is at most $C(s^2/B)^{24}$ by fixed moments. Outside the elementary log charts the omitted words are covered by the union bound and XV (G1). Taylor expansion can use the global smooth cutoff, so needs no uniform good-field event.
+
+Apply (C8), projecting out constants. The flux is odd and has mean zero. Since $s^2/B\le b^{-.46}$, its exterior prediction costs at most
+\[
+ C\left[(s^2/B)^2 b^{-4}+(s^2/B)^3 b^{-3.56}
+                  +(s^2/B)^{24}\right]\lesssim s^4 b^{-4}/\beta .
+                                                                    \tag{C10}
+\]
+
+\pagehead{DXC \quad / \quad 6}{Compare the uncorrected terminal vectors}
+Use centered symmetric exterior boxes, so the predictions preserve all three spatial parities. Pass from the exterior to a future slice at distance $N=\lceil C_3 b\rceil$ beyond the reading, choosing the fixed $C_3$ large enough. The exterior contains that slice. For a width-one terminal $g$ this prediction is $K^N g$ if the distance is measured from the terminal end. For a slice function the same argument gives $K^N f$. On $\Pi_{x/b}$, this power is bounded below by $\exp(-Nx/b)$.
+
+For the flux in $f_s$, (T5) with overlap absorbs $C b/s$ neighboring translates per spatial axis. The predictions are local on collars by the Wilson Gibbs equations. Combining (C9)--(C10) with the normalization on page 1 gives
+\[
+ \begin{aligned}
+ \|\Pi_{x/b}((4\pi^2\beta/d_\rho)g_1-g_Q)\|
+       &\lesssim_x b^{3/2}b^{-4-.05},\\
+ \|\Pi_{x/b} f_s\|&\lesssim_x
+         s^{-2}(b/s)^{3/2}s^4 b^{-4}/\beta
+             =s^{1/2} b^{-5/2}/\beta .
+ \end{aligned}
+\]
+Use (C5). The projected boundary sum after multiplying by $\beta b^{5/2}$ costs at most $C_x b^{-1}\sum_{s<h}s\le C_x h/b$. The estimate for $E_h$ there can be replaced here by $C\exp(-c\beta/h^4)$ by (C3) with the additional factor $\sqrt{2s}$ in the sum. This is negligible after rescaling since $h^4\le b^{2.88}$ and $\beta\ge b^{3.80}$. This proves (C7) without needing (R1).
+
+\status{For clarity, the error term in (C5) is the sum of the filtered $R_s$. Its exponential estimate follows directly from the proof of (C3). No estimate of an unbounded inverse on the centered space was used.}
+
+\pagehead{DXC \quad / \quad 7}{The same band in the original Hilbert space}
+Let $b\to\infty$, $b=o(t)$, $0\le a<x$ fixed and retain the grid hypotheses on page 3. Put
+\[
+              Z_h=\frac{4\pi^2\beta}{d_\rho\sqrt h}\,g_h .
+\]
+In the energy band $0<-\log\lambda\le x/b$, $\sqrt h D_h(\lambda)$ lies between one and $\exp(hx/b)$. Thus replacing $(4\pi^2\beta/d_\rho)\widetilde g_h$ by $Z_h$ costs a relative $O_x(h/b)$ in projected norm. Since XXII, DLVIII.6 gives bounded $b^{5/2}\|\Pi_{x/b}g_Q\|$, (C7) proves
+\[
+ \boxed{\begin{aligned}
+ b^{5/2}\|\Pi_{x/b}(Z_h-g_Q)\|&\lesssim_x b^{-.04}+h/b,\\
+ b^5\|(\Pi_{x/b}-\Pi_{a/b})Z_h\|^2
+        &\longrightarrow \frac{d}{320\pi^2}(x^5-a^5).
+ \end{aligned}}                                                    \tag{C11}
+\]
+The limit is uniform over the indicated dyadic grid choices. $Z_h$ comes from one lattice of straight long links with no average over translations of the grid. The time evolution and the energy projections are still those of the original fine Wilson transfer. This comparison includes the bottom endpoint and needs no coupling average.
+
+\sub{What changed}
+The geometric density has an integral stable under smooth local variations. The original odd probe had a computable positive-energy law. The two agree as vectors after projection at this accuracy, even when the geometric charge is read on a growing grid. This is stronger than agreement of the separate norms. It does not identify the two ultraviolet contact terms or their susceptibilities.
+
+\status{Nothing here gives (C11) with $b$ equal to a physical inverse spacing outside the range $b=o(t)$. An iteration to that scale still has to control the boundary predictions.}

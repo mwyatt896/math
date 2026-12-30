@@ -1,0 +1,91 @@
+\pagehead{DLVIII \quad / \quad 1}{A uniform mode with three components}
+Keep the physical Wilson cylinder, notation and local estimates of XXI, DXLVIII--DL. Put $B=\sqrt\beta\ge t^{1.995}$, $L_{\min}\ge C_*t$, where $C_*$ is sufficiently large. No upper bound is imposed on any spatial period. We analyze three products of complementary faces. The relevant symmetry is oddness under each spatial reflection.
+
+For a unit four-cube at $x$ and vertex $x+v$ with $v\in\{0,1\}^4$, set $\sigma_i=(-1)^{v_i}$. Write $U_{ij,v}$ for the plaquette based at this vertex running first along $\sigma_i e_i$, then $\sigma_j e_j$, then back by the opposite steps. Use axis four for time. For each cyclic permutation $(i,j,k)$ of $(1,2,3)$ define
+\[
+ Q_i(x)=\frac{\beta}{32}\sum_v\left(\prod_{\alpha=1}^4\sigma_\alpha\right)
+   \left[V(U_{i4,v}U_{jk,v})-V(U_{i4,v}U_{jk,v}^{-1})\right].
+\]
+These are gauge-invariant readings of width one. A reflection through the cube center maps each path into the corresponding path from the reflected vertex. One sign reverses, so each $Q_i$ is odd in all four axes and is centered exactly.
+
+Write $g_{i,q}$ for the prediction at the terminal slice of the spatial Fourier sum with weights $\exp(iq\cdot y)/\sqrt v$, where $v$ here denotes spatial volume. At $q=0$, for $b\to\infty$, $b=o(t)$ and $0\le a<x$,
+\[
+ \boxed{\displaystyle
+ b^5\langle g_{i,0},(\Pi_{x/b}-\Pi_{a/b})g_{j,0}\rangle
+   \longrightarrow\frac{d(x^5-a^5)}{960\pi^2}\,
+        \frac{\delta_{ij}+3}{10}.}                                  \tag{O1}
+\]
+The proof uses neither a change of periods nor a coupling average. The time-reversal sign enters the proof of positivity.
+
+\pagehead{DLVIII \quad / \quad 2}{Polarize at a common vertex}
+Root a coordinate tree at the chosen vertex. Put $X_{\alpha,v}=\sigma_i\sigma_j B\ell(U_{ij,v})$ for the oriented two-form component $\alpha=ij$, using the smooth log of XXI. Use $X_{31}=-X_{13}$ and the same convention for tests. This is precisely the scaled log of the positively directed $ij$ face transported to the vertex. In fact the tree path to its lower corner follows one of the two boundary routes if both coordinates change, and otherwise a single edge or no edge. Both routes give identical based loops after conjugation. A reversal contributes its orientation sign by oddness of the log.
+
+In each summand of $Q_i$, include the factor $\beta/2$ and the four signs before averaging. Its leading term is $\langle X_{i4,v},X_{jk,v}\rangle$. Indeed near the identity the quadratic term of $V(\exp A\exp C)$ is $\|A+C\|^2/2$, and simultaneous negation leaves the value unchanged by inversion and cyclicity. Thus the next correction is a fixed quartic polynomial in the scaled logs divided by $B^2$ with error $O_m(B^{-4})$ in every fixed moment norm. Higher face moments handle the chart complement.
+
+For either complementary pair, let $f$ select either face or a sum or difference of the two in this common frame. Write $X_f$ for the linear reading and $T_f$ for its shell version obtained by replacing $f$ by $e_f=f-\Delta(\chi_sG_0f)$. Here $1\ll s\le t$, with cutoff one through $3s$ about the vertex and zero beyond $5s$. Then
+\[
+ \left\|\E\left[\big(|X_f|^2-|T_f|^2\big)^\circ\mid
+                    \mathcal O_s\right]\right\|_2
+           \lesssim s^{-4-.005},\qquad \|T_f\|_m\lesssim_m s^{-2}.  \tag{O2}
+\]
+The exterior $\mathcal O_s$ starts beyond $11s/2$ at the vertex. We give the extension of XXI (C5) on the next page, since the product of two gauge fields is sensitive to their relative frame.
+
+\pagehead{DLVIII \quad / \quad 3}{The mixed Hessian in the local proof}
+Use the common-frame variation $D$ with array $d^*(\chi_sG_0f)$ in a fixed color $u$. Set $Z=X_f^u$, $\tau=Z-DM$ with Wilson exponent $M$. For a unit exterior test $Y$ in $L^2$, the twice-integrated identity gives
+\[
+ \E[Y(Z^2)^\circ]=\E[Y(\tau^2+2DZ-D^2M)^\circ].
+\]
+All array envelopes in XXI, DXLIX remain valid since the two sources lie within bounded distance of the root. In the Hessian the direction is the same color for both sources. The derivative of the transport rotates about $u$, the first bracket is orthogonal to $u$, and a real trace with two copies of $u$ and one skew-Hermitian increment vanishes. Thus $2DZ-D^2M$ has exactly the second-order cancellation required by (C3), with the potential correction omitted. This argument uses the sum of the arrays in one frame, avoiding derivatives between two different trees.
+
+For precision, take the inner dyadic cutoff $l\asymp s^{.08}$. By (R4), the strip expansion and (C1), $\tau=T_f^u+B^{-1}P_2+O_m(l^{-.20}/B+l^3/B^2)$, with $P_2$ bounded in every fixed moment and pairing distinct colors. The inner Hessian correction is a polynomial divided by $B^2$ as in (C3). Applying (C4) against $Y$ and against $1$ bounds the cross and centered polynomial costs by $C(l^2s^{-3}/B+(1+l^4)s^{-1}/B^2)$. Both the squared remainder costs of (C2) and the Taylor costs of (C3) remain $O(s^{-4-.005})$. This proves (O2) by summing colors. The extra quartic term on page 2 costs $O(s^{-1}/B^2)$ after centering by the same (C4).
+
+Polarization now replaces each centered complementary product by the centered inner product of its two shell vectors against any exterior test, to error $O(s^{-4-.005})$ in conditional norm.
+
+\pagehead{DLVIII \quad / \quad 4}{The parity of the exterior prediction}
+Let $H_i$ be the prediction of $Q_i$ on the exterior of the sup ball of radius $6t$ about the cube center. By nesting and (O2), $\|H_i\|_2\lesssim t^{-4}$. It has a gauge-invariant version on a collar of width $w=O(t)$ in each coordinate, by locality of the Wilson conditional integral. The ball is reflection invariant and the conditional kernel equivariant, so $H_i$ has exactly the same parity as $Q_i$. These properties hold also on sufficiently long time rings. At spatial separations beyond $20t$ the covariance of $Q_i,Q_j$ equals that of $H_i,H_j$ by conditioning twice. The time lag can be arbitrary.
+
+For any spatial axis take the transverse normalized Fourier sum $Y$ of a fixed linear combination of the $H_i$. Use a symmetric slab of odd width $w$. For shifts $m$ with circular distance greater than $w$ the covariance $c_m$ of $Y$ with its translate is real nonpositive. Indeed on a time ring its axial slab insertion $A$ is antisymmetric under transpose by reflection. In a real eigenbasis of the spatial transfer with levels $\lambda_a\ge0$, for $w<m<L-w$ this gives
+\[
+ c_m=-\frac{\sum_{a,b}|A_{ab}|^2\lambda_b^{m-w}
+                            \lambda_a^{L-m-w}}{\sum_a\lambda_a^L}.
+\]
+The conjugate insertion accounts for complex transverse coefficients. Pass to infinite time at fixed periods and coupling as in XVIII, DXV.1.
+
+At zero axial frequency the sum of all $c_m$ is a variance, hence nonnegative. The nearby terms cost at most $(2w+1)\|Y\|^2$ in absolute sum. Thus the remote absolute sum costs at most the same, including equal transfer levels. Every axial frequency costs at most $2(2w+1)\|Y\|^2$. Iterating over the three axes yields
+\[
+ \boxed{\displaystyle\sup_q\left\|v^{-1/2}\sum_y e^{iq\cdot y}
+ H_i(y,0)\right\|_2^2\lesssim t^3 t^{-8}=t^{-5}.}                 \tag{O3}
+\]
+The same factor bounds the absolute lag covariance between any two such normalized sums by stationarity and Cauchy--Schwarz.
+
+\pagehead{DLVIII \quad / \quad 5}{The two-form reflection}
+For separated cubes at distance $n\to\infty$ with $n=o(t)$, apply (O2) at $s=\lfloor n/100\rfloor$ to each constituent. Project the second reading onto its own collar first, gaining $O(n^{-4})$ in pairing against the first replacement error, exactly as in XXI, DL.1. Then pair the second error against the first shell product. Rotate each pair together to a common frame by (R3). The joint moment argument of DL.2 uses only bounded linear combinations of the rescaled shell tests. The cross covariance between distinct boxes uses the original curl projection because $P\Delta=dd^*$ has finite range. Within-box pairings cancel by centering.
+
+At continuum displacement $z=(y,u)$ with $u>0$, let $w=y/|z|$, $a=u/|z|$. The scaled linear covariance is $O/(\pi^2|z|^4)$ with $O=\bigwedge^2(I-2zz^\top/|z|^2)$ by XX, DXLIII.8. In the ordered bases $i4$ and cyclic $jk$ it has blocks
+\[
+ O=\begin{pmatrix}A&C\\-C&-A\end{pmatrix},\quad
+ A=(1-2a^2)I-2ww^\top,\qquad C^\top=-C.
+\]
+Here $C_{ii}=0$ and $C_{ij}^2=4a^2w_k^2$ for distinct $i,j,k$, by expanding two-by-two minors. The lower blocks also follow from anticommutation with Hodge star. Wick contraction of the two complementary products therefore gives
+\[
+ \lim b^8\E[Q_i(0,0)Q_j(\lfloor by\rfloor,m)]
+       =-\frac{d(A_{ij}^2+C_{ij}^2)}{\pi^4|z|^8},
+ \qquad m/b\to u>0 .                                               \tag{O4}
+\]
+Each corner contributes identically at this order since its offset is bounded. The sum over $i,j$ of the numerator without $d$ is three by row orthogonality of $O$. At all separations $n\le20t+O(1)$ the two collar projections give a bound $C(1+n)^{-8}$ by choosing the radius proportional to the separation.
+
+\pagehead{DLVIII \quad / \quad 6}{Three directions in each rescaled band}
+For any $q$ with $bq\to p$, subtract the whole collar covariance in the spatial sum. By (O3) this costs $O(t^{-5})$, as does restoring the collar terms inside spatial radius $20t$. The remaining sum converges after rescaling by (O4) and the integrable bound on page 5. The sign in (O4) agrees with the physical transfer. For $m\ge1$ the lag covariance is
+\[
+ C_{ij,m}(q)=-\langle g_{i,q},K^{m-1}g_{j,q}\rangle
+\]
+because reversal of the time slab negates each reading, so prediction at the initial slice has the opposite sign to prediction at the terminal slice.
+
+At $p=0$, normalize $|z|^{-8}\dd^3y$ to a probability law. Its integral is $\pi^2/(8u^5)$. The variable $a^2$ has the beta law with parameters $5/2,3/2$ by radial substitution. Conditionally $w$ has uniform direction and squared length $1-a^2$. For $i\ne j$ one gets $\E w_i^2w_j^2=1/80$ and $\E a^2 w_k^2=1/16$. Thus the off-diagonal average of $A_{ij}^2+C_{ij}^2$ is $3/10$, and the diagonal is $4/10$ by the row sum. Since $\int_0^\infty z^4 e^{-u z}\dd z=24/u^5$, the positive moment argument of XXI, DL.4 gives (O1) by polarization. Its matrix has eigenvalues $1,1/10,1/10$ before the common prefactor. Every fixed open interval in the rescaled positive energy axis therefore eventually contains at least three linearly independent states in this odd sector at zero spatial momentum.
+
+For $Q=\sum_i Q_i$ and any $p$ the same row sum and Fourier integral of DL.4 give
+\[
+ b^5\|(\Pi_{x/b}-\Pi_{a/b})g_{Q,q}\|^2\longrightarrow
+       \frac{d}{64\pi^2}\int_a^x(z^2-|p|^2)_+^2\dd z .
+\]
+\status{The pseudoscalar has the same limiting coefficient as the scalar in the size range of (M7). At zero momentum the two sectors are orthogonal by spatial parity. The unrestricted scalar estimate remains open.}

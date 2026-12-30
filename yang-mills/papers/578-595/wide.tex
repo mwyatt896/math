@@ -1,0 +1,90 @@
+\pagehead{DXCIII \quad / \quad 1}{Remove the fixed power restriction on the grid}
+We now strengthen DXC.3--7. Under its cylinder hypotheses, enlarging the fixed geometric constant, (C7) holds for \emph{all} dyadic divisors $h\le b$ of the spatial periods. In particular (C11) holds for every such sequence with $h=o(b)$ and $b=o(t)$. This includes $h$ of order $b/\log b$ after rounding to a dyadic divisor on compatible lattices.
+
+Two changes are needed. We price the Taylor error of the flux by ordered sums, then price the low orders by summing contracted labels when they are created. Using only the absolute word length would leave $s^2/B$ at each Taylor order, which can exceed one.
+
+\sub{Where the words run}
+Fix a spatial face of a parent of side $2s$, $b^{.72}\le s\le b$. Take the common coordinate tree rooted at its lower corner. Each of the boundedly many straight child links in this frame is an ordered product of $O(s^2)$ signed plaquettes in this same frame. Each word uses a bounded number of coordinate sheets with bounded multiplicity.
+
+For detail take direction $i$ of the straight link. Move one unit $i$ edge backward across the later segments of the coordinate path in decreasing axis order. At each crossing with direction $j>i$, the $j$ edges of the strip are tree edges, since all coordinates later than $j$ are then zero. In the tree frame the product of the successive $ij$ faces telescopes to the change of the $i$ edge across the strip. Repeat for every unit of the straight link. For fixed $j$, the two varying coordinates are $i$ along the link and $j$ along the strip. Intermediate coordinates are fixed and later ones are zero. Distinct $i$ steps use distinct strips. Use the inverse word for a reversed link.
+
+All paths to these faces lie in a bounded union of such planes or lines, because one variable coordinate is the last possible nonzero coordinate. Each subword retains these properties.
+
+\pagehead{DXCIII \quad / \quad 2}{Taylor expansion by ordered sums}
+Apply the proof of (R3) to each word. The kernel $k$ remains summable on the bounded union of planes for the faces and the paths. Face letters have bounded multiplicity. Path edges can recur many times. Group their insertions once per shared edge with its common prefix as in DXCI.3--4. For the point variations use $R=\lfloor\min(\sqrt B,b)\rfloor$. Then the (R2) error is $O_p(B^{-1}+b^{-2})$ by (Y7). All uses of this error in (R3) multiply it by at most $C\sqrt N\lesssim b$, so the estimates remain uniform. This avoids imposing the extra size condition of DXCI at very large $\beta$.
+
+For each interval $I$ in each word put $A_j=\pm X_j/B$ in matrix coordinates and form
+\[
+ L_I=\sum_{j\in I} A_j,\qquad
+ U_I=\sum_{i<j\in I} A_iA_j+\tfrac12\sum_{i\in I} A_i^2.
+\]
+By (R3), the respective moment bounds are $C_p\sqrt{|I|}/B$ and $C_p |I|/B^2$. Pad the words with zero letters to a common power of two $N'\asymp s^2$. Use the maximum $Z$ of DXCI.5 with these two sums and $\gamma=2/5$, also maximizing over the fixed number of words. Then $\|Z\|_p\le C_p s/B$.
+
+For complex $z$ consider the ordered products of $\exp(z A_j)$. On a dyadic interval the error after $I_{\rm mat}+zL_I+z^2U_I$ is at most $C y^3$ when $y=|z| Z(|I|/N')^\gamma\le c$ for an absolute small $c$. To verify this by induction, the single-letter bound follows by Taylor. The two child errors cost at most
+\[
+  2^{1-3\gamma} C y^3(1+y+y^2)+C^2 y^6
+\]
+and the cross terms of the truncated products cost at most $3y^3$. First choose $C$ large and then $c$ small, using $2^{1-3\gamma}<1$.
+
+\pagehead{DXCIII \quad / \quad 3}{Separate the remainder from the coefficients}
+For $|z|\le c/Z$, shrinking $c$ if needed, all child link products are close to identity. The face flux has a bounded holomorphic extension in a fixed neighborhood there. The cutoff is one, the adjoints on the group can be replaced by inverses, and the contour formula and its parameter derivatives have uniform margins. Thus the flux Taylor coefficients in $z$ at zero have modulus at most $C(Z/c)^k$ at degree $k$. For $Z=0$ the path is constant.
+
+The remainder at one after degrees below 12 costs $O(Z^{12})$ on $Z\le c/2$ by Cauchy's estimate. On $Z>c/2$ this follows from the coefficient bounds and boundedness of the true flux on real link configurations. The chart exception on which a letter is not given by its log costs $O_p(s^{C_p}e^{-c_p\beta})$ in every fixed norm by XV (G1) and fixed moments. We obtain a second-norm error $O((s/B)^{12})$, which is $O(s^4 B^{-2}b^{-4})$ since $s\le b$, $B\ge b^{1.90}$.
+
+At degree $k$ the coefficients, apart from $B^{-k}$, are sums over ordered $k$-tuples of letter labels with bounded multiplicity and bounded color tensors. This follows from the product rule for the exponentials followed by Taylor of a fixed finite-dimensional function. Coincident letters are allowed. The degree-two term costs $O(s^4 B^{-2}b^{-4})$ against a centered unit test exterior to radius $C_0 b$ by the first line of (C8). Its proof allows the larger support here. Indeed the initial labels are inside radius $C b$ and none of the row estimates on DXC.4 needs the labels close together.
+
+\status{Only the remainder used the bound on the ordered products. Estimating the retained coefficients just by their number would fail at the next step.}
+
+\pagehead{DXCIII \quad / \quad 4}{Keep more than the first contraction}
+For $3\le k<12$ use radius $R=\lfloor b^{.89}\rfloor$ on every slot of DXC.4. Use its stopping rule. We count coefficients relative to the crude initial bound $C_k s^{2k} B^{-k}$. Discarded terms cost at most this bound times $O(b^{-10})$. Indeed there are at most a fixed number of steps, each positive step costs $O(b^{-.01})$, and a Taylor remainder costs at most $C R (b/B)^{20}$. We only need to recover the loss
+\[
+                         (s^2/B)^{k-2}\le b^{.10(k-2)}
+\]
+after pulling out $s^4/B^2$.
+
+A slot is born as an initial letter, a defect replacement or a child of a positive order. When a degree-zero derivative contracts two slots it removes them with kernel bounded by $C(1+|i-j|)^{-4}$. Assign that kernel to the later of their two birth labels. Order initial slots by position, and place the strip label after the incidence label within a first-order strip replacement. Choose all active slots by position. Hold the combinatorial choices fixed.
+
+The following birth types recover at least $.89$ in the exponent of $b$ for each assigned kernel.
+\begin{itemize}
+\item An initial label has $O(s^2)$ choices and bounded multiplicity on a bounded number of sheets. With a fixed partner the sum is $O(1)$, saving $s^2\ge b^{1.44}$ relative to the crude count. Ordered restrictions and coincidence conditions can be dropped in this upper bound.
+\item A defect with an assigned kernel costs $O(R^{-4}\log(2b))$ in place of a bounded row sum.
+\item For a first-order strip replacement, the strip sum with its kernel costs $O(1)$ in place of $O(b)$. The incidence sum with its kernel costs $O(1)$ in place of $O(R)$ by the square-summable convolution in XXIII, DLXXII.12.
+\end{itemize}
+
+\pagehead{DXCIII \quad / \quad 5}{Why the savings multiply}
+First sum the untouched terminal defect labels as smooth readings, bounding the product by $C R^{-2d'}$ for $d'$ survivors as in DXC.4. Every remaining sum is over internal labels. Remove these sums in reverse birth order, retaining the assigned kernels until their respective labels are summed. All rows have estimates uniform in the earlier labels. A consumed slot can be in at most one degree-zero contraction. Two kernels assigned to the same first-order strip step can both be used. First sum the strip label uniformly in the incidence location, then sum the incidence location. For a sibling contraction only the strip label is assigned. This proves the simultaneous savings without requiring independence of random variables.
+
+Let $z$ count zero-order contractions and let $D$ denote the positive derivative hits, each of order $l\ge1$. Let $F$ denote the positive replacements of a single slot. Degree counting gives
+\[
+        z=(k-d')/2+\sum_{F}l/2+\sum_D(l/2-1).
+\]
+Write $F_b$ for the replacements other than the first-order strip steps. Ignore all kernels assigned to children of $F_b$ or $D$. At worst we lose $l+1$ and $l$ such kernels per step respectively. The number $g$ still paid by page 4 satisfies
+\[
+           g\ge (k-d')/2-\sum_{F_b,D}(l/2+1).
+\]
+Here $\sum_{F_b,D}$ means the sum over their union. The order-$l$ cost of a derivative saves $.90l$. A replacement in $F_b$ saves $.90l-.89$ for $l\ge2$, and at least $1.01$ for a first-order term with no strip, by the row estimates of XXIII, DLXXII.9--11. Each saves at least $.45(l/2+1)$. The positive first-order strip steps never grow.
+
+Thus the combined saving $\sigma$ satisfies
+\[
+                \sigma\ge .89g+.45\sum_{F_b,D}(l/2+1)
+                    \ge .225(k-d').
+\]
+For $d'=2$ we also have $\sigma\ge .89$. Indeed either there is a paid kernel or one of $F_b,D$ occurs, since $k>2$.
+
+\pagehead{DXCIII \quad / \quad 6}{The charge comparison at every finer grid}
+A constant terminal vanishes against the centered test. An invariant one-slot tensor vanishes by simplicity. For every $d'\ge2$ the bound proved above gives
+\[
+               1.78 d'+\sigma\ge 4+.10(k-2).
+\]
+For $d'=2$ use $.89$ if $k-2\le4$ and $.225(k-2)$ otherwise. For $d'\ge3$ use $.225(k-d')$ directly. Thus the terminal cost times the initial coefficient sum is $O(s^4 B^{-2}b^{-4})$. All tensor contractions in this argument can be grouped by common color rotation before estimating, since the slot operations are equivariant and the flux itself is invariant.
+
+This proves (C10) also for $b^{.72}\le s\le b$. To pass to (C7) there is one more change. The probability estimate of (C3) may be useless at this range. Instead apply the proof of (R1) to each child square in the face and error terms using the modified point radius on page 2. Each square fits and $s^2\le b^2\ll B^2$. This gives the (C5) error $C_k h^{-3/2}(h/B)^k$, for instance at $k=12$, which after multiplication by $\beta b^{5/2}$ is $O(b^{13}B^{-10})=O(b^{-6})$ or smaller. The proof on DXC.6 goes through.
+
+\[
+ \boxed{\begin{gathered}
+       b=o(t),\quad h=o(b),\quad h\text{ a dyadic grid divisor}\\
+   \Longrightarrow\quad
+       b^{5/2}\|\Pi_{x/b}(Z_h-g_Q)\|_2\longrightarrow0 .
+ \end{gathered}}                                                  \tag{C12}
+\]
+Here $b\to\infty$ and the other cylinder hypotheses of DXC.3 remain in force. At $h$ comparable to $b$ the boundary cost after rescaling can be order one. This is a specific place to test the next change of scale.

@@ -1,0 +1,90 @@
+\pagehead{PROOF INPUT \quad / \quad 1}{The rough-face estimate on the full ring}
+For any fixed set $S$ of distinct faces on the four-dimensional ring and $0<t<1$, the estimate from IX and X is
+\[
+ \E\exp\left(\tfrac{t\beta}{2}\sum_{p\in S}V_p\right)\le C_t^{|S|/2},
+ \quad C_t=\frac{Z_{(1-t)\beta/2}}{Z_{(2-t)\beta}},\quad Z_s=\int e^{-sV(g)}\,dg .
+ \tag{G1}
+\]
+ Write $f_\beta=e^{-\beta V}$ and $\sigma=(1-t)/2$. Choose one axis as time and consider first a set of faces containing that axis. On these faces replace $f_\beta$ by
+\[
+                   f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta}).
+\]
+Convolution by $f_\beta$ is positive semidefinite by the power series of the exponential of a positive definite real character average. The second convolution is also positive semidefinite and is a contraction by mass one. They commute by centrality. Thus each new link convolution lies in quadratic order between zero and the old convolution.
+
+In one layer the electric operator is a tensor product of the link convolutions, commuting with vertex gauge averaging. Sandwiching with the unchanged spatial half weights preserves order. The new layers therefore obey $0\le T_i\le T$ even when their selected links differ. For time period $n$ the continuous kernels are Hilbert--Schmidt, and Schatten H\"older and eigenvalue monotonicity give
+\[
+ |\tr(T_1\cdots T_n)|\le\prod_i(\tr T_i^n)^{1/n}\le \tr T^n .
+\]
+No order of a product of noncommuting positive operators is used.
+
+By the matrix triangle inequality $V(h^{-1}g)\le2V(h)+2V(g)$. Substitution in the convolution with $f_\beta(h)$ in the first factor bounds the changed weight below by
+\[
+        \frac{Z_{(1+2\sigma)\beta}}{Z_{\sigma\beta}}
+                  f_{2\sigma\beta}(g)=C_t^{-1} f_{(1-t)\beta}(g).
+\]
+Comparison of partition functions now gives the moment bound with $t\beta$ and $C_t^{|S|}$ for this axis. For general $S$ take the four sublists of faces containing each axis. A face occurs twice. Apply H\"older with four equal exponents to the fourth roots of the four exponentials. This proves (G1), including its factor of one half.
+
+For fixed $t$ this constant is bounded uniformly as $\beta$ grows. Faithfulness gives a unique minimum with positive definite Hessian, so $Z_s\asymp s^{-\dim G/2}$ as $s\to\infty$.
+
+
+\pagehead{REVIEW \quad / \quad 1}{Four checks on the logic}
+\sub{Which reflections survive conditioning?}
+Width-one rectangles and the longitudinal face sign use the full law. Taking conditional expectations at arbitrary walls can spoil the reflected distributions. The conditional-box argument in CDLXIV uses its own estimates. In (P20) we insert a bounded outside function in an unconditional identity. We never need a uniform energy estimate for each exterior realization.
+
+\sub{Where can a cutoff change the answer?}
+For one test and one large cutoff, the pairing with $dd^*g$ is unchanged. With two very distant tests there are two cutoffs. Then the coefficient error must be added, as on page 84. For (P20) a smaller cutoff changes the whole observable. Its error is controlled by applying the large-cutoff identity to the difference before returning to the original slab.
+
+\sub{When does a change of frame affect the observable?}
+The norm removes one common rotation. It does not remove an independent rotation for each plaquette. Equation (P6) charges derivatives of path segments, and the spatial translate argument on page 80 estimates the rotation discrepancy. For a single point source we can order the paths to make one entire row agree exactly with straight transport.
+
+\sub{Which spectral statements use which limits?}
+The ground-state estimates first take the temporal limit at fixed spatial volume. In (P26) all periods can diverge jointly at fixed coupling before $\beta$ grows. Positive moments, and not convergence of individual eigenvectors, justify the latter limit. A vanishingly small weight at an exceptionally low energy can change the first excitation without appreciably changing any fixed number of correlations.
+
+\status{The estimates have been checked by separate derivations and adversarial review within this research session. They have not been verified in a proof assistant or externally refereed. No priority claim is made.}
+
+\pagehead{REVIEW \quad / \quad 2}{Reproducible finite checks}
+The accompanying archive contains the source, a single runner \texttt{check.py} and its recorded output. Each numerical suite has assertions. All nine passed in the preparation environment. These are tests of identities and limiting formulas on finite inputs, not certifications of uniform mathematical statements.
+
+{\small\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{File} & \textbf{Selected checks}\\
+\texttt{buffers.py}&512 frequency weights, 992 time integrals, 16 residual grids and 128 each of noncommutative cube identities and moving-frame derivatives.\\
+\texttt{blocking.py}&A discrete two-copy comparison over 131,072 ordered pairs, 6,573 spatial links for $\mathrm{SU}(2)$ checks, and threshold sweeps.\\
+\texttt{hamiltonian.py}&Perturbation margins, finite Hamiltonians, cube nullities, interface counts and two truncations of the radial comparison.\\
+\texttt{signed.py}&72 signed-change identities, 144 score comparisons, slow spectators and mixtures with a weak second signal.\\
+\texttt{channel.py}&Gaussian channels, contour shifts, 762 binary tests and 72 angular folds.\\
+\texttt{spectral.py}&Green functions, convolutions, edge constants and translated slab differences.\\
+\texttt{probe.py}&256 projectors, the filter, time inversion, 144 binomial series tests, Hankel matrices, asymptotic constants and four nonabelian temporal path checks.\\
+\texttt{window.py}&120 temporal inversions, 96 marked product transfers, 288 spectral windows and 480 correlated latent bit laws for the noise estimate.\\
+\texttt{point.py}&840 width-one tests in periodic two-dimensional cyclic models and ten lags for the Gaussian coefficient and moment ratio.
+\end{tabularx}}
+
+The checks involving toy models test individual steps only. For example, the cyclic models test reflection signs and strip inequalities without providing any evidence of a physical mass scale in four dimensions.
+
+\pagehead{REVIEW \quad / \quad 3}{Comparison with the literature}
+\sub{Positive transfer and lattice correlation length}
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{\emph{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}} (1977), and K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{\emph{Gauge field theories on a lattice}} (1978), supply the classical context for positivity. We give the particular kernel and reflection arguments needed here.
+
+S. Chatterjee, \href{https://arxiv.org/pdf/1803.01950\#page=9}{\emph{Yang--Mills for probabilists}}, Problem 5.1, asks a broader question about elementary plaquettes. Equation (P26) treats a real trace, parallel faces separated in one perpendicular direction, and periodic limits. It gives a rate for the divergence of the extended correlation length. It allows the inverse length to vanish already at fixed coupling. We do not obtain the full directional limit or arbitrary boundary conditions.
+
+\sub{Trace and perturbation comparisons}
+S. Chatterjee, \href{https://arxiv.org/abs/1602.01222}{\emph{The leading term of the Yang--Mills free energy}}, studies the leading free energy including a four-dimensional weak-coupling result for $U(N)$. Our (P22) concerns a trace divided by the vacuum contribution at a specified temporal size. It is a lower bound for a different normalization and does not compute a leading asymptotic coefficient.
+
+For product Hamiltonian stability compare D. A. Yarotsky, \href{https://arxiv.org/abs/math-ph/0412040}{\emph{Ground states in relatively bounded quantum perturbations of classical lattice systems}}, and S. Bravyi, D. DiVincenzo and D. Loss, \href{https://arxiv.org/abs/0707.1894}{\emph{Polynomial-time algorithm for simulation of weakly interacting quantum spin systems}}. CDLXVI gives its own constants and verifies the cell assumptions. These comparisons are targeted and do not establish novelty.
+
+\pagehead{REVIEW \quad / \quad 4}{What question survives the transformation?}
+The previous note asked how much of one answer survives across a time interval. The present note can measure a spectrum for a particular answer and bound the amount of information transmitted by many copies. The next question is whether we can bound what an arbitrary physical low-energy state could hide from a family of accessible observations.
+
+\sub{One precise obstruction}
+Suppose a continuum construction supplies a Hamiltonian $H$, vacuum $\Omega$ and a family of centered vectors $b_i$ whose span is dense in $\Omega^\perp$. To exclude the open interval $(0,m)$ it suffices to show
+\[
+        \langle b_i,\mathbf 1_{(0,m)}(H)b_i\rangle=0
+                     \qquad\text{for every }i
+\]
+with the same $m>0$. Indeed a projection with zero quadratic form on these vectors annihilates their span. This sufficiency test is elementary. Establishing its hypotheses is the problem. Bounds on a single $b_r$ with scale-dependent normalization do not show that such a family exists.
+
+\sub{A concrete next test}
+For an observable at fixed physical resolution, estimate its prediction from the disjoint walls of CDLXV. Then compare the prediction with and without one additional physical stride by the scores in CDLXVII. The needed estimate is a positive mean fractional loss uniform across a separating family, including late horizons. A bound for the conditional cell interiors alone leaves the marginal wall law uncontrolled.
+
+\sub{Continuum status}
+The \href{https://github.com/yang-mills-group/YM}{Yang--Mills group's assessment} of the October 2026 submission reports a construction result. The \href{https://github.com/yang-mills-group/OpenAI-YM-20261104}{associated verification package} explicitly separates it from a mass gap and uniqueness. We have not independently verified or used that construction. The \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten problem} requires nontrivial existence on $\R^4$ and a positive physical gap for every compact simple group. This note does not resolve it.
+

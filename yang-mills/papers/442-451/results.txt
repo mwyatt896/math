@@ -1,0 +1,43 @@
+--- sharp.py ---
+b=4, first positive values at widths 1,2,4: 2.15232, 3.17635, 3.90909
+b=8, first positive values at widths 1,2,4: 1.78617, 2.50968, 3.10344
+b=16, first positive values at widths 1,2,4: 1.63395, 2.23606, 2.73342
+b=32, first positive values at widths 1,2,4: 1.56477, 2.11338, 2.56123
+b=64, first positive values at widths 1,2,4: 1.53184, 2.05552, 2.47906
+30 two-pin cylinder form and projection tests passed (13-mode truncations).
+12 weighted sums verified, assuming retention of the leading mode.
+--- adverse.py ---
+9 stationary Fourier comparisons passed, including the pin Fisher and exact band losses.
+48 conditional Gaussian harmonic identities passed.
+12 weighted remainder checks passed.
+--- pin.py ---
+CDXLV F1, F2, direct loss, affinity and garbling: 97 finite channels passed
+CDXLV F3: 100 SU(2) path lifts and single-face second differences passed
+CDXLV heat overlap: 9000 ripple and 27000 Gaussian comparisons passed
+CDXLV infinite-return mode 1 lower log rate, b=64, s=8: 1.64811500
+CDXLV infinite-return mode 1 lower log rate, b=256, s=16: 1.85986269
+CDXLV infinite-return mode 1 lower log rate, b=1024, s=32: 1.93538686
+CDXLV infinite-return mode 1 lower log rate, b=4096, s=64: 1.96844612
+--- space.py ---
+32 ordered score, pin information and projected derivative tests passed.
+192 joint unitary rotations and 48 exchange bounds passed.
+Four full pair enumerations and 12 restricted exchange estimates passed.
+--- stable.py ---
+720 noncommuting window checks and 720 return-operator recursions passed.
+Fixed and rotating stochastic comparisons at 5 lengths passed.
+--- transfer.py ---
+216 complex row, nested projection and centered pressure checks passed.
+9 finite Cayley two-pin and zero single-pin tests passed.
+Radial heat ratios agree at two truncations and approach the tree constants.
+--- edge.py ---
+T2: direct reduced words through 9, nine moments and 201 generating function tests passed.
+T3: independent integrals and rescaled asymptote passed. Constant for (2k)^(-7/2): 0.03668092363
+Ratios from k=100 to 100000: 0.9242351 0.9919665 0.9991918 0.9999191
+--- binary.py ---
+B1: 12 complete rings of 59049 paths passed with complex observations.
+B2-B3: 72 weighted trees, including 36 small-loss cases. All threshold intervals tested.
+45 positive truncation tests passed.
+--- match.py ---
+C1-C2: 120 four-pin mixtures, identity costs and output-preserving permutations passed.
+C3: 64 random likelihood tables and four exact row/column recursions passed.
+All nine suites passed.

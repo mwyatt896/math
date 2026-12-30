@@ -1,0 +1,85 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XII}{Can a Wilson field preserve one bit?}
+Take a bounded gauge-invariant reading and subtract its value one physical stride later. Can an observer at a distant boundary ask a yes-or-no question whose answer stays the same throughout a stride and still says something about this difference?
+
+The test must allow two slices. In a reversible example, each slice alone carries exactly zero signal. Together the slices give a reflected pairing of order $k^{-7/2}$ at separation $2k$. This example shows what an argument using just one slice would have to rule out by additional Wilson structure.
+
+\sub{The main result}
+In the ordered limits, exponential decay of the reflected time difference is equivalent to exponential decay of its largest correlation with a persistent binary record. The question may change from slice to slice. Its answer must agree with high probability, measured relative to how uncertain the starting answer is given the far slice.
+
+On Wilson lattices the questions can be restricted to signs of gauge-invariant polynomials with a specified degree bound on each link. The argument uses no estimate on the number of slow eigenfunctions. See (B3), p.~46.
+
+\sub{Guide to the argument}
+{\renewcommand{\arraystretch}{1.26}\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{442--443} & The physical test and an exact threshold on a cylinder.\\
+\textbf{444--445} & How a derivative loses the rate and a finite motion restores it.\\
+\textbf{446--447} & Sparse changes to a slice and propagation of slow directions.\\
+\textbf{448--449} & A joint signal invisible at either slice alone.\\
+\textbf{450--451} & The binary criterion and the cost of matching opposite answers.
+\end{tabularx}}
+
+\status{The comparison works on the physical four-dimensional Wilson lattice. The required uniform decay estimate is open. The two-dimensional application does not construct a four-dimensional continuum theory.}
+
+\pagehead{CDXLII \quad / \quad 1}{A prediction with two fixed ends at reflection}
+Use the full periodic Wilson law on the four-dimensional lattice. Take independent probability Haar reference on one orientation per link, a compact connected Lie group with a bi-invariant metric and a faithful unitary representation $\rho$ of dimension $d_\rho$. For the oriented plaquette product $U_p$ set
+\[
+ V(g)=1-\Re\tr\rho(g)/d_\rho,\quad S=\sum_p V(U_p),\quad
+ d\mathbb P=Z^{-1}e^{-\beta S}d\text{Haar},\quad \beta>0 .
+\]
+Write $\lambda=\max_{|A|=1}\tr[-d\rho(A)^2]/d_\rho$. All periods are at least four. A stride is $b$ fine steps of spacing $a$ with $\ell=ab$ fixed. Use even time period $P=Nb$. Let $T$ translate forward one stride, $\Theta_t$ reflect through fine time $t$ linearly, reversing link orientations where appropriate. Take gauge-invariant $|F|\le1$ on $[0,Wb]$ for integer $W\ge0$. Put
+\[
+ G=F-TF,\quad
+ D_{2k}=\E[\overline{\Theta_0 G}\,T^{2k}G]=\E[\overline G\,\Theta_{-kb}G].
+\]
+Fix $k\ge2$ and $R_*=P/2-kb>(W+1)b$. Let $R$ be the spatial links at $R_*$ and $X_j$ those at $-j$. Expand the open slab $(-j,R_*)$ by moving only its left endpoint. Include all time connectors, leaving both endpoint spatial slices outside. For $1\le j\le kb$ put
+\[
+ \widehat H_j=\E[G\mid X_j,R],\quad H_R=\E[G\mid R],\quad
+ h_j=\widehat H_j-H_R,\quad v_j=\|h_j\|_2^2 .
+\]
+Locality makes $\widehat H_j$ the prediction from the whole exterior. Those exteriors decrease, so $v_j-v_{j+1}=\|h_j-h_{j+1}\|^2$. At $kb$ the two arcs are conditionally independent reflections. Their readings thus have identical conditional means, giving XI's exact identity
+\[
+               D_{2k}=\|\widehat H_{kb}\|^2=\|H_R\|^2+v_{kb}.\tag{P4}
+\]
+
+\pagehead{CDXLII \quad / \quad 2}{Remove what the far slice knows on its own}
+Write $K$ for the positive self-adjoint one-step Wilson transfer, $w=Wb$, $r=R_*-w-b$ and $l=P-R_*$. Center $F$ and insert it over $w$ steps by a kernel $A$, using multiplication for $w=0$. XI gives
+\[
+ \|H_R\|_2\le\frac b e\left(\frac1r+\frac1l\right)\|F-\E F\|_2 .\tag{P5}
+\]
+Indeed the pairing with $f(R)$ times $\tr K^P$ is the trace of
+$M_{\bar f}(K^l A K^{r+b}-K^{l+b} A K^r)$. On eigenvalues $\lambda_i\ge\lambda_j>0$ the multiplier has absolute value $\lambda_i^{P-w}x^r(1-x^b)$ with $x=\lambda_j/\lambda_i$. Its last two factors cost at most $b/(er)$ by $1-x^b\le-b\log x$. Zero eigenvalues vanish. Bound the remaining sum by
+\[
+ \sum_{i,j}|(M_{\bar f})_{ji}A_{ij}|\lambda_i^{P-w}
+ \le[\tr(K^P M_{|f|^2})\,\tr(K^{P-2w}AA^*)]^{1/2}.
+\]
+The second trace divided by $\tr K^P$ pairs two reflected copies sharing an endpoint and is at most the centered second moment by Cauchy--Schwarz. The other triangle uses $l$ and $A^*A$. Taking $f=H_R$ proves (P5).
+
+\sub{Which rate would give a physical gap?}
+The star means refinement at fixed physical lengths, followed by volume growth at fixed $k$ along compatible extractions. Thus (P5) vanishes. Suppose the limiting positive transfer moments for each fixed bounded replacement satisfy
+\[
+ D(k)=\lim_*D_{2k}=\int_{[0,1]}x^{2k}(1-x)^2\,d\mu_F(x).
+\]
+A common upper decay rate $D(k)\le C_F e^{-\gamma k}$ excludes mass in $(e^{-\gamma/2},1)$ by testing compact subintervals. With $x=e^{-\ell E}$ this excludes $0<E<\gamma/(2\ell)$. One needs a total family of physical words, the separated approximation bounds of VII--VIII and a common $\gamma$ at every fixed accuracy. Existence, reconstruction, nontriviality and the vacuum requirements remain separate.
+
+\pagehead{CDXLII \quad / \quad 3}{Where the earlier prediction test stops}
+Fix $R$. Write $X=X_j$, $U=(X_{j+1},X_{j-s})$, $1\le s\le j$, and $\nu$ for the law of $X$ given $R$. For the conditional density of the two pins $U$ given $X,R$ put
+\[
+ \xi=\nabla_X\log p(U\mid X,R),\quad
+ \mathcal I_s=\E[\xi\xi^*\mid X,R],\quad
+ J_s=\mathcal I_s+\varepsilon I,\quad
+ \mathcal K_j=\nabla_\nu^*J_s^{-1}\nabla .
+\]
+Use the closed form with $\varepsilon>0$ at fixed cutoff. For $Af=\E[f(U)\mid X,R]$ the score identity $\nabla Af=\E[(f-Af)\xi\mid X,R]$ gives
+$\|Af\|^2+\|J_s^{-1/2}\nabla Af\|^2\le\|f\|^2$
+by directional Cauchy--Schwarz. Hence $AA^*\le(I+\mathcal K_j)^{-1}$. Predicting from $U,R$ improves upon using only $X_{j+1},R$. Integrating over $R$ gives
+\[
+ v_j-v_{j+1}\ge u_{j,s}:=\E\operatorname{Var}(\widehat H_j\mid U,R)
+ \ge\langle h_j,\mathcal K_j(I+\mathcal K_j)^{-1}h_j\rangle .\tag{P1}
+\]
+Here complex variance uses squared modulus. For $c>0$ write
+$E_j={\bf1}_{(0,c/b)}(\mathcal K_j)$, $e_j=\|E_j h_j\|^2$ and $\theta=b/(b+c)$. Only fiber constants have eigenvalue zero, and $h_j$ is orthogonal to them. Iterating $v_{j+1}\le\theta v_j+(1-\theta)e_j$ gives
+\[
+ D_{2k}\le\|H_R\|^2+4\theta^{kb-1}
+       +(1-\theta)\sum_{j=1}^{kb-1}\theta^{kb-1-j}e_j .\tag{P6}
+\]
+By projection $e_j=\sup_{\|f\|\le1,\,E_j f=f}|\E[\bar f G]|^2$, the overlap in XI (P7). The next sections test when that overlap measures a genuine failure of decay. Readers interested in bypassing the metric can go directly to p.~40.
+

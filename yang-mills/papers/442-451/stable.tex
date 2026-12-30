@@ -1,0 +1,101 @@
+\pagehead{CDXLVII \quad / \quad 1}{Propagate the slow spaces themselves}
+In XI (P6) each layer pays for its component outside the slow subspace. The component inside can also decay while passing between those subspaces. We give a test of that decay which accounts for transfer back into them.
+
+Use the opposite cut of XI (P4) with fixed $k$ and its actual periodic return. Let $\mathcal H_j$ consist of functions of $(X_j,R)$ centered conditionally on $R$, in the ring norm. Prediction evolves by the contractions
+\[
+ A_j f=\E[f(X_j,R)\mid X_{j+1},R],\qquad
+ h_j=\E[G\mid X_j,R]-\E[G\mid R],\qquad h_{j+1}=A_jh_j .
+\]
+Here $G=F-TF$. The last identity follows by the conditional independence of the two arcs given $X_j,R$. Write $v_j=\|h_j\|^2$. Work with orthogonal projections $E_j$ in $\mathcal H_j$, $Q_j=I-E_j$, and positive weights $\gamma_j$ such that
+\[
+        v_j-v_{j+1}\ge\gamma_j\|Q_jh_j\|^2 .
+\]
+XI (P1) gives this for its slow spectral projections (P6), with $\gamma_j=c/(b+c)$. Any null directions not excluded by centering must be included in $E_j$.
+
+\sub{Two maps into the next slow subspace}
+On $E_j\mathcal H_j$ and $Q_j\mathcal H_j$, respectively, put
+\[
+ B_j=E_{j+1}A_j E_j,\qquad C_j=E_{j+1}A_j Q_j.
+\]
+Write $B_{t:i}=B_{t-1}\cdots B_i$, with empty product the identity on the indicated space. Set $x_j=E_j h_j$, $y_j=Q_j h_j$. On a window $[a,d]$ the exact recursion gives
+\[
+ x_t=B_{t:a}x_a+\sum_{i=a}^{t-1} B_{t:i+1} C_i y_i .
+\]
+Simply multiplying the slow compressions omits the sum. It can change the limiting exponent even if every $B_i$ is a scalar in suitable bases.
+
+\pagehead{CDXLVII \quad / \quad 2}{Price the return into slow directions}
+Form the positive operator on $E_t\mathcal H_t$
+\[
+ L_t=\sum_{i=a}^{t-1}\gamma_i^{-1}
+      B_{t:i+1} C_i C_i^* B_{t:i+1}^*,\qquad L_a=0 .
+\]
+It obeys $L_{t+1}=B_t L_t B_t^*+C_t C_t^*/\gamma_t$. The entries needed are single-step ones. For example
+\[
+ C_i C_i^*=E_{i+1} A_i A_i^* E_{i+1}-B_i B_i^* .
+\]
+The adjoint $A_i^*$ is reverse conditional prediction with the same pin and joint distribution. Since $\sum_{i=a}^{d-1}\gamma_i\|y_i\|^2\le v_a-v_d$, the norm of the omitted sum through $t$ is at most $\sqrt{\|L_t\|(v_a-v_d)}$. Indeed, if $U$ sends $(\sqrt{\gamma_i}y_i)_{i<t}$ to that sum, then $U U^*=L_t$.
+
+For $a\le m<d$, define
+\[
+ \eta=\sum_{t=m}^{d-1}\gamma_t,\qquad
+ M=\eta^{-1}\sum_{t=m}^{d-1}\gamma_t\|L_t\| .
+\]
+The main estimate is
+\[
+ \boxed{\quad
+ \sqrt{v_d}\le\|B_{m:a}x_a\|+
+                    \sqrt{M+\eta^{-1}}\sqrt{v_a-v_d}.\quad} \tag{SW1}
+\]
+Use the root mean square with weights $\gamma_t/\eta$ on the final part of the window. It dominates $\sqrt{v_d}$ for the pairs $(x_t,y_t)$ by monotonicity. The pairs $(B_{t:a}x_a,0)$ have norm at most $\|B_{m:a}x_a\|$. The squared error in the first coordinate averages to at most $M(v_a-v_d)$, and the second contributes at most $(v_a-v_d)/\eta$. Apply the triangle inequality.
+
+\sub{A purely local sufficient bound}
+If $C_iC_i^*\le C\gamma_i(I-B_iB_i^*)+\gamma_i r_i I$ with $r_i\ge0$, then $L_t\le(C+\sum_{i=a}^{t-1}r_i)I$ by telescoping. The ordinary contraction bound only gives $C_iC_i^*\le I-B_iB_i^*$, missing a factor of order $1/b$.
+
+\pagehead{CDXLVII \quad / \quad 3}{Only directions surviving composition matter}
+Choose $0<r<1$. On the initial slow space set
+\[
+ P={\bf1}_{(r^2,1]}(B_{m:a}^*B_{m:a}).
+\]
+A direction orthogonal to $P$ can have large slow projection at every early step. Its compressed propagation to $m$ still has norm at most $r$ times its initial norm. On the actual trajectory,
+\[
+ \|B_{m:a}x_a\|^2\le r^2 v_a+(1-r^2)\|P x_a\|^2,
+ \qquad
+ \|P x_a\|=\sup_{\substack{f\in{\rm ran}\,P\\ \|f\|\le1}}
+       |\E[\overline{f(X_a,R)}G]| .
+\]
+Conditioning on $X_a,R$ gives the equality since $f$ is orthogonal to every function of $R$. This restricts XI (P7) to the initial slow directions that still pass the product test.
+
+Suppose $\|P x_a\|\le p\sqrt{v_a}+\epsilon$, $0\le p<1$, and $M+\eta^{-1}\le J$. Put $\rho=\sqrt{r^2+(1-r^2)p^2}$. Then $\|B_{m:a}x_a\|\le\rho\sqrt{v_a}+\epsilon$. By (SW1) and $\sqrt{v_a}-\sqrt{v_d}\le\sqrt{v_a-v_d}$,
+\[
+ v_d\le v_a-\frac{\big((1-\rho)\sqrt{v_a}-\epsilon\big)_+^2}
+                         {(1+\sqrt J)^2} .
+\]
+In particular $P=0$ suffices for the overlap test, regardless of $\|x_a\|$.
+
+\sub{Conversion to a rate}
+If at least $\alpha k$ disjoint windows in $[1,kb]$ (endpoints may touch) meet these tests with fixed $r,p,J$ and $\alpha>0$ and errors vanishing uniformly over those windows in the ordered limits for each fixed large $k$, put
+$q=1-(1-\rho)^2/(1+\sqrt J)^2$. Since $v_a\le4$, each good window gives $v_d\le qv_a+O(\epsilon)$. Retain only $\lceil\alpha k\rceil$ of them. XI (P4)--(P5) then give $\limsup_*D_{2k}\le4q^{\alpha k}$. Under the field hypotheses of XI this excludes energies in $(0,-\alpha\log q/(2\ell))$ for common parameters across the required readings and accuracies.
+
+\pagehead{CDXLVII \quad / \quad 4}{Why slowly rotating spaces can mislead}
+These tests concern transition operators, without assuming Wilson geometry in the following examples. Take a chain with uniform marginal on four points, $\Pi$ uniform refresh, $e=(1,1,-1,-1)/2$, $f=(1,-1,1,-1)/2$. Use Euclidean coordinates throughout, differing from the probability norm by a common factor. For a unit $w_j$ in their span define
+\[
+ A_j=tI+(1-t)\Pi+(\tau-t)w_jw_j^*,\quad
+ t=\sqrt{b/(b+1)},\quad E_j=w_jw_j^*,\quad \gamma_j=1/(b+1).
+\]
+For $t\le\tau<1$ the required decrement holds on centered inputs. The matrices below are symmetric stochastic and positive definite, giving actual conditional transfers for an inhomogeneous chain.
+
+First take $w_j=e$, $\tau=1-1/(4b)$. All entries are strictly positive. For $h_0=e$, every $y_j=0$, so the one-layer fast-component test alone gives zero. Yet $C_j=0$, and $B_{\lfloor b/2\rfloor:0}$ has norm tending to $e^{-1/8}$. The window test with $d=b$ certifies a positive rate.
+
+Now take $u=b^{-1/2}$,
+\[
+ w_j=\cos(u)e+(-1)^j\sin(u)f,\qquad
+ \tau=t+(1-t)/(1+4u).
+\]
+Entries are strictly positive since $|(w_j)_l(w_j)_s|\le(1+2u)/4$. In moving bases $B_j$ has scalar $z=\tau\cos(2u)$, with $z^b\to e^{-2}$. Nevertheless $\|(I-A_j)e\|\le(1-\tau)+(1-t)\sin(u)=O(b^{-3/2})$. By telescoping contractions, $A_{b-1}\cdots A_0e\to e$. Here
+\[
+ L_b=\frac{t^2\sin^2(2u)}{\gamma_0}\frac{1-z^{2b}}{1-z^2}
+       \sim b(1-e^{-4}).
+\]
+The same linear growth holds through the last half of the window.
+
+\status{A product norm test alone can report spurious contraction. If every centered direction is slow, that test also reduces to the original transfer question. The Wilson task is to control the compressed products, the incoming contribution and the residual pairing separately.}

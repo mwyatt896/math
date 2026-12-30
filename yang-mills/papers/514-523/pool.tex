@@ -1,0 +1,35 @@
+
+\pagehead{DXIX \quad / \quad 9}{Putting the squares back on the grid}
+Under DXIV's assumptions every radius $h\le r\le h^2$ in (R1) is allowed for sufficiently large $h$. Indeed $r^7\le h^{14}$ and $r^{5/3}\le h^{10/3}=o(h^{7/2})$. Choose $r=h^2$ for the lag. The slice $X_{10h^2}$ is outside each enlarged interior. Project each translated reading onto this slice separately to obtain
+\[
+ \|K^{10h^2}F\|_2\le C h^{-5},\qquad
+ \boxed{\quad\Chat_{20h^2}(q)\le C N h^{-10}.\quad}                \tag{8}
+\]
+Only the triangle inequality for the Fourier sum was used. At this radius many interiors overlap.
+
+\sub{Two independent interiors at the scale of each pair}
+For an equal-time pair with periodic sup distance $u>12h$, take
+\[
+ r=\max\{h,\min(h^2,\lfloor u/13\rfloor)\}.
+\]
+Their interiors are separated. The conditional means on the common exterior are the single-box predictions, because the local kernels depend only on the boundary. Conditional independence and (R1) give $|\Cov(F_0,F_j)|\le Ch^6/r^8$. There are at most $C 2^{lp}$ sites in the shell $2^ph\le u<2^{p+1}h$ by the pitch bound. Up to distance $13h^2$ the shell cost is at most $C h^{-2}2^{(l-8)p}$. Beyond that distance charge $Ch^{-10}$ per pair. Thus
+\[
+                 |\Chat_0(q)-1|\le C(h^{-2}+Nh^{-10}).           \tag{9}
+\]
+Conversely for a normal pitch $16h$ with at least three sites in that direction, DXVIII gives $\Chat_0(0)\ge1+c h^{-2}$. Start (6) with that axis. The other increments are nonnegative. This lower bound concerns equal time.
+
+\pagehead{DXIX \quad / \quad 10}{The gain and its cost in volume}
+For a coefficient vector of Euclidean norm one let $A=\sum_j c_j\tau_j F$. All momentum bounds extend to $A$ by translation invariance. In particular, using the lower bound from (1) and the time spectrum,
+\[
+ \boxed{\frac{\|\Pi_{1/b} A\|^2}{\|A\|^2}
+   \le\frac{C e^{20h^2/b} N h^{-10}}{1-C'h^{-2}}.}              \tag{10}
+\]
+This includes the spatially uniform sum. For full three-dimensional grids of pitch comparable to $h$, with all spatial periods comparable to $h^{7/2}$, $N\asymp h^{15/2}$ and the bound is $O(h^{-5/2})$ if $h^2/b$ stays bounded.
+
+\sub{Where the estimate becomes insufficient}
+If $\beta\asymp\log b$, $h=\lfloor\beta^\alpha\rfloor$ with $0<\alpha<1/14$, and the spatial periods are comparable to $b$, then $N$ can be of order $(b/h)^3$. No fixed inverse power of $h$ cancels this factor. This is an example scaling family, without a derivation of its physical length scale. A bound for a single observation would also leave other observations to treat.
+
+\sub{What to sum instead of repeating a local improvement}
+For dyadic distances beyond $13h^2$ formula (7) still applies. Alternatively let $\nu_i$ be the spatial ratio measures in (6). The near pairs already controlled in (9) can be separated from the distant pairs before estimating the latter. The remaining term in the elementary bound is $Nh^{-10}$, paid by using the same maximal radius even for very distant pairs. A proof for arbitrary volume needs information about those correlations or a different control of the retained signal.
+
+\status{This is where the dimension of the question matters. In DXX we change the function of the same scalar observable. We then ask how many independent functions can still carry the signal at a given momentum.}

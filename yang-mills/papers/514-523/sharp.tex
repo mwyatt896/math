@@ -1,0 +1,69 @@
+\pagehead{DXVIII \quad / \quad 1}{Two parallel Wilson squares}
+On the stationary cylinder take two equally oriented $h$-squares in the $(1,2)$ plane with lower corners $0$ and $D e_3$, $D=16h$. Use the assumptions of XVII, DIV, with $k=1$, simple Lie algebra, $\beta\ge h^{14}$ and shortest spatial period at least $100h^{7/2}$. Write $B_i=\exp[-(\beta/h)V(W_i)]$ for the two holonomies and $F_i$ for their centered, variance-one readings. We will show
+\[
+                      c h^{-2}\le \E F_1 F_2\le C h^{-2}.
+\]
+\sub{Enlarge the cutoff, keeping the current fixed}
+Transport the second square to the first root on the straight connector in direction 3. Put this direction first in the coordinate paths of XVII. Use $Y=\sqrt{\beta/h}\,\ell(W)$ in the common frame, with $d=\dim G$ colors per square. Each face sheet $f_i$ has the chosen color with coefficient $1/\sqrt h$ on one square. Its boundary $J_i$ is the signed current in that color. The two connector traversals cancel. Write
+\[
+ Q_{ij}=\langle J_i,G_0J_j\rangle,\qquad
+ Q=\begin{pmatrix}q_h&u_h\\u_h&q_h\end{pmatrix}\otimes I_d,
+ \quad G_0=\Delta^{-1}\ \text{on }\mathbb Z^4 .
+\]
+Here $i,j$ index square and color together. The diagonal $q_h$ is bounded above and away from zero by XVII, DVI. Use the cutoffs of that section with
+\[
+ R=\lfloor h^{17/12}\rfloor,\quad H=h^{3/2},\quad
+ \gamma=H/R^2\asymp h^{-4/3}.
+\]
+Take $\chi$ equal to one through radius $3R$ and zero beyond $5R$, with derivatives at scale $R$. In the notation of XVII, $g_i=\chi G_0 f_i$, $a_i=d^*g_i$, $D_i=D_{a_i}$ is the divergence-free variation, $T_i^0=\langle f_i-\Delta g_i,X\rangle$, $e_i=Y_i-D_i(\beta S)$ and $L_{ij}=D_iY_j-Q_{ij}$. The next estimates are in the unweighted stationary law. The auxiliary scale $R^2$ fits all spatial periods, and time margins can be chosen arbitrarily large.
+
+The shell estimate uses the smooth-test argument of XVII, DV, at this enlarged radius. Its reflection step drops the assumptions on the first two moments of the shell coefficients. For the parts with moments canceled, the relative errors after division by $\gamma$ are bounded by
+\[
+ C\left(\frac{R^4(1+\log R)}{\sqrt\beta}+\frac{R^4}{(R^2)^2}\right)=O(1).
+\]
+This checks the relevant scales directly. No full coarse grid of span $R$ is observed.
+
+\pagehead{DXVIII \quad / \quad 2}{A second interpolation}
+The cutoff residual has sup norm $O(H/R^4)$ on its shell, where $|da_i|\le CH/R^4$. Hence XVII (5) gives $\|T^0\|_2\le C\gamma$. That estimate scales linearly in $H$. Gauge invariance gives $\E T^0=0$ by the lack of fixed color vectors. With $\|a_i\|_\infty\le C/\sqrt h$, XVII (4) gives
+\[
+ \|D_jT_i^0\|_2\le C(\gamma^2+HR/\sqrt{h\beta}).
+\]
+The words and their connectors have length $O(h)$ at distance $O(h)$ from the root. Thus their transformed links cost $O(h/\sqrt\beta)$ in every fixed moment norm. The quadratic word and face errors in XVII, DVI cost $O(h^{7/2}/\sqrt\beta)$ after scaling. The variation error in XVII (3) costs $O(HR^2/\sqrt\beta)$ since $\|a_i\|_1+\|dg_i\|_1\le CHR$. The $O(h)$ differentiated slots cost $O(1/h)$ each with rotation and log errors $O(h^2/\sqrt\beta)$. Therefore
+\[
+ \|e-T^0\|_2\le C(h^{7/2}+HR^2)/\sqrt\beta=O(h^{-8/3}),
+ \qquad \|L\|_2\le Ch^2/\sqrt\beta .
+\]
+For independent $Z\sim N(0,Q)$ put $Y_t=tY+\sqrt{1-t^2}Z$. For a smooth function $U$ of the links alone and a bounded smooth test $f$ with bounded derivatives through order three, integration by parts gives, summing repeated indices,
+\[
+ \frac{d}{dt}\E[U f(Y_t)]
+ =\E[(U e_i+D_i U)\partial_i f(Y_t)+t U L_{ij}\partial_{ij} f(Y_t)] .
+\]
+Indeed, in the term with $Y_i=e_i+D_i(\beta S)$, Haar integration moves $D_i$ onto $U\partial_i f(Y_t)$ with positive sign. The Gaussian derivative cancels the $tQ$ term. The formula is first for $0<t<1$, with continuous limits for the expectations. Take $U=T_j^0$ and replace $f$ by $\partial_j f$. The initial value is zero. The derivative is $O_f(h^{-8/3})$ since $\|T^0\|_2\|e\|_2=O(\gamma^2)$, $\|D T^0\|_2=O(\gamma^2)$ and $\|T^0\|_2\|L\|_2=O(\gamma^2)$. Now take $U=1$ and replace $e$ by $T^0$ up to the stated error. Integrating to the endpoint gives
+\[
+                  |\E f(Y)-\E f(Z)|\le C_f h^{-8/3}.
+\]
+
+\pagehead{DXVIII \quad / \quad 3}{The local variance scale is attained}
+Inside a small chart $V(\exp x)=|x|^2/2+O(|x|^4)$ in the trace metric. Thus $B_i$ differs from $\exp(-|Y^{(i)}|^2/2)$ by $O(h/\beta)$ there, using the Gaussian decay to absorb the fourth power. The complement has probability $O(h^4/\beta)$ by the word bound. The interpolation applied to the two Gaussian tests, their squares and product gives
+\[
+\begin{aligned}
+ \operatorname{Var}(B_1)&=(1+2q_h)^{-d/2}-(1+q_h)^{-d}+O(h^{-8/3}),\\
+ \operatorname{Cov}(B_1,B_2)&=\big[(1+q_h)^2-u_h^2\big]^{-d/2}
+                  -(1+q_h)^{-d}+O(h^{-8/3}).
+\end{aligned}
+\]
+These formulas use $\E\exp(-Z^\top Z/2)=\det(I+Q)^{-1/2}$ for the joint test. The variance stays bounded below since $q_h$ stays in a compact subinterval of $(0,\infty)$.
+
+\sub{A positive contribution from parallel sides}
+Summing the four parallel pairs and their opposite sides gives
+\[
+ u_h=\frac4h\sum_{a,b=0}^{h-1}
+ \big[G_0(a-b,0,D,0)-G_0(a-b,h,D,0)\big].
+\]
+The Green bound gives $u_h\le C/h$. For the reverse inequality integrate the product of four one-dimensional heat kernels $p_t$ over $t>0$. The bracket has nonnegative integrand since $p_t(0)\ge p_t(h)$ by Fourier inversion. On $h^2\le t\le 2h^2$, every other factor and $p_t(0)-p_t(h)$ are bounded below by $c/h$. Indeed
+\[
+ hp_{v h^2}(m)=(4\pi v)^{-1/2}\exp[-(m/h)^2/(4v)]+o(1)
+\]
+uniformly for $1\le v\le2$ and $|m|\le16h$, by scaling frequency by $1/h$ in the Fourier integral with multiplier $e^{-2t(1-\cos\theta)}$ and using Gaussian domination. The bracket is at least $c h^{-2}$, giving $u_h\ge c/h$. The leading covariance is comparable to $u_h^2$ by the mean value theorem and the error is $o(h^{-2})$. This proves the stated bounds.
+
+\status{Given the common exterior of the two disjoint interiors of XVII (19), the two readings are independent. By translation and locality their exterior predictions have equal variance. Cauchy--Schwarz therefore gives $\|\E[F_1\mid\mathcal O]\|_2^2\ge c h^{-2}$. Improving that local power alone cannot settle collective recovery.}

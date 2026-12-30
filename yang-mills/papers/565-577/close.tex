@@ -1,0 +1,96 @@
+\pagehead{DLXXVII \quad / \quad 1}{Rotate the time filter into space}
+DLXIX.8--9 controls the scalar endpoint at $q=0$. For clarity we now prove the extension to all momenta, including grids where some coordinates can approach zero arbitrarily fast within (Z5). We can take the smaller exponent in (Z5) for all the arguments. Use $T_*=nR$ as in DLXIX.10 and the same $W$ as on DLXIX.14. Let
+\[
+ R_0(q)=\sum_y e^{-iq\cdot y}\E[W(0,0)W(y,0)]\ge0,\qquad a=2\pi/r.
+\]
+If some $|q_i|\ge a$ (principal angles), then at every prescribed coupling
+\[
+                      R_0(q)\lesssim T_*^{-5}.                    \tag{N1}
+\]
+Indeed rotate the proof of (Z7) to put $i$ first in the coordinate tree. This relabels an embedded box and the scalar cell. It needs no symmetry between the spatial period and the infinite time direction. All shifts fit since $n^8r=o(R)$ and every fixed multiple of $T_*$ fits. For $1\le h\le r$ translate one reading in direction $i$ by the polynomial $P_n(U_{h e_i})$. On the Fourier sum this multiplies $R_0$ by $P_n(e^{ihq_i})$ up to conjugation.
+
+Within spatial distance $(C_0+40)T_*$ the absolute sum costs $O(T_*^{-5})$ by the per-cell second norm $O(T_*^{-4})$ and the bounded coefficient sum. Outside that region every translated covariance equals the corresponding $DD$ covariance. Apply (Z7) with the first cell as exterior test and sum using (Z5). The total is still $O(T_*^{-5})$. The mean real multiplier over $h$ is at least $5/12$ by DLXIX.14, proving (N1).
+
+\status{A single spatial coordinate suffices for (N1). In particular the other two components are allowed to be exactly zero.}
+
+\pagehead{DLXXVII \quad / \quad 2}{Fill the remaining spatial cube}
+Use the equal-time sum $S_0$ for $D$. Put $R=2^{-3}\sum_{\sigma\in\{\pm1\}^3}R_0(\sigma q)$ with componentwise signs and $A_0=S_0-R$. Thus $R_0\le8R$, $R(0)=R_0(0)$ and (N1) persists. The tree used for $W$ could break separate evenness before this averaging. In each spatial coordinate $i$ the third divided differences of $S_0$ in $z_i=2(1-\cos q_i)$ on distinct grid nodes are nonpositive. To check it first close the time direction on an even ring. At fixed time the transverse Fourier sum of the centered scalar slab in axis $i$ gives a symmetric insertion. As in DLXXIII.3 all ratios $u$ here are nonnegative by the Wilson transfer. The derivative in $z_i$ of each paired term is a nonpositive constant times
+\[
+                     ((1-u)^2+u z_i)^{-2}.
+\]
+The third derivative is therefore nonpositive. Take limits in the finite sum at $u=1$, use absolute convergence of the trace expansion, then let time go to infinity at fixed spatial periods. This proves the divided difference assertion, including one zero node.
+
+$A_0$ is separately even. Its coordinate Fourier coefficients are bounded by $C(1+|l|)^{-6}$ uniformly in the remaining momentum. Indeed sum the compact covariance difference over the two remaining spatial coordinates using the power-eight bound and the $O(T_*^{-8})$ residual term within radius $20T_*+O(1)$. Truncation at $|l|\le1/a$ thus costs $O(a^5)$. The third derivative of the retained polynomial in $z_i$ is $O(1/a)$ by the Chebyshev bound.
+
+If $0<|q_i|<a$ interpolate at angles $0,u_1,u_2$ on the grid with $2a\le u_1\le3a$ and $4a\le u_2\le5a$, possible since $L_i/r\to\infty$. The coefficients are bounded, the last is nonpositive and the error for $S_0$ is nonpositive. The error for $A_0$ costs $O(a^5)$ including truncation. Thus (N1) and positivity give
+\[
+ R(q)\le C R(q\text{ with }q_i=0)+C r^{-5}.
+\]
+Iterating and using DLXIX.9 and 14 gives $\sup_q R_0(q)\lesssim r^{-5}+r^{-1}|\chi-c_*|$. This proves the claimed scalar extension through zero by the same undifferenced moments.
+
+\pagehead{DLXXVII \quad / \quad 3}{Reach the endpoint in the selected law}
+There is a second extension. It uses the pressure matching in DLXXII. Given $\beta_0\ge t^{3.80}$ we can choose $\beta\in(\beta_0,2\beta_0)$ and a state of DLXXIII such that (L8) holds with $a=0$ for \emph{every} $b\to\infty$ with $b=o(t)$. One choice at each $t$ works simultaneously for all momenta. No auxiliary radius $r<t$ is needed.
+
+Use the weight $w$ and the nonnegative lower limit $h$ of DLXXIII.4. Denote by $p_v$ the original cylinder pressure. By (V2), with $A_*(\beta)=a_t-\beta a_t'$,
+\[
+ \begin{aligned}
+ \int wh &\le \lim_{v\to\infty}\int(w\beta^2)''p_v\\
+   &=\int (w\beta^2)'\frac{a_t}{\beta}+O(t^{-4})
+     =\int w A_*+O(t^{-4}).
+ \end{aligned}                                                     \tag{N2}
+\]
+Here the spatial periods tend to infinity and $\int|(w\beta^2)'|/\beta$ is bounded uniformly. This argument only uses closeness of first derivatives of the pressures to the finite expansion. In particular it permits the term $2c_1/\beta$ of (V7).
+
+Choose a coupling with $h\le A_*+Ct^{-4}$, increasing the constant once, and select the two subsequences as in DLXXIII.4. The local part of (V2) applies in that law. Its construction uses finite supports, the same smooth-reading moment estimates as (L1), and integration by parts in embedded boxes. Thus $A(0)=A_*+O(t^{-4})$. The bounded density satisfies $S\le h$, hence the continuous extension has $F(0)\lesssim t^{-4}$. Apply DLXXIV.9 with this input to get
+\[
+     \sup_q\int F(\omega,q)\frac{\dd\omega}{2\pi}\lesssim t^{-5}.
+\]
+This proves the assertion by DLXXIV.10, since $b^5 t^{-5}\to0$. The coupling selection remains essential here.
+
+\pagehead{DLXXVII \quad / \quad 4}{The spatial test works for all 21 probes}
+A further consequence of (N1) does not use the scalar interpolation. Under (Z5), if $bq\to p\ne0$, then at each prescribed coupling
+\[
+  \boxed{\displaystyle b^5\ip{g_{S,q}}{\Pi_{x/b} g_{T,q}}
+        \longrightarrow\int_0^x H_{(p,iE)}(S,T)\,\dd E.}         \tag{N3}
+\]
+In fact $p=0$ is allowed if $\max_i |q_i|\ge 2\pi/r$ eventually. The components of $q$ are principal representatives. The conclusion includes levels arbitrarily close to zero. In particular the rescaled mass below a fixed $x<|p|$ tends to zero, though the presence of levels with vanishing weight there is undecided.
+
+\sub{Proof}
+Replace $W$ in (N1) by the conditional expectation of $W_S$ on the exterior of its centered cube of radius $6T_*$. It depends only on a finite collar by the Gibbs equations. Its second norm is $O(T_*^{-4})$ by the local bound of XXII, DLX.1, for bounded $S$. Its polarization with another such reading agrees with the original covariance for disjoint and sufficiently separated boxes by two successive conditionings. The argument for (N1) now applies without change. Relabeling the axes takes a vertex probe into another linear combination of vertex probes, with orientation signs and bounded coefficients. In particular the exterior estimate uses a translated original probe of (Z7), even when that probe is odd in the axis used.
+
+Cauchy--Schwarz controls the cross covariance of the normalized predictions at any lag by $C T_*^{-5}$. In the near spatial region restoring the individual subtractions costs the same. Use the local limit at the original lags as on DLXIX.7 and the unfiltered moment argument with weight $\lambda^{\lfloor b\rfloor}$ to include zero. For $p\ne0$ the angle condition follows from $b=o(r)$.
+
+\status{The pressure input is unnecessary for (N3). At exactly $q=0$ this argument gives no estimate. The unrestricted-volume count on the cover uses only the three odd directions.}
+
+\pagehead{DLXXVII \quad / \quad 5}{Two thresholds at the same accuracy}
+Could the new quantitative estimate (U4) by itself settle the physical scale? We can impose that estimate on both auxiliary transfers in DLXX.6. Let $\alpha t\to0$, $\alpha L_{\min}\to\infty$. In those examples choose
+\[
+ u_t=\sqrt{\alpha/t},\qquad
+ r_t=m\alpha\ \text{or}\ \alpha^2,\qquad \delta_t=\alpha^2 .
+\]
+Apply the raised threshold $\sqrt{|q|^2+r_t^2}$ only when $|q|\le u_t$, using the unmodified $|q|$ elsewhere. As before truncate at energy one and round upward by $\delta_t$. Zero-weight levels are omitted. Since $u_t/\alpha\to\infty$, every bounded physical momentum still sees the stated physical threshold. The first positive energies in physical units tend to $m$ and zero respectively.
+
+\sub{A bound for every lag}
+For $n\ge1$ compare with the full odd density $\mathcal D(e,q)$ in lattice units. The part removed below the raised threshold is supported at $e\le 2u_t$ for large $t$. Its Laplace cost in norm is bounded by
+\[
+ C\int_0^{2u_t} e^4\exp(-ne)\,\dd e
+            \lesssim \min(u_t^5,n^{-5})\lesssim n^{-1}t^{-4}.
+\]
+The tail beyond one costs $C n^{-6}$. Rounding costs at most $C n^{-5}\min(1,n\delta_t)$, bounded by $C n^{-6}$ for $n\le t$ and by $C n^{-1}t^{-4}$ otherwise. Multiplication by $b^5$ and homogeneity give (U4) for the odd family. The inverse bound (H1) also persists by domination.
+
+In fact the two models differ at every lag by at most $C u_t^5$ in unscaled norm. For $\alpha=\exp(-t)$ even this uniform difference is exponentially small. Their difference after scaling by $\alpha^{-5}$ at physical lags need not be small.
+
+\status{These are positive spectral models. The construction tests inference from the lag estimates. It does not build a local Wilson action or exhibit two Yang--Mills limits.}
+
+\pagehead{DLXXVII \quad / \quad 6}{What would take the argument further?}
+\sub{Two different missing bounds}
+On the original cylinder the remaining scalar obstruction is simultaneous control at very large volume and very small spatial momentum. The count is independent of this problem. Equation (J5) gives a direct target for the scalar case. On the angular sets in (J3), bound the signed terms of (J4) after the three successive changes of direction. Keep the angular cutoffs throughout. DLXXV explains exactly which simpler implication fails. Its Gaussian example does not have the Wilson action.
+
+The separate obstruction for the mass gap is the relation of $t$ to the spacing $\alpha$ in DLXX. The proof sees $b=o(t)$. At $b\asymp t$ the relative size of the local error can already be of order one. No increase of the polynomial degree in DLXXVI repairs that loss. A useful next estimate would control the change of spectral weight on going from scale $t$ to $2t$ at fixed coupling after subtracting the explicitly known short-distance contribution. It would have to bound the sum of the errors along the physical trajectory and establish a nonzero limiting observable. Page 5 tests why current estimates alone cannot do so.
+
+\sub{Comparison points and review}
+\href{https://doi.org/10.1007/BF01614090}{M. L\"uscher (1977)} gives the positive Wilson transfer construction. \href{https://arxiv.org/abs/math-ph/0610025}{M. Biskup, Reflection positivity and phase transitions in lattice spin models}, discusses the classical chessboard method. The selection, removal of the perturbation, and the estimates for specific probes are arguments offered for review here.
+
+Separate checks covered the entropy argument, the filter expansion, the polynomial comparison, the extension over the spatial grid and the sign averaging on page 2. The scripts test exact identities, exponents and examples. No formal verification or independent external review is claimed. In particular the local analytic inputs from earlier volumes remain dependencies.
+
+\status{The \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten problem, p.~6} asks for nontrivial continuum existence on four-space and a positive gap for each compact simple gauge group. Both requirements remain open here.}

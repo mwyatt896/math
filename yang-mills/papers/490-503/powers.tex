@@ -1,0 +1,79 @@
+\pagehead{CDXCIX \quad / \quad 1}{A symmetric matrix from short open slabs}
+Use the conclusion of CDXCVIII. Write $r=|\mathcal Q|$ after null letters are removed. Absorb the coefficient matrix into the left functions. We have a nonnegative sum
+\[
+               S(x,y)=\sum_{i=1}^r f_i(x)g_i(y),
+\]
+where after deleting unused terms all functions are continuous and strictly positive. All labels and matrix sizes below can be reduced accordingly. Let $G_f,G_g$ be the Gram matrices with entries $\int f_i f_j$ and $\int g_i g_j$ on the corresponding Haar slices. The nonzero eigenvalues of $G_f G_g$ are the squared singular values of $S$, with multiplicity, by cycling the factors. This already gives a finite integral prescription.
+
+\sub{Keep symmetry and entrywise positivity}
+Since $G_g$ is an average of $g(y)g(y)^\top$ in the real symmetric matrices, it has the exact representation
+\[
+   G_g=HH^\top,\quad H_{ij}=\sqrt{w_j}\,g_i(y_j),\qquad
+   j=1,\ldots,J,\quad J\le 1+r(r+1)/2 .
+\]
+Indeed the image is compact. Its convex hull is compact by the finite-dimensional Carath\'eodory theorem and contains the integral by approximation. Drop zero weights. Define
+\[
+                     \boxed{M=H^\top G_f H .} \tag{C1}
+\]
+This matrix is positive semidefinite and strictly positive entrywise. It has the same nonzero levels as $SS^*$. In particular $\log J\le C L\log(2+\beta)$.
+
+\status{The quadrature gives existence of a symmetric, entrywise positive representative. Finding its points is a separate problem. The product $G_fG_g$ suffices to specify all the levels without any quadrature search. Neither matrix uses a long connecting transfer or the unknown vacuum.}
+
+\pagehead{CDXCIX \quad / \quad 2}{Propagation to a fixed physical time}
+Index eigenvalues in decreasing order starting at zero and pad lists by zeros. Write $\lambda_i=\lambda_i(K)$ and $z_i=\lambda_i(M)/\lambda_0(M)$. By (B1),
+\[
+   \sup_i|\sqrt{z_i}-\lambda_i^n|\le2\tau,\qquad
+   \boxed{\sup_i|z_i^j-\lambda_i^{2nj}|\le4j\tau .} \tag{C2}
+\]
+Indeed singular values of two compact operators differ by at most the norm of their difference. Pointwise domination gives $\|S\|\le\lambda_0(T)^n$, and the reverse bound with factor $1-\tau$ follows from (B1). Normalizing therefore costs at most another $\tau$. Take powers using the Lipschitz bound on $[0,1]$.
+
+For an integer separation $b\ge 4n$ take $j=\lfloor b/(2n)\rfloor$. For all $x\in[0,1]$, $|x^b-x^{2nj}|\le (b-2nj)/(2enj)$ by maximizing $x^{2nj}|\log x|$. Thus the right side in (C2) becomes $4j\tau+O(n/b)$ for the target $\lambda_i^b$.
+
+\sub{A family on which the error tends to zero}
+Suppose $b\,a_{\rm lat}\to\ell\in(0,\infty)$, $v\ge c b^3$, $\beta\asymp\log b$ and $h=\lfloor\beta^\alpha\rfloor$ with $0<\alpha<1/14$. Maintain the period hypotheses in (B1). Then $n=o(b)$ and
+\[
+             L^{1/3}/\xi\ge c b\,h^{-3}(\log h)^{1/3}.
+\]
+In particular $b\tau\to0$. The stretched exponential in (B1) pays for all the short steps to this physical time. A fixed inverse power of $h$ alone would not suffice for this inference.
+
+\status{The scaling here is an explicit example. It does not establish a relation between the bare coupling and a renormalized physical length. The abstract requirements are $n/b\to0$ and $(b/n)\tau\to0$.}
+
+
+\pagehead{CDXCIX \quad / \quad 3}{What can be tested in the finite matrix?}
+Write $w$ for the positive unit leading vector of $M$ and put
+\[
+            P_{ij}=\frac{M_{ij}w_j}{\lambda_0(M)w_i}.
+\]
+This is a reversible finite Markov transition with stationary masses $w_i^2$. Its $j$-step gap is $1-z_1^j$. For $j=\lfloor b/(2n)\rfloor$, under the abstract requirements of part 2 and $b a_{\rm lat}\to\ell\in(0,\infty)$,
+\[
+ \boxed{\liminf m_{\rm lat}/a_{\rm lat}>0
+     \ \Longleftrightarrow\ \liminf(1-z_1^j)>0
+     \ \Longleftrightarrow\ \liminf\Phi(P^j)>0.}\tag{C3}
+\]
+Here $m_{\rm lat}=-\log\lambda_1$. The first equivalence uses (C2) and the exponential, the second the indicator and level-set bounds of XV, (E6). Equivalently one must bound $1-z_1$ below by $c n/b$ for some $c>0$ eventually. Use $1-z^j\le j(1-z)$ and $z^j\le e^{-j(1-z)}$. The time per matrix step is $2n$ fine steps.
+
+\sub{Absolute precision in the finite matrix}
+Divide $M$ by its largest entry. The spectral radius of the result lies between $1$ and $J$. Round symmetrically and upward to a dyadic mesh of size at most $\varepsilon/J$. The norm error is at most $\varepsilon$ by the row bound. After dividing the eigenvalues by their respective largest eigenvalue the absolute error is at most $2\varepsilon$, by monotonicity of the leading eigenvalue under the entrywise increase and the variational eigenvalue inequality. Negative rounded levels may be clipped at zero for reporting. Thus $O(1+\log J+\log(1/\varepsilon))$ bits per entry suffice, taking $j\varepsilon\to0$ for (C3).
+
+\status{This prices precision once a representative is available. The number of entries may still be exponential in the record length. There is no bound here on the cost of obtaining the required relative scale of the original integral entries.}
+
+\pagehead{CDXCIX \quad / \quad 4}{A check on the physical meaning of the spectrum}
+It is possible for an abstract matrix to have the right eigenvalues but incorrect matrix elements for the proposed physical observations. There is also a slice-space estimate. Put $A=S/\|S\|$. From (B1),
+\[
+   \|K^n-A\|\le2\tau,\qquad
+   \|K^{2nj}-(AA^*)^j\|\le4j\tau. \tag{C4}
+\]
+The second inequality follows by replacing one factor at a time among contractions. Spatial gauge projection was allowed in CDXCVIII. If $D:\mathbb R^J\to L^2(dx)$ has columns $\sum_i f_i(x)H_{ij}$ then $D^*D=M$ and $DD^*=SS^*$. Therefore
+\[
+     (AA^*)^j=
+       \frac{D}{\|S\|}
+       \left(\frac{M}{\lambda_0(M)}\right)^{j-1}
+       \frac{D^*}{\|S\|},\qquad j\ge1 .
+\]
+Extend by complex linearity as needed. For any two unit slice vectors, even those depending on the lattice, the resulting bilinear error is at most $4j\tau$. Moving to a nonmultiple $b$ has the same rounding cost as part 2 by spectral calculus for $K$.
+
+\sub{What this does and does not identify}
+For stationary correlations the physical vectors may be $h_0$ times centered spatial readings. The estimate applies to them, but specifying these vectors can require the vacuum. The spectral ratio and criterion (C3) avoid that requirement. An absolute error in operator norm does not give a relative error in a tiny correlation or a trace with many contributing states.
+
+An abstract low-rank projection could already be obtained by spectral truncation using the count in XV, (C5). That projection uses unknown eigenfunctions. Here the inputs to the product formula are open Wilson integrals. Its nonnegative terms also permit a positive finite representative, with the cost of its construction explicitly left open.
+

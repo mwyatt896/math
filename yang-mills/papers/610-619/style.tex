@@ -1,0 +1,20 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,booktabs,tabularx,fancyhdr,microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\geometry{left=.9in,right=.9in,top=.92in,bottom=.88in,headheight=15pt,headsep=17pt,footskip=29pt}
+\definecolor{navy}{HTML}{172E44}\definecolor{teal}{HTML}{006961}\definecolor{grayink}{HTML}{536676}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}PUZZLES AND INTELLIGENCE\quad / \quad YANG--MILLS}
+\fancyhead[R]{\sffamily\footnotesize\color{grayink}RESEARCH NOTE\quad \numtag}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayink}18 DECEMBER 2026\qquad WORKING DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\linespread{1.17}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcounter{leaf}
+\newcommand{\pagehead}[2]{\clearpage\stepcounter{leaf}\pdfbookmark[1]{#2}{leaf\theleaf}{\sffamily\bfseries\small\color{teal}#1\par}\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\status}[1]{\par\smallskip{\color{teal}\vrule width2pt}\hspace{6pt}\begin{minipage}{.957\linewidth}\sffamily\small\color{teal}#1\end{minipage}\par}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{Id}}\newcommand{\ad}{\operatorname{Ad}}\newcommand{\arsinh}{\operatorname{arsinh}}\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\begintext}{\begin{document}\color{navy}\raggedbottom\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}

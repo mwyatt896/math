@@ -1,0 +1,63 @@
+\pagehead{DCXXVI \quad / \quad 1}{Locate levels inside the observable range}
+The largest missing interval at the origin is only one question. How narrow an energy interval elsewhere must contain a state? Assume (R) at all integer times $H$ through $T$, for a positive measure $\mu$, and take
+\[
+        n=\lfloor10^{-3}\log(1/\eps)\rfloor\to\infty,\qquad
+        H\ge2,\qquad T\ge 1000 n H .
+\]
+For suitable fixed $C_2$ and then sufficiently large $C_3$, define
+\[
+ \frac{C_3}{nT}\le E_0\le\frac1{2H},\qquad
+            w=\frac{E_0}n+\sqrt{\frac{E_0}{nT}} .
+\]
+Then, uniformly throughout this range,
+\[
+ \boxed{\mu([E_0-C_2w,E_0+C_2w])\asymp A E_0^4 w .}             \tag{L1}
+\]
+This is a comparison up to constants. At small energies the square-root term matters. At energies above $n/T$ the resolution is a constant multiple of $1/n$ in relative units.
+
+\sub{Choose a local variable}
+Set $h=\lfloor\min(1/E_0,T/(100n))\rfloor$, so $h\ge H$. Push $(h^5/A)e^{-2hE}\dd\mu(E)$ to $z=e^{-hE}\in[0,1]$ and call it $\nu$. Its model $\nu_*$ has density $z(-\log z)^4/24$. For $0\le k\le16n+2$, since $H\le(k+2)h\le T$,
+\[
+        \left|\int z^k\,\dd(\nu-\nu_*)\right|
+                    \le\eps(k+2)^{-5}.
+\]
+Write $z=(1+\cos\phi)/2$ with $0\le\phi\le\pi$ and set $z_0=e^{-hE_0}$, $\phi_0=\arccos(2z_0-1)$. The model density in angle is bounded above by $C\phi^9$ everywhere and comparable to $\phi^9$ on $[0,2.3]$. This follows from the Jacobian $\sin\phi/2$ and $-\log z\sim\phi^2/4$ near zero. We have $\phi_0<1.85$.
+
+\pagehead{DCXXVI \quad / \quad 2}{A positive polynomial with a narrow peak}
+Let $D_n(v)=(2n+1)^{-1}\sum_{k=-n}^n e^{ikv}$. For any $0\le a\le2$ define
+\[
+ P_a(z)=D_n(\phi-a)^{16}+D_n(\phi+a)^{16},\quad
+ b_a=a+1/n,\quad M_a=b_a^9/n .
+\]
+The sum is even in $\phi$, nonnegative, and a polynomial in $z$ of degree at most $16n$. Its coefficient one-norm is at most $2\cdot 7^{16n}$, since the Fourier one-norm is at most two and $\cos(k\phi)=T_k(2z-1)$ has coefficient sum in absolute value at most $7^k$ by the three-term recurrence. Multiplication by $(z-z_a)^2$, $z_a=(1+\cos a)/2$, costs at most four. Thus the moment error for either test is $O(\eps e^{32n})$, smaller than every inverse power of $n$.
+
+\sub{Two estimates with the same scale}
+For either $\xi=\nu_*$ or $\nu$,
+\[
+ \int P_a\,\dd\xi\asymp M_a,\qquad
+ \int (z-z_a)^2 P_a\,\dd\xi\lesssim M_a(b_a/n)^2.               \tag{L2}
+\]
+For the model, $P_a\ge c$ on $|\phi-a|\le1/(4n)$ directly from the phases. Its integral there is $\gtrsim M_a$. The sine quotient gives $P_a\le C(1+n|\phi-a|)^{-16}$ since the circular distance from $\phi$ to $-a$ is at least $|\phi-a|$. Put $v=n|\phi-a|$. Then $\phi\le b_a(1+v)$ and
+\[
+         |z-z_a|\le C (b_a/n)v(1+v) .
+\]
+The larger integral after rescaling is bounded by a constant times $\int_0^\infty (1+v)^{9+4-16}\dd v$. This proves (L2), including the transferred estimates by the coefficient bound. No differentiation of noisy data has been used.
+
+\pagehead{DCXXVI \quad / \quad 3}{Recover the mass and count the levels}
+With $a=\phi_0$, the second estimate in (L2) shows that at least half the first integral lies within $|z-z_0|\le K b_a/n$ for a fixed large $K$. Since $P_a\le2$, this region contains mass $\gtrsim M_a$. For any fixed enlargement the upper bound follows as well. Indeed $|z-z_a|\ge c|\phi-a|(\phi+a)$ for $a\le1.85$ by the cosine difference formula. Thus the region fits an angular interval of length $O_K(1/n)$, covered by a bounded number of the smaller peaks on page 2, with comparable $b_a$.
+
+In our range $a\asymp\sqrt{hE_0}$, and $na$ can be made uniformly large by the lower cutoff $C_3$ and sufficiently large $n$. Hence
+\[
+     b_a/(nh)\asymp w,\qquad
+       h^{-5} M_a\asymp E_0^4 w .
+\]
+For the first comparison use $h\asymp\min\{1/E_0,T/n\}$. The map to energy has derivative magnitude $1/(hz)$ and $z_0\ge e^{-1}$. Choose $C_2$ to include the preceding concentration region in the energy interval, then $C_3$ so the lower endpoint stays above $E_0/2$. The entire energy interval maps inside a fixed enlargement. Undoing the bounded tilt there proves (L1).
+
+\sub{A count without multiplicities}
+Above $n/T$ take successive centers in geometric ratio $1+10C_2/n$ through $1/(2H)$. Their intervals are disjoint for large $n$ as $w\le2E_0/n$. Each contains a point of support. Thus at least
+\[
+                       c n\log(T/(nH))
+\]
+distinct energies are required in this range of scales. On the example cylinders this is $\Omega((\log R)^2)$ different finite-volume transfer energies visible to $Z_1$, assuming (WM). Degenerate eigenvectors at one energy cannot fill two disjoint intervals.
+
+\status{The energies here can all approach zero in lattice units. The result does not count distinct particles, give a lower bound on their physical masses or identify a continuum density.}

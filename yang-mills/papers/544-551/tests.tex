@@ -1,0 +1,125 @@
+\pagehead{DXLVI \quad / \quad 1}{Three frequencies on each spatial axis}
+Use the centered cell $D$ of XX. Pick an allowed positive frequency $k_i$ nearest to $1/r$ along each axis $i$. Then $k_i\asymp r^{-1}$ and $5k_i<\pi$ eventually. For a function of the three frequencies let $Z_i$ set $q_i=0$ and let
+\[
+ E_iF=\frac{150F|_{q_i=k_i}-25F|_{q_i=3k_i}+3F|_{q_i=5k_i}}{128},
+ \qquad \Delta_i=Z_i-E_i .
+\]
+These operations remove one coordinate. Write $Z=Z_1Z_2Z_3$, $E=E_1E_2E_3$. On functions even in each frequency the spatial multiplier for $E_i$ is
+\[
+ e(s)=\frac{150\cos s-25\cos(3s)+3\cos(5s)}{128}
+     =\frac{15c-10c^3+3c^5}{8},\quad c=\cos s,\quad s=k_i y_i .
+\]
+Its derivative in $c$ is $15(1-c^2)^2/8$. Its endpoint values are $\pm1$, and $1-e(s)=O(s^6)$ near zero. Consequently $Z-E$ uses the real weight
+\[
+ 0\le 1-\prod_i e(k_i y_i)\le C\min\{1,(|y|/r)^6\},               \tag{Q1}
+\]
+where $y$ uses shortest periodic representatives. Telescope the product and use $|e|\le1$.
+
+The spatial covariance of $D$ at any fixed time lag is even in every coordinate by reflection through the cell midplanes. Thus (Q1) applies to it. The resulting sum can have either sign without further information on the covariance. The signed coefficients in frequency space still matter.
+
+\pagehead{DXLVI \quad / \quad 2}{Which differences are positive?}
+For a finitely supported real sequence $a$ with $\sum|a_n|\le1$, use
+\[
+ F(q)=\Var\left(v^{-1/2}\sum_{y,n} e^{iq\cdot y}a_nD(y,n)\right).
+\]
+Define $U(q)$ the same way with the residual $W$ of XX (U1), using its squared complex norm. For fixed transverse frequencies $p$,
+\[
+ \Delta_i F(p)=\sum_{\ell=1}^{L_i-1}
+       (1-e(k_i\ell))\,c_i(\ell;p)\ge0,                            \tag{Q2}
+\]
+where $c_i$ is the axial covariance after the transverse and time sums. Here the transverse normalization uses only the product of the other two lengths.
+
+Indeed on a long time ring, reversal of the unit spatial slab transposes its insertion $A$ and leaves the cell unchanged, even with the transverse phases. In a real eigenbasis of the spatial Wilson transfer with levels $\rho_j\ge0$ the covariance at $\ell$ is
+\[
+ \frac{\sum_{j,l}|A_{jl}|^2\rho_l^{\ell-1}\rho_j^{L_i-\ell-1}}
+      {\sum_j\rho_j^{L_i}} .
+\]
+The endpoint powers zero use the identity, including on the kernel. At $\ell=1$ the adjacent slabs share a cut slice with the two half weights restored. Bounded insertions at fixed parameters give convergent traces. This proves positivity including equal levels. Pass to infinite time at fixed parameters, as in XX (U6). The same sign holds for every time frequency by taking unit Fourier sums on growing time intervals. The normalization $\sum |a_n|\le1$ is used only for the local error below.
+
+\pagehead{DXLVI \quad / \quad 3}{A local cost with no gradient term}
+For each $i,p$ we have
+\[
+                |\Delta_i(F-U)(p)|\le C r^{-5}.                   \tag{Q3}
+\]
+In fact the covariance difference $DD-WW$ vanishes outside spacetime distance $20r$ by XX (U1). On that cube it costs $C(1+|y|)^{-8}+Cr^{-8}$ at spatial displacement $y$, uniformly in the time lag. Use (A2) for the faces with bounded shifts, ordinary moments for bounded separations, and (U1) for $WW$. Time summation costs at most one. The factor $1-e(k_i y_i)$ costs $C(|y|/r)^6$, so the total is at most $Cr^{-6}\sum_{j\le 20r}1+Cr^{-5}$ up to constants. If $U$ lacks separate reflection symmetries, average it over independent coordinate signs before using this formula and throughout this page. This preserves nonnegativity and its value at zero.
+
+Let $B_i$ average over $k_i,5k_i$ with probabilities $50/51,1/51$, and put $\alpha=153/128$. Dropping the negative coefficient against $U\ge0$ gives $Z_i U\le\alpha B_iU+\Delta_i F+Cr^{-5}$. Iterating yields
+\[
+ ZU\le \Delta_1 Z_2Z_3 F+\alpha B_1\Delta_2 Z_3 F
+          +\alpha^2 B_1B_2\Delta_3 F+Cr^{-5}.                      \tag{Q4}
+\]
+Indeed at the final frequencies all three components have size comparable to $1/r$, so XX (S3) on $W$ costs $Cr^3 r^{-8}$, including the time average by the triangle inequality. Each of the three positive terms can be measured with one transverse profile by using square roots of the averaging weights as Fourier amplitudes. Distinct momenta are orthogonal.
+
+\pagehead{DXLVI \quad / \quad 4}{Remove temporal contacts before summation}
+A different test can tolerate even large errors in the first few lags. Write $C_n(q)$ for the full temporal covariance of the cell Fourier sum. On the physical cylinder $C_n(q)=\int_{[0,1)}\lambda^{n-1}\dd\mu_q$ for $n\ge1$ by XX (M4)--(M5). Use
+\[
+ S(q,t)=C_0(q)+2\sum_{n\ge1}C_n(q)\cos(nt),\qquad
+ f_b(q,a)=S(q,\arccos(1-a/(2b^2))).
+\]
+Define a linear test on this time spectrum, $b\ge1$,
+\[
+ T_b(q)=-\frac{2b^5}{\pi}\int_0^\pi
+           [2b^2(1-\cos t),1,1,1] f_b(q,\cdot)\,\dd t .          \tag{Q5}
+\]
+Brackets denote the third divided difference in $a$, continued at coincidences by derivatives. In particular $[a,1,1,1]f$ is the remainder from the quadratic Taylor polynomial at $1$ divided by $(a-1)^3$. Any contribution supported at time lags $0,\pm1,\pm2$ vanishes exactly.
+
+\sub{The physical spectral kernel}
+The geometric series in $S$ gives a constant $C_0$ plus the integral of
+\[
+ \frac{2(1-\lambda)-a/b^2}{(1-\lambda)^2+\lambda a/b^2}.
+\]
+At nodes $a_0,\ldots,a_3$ its third divided difference is
+\[
+ -\frac{\lambda^2(1-\lambda^2)b^{-6}}
+             {\prod_{j=0}^3 ((1-\lambda)^2+\lambda a_j/b^2)} .
+\]
+Subtract two fractions for the first difference, then each further difference multiplies by $-\lambda/b^2$ and adds one denominator. At fixed cylinder the centered spectrum is separated from one, justifying the derivatives and integrals.
+
+\pagehead{DXLVI \quad / \quad 5}{A single positive test down to zero energy}
+Averaging the reciprocal of the first denominator in (Q5) gives $1/(1-\lambda^2)$ by the squared geometric series. Hence
+\[
+ \boxed{ T_b(q)=2 b^5\int_{(0,1)}
+          \frac{\dd\mu_q(\lambda)}{\lambda(1+u^2)^3},
+       \qquad u=b(1-\lambda)/\sqrt\lambda .}                        \tag{Q6}
+\]
+The kernel extends by zero at $\lambda=0$. For fixed positive nodes $s_1,s_2,s_3\le4b^2$ replacing the three ones, replace $(1+u^2)^3$ by $\prod_j(s_j+u^2)$. The reciprocal $\lambda$ in (Q6) causes no loss near $\lambda=0$. On $0<\lambda\le1/2$ the full multiplier is at most $C b^{-1}\lambda^2$.
+
+\sub{Evaluate the 27 comparison terms}
+Take $b\to\infty$, $b=o(r)$ and $q_i\in\{k_i,3k_i,5k_i\}$. XX (M2) applies with $bq\to0$. On bounded $u$ the limiting measure for $b^5\mu_q$ is $d u^4\,\dd u/(64\pi^2)$, since $u=2b\sinh((-\log\lambda)/2)$. Here $d$ denotes the group dimension.
+
+The total mass of $\mu_q$ is bounded at the comparison frequencies. Indeed the equal-time variance is bounded by summing the compact covariance difference from (Q3) without the multiplier and applying (S3) to $W$. Endpoint prediction only reduces that norm. For $\lambda\ge1/2$ and $1\le h\le b$, the mass of $b^5\mu_q$ on $u\le h$ is at most $C h^5$. The energy there is at most $h/b$. We justify the bound on the next page using (M2) at a variable scale.
+
+\pagehead{DXLVI \quad / \quad 6}{Passage from one test to every band}
+To see the bound, suppose the ratio to $h^5$ were unbounded along a sequence. The total mass bound forces $b/h\to\infty$ along a subsequence of divergence. Apply (M2) at scale $b/h=o(r)$ and threshold one. Every component is still comparable to $1/r$, so (M1) holds. This contradicts divergence. Dyadic summation against $(1+u^2)^{-3}$ now costs $O(1/H)$ above $u=H\ge1$ on $\lambda\ge1/2$. The complementary half costs $O(1/b)$. Therefore each comparison term satisfies
+\[
+ T_b(q)\longrightarrow \frac{d}{32\pi^2}\int_0^\infty
+                  \frac{u^4\,\dd u}{(1+u^2)^3}
+             =\frac{3d}{512\pi},                                  \tag{Q7}
+\]
+using $u=\tan t$.
+
+\sub{Sufficient test at the uniform mode}
+Suppose $T_b(0)$ has the same limit for every admissible scale sequence. Regard (Q6) at zero momentum as the mass of a positive measure on $v'=u^2/(1+u^2)\in[0,1]$. The test at $\tau b$ integrates
+\[
+              \frac{\tau^5}{(1+(\tau^2-1)v')^3}
+\]
+against this measure. Every subsequential limit thus agrees with the comparison limit on these functions. Divide by $\tau^5$ and expand near $\tau=1$. All moments agree, so polynomial approximation gives equality of the measures. On bounded $u$ the weight $2/(\lambda(1+u^2)^3)$ converges uniformly to a strictly positive function. Remove it on every bounded interval, using absence of atoms including at zero. Replacing $u$ by $b(-\log\lambda)$ there changes endpoints by $o(1)$. This proves (M3) under the stated test.
+
+\pagehead{DXLVI \quad / \quad 7}{The remaining spatial comparison}
+The coefficients of $E$ sum to one. Thus by (Q7) a sufficient target without an upper volume restriction is
+\[
+ \boxed{(Z-E) T_b=o(1)
+       \qquad\text{for } b\to\infty,\quad b=o(r).}                 \tag{Q8}
+\]
+At the level of the time spectrum there is an exact decomposition
+\[
+ (Z-E)S=\Delta_1 Z_2 Z_3 S+E_1\Delta_2 Z_3 S+E_1E_2\Delta_3 S.
+\]
+This is a signed combination of $1+3+9$ nonnegative functions by (Q2). These are spatial measurements of the actual cells. By linearity apply (Q5) to their sum. One can also use (Q1) directly on the real-space covariance. Neither procedure requires a norm estimate on the entire equal-time residual.
+
+\sub{Why this remains conditional}
+The divided difference annihilates quadratic polynomials in the temporal frequency variable $a$, even with arbitrarily large coefficients. Positivity of its kernel in (Q6) uses the full transfer measure. It does not give a sign for a difference of spatial profiles. Nor does the estimate (Q3) on normalized time averages directly bound the confluent derivatives in (Q5).
+
+Even at the uniform mode the test is only claimed sufficient. For example, adding mass $r^2$ at $\lambda=1/2$ leaves all bounded rescaled energy bands unchanged for all $b\to\infty$ and makes (Q6) diverge when $b=o(r)$. This is a spectral example, with no assertion that the added mass is a Wilson contribution.
+
+\status{The comparison reduces all bounded band limits to one family of scalar measurements including modes arbitrarily near the top. Establishing (Q8) for unrestricted Wilson volumes is open.}

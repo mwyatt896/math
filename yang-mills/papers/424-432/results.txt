@@ -1,0 +1,61 @@
+--- preflight.py ---
+48 adaptive menus, 64 subsets per menu. Joint, variable-cap, binary tilt and KL tests passed.
+32-location spike. Omitting selection cost fails. Six fixed partitions pass.
+2,048 exact cyclic cluster splits passed.
+Selection and flat-holonomy negative controls passed.
+Smooth varying winding check passed. No spectral inference from a configuration.
+b= 2 max V=0.15028951, space and stride-time mean U^2=1.14456802
+b= 3 max V=0.034074174, space and stride-time mean U^2=1.13638348
+b= 4 max V=0.011270719, space and stride-time mean U^2=1.13640398
+b= 8 max V=0.00073358109, space and stride-time mean U^2=1.13640397
+b=12 max V=0.00014595939, space and stride-time mean U^2=1.13640397
+b=16 max V=4.6298881e-05, space and stride-time mean U^2=1.13640397
+b=32 max V=2.9006848e-06, space and stride-time mean U^2=1.13640397
+b=64 max V=1.8140214e-07, space and stride-time mean U^2=1.13640397
+b= 2 max V=0.15028951, all fine shifts mean U^2=0.57228401
+b= 3 max V=0.034074174, all fine shifts mean U^2=0.62456498
+b= 4 max V=0.011270719, all fine shifts mean U^2=0.62248494
+b= 8 max V=0.00073358109, all fine shifts mean U^2=0.62252654
+b=12 max V=0.00014595939, all fine shifts mean U^2=0.62252654
+b=16 max V=4.6298881e-05, all fine shifts mean U^2=0.62252654
+b=32 max V=2.9006848e-06, all fine shifts mean U^2=0.62252654
+b=64 max V=1.8140214e-07, all fine shifts mean U^2=0.62252654
+Single-link moment bound passed at 9 tilts and staple geometry at 8 strides.
+All preflight checks passed.
+--- perimeter.py ---
+33 square geometries and their reflected copies passed.
+160 SU(2) Fourier energy tests and score covariance checks passed.
+Aligned beta 2000, actual loss divided by lower bound = 1.00016665
+216 conditional product/mixture and centered variance bounds passed.
+--- fisher.py ---
+1800 SU(2) coefficient checks and 9 truncated Plancherel checks passed
+4D periodic coarse skeleton check passed for b=3,4,6,8
+--- strands.py ---
+SU(2) quadrature vs Bessel series: 160 multipliers, 32 trace bounds.
+Joint chi-square recursion: nine exact dependent laws.
+TV lower bound: 128 binomial comparisons in rational arithmetic.
+Shared strand projected product: 64 exact quaternion basis tests.
+--- amplitude.py ---
+Spherical moments and derivatives at 9 tilts verified
+Orthogonal pair expansion verified on 20 products of 6 independent non-identical quaternion laws (729 atoms each)
+Companion separation verified on 4 periodic periods
+First-loss allocation checked on 16 choices
+--- messages.py ---
+4,096 four-corner identities, exact second moment and probability bound passed.
+36 fair-switch families tested. Equal-weight cases attain the bound.
+15 exact optimal binomial message counts verified against lower and upper bounds: [2, 3, 7, 10, 13, 1, 1, 3, 4, 5, 1, 1, 1, 1, 1]
+--- pin.py ---
+300 pinned replacement tests passed on six-slice two-spin rings
+--- shells.py ---
+Nested boundary projections, 12 color equalities and 4 separator bounds passed exactly.
+Spherical generators and Hessians passed at 8 tilts and 64 tilt pairs.
+Interior normalized covariance derivatives passed at 16 parameter pairs.
+--- rate.py ---
+135 exact two-state interior, band, variance and comparison formulas passed.
+54 periodic shared-endpoint projection identities passed.
+b=  16, measured rate / true energy: single 0.535657, growing 0.843119
+b=  64, measured rate / true energy: single 0.511238, growing 0.904341
+b= 256, measured rate / true energy: single 0.505109, growing 0.949456
+b=1024, measured rate / true energy: single 0.503575, growing 0.976259
+b=4096, measured rate / true energy: single 0.503192, growing 0.990801
+All nine suites passed.

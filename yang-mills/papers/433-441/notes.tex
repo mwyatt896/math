@@ -1,0 +1,86 @@
+\pagehead{PROOF INPUT \quad / \quad 1}{The rough-face estimate on the full ring}
+For any fixed set $S$ of distinct faces on the four-dimensional ring and $0<t<1$, the estimate from IX and X is
+\[
+ \E\exp\left(\tfrac{t\beta}{2}\sum_{p\in S}V_p\right)\le C_t^{|S|/2},
+ \quad C_t=\frac{Z_{(1-t)\beta/2}}{Z_{(2-t)\beta}},\quad Z_s=\int e^{-sV(g)}\,dg .
+ \tag{G1}
+\]
+ Write $f_\beta=e^{-\beta V}$ and $\sigma=(1-t)/2$. Choose one axis as time and consider first a set of faces containing that axis. On these faces replace $f_\beta$ by
+\[
+                   f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta}).
+\]
+Convolution by $f_\beta$ is positive semidefinite by the power series of the exponential of a positive definite real character average. The second convolution is also positive semidefinite and is a contraction by mass one. They commute by centrality. Thus each new link convolution lies in quadratic order between zero and the old convolution.
+
+In one layer the electric operator is a tensor product of the link convolutions, commuting with vertex gauge averaging. Sandwiching with the unchanged spatial half weights preserves order. The new layers therefore obey $0\le T_i\le T$ even when their selected links differ. For time period $n$ the continuous kernels are Hilbert--Schmidt, and Schatten H\"older and eigenvalue monotonicity give
+\[
+ |\tr(T_1\cdots T_n)|\le\prod_i(\tr T_i^n)^{1/n}\le \tr T^n .
+\]
+No order of a product of noncommuting positive operators is used.
+
+By the matrix triangle inequality $V(h^{-1}g)\le2V(h)+2V(g)$. Substitution in the convolution with $f_\beta(h)$ in the first factor bounds the changed weight below by
+\[
+        \frac{Z_{(1+2\sigma)\beta}}{Z_{\sigma\beta}}
+                  f_{2\sigma\beta}(g)=C_t^{-1} f_{(1-t)\beta}(g).
+\]
+Comparison of partition functions now gives the moment bound with $t\beta$ and $C_t^{|S|}$ for this axis. For general $S$ take the four sublists of faces containing each axis. A face occurs twice. Apply H\"older with four equal exponents to the fourth roots of the four exponentials. This proves (G1), including its factor of one half.
+
+\pagehead{PROOF INPUT \quad / \quad 2}{Constants and prior tests}
+For fixed $t\in(0,1)$ and fixed faithful representation the constant $C_t$ in (G1) remains bounded as $\beta$ grows. Near the identity,
+\[
+ V(\exp X)=\tr(-d\rho(X)^2)/(2d)+O(|X|^4).
+\]
+The quadratic term is positive definite on the algebra and the action has no other minimum. Compare with two Gaussian integrals on a small ball and use exponential decay on its complement to get $Z_s\asymp s^{-\dim G_{\rm gauge}/2}$ for large $s$. For a nonfaithful representation the same comparison takes place on its image.
+
+\sub{The earlier scalar generator test}
+For clarity, (H3) in X uses the fundamental $\mathrm{SU}(2)$ round metric and the two boundary slices at each margin. On a finite step interval $J$ set
+\[
+ D=\sum_{j\in J}\E|\nabla H_j|^2,\qquad
+ B=\sum_{j\in J}\E\|\nabla^2H_j\|_{\rm HS}^2.
+\]
+The old lower estimate is
+\[
+ \frac{D^2}{B+(2+24\beta)D}
+                 \le\sum_{j\in J}\|Q_{S_j}H_j\|_2^2 .\tag{H3}
+\]
+Take $h=H_j$ and $s=1$ in (M1). The Ricci tensor is twice the metric. Each of six incident faces costs at most four squared speeds per incident link. Sum and use Cauchy--Schwarz on the full interval. CDXXXV sharpens the worst-case face accounting when the time separation is sufficient and removes the second derivatives from a different test. CDXXXVII concerns the loss of power of a particular test after a change of coordinates.
+
+\sub{What the two tests share}
+The spatial variations, the pin information and the conditional projections are evaluated under the law with the full periodic return. The circle and permutation comparisons replace that law explicitly. None of the four-dimensional inequalities uses an independence assumption between neighboring spatial plaquettes.
+
+\pagehead{VERIFICATION \quad / \quad 1}{A discrepancy that changed the calculation}
+The first numerical test of the opposite cut used $b=8$, $d=4$, $\beta=160$, so $bd/\beta=0.2$. For the third character we compared $k=18$ and $26$ at fixed period $N$. Each column reports $\log(V_{18b}/V_{26b})/(8\cdot0.2)$ using its own terminal norm at each offset. For the opposite cut $V$ here denotes $\widehat V$.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{rrr}
+\toprule
+Period in strides & Symmetric cuts & Opposite cut\\
+\midrule
+120 & 11.03431 & 6.00779\\
+160 & 11.03431 & 13.34645\\
+200 & 11.03431 & 15.04630\\
+240 & 11.03431 & 15.04635\\
+480 & 11.03431 & 15.04635\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $N=160$ the original comparison with $15$ failed. The trace and direct prediction integrals agreed. The large-period asymptote had been used too early. Keeping the return term reveals the competing character pairs in (P8). A fixed-period two-offset slope can differ from the rate in a joint limit at fixed aspect ratio. The small offset from 15 at the longest periods is consistent with the finite-$\beta$ Bessel multipliers.
+
+\sub{Independent checks}
+The code tests the reflected trace against the bridge norm at two truncations and quadrature sizes. It also checks the opposite-cut identity and the far-slice estimate for 160 finite positive transfers with complex ordered insertions. The conditional matrix recursion was checked against simultaneous minimization over all nodes of 40 trees with unequal branch weights. The spatial identities were checked for $\mathrm{SU}(2)$, $\mathrm{SU}(3)$ and $\mathrm{SU}(4)$.
+
+\status{The corrected return power in CDXXXVI, part 4 is $P-b-2j-2$, because the outer pins are $b+2j+2$ steps apart. The finite test had retained this distance. The correction leaves the limiting exponent unchanged.}
+
+\pagehead{VERIFICATION \quad / \quad 2}{Relation to the manuscript and literature}
+\sub{Internal cross-check}
+The comparison used \emph{A Mathematical Theory of Puzzles and Intelligence}, Draft 18, Library version 17, 399 PDF pages. Appendix F.7--9 (PDF pp.~337--339) distinguishes a direct gauge reading from the relaxed energy and treats the spatial Hamiltonian. Appendix I (PDF pp.~358--364) compares nested histories and conditional block prices. Its eight-color argument concerns the stationary vacuum. The present estimates keep the periodic return and test an actual time difference. I found no uniform estimate for the remainder of (P6) there.
+
+CCCLXXVI supplies the warning about shifted folds. Periodic Wilson Time VI--VIII specify the replacement and field assumptions. IX supplies (G1). X, \emph{What survives a Wilson block update?}, pp.~28--38, gives the nested predictions, scalar score and rate criterion. The conclusions of those references are used with their hypotheses.
+
+\sub{External comparisons}
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{\emph{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}} (1977). Transfer positivity underlies the spectral estimates. The finite group-kernel argument here uses the normalized real trace action.
+
+S. Panzeri, \href{https://arxiv.org/abs/hep-th/9307173}{\emph{The C = 1 Matrix Model Formulation of Two Dimensional Yang--Mills Theories}} (1993). The circle character expansion is established background. The band fractions and the comparison of cuts were derived here for the stated Wilson scaling.
+
+M. Tsang, \href{https://arxiv.org/abs/2007.04849}{\emph{Physics-inspired forms of the Bayesian Cram\'er--Rao bound}} (2020), Sec.~III, Theorem 1. The vector optimization in (P1) is a regularized version of the optimal Gill--Levit bound. The additional inputs here are the two Wilson pins, the conditional record and the transfer comparison. This targeted check establishes no priority.
+
+\status{The target remains \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe and Witten's Yang--Mills problem}. Nine numerical and exact check suites accompany this note. They check finite examples and calculations. There is no formal verification of the entire argument or claim of a four-dimensional solution.}

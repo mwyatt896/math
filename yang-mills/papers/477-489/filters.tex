@@ -1,0 +1,213 @@
+\pagehead{CDLXXXII \quad / \quad 1}{A single sheet of a Wilson wall}
+One can ask a gauge-invariant binary question on a single spatial sheet of a wall, without conditioning on the rest of the wall. We find a range of time separations on which the answer is nearly unchanged. We also find an explicit distribution of the energies seen by this bit.
+
+Use the full isotropic four-dimensional Wilson law with a faithful unitary representation of a compact connected Lie group of dimension $D>0$, as in XIV, CDLXIII. Work on even spatial tori of periods at least $10r^2$, with time first sent to infinity. Here $r\to\infty$ is an integer, $\beta\ge r^7$, and $\lambda_r=\log r$. For finite pairs of observations the same comparisons hold on sufficiently long even rings. Constants can depend on the group, representation and fixed test profile.
+
+\sub{A wall reading}
+Take a nonzero real $\psi\in C_c^\infty((-1,1)^2)$ and $x_\parallel=(x_1,x_2)$. At time $t$ use only the sheet $x_3=0$. For the oriented $12$ face at $x$, define
+\[
+ f_{r,t}(x)=\frac{r^8}{\sqrt{\lambda_r}}
+    \nabla_1^8[\psi(\cdot/r)](x_\parallel)\,
+                 {\bf1}_{x_3=0,\ x_4=t}.
+\]
+All other face components vanish. As in XIV, CDLXX, let $X_p$ be the scaled equivariant truncated logarithm of the face transported to a common base. Set
+\[
+               Y_t=\sum_x f_{r,t}(x) X_{12}(x).
+\]
+Choose paths time first from zero, then along the two sheet axes. The common time segment acts by a single orthogonal color rotation. Thus $|Y_t|$ uses $O(r^2)$ tangential links on that one slice, is gauge invariant and translates exactly. We can use any parallel grid sheet by moving the root.
+
+\pagehead{CDLXXXII \quad / \quad 2}{A logarithmic range of transmission times}
+Write $\widehat\psi(\xi)=\int e^{-ix\cdot\xi}\psi(x)\,dx$. Define
+\[
+ V_*=\frac1{2\pi}\int_{\R^2}\xi_1^{16}|\xi|^2
+                 |\widehat\psi(\xi)|^2\frac{d^2\xi}{(2\pi)^2}>0 .
+\]
+Let $G,G'$ be independent standard Gaussian color vectors. Take the unique $q$ with $\Pr(|G|\le q)=1/2$, and define the wall bit and its comparison law by
+\[
+ \begin{aligned}
+ B_t&={\bf1}_{|Y_t|\le q\sqrt{V_*}},\\
+ H(c)&=\Pr(|G|\le q,\ |cG+\sqrt{1-c^2}G'|\le q)-1/4 ,
+                                      \qquad 0\le c\le1 .
+ \end{aligned}
+\]
+If $\log(1+n)/\log r\to\alpha\in[0,\infty]$, then
+\[
+ \boxed{\E B_0\longrightarrow \tfrac12,\qquad
+       \operatorname{Cov}(B_0,B_n)\longrightarrow H((1-\alpha)_+).}
+ \tag{Y1}
+\]
+In particular $H(0)=0$, $H(1)=1/4$, and $H$ is strictly increasing. Indeed expand $\mathbf1_{|G|\le q}-1/2$ in orthonormal Gaussian Hermite polynomials. Taking expectations of the two generating functions $e^{v\cdot G-|v|^2/2}$ gives $e^{c v\cdot w}$ for the correlated pair with parameters $v,w$. Hence $H(c)=\sum_{j\ge1} a_j c^{2j}$ where $a_j$ are the nonnegative squared norms in even degree $2j$ with sum $1/4$. The odd parts vanish by symmetry.
+
+\status{For every fixed $0<\alpha<1$ a nonzero fraction of the answer survives to lag $\lfloor r^\alpha\rfloor$. For $\log(1+n)=o(\log r)$ the two answers agree with probability tending to one. The time unit here is one lattice step.}
+
+\pagehead{CDLXXXII \quad / \quad 3}{The price of a singular test}
+Denote by $\Pi$ the infinite-lattice orthogonal projection onto the closure of the curls, acting colorwise. For $f=u f_{r,0}+v f_{r,n}$ with real color vectors and $s=|u|+|v|$, we show
+\[
+ \left|\E e^{i\langle f,X\rangle}-e^{-\|\Pi f\|_2^2/2}\right|
+       \le C(s+s^2)\varepsilon_r,\qquad
+ \varepsilon_r=\lambda_r^{-1/2}(r^{-6}+r^{7/2}/\sqrt\beta).
+ \tag{Y2}
+\]
+The $X$ here use the common color frame before taking the norms. Work first with temporal period greater than $4(n+3r^2+4)$, then pass to the stationary law.
+
+\sub{The inverse in four dimensions}
+For one sheet centered at zero write $g=\Delta^{-1}f_{r,0}$ componentwise. For products of $k$ unit differences the Green kernel satisfies $|\nabla^k\Delta^{-1}(x,0)|\le C_k(1+|x|)^{-2-k}$. The dyadic proof of XIV, CDLXXVI, part 1 applies with $k+5$ integrations on each shell. At $|x|_\infty\ge4r$, move the eight differences onto this kernel, summing $O(r^2)$ profile values. Thus for $j\le2$,
+\[
+ |\nabla^j g(x)|\le
+       C\lambda_r^{-1/2}r^{10}|x|^{-10-j}.
+\]
+Everywhere $|\nabla g|\le C\lambda_r^{-1/2}$ because the first derivative kernel of order $(1+|x|)^{-3}$ is absolutely summable over the two-dimensional sheet. Also
+\[
+ \sum_x (1+|\mathbf x|)^{1/2}|\nabla g(x)|
+                  \le C\lambda_r^{-1/2}r^{7/2}.
+\]
+Inside radius $4r$ sum the first derivative kernel per input point over $O(r)$ shells at bounded cost per shell, then use $\|f_{r,0}\|_1\le Cr^2/\sqrt{\lambda_r}$. Outside, sum the displayed far-field estimate.
+
+\pagehead{CDLXXXII \quad / \quad 4}{A bound uniform in the separation}
+Cut both inverses off at $R=r^2$ about their respective centers by a fixed smooth cutoff at scale $R$, equal to one inside sup radius $R$ and zero outside $2R$. Take their linear combination $g_c$ with coefficients $u,v$ and put $h=d^*g_c$, $z=dg_c$. On each cutoff annulus the second differences of the removed part cost at most $C r^{10} R^{-12}/\sqrt{\lambda_r}$, with the same bound farther away. Thus
+\[
+ \begin{aligned}
+ \|f-\Delta g_c\|_1&\le C s r^{-6}/\sqrt{\lambda_r},\\
+ |\langle f,dh\rangle-\|\Pi f\|_2^2|&\le C s^2r^{-12}/\lambda_r.
+ \end{aligned}
+\]
+The cross term between the two cutoffs is included in the second line. First difference bounds of part 3 persist under cutting.
+
+Apply (P7) of XIV with the true nonnegative projected variance, adding the second-line error times the characteristic parameter to its right side. The weight for $B(h)+B(z)$ uses only the spatial radius as proved in XIV, CDLXXIV. This term costs $C s r^{7/2}/\sqrt{\beta\lambda_r}$.
+
+For (P6), the path sum on an arbitrarily long temporal trunk still costs $O(s r/\sqrt{\lambda_r})$. Indeed for each inverse at most $8r+1$ time sites are within $4r$ of its center and the remaining sum is bounded using $r^{10}\sum_{m\ge4r}m^{-11}$. Other path segments have length $O(r)$. Multiplying by $\|f\|_1$ bounds the whole derivative error in (P6) by $C s^2 r^3/(\sqrt\beta\lambda_r)$. Integration from zero to one gives (Y2).
+
+\status{The Wilson comparison tolerates a source supported on only two of the four coordinates. Its unprojected squared norm has order $r^2/\log r$. Only after curl projection does a bounded variance emerge.}
+
+\pagehead{CDLXXXII \quad / \quad 5}{Integrating the unobserved normal frequency}
+Let $C_r(n)=\langle f_{r,0},\Pi f_{r,n}\rangle$ for scalar tests. Put $q_i=2-2\cos p_i$, $p=(p_1,p_2)$, and $a=(q_1+q_2)^{1/2}$. Integrate out the time frequency using (T3) of XIV. At fixed $p$, the $12$ diagonal multiplier at lag $n$, also integrated over the third spatial frequency $u$, becomes $a^2 J_a(n)$, where with $b=a^2+2-2\cos u$,
+\[
+          J_a(n)=\int_{-\pi}^{\pi}
+           \frac{e^{-2n\arsinh(\sqrt b/2)}}{\sqrt{b(4+b)}}\frac{du}{2\pi}.
+\]
+Uniformly for $0<a\le\sqrt8$ and all integers $n\ge0$,
+\[
+               J_a(n)=\frac1{2\pi}\log_+\frac1{a(1+n)}+O(1).
+ \tag{Y3}
+\]
+For $a\ge1$ this is immediate. Otherwise integrate on $[0,\pi]$ by evenness. The intervals $[0,a]$ and $[1,\pi]$ cost $O(1)$. On $[a,1]$ replace the reciprocal denominator by $1/(2u)$ at integrable error $C(a^2/u^2+u^2)/u$. The exponential rate lies between $c u$ and $C u$. Replacing the exponential by $\mathbf1_{u\le1/(1+n)}$ costs $O(1)$ in $du/u$ by the linear bound on the lower interval and the exponential integral on the upper one. This proves (Y3).
+
+\sub{The two-dimensional symbol}
+Write $A_r(\xi)=\sum_{k\in\mathbb Z^2}\widehat\psi(\xi+2\pi r k)$ on $Q_r=[-\pi r,\pi r]^2$, and $m_i=r(e^{i\xi_i/r}-1)$. By Poisson summation the sheet transform at $p=\xi/r$ is $r^2m_1^8 A_r(\xi)/\sqrt{\lambda_r}$.
+
+\pagehead{CDLXXXII \quad / \quad 6}{The spectral law of a wall bit}
+Rescale the last two frequencies. Then
+\[
+ \begin{aligned}
+ C_r(n)&=\frac1{\lambda_r}\int_{Q_r}
+ |m_1|^{16}|m|^2|A_r(\xi)|^2J_{|m|/r}(n)\frac{d^2\xi}{(2\pi)^2}\\
+ &= V_* \left(1-\frac{\log(1+n)}{\log r}\right)_++O(1/\log r).
+ \end{aligned}\tag{Y4}
+\]
+Indeed $|m|\asymp|\xi|$. Removing $|m|$ from the logarithm costs at most $C+|\log|\xi||$ before dividing by $\lambda_r$, integrable against the uniformly rapidly decaying weight. Replacing $|m_i|$ by $|\xi_i|$ costs $O(r^{-2})$ in the integrated weight by Taylor expansion. The aliases and the exterior tail cost arbitrarily high inverse powers by the Schwartz bounds.
+
+By (Y2) the pair $Y_0,Y_n$ converges at the indicated scales to $\sqrt{V_*}$ times the correlated pair in part 2. Both marginal norms have continuous laws even if the pair degenerates. Thus thresholds give (Y1).
+
+\sub{Physical transfer}
+Let $\sigma_r$ be the spectral measure of $B_0-\E B_0$ on the invariant slice for $E=-\log K$, with $K$ the normalized stationary Wilson transfer. Put any kernel mass at infinity. Then
+\[
+ \boxed{\sigma_r([0,r^{-\alpha}])\longrightarrow H((1-\alpha)_+)
+                         \qquad(\alpha\ge0).}\tag{Y5}
+\]
+For $\alpha>0$ take $0<\epsilon<\alpha$ and $n_\pm=\lfloor r^{\alpha\pm\epsilon}\rfloor$. The moment at $n_+$ is at most the window mass plus $o(1)$. At $n_-$ it is at least $(1-o(1))$ times that mass. Use (Y1) and continuity. At zero use monotonicity and total mass tending to $1/4$.
+
+\pagehead{CDLXXXII \quad / \quad 7}{A single bit read at every intervening slice}
+Suppose now $\beta\ge r^{7+\delta}$ for fixed $\delta>0$. Let $m=m_r\ge1$ satisfy $\log(2+m)=o(\sqrt{\log r})$. With the identical reading translated through time,
+\[
+        \boxed{\Pr(\exists\, t=0,\ldots,m:\ B_t\ne B_0)
+                                     \longrightarrow0 .}\tag{Y6}
+\]
+This conclusion requires more than convergence at every fixed pair. To prove it take a smooth bump $0\le b\le1$ on the color space equal to one on the half unit ball and zero outside the unit ball. For $0<x\le1$ test $Y_t-Y_0$ with $b(\cdot/x)$. Fourier inversion in (Y2) bounds its expectation error against the lattice Gaussian by $C\varepsilon_r/x^2$, since the first two absolute Fourier moments of the bump are finite.
+
+For that Gaussian, (Y4) bounds each component variance of the difference by $C\log(2+m)/\log r$. Hence
+\[
+ \Pr(|Y_t-Y_0|>x)\le
+ C\exp[-c x^2\log r/\log(2+m)] + C\varepsilon_r/x^2 .
+\]
+The comparison uses the two colors in a common frame. A bound on this difference controls the change of their norms. Take $x^2=\log(2+m)/\sqrt{\log r}\to0$. The union bound over the $m$ times tends to zero, since $\varepsilon_r$ is polynomially small. By marginal Gaussian convergence the probability that $|Y_0|$ is within $x$ of the threshold tends to zero as well, proving (Y6).
+
+\status{This is persistence on one sheet for a growing number of lattice translations. A wall containing that sheet can retain the same answer at every such observation. It need not retain the answer over a stride of fixed physical duration.}
+
+\pagehead{CDLXXXII \quad / \quad 8}{One bit versus all remote records}
+Return to $\beta\ge r^7$. Let $\mathcal O$ be all links outside the cube of sup radius $12r$ around the observation. In the stationary law,
+\[
+         \|\E[B_0\mid\mathcal O]-\E B_0\|_1=o(1).\tag{Y7}
+\]
+Here the logarithmic normalization lets us use a fixed multiple of $r$ for the cube. We detail the modification of XIV, (P20).
+
+Take $g=\Delta^{-1}f_{r,0}$, $g_0=\chi(x/(4r))g$ and $f_0=\Delta g_0$ where $\chi$ is the cutoff of part 4. The difference $F=f_{r,0}-f_0$ lives on the cutoff annulus. There
+\[
+      |F|\le C r^{-2}/\sqrt{\lambda_r},\qquad
+      \|F\|_2\le C/\sqrt{\lambda_r}.
+\]
+This follows from part 3, including the terms where one or two differences hit the cutoff. The harmless unit margin can also be covered by the far-field estimate with radius $3r$ for large $r$.
+
+Apply the characteristic identity to $f_0$ with inverse $g_0$ and any exterior multiplier $W$, $|W|\le1$. All varied links are inside the cube. As the residual is zero and $\|f_0\|_1\le Cr^2/\sqrt{\lambda_r}$, the comparison has error $o(1)$ for each fixed color coefficient, uniformly in $W$. Its Gaussian term is multiplied by $\E W$. To undo the change, apply the unweighted identity to $F$ with inverse $\chi(x/r^2)g-g_0$. The same bounds from part 4 hold. Its comparison variance per color is $\|\Pi F\|_2^2\le C/\lambda_r$. Thus the paired color vector from $F$ tends to zero in probability. Cauchy--Schwarz or bounded convergence in probability now transfers the characteristic comparison to $Y_0$.
+
+\pagehead{CDLXXXII \quad / \quad 9}{A positive information density per question}
+First pass the exterior estimate to infinite time for continuous cylinder multipliers, then extend to bounded measurable ones by density. For any sequence $0\le W\le1$, extract a subsequence on which $\E W$ converges. The weighted laws of $Y_0$ converge weakly to the Gaussian times this mass by the characteristic estimate. The threshold boundary is null. Taking the supremum over exterior events proves (Y7), with uniformity over admissible volumes by the same subsequence argument.
+
+Now choose $N\asymp v/r^3$ centers separated by $32r$ in periodic sup distance on a spatial torus of $v$ sites. A product grid with spacings in $[32r,64r]$ suffices. Its parallel sheet planes can be included among the spatial walls. If using a denser existing grid of plane spacings $o(r)$, move each sheet center to a nearby parallel plane, starting with spacings at least $40r$. Let $U,V$ be the two arrays of bits at times zero and $n$. They use only $O(v/r)$ links each.
+
+For $\log(1+n)/\log r\to\alpha<1$, put $p_\alpha=1/2-2H(1-\alpha)$. With entropy in nats and binary entropy $h_2$,
+\[
+    \boxed{\liminf I(U;V)/N\ \ge\ \log 2-h_2(p_\alpha)>0.}\tag{Y8}
+\]
+Indeed all preceding bits of $U$ are exterior to the next cube. Equation (Y7) and uniform continuity of binary entropy give $\mathsf H(U)\ge N(\log 2-o(1))$ by the chain rule. Also
+\[
+ \mathsf H(U\mid V)\le\sum_i\mathsf H(U_i\mid V_i)
+ \le \sum_i h_2(\Pr(U_i\ne V_i)).
+\]
+Use (Y1) for each pair. At $\alpha=0$ the information per bit tends to $\log 2$. No estimate of joint independence in total variation is needed.
+
+\pagehead{CDLXXXII \quad / \quad 10}{Does another threshold recover the lost signal?}
+Assume $\log(1+n)/\log r\to\alpha>0$, including $\alpha=\infty$. For all bounded questions on this same color packet, weak convergence may miss a finely oscillating choice of threshold. We now strengthen the comparison to total variation. Let $Y=(Y_0,Y_n)$ and $Q$ be the limiting $2D$ by $2D$ Gaussian covariance from (Y1). This matrix is positive definite since $(1-\alpha)_+<1$.
+
+For each of the $2D$ directions use the separate variation $D_i=D_{h_i}$ from part 4, with one unit color coefficient on the indicated sheet. Let $J_{ij}=D_i Y_j$, indexing individual coordinates. Equations (P3), (P5), (P6) and the cutoff bounds give
+\[
+        \E|J-Q|\to0,\qquad
+        \E|D_i(\beta S)-Y_i|\to0,
+\]
+where $S$ is the unscaled action. For $J$ use the cutoff comparison entrywise and (Y4). For the score move the coexact part onto the cube derivative, exactly as in (P7).
+
+\sub{Differentiating the frame twice}
+We also have $\sup\E|D_l J_{ij}|<\infty$. Indeed for any edge involved in measuring $Y$, the generator in the original coordinates is $P_x^{-1}h_i(e)P_x/\sqrt\beta$. Paths to tails of these edges obey the same path sum bound $Cr$ as in part 4, including the temporal trunk. Thus differentiating the generator costs at most $C r |h_i(e)|/\beta$. First and second derivatives of a measuring path product are bounded by $Cr/\sqrt\beta$ and $Cr^2/\beta$, by the product rule including the derivative of the generator. On a single face product without the path factors the corresponding bounds are $C/\sqrt\beta$ and $Cr/\beta$ since $\|h_i\|_\infty\le C$.
+
+\pagehead{CDLXXXII \quad / \quad 11}{Remove the smoothing at controlled cost}
+Apply the estimates to $X_p=\ad(P_x)\sqrt\beta\,\ell(U_p)$. The untransported field has bounded first moment by (G1). Its first and second derivatives cost $C$ and $Cr/\sqrt\beta$ by smoothness. Therefore the second derivative of $X_p$ costs at most $C(r/\sqrt\beta+r^2/\beta)$ in mean. Summing the $O(r^2)$ absolute test mass gives the asserted bound. These arguments hold on arbitrary sufficiently long rings. At each fixed $r,n$ they pass to the stationary law since the varied links and paths lie in a finite region.
+
+Take smooth cutoffs $0\le \chi,\zeta\le1$ on the vector and matrix spaces, with compact supports. Let $\chi$ equal one on a ball of large radius $L$ and $\zeta$ equal one near $Q$, supported in the invertible matrices. Write
+\[
+         d\mu_r(y)=\E[\chi(Y)\zeta(J)\mathbf1_{\{Y\in dy\}}].
+\]
+For compactly supported smooth $\phi$ and a coordinate $k$, set $a_i=\chi(Y)\zeta(J)(J^{-1})_{ki}$, extending by zero. By Haar integration by parts,
+\[
+     \int\partial_k\phi\,d\mu_r
+       =\sum_i\E[\phi(Y)(a_i D_i(\beta S)-D_i a_i)] .
+\]
+The right side costs $C_L\|\phi\|_\infty$ by part 10 and the derivative bound just proved. Thus translation of $\mu_r$ by $z$ changes it in variation by at most $C'_L|z|$, by integration along the segment and regularity of finite measures.
+
+The weighted laws converge weakly to the Gaussian multiplied by $\chi$ since $\zeta(J)\to1$ in probability. Convolution with a fixed compactly supported smooth approximate identity yields convergence of densities in $L^1$ by bounded support and dominated convergence. Remove the convolution uniformly by the translation bound. Finally let $L\to\infty$ by tightness. This proves
+\[
+                 d_{\rm TV}(\mathcal L(Y),\mathcal N(0,Q))\to0 .\tag{Y9}
+\]
+
+\pagehead{CDLXXXII \quad / \quad 12}{A uniform loss for every bounded packet reading}
+Consider any two real Borel functions $F_r,G_r$ bounded by one and invariant under the adjoint color action. They may change arbitrarily with $r$. These are genuine wall questions, since they discard the common transport. For a compact group with simple Lie algebra, put $c=(1-\alpha)_+$ with $\alpha>0$. Then
+\[
+ \boxed{\big|\operatorname{Cov}(F_r(Y_0),G_r(Y_n))\big|
+    \le c^2\sqrt{\operatorname{Var}(F_r(Y_0))
+                 \operatorname{Var}(G_r(Y_n))}+o(1).}\tag{Y10}
+\]
+The error is uniform over these functions. Indeed (Y9) transfers the covariance and both variances to the Gaussian pair at vanishing absolute error. In Gaussian color space every invariant function has zero degree-one Hermite projection. Its coefficient vector would be fixed by the adjoint action and hence in the center of the Lie algebra, which is zero. The remaining centered degrees are at least two. The generating function comparison from part 2 and Cauchy--Schwarz give (Y10). For general connected compact groups use $c$ instead, or keep $c^2$ for radial readings.
+
+\sub{Scope of the loss}
+At every fixed $\alpha>0$ this gives a strict fractional contraction for packet readings with variances bounded below. For $\alpha\ge1$ it gives decorrelation even if the functions vary with the lattice. In contrast, (Y6) exhibits a bit with almost no loss over many earlier slices. The lower bound in (Y8) concerns an array. Equation (Y10) concerns a single packet and cannot be multiplied over the array without a separate dependence estimate.
+
+The result does not cover every measurable function of the wall links, events whose variances vanish in a relative comparison or normalized continuum fields at a fixed physical resolution. In particular (Y5) measures shrinking windows in lattice energy. It does not exclude spectrum at positive physical energies arbitrarily near zero.
+

@@ -1,0 +1,36 @@
+\pagehead{DCXXV \quad / \quad 1}{Two positive profiles at the noise limit}
+The edge examples show failure well past the reach of (J2). We now show a nonvanishing error already at \emph{every fixed positive fraction} of that scale. First suppose $0<\eps<1$ and $\log(1/\eps)\le T$. Put $D=T\log(1/\eps)$ and let $\Omega(r)$ be the average of $\cos(r\omega_1)$ on the unit sphere in $\R^{10}$. Consider
+\[
+        \dd\mu_\pm(E)=\left[1\pm\Omega(2\sqrt{DE})\right]
+                                 \frac{A E^4}{24}\dd E .
+\]
+They are positive. Integrate a Gaussian in ten Cartesian coordinates, then in polar coordinates $E=|x|^2$. The ratio of the integral with factor $\cos(2\sqrt D\,x_1)$ to the integral without it gives
+\[
+           \frac{C_\pm(t)}{A t^{-5}}=1\pm e^{-D/t}.
+\]
+The relative discrepancy from the model is at most $\eps$ on the entire real interval $0<t\le T$. At $s=cD$ the two answers differ by $2e^{-1/c}$ times the reference value. Ten is chosen just to give the radial density $E^4\,\dd E$.
+
+\sub{Finite static norm}
+For $1\le t\le T$, replace $\eps$ by $\eps/2$ in $D$ and truncate the energy at a sufficiently large value. The discarded relative tail tends to zero uniformly on this interval and at the single test time, by the substitution $y=tE$. Positive sums on a fine partition of the remaining interval then preserve the inequalities and the limiting separation. For a finite list of exact observations a different argument is useful.
+
+\status{This pair changes the answer at a late time even though both measures extend down to zero. The obstruction does not require opening a gap. It is an information limit for this scalar record.}
+
+\pagehead{DCXXV \quad / \quad 2}{An exact record can still hide a late change}
+Let $t_i>0$ be distinct observation times, each at most $T$. For $\Re z>0$ put
+\[
+             F(z)=A z^{-5}\prod_i\frac{z-t_i}{z+t_i}.
+\]
+Partial fractions give a real inverse Laplace density $f(E)$ on the positive axis, a finite sum of polynomials times decaying or constant exponentials. Fourier inversion after damping by $e^{-xE}$ gives at $x=1/E$ the list-independent estimate
+\[
+ |f(E)|\le\frac{A e}{2\pi}\int_{\R}|x+iy|^{-5}\,\dd y
+              =\frac{2e}{3\pi} A E^4 .
+\]
+Here every factor in the product has modulus at most one. Thus $\dd\mu_*\pm f(E)\dd E/32$ are positive with strictly positive density for $E>0$. They agree exactly with $At_i^{-5}$, while at $s\ge2T$ their separation relative to $As^{-5}$ is
+\[
+       \frac1{16}\prod_i\frac{s-t_i}{s+t_i}
+         \ge \frac1{16}\exp\left(-3\sum_i t_i/s\right).
+\]
+This follows from $|\log((1-u)/(1+u))|\le 3u$ for $0\le u\le1/2$. Consequently all integers through $T$ allow a constant discrepancy at $cT^2$ for fixed $c>0$. All dyadic times through $T$ allow one already at $2T$.
+
+\sub{Finite realization with exact agreement}
+Tilt both measures by $e^{-aE}$ for $0<a<\min_i t_i$, also $a<s$, and normalize. The expectation of the vector $(e^{-(t-a)E})_{t\in\{t_i,s\}}$ is in the interior of the closed convex hull of its curve for $0<E<\infty$. A supporting plane would force a constant affine relation on the whole curve by positive density, impossible by independence of distinct exponentials and the constant. Interior points belong to the unclosed convex hull by approximating an enclosing simplex. Take finite convex combinations and undo the tilt. All energies are positive and finite.

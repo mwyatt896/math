@@ -1,0 +1,192 @@
+\pagehead{CDLVI \quad / \quad 1}{Keep the question fixed and translate it}
+There is a way to bypass the output normalizations in XII, CDLI. It uses ordinary expectations on the full Wilson ring. No pair of prescribed boundary values has to be sampled. The test keeps the same question when the entire observation is translated.
+
+Use the ring, $G=F-TF$, $|F|\le1$, $D_{2k}$ and ordered limits of XII, CDXLII. In this section time indices count physical strides of $b$ fine steps. Use $N$ time strides and write $S_j$ for translation by $b$ sites in spatial direction $j$. Take $k\ge2$ fixed and $N$ large enough that $2k+W+1<N/4$. For
+\[
+ {\cal H}_N=\{\lceil N/4\rceil,\ldots,\lfloor N/3\rfloor\}
+\]
+let $A$ be a gauge-invariant event on the two spatial slices at $-h,0$, $h\in{\cal H}_N$. Use strict positive sets of real polynomials with degree on each link at most
+\[
+ L=\lceil 2(e-1)\beta+\log(2n(b+1))\rceil
+\]
+in the real and imaginary entries of the Wilson representation. Here $n$ is the number of spatial links per slice. For $\mathbf q=(q_1,q_2,q_3)$ of positive integers put
+\[
+ {\cal S}=\{T,S_1^{q_1},S_2^{q_2},S_3^{q_3}\},\qquad
+ \sum_{U\in{\cal S}}\Pr(A\triangle UA)\le\epsilon\operatorname{Var}(A)
+ \tag{F1}
+\]
+with $0<\epsilon\le1/2$, counting all four shifts. Identify events with indicators. Define
+\[
+ B_{k,h}(\mathbf q)=\sup_{\text{(F1)},\,k\le m\le2k}|\E[A\,T^mG]|,\qquad
+ B_k(\mathbf q)=\frac1{|{\cal H}_N|}\sum_{h\in{\cal H}_N}B_{k,h}(\mathbf q).
+\]
+Allow the empty event. We will prove an equivalence of exponential decay tests. For fields with bounded physical spatial support the single choice $\mathbf q=(1,1,1)$ suffices. A version without that support hypothesis appears in part 5.
+
+\pagehead{CDLVI \quad / \quad 2}{Averaging sources and moving the history}
+Let $P_h$ condition on the path in $[-h,0]$, including both endpoint slices. Write
+\[
+ L_{\mathbf q}=\tfrac12 I+\tfrac18 T+
+             \tfrac1{16}\sum_{j=1}^3 (S_j^{q_j}+S_j^{-q_j}),\qquad
+ Y_s=T^k L_{\mathbf q}^s G,\qquad f_{s,h}=P_hY_s,\quad V_{s,h}=\|f_{s,h}\|^2 .
+\]
+For $0\le s\le k$, these sources have mean zero, norm bounded pointwise by two and support in $[k,2k+W+1]$ in time. Wilson locality makes their predictions functions of the two endpoint slices alone.
+
+\sub{An exact inclusion of records}
+Fix $s<k$, abbreviate $f=f_{s,h}$, $f^+=f_{s,h+1}$ and put $\eta=\|f^+-f\|^2=V_{s,h+1}-V_{s,h}$. The shifted longer history covers $[-h,1]$ and contains $[-h,0]$. Thus $P_hTY_s=P_h T f^+$. Spatial shifts commute with $P_h$. Drop the last orthogonal projection in the norm of $f_{s+1,h}$ and use
+\[
+ \Big\|\sum_i p_i v_i\Big\|^2
+   =\sum_i p_i\|v_i\|^2-\sum_{i<j}p_ip_j\|v_i-v_j\|^2
+\]
+for probability weights. Retaining comparisons with $f$ alone gives
+\[
+ V_{s+1,h}\le V_{s,h}+\eta/8-\|f-T f^+\|^2/16
+                  -\tfrac1{16}\sum_j\|f-S_j^{q_j} f\|^2 .
+\]
+Use $\|f-T f^+\|^2\ge\tfrac12\|f-Tf\|^2-\eta$. Hence
+\[
+ \boxed{V_{s+1,h}\le V_{s,h}+\tfrac3{16}\eta-
+             \tfrac1{32}{\cal E}(f),\qquad
+ {\cal E}(f)=\sum_{U\in{\cal S}}\|f-Uf\|^2.}\tag{F2}
+\]
+For each $s$ the sum of $\eta$ over the chosen histories is at most four by telescoping. This avoids any hypothesis about the pressure or the terminal pin.
+
+\pagehead{CDLVI \quad / \quad 3}{Extract one event with four small changes}
+Write $V=V_{s,h}$ and $r_b=4/(b+1)$. Suppose
+\[
+             V\ge1024r_b/\epsilon,\qquad
+             {\cal E}(f)\le(\epsilon/64)^2 V .
+\]
+Choose a real or imaginary component $g$ of $f$ with variance at least $V/2$. Approximate it by a ratio $\tilde g$ of invariant polynomials with positive denominator, $|\tilde g|\le2$ and $|g-\tilde g|\le r_b$.
+
+Indeed only $2n$ inward temporal faces at the two endpoints involve observed links after cancellation. In each factor $e^{-2\beta}e^{\beta(1+\Re\tr\rho(U_p)/d_\rho)}$ truncate the second exponential at $L$. The relative loss per factor is a Poisson tail at most $\exp(2\beta(e-1)-L-1)$. The normalized retained part changes a bounded prediction by at most $4/(b+1)$. Each affected face uses one endpoint link linearly. Integrating the hidden links preserves the degree bound and gauge invariance.
+
+For $A=\{\pm\tilde g>t\}$ sum both signs and integrate $2t\,dt$ over $0<t<2$, denoting this by $\int_*$. The integrated disagreement at two values is the absolute difference of $\phi(x)=x|x|$. On $[-2,2]$ this map is $4$-Lipschitz. With $g'$ an independent copy, $\tfrac12|\phi(g)-\phi(g')|\ge |g-g'|^2/4$. Therefore
+\[
+ \int_*\operatorname{Var}(A)\ge V/4-4r_b,\qquad
+ \int_*\sum_U\Pr(A\triangle UA)\le4\sqrt{V{\cal E}(f)}+32r_b .
+\]
+The second estimate follows from $|\phi(x)-\phi(y)|\le(|x|+|y|)|x-y|$ and Cauchy--Schwarz over four shifts. Removing levels violating (F1) leaves integrated variance at least $V/8$. Thus some retained level has $t\operatorname{Var}(A)\ge V/128$. It satisfies $r_b\le t/2$, so $|\E[A Y_s]|\ge(t-r_b)\Pr(A)\ge V/256$.
+
+
+\pagehead{CDLVI \quad / \quad 4}{A finite inequality on the original ring}
+Every term of $Y_s$ is a spatial translate of $T^mG$ with $k\le m\le2k$, averaged with nonnegative coefficients summing to one. Move the spatial translate onto $A$. This keeps its two time slices, degree and (F1). Part 3 thus gives $V\le256 B_{k,h}(\mathbf q)$ whenever its two hypotheses hold. Put
+\[
+ \gamma=\epsilon^2/131072,\qquad a=1-\gamma .
+\]
+Using (F2) in all cases yields
+\[
+ V_{s+1,h}\le a V_{s,h}+\gamma(256B_{k,h}(\mathbf q)+1024r_b/\epsilon)
+                          +3\eta/16.
+\]
+For the initial norm, enlarge the history to half the ring, with the second endpoint opposite zero in fine steps. By (P4) its squared prediction norm is exactly $D_{2k}$. In particular $V_{0,h}\le D_{2k}$. For a shift $m$ in the test this argument gives $|\E[A T^mG]|\le\sqrt{D_{2m}}/2$ by ordinary centering.
+
+\sub{A lower bound that survives the smoothing}
+The reflected reading $\Theta_0G$ belongs to every tested history. Thus
+$|\E[\overline{\Theta_0G}\,Y_k]|^2\le4V_{k,h}$. Average over histories and iterate the previous estimate. The result is
+\[
+ \boxed{\tfrac14|\E[\overline{\Theta_0G}\,Y_k]|^2
+ \le a^k D_{2k}+256 B_k(\mathbf q)+1024r_b/\epsilon+
+                 \frac{3}{4\gamma |{\cal H}_N|}.}\tag{F3}
+\]
+All four terms on the right concern the actual periodic ensemble. The last two vanish under refinement followed by volume growth at each fixed $k$.
+
+\status{The squared prediction norms in the proof disappear from the test. Its observables use ordinary translations of one event with exactly the same coefficients on every translated pair. A different event may be chosen for each history, lattice and offset.}
+
+\pagehead{CDLVI \quad / \quad 5}{Keep every momentum by varying the shifts}
+On any subsequence with convergent joint moments in the ordered limits, write
+\[
+ \lim_*\E[\overline{\Theta_0G}\,S^{\mathbf v}T^j G]
+    =\int x^j e^{i\mathbf v\cdot p}\,d\nu(x,p),
+ \qquad (x,p)\in[0,1]\times\mathbb T^3 ,
+\]
+with $\nu$ positive of mass at most four. Indeed simultaneously diagonalize the stride transfer $K$ and spatial shifts. For the insertion kernel $C$ of $G$ through $w=W+1$ strides, the weights at $x=\lambda_i/\lambda_l$ are $|C_{il}|^2\lambda_l^{N-2w}/\tr K^N$, marked by the difference of spatial characters in the trace. Zero denominators drop out. For each fixed $j$ the positive $x^j$ moment is eventually bounded by four. Higher moments give tightness, convergence along extractions and support in $[0,1]$. A reversed choice of character sign only reflects the torus.
+
+Write $D(k)=\int x^{2k}d\nu$ on this extraction. The left pairing in (F3) tends to $\int x^k l_{\mathbf q}^k\,d\nu$, where
+\[
+ l_{\mathbf q}=(4+x+\sum_j\cos(q_jp_j))/8\in[0,1].
+\]
+Let $Q=\lceil2\pi\sqrt k\rceil$. For each $p$ choose $1\le q_j\le Q$ with $q_jp_j$ within $2\pi/Q$ of zero modulo $2\pi$ by pigeonholing $Q+1$ multiples. Then $l_{\mathbf q}\ge x(1-3/(16k))$. Summing the nonnegative pairings gives at least $D(k)/2$. With $B(k)=\limsup_*\max_{1\le q_j\le Q} B_k(\mathbf q)$ this proves
+\[
+       D(k)^2\le16 Q^6\{a^kD(k)+256B(k)\}.
+\]
+Thus exponential decay of $B(k)$ suffices. In the converse direction part 4 and monotonicity of limiting moments give
+\[
+ B(k)\le\tfrac12\sqrt{\limsup_* D_{2k}} .
+\]
+These bounds apply along every extraction.
+
+\pagehead{CDLVI \quad / \quad 6}{A single spatial stride for bounded supports}
+Now assume the bounded replacements are supported within a fixed number of physical strides in each spatial direction. This number may depend on the replacement. Use the full rectangular Wilson torus with spatial periods tending to infinity in stride units and positive transfer along each axis. Take just $\mathbf q=(1,1,1)$. Suppose
+\[
+ \limsup_* B_k(\mathbf1)\le C_F e^{-\sigma k},\qquad
+ \theta=\min\{-\log a,\sigma\}>0.
+\]
+Part 4 bounds $\int x^k l_{\mathbf1}^k\,d\nu$ by $C'_F e^{-\theta k/2}$. Choose $0<r<1$ small enough that $1-3r^2/16\ge e^{-\theta/4}$. In the momentum cube $|p_j|\le r$, one has $l_{\mathbf1}\ge x(1-3r^2/16)$. Therefore
+\[
+          \int_{|p_j|\le r,\ j=1,2,3} x^{2k}\,d\nu
+                   \le C'_F e^{-\theta k/4}. \tag{F4}
+\]
+We next propagate this estimate to all momenta by the spatial transfers.
+
+\sub{The one-coordinate measure}
+Fix $i$ and a nonnegative smooth function $\chi$ of the other momenta. Let $\mu_k$ be the $p_i$ marginal of $\chi x^{2k}d\nu$. Its Fourier coefficients $c_k(n)=\int e^{inp_i}d\mu_k$ have, for some fixed positive integer $d$, the form
+\[
+ c_k(n)=\int_{[0,1]} t^{n-d}\,d\eta_k(t)\quad(n\ge d),\qquad
+ \|\eta_k\|_{\rm TV}\le4\sum_{\mathbf v}|\widehat\chi(\mathbf v)|.
+\]
+Here $\eta_k$ may be complex. Take $d$ larger than the support width in the chosen coordinate. Expand $\chi$ in its absolutely summable Fourier series. For each transverse translation the two insertions separated by $n$ lie in slabs of width $d$ with gaps $n-d$ and the remaining return. The time separation $2k$ is transverse to these slabs. The next page supplies the bound, including the return.
+
+
+\pagehead{CDLVI \quad / \quad 7}{Analyticity away from zero spatial momentum}
+For a fixed transverse translate take the fine transfer in direction $i$ with eigenvalues $\lambda_u\ge0$, period $P_i$ and $Z=\tr K_i^{P_i}$. Write $A,B$ for the two slab insertions, $w=db$. Expanding the trace gives complex weights
+\[
+ \frac{A_{uv}B_{vu}\lambda_u^{P_i-2w}}{Z}
+             \quad\text{at}\quad t=(\lambda_v/\lambda_u)^b .
+\]
+Their $(n-d)$th moment is the desired pairing, since the forward gap has $(n-d)b$ fine steps. Omit zero denominators. Each fixed absolute moment of nonnegative integer order $m$ is eventually at most four. Indeed for $j=mb$ use Cauchy--Schwarz with both insertions and
+\[
+ \sum_{u,v}|A_{uv}|^2\lambda_v^j\lambda_u^{P_i-2w-j}
+      =\tr(A K_i^j A^* K_i^{P_i-2w-j})\le4Z .
+\]
+This follows from the pointwise kernel bound $|A|\le2K_i^w$, with the other estimate using $B^*$. The large return exponent is positive at fixed $m$. Higher absolute moments thus permit extraction on $[0,1]$ just as in part 5. Sum the resulting measures against the Fourier coefficients of $\chi$. This proves the claim of part 6.
+
+Away from $p_i=0$, $\mu_k$ has a density relative to $dp_i/(2\pi)$. As a function of $z=e^{ip_i}$ it is
+\[
+ F_k(z)=\sum_{|n|<d} c_k(n)z^{-n}
+        +\int\frac{z^{-d}}{1-t/z}\,d\eta_k(t)
+        +\int\frac{z^d}{1-tz}\,d\overline{\eta_k}(t).
+\]
+To check the identity, multiply Fourier coefficients by $u^{|n|}$, $0<u<1$, and let $u$ increase to one. The geometric sums converge uniformly on closed arcs away from one and the smoothed measures converge weakly. This permits an atom at one. On compact subsets of $\mathbb C\setminus[0,\infty)$ the displayed functions are holomorphic and bounded independently of $k$.
+
+\pagehead{CDLVI \quad / \quad 8}{Propagate the rate one coordinate at a time}
+Suppose $\mu_k([-u,u])\le C e^{-c k}$ for $0<u<1$. On the arc $J=[u/3,2u/3]$ the nonnegative density from part 7 has supremum at most $C'e^{-ck/2}$. Indeed its derivative on a slightly larger arc is uniformly bounded by Cauchy's estimate. Average over a neighboring interval of length proportional to $e^{-ck/2}$ and use the derivative bound.
+
+Take the annular sector $1/2<|z|<2$, $u/6<\arg z<2\pi-u/6$, slit along the closed arc $J$ on the unit circle. Its closure avoids the positive real axis. Harmonic measure of the slit has a positive minimum $h_u$ on the compact arc $u\le\arg z\le2\pi-u$. Indeed the domain is connected and the harmonic function with boundary values one on the slit and zero on the outer boundary is strictly positive inside by the maximum principle. Equivalently apply the argument in logarithmic coordinates to a rectangle with an interior line segment removed.
+
+Use the two boundary bounds on $\log|F_k|$ and the subharmonic maximum principle. The supremum on the compact arc is at most $C''e^{-c h_u k/2}$. Together with the original small interval this bounds the entire mass, including any atom at zero momentum.
+
+\sub{Apply the estimate three times}
+In (F4) weight $p_2,p_3$ by smooth cutoffs between zero and one, equal to one on $[-r/2,r/2]$ and supported in $[-r,r]$. Extend the $p_1$ estimate by the preceding argument with $u=r$. Drop the now unnecessary cutoff on $p_2$ by first restricting that coordinate to $[-r/2,r/2]$, where it was one. Extend with $u=r/2$ and then repeat for $p_3$. This gives
+\[
+       D(k)\le C_F'' e^{-\rho k},\qquad
+       \rho=\theta h_r h_{r/2}^2/32>0 .\tag{F5}
+\]
+The support width affects the prefactor only. Uniform $\epsilon,\sigma$ give a common exponent under the stated hypotheses.
+
+\pagehead{CDLVI \quad / \quad 9}{Only the direction of a change is visible}
+For an admissible event $A$ let $p=\Pr(A\triangle T^{-1}A)$, and separate the two events $A-T^{-1}A=1$ and $A-T^{-1}A=-1$. They have equal probability $p/2$ by translation invariance. If $p>0$ write $\E_+,\E_-$ for their conditional expectations. Then
+\[
+ \boxed{\E[A\,T^mG]=\E[(A-T^{-1}A)\,T^mF]
+       =\tfrac p2\{\E_+[T^mF]-\E_-[T^mF]\}.}\tag{F6}
+\]
+Use zero when $p=0$. This identity retains the actual time difference. Let $\nu_\pm$ be the two conditional laws of the gauge-invariant local record read by $T^m F$. With total variation distance defined as a supremum over events,
+\[
+             |\E[A\,T^mG]|\le p\,d_{\rm TV}(\nu_+,\nu_-).
+\]
+Equality after taking the supremum over all readings of this record bounded by one follows by the sign of the signed measure. For one specified field only its signed expectation is needed.
+
+\sub{The remaining Wilson estimate}
+For spatially bounded replacements one can therefore try to bound the history average of the largest \emph{signed} contribution from changes of a single rigidly translated question satisfying (F1) with unit strides. No bound on disagreement for every event, or on the spectral gap for every finite-volume sector, appears in this condition. Merely bounding $p$ by $\epsilon\operatorname{Var}(A)$ gives a constant and is insufficient.
+
+\status{The replacement of a sequence of questions by one translated question uses the source average and the history interval together. No exponential bound on (F6) has been established on the four-dimensional scaling sequence. As in XII, (F5) excludes energies in $(0,\rho/(2\ell))$ only under the transfer, totality and field hypotheses.}
+

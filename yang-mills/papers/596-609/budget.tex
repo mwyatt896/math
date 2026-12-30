@@ -1,0 +1,80 @@
+\pagehead{DCVIII \quad / \quad 1}{Price the entire late window}
+We can sharpen the separate estimates on accuracy and coefficient growth. Fix $\pi<a\le5\pi/4$. At each $N$ take three consecutive integer lags $N,N+1,N+2$. Let $\eta_N$ be the limiting relative error of a chosen finite stencil and $M_N$ its total Fourier one-norm, summed across the three lags. We work after the lattice limit at each fixed $N$.
+
+For $0<\gamma\le\Delta_*$ require
+\[
+                     \liminf_N -N^{-1}\log\eta_N\ge\gamma .
+\]
+Then the optimum exponential price is
+\[
+          \boxed{\inf\limsup_N N^{-1}\log M_N=2a+4\gamma .}       \tag{B1}
+\]
+The lower bound applies with $\liminf$ and permits any finite collection of lags at least $N$. The attaining construction uses the three indicated times and increasing spatial support. The coefficient price does not include a charge for support size.
+
+\sub{A pair straddling the seam}
+Fix small $\delta>0$. In the ball of (P2) take
+\[
+         y=(\pi-t,v),\qquad y'=(-\pi-t,v),\qquad 0<t<t_\delta .
+\]
+Choose $v$ in a fixed positive-area transverse patch with both radii in $(a-\delta,a)$, by first choosing their common value at $t=0$ strictly between $\max(\pi,a-\delta)$ and $a$. Take $t_\delta$ small. The spatial records coincide modulo $2\pi$. The factors $L$ have opposite signs with magnitudes at most $C t$. If both residuals have modulus less than $1/2$, the real parts of the two decoder responses must differ by at least $c/t$.
+
+\pagehead{DCVIII \quad / \quad 2}{Why accuracy appears with a factor of four}
+Write the response at radius $r$ as $\sum_{m\ge N}p_m(y)e^{-2mr}$. Its derivative in $r$ on this patch is bounded by $C_\delta (N+1)M_N e^{-2N(a-\delta)}$. The coefficients are identical at the two points. The radii differ by $O(t)$. Thus at least one residual is at least $1/2$ throughout a layer of thickness
+\[
+      c_\delta\min\left(1,\frac{e^{N(a-\delta)}}{\sqrt{(N+1)M_N}}\right).
+\]
+The transverse area and weight density are bounded below. By integrating the two residuals in (P2) with their time factors we obtain
+\[
+ \eta_N^2\gtrsim_\delta
+         \min\left(1,\frac{e^{N(a-\delta)}}{\sqrt{(N+1)M_N}}\right).
+\]
+Taking logs, then $\delta\downarrow0$, proves the lower bound. A first-order zero in the measurement and a first-order collision in time together cost two powers of the layer thickness. A norm tolerance of $\eta$ allows a layer of thickness of order $\eta^2$.
+
+\sub{Local construction for the reverse inequality}
+For the upper bound work on the full spatial torus before folding, with local lifts $y+2\pi j$. The same row formulas apply. Average the coefficients over coordinate sign reflections at the end, since the lists, targets and weights transform by permutation. Count as potentially active all pairs with $r_j+r_l\le2a$, including equality. This produces neighborhoods where only rows already counted at their center can be active. Use finitely many such charts with a smooth partition of unity. We may shrink charts before selecting the finite subcover.
+
+Choose fixed $0<\delta<\min(\gamma,\Delta_*)/4$. On each chart we construct three local coefficient functions for a response $z^N Q(y,z)$, with $Q$ of degree at most two in $z$.
+
+\pagehead{DCVIII \quad / \quad 3}{Charts away from a pair of diagonals}
+Use the central representative $y$ in the closed folded cube to classify each chart center. If there is no diagonal, use zero. With just one diagonal the central lift is unique, with $r_0\le a$. Every other radius exceeds $a$. Thus there is a strict gap to the other lifts, and the spatial sinc factors on the central lift are nonzero.
+
+Of the mixed rows present at the center, select those with gap $\rho_i-r_0\le\Delta_*-\delta/2$. There are at most two, including ties. Indeed if three mixed rows are present even with cutoff equality, page 9 of DCVII gives $\rho_3-r_0\ge\Delta_*$. Shrink the neighborhood so that each unselected active row has gap at least $\Delta_*-\delta$, the selected nodes remain strictly separated from the central node, and $r_0\le a+\delta$. Define
+\[
+            Q(y,z)=\frac{e^{2Nr_0}}{L(y)}
+                      \prod_{i\ \mathrm{selected}}
+                           \frac{z-z_i}{z_0-z_i},
+       \qquad z_i=e^{-r_0-\rho_i},\qquad z_0=e^{-2r_0}.
+\]
+Here we follow the same lifts across the chart. No division between mixed nodes occurs, even when two selected nodes coincide. The only errors on this chart come from unselected active rows and are bounded by $C_\delta e^{-N(\Delta_*-\delta)}$ after the multiplication by $z^N$.
+
+After multiplying by a smooth partition function, each coefficient has $H^2$ norm at most $C_\delta(1+N)^C e^{2(a+\delta)N}$ by differentiation. This also holds around $y=0$, since there the Euclidean radius has bounded first derivatives and locally square-integrable second derivatives. The same bound holds in the Fourier algebra by DCV.3.
+
+\pagehead{DCVIII \quad / \quad 4}{Charts containing two diagonals}
+With two diagonals counted inclusively at the center, only their two nodes and the mixed node between them can be active near it. Indeed DCVII.6 excludes every other row strictly, even at cutoff equality. At $a=5\pi/4$ equality in its transverse estimate would require $y_i=2\pi-a$ and a transverse coordinate equal to $\pi$. Yet $r_{-e_i}\le a$ at that value of $y_i$ forces all transverse coordinates to vanish. Shrink the chart so each of the two radii is below $a+\delta$.
+
+Away from a collision use ordinary interpolation through these three rows, even if some become inactive. At a collision take a signed local coordinate $t$ across the seam, and call the two lifts $Y_\pm=(\pm\pi+t,v)$ up to signs and permutation. Write
+\[
+ r_\pm=|Y_\pm|,\quad z_\pm=e^{-2r_\pm},\quad
+ z_c=e^{-r_+-r_-},\qquad
+ F_\pm=\frac{t^2 e^{2Nr_\pm}}{L(Y_\pm)(z_\pm-z_c)} .
+\]
+Both factors in the denominator have simple zeros in $t$, and no other coordinate approaches a sinc zero on a sufficiently small chart. Thus $F_\pm$ extend smoothly and are exchanged by $t\mapsto-t$. The required interpolant is given by
+\[
+ t^2 Q(y,z)=(z-z_c)
+   \left[F_-+(z-z_-)\frac{F_+-F_-}{z_+-z_-}\right].
+\]
+Indeed $z^N Q$ has the two reciprocal values and vanishes at $z_c$ for $t\ne0$. The divided difference extends smoothly since the numerator vanishes at zero and the denominator has a simple zero. To bound each fixed derivative, write the numerator divided by $t$ as the integral of its derivative along the segment from zero. Thus all fixed derivative costs of the coefficients of $t^2Q$ are at most $C_\delta(1+N)^C e^{2(a+\delta)N}$ on a small product neighborhood.
+
+\pagehead{DCVIII \quad / \quad 5}{Remove a thin layer, then use a finite stencil}
+Insert a smooth cutoff $\chi(t/\epsilon)$ equal to zero for $|t|\le\epsilon$ and one for $|t|\ge2\epsilon$. In the seam chart multiply the smooth formula on page 4 by this cutoff divided by $t^2$. Add an outer smooth cutoff supported in the chart coordinate, equal to one on the partition support. The resulting one-dimensional factor has second norm $O(\epsilon^{-3/2})$ and derivative second norm $O(\epsilon^{-5/2})$ by direct integration. Splitting the Fourier sum at $1/\epsilon$ as in DCV.3 costs $O(\epsilon^{-2})$ in Fourier one-norm. This factor uses one coordinate only.
+
+After localization the coefficients of $t^2Q$ have the Fourier bound of page 3. Multiplication therefore costs at most $C_\delta(1+N)^C e^{2(a+\delta)N}\epsilon^{-2}$. The amplitude on a mixed row stays zero. On a diagonal the cutoff loses at most the entire fine amplitude in a layer of thickness $O(\epsilon)$, costing $O_\delta(\sqrt\epsilon)$ in norm by the bounded fine density.
+
+Sum with the smooth partition and average the coordinate reflections. Multiplication by the partition was included in the bounds. The sum of local errors bounds the assembled error, and symmetrization cannot increase it. Take $\epsilon=e^{-2\gamma N}$. Truncate each absolutely convergent Fourier series to achieve additional norm error at most $e^{-\gamma N}$ using (T5) and finite total coarse weight. This does not increase the coefficient price. We obtain
+\[
+ \begin{aligned}
+ \eta_N&\le C_\delta e^{-(\gamma-\delta)N},\\
+ M_N&\le C_\delta(1+N)^C e^{(2a+2\delta+4\gamma)N}.
+ \end{aligned}
+\]
+Choose a sequence of slacks decreasing to zero. Switch each time only when the logarithms of all prefactors divided by $N$ are at most the new slack for this and all larger $N$. This proves (B1), including the endpoint $\gamma=\Delta_*$.

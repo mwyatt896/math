@@ -1,0 +1,14 @@
+DXLV: 45 exact three-edge tests passed (score, conditional centering, nonneighbor orthogonality, risk derivative).
+Q1 mask identities: 81
+Q5 exact rational third differences: 136
+Q6 temporal averages: 20, relative error < 1e-10
+Q7 coefficient checked by a transformed integral
+Q9 full Fourier inversion on 6 periods. Deleted modes: [3, 5, 5, 3, 3, 3]
+12 finite product tests, maximum error below 2e-7
+maximum error: 3.433326539736825e-12
+4500 exact rational Stieltjes tests
+300 SU(2) frame, path derivative and Hessian checks, errors below 1e-6
+C2-C5 discarded exponents {'outer quadratic': '2003/500', 'inner cubic': '1149/200', 'face Taylor': '399/50', 'Hessian shells': '10167/2500', 'centered cross': '967/200', 'polynomials': '467/100'}
+Shell counts verified for 512 wrapped geometries
+400 exact summable-error recurrences
+Six diagonal averaging trees are bijections modulo 5 and 7

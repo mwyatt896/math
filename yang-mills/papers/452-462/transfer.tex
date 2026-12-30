@@ -1,0 +1,121 @@
+\pagehead{CDLVII \quad / \quad 1}{A lattice with every spatial face present}
+Use a finite cubic spatial torus of periods at least four, a compact connected group and a faithful unitary action as in XII, CDXLII. Set $V(g)=1-\Re\tr\rho(g)/d_\rho$ and $S_s(x)=\sum_{p\text{ spatial}} V(U_p(x))$. Take temporal coupling $\beta_t>0$ and spatial coupling $\beta_s\ge0$. On an open interval use temporal gauge. The unprojected one-step kernel on spatial links is
+\[
+ K(x,y)=e^{-\beta_s(S_s(x)+S_s(y))/2}\prod_e f(x_e^{-1}y_e),
+ \qquad f(g)=e^{-\beta_t V(g)}/\!\int e^{-\beta_t V}\,dg .
+\]
+Use probability Haar throughout. Let $D_G$ be the diameter in a bi-invariant metric and $\lambda=\max_{|A|=1}\tr[-d\rho(A)^2]/d_\rho$. For $b$ fine steps define
+\[
+ d=\frac{\beta_t\lambda D_G^2}{2b},\qquad \varepsilon=b\beta_s,\qquad
+ q_0=2\tanh(d/2)+88\tanh\varepsilon\le d+88\varepsilon .
+\]
+We prove that $q_0<1$ implies $\lambda_1(K)^b\le q_0\lambda_0(K)^b$, where the eigenvalues are in decreasing order. The same bound holds after gauge projection. No spatial size enters the constants.
+
+\sub{Smoothing a single link}
+Write $f_b=f^{*b}$. As in XII, CDLI, part 3, we have
+\[
+                         \operatorname{osc}\log f_b\le d .\tag{A1}
+\]
+Indeed use partial products $p_i$ from $p_0=1$ to $p_b=g$ and move $p_i$ to $\exp(t iA/b)p_i$. Haar on the intermediate products is unchanged. Each increment changes by a conjugated rotation of speed $|A|/b$. The second derivative of the log integrand is bounded below by $-\beta_t\lambda|A|^2/b$ by the trace bound. The log integral adds a nonnegative variance to the mean second derivative. Take $g$ a maximum and reach a minimum at $t=1$, with $|A|\le D_G$. The initial derivative vanishes.
+
+\pagehead{CDLVII \quad / \quad 2}{Keep the bridges as independent coordinates}
+Take $N$ intervals of $b$ steps with free endpoints. Write $x_{e,j}$ for link $e$ at time $jb$. On each edge and each interval use one auxiliary variable $u_{e,j}$ to generate the kinetic bridge between $x_{e,j}$ and $x_{e,j+1}$ with density proportional to the product of the $b$ factors $f$. Use independent uniform reference variables. For example, generate intermediate links by repeated independent Haar proposals and uniform tests against the known maximum of the product of the $f$'s. One seed encodes a whole sequence of proposals. Define any fixed default on failure forever, a null event at each endpoint pair.
+
+The reference measure on anchors and seeds is a product. Multiply it by the kernel factors $f_b(x_{e,j}^{-1}x_{e,j+1})$ and by one spatial weight for each plaquette and interval,
+\[
+ \exp\left[-\beta_s\left(\tfrac12 V_p(jb)+
+       \sum_{i=1}^{b-1}V_p(jb+i)+\tfrac12 V_p((j+1)b)\right)\right].
+\]
+Here $V_p(t)$ uses the reconstructed links. Integration gives exactly the path law of $K$ after normalization. The seeds are independent only in the reference. No bound on the work of generating a bridge is used.
+
+\sub{From oscillation to influence}
+For distinct coordinates $i,j$ set
+\[
+ C_{ij}=\sum_{U\ni i,j}\tanh\big(\tfrac12\operatorname{osc}\log w_U\big),
+ \qquad C_{ii}=0,
+\]
+where $w_U$ are the positive factors. Changing coordinate $j$ alters the conditional law at $i$ by at most $C_{ij}$ in total variation. Indeed, change one factor of log oscillation $D$ at a time. The likelihood ratio lies in $[a,c]$ with $c/a\le e^{2D}$ and has mean one. Its expected excess above one is at most $(1-a)(c-1)/(c-a)\le\tanh(D/2)$ by the chord bound, with zero for constant ratios.
+
+A spatial factor has at most twelve coordinates and log oscillation $2\varepsilon$ or less. Each anchor meets at most two kinetic pairs and eight spatial factors. A seed meets at most four spatial factors. Hence
+\[
+                     \max_i \sum_j C_{ij}\le q_0 .\tag{A2}
+\]
+
+\pagehead{CDLVII \quad / \quad 3}{A comparison for whole sets of coordinates}
+Consider any such finite factor system with row sums at most $0<q<1$. If disjoint coordinate sets $X,Y$ are separated by at least $m$ edges in the graph joining coordinates in common factors, their maximal correlation satisfies
+\[
+ \boxed{\|Tf\|_2\le q^m\|f\|_2,\quad
+ Tf=\E[f(Y)\mid X],\quad\E f=0.}\tag{A3}
+\]
+Here is a finite Dobrushin comparison proof. Fix two boundary values on $X$ differing only at $i$. Initialize the two interiors $I=X^c$ from their respective conditional laws. Repeatedly choose the same uniform interior site in each copy and couple its two conditional draws maximally. Both marginals remain correct. For $h=|I|$ the vector of disagreement probabilities satisfies
+\[
+ p(t+1)\le [(1-1/h)\id+C_{II}/h]p(t)+C_{Ii}/h .
+\]
+This follows by telescoping changed sites. The matrix has row sums below one, so $\limsup_t p(t)\le D_{\cdot i}$ for $D=(\id-C_{II})^{-1}C_{IX}$. Its row sums on $Y$ are at most $q^m$. Expand into paths to the first visit to $X$. With substochastic transition matrix $C/q$ the paths have total probability at most one, and each carries a factor at most $q^m$.
+
+Let $|f|_{\rm osc}$ sum the single-site oscillations. The coupling gives $\operatorname{osc}_i Tf\le\sum_{j\in Y}D_{ji}\operatorname{osc}_j f$, hence $|Tf|_{\rm osc}\le q^m |f|_{\rm osc}$. Interchange $X,Y$ for $T^*$. For bounded centered $f$,
+\[
+ \|(T^*T)^l f\|_2\le |(T^*T)^l f|_{\rm osc}
+            \le q^{2ml}|f|_{\rm osc}.
+\]
+By the spectral theorem the positive operator $T^*T$ has no spectral mass above $q^{2m}$ on these functions, hence on the centered space by density. This eliminates the size of the observation set from (A3).
+
+\pagehead{CDLVII \quad / \quad 4}{Back to the physical transfer spectrum}
+For the open path of part 2 each factor stays within one interval. Two anchor slices $m$ intervals apart therefore satisfy (A3) with $q=q_0$. For an event $A$ on one of them, its least binary prediction error from the other is at least its least mean square error and consequently at least
+\[
+                      (1-q_0^{2m})\operatorname{Var}(A).
+\]
+This applies to the full interacting path law used in part 2.
+
+\sub{Taking the open ends to infinity}
+At fixed lattice and couplings $K$ is compact and self-adjoint with strictly positive continuous kernel. It is positive semidefinite since the real normalized character is positive definite and exponentiation preserves this by the power series. The top eigenfunction $h$ is strictly positive and simple by positivity improvement. Normalize $\|h\|_2=1$. Take two central anchors at distance $b$ and let the free ends recede by equal multiples of $b$. Normalized powers of $K$ applied to $1$ converge in $L^2$ to $h\langle h,1\rangle$. Thus the limiting pair law has density
+\[
+                      h(x)K^b(x,y)h(y)/\lambda_0^b .
+\]
+The passage holds for bounded tests by Cauchy--Schwarz. For a unit eigenfunction $h_1$ orthogonal to $h$ with eigenvalue $\lambda_1>0$, use $h_1/h$ at each anchor. It is bounded by compactness and continuity, centered and of variance one under $h^2$. Its correlation is $(\lambda_1/\lambda_0)^b$. Thus (A3) gives the asserted bound. If $\lambda_1=0$ it is automatic.
+
+The transfer commutes with simultaneous vertex gauge transformations. Its positive top vector is invariant by simplicity. Gauge averaging therefore retains the top eigenvalue and can only improve the bound on the rest.
+
+\status{For $b\ge2\beta_t\lambda D_G^2$ and $b\beta_s\le1/352$ the ratio per stride is at most $1/2$. This includes positive nonlinear spatial weights as $\beta_t$ grows. It does not reach isotropic weak coupling.}
+
+\pagehead{CDLVII \quad / \quad 5}{A transfer bound passes to continuous time}
+Fix the spatial torus and its spacing. Assume the compact connected group has simple Lie algebra, so $-\tr(d\rho(A)^2)/d_\rho=\lambda|A|^2$. Let $a$ now denote the temporal spacing, with
+\[
+ \beta_t=\sigma/a,\qquad \beta_s=g a,\qquad \sigma>0,\quad g\ge0.
+\]
+Write $K_a$ for the transfer of part 1 and take either the full space or the invariant space throughout. Let $\mathcal L_e$ be the positive group Laplacian on link $e$. The continuous-time Hamiltonian in these conventions is
+\[
+ H=\frac1{2\sigma\lambda}\sum_e\mathcal L_e+g S_s.
+\]
+With eigenvalues $E_0,E_1$ in ascending order including multiplicities, the conversion is
+\[
+ \boxed{\liminf_{a\to0}-\frac1a\log\frac{\lambda_1(K_a)}{\lambda_0(K_a)}
+       \ge g_*\quad\Longrightarrow\quad E_1(H)-E_0(H)\ge g_* .}\tag{A4}
+\]
+A sequence tending to zero suffices. The calculation below is at each fixed volume, so any common constant survives over the family of finite tori.
+
+\sub{A core and the upper bounds}
+Factor $K_a=B_a M_a B_a$, with $B_a=e^{-ag S_s/2}$ and $M_a$ the free product convolution. The finite sums of products of matrix coefficients are a core for the free Hamiltonian by spectral truncation and remain a core under bounded perturbation. Gauge averaging preserves the finite representation spaces. Both choices of space have compact resolvent for $H$.
+
+Write $r_p(a)$ for the single-link multiplier on irreducible $p$, with Casimir $\kappa_p$. For fixed $p$, the expansion of XII, CDXLIII, part 6 gives $r_p(a)=1-a\kappa_p/(2\sigma\lambda)+o(a)$. Thus $M_a\to I$ strongly by contraction and density. Expand $B_a=I-ag S_s/2+O(a^2)$ in norm. It follows on the core that $H_a=(I-K_a)/a$ converges strongly there to $H$. Testing fixed finite spans in the min--max principle gives $\limsup E_j(H_a)\le E_j(H)$ for $j=0,1$.
+
+\pagehead{CDLVII \quad / \quad 6}{Prevent loss of a ground vector}
+Convergence on fixed test functions alone could miss low energies carried by changing representations. Let $\psi_a$ be a unit top vector for $K_a$, and $u_a=B_a\psi_a$. Since $E_0(H_a)$ is bounded above and $B_a$ is contractive,
+\[
+ \|u_a-\psi_a\|=O(a),\qquad
+ \langle u_a,(I-M_a)u_a\rangle\le a E_0(H_a)=O(a).
+\]
+The single-link estimate of XII, CDXLIII, part 6 is
+$|r_p(a)|^2\le (1+a\kappa_p/(\sigma\lambda))^{-1}$. On the span with $\sum_e\kappa_{p_e}\ge L$ this gives
+\[
+ I-M_a\ \ge\ \big[1-(1+aL/(\sigma\lambda))^{-1/2}\big]I
+\]
+by multiplying the bounds. Thus the limsup of the squared mass of $u_a$ there is at most $C/L$. The complementary space is finite dimensional at fixed volume. Every sequence $a\to0$ therefore has a subsequence with $\psi_a$ converging strongly to a unit vector $\psi$ and $E_0(H_a)\to E$.
+
+Test against a core vector $v$. Then $\langle Hv,\psi\rangle=E\langle v,\psi\rangle$ by moving $H_a$ to $v$ before taking the limit. Self-adjointness and the core property give $E\ge E_0(H)$. Hence $E_0(H_a)\to E_0(H)$ by part 5, and $\lambda_0(K_a)\to1$. For any $0<c<g_*$ the discrete energy difference is eventually at least
+\[
+ E_1(H_a)-E_0(H_a)\ge \lambda_0(K_a)\,(1-e^{-ac})/a .
+\]
+Taking limits and using the upper bound for $E_1$ proves (A4). The case $g_*=0$ is immediate.
+
+\status{For $a=\ell/b$ the test of part 1 gives $g_*=-\log(q_0)/\ell$ whenever $q_0=2\tanh(\sigma\lambda D_G^2/(4\ell))+88\tanh(g\ell)<1$. The conversion also accepts stronger transfer estimates. It takes no spatial continuum limit.}

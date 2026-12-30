@@ -1,0 +1,173 @@
+\pagehead{CDLXI \quad / \quad 1}{An obstruction that survives gauge averaging}
+The loss in (G2) involved the arbitrary gauge frames. We can also prove an exponential cost without using a single gauge-dependent observable.
+
+\sub{Statement for the physical lattice}
+Fix a compact connected Lie group of positive dimension $D$ and a faithful unitary action representation. Use the full four-dimensional Wilson law of CDLIII with $v$ spatial vertices. Both arcs between the observed slices have length at least two. Let $P$ be the joint law of $U$ and the observed output $Z$. The output can be raw, tree reduced or taken modulo the full gauge group on both slices. Write $Q$ for the marginal of $U$ and $\operatorname{Aff}$ for the integral of the geometric mean of two measures in any dominating reference.
+
+There are $c>0$, $C<\infty$ and finite lower thresholds on $\beta$ and all four periods such that
+\[
+ \boxed{\sup_{\eta}\operatorname{Aff}(P,Q\otimes\eta)
+                        \le C e^{-cv}.} \tag{U1}
+\]
+Here $\eta$ is any probability measure on outputs, even one chosen to improve agreement with the physical ensemble. We only use one observed slice and its neighboring hidden slice.
+
+\sub{Consequence for the independent proposals}
+If $P=Q(du)L_u(z)\,dz$ for an output reference $dz$, then
+\[
+ \int\left(\int\sqrt{L_u(z)}\,Q(du)\right)^2dz
+          =\sup_{\eta}\operatorname{Aff}(P,Q\otimes\eta)^2 .
+\]
+Apply Cauchy--Schwarz and choose a density proportional to the squared inner integral. Singular output mass cannot help. For the full quotient one may use the pushforward of Haar as reference. Thus the minimum recursion accepts at most $C^2 e^{-2cv}$ per round for \emph{every} bit. Reaching fixed positive accepted mass takes exponentially many rounds even for these reduced observations.
+
+\status{This concerns independent proposals on all hidden links at once. It is compatible with fast physical decay. The proof uses a microscopic correlation at one fine step, and supplies no positive lower bound on long-time information.}
+
+\pagehead{CDLXI \quad / \quad 2}{A microscopic limit with controlled energy}
+Use a box centered at the origin of the unit lattice $\mathbb Z^4$. Give its internal links the conditional Wilson law with arbitrary exterior links. Let $\mathcal P_r$ consist of the six positive face orientations based at points of supremum norm at most $r$. For a fixed $K$ assume the conditional expectations satisfy
+\[
+       \E\sum_{p\in\mathcal P_r}\beta V_p\le K(1+r)^4
+                    \quad (1\le r\le R).
+                 \tag{U2}
+\]
+Take internal links containing the box of radius $R+2$. For this local argument let $R,\beta\to\infty$ at arbitrary relative speeds. All observations first have fixed support in lattice units. Later we will need only one sufficiently large fixed radius.
+
+Equip the Lie algebra with the inner product having squared norm
+$-\tr(d\rho(B)^2)/d_\rho$. Then $V(\exp B)=|B|^2/2+O(|B|^4)$. Use a smooth conjugation-equivariant cutoff logarithm $\ell_0$, equal to the logarithm near identity and zero outside a small chart. It satisfies $|\ell_0(g)|^2\le C V(g)$.
+
+\sub{Use one coordinate frame on each fixed set}
+Transport each plaquette product $W_p$ to the origin along a fixed finite path and put $X_p^{(\beta)}=\sqrt{\beta}\,\ell_0(W_p^{\rm tr})$. These variables are tight on each finite set by (U2). Take a diagonal subsequential limit $X$. It has
+\[
+             \sum_{p\in\mathcal P_r}\E|X_p|^2\le C K(1+r)^4.
+\]
+Changing any finite collection of paths has no effect on this limit. Indeed any fixed closed walk in the unit lattice is a finite product of conjugates of elementary faces or their inverses. To see this, commute adjacent steps along distinct axes and cancel opposite steps. Each exchange uses one face. Thus each fixed loop is within $O_{\mathbb P}(\beta^{-1/2})$ of identity in matrix norm. Faithfulness gives the same local control in group distance. Changing a path conjugates a tight scaled logarithm by such a loop.
+
+\pagehead{CDLXI \quad / \quad 3}{Gaussian projections from a single link}
+Let $d$ be the forward lattice exterior derivative, using oriented sums, and $d^*$ its counting-measure adjoint. Express links from $x$ to $y$ as $P_x U_{xy}P_y^{-1}$ using fixed paths from the origin. Each transformed link in a fixed set is a loop based at the origin, hence close to identity at the preceding scale. Expanding each face shows that $X^{(\beta)}$ differs locally from the curl of the transformed scaled link logarithms by $o_{\mathbb P}(1)$. In particular $dX=0$ almost surely since $d^2=0$.
+
+Fix one oriented link $e$ and a Lie-algebra vector $B$. Choose the paths to avoid $e$, possible by a detour around a face. With all other original links fixed, left translate the transformed link by $\exp(tB/\sqrt{\beta})$. This is Haar preserving because its endpoint paths are fixed. No other transformed link changes. Write $h$ for the one-form supported at $e$ with value $B$.
+
+For bounded smooth cylindrical $F$ with bounded derivatives, integration on this link gives $\E[\partial_t F]=\E[F\partial_t(\beta S)]$ at zero. The derivative of the scaled face field converges in probability on each fixed set to $dh$, and is bounded by smoothness of $\ell_0$ and unitarity. On the incident faces the derivative of $\beta S$ differs from $\langle X^{(\beta)},dh\rangle$ by $o_{\mathbb P}(1)$ by the quadratic expansion. Its absolute value is bounded by $C_B\sum_{p\ni e}\sqrt{\beta V_p}$ by trace Cauchy--Schwarz. The uniform second moment bound allows passage to the limit. Path independence and linearity now give, for every finitely supported $h$,
+\[
+        \E[\partial_{dh}F(X)]=\E[F(X)\langle X,dh\rangle].
+\]
+Test with $\exp(it\langle X,dh\rangle)$. The characteristic function solves $\varphi'=-t\|dh\|_2^2\varphi$ with $\varphi(0)=1$. Hence all such pairings are jointly centered Gaussian with the ordinary inner product as covariance.
+
+\status{This identity directly controls compactly supported curls. An arbitrary plaquette test is not generally a curl.}
+
+\pagehead{CDLXI \quad / \quad 4}{Remove the harmonic ambiguity by differencing}
+Take a test $f$ that is a finite linear combination of differences of translates of the same oriented face and color. We prove
+\[
+ \langle X,f\rangle\ \sim\ \mathcal N(0,\|\Pi f\|_2^2),\qquad
+ \Pi=\text{orthogonal projection onto the closure of finite curls}.
+ \tag{U3}
+\]
+Let $\Delta=dd^*+d^*d$. Its Fourier symbol on each component is $q(p)=\sum_{i=1}^4 |e^{ip_i}-1|^2$. This follows by adding exterior multiplication by the forward difference vector times its adjoint and the reverse product. With $g_T=\int_0^T e^{-s\Delta}f\,ds$ we have
+\[
+ f=dd^*g_T+d^*d g_T+e^{-T\Delta}f .
+\]
+For each finite $T$ the coefficients of $g_T$ decrease faster than every power by smoothness of its Fourier transform. Truncating $g_T$ to finite boxes gives convergence of all these pairings in mean square by the growth bound on p.~2 of this section. Thus the first pairing is Gaussian and the second vanishes by $dX=0$. Also $dd^*g_T\to\Pi f$ in $\ell^2$ by projecting the display and using $q>0$ almost everywhere.
+
+\sub{Why the last pairing tends to zero}
+Write $u_T=e^{-T\Delta}f$. Plancherel gives for $T\ge1$
+\[
+ \|u_T\|_2\le C_f T^{-3/2},\qquad
+ \||x|^4 u_T\|_2\le C_f T^{1/2}.
+\]
+Indeed $\widehat f=O(|p|)$ and its derivatives are bounded. Each derivative of order $j\le4$ of $e^{-Tq}$ is bounded by $C_j T^{j/2}e^{-Tq/2}$ since $|\nabla q|\le C\sqrt q$. Integrate with $q\ge c|p|^2$ on the frequency cube. On the ball of radius $\sqrt T$ the pairing has $L^2$ norm at most $C T\|u_T\|_2$. On shells of radii $2^j\sqrt T$ use the weighted bound instead, obtaining $C2^{-2j}T^{-1/2}$. Summation proves (U3) and its joint version.
+
+\pagehead{CDLXI \quad / \quad 5}{Two bounded observations at neighboring times}
+Let $X_{12}(x)$ denote the face in directions 1 and 2. At times $i=0,1$ consider the differences $D_i=X_{12}(i e_4)-X_{12}(i e_4+e_3)$. By (U3) these are centered Gaussian vectors with independent color pairs. In each color their common variance and cross covariance are, respectively,
+\[
+ C_j=\int_{[-\pi,\pi]^4}\cos(j p_4)\,
+ \frac{q_3(q_1+q_2)}{\sum_i q_i}\,\frac{dp}{(2\pi)^4},
+ \qquad q_i=2-2\cos p_i,\qquad j=0,1.
+\]
+Indeed the symbol of $\Pi$ is $dd^*/q$ off zero, with diagonal $(q_1+q_2)/q$ on the indicated face. We have $0<C_1<C_0$. For positivity, fix the spatial frequencies with $A=2+\sum_{i=1}^3 q_i>2$. Pair values of $\cos p_4$ with their negatives in $\cos p_4/(A-2\cos p_4)$. The average is strictly positive. The upper bound follows by integrating $1-\cos p_4$.
+
+\sub{Use only gauge-invariant functions on one slice at a time}
+Let $W_i,W_i'$ be the actual two face products at time $i$ and $T_i$ the spatial link in direction 3 joining their base points. Put
+\[
+ B_i=\exp[-\beta V(W_i T_i(W_i')^{-1}T_i^{-1})/C_0].
+\]
+The loop expansion gives joint convergence of $B_i$ to $\exp[-|D_i|^2/(2C_0)]$. Put $p=2^{-D/2}$ and $\rho_1=C_1/C_0$. Gaussian integration gives
+\[
+ \E B_i\to p,\qquad
+ \E[(B_0-p)(B_1-p)]\to
+ \delta=(4-\rho_1^2)^{-D/2}-2^{-D}>0.
+\]
+These limits hold for every sequence satisfying (U2) with fixed $K$. Otherwise a contradicting subsequence would admit a further subsequence with the proved limits. In particular all sufficiently large $R,\beta$ force mean errors at most $\delta/8$ and centered product expectation at least $3\delta/4$.
+
+\pagehead{CDLXI \quad / \quad 6}{A positive fraction of reliable boxes}
+Set $\theta=\delta/16$. On the spatial slice $Y$ pack $N$ centers with boxes of radius $R+2$ in the four-dimensional lattice. Require the boxes themselves, including their internal link sets, to be separated by at least three lattice steps. For fixed $R$ and sufficiently large periods one can take $N\ge c_R v$ by a regular grid. Condition on the complement of the internal links of all these boxes. Write $\mathcal F$ for that information. Given $\mathcal F$ the boxes are independent, since no plaquette uses internal links of two boxes.
+
+Call a box bad if any of its conditional bounds (U2) fails. The following estimate chooses $K$ independently of $R$. For any subset $I$ of boxes and any choices $1\le r_i\le R$, put $d_i=(1+r_i)^4$ and $H_i=\beta\sum_{\mathcal P_{r_i}}V_p$ at center $i$. The sets of faces are disjoint with cardinalities at most $96d_i$. Fix $t\in(0,1)$. Conditional Jensen and (G1) give
+\[
+ \begin{aligned}
+ \Pr(\E[H_i\mid\mathcal F]>K d_i\ \text{for all }i\in I)
+ &\le e^{-tK\sum_{i\in I}d_i/2}\E e^{t\sum_{i\in I}H_i/2}\\
+ &\le\exp[-(tK/2-48\log C_*)\textstyle\sum_{i\in I}d_i],
+ \end{aligned}
+\]
+with $C_*=\sup_{\beta>0} C_t$ from CDLIII. Sum over all radii. The probability that every box in $I$ is bad is at most $u_K^{|I|}$, where
+\[
+ u_K=\sum_{r\ge1}\exp[-(tK/2-48\log C_*)(1+r)^4].
+\]
+Choose $K$ large enough that $2u_K^\theta<1$. Then the probability that at least $\theta N$ boxes are bad is exponentially small in $N$ by a union bound over subsets. Only now fix $R$ and the coupling threshold from part 5 for this $K$.
+
+\status{The proof needs neither typicality of every boundary nor a mixing assumption between the boxes. The original positive-transfer estimate controls the frequency of bad conditional laws.}
+
+\pagehead{CDLXI \quad / \quad 7}{A separating event for every product proposal}
+Use the two probes in each box, writing $B_{0,i}$ for the observed one and $B_{1,i}$ for the hidden one. These functions need only the spatial links at their respective times. The first is available even after the full gauge quotient, and the second uses no link of the observed pair. Define
+\[
+        E=\left\{\sum_{i=1}^N (B_{0,i}-p)(B_{1,i}-p)
+                         \ge \delta N/2\right\}.
+\]
+On a physical draw condition as in part 6. Unless at least $\theta N$ boxes are bad, the conditional mean per term averaged across boxes is at least $3\delta/4-2\theta\ge5\delta/8$. All terms are bounded by one in absolute value and are conditionally independent. Hoeffding's inequality and the bad-box bound give $P(E^c)\le C e^{-cN}$.
+
+\sub{Separate the physical and proposal observations}
+To draw from $Q\otimes\eta$, first sample a whole independent physical ring, retaining just its hidden links. Take an unrelated output from $\eta$. Conditional on that output and on the same complement $\mathcal F$ of the auxiliary ring, the hidden probes remain independent. On good boxes their means differ from $p$ by at most $\delta/8$, and the unrelated observed coefficients have absolute value at most one. The average conditional mean of the products is therefore at most $\delta/8+\theta$ outside the exceptional event. The same concentration argument gives $(Q\otimes\eta)(E)\le C e^{-cN}$ uniformly in the unrelated output law.
+
+Split the affinity over $E,E^c$ and use Cauchy--Schwarz to obtain
+\[
+ \operatorname{Aff}(P,Q\otimes\eta)
+     \le\sqrt{(Q\otimes\eta)(E)}+\sqrt{P(E^c)} .
+\]
+Since $N\ge c_R v$, this proves (U1), with adjusted constants.
+
+\status{The microscopic link fluctuations separate the two laws regardless of which starting bit is used. Independent proposals spend most of their effort reproducing these local correlations. The natural next comparison preserves a neighborhood of the output and tests what survives farther inside.}
+
+\pagehead{CDLXII \quad / \quad 1}{A fixed buffer cannot rescue independent draws}
+Suppose we integrate out an entire neighborhood of the observed slices before matching. Retain any hidden record that contains the spatial links of one slice a fixed $j\ge1$ fine steps from the first observed slice, or merely their gauge class. Take the distances to the other observation sufficiently large for this description to make sense. The following statement also permits extra coordinates on either side. The two probes alone will suffice.
+
+The conclusion (U1) holds for this reduced pair of records, with constants that may depend on $j$. Keep the spatial difference in CDLXI and move the second probe to time $j$. For spatial frequencies outside the zero set put
+\[
+ A=2+q_1+q_2+q_3,\quad
+ z=(A-\sqrt{A^2-4})/2\in(0,1).
+\]
+Writing $A=z+1/z$ and summing a geometric series gives
+\[
+ \int_{-\pi}^{\pi}\frac{\cos(jp)}{A-2\cos p}\frac{dp}{2\pi}
+                      =\frac{z^j}{\sqrt{A^2-4}} .
+\]
+Consequently $0<C_j<C_0$ for every fixed $j$. The Gaussian covariance of the bounded probes is again strictly positive. The argument with boxes applies after increasing the fixed radius to include both probes. All area exponents and cutoff thresholds can depend on $j$.
+
+\sub{What survives elimination?}
+For any such record containing the start event, the matched mass accumulated by independent minimum proposals is at most $T C_j' e^{-c_j' v}$ in $T$ rounds. Thus hiding any fixed number of fine layers leaves the exponential obstruction. The statement is silent when the buffer grows with refinement. In fact $C_j\to0$ by dominated convergence. The method cannot simply replace a fine time separation by one physical stride.
+
+\pagehead{CDLXII \quad / \quad 2}{A price for correlating the proposals}
+For the hidden marginal $Q$ write $P_u$ for the conditional output law. Set $H(u,u')=\operatorname{Aff}(P_u,P_{u'})$. By (U1) and the calculation on the first page of CDLXI, there is some $c>0$ such that for large enough volumes
+\[
+ \E_{Q\otimes Q} H\le e^{-2cv},\qquad
+ (Q\otimes Q)\{H\ge e^{-cv}\}\le e^{-cv}.
+\]
+Suppose the hidden proposals are correlated by a coupling $\nu$ of $Q$ with itself before the output is seen. Any acceptance rule whose density over output is bounded by the two conditional densities at these hidden records matches at most $\E_\nu H$. If $a$ is the $\nu$ probability of the displayed event, then
+\[
+ \E_\nu H\le e^{-cv}+a,\qquad
+ I_\nu(U;U')=D(\nu\|Q\otimes Q)\ge a c v-\log2 .
+\]
+Indeed apply the two-cell log-sum inequality to the event and its complement. The second inequality also holds for singular couplings by allowing infinite relative entropy. In particular a positive matched fraction in one such round requires mutual information of order at least $v$. For a proposal with density at most $M$ relative to the product, the simpler bound $M e^{-2cv}$ applies.
+
+\sub{What this does and does not charge}
+This counts information in a particular joint law. Sampling identical proposals would create arbitrarily large dependence without helping opposite labels. The lower bound is necessary for that comparison and says nothing about computational work per bit. The ordered proposal of CDLV is outside this class because it changes with the revealed output.
+
+\status{An independent proposal for the whole hidden record is paying for microscopic correlations even when the target bit is insensitive to them. The remaining question is the cost of transmitting just the bit through a macroscopic interval.}
+

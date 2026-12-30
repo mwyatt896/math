@@ -1,0 +1,84 @@
+\pagehead{DCXXXVIII \quad / \quad 1}{A finite test that needs no vacuum function}
+The estimate in DCXXXVI sums the absolute values of spatial influences. To see which other inequalities might work at larger couplings, change the test entirely. The next argument adapts the local-gap method of Knabe and the parabolic weights of Gosset and Mozgunov. We retain the energy of the weighted window itself and use the nonnegative remainder of the calculation in DCXXXIX.
+
+Use the physical slice space at any fixed finite spatial torus. For an integer stride $n$ denote the unnormalized kernel of $\mathcal T^n$ by $T_n$. Given fixed endpoints $x,z$ consider $k\ge2$ consecutive interior slices with density proportional to
+\[
+         \prod_{i=0}^{k}T_n(x_i,x_{i+1}),\qquad x_0=x,\quad x_{k+1}=z
+\]
+relative to product Haar on the orbits. Put $h_i=I-\E_i$, where $\E_i$ integrates the $i$th slice conditionally on the others. Each $h_i$ is an orthogonal projection. Introduce the positive operator
+\[
+                 B=\sum_{i=1}^k w_i h_i,\qquad w_i=i(k+1-i).
+\]
+Write $\gamma_k(x,z)$ for its gap above constants, equivalently the best number in $\sum_i w_i\|h_i F\|^2\ge\gamma_k(x,z)\Var(F)$ on this bridge. This uses the interacting law with all intermediate links integrated as prescribed by $T_n$. Ground factors cancel exactly.
+
+\sub{Finite-window criterion}
+If $\gamma_k(x,z)\ge\tau>1$ for all ends, define
+\[
+ \Delta=\frac{5(\tau-1)}{(k-1)(k+3)} .
+\]
+For $0<\Delta<1$ we obtain the lower bound on the lattice energy
+\[
+              E_{\min}\ge\frac1n
+                    \operatorname{arcosh}\frac1{1-\Delta}.         \tag{K1}
+\]
+One can decrease $\tau$ if necessary. The conclusion does not require a prior correlation bound on the infinite-time process.
+
+\pagehead{DCXXXVIII \quad / \quad 2}{Keep the contribution of distant projections}
+Wrap the slices into a ring of length $M>2k+2$ with the same transfer product. Put $H=\sum_i h_i$ on the ring and $B_j=\sum_{a=1}^k w_a h_{j+a}$. This $H$ acts on functions of the entire ring. It is distinct from the physical transfer Hamiltonian. For cyclic distance $d(i,j)\ge2$, the conditional laws factor after fixing all other sites. Hence $h_i,h_j$ commute and
+\[
+                \langle h_i F,h_j F\rangle=\|h_j h_i F\|^2 .
+\]
+With zero extension of $w$ off $[1,k]$ set $A_l=\sum_i w_i w_{i+l}$ and $W=\sum_i w_i$. The sequence $A_l$ decreases weakly for $l\ge0$ by writing the weights as positive sums of nested interval indicators about a common center and counting overlaps. Directly
+\[
+ A_0-A_1=\tfrac12\sum_i(w_i-w_{i+1})^2=W,\quad
+ W=\frac{k(k+1)(k+2)}6,\quad A_1=\frac{(k-1)(k+3)}5 W.
+\]
+For the first identity sum by parts using the constant second difference. The last follows by summing the fourth-degree product.
+
+Expand the squares, with ordered pairs in the last sum. The coefficients on adjacent pairs agree without needing those projections to commute.
+\[
+ \begin{aligned}
+ A_1\|HF\|^2={}&\sum_j\|B_j F\|^2-W\langle F,HF\rangle\\
+    &+\sum_{i,j:\,d(i,j)\ge2}(A_1-A_{d(i,j)})\|h_jh_i F\|^2 .
+ \end{aligned}                                                     \tag{K2}
+\]
+On fixing the exterior of the window, the local hypothesis gives $B_j^2\ge\tau B_j$ by spectral calculus. Sum this inequality and use $\sum B_j=WH$. Dropping the last line of (K2) gives $H^2\ge\Delta H$. The common nullspace consists of constants since the strictly positive continuous ring density is equivalent to product measure. Spectral calculus now gives $\langle F,HF\rangle\ge\Delta\Var(F)$, with no factor depending on $M$.
+
+\pagehead{DCXXXVIII \quad / \quad 3}{Return to physical energy with the sharp factor}
+Take a real unit centered eigenfunction $f$ of $S=K^n$ with eigenvalue $s>0$. At fixed torus it is continuous and bounded by smoothing. Use $F=\sum_i f(X_i)$ on the ring. Then
+\[
+  M^{-1}\langle F,HF\rangle\longrightarrow d_n(f),\qquad
+  M^{-1}\Var(F)\longrightarrow(1+s)/(1-s).                        \tag{K3}
+\]
+The first assertion follows since $h_iF$ is exactly the midpoint residual at $i$ and the law on three consecutive slices converges to the stationary law. For the second, use the stationary reference in the ring, so the kernel product has normalization $\tr S^M$. Write $S=\Pi+R$ with $\Pi$ the projection onto constants and $\|R\|<1$ on this fixed torus. At lag $1\le j<M$ each numerator is a trace with two multiplications by $f$ separated by $S^j$ and $S^{M-j}$. The two single-$\Pi$ terms are $s^j+s^{M-j}$. The double-$\Pi$ term is zero. The remainder is at most
+\[
+               \|f\|_\infty^2\|R\|_{\rm HS}^2\|R\|^{M-2}.
+\]
+This follows by Hilbert--Schmidt Cauchy--Schwarz. The normalizing correction and mean decay exponentially as well by the trace bound for $R^M$. Lag zero contributes one in the limit. Summing proves (K3) before taking any spatial limit.
+
+The trial predictor in DCXXX.1 therefore implies
+\[
+   \Delta\le \frac{1-s}{1+s}d_n(f)
+    \le\frac{(1-s)^2}{1+s^2}=1-\frac1{\cosh(-\log s)} .
+\]
+This proves (K1). It is important to bound the trial error from above here. No lower estimate on $c_n$ is needed. A top eigenfunction with a nearly perfect joint predictor would force the ring gap to be small.
+
+\pagehead{DCXXXVIII \quad / \quad 4}{Calibrate the threshold on a free chain}
+Consider a scalar stationary Gaussian autoregression with transition correlation $0<s<1$. In the $k$-site bridge the precision matrix up to a positive factor has diagonal one and neighboring entries $-c$, $c=s/(1+s^2)$. Fixing the ends changes only the mean. The weighted resampling gap is the smallest eigenvalue of
+\[
+                D_w^{1/2}(I-c\,A)D_w^{1/2},                     \tag{K4}
+\]
+with $D_w$ the diagonal weight matrix and $A$ the adjacency matrix of the path. Indeed the standardized one-site conditional residuals have Gram matrix $I-cA$ by multiplying the centered Gaussian vector by its precision and normalizing. They span the linear functions and the first-degree $h_i$ are their rank-one projections. The weighted sum therefore has spectrum (K4).
+
+\sub{Why higher degrees cannot lower it}
+On Gaussian homogeneous chaos of degree $p\ge1$, conditional expectation acts as $P_i^{\otimes p}$ on symmetric tensors, with $P_i$ the first-degree conditional projection. This follows by conditioning the generating functions $\exp(u\cdot X-\Var(u\cdot X)/2)$ and comparing coefficients. On the full tensor space
+\[
+                 I-P_i^{\otimes p}\ \ge\ (I-P_i)\otimes I^{\otimes(p-1)}.
+\]
+Sum and restrict the quadratic forms to symmetric tensors. Completeness of Hermite polynomials proves the result.
+
+At $c=1/2$ the pinned bridge is still defined, although a stationary massless chain need not exist. Its eigenvector $\sqrt w$ has eigenvalue one by the second difference. It is the lowest by positivity of that vector and the negative off-diagonals. For $c<1/2$ the lowest eigenvalue strictly exceeds one by evaluating the form on its strictly positive minimizer. As $c\uparrow1/2$ at fixed $k$, simple eigenvalue differentiation gives
+\[
+       \gamma_k=1+(1-2c)A_1/W+O_k((1-2c)^2).
+\]
+Thus the factor in (K1) is sharp to first order in $1-2c$. For $k=2$ it is exact. This test of the weights makes no Gaussian assumption on the Wilson law.

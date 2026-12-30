@@ -1,0 +1,175 @@
+\pagehead{CDLXIX \quad / \quad 1}{The part of a plaquette left undetermined}
+Use compact connected $G$ of dimension $D>0$, a faithful unitary $\rho$, normalized Haar and $V=1-\Re\tr\rho/d_\rho$. First take periodic four-dimensional Wilson laws with $\beta$ and all periods diverging at arbitrary relative rates. All separations in a local limit stay fixed in lattice units. Write $X$ for any subsequential limit of the transported scaled curvatures of CDLXI. The argument there applies directly. Estimate (G1) supplies (U2), and even uniform moments of every fixed order of $\beta V_p$.
+
+\sub{Separate the Gaussian part}
+For a finite curl $k$ put $G_k=\ip{X}{k}$. These Gaussians extend isometrically in mean square to the closed curl space with projection $\Pi$. For any finite test $f$, the link integration identity of CDLXI gives
+\[
+ \E e^{i\ip Xf+iG_k}
+ =\E e^{i\ip Xf}\exp(-\ip fk-\|k\|_2^2/2).
+ \tag{T1}
+\]
+Indeed, differentiate in a scalar multiplying $k$, integrate the first-order equation, then pass to the closure. Replacing $k$ by $k-\Pi f$ proves joint independence of all residuals $\ip Xf-G_{\Pi f}$ from the Gaussian family.
+
+For differences of translates, the heat decomposition proving (U3) gives $\ip Xf=G_{\Pi f}$ in mean square. The curl term converges to this very variable by the isometry. Thus on faces of orientation $12$,
+\[
+ X_{12}(x)=Y(x)+Z,\qquad Y_a(x)=G_{\Pi\delta_{12,x,a}} .
+ \tag{T2}
+\]
+Here $a$ indexes orthonormal colors. The single random vector $Z$ is independent of $Y$ and constant over space and time. We eliminate it using only odd separations. This also covers mixed parities of the four periods.
+
+\pagehead{CDLXIX \quad / \quad 2}{A power law below every axial limit}
+Let $dp$ denote probability Haar on the momentum torus $\mathbb T^3$, represented by $[-\pi,\pi]^3$. Put $q_i=2-2\cos p_i$, $a=\sum_{i=1}^3 q_i$ and define
+\[
+ \omega(p)=2\arsinh(\sqrt a/2),\qquad
+ w(p)=\frac{q_1+q_2}{\sqrt{a(a+4)}},\qquad w(0)=0 .
+\]
+The covariance of one color of $Y$ at spatial displacement $r$ and time $j\ge0$ is
+\[
+ C_j(r)=\int e^{ip\cdot r-j\omega(p)}w(p)\,dp .
+ \tag{T3}
+\]
+Indeed the $12$ diagonal of $dd^*/\Delta$ is $(q_1+q_2)/(a+q_4)$. Fourier integration in the fourth variable gives (T3). Symmetry gives $C_0(0)=1/2$.
+
+\sub{Return to the original plaquette}
+Write $A=\beta(V_p-\E V_p)$ for a spatial $12$ plaquette. The quadratic expansion, (G1) and (T2) imply joint moment convergence of $\beta V_p$ to $|Y+Z|^2/2$. Conditioning on $Z$ and pairing the Gaussian factors gives
+\[
+ \lim\operatorname{Cov}(A(0),A(r,j))
+ =\tfrac D2 C_j(r)^2+\E|Z|^2 C_j(r)+\tfrac14\operatorname{Var}(|Z|^2).
+ \tag{T4}
+\]
+At $r=0$ all terms are nonnegative. Moreover $C_j(0)\sim 1/(\pi^2 j^4)$. Substitute $p=v/j$ and use $\omega\ge c|p|$, $w\le C|p|$. The angular mean of the limiting scaled weight is $|v|/3$, and the remaining radial integral is $\int_0^\infty s^3e^{-s}\,ds=6$.
+
+\status{The lower bound $D C_j(0)^2/2$ holds independently of $Z$. All large-$j$ asymptotics here follow the microscopic limit.}
+
+\pagehead{CDLXIX \quad / \quad 3}{Odd distances eliminate the constant}
+We use the reflection argument of CDLXX in a form requiring only one vertex cut. For odd $n>0$, reflect the $12$ face based at $0$ in the vertex plane $x_1=(n+1)/2$. It maps to the face at $ne_1$ with opposite orientation and base moved to $(n+1)e_1$. Carry both scaled fields to the vertex plane along straight links. The change of base is precisely the one extra transport link. Thus the real components in that frame are negatives of reflected functions.
+
+For even period in direction 1 condition on both vertex cuts. The halves are conditionally independent reflected copies. For odd period condition on the first cut. The opposite cut crosses links. Fix the values of these crossing links and rotate the far boundary vertices of one half to set them to identity. For periods large compared with $n$ this leaves both observables and the first cut unchanged. Each crossing face now gives a positive semidefinite kernel $e^{-\beta V(g^{-1}h)}$ between corresponding boundary links. Expand their product in squares or integrate the resulting positive quadratic form. In either parity the orientation sign gives a nonpositive expected inner product.
+
+Pass to the limit for fixed $n$ by path independence and uniform integrability. Equations (T1)--(T3) give
+\[
+ 0\ge D C_0(ne_1)+\E|Z|^2 .
+\]
+The first term tends to zero by Fourier decay along odd $n$. Thus $Z=0$ and
+\[
+ \lim\operatorname{Cov}(A(0),A(r,j))=D C_j(r)^2/2 .
+\]
+\status{In particular the undifferenced axial limiting covariance is asymptotic to $D/(2\pi^4j^8)$.}
+
+\pagehead{CDLXIX \quad / \quad 4}{A strictly positive fixed-time moment}
+Fix $\beta>0$. Write $K=RHR$ before gauge projection, where $R$ multiplies by the square root of the spatial Boltzmann weight and $H$ is the product of normalized temporal Wilson convolutions. The physical kernel is $K$ composed with gauge averaging. It has positive entries. All constants on this page may depend on $\beta,G,\rho$.
+
+Let $B$ be the four links of one plaquette. For a column $h$ of any positive integer power of the physical kernel, $\phi=Rh$ has bounded maximum to minimum ratio as $B$ varies with the exterior fixed. Only finitely many spatial and temporal factors involve $B$ in the outermost step. Their ratios are uniformly bounded and positive integration preserves this comparison. Hence
+\[
+ \int_B A^2\phi\ge c\int_B\phi
+\]
+by the positive Haar variance of $\beta V_p$, for any centering in its range. Also $\|H_B^{-s}A\|_2\le C$ for $s=1/2,1$. The constant and the representation coefficients in $A$ have positive convolution multipliers by the constant and linear terms of the Wilson exponential series.
+
+\sub{Two local comparisons}
+Put $E=B^c$, $u=\int_B\phi$. Testing $H^{1/2}A\phi$ against $H_B^{-1/2}A$ in $B$ gives $H_E^{1/2}\int_B A^2\phi$. Squaring uses the positive kernel of $H_E$. Thus
+\[
+ \ip{Ah}{KAh}\ge c\ip u{H_Eu}\ge c'\ip h{Kh},
+ \tag{T5}
+\]
+where the second bound uses the bounded kernel of $H_B$. For $g=H_E\phi$, at each exterior output, testing against $H_B^{-1}A$ gives $\|H_B Ag\|_2\ge c\int_B g\ge c'\|H_Bg\|_2$. The outer $R$ has bounded ratio in $B$. Integrating yields $\|KAh\|\ge c''\|Kh\|$.
+
+\pagehead{CDLXIX \quad / \quad 5}{The axial inverse length goes to zero}
+Use any infinite-volume limit of periodic tori at fixed $\beta>0$. Write $\Gamma_j$ for the connected axial covariance of $\beta V_p$ with its translate by $je_4$. On a ring of length $P$, with physical eigenvalues $\lambda_i$, the corresponding covariance for $0\le j<P$ is
+\[
+ \frac{\sum_{i,l}|A_{il}|^2\lambda_l^P(\lambda_i/\lambda_l)^j}
+ {\sum_l\lambda_l^P} .
+\]
+Omit zero denominators. All fixed moments are bounded by $\|A\|_\infty^2$. Tightness and higher moments give a limiting moment measure $\nu_\beta$ supported on $[0,1]$ because all limiting moments obey the same bound.
+
+For $P=2r+1$ integrate (T5) over columns of the $r$th physical power and divide by the partition function. This bounds the lag-one covariance below by $c'>0$. For $P=2r+2$ the squared norm comparison similarly bounds lag two below. Cauchy--Schwarz transfers the odd bound to lag two as well. Consequently
+\[
+ m_\beta=-\lim_{j\to\infty}j^{-1}\log\Gamma_j
+        =-\log\sup\operatorname{supp}\nu_\beta\in[0,\infty).
+ \tag{T6}
+\]
+For any sequence $\beta\to\infty$, approximate these states on finite tori diagonally for all fixed lags. By (G1) and (T4),
+\[
+ \Gamma_j\le C e^{-jm_\beta},\qquad
+ \liminf_{\beta\to\infty}\Gamma_j\ge D C_j(0)^2/2 .
+\]
+The polynomial lower bound rules out any subsequence with $m_\beta$ bounded away from zero.
+
+\status{Compare S. Chatterjee, \href{https://arxiv.org/abs/1803.01950}{Yang--Mills for probabilists}, Problem 5.1. This proves vanishing inverse length for a real trace along a perpendicular axis in periodic limits. Strict positivity at fixed coupling, general directions and unrestricted boundary conditions remain open here.}
+
+\pagehead{CDLXIX \quad / \quad 6}{The energy and momentum law of one loop}
+On a finite spatial torus let $S$ be the physical transfer divided by its top eigenvalue, $h$ its positive unit ground vector and $U_r$ the translation operators. The ground state is simple by strict kernel positivity. A ring with temporal period going to infinity first gives the ground-state expectations. For joint limits in $\beta$ and spatial periods one can choose the temporal period diagonally for each finite list of moments.
+
+Use the bounded probe $B$ of CDLXI. Join two $12$ plaquettes one step apart in direction 3 by the link $T$ and set
+\[
+ \sigma^2=\int q_3w\,dp,\qquad
+ B=\exp[-\beta V(WT(W')^{-1}T^{-1})/\sigma^2] .
+\]
+Let $\mu$ be the image of $q_3 w\,dp/\sigma^2$ by $p\mapsto(\omega(p),p)$, and write $u_j(r)=\int e^{-jE+ip\cdot r}\,d\mu$. Differencing (T2) removes $Z$. For $b=(B-\ip h{Bh})h$ the two-vector Gaussian integral in CDLXI therefore gives
+\[
+ \ip b{S^j U_r b}\longrightarrow
+ (4-u_j(r)^2)^{-D/2}-2^{-D} .
+ \tag{T7}
+\]
+By the binomial expansion the limiting joint spectral measure is
+\[
+ M=\sum_{\ell\ge1}
+ \frac{2^{-D}(D/2)_\ell}{4^\ell\,\ell!}\,\mu^{*2\ell} .
+ \tag{T8}
+\]
+Here $(z)_\ell$ denotes the rising factorial. Convolution adds energies and torus momenta. Weak convergence follows since the mixed polynomial and Fourier moments determine a measure on $[0,1]\times\mathbb T^3$ in coordinates $(e^{-E},p)$. The series has finite total mass and gives no atom at infinite energy.
+
+\pagehead{CDLXIX \quad / \quad 7}{How much survives at low lattice energy}
+The support in energy alone of $\mu$ is $[0,\omega_{\max}]$, by continuity and the full support of $q_3w\,dp$. Its convolution powers in (T8) fill the positive half-line. Thus the finite-volume spectra of $S$ become dense throughout $[0,1]$ as $\beta$ and the three spatial periods diverge. Indeed every fixed open subinterval has positive limiting mass from the centered vector. A finite mesh then gives Hausdorff convergence. In particular the first excited energy tends to zero.
+
+\sub{A vanishing spectral weight}
+The angular mean of $v_3^2(v_1^2+v_2^2)/(2|v|)$ on a sphere is $|v|^3/15$. The scaling of (T3) now gives
+\[
+ u_j(0)\sim \frac{4}{\pi^2\sigma^2}j^{-6},
+ \qquad
+ \lim_{\beta,L\to\infty}\ip b{S^j b}\ \sim\
+ K_*j^{-12},\qquad K_*=\frac{D\,2^{1-D}}{\pi^4\sigma^4}.
+ \tag{T9}
+\]
+Equivalently $M\{E\le s\}\sim K_*s^{12}/12!$ as $s\downarrow0$. Indeed the radial density of $\mu$ in energy is asymptotic to $s^5/(30\pi^2\sigma^2)$ by $\omega(r\theta)=r+O(r^3)$ with derivative $1+O(r^2)$. Integrate two densities over their simplex. Higher powers are bounded in total by a constant times $\mu\{E\le s\}^4$.
+
+\status{For any simultaneously diverging $j,\beta,L$, the unscaled covariance tends to zero. Bound it above by every fixed lag using $0\le S\le I$, then use (T9). Neither the power law nor the small-energy asymptotic is uniform on a shrinking physical window.}
+
+\pagehead{CDLXIX \quad / \quad 8}{From averages to individual momenta}
+We can resolve an entire interval of energies in a single momentum sector. Write $F_j(r)=\ip b{S^j U_r b}$ and $\Delta_i$ for a forward spatial difference. On the centered periodic representatives of $r$ we claim
+\[
+ \left|\Delta_1^4\Delta_2^4\Delta_3^4 F_j(r)\right|
+ \le C(1+\|r\|_\infty)^{-4} .
+ \tag{T10}
+\]
+Work on a finite temporal ring and transfer along a spatial axis $i$ realizing the maximum distance. Each bounded insertion lies in a slab of fixed width $d$ in that axis. Its slab kernel $J$ satisfies $|J|\le K_i^d$ pointwise by positive integration, with $K_i$ the physical transfer in this direction. This kernel description follows by fixing both boundary slices and integrating the slab with half weights at each end. Gauge invariance allows averaging at the boundaries. The other slab $J'$ obeys the same inequality.
+
+At separation $d\le t\le L_i-d-4$ in that axis, write $L=L_i$. In the $K_i$ eigenbasis the fourth difference is the sum over $u,v$ of
+\[
+ \frac{J_{uv}J'_{vu}\lambda_v^{t-d}
+       \lambda_u^{L-t-d-4}(\lambda_v-\lambda_u)^4}{\tr K_i^L}.
+\]
+For $\lambda_u\ge\lambda_v$ bound the power factor by $C(1+t-d)^{-4}\lambda_u^{L-2d}$ using $x^n(1-x)^4$ on $[0,1]$. The remaining sum costs at most one by Cauchy--Schwarz, since
+\[
+ \tr(K_i^{L-2d}JJ^*)\le\tr K_i^L
+\]
+by pointwise kernel domination. Use $J'^*J'$ likewise. The reverse ordering gives $C(1+L-t-d-4)^{-4}$. The remaining differences cost constants. Near the origin use boundedness. Taking the temporal ground-state limit proves (T10).
+
+\pagehead{CDLXIX \quad / \quad 9}{A continuum of levels at fixed momentum}
+For a grid momentum $p_L\to p$ with every $p_i\ne0$ modulo $2\pi$, let $P_{p_L}$ project to that sector and $v$ be the spatial volume. Then
+\[
+ v\,\ip b{S^jP_{p_L} b}
+ =\sum_r e^{-ip_L\cdot r} F_j(r)\ \longrightarrow\
+ \int e^{-jE}M_p(dE).
+ \tag{T11}
+\]
+Here $M_p$ is the momentum density of (T8) relative to normalized Haar. In each convolution integrate all but the last momentum freely, fixing the last by the sum constraint. Retain all density factors. This gives continuous moments by dominated convergence, since one density is bounded and the others have integral one. Multiply (T11) by $\prod_i(e^{ip_{L,i}}-1)^4$. Bound (T10) permits dominated convergence of the Fourier sums. Their limit equals the corresponding multiplied continuous moment by uniqueness of Fourier coefficients. Dividing proves (T11), hence weak convergence in $e^{-E}$.
+
+\sub{Exact support of this limiting law}
+The chord triangle inequality for $(e^{ip_i}-1)_i$ and concavity of $\arsinh$ give subadditivity of $\omega$. For $2\ell$ momenta summing to $p$, the minimum total energy is $\omega(p)$. The range is an interval by connectedness, with maximum unbounded as $\ell$ increases by inserting opposite high-energy pairs. The density product is positive on a dense open set of each constrained torus. Thus
+\[
+ \operatorname{supp} M_p=[\omega(p),\infty).
+ \tag{T12}
+\]
+Every fixed open interval above threshold therefore contains arbitrarily many distinct levels eventually, by testing disjoint subintervals. By subsequence compactness this holds uniformly on compact sets avoiding the coordinate planes with threshold strictly below the interval. Every open energy interval in $(0,\infty)$ allows such a momentum box of positive volume near zero. Thus the number of levels in that interval, counted with multiplicity and divided by $v$, diverges.
+
+\status{These energies are in lattice units. The statement gives neither control at momentum of order the lattice spacing nor a lower bound on the physical gap.}

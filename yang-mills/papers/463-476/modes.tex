@@ -1,0 +1,102 @@
+\pagehead{CDLXXII \quad / \quad 1}{From a color vector to two physical observations}
+Take direction 4 as time. Fix nonnegative nonzero smooth functions $\psi,\theta$ compactly supported in $(-1,1)^3$ and $(-1,1)$ respectively, with $\theta$ even. Use only the magnetic component 12. In (P8) take the two profiles
+\[
+ \phi_-(x)=\psi(\mathbf x)\theta(x_4+1)e_{12},\qquad
+ \phi_+(x)=\psi(\mathbf x)\theta(x_4-1)e_{12}.
+\]
+Pair the resulting tests with $X$ in each of $D$ orthonormal color directions. Denote the two color vectors by $Y_-,Y_+$. Translate the second test forward by $n$ sites, with $n/r\to t\ge0$. The associated observations are
+\[
+               Z_-=\exp(-|Y_-|^2/2),\quad Z_{+,n}=\exp(-|Y_{+,n}|^2/2).
+\]
+Gauge transformations act at the root by a single orthogonal matrix, so these are invariant. Their time supports lie in $[-2r,0]$ and $[n,n+2r]$. In fact all time segments from zero to $n$ in the second test occur as a common conjugation and drop out. Translating the observation is therefore exact. At $n=0$ the observations are reflections, with all plaquettes spatial. This is why we took time first in every path.
+
+\sub{Limiting covariance per color}
+The variance in (P9) is $V>0$ on each side, and the cross covariance is
+\[
+ C(t)=\int_{\R^3}\frac{p_3^{16}(p_1^2+p_2^2)|\widehat\psi(p)|^2}{(2\pi)^3}
+ \frac{e^{-(2+t)|p|}}{2|p|}
+ \left(\int \theta(u)e^{u|p|}\,du\right)^2 dp .\tag{P11}
+\]
+Indeed the 12 diagonal of the projector is $(p_1^2+p_2^2)/(|p|^2+\xi_4^2)$. Invert the time frequency using the one-dimensional exponential kernel. Evenness makes the two transforms of $\theta$ equal. Distinct translates give strictly different phases on an open set, so $0<C(t)<V$.
+
+\pagehead{CDLXXII \quad / \quad 2}{A lower bound on a connected correlation}
+Define the strictly positive function
+\[
+       D_0(t)=\left[(1+V)^2-C(t)^2\right]^{-D/2}-(1+V)^{-D}.
+\]
+For every fixed $t\ge0$, with $n=\lfloor tr\rfloor$,
+\[
+ \big|\operatorname{Cov}(Z_-,Z_{+,n})-D_0(t)\big|
+      \le K_t(r^{-2}+r^{7/2}/\sqrt\beta)+o_{r\to\infty}(1). \tag{P12}
+\]
+The error is uniform over the tori of (P8). The last term is deterministic and independent of $\beta$.
+
+\sub{Proof}
+The identity $e^{-|y|^2/2}=\E_\gamma e^{i\langle\gamma,y\rangle}$ for a standard Gaussian vector $\gamma$ lets us apply (P8) to both individual observations and to their product, using two independent such vectors. The error is integrable by the coefficient bound. Translating a profile by $n/r$ in scaled coordinates preserves all required seminorm bounds for bounded $n/r$. Thus the only remaining error in comparison with a Gaussian law is convergence of deterministic covariances in (P9), valid also for these translates by dominated convergence.
+
+By (P9)--(P11) the comparison Gaussian consists of $D$ independent pairs, each with covariance matrix
+$\left(\begin{smallmatrix}V&C(t)\\C(t)&V\end{smallmatrix}\right)$.
+The joint expectation is the inverse square root of the determinant of identity plus the full covariance. Subtracting the product of the two separate expectations gives $D_0(t)$.
+
+In particular set $t=2$ and $\delta=D_0(2)>0$. First choose $c>0$ with $K_2 c^{7/2}<\delta/4$. Then take $\beta$ large with $r=\lfloor c\beta^{1/7}\rfloor$. The connected correlation is at least $\delta/2$ even on taking the time period to infinity at fixed spatial torus and coupling.
+
+\pagehead{CDLXXII \quad / \quad 3}{A gap upper bound on the actual Wilson transfer}
+At fixed finite spatial volume let $T$ be the isotropic Wilson transfer in CDLXIII. Let $\lambda_0$ be its top eigenvalue, and set $K=T/\lambda_0$ conjugated to the stationary Markov operator on the slice. Restrict to invariant functions. Put
+\[
+  m_{\rm lat}=-\log\|K|_{\mathbf 1^\perp}\| .
+\]
+Send the time period to infinity through even values. The simple positive ground state gives the stationary law as in CDLXIII. For the centered conditional prediction
+\[
+           b_r=\E[Z_{+,0}\mid\text{slice at time zero}]-\E Z_{+,0}
+\]
+we have the exact identities
+\[
+   \operatorname{Cov}(Z_-,Z_{+,n})=\langle b_r,K^n b_r\rangle,\qquad
+   \|b_r\|^2\le 1/4 . \tag{P13}
+\]
+Given the endpoint slices, the two outside slabs factor by the nearest-layer construction. Reflection identifies their two predictions, and gauge invariance ensures these are physical slice vectors. The norm bound follows by conditional Jensen for an observation in $[0,1]$. At $n=0$ the outside slabs are independent given the shared slice.
+
+\sub{Consequence for the first excitation}
+Use (P12) at $n=2r$ with the fixed choice of $c$ from part 2. Then
+\[
+ \frac{\delta}{2}\le \tfrac14 e^{-2r m_{\rm lat}},\qquad
+ \boxed{ m_{\rm lat}\le \frac{\log(1/(2\delta))}{2r}\le C\beta^{-1/7}. }\tag{P14}
+\]
+This holds at all sufficiently large $\beta$ on even spatial tori of shortest period at least $10r^2$. For $A$ with $e^{-2A}\le\delta$, the spectral weight of $b_r$ below or at energy $A/r$ is at least $\delta/4$ by splitting (P13). Thus there is a quantitative overlap even though the observation changes with $\beta$.
+
+\pagehead{CDLXXIII \quad / \quad 1}{Recover the spectral measure of the prediction}
+Assume $r\to\infty$, $r^7/\beta\to0$ and even spatial periods at least $10r^2$. Use the stationary measure of CDLXXII. Let $\mu_r$ be the measure of $b_r$ for the variable $s=-r\log K$, assigning any kernel mass to infinity. Let $\nu$ be obtained by pushing the integrand in (P11) at $t=0$ forward by $p\mapsto |p|$. Then
+\[
+ \boxed{\mu_r\ \Longrightarrow\ \mu=
+  (1+V)^{-D}\sum_{j\ge1}
+   \frac{(D/2)_j}{j!(1+V)^{2j}}\,\nu^{*2j}.}\tag{P15}
+\]
+Here $(a)_j=a(a+1)\cdots(a+j-1)$, and $*$ is convolution on nonnegative energies. This measures the spectrum seen by one changing prediction, which can differ from the entire density of states.
+
+\sub{A proof requiring only integer translates}
+Push the spectral measures to $u=e^{-s}\in[0,1]$. At every nonnegative integer $k$ their moments are exactly
+\[
+        \langle b_r,K^{kr} b_r\rangle\longrightarrow D_0(k).
+\]
+This includes $k=0$ by the shared-slice identity. By construction $C(t)=\int e^{-ts}d\nu(s)$, and $C(0)<1+V$. The binomial series for $D_0(t)$ therefore converges absolutely, including at zero, and is precisely the transform of the series in (P15). The constant term cancels by centering. The proposed measure has no mass at $s=\infty$.
+
+Polynomial approximation on $[0,1]$ gives weak convergence on the compactification, hence also tightness on finite energies in the limit. Including the prediction norm at $k=0$ is what excludes lost mass at the upper endpoint of the energy axis.
+
+\pagehead{CDLXXIII \quad / \quad 2}{The lower edge seen by this particular probe}
+Write $d\nu(s)=w_*(s)\,ds$. Spherical coordinates in (P11) give $w_*(s)\sim a s^{19}$ as $s\downarrow0$, where
+\[
+ a=\frac{|\widehat\psi(0)|^2(\int\theta)^2}{2(2\pi)^3}
+             \int_{\mathbb S^2}u_3^{16}(u_1^2+u_2^2)\,d\sigma(u)>0 .
+\]
+The radial Jacobian contributes two powers, the filter and magnetic numerator contribute eighteen, and the inverse in time costs one. The density decays exponentially at infinity since the support of $\theta$ lies strictly inside $(-1,1)$. Set $A=(D/2)(1+V)^{-D-2}a^2(19!)^2$. Then
+\[
+ D_0(t)\sim A t^{-40}\quad(t\to\infty),\qquad
+ \mu([0,s])\sim A s^{40}/40!\quad(s\downarrow0).
+\]
+Indeed $C(t)\sim a\,19!\,t^{-20}$ by rescaling the radial integral. For the mass, integrate the product of the two leading densities over the triangle $x+y\le s$. The remaining terms in (P15) are bounded by a constant times $\nu([0,s])^4$. These two proofs give consistent normalizations.
+
+\sub{An order-of-limits warning}
+The exponent 40 depends on the chosen filter. Even a sequence of measures with a hard gap at $s=\epsilon_r>0$ can have this limit if $\epsilon_r\to0$. For instance restrict $\mu$ to $[\epsilon_r,\infty)$. Conversely, adding a vanishing atom below that gap changes the first excitation without changing the limit.
+
+\status{The physical energy is $s/(ra_{\rm lat})$ for lattice spacing $a_{\rm lat}$. The limiting power near zero does not bound the weight on windows with $s$ of order $ra_{\rm lat}$ when this product tends to zero.}
+

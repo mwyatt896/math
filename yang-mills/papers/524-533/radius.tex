@@ -1,0 +1,244 @@
+\pagehead{DXXIV \quad / \quad 1}{Toward the fourth power}
+Keep the cylinder, chordal metric, trace norm, coordinate gauge, scaled faces $X$ and exterior $\mathcal O_r$ of XVIII, DXIX. Work first on sufficiently long even time rings. Fix any $\zeta>0$ and take
+\[
+    h\le r,\qquad \beta\ge r^{4+\zeta},\qquad
+    L_{\min}\ge C_* r^{1+\zeta},\qquad H=h^{3/2}.
+\]
+For large $h$ and a spatial square of side $h$ with holonomy $W$ put $B=\exp[-\beta V(W)/h]$, $F=(B-\mathbb E B)/\sqrt{\operatorname{Var}(B)}$. The claim is
+\[
+        \operatorname{Var}(B)\ge c,\qquad
+        \|\mathbb E[F\mid\mathcal O_r]\|_2\le C H^2/r^4 .          \tag{B1}
+\]
+The allowable radius in DXIX required $r^7\le\beta$. We integrate against the derivative of the action again, this time in the error made by transporting the field. Three further applications improve the error on smooth tests. No spatial decay assumption is used.
+
+\sub{Allocation of auxiliary scales}
+Fix small $\delta>0$, set $N_0=\lceil 1/(2\delta)\rceil$, $m=N_0+4$, then choose an odd $K$ so large that with $\sigma=1+2/K$,
+\[
+          \sigma^m(4+2\delta)<4+\zeta,\qquad \sigma^m<1+\zeta .
+\]
+Here $K$ is a moment count, local to this construction. Use $m$ estimates. In estimate $i$ we may use the preceding estimate on all scales through $Ct^\sigma$ for a target scale $t\le C r^{\sigma^{m-i}}$. In every estimate $\sqrt\beta\gtrsim t^{2+\delta}$. Fixed geometric constants can be enlarged from the last estimate back to the first. All lattice lengths may be rounded, and $C_*$ is sufficiently large. Constants may depend on $\zeta$, the group and the fixed moment orders. All moment estimates use ordinary stationary averages.
+\pagehead{DXXIV \quad / \quad 2}{Extra moments from the same two planes}
+For a real face test supported within $C t$ of the root, split by orientation and choose a spatial in-plane axis. For one mass at positive longitudinal distance $b$ from plane zero put $u=b/t$. Replace its first piece by $K-1$ masses $c_j$ shifted through $jt$, $0\le j<K-1$. The second piece is the original mass minus this first piece. Require for every odd $m<K$
+\[
+ \sum_j c_j (u+j)^m=0,\qquad
+ \sum_j c_j (u+j+1)^m=(u+1)^m .
+\]
+These polynomials, $x^m$ and $(x+1)^m$ for odd $m<K$, form a basis through degree $K-2$. Subtract the first from the second for each $m$ to see the successive leading degrees. Vandermonde inversion gives bounded coefficients for $u$ in a fixed compact interval. Reverse directions for negative distances. Each piece lies on the required side of its own plane, at $0$ or $-t$ respectively for the positive half. The operation preserves one- and sup-norm bounds up to fixed factors.
+
+Move the root to the corresponding plane and put the chosen axis last. As in XVII, DV.5, a reflected face reverses with a conjugation by the final path step. The sum of the reading and its reflection is the odd extension of each piece. All moments of total degree less than $K$ vanish since the transverse coordinates on the line are fixed and the even centered moments vanish by oddness. The original half reading in this frame costs at most $3/2$ times the extended moment norm by XVIII, DXIX.1.
+
+\sub{Green cutoff}
+For such an extension $f$, $\|f\|_1\le J$, put $g=\chi G_0 f$, with $\chi=1$ through radius $C't^\sigma$ and zero past twice that, and $a=d^*g$, $z=dg$. Here and below $C'$ is a sufficiently large fixed factor. At distance $v>C''t$,
+\[
+         |\nabla^i G_0 f|\le C J t^{K} v^{-2-K-i},
+                             \qquad i=0,1 .
+\]
+Use the discrete Taylor expansion through order $K-1$ with lattice differences, as in DXIX.2, taking $K+6$ integrations by parts in the Green shell estimate.
+
+\pagehead{DXXIV \quad / \quad 3}{Preliminary estimates on sparse tests}
+It follows that $\|f-\Delta g\|_1\le C J/t^2$. The sum of $|a|+|z|$ in the inner ball is at most $CJt$. In dyadic shells $v>C''t$ it is at most $CJ t^{K}v^{1-K}$, including the differentiated cutoff. In particular the distance-weighted sum is at most $CJt^2$. These bounds follow by the same cutoff commutator and inner sum of first Green differences as in DXIX.2--3.
+
+For each extension $Z=\langle f,X\rangle$ use the moment inequality
+\[
+ \|Z\|_{2n}\le\|Z-D_a(\beta S)\|_{2n}
+              +\sqrt{(2n-1)\|D_a Z\|_n}.
+\]
+This is Haar integration by parts against $Z^{2n-1}$ followed by H\"older.
+
+\sub{Exact product for a unit step}
+Let $A_e$ be a positive transformed link in direction $i$ within $Ct$ of the root. Set later coordinates to zero. The link is then identity. Restore the later coordinates in path order, one unit at a time. Both transverse links in each swept face are identity since all still later coordinates vanish. Thus the updated transformed link equals the previous link multiplied on the left by the signed face holonomy in the common frame. This holds also for decreasing steps, using the lower base for the positive face. The strip has $O(t)$ faces of bounded multiplicity. For an inverse edge invert the product.
+
+Initially $\|d(A_e,1)\|_p\lesssim_p t/\sqrt\beta$ by XVII (2). Suppose the preceding bound is $t^\lambda/\sqrt\beta$ with $1/2\le\lambda\le1$. Use the strip as source, $J=O(t)$, $\|a\|_\infty\le Ct$. In XVII (3) each link error multiplying a scaled face costs $O_p(v^\lambda/\sqrt\beta)$ at radius $O(v)$, by H\"older. Face-only errors cost $O_p(1/\sqrt\beta)$. Summing shells gives
+\[
+ \|Z-D_a(\beta S)\|_p\lesssim_p t^{-1}+t^{2+\lambda}/\sqrt\beta,
+ \qquad \|D_a Z\|_p\lesssim_p t+t^3/\sqrt\beta\lesssim t .
+\]
+The latter uses XVII (4) and $\langle f,da\rangle\le\|f\|_2^2$ by the projection $dd^*G_0$.
+
+\pagehead{DXXIV \quad / \quad 4}{From a strip to a point variation}
+Return from reflection in each fixed color. The frame change costs $O_{L^p}(t^{2+\lambda}/\sqrt\beta)$ by using $O(t)$ transformed links per source in the old frame. A common connector rotation preserves length. The scaled strip sum has norm at most $C_p(\sqrt t+t^{\lambda-\delta})$. To recover $A_e-I$ use the exact product and expand in the matrix representation. The difference from the signed strip sum divided by $\sqrt\beta$ is $O_{L^p}(t^2/\beta)$ by Taylor on each face and the square of the sum of face distances. Compactness handles the chart complement. This replaces $\lambda$ by $\max(1/2,\lambda-\delta)$. After $N_0$ estimates we have
+\[
+                    \|d(A_e,1)\|_p\lesssim_p\sqrt t/\sqrt\beta .  \tag{B2}
+\]
+
+For a deterministic test in the $Ct$ ball with $\|f\|_\infty\le J/t^4$, repeat the calculation with (B2). The transport and frame errors cost $O_{L^p}(J t^{3/2}/\sqrt\beta)$. The derivative costs $O_{L^p}(J^2(t^{-4}+t^{-2}/\sqrt\beta))$ since $\|a\|_\infty\lesssim J/t^3$ by summing the first Green differences. We obtain at estimate $N_0+1$
+\[
+       \|\langle f,X\rangle\|_p\lesssim_p J t^{-\alpha},
+                   \qquad\alpha=1/2 .                            \tag{B3}
+\]
+
+For each face and color $i$ in the ball use a new cutoff $\chi_t$ equal to one on a sufficiently large fixed multiple of $t$ and zero beyond twice that. Put $D_i=D_{a_i}$ with $a_i=d^*(\chi_tG_0\delta_i)$ using the same root for all faces. Write
+\[
+ e_i=X_i-D_i(\beta S),\quad E_{ij}=D_i X_j-\Sigma_{ji},
+                  \qquad\Sigma=dd^*G_0\otimes I_{\rm color}.
+\]
+At this estimate $\|e_i\|_p\lesssim_p t^{-1/2}$ by (B3) for the cutoff commutator of sup norm $O(t^{-4})$, plus (B2) for $a_i,d(\chi_tG_0\delta_i)$ of combined one-norm $O(t)$.
+
+\pagehead{DXXIV \quad / \quad 5}{The derivative as a column}
+At every remaining scale,
+\[
+\begin{split}
+ \|E_{ij}\|_p&\lesssim_p\beta^{-1/2}
+              (1+\sqrt t\,(1+|i-j|)^{-3}),\\
+ \sup_j\Big(\sum_i\|E_{ij}\|_p^2\Big)^{1/2}
+             &\lesssim_p\sqrt{t/\beta}\lesssim t^{-3/2}.
+\end{split}                                                       \tag{B4}
+\]
+Indeed $|a_i(x)|\lesssim k(x-i)$ for $k(x)=(1+|x|)^{-3}$. The four local insertions incur the second term of the first line by (B2) and XVII (4). Its column norm is bounded by square summability. Differentiating the transport contributes at most $C_p\beta^{-1/2}\sum_{x\in P_j} k(x-i)$, a bounded sum before its prefactor. Its squared column norm is at most
+\[
+       C_p\beta^{-1}\sum_{x,y\in P_j}(1+|x-y|)^{-2}\lesssim_p t/\beta.
+\]
+Here $k*k\lesssim(1+|x|)^{-2}$ by splitting at half the separation and summing the outer shells. The coordinate path has boundedly many straight segments.
+
+\sub{Use the new variation}
+Suppose $\|e_i\|_p\lesssim_p t^{-\alpha}$ for $\alpha\in\{1/2,1,3/2\}$. Then
+\[
+ \|\langle b,X\rangle\|_p\lesssim_p\|b\|_2+t^{-\alpha}\|b\|_1       \tag{B5}
+\]
+for any deterministic coefficients on this ball. Indeed sum the point variations with $b_i$ and apply the moment inequality. The derivative contributes at most $\|b\|_2^2+C_p t^{-3/2}\|b\|_2\|b\|_1$ by (B4) and the contraction of $\Sigma$. The square root fits (B5).
+
+For a deterministic matrix $M$ pairing only different colors put
+\[
+ Q=\sum_{i,j}M_{ij}X_iX_j,\qquad Z=MX,\qquad Z'=M^\top X.
+\]
+In particular $\sum M_{ij}\Sigma_{ji}=0$.
+
+\pagehead{DXXIV \quad / \quad 6}{Differentiate a quadratic error}
+For fixed $n\ge1$ define
+\[
+ \begin{gathered}
+ L=\sum_i\|Z_i\|_{4n},\quad D=\Big(\sum_i\|Z_i\|_{4n}^2\Big)^{1/2},\quad
+ D'=\Big(\sum_i\|Z'_i\|_{4n}^2\Big)^{1/2},\\
+ b_M=\sum_{i,j}|M_{ij}|,\quad A_0=\sum_{i,j}|M_{ij}|\|E_{ij}\|_{4n}.
+ \end{gathered}
+\]
+Then
+\[
+ \boxed{\quad \|Q\|_{2n}\lesssim_n
+        L t^{-\alpha}+A_0+\sqrt{D(D+D'+ b_M t^{-3/2})} .\quad}      \tag{B6}
+\]
+Write $Q=\sum_i X_i Z_i$ in $\mathbb E Q^{2n}$ and substitute $X_i=e_i+D_i(\beta S)$. Integration by parts contributes $\sum_i D_i Z_i$ and $(2n-1)\sum_i Z_iD_i Q$ against the two lower powers. The first costs $A_0$ by color cancellation. For the second, $D_iQ$ has leading part $(\Sigma^\top(Z+Z'))_i$. Cauchy--Schwarz and contraction of $\Sigma$ give $D(D+D')$ in $L^n$. The remainder costs $C_n D b_M t^{-3/2}$ by summing $Z_i E_{ij}$ first via (B4), using H\"older on the additional face. The initial errors $e_i Z_i$ cost $C_n L t^{-\alpha}$ in $L^{2n}$. Solve the quadratic inequality.
+
+\sub{A strip on each row}
+Suppose $M$ has $O(s^4)$ rows, each with $O(t)$ entries, $|M_{ij}|\le J/s^3$, $1\le s\le Ct$. From (B5) applied row by row,
+\[
+ L\lesssim Js\sqrt t,\quad D\lesssim J\sqrt t/s,\quad
+ D'\lesssim J\sqrt t(1+t^{-\alpha}s^2)/s.
+\]
+The last bound uses (B5) on each column with $O(s^4)$ entries and $\|M\|_{\rm HS}\lesssim J\sqrt t/s$. Also $b_M\lesssim Jst$, $A_0\lesssim Jst/\sqrt\beta$. Indeed $k$ sums to at most $Ct^{1/4}$ on any $O(t)$ distinct faces, by summing out to distance $t^{1/4}$ and bounding the rest by the maximum there.
+
+\pagehead{DXXIV \quad / \quad 7}{Two types of product}
+Substitution in (B6) gives for each fixed $p$
+\[
+         \|Q\|_p\lesssim_p J\big(s t^{1/2-\alpha}+\sqrt t/s+
+                            t^{(1-\alpha)/2}+1\big).              \tag{B7}
+\]
+For the second application use $O(t^4)$ rows, $O(t^2)$ entries per row and $|M_{ij}|\le J/t^4$. Here $b_M\lesssim Jt^2$, $A_0\lesssim Jt^2/\sqrt\beta$ and
+\[
+ L\lesssim J(t+t^{2-\alpha}),\qquad D\lesssim J(t^{-1}+t^{-\alpha}),\quad D'\lesssim J(t^{-1}+t^{1-\alpha}).
+\]
+Here $D'$ uses the Hilbert--Schmidt bound $J/t$ times $C(1+t^{2-\alpha})$ by (B5). The kernel $k$ sums to $O(t^{1/2})$ over $O(t^2)$ faces. Thus
+\[
+                   \|Q\|_p\lesssim_p J(1+t^{3/2-\alpha})           \tag{B8}
+\]
+since $DD'\lesssim J^2$ and $2-2\alpha\le 3/2-\alpha$. This controls the frame change.
+
+\sub{Dyadic products}
+We need a sharper word estimate than the square of the sum of all distances. For an ordered product of $v$ group elements suppose every contiguous subword of $k$ letters has distance with fixed moment norms at most $C_p A\sqrt k$. Then
+\[
+ \left\|\ell(\text{word})-\sum_{\text{letters}}\ell(U_i)\right\|_p
+              \lesssim_p v A^2\log(2v).
+\]
+Indeed $|\ell(UV)-\ell(U)-\ell(V)|\lesssim d(U,1)d(V,1)$ by smoothness, vanishing on either identity axis and compactness. Bisect the word recursively. At each level H\"older gives a total cost $O_p(v A^2)$.
+
+For the strip product on DXXIV.3 we may take $A=\beta^{-1/2}$. On each subword (B5) bounds the linear sum by $C_p\sqrt{k/\beta}$ since $k\le Ct$, and the rough matrix remainder $O_p(k^2/\beta)$ fits the same bound. Thus
+\[
+ b_e=\ell(A_e)=\beta^{-1/2}\!\sum_{j\in\text{strip}(e)}\!\!\pm X_j
+                 +O_{L^p}(t\log(2t)/\beta).                     \tag{B9}
+\]
+
+\pagehead{DXXIV \quad / \quad 8}{The local error and the frame}
+For a single varied link and each incident face, the action variation minus its linear field term is a sum of brackets $[b_e,X_i]$ paired with the insertion, with signs and fixed coefficients. The remainder costs $O_{L^p}(t/\beta)$ by (B2). Indeed the left gradient of $V$ differs from the logarithm by a cubic remainder by inversion symmetry and conjugation invariance. Prefix rotations have a linear bracket and a quadratic error. Fixed-word Taylor bounds extend off the chart by compactness.
+
+For each cube the transported boundary identity gives $[b_e,X_i]$ and $\beta^{-1/2}[X_i,X_j]$ with the same remainder. Move the signed face logarithms to one vertex along bounded-length paths. The signed product equals identity in boundary cancellation order. Its logarithm through degree two is the signed sum plus half the ordered pair brackets. Multiplying by $\sqrt\beta$ leaves a third-order error $O_{L^p}(1/\beta)$. Undo the rotations to first order on the linear terms and order zero on the brackets.
+
+In both expansions substitute (B9). The quadratic terms have different colors by antisymmetry. For arrays $a,z$ of sup norm $J/s^3$ with $O(s^4)$ entries, locality gives bounded multiplicity of the first face. Each row has boundedly many strips and local insertions. Thus
+\[
+ \begin{aligned}
+ &\|D_a(\beta S)-\langle da,X\rangle\|_p+
+                       \|\langle z,dX\rangle\|_p\\
+ &\ \lesssim_p J\left(
+ \frac{s t^{1/2-\alpha}+\sqrt t/s+t^{(1-\alpha)/2}+1}{\sqrt\beta}
+                              +\frac{st\log(2t)}{\beta}\right).
+ \end{aligned}                                                     \tag{B10}
+\]
+
+\sub{Change of frame}
+The connector, changed path and inverse original path form a word of $O(t)$ transformed edges with boundedly many straight segments. In any subword of $k$ edges the signed strips from (B9) cover $O(kt)$ faces of bounded multiplicity. Indeed on a single straight segment in direction $i$ the swept faces of different steps have distinct lower $i$ coordinates. This observation permits a second dyadic product estimate.
+
+\pagehead{DXXIV \quad / \quad 9}{Closing the three estimates}
+For $\alpha\ge1$ use (B5) on these $O(kt)$ faces. The subword has matrix distance of norm at most
+\[
+ C_p\left(\sqrt{kt/\beta}+
+                    (kt\log(2t)+k^2t)/\beta\right)\lesssim_p\sqrt{kt/\beta}.
+\]
+Here the first error is from (B9) and the second from the rough matrix product bound using (B2). The dyadic estimate and (B9) now give for the frame word
+\[
+           \ell(\text{word})=\beta^{-1/2}\sum_{\text{strips}}\pm X_j+
+                    O_{L^p}(t^2\log(2t)/\beta).
+\]
+The same order covers the quadratic rotation error. At $\alpha=1/2$ use instead $O_{L^p}(t^3/\beta)$ by the rough product bound. In each case the first-order rotation of a smooth test is controlled by (B8) times $1/\sqrt\beta$.
+
+\sub{Induction}
+Starting with $\alpha=1/2$, each estimate yields (B3) at $\alpha+1/2$. For its reflected extension, $a,z$ in the inner ball have sup norm $CJ/t^3$. Apply (B10) with $s=t$ to get cost $O_p(J t^{-\alpha-1/2})$. In each outer shell $v$ through $Ct^\sigma$ use $s=t'=v$ and $CJ(t/v)^K$ in place of $J$. The sum fits the same bound. The cutoff residual costs $CJ/t^2$ as before. The derivative costs $O_{L^p}(J^2/t^4)$ as on DXXIV.4. Hence the moment inequality, reflection and the frame estimates at the old exponent prove the assertion.
+
+For $\alpha=1/2,1$ also update $e_i$. Apply the new smooth test estimate to its cutoff residual. Apply (B10) at the old $\alpha$ to the point arrays split into dyadic $s\le Ct$ about $i$, each of sup norm $C/s^3$. The summed extra numerator $\sqrt t/s$ is $O(\sqrt t)$, which fits $t^{3/2-\alpha}$. The constant and $t^{(1-\alpha)/2}$ terms fit after summation as well. Thus $\|e_i\|_p\lesssim_p t^{-\alpha-1/2}$. The last step gives (B3) at exponent two without using a point estimate at exponent two.
+
+\pagehead{DXXIV \quad / \quad 10}{The square as one sheet}
+Use the actual filling $f_0$ of XVIII, DXIX.5 with $\|f_0\|_1=H$ and the same interior cutoff from $3r$ to $5r$. The shell residual costs $O_{L^p}(H/r^2)$ by (B3) at exponent two. For $a,z$ on dyadic shells $Ch<t\le Cr$ use (B10) at $\alpha=3/2$, $s=t$, $J=CH$ and keep the explicit $\beta$.
+
+On the inner ball $t\asymp h$ it is essential to sum over the sheet before taking norms. At dyadic distance $s\ge1$ from the sheet, including incident sites at scale one, the arrays are bounded by $C/(\sqrt h\,s)$ by summing first Green differences. The cutoff term there costs at most $CH/r^3$. Each tube has $O(h^2s^2)$ sites. Thus a row envelope $m_i$, the sum of absolute array entries within fixed stencil distance of the first face, satisfies
+\[
+       \|m\|_1\lesssim Ht,\quad \|m\|_2\lesssim H\sqrt{\log(2t)}/t.
+\]
+Rows of $M$ from DXXIV.8 have $O(t)$ entries of magnitude $\le C m_i$. By (B5) with $\alpha=3/2$, writing $w=\sqrt{\log(2t)}$,
+\[
+ \begin{split}
+ L&\lesssim H t^{3/2},\qquad D\lesssim H w/\sqrt t,\quad D'\lesssim H w,\\
+ b_M&\lesssim H t^2,\qquad A_0\lesssim Ht^2/\sqrt\beta .
+ \end{split}
+\]
+For $D'$ use $\|M\|_{\rm HS}\lesssim\sqrt t\|m\|_2$ and at most $Ct^4$ rows. Thus (B6) costs $O_p(H(1+w))$. Including remainders and summing over all shells bounds the left side of (B10) for the full filling by
+\[
+ C_p H\left(\frac{\log^2(2r)}{\sqrt\beta}+
+                    \frac{r^2\log(2r)}{\beta}\right)\lesssim_p H/r^2.
+\]
+For the square word itself choose its two axes first in the coordinate order. The strips along its boundary then give exactly the square filling with the chosen signs. DXXIV.9 with $t=h$ bounds the scaled log error by $C_p H\log(2h)/\sqrt\beta$.
+
+\pagehead{DXXIV \quad / \quad 11}{The scalar response}
+For any fixed unit color $u$ put $D=D_{a\otimes u}$, $Y=\sqrt{\beta/h}\,\ell(W)$, $\tau=u\cdot Y-D(\beta S)$, $L_u=D(u\cdot Y)-q_h$. DXXIV.10 gives the first of
+\[
+ \|\tau\|_p\lesssim_p H/r^2,\quad
+ \|L_u\|_p\lesssim_p h^3/\beta,\quad
+ \|D\tau\|_p\lesssim_p H^2/r^4 .                                \tag{B11}
+\]
+The second is DXIX.6 using (B2). For the third refine the same-color Hessian of DXIX.7. By (B2) its error costs at most
+\[
+            C_p\beta^{-1}\sum_x(1+|x|)|a_x|^2
+                       \lesssim_p h^2\log(2h)/\beta .
+\]
+Indeed use the tube bound on DXXIV.10 within $Ch$ and $CH/t^3$ outside, giving $O(H^2/t)$ per outer shell before division. The cutoff term $|\langle da,e^0\rangle|$ fits $H^2/r^4$ as in DXIX.7.
+
+The actual variation stays inside the complement of $\mathcal O_r$. The enlarged tests only estimated unconditional moments. Repeat the real Fourier test DXIX.8 with (B11). The chart cost $O(h^3/\beta)$ fits $H^2/r^4$. The variance is
+\[
+               (1+2q_h)^{-d/2}-(1+q_h)^{-d}+O(H^2/r^4),
+\]
+bounded away from zero as in XVIII. This proves (B1).
+
+\sub{Ordinary arrays}
+At $\beta\ge h^{14}$, $L_{\min}\ge100h^{7/2}$ take $r=\lfloor h^a\rfloor$ for any fixed $1<a<7/2$ by choosing $\zeta$ small enough. In XVIII, DXIV with $k=1$, project each translate separately onto the time slice at $10r$ and sum by triangle. For equal time at distance $v>12h$ use the radius $\max(h,\min(r,\lfloor v/13\rfloor))$ for disjoint interiors and conditional independence. Sum the pair bound over shells as in XVIII. We obtain
+\[
+ |\widehat C_0(q)-1|\le C(h^{-2}+N h^{6-8a}),\qquad
+ \widehat C_{20r}(q)\le C N h^{6-8a}.
+\]
+This permits any fixed array exponent below $22$ with the corresponding longer lag. The endpoint and the physical mass gap remain open.

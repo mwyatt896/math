@@ -1,0 +1,45 @@
+\pagehead{DLXXIX \quad / \quad 1}{Which part survives a change of time step?}
+Take a real square-integrable gauge-invariant reading $Y$ of a closed slab from slice $0$ to slice $s$, odd under reflection about its middle. Denote the slices by $X_0,X_s$. Use the stationary Wilson process including the internal links. Identify functions on the two ends by translation. Write
+\[
+ g=\E[Y\mid X_s],\quad \E[Y\mid X_0]=-g,\quad
+ \nabla_s f=f(X_s)-f(X_0).
+\]
+At fixed coupling and finite spatial periods the inverse below exists on centered physical functions. Set
+\[
+ f_*=(I-K^s)^{-1}g,\qquad H_sY=Y-\nabla_s f_* .
+\]
+This is the orthogonal projection away from such differences on the odd subspace. Indeed $\E[\nabla_s f\mid X_s]=(I-K^s)f$ and
+$\|\nabla_s f\|^2=2\langle f,(I-K^s)f\rangle$. The residual has conditional expectation zero at either endpoint. In particular
+\[
+ \boxed{\|H_sY\|^2=\inf_f\|Y-\nabla_s f\|^2
+              =\|Y\|^2-2\langle g,(I-K^s)^{-1}g\rangle .}       \tag{A1}
+\]
+No uniform inverse bound enters the projection norm. At fixed size consecutive copies of $H_sY$ are orthogonal by conditioning on the joining slice. Copies of the subtracted difference telescope. Hence $\|H_sY\|^2$ is the limiting variance per step of a long sum of copies of $Y$.
+
+\status{Removing a boundary difference is classical. Compare the pressure martingale in XX. We use the time-odd sign, then compare two different discretizations of a local charge on the same Wilson paths.}
+
+\pagehead{DLXXIX \quad / \quad 2}{An isometry and a computable error}
+Define $\mathcal B_sY=(Y_{[0,s]}+Y_{[s,2s]})/\sqrt2$ by translating the same observable. On residuals this is an isometry, and
+\[
+            H_{2s}\mathcal B_sY=\mathcal B_s H_sY .                 \tag{A2}
+\]
+Indeed the difference parts telescope and each residual term has zero conditional mean at both outer ends by the Markov property.
+
+If another odd reading satisfies $Z-\mathcal B_sY=\nabla_{2s}f+R$ then
+\[
+    \|H_{2s}Z-\mathcal B_sH_sY\|\le \|R\|.                         \tag{A3}
+\]
+One local choice of $f$ suffices. Successive errors add in norm by (A2). For $g_Z=\E[Z\mid X_{2s}]$ we also have
+\[
+ \left\|g_Z-\frac{1+K^s}{\sqrt2}g-(1-K^{2s})f\right\|\le\|R\| . \tag{A4}
+\]
+On $\Pi_E$ the boundary term costs at most $\min(1,2sE)\|f\|$.
+
+\sub{The cost of stopping at finite time}
+For $f_N=\sum_{j=0}^{N-1}K^{js}g$, Pythagoras gives
+\[
+ \|Y-\nabla_s f_N\|^2-\|H_sY\|^2
+       =2\int\frac{\lambda^{2Ns}}{1-\lambda^s}\,\dd\mu_g(\lambda).
+                                                                   \tag{A5}
+\]
+For $s=1$ take the normalized spatial sum of the total odd probe in XXIII at rest. The cost is $O(N^{-4})$ for $1\le N\le t$ by (H1) there, applied at radius $\lfloor N/10\rfloor$ with bounded $N$ handled separately. In fact for $N\to\infty$, $N=o(t)$, multiplying by $N^4$ gives limit $3d/(256\pi^2)$ by XXIII, DLXX.2 at lag $2N$. Doubling $N$ removes a fraction tending to $15/16$ of this excess. This calculation uses the old probe. The geometric charge below has an additional invariance.

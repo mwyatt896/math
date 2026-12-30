@@ -1,0 +1,98 @@
+\pagehead{DCXXXIX \quad / \quad 1}{Charge an exceptional boundary to its neighbors}
+For $k=2$ write $\gamma(x,z)=2(1-\rho(x,z))$, where $\rho$ is the maximal correlation of the two interior variables on the fixed-end bridge. This is exactly the weighted local gap. On the centered space let $P,Q$ project onto the two single-coordinate subspaces. The operator $P+Q$ has norm $1+\rho$ by taking the synthesis map $(u,v)\mapsto u+v$ from their orthogonal direct sum. Its squared norm follows from Cauchy--Schwarz and near-maximizing pairs. The local resampling operator is $2(2I-P-Q)$. These formulas use only kernels on a slab of three strides. Continuity of $\gamma$ follows from the positive densities and compactness, or by comparing both variance forms under uniform density ratios tending to one.
+
+For $g_i=h_i F$ in the ring, (K2) gives
+\[
+\begin{aligned}
+ \|HF\|^2\ \ge\ 
+ \sum_i \E\left[\left(\frac{\gamma(X_{i-1},X_{i+2})+
+                    \gamma(X_{i-2},X_{i+1})}{2}-1\right)g_i^2\right]\\
+ {}+\sum_i\sum_{j:\,d(i,j)\ge2}\|h_j g_i\|^2 .                   
+\end{aligned}                                                       \tag{N1}
+\]
+Indeed $A_1=W=4$, $A_l=0$ for $l\ge2$, and each block with fixed ends contributes $\gamma$ times its local energy in the inequality for its square. This is an ordered sum of distant costs.
+
+A bad pair of endpoints can make the first line negative. A function trying to put all its energy on those endpoints also has to vary as those endpoints change. The second line measures that variation.
+
+\status{We keep the inner two endpoints $X_{i-1},X_{i+1}$ fixed and allow the outer endpoints to vary. Using distant costs in both directions is allowed because (N1) counts each ordered pair once.}
+
+\pagehead{DCXXXIX \quad / \quad 2}{A sequence of finite bridge tests}
+For $r\ge1$, let $Z_1,\ldots,Z_r$ have the $r$-site bridge law from $y$ to $v$ at the same stride $n$. Write $h_a^{y,v}$ for its conditional projections in the convention $I-\E_a$. Define
+\[
+ \lambda_r(x;y)=\inf_v\inf_{\|u\|_2=1}\left\{
+  \E[\gamma(x,Z_1)u^2]+2\sum_{a=1}^r\|h_a^{y,v}u\|_2^2\right\}.
+\]
+Constants are included in this infimum. Set $\lambda_0(x;y)=\inf_z\gamma(x,z)$ and
+\[
+ \boxed{\displaystyle
+   \Delta_r=\frac12\inf_{x,y}
+           \{\lambda_r(x;y)+\lambda_r(y;x)\}-1 .}                 \tag{N2}
+\]
+Then $\Delta_r$ is nondecreasing and any positive $\Delta_r<1$ suffices in (K1). A larger margin can always be decreased.
+
+\sub{Proof}
+Use $M>2r+4$. For each $i$ in (N1) retain $j=i+2,\ldots,i+r+1$ to the right and the reflected list to the left. Condition on the complement of the right interval, keeping $x=X_{i-1}$ and $y=X_{i+1}$ fixed. The right contribution, including half the potential $\gamma(x,X_{i+2})$, is at least the conditional expectation of $\lambda_r(x;y)g_i^2/2$. The left uses $\lambda_r(y;x)$ by time reversal. Thus $\|HF\|^2\ge\Delta_r\langle F,HF\rangle$. The long-ring argument now applies.
+
+For monotonicity fix the final variable of an $(r+1)$-site bridge, drop its nonnegative projection term, and use the $r$-site bound on the remaining variables. The case $r=0$ is immediate from the potential alone. The uniform positivity of the finite kernels permits comparison on common product reference spaces throughout.
+
+\status{This is a finite test in time. One slice still contains the entire spatial lattice. Passing to physical scales requires control of the infima over that growing space.}
+
+\pagehead{DCXXXIX \quad / \quad 3}{One more slice can reverse a failed test}
+For $1<\tau<2$ the condition $\inf_{x,y}\lambda_1(x;y)\ge\tau$ is equivalent to
+\[
+       \sup_{x,y,v}\int
+       \frac{B_n(y,v;\dd z)}{\gamma(x,z)+2-\tau}\le\frac12,        \tag{N3}
+\]
+where $B_n$ denotes the one-site midpoint law proportional to $T_n(y,z)T_n(z,v)$. Indeed the form for fixed $x,y,v$ after subtracting $\tau$ is
+\[
+          \E[(\gamma+2-\tau)u^2]-2(\E u)^2 .
+\]
+Cauchy--Schwarz is sharp at $u=1/(\gamma+2-\tau)$. This uses an average of an inverse, so even a bound on the arithmetic mean of $\gamma$ would not by itself prove (N3).
+
+\sub{A strict example}
+Use the reversible two-state transition $P=sI+(1-s)\mathbf1\pi^\top$, with $\pi(1)=1/50$ and $s=3/20$. Set the stride to one. For endpoints $x,z$ the unnormalized interior pair table is $Q_{ab}=P_{xa}P_{ab}P_{bz}$. Its maximal correlation is
+\[
+       \frac{|\det Q|}
+       {\sqrt{Q_{0+}Q_{1+}Q_{+0}Q_{+1}}}
+\]
+since both centered one-variable spaces are one dimensional. Rational comparisons after squaring give
+\[
+  1.738<\gamma(0,0)<1.739,\quad
+  1.479<\gamma(0,1)<1.480,\quad
+  .963<\gamma(1,1)<.965 .
+\]
+The uniform two-site test fails. Take $\tau=1.08$. Inserting even the three lower enclosures into (N3), with weights $P_{yz}P_{zv}/(P^2)_{yv}$, gives a maximum below $1/2$. Hence the enlarged test gives $\Delta_1\ge.08$ and $E_{\min}\ge\operatorname{arcosh}(1/.92)$. The true energy is $-\log(.15)$. The improvement is strict and conservative.
+
+\pagehead{DCXXXIX \quad / \quad 4}{Reduce a strict test to finite matrices}
+At fixed torus and couplings the test (N2) has a rigorous discretization. Suppose a strictly positive cell kernel $\widehat T$ on spatial slices, symmetric and constant on each pair of cells, satisfies
+\[
+               e^{-\epsilon}\widehat T\le T_n\le e^\epsilon\widehat T .
+\]
+Use cells with positive reference measure and compute $\widehat\gamma,\widehat\lambda_r$ by the same definitions on their finite state space, with their actual reference masses. One may work on raw spatial links with the \emph{gauge-projected} kernel $T_n$ lifted to representatives. For every $r\ge1$,
+\[
+ \gamma(x,z)\ge e^{-6\epsilon}\widehat\gamma([x],[z]),
+ \qquad
+ \lambda_r(x;y)\ge e^{-(2r+8)\epsilon}\widehat\lambda_r([x];[y]).
+                                                                    \tag{N4}
+\]
+Brackets on this page indicate cells.
+
+\sub{Why the hidden coordinates do not spoil the test}
+For the lifted exact kernel the extra gauge coordinates at distinct sites are independent conditional on the orbit path. For the lifted cell kernel the same is true of coordinates inside each cell. In either case the maximal correlation of the two interior sites is unchanged by the lift, by first averaging tests over their private coordinates. For $\lambda_r$, split the space into functions of the coarse path and its orthogonal complement. Each conditional integration preserves the first subspace and is self-adjoint. Multiplication by the coarse potential preserves both.
+
+On the complement, the sum of the $h_i$ has energy at least the squared norm. Indeed integrating over a whole coordinate costs at least the conditional variance of its private part given all the coarse coordinates and the other private parts. Sum and use the product variance inequality inside each fiber, proved by orthogonal expansion in subsets of the independent coordinates. Thus the operator of (N2) there has energy at least two per unit squared norm. The constant trial has energy at most two. The lower spectral edge is unchanged by the lift.
+
+\pagehead{DCXXXIX \quad / \quad 5}{Pay for every integrated link}
+For fixed endpoints, the unnormalized two-site bridge measures differ by factors between $e^{-3\epsilon}$ and $e^{3\epsilon}$. In a local gap quotient write each projection energy as the infimum of the integrated squared error over tests omitting that site. Write the variance in the denominator as another infimum over constants. The normalization cancels. The first inequality in (N4) follows by comparing both integrals separately.
+
+For $\lambda_r$ the bridge has $r+1$ transfer factors, so the same comparison loses $e^{-2(r+1)\epsilon}$. Including the potential comparison loses at most an additional $e^{-6\epsilon}$ since all terms are nonnegative. Take the infimum over the outer endpoint. Thus if the discrete version of (N2) gives
+\[
+       \tfrac12\inf_{x,y}\{\widehat\lambda_r(x;y)+
+                 \widehat\lambda_r(y;x)\}>e^{(2r+8)\epsilon},
+\]
+the exact finite spatial system passes. Reversing the comparisons gives convergence for fixed $r$.
+
+\sub{One way to enclose the kernel}
+Use the Wilson integral with all spatial and temporal links, including gauge averaging, at fixed raw boundaries. Partition each group into cells of diameter at most $\eta$ with known Haar weights and replace each variable by a cell representative. Keep the exponential positive. With $B_{\rm tot}$ the sum of all plaquette couplings in the slab, including half weights where appropriate, the log integrand changes by at most $4\eta B_{\rm tot}$, by the unit derivative bound on each occurrence and bi-invariance. Integrating this pointwise inequality proves the hypothesis with $\epsilon=4\eta B_{\rm tot}$. A global transfer scalar is immaterial. Any error in weights or matrix eigenvalue enclosures requires its own allowance.
+
+\status{This is a finite comparison with explicit error, conditional on the partition and integration data. The number of variables and the required mesh can both grow with volume. The comparison does not turn finite checks into a uniform continuum estimate.}

@@ -1,0 +1,32 @@
+
+response.py
+Exact reflected moments 528
+Strip exponent samples 303 rectangle cases 3
+Noncommuting strip products 200
+Four-dimensional curl modes with finite zero-mode correction 4659
+Three-axis deficit comparisons 308424
+Sine losses 640 truncated inverse moments 54
+Second insertion on a periodic density 36
+
+sheet.py
+Weighted source identities and ellipticity: 120
+Finite susceptibility vs pressure curvature: 50
+Sheet error powers: 10
+
+orientation.py
+Transverse weights: 12340
+Balanced spins: 20 transfer powers: 9
+
+tail.py
+Cyclic cutoff bounds 430
+Transfer difference samples 41346
+Killed random walk variance bounds 24
+Temporal row probability tests 15
+
+maxwell.py
+Sign graphs: 360 pair and 2160 product covariance bounds, 240 derivative matrices
+Gaussian Maxwell: 3 transverse square spectra and 768 finite lag modes
+Disconnected replica coefficients: 81 exact cancellations
+Conditional fourth Wick derivative checks: 140
+
+Finite checks completed. They do not verify the analytic estimates.

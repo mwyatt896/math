@@ -1,0 +1,95 @@
+\pagehead{CDXVI \quad / \quad 1}{Use the constraints on the outer law}
+Take a bounded real loss $L$ on a finite Wilson ring. Our example will use VIII (10). Let $P_j$ be conditional expectation given the exterior of a region $D_j$ with $D_j\subset D_{j+1}$. Choose real controls $C_i$ of known zero ring mean. A difference between a reading and its translate works for a translation symmetry of the law. Another choice is the difference between a reading and its conditional resampling on a small set of links. Each can be computed without the ring partition function.
+
+For $G=L-\sum_i a_i C_i$ with fixed real coefficients, the tower property gives
+\[
+ \E L=\E P_{j+1}G,\quad
+ \E(P_{j+1}G)_+\le \E(P_jG)_+,\quad
+ \sup P_{j+1}G\le\sup P_jG .
+\]
+Use essential suprema or the continuous versions for continuous readings. Thus $\sup P_jG\le\epsilon$ suffices, and enlarging the region or optimizing over more controls can only improve the best bound. The measure in every expectation above is the true ring law. The resampling updates must use all incident plaquettes.
+
+\sub{What the finite optimization sees}
+For a finite boundary alphabet let $d=P_j L$ and $c_i=P_j C_i$. Linear programming gives
+\[
+ \inf_a\max_\xi \left[d(\xi)-\sum_i a_i c_i(\xi)\right]
+ =\max_{\mu}\left\{\int d\,\dd\mu\ \bigg|\ \int c_i\,\dd\mu=0\quad\forall i\right\},
+\]
+over boundary probabilities $\mu$. Indeed the dual weights for the pointwise upper bound are nonnegative and sum to one. The free coefficients impose the displayed equalities. Feasibility follows from the actual marginal and boundedness from the constant upper bound. This allows a direct test for failure using a different law satisfying the same constraints.
+
+\status{The coefficients are chosen before the unknown exterior is revealed. Allowing an arbitrary choice at each boundary loses the zero-mean property.}
+
+\pagehead{CDXVI \quad / \quad 2}{Equalize the diagonal of an open bridge}
+Let $K$ be a reversible time transfer, with or without stochastic normalization. For a loss on $[0,m]$, take the conditional mean given $X_0=i$, $X_m=j$ and average it with the conditional mean at $(j,i)$. Call the result $G_{ij}$. This symmetrization preserves the ring expectation by reversibility. The open bridge is the conditional path law inside this window, independent of the length of the return. Take the control
+\[
+ C_h=h(X_0)+h(X_m)-h(X_1)-h(X_{m-1}).
+\]
+On a finite slice with strictly positive kernel, its conditional mean is
+\[
+ c_h(i,j)=h_i+h_j-
+  \frac{(K D_h K^{m-1}+K^{m-1}D_h K)_{ij}}{(K^m)_{ij}},
+ \qquad D_h=\operatorname{diag}(h).
+\]
+
+\sub{Solve one linear system}
+Let $Q_{ik}=K_{ik}(K^{m-1})_{ki}/(K^m)_{ii}$. Then $c_h(i,i)=2((I-Q)h)_i$. This strictly positive stochastic matrix has stationary weights $\nu_i=(K^m)_{ii}/\tr K^m$, by summing first over $i$. With $g_i=G_{ii}$ solve
+\[
+ 2(I-Q)h=g-\alpha\one,\qquad \alpha=\sum_i\nu_i g_i.
+\]
+The solution exists and is unique up to constants since the kernel of $I-Q$ consists of constants by strict positivity. Thus every corrected diagonal entry equals $\alpha$. Only the off-diagonal checks remain.
+
+If all corrected entries are at most $\alpha$, this bound is optimal even among all controls that preserve the closed $m$-stride ring. That ring has equal endpoints and average loss $\alpha$. Its boundary law is a feasible competitor in the preceding dual problem. This conclusion concerns a fixed loss and window.
+
+\pagehead{CDXVI \quad / \quad 3}{A single correction rule for all readings}
+Use the two interacting $\Z/2$ Wilson squares of VIII, p.~16, in order $++,+-,-+,--$, indexed $0$ through $3$. For states $x,y$ set $t=49/50$, $w=22/25$, $w_y=w^{\#\{i:y_i=-1\}}$. Work with the raw transfer in the inner product of weight $W=\operatorname{diag}(w_y)$,
+\[
+ K_{xy}=\tfrac14 w_y[1+t^4(x_1y_1+x_2y_2)+t^6x_1x_2y_1y_2].
+\]
+It is positive definite by the four character terms. Scaling and diagonal similarity cancel from bridges and rings.
+
+For $m=28$, $r=0$, $z=9/11$, use $U=f(X_1)-f(X_2)$ and $U_B=\E[U\mid X_0,X_m]$ in VIII (10). Write $v=(f_0-f_3,f_1-f_3,f_2-f_3)^\top$ and choose
+\[
+ s(X_1)=(Rv)_{X_1},\qquad R=10^{-4}
+ \begin{pmatrix}
+149&-70&-70\\-1143&1331&-96\\-1143&-96&1331\\-1036&-668&-668
+ \end{pmatrix}.
+\]
+For real $f$ put $V=(D_fK-KD_f)K^{m-2}$ and $P=K^m$. The unsymmetrized loss at the two endpoints is
+\[
+ \left(\frac{(KV)_{ij}}{P_{ij}}\right)^2
+ -z\frac{[K(2D_s V-D_s^2 K^{m-1})]_{ij}}{P_{ij}}.
+\]
+Indeed $V$ integrates the difference starting at $X_1$. Divide by the bridge partition weight after integrating the first step.
+
+\status{For this trial the corrected form satisfies $G_{ij}-c_h(i,j)\le-10^{-6}|v|^2$ for every pair. This implies the same bound on the signed ring mean at every compatible length. The rule applies to complex readings by adding the two real calculations.}
+
+\pagehead{CDXVI \quad / \quad 4}{Why a bad endpoint can persist}
+For an exact check of the preceding claim, set $h_3=0$ and solve the four diagonal equations for $h_0,h_1,h_2,\alpha$. All four unknowns are quadratic in $v$. Evaluate the corrected entries on the three basis vectors and their three pairwise sums. Polarizing recovers each three by three matrix. For the ten unordered endpoint pairs, all three successive rational pivots of the negated matrix minus $10^{-6}I$ are positive. The complete calculation is in \texttt{shell.py}.
+
+For the same $m=28$ and $f=(1,-1,1,-1)$, fix both endpoints to state $1$. Even the best trial under this boundary leaves a strictly positive uncorrected excess. Conditional least squares gives $s_k=V_{k1}/(K^{27})_{k1}$. Substitution gives a value greater than $.00177$. This endpoint pair has strictly positive limiting probability as the return grows, by positivity and the finite Perron limit. The signed comparison can therefore succeed even when the positive part on this boundary space stays bounded away from zero.
+
+\sub{A failure that survives all translation controls}
+For the displayed matrix $R$, take $f=(1,0,0,0)$ and close the ring at length $27$. With the window of length $27$ the diagonal mean $\alpha$ exceeds $.000024$. Every shorter window of length at least two with this same trial has mean at least as large on that ring. Indeed conditioning on $X_0,X_m$ enlarges the information in $X_0$ alone, which is exactly what remains when $X_{27}=X_0$. The signed trial term is unchanged.
+
+Thus $28$ is the first window for an all-reading certificate with this trial based only on corrections valid also on the closed $27$-stride ring. A test that explicitly uses extra return length can escape the obstruction. The next example does so for one reading.
+
+\status{The short-ring failure concerns an upper bound for the loss. It does not produce a positive value of the original remote excess.}
+
+\pagehead{CDXVI \quad / \quad 5}{Use the order of the return spectrum}
+For a finite positive semidefinite transfer set $M_{ij}=(K^m)_{ij} G_{ij}$, a self-adjoint matrix. A return of $q\ge1$ steps gives the ring mean $\tr(MK^q)/\tr K^{m+q}$. Put $M_1=(MK+KM)/2$. A sufficient condition for a nonpositive mean for every such $q$ is
+\[
+ M_1\preceq [B,K]+\mathcal D_A,\qquad
+ \mathcal D_A=AKA-\tfrac12(KA^2+A^2K),\qquad A^*=A,\quad B^*=-B .
+\]
+Indeed the commutator vanishes under the trace against $K^{q-1}$. In an orthonormal eigenbasis with decreasing eigenvalues,
+\[
+ \tr(\mathcal D_A K^{q-1})
+ =-\sum_{i<j}|A_{ij}|^2(\lambda_i-\lambda_j)
+                (\lambda_i^{q-1}-\lambda_j^{q-1})\le0,
+\]
+with $K^0=I$. The argument extends to bounded controls on a compact positive transfer if the products and sums converge absolutely, for instance for trace-class $K$ and bounded $M$.
+
+For simple finite spectrum the test is equivalent to nonpositive leading partial sums of the diagonal of $M_1$ in this basis. Necessity follows by tracing against each leading projection. For sufficiency write $p_i$ for minus the partial sum through $i$. Choose $A$ supported on neighboring pairs with $|A_{i,i+1}|^2=p_i/(\lambda_i-\lambda_{i+1})$. The diagonal of $\mathcal D_A$ then matches up to a surplus on the last entry. Use $B_{ij}=(M_1-\mathcal D_A)_{ij}/(\lambda_j-\lambda_i)$ off the diagonal. No lower bound on these spacings is asserted.
+
+\sub{An exact return comparison}
+With $m=26$, $f=(1,-1,1,-1)$ and $s=(16,-248,38,-341)/1000$, the closed mean exceeds $.000032$. The integer arrays $10^5 WA,10^5 WB$ in \texttt{shell.py} give $[B,K]+\mathcal D_A-M_1\succ 5\cdot10^{-7}I$ by four rational pivots in the weighted metric. Thus every positive return passes. The test does not require evaluating that return or constructing a physical eigenbasis.

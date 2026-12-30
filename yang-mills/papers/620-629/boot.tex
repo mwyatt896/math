@@ -1,0 +1,204 @@
+\pagehead{APPENDIX A \quad / \quad 1}{A scale bootstrap for smooth tests}
+Use the periodic Wilson law, metric, scaled face logs $X$, action $M$ and coordinate trees of XXVI, DCX and DCXII. Put $B=\sqrt\beta$. Work in embedded boxes of radius $O(R)$ with room for finitely many fixed enlargements. Bounds $O_p$ hold in every fixed finite moment norm. The local hypothesis is
+\[
+                     B\gtrsim R^2,\qquad \rho=B/R^2 .
+\]
+Here $\rho$ is a number. We obtain (E7) at this scale and two estimates for deterministic two-forms $f$ with $\|f\|_2\le1$ in the box:
+\[
+\begin{aligned}
+ \sum_j f_j(X'_j-X_j)&=O_p(\rho^{-1}),\\
+ \langle f,X^v\rangle-D_a M-\langle e,X^v\rangle
+                         &=O_p(\rho^{-1}).                         
+\end{aligned}\tag{A1}
+\]
+The primed frame is transported to the first root along its old tree path. In the second line $v$ is a unit color, $g=\chi Gf$, $a=d^*g$, $e=f-\Delta g$ as in DCXII.4. The cutoff equals one on the support with margin of order $R$. For reflected tests we use fixed rescalings of these boxes.
+
+\sub{Why use a single color twice?}
+A variation inserting $u$ at every link in the old frame rotates each tree path by a multiple of $u$. The resulting commutator has zero component along $u$. A second cancellation occurs when the coefficient of $X_j^u$ is itself differentiated in this color. We use these identities before taking absolute values.
+
+This argument develops the skew differential calculation of XXII, DLV, in a single common frame. The purpose is a direct proof for the comparisons of XXVI. The earlier scalar estimates concern different readings.
+
+\pagehead{APPENDIX A \quad / \quad 2}{The common point variations}
+Write $A_e=P_x U_e P_y^{-1}$ on a positive edge $e=(x,y)$ and suppose $A_e-I=O_p(l)$ on the working box, with $r=Rl\lesssim1$ and $l\ge B^{-1}$. For each face $i$ use $g_i=\chi_i G\delta_i$ with $\chi_i=1$ on a fixed enlargement containing all test labels and incident edges. Its transition is at distance comparable to $R$ from $i$. Set
+\[
+ a_i=d^*g_i,\quad D_i=D_{a_i}^u,\qquad
+ W_i^u=X_i^u-D_i M,\qquad W_i^u=O_p(\sigma).
+\]
+The last estimate is an input to be improved. Zero Haar divergence and Green estimates are DCXII.3--4. For $k(z)=(1+|z|)^{-3}$ we have $|a_i(x)|\lesssim k(i-x)$ and $(da_i)_j=P_{ji}$ on test labels, $P=dd^*G$.
+
+Put $c_i(x)=\sum_{e\in P_x}\pm a_i(e)$. Old tree edges are identity in this frame, giving exactly
+\[
+ B(D_iA_e)A_e^{-1}=(c_i(x)+a_i(e))u-c_i(y)\ad_{A_e}u .
+\]
+For a face log, differentiate the four edges with its frame held fixed. Each transported insertion differs from its value at identity by $O_p(l)$ per unit weight, including the direct log differential. The remaining path term is $c_i(x)[u,X_j]/B$, orthogonal to $u$. Thus
+\[
+              D_i X_j^u=P_{ji}+O_p(l k(i-j)).                    \tag{A2}
+\]
+Smooth equivariant log cutoffs and the one-face tail in DCXII.2 cover the chart complement. For deterministic $f$, integration in $\langle f,X^u\rangle^p$ gives
+\[
+ \langle f,X^u\rangle=O_p(\|f\|_2+\sigma\|f\|_1).                 \tag{A3}
+\]
+Indeed $P$ is a contraction and $\sum |f_i f_j| k(i-j)\lesssim R\|f\|_2^2$ by Young. Apply DCXII.5 for even $p$, then increase orders.
+
+\pagehead{APPENDIX A \quad / \quad 3}{Differentiate in the same color}
+Consider two Lie-vector coefficients $C_j$ and put $C_j^u=\langle u,C_j\rangle$.
+\begin{itemize}
+\item A smooth function of a bounded stencil of transformed links at $j$, with uniformly bounded first two derivatives, zero at identity, each single-link differential there skew-adjoint. Put $L=l$.
+\item A frame difference $(\ad_{\Omega_j}^*-I)v$ with
+$\Omega_j=P_{o'}P'_xP_x^{-1}$, $o'$ the new root, $x$ the base of $j$ and $v$ fixed. Put $L=r$.
+\end{itemize}
+In either case $C_j=O_p(L)$ by the link bound and unitarity. We claim
+\[
+ D_i C_j^u=O_p((L/B)\Phi_{ij}),\quad
+ \sup_{i,j}\Phi_{ij}\lesssim1,\qquad
+ \sup_j\|\Phi_{\cdot j}\|_2\lesssim\sqrt R.                        \tag{A4}
+\]
+For a stencil, sum $k(i-x)$ over its edges and both endpoint paths, with multiplicities, to define $\Phi_{ij}$. In the formula on page 2, replacing $A_e$ by identity and differentiating $C_j$ at the identity gives a sum of skew maps applied to multiples of $u$. Pairing with $u$ kills this sum. The replacement error costs $O_p(l\Phi_{ij}/B)$ by smoothness.
+
+For the second case differentiate the three paths in original links. In the old frame each insertion is conjugated by a prefix of the joined path, including the extra edge on inverse steps. All such products are within $O_p(r)$ of identity. The identity differential gives a multiple of $[u,v]$ up to sign. This proves the same bound with $r$ and the three paths in $\Phi$.
+
+There are boundedly many straight runs. The kernel sums to a constant on each. Also $k*k(z)\lesssim(1+|z|)^{-2}$ by splitting at half the separation about each endpoint and summing the remainder in dyadic shells. This bound sums to a constant along a run. Squaring the path sum and summing in $i$ therefore costs $O(R)$.
+
+\pagehead{APPENDIX A \quad / \quad 4}{A moment bound for a random coefficient}
+For a real deterministic array $w$, write $F=\|w\|_1$, $E=\|w\|_2$ and $Z=\sum_j w_j C_j^u X_j^u$. The same unit color $u$ is used in every factor. Then
+\[
+ \boxed{Z=O_p\left(FL\sigma+FL/B+LE+
+                        L\sqrt{EF\sqrt R/B}\right).}             \tag{A5}
+\]
+For even $p$, replace $X_i^u$ in one copy of $Z$ by $W_i^u+D_i M$. Integrating the latter against the other factors gives
+\[
+\begin{aligned}
+ \E Z^p={}&\E\sum_i w_i (C_i^u W_i^u+D_i C_i^u)Z^{p-1}\\
+           &+(p-1)\E\sum_i w_i C_i^u (D_i Z)Z^{p-2}.
+\end{aligned}
+\]
+The first line is bounded by $C_p(FL\sigma+FL/B)\|Z\|_p^{p-1}$.
+
+When $D_i$ hits $X_j^u$ in the second line, the principal term is the quadratic form of $P$ on the random vector $(w_i C_i^u)_i$. Its $p/2$ norm is at most $C_p E^2 L^2$ by pointwise contraction. The error in (A2) costs $C_p r E^2L^2$ by the same Young bound as before. When the derivative hits $C_j^u$, use (A4) and
+\[
+        \sum_{i,j}|w_i w_j|\Phi_{ij}
+         \le EF\sup_j\|\Phi_{\cdot j}\|_2 \lesssim EF\sqrt R.
+\]
+H\"older with the one-face bounds controls the remaining logs. Dividing by $\|Z\|_p^{p-2}$ when positive and solving the quadratic proves (A5).
+
+The estimates for $W_i$ and $A_e-I$ must be available at higher fixed orders. We use a finite sequence of improvements, each valid for every fixed order. There is no supremum over moment orders.
+
+\pagehead{APPENDIX A \quad / \quad 5}{The coefficients in the Wilson law}
+For any deterministic cutoff field $g$ the exact remainder in the second line of (A1) is
+\[
+      \langle da,X^v\rangle-D_aM+\langle dg,dX^v\rangle .
+\]
+It is a bounded sum of local terms of (A5) over a fixed orthonormal color basis, up to $O_p(F_0/B^2)$, with bounds
+\[
+        F\lesssim F_0=\|a\|_1+\|dg\|_1,\qquad
+        E\lesssim E_0=\|a\|_2+\|dg\|_2.                            \tag{A6}
+\]
+The scaled face derivative along $v$ before transport is $-B\Re\tr(v\exp(X_j/B))/d_\rho$. Its linear term is $\langle v,X_j\rangle$. The quadratic trace has zero real part since $X_j^2$ is Hermitian. The remainder costs $O_p(B^{-2})$. The signed insertions transport $v$ by a bounded prefix. The difference from $v$ has single-link differential $H\mapsto\pm[H,v]$ or zero.
+
+For each cube take the two equal products of three swaps of DCXII.3. Each factor is $\exp(Y_s/B)$ for $Y_s=\pm\ad_{V_s}X_{j_s}$, with $V_s$ a bounded prefix. On the good chart the scaled log of either product is
+\[
+         \sum_s Y_s+(2B)^{-1}\sum_{s<t}[Y_s,Y_t]+O_p(B^{-2}).
+\]
+This follows by multiplying through degree two and expanding the log. The one-face tail covers all bad charts. Subtract the expressions. The untransported sum is $dX$ up to sign. Prefix differences have the preceding form. In each bracket keep one scaled face $X_{j_s}$ and put the other transported face divided by $B$ into its coefficient. The latter is a rotated smooth face log made from the stencil links. At identity it vanishes and its differential is a signed sum of edge variations. Pairing the bracket with $v$ gives a skew single-link differential by invariance. This proves (A6) by bounded incidence, without differentiating the discarded remainders.
+
+\pagehead{APPENDIX A \quad / \quad 6}{Start below the target scale}
+Let $H_p(R)$ be the supremum of DCXII.4 for sup-$R^{-4}$ tests. The initial link estimate is
+\[
+                         l=R^{.6}/B,\qquad r=Rl .
+\]
+Indeed put $s=\lfloor R^{.8}\rfloor$. At this scale $B\gtrsim s^{5/2}$. DCXII.2--6 gives (E5) there: the initial reflection step costs $s^2/B$, the thin test errors cost $s^3/B\lesssim\sqrt s$ and the strip Taylor error costs $s^2/B^2\lesssim\sqrt s/B$. These steps do not use (E7). Split each width-one rectangle swept by a link at scale $R$ into $O(1+R/s)$ rectangles of length at most $s$. Each smaller boundary holonomy is conjugate up to inversion to a transformed link in its own coordinate tree, with the long axis last. The transverse starting edge and the two long sides are tree edges. Multiplication cancels internal sides up to conjugation. Unitarity gives the claimed bound.
+
+\sub{The reflection inequality at each pass}
+Use the subdivision, reflected zero-mass tests and cutoff of DCXII.5. The derivative term there obeys
+\[
+ \|D_a\langle f^*,X^u\rangle\|_p
+       \lesssim \|f^*\|_2^2+l\|f^*\|_2\|a\|_2\lesssim R^{-4}.
+\]
+The first term uses $da=P f^*$ on the reading and the path derivative vanishes as on page 2. The Green bounds give $\|a\|_2+\|dg\|_2\lesssim R^{-1}$. The far defect costs $(C/A) H_p(R)$ after summing all pieces, for subdivision parameter $A$. The other costs are the frame differences of the pieces and the action and cube errors of the reflected tests. The common rotation to a new root preserves the vector norm.
+
+Initially the frame costs $O_p(r)$ by path length. The other errors cost $O_p(Rl)$ by the bounded prefixes and (A6) with $F_0\lesssim R$. Absorbing gives $H_p(R)\lesssim R^{-2}+r$.
+
+\pagehead{APPENDIX A \quad / \quad 7}{Iterate the point residual}
+The point defect $e_i=\delta_i-\Delta g_i$ has sup norm $O(R^{-4})$ in a fixed enlargement by DCXII.4. Also $F_0\lesssim R$, $E_0\lesssim1$ since $k$ is square summable. The preceding smooth estimate on that enlargement and the initial prefix bound give
+\[
+                         W_i^u=O_p(R^{-.4}).
+\]
+We now improve $H_p$ and then $W_i^u$, using (A5) with the previous point bound $\sigma$ in both calculations. The required array sizes are
+\[
+\begin{array}{lccc}
+ \toprule
+ & F\lesssim & E\lesssim & L\\
+ \midrule
+ \text{Frame in the reflection step} &1&R^{-2}&r\\
+ \text{Reflected action and cube terms}&R&R^{-1}&l\\
+ \text{Point action and cube terms}&R&1&l\\
+ \bottomrule
+\end{array}
+\]
+For the two local rows (A5) costs at most $C_p(r\sigma+l)$ since $R^{3/2}/B$ is bounded. The remainder $R/B^2$ fits this bound. For the frame row it costs at most $C_p(r\sigma+R^{-2})$ since $r\lesssim1$ and $r R^{-3/4}/\sqrt B\lesssim R^{-2}$ for $r\lesssim R^{-.4}$. Repeating the same absorption and then applying the new smooth estimate to the point defect gives
+\[
+                 \sigma_{\rm new}=R^{-2}+r\sigma+l.                 \tag{A7}
+\]
+Only rates up to constants are meant. One step yields $O_p(R^{-.8})$ for the point residual. Hence (A3) gives $O_p(\sqrt R)$ for each bounded-multiplicity strip of length $O(R)$. The strip expansion in DCXII.6 now improves $l$ to $\sqrt R/B$, since $R^2/B^2\lesssim\sqrt R/B$. With this new $l$ two steps of (A7) give exponents $1.3$ and $1.5$. Each application uses a fixed larger box at the preceding step. All estimates are uniform on these finitely many enlargements.
+
+\pagehead{APPENDIX A \quad / \quad 8}{Normalize only after the last pass}
+Use $\sigma=R^{-3/2}$, $l=R^{-3/2}/\rho$, $r=R^{-1/2}/\rho$. For the unit two-norm tests of (A1) we have
+\[
+\begin{array}{lccc}
+ \toprule
+ &F\lesssim&E\lesssim&L\\
+ \midrule
+ \text{Frame}&R^2&1&r\\
+ \text{Action and cube terms}&R^3&R&l\\
+ \bottomrule
+\end{array}
+\]
+For the second row, convolution by $k$ restricted to the box has two-norm operator bound $O(R)$. The differentiated cutoff term obeys the same estimate by the margin. This proves the array bounds by (A6). In either row $FL\sigma\lesssim\rho^{-1}$, $FL/B+LE\lesssim R^{-1/2}/\rho$ and the last term in (A5) is $O(R^{-1/4}/\rho^{3/2})$. The local Taylor remainder costs $O_p(R^3/B^2)$. This proves (A1). Applying the two bounds scaled down by $R^{-2}$ in the reflection argument gives
+\[
+                           H_p(R)\lesssim_p R^{-2}.                 \tag{A8}
+\]
+
+\sub{A defect at a distant root}
+For the defect of DCXIII at radius $n$ we have $\|n^2 e_i\|_2\lesssim1$. In its own box (A8) gives $Y_i=O_p(n^{-2})$. Transporting to a common tree of radius $T\ge n$ costs $O_p(n^{-2}T^2/B)$ by (A1), uniformly in the location of the label in that tree. A single rotation may be applied to both terms of a color pairing.
+
+\status{The point estimate used to differentiate the weighted test came from an earlier pass. The final normalized test bound was not used to prove it. These are unconditioned estimates, including when a future application pairs a reading with an exterior test.}
+
+\pagehead{APPENDIX A \quad / \quad 9}{Allow a fixed positive power of slack}
+Use XXVI (G) with the same $1\ll q\le b$, $T=bq^{.004}$, $S=bq^{.025}$ and all divisibility, margin and symmetry requirements. Replace the lower bound on $B$ by
+\[
+                        B\ge b^{2+\epsilon}q^{.10},\qquad
+                  0<\epsilon\le1\ \text{fixed}.                  \tag{A9}
+\]
+Constants and minimum margins may depend on $\epsilon$. Here we give the changes needed to carry over DCXIII--DCXIV. The comparisons retain their dependence on the geometric charge expansion and Fourier identities of XXIV--XXV.
+
+In DCXIII let $K_0=\lceil 7/\epsilon\rceil$. Use Taylor order $K_0+2$ for the initial remainder, keeping degrees through $K_0+1$. Indeed, with the diameter $H$ of that chapter and $n=b,T$,
+\[
+        \lambda=H^2/B\lesssim b^{-\epsilon}q^{-.098},
+ \qquad \delta=nT/B\lesssim b^{-\epsilon}q^{-.092}.
+\]
+The derivative and coefficient counts on DCXIII.2--3 hold at every fixed order by the same product rule. Use the point expansions on DCXIII.4--5 through order $K_0-1$ and stop at total positive order at least $K_0$. Before stopping there are fewer than $K_0$ positive steps. Their total increase in active slots is bounded by their total order. Each other step removes at least one active slot. Thus the necessary margin is a fixed multiple of $n$ depending on $K_0$. Discarded terms cost $O(\delta^{K_0}+\lambda^{K_0})=O(b^{-7})$.
+
+Each surviving inactive slot still gives $O_p(n^{-2})$ by page 8. A constant vanishes against a centered exterior test and one surviving vector vanishes by simultaneous rotation. The first bound of (L) therefore becomes
+\[
+ C_\epsilon[n^{-4}(\delta+\lambda)+b^{-7}]
+        \lesssim_\epsilon n^{-4} q^{-.092}.
+\]
+Its second bound remains $O(n^{-4})$. This argument does not take $\epsilon$ to zero with $b$.
+
+\pagehead{APPENDIX A \quad / \quad 10}{Carry the errors through the near sum}
+For $f=b^2 e_i$ at the short radius $b$, (A1) changes the normalized reading to the common tree at cost $O_p(T^2/B)$. With the second cutoff at radius $S$ in DCXIV.4, (A1) and (A8) give
+\[
+ \|\langle f,X^v\rangle-D_fM\|_p
+     \lesssim S^2/B+b^2/S^2\lesssim q^{-.05}.
+\]
+The derivative error for any pair of colors, using the full path term as in DCXII.3, is $O_p(bS/B)=O_p(q^{-.075})$. Thus the second and fourth moment comparison costs $O(q^{-.05})$. In the near covariance on DCXIV.3 the exterior replacement now costs $O(b^{-8}q^{-.092})$. The normalized frame error is $O_p(q^{-.092})$. The cross contractions, finite-range cancellations and rounding comparison on DCXIV.5--6 are unchanged.
+
+After multiplying by $b^5$ the near error is bounded by
+\[
+             C_\epsilon q^{.012}(q^{-.05}+q^{.004}/b)
+                    \lesssim_\epsilon q^{-.038}.
+\]
+The remote bound uses only the second assertion of (L), so remains $O(q^{-.020})$ on this scale. Consequently the positive-time comparison (WM) follows under (A9) with the same allowances as (G), conditional on the unchanged inputs and with sufficiently large fixed lower separation. In particular the fine-charge time profile has absolute error $O_\epsilon(q^{-.020})$ on its stated scaled time interval.
+
+\sub{Remaining restriction}
+At $B=b^2 q^{.10}$ with arbitrarily slow $q$, a fixed power of $\delta$ need not beat $n^{-4}$. The smooth estimates continue to hold there. The fixed-order exterior truncation above does not justify that endpoint. The estimate concerns a weak-coupling lattice regime and supplies no positive physical lower gap or construction of a continuum field.

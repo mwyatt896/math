@@ -1,0 +1,68 @@
+--- endpoint.py ---
+ratio 1.0002038347, remote upper 0.7700937353, pin lower 0.0541504698, defect lower 0.0057078385
+retained 0.448, required 0.449398004 < 0.450000000
+retained 0.424, required 0.449766667 < 0.450000000
+retained 0.780, required 0.814812727 < 0.818181818
+32 exact diagonal certificates passed.
+Increment upper 0.440228225
+Two regions: lower eigenvalue 0.66785697, costs <= 0.77150241 and >= 0.79706956
+--- signed.py ---
+  U witness lower bound (rounded) 0.519396253
+Z/2 d=2 n=7 all 16 pin pairs certified
+  U witness lower bound (rounded) 0.515621250
+Z/2 d=2 n=8 all 16 pin pairs certified
+  U witness lower bound (rounded) 0.515147975
+Z/2 d=2 n=9 all 16 pin pairs certified
+  U witness lower bound (rounded) 0.515091372
+Z/2 d=2 n=10 all 16 pin pairs certified
+  U witness lower bound (rounded) 0.515084830
+Z/2 d=2 n=11 all 16 pin pairs certified
+  U witness lower bound (rounded) 0.515084108
+Z/2 d=2 n=12 all 16 pin pairs certified
+Length-12 column cross-ratio 1.00002903885, certified extension
+  U witness lower bound (rounded) 0.563105102
+Z/2 d=3 n=7 all 64 pin pairs certified
+  U witness lower bound (rounded) 0.555708713
+Z/2 d=3 n=8 all 64 pin pairs certified
+  U witness lower bound (rounded) 0.554756316
+Z/2 d=3 n=9 all 64 pin pairs certified
+  U witness lower bound (rounded) 0.554639844
+Z/2 d=3 n=10 all 64 pin pairs certified
+  U witness lower bound (rounded) 0.554625989
+Z/2 d=3 n=11 all 64 pin pairs certified
+  U witness lower bound (rounded) 0.554624394
+Z/2 d=3 n=12 all 64 pin pairs certified
+Length-12 column cross-ratio 1.00005394449, certified extension
+Z/29 floating squared gains, true 0.143768943, U 0.160207090, W 0.143842491
+--- propagate.py ---
+Startup U12 in (0.4034500, 0.4034600)
+Startup U13 in (0.3937900, 0.3938000)
+Perron old in (0.4207840, 0.4207850)
+Old in (0.4208390, 0.4208400)
+Schur in (0.4197460, 0.4197470)
+Rational checks of conditional variances, interpolation and lengths 14 to 22 passed.
+Projection price <= 0.4464252983, after the pin extension <= 0.4497553296
+720 noncommuting matrix checks of the downstream projection passed.
+--- flux.py ---
+Absolute root bound <= 0.060667238 (rounded)
+beta=0.01, B <= 7.2377297737e-05, base <= 1.6349281293e-09 (rounded)
+beta=0.02, B <= 0.0052109780454, base <= 1.0877261988e-05 (rounded)
+Root and edge cycle counts for cubic periods 4 through 8 passed.
+32 exact SU(2) connector contractions (15 nonzero)
+--- stress.py ---
+500 SU(2) adjoint-energy and determinant comparisons passed.
+32 conditioned ring inversions passed.
+Clipped witness u=.45: analytical lower 0.005255983, quadrature 0.005508005.
+Scalar excess / [delta/(2 log(1/delta))] in ordered Gaussian limit
+log(1/delta)= 12    [0.8432091, 1.7602814]
+log(1/delta)= 24    [0.8870983, 1.3645777]
+log(1/delta)= 48    [0.9193893, 1.1874772]
+log(1/delta)= 96    [0.9427130, 1.0996093]
+log(1/delta)=192    [0.9593883, 1.0536871]
+All Gaussian limit checks passed.
+--- allowance.py ---
+Rational margins, 66 one- and two-copy reversal counts passed
+Cylinder diagonal, composition and sign checks passed
+Finite sign control, ring bad 0.0014986268, allowance 0.00296706274
+Squared sign correlations 0.461494665, neutral product 0.461494667
+All six suites passed.

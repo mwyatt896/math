@@ -1,0 +1,97 @@
+\pagehead{DVIII \quad / \quad 1}{An adaptive experiment on one background}
+There may be many more candidate locations than queries. For each address $a$ use interior $I_a$ of radius $11R/2$ as above, and let $P_a(\cdot\mid\omega)$ be its reply law given all links outside $I_a$ in the field $\omega$. Locality makes this a function of just the interacting boundary. For the reference use
+\[
+        Q_a=(1-h^{-4})\nu_a+h^{-4}\,\mathrm{Haar}^{\otimes\text{edges}} .
+\]
+This changes squared distance by at most $2h^{-4}$, which fits (11) up to constants. Conditional physical replies are absolutely continuous with respect to product Haar by positivity and the disjoint fine edge paths. The small addition ensures domination even without analyzing the global exponential map.
+
+Start with one field of law $\mu_w$ and the independent seed. Given this background consider two query experiments.
+\begin{itemize}
+\item In the reference experiment draw each reply from $Q_a$ at the selected address, independently of the field.
+\item In the other experiment draw it from $P_a(\cdot\mid\omega)$ with fresh randomness. Keep the background unchanged.
+\end{itemize}
+The transcript marginal of the second experiment equals the true weighted transcript law. Fix a seed and an address sequence. Along this path, no plaquette meets two of its interiors because roots have distance greater than $12R$. Given their joint exterior, the interiors are independent, each with the specified local kernel. The weights are in the exterior. The indicator that the replies choose this path depends only on those replies. Integrating this indicator against the product of the kernels and summing over paths proves the claim. Finite lattice slabs give finitely many possible patch addresses.
+
+\status{The fresh replies in the comparison run are field-independent. In the actual physical experiment a history can favor unusual boundary conditions. Applying (11) separately at such a pinned history would be unjustified.}
+
+\pagehead{DVIII \quad / \quad 2}{Why adaptivity costs no location count}
+Call the two joint laws $Q^*$ and $P^*$, including the same initial field and seed. Pad a short run by null observations. Under $Q^*$ let $L_i$ be the product of the first $i$ conditional likelihood ratios $P_a/Q_a$, $L_0=1$. Stop on the first $L_i\ge4$ or at $r$. Write $\ell$ for this stopping time and $D_a(\omega)=\HH^2(P_a(\cdot\mid\omega),Q_a)$.
+
+The one-step change in conditional square-root affinity gives
+\[
+ \begin{split}
+ H_{\rm stop}^2
+ &=\E_{Q^*}(\sqrt{L_\ell}-1)^2\\
+ &=\sum_{i=1}^r\E_{Q^*}
+              \mathbf1_{\{\ell\ge i\}}\sqrt{L_{i-1}}D_{a_i}(\omega)
+ \ \le\ 2\sum_i\E_{Q^*}D_{a_i}(\omega)\le Cr a_d^p .
+ \end{split}
+\]
+Indeed the conditional mean of a square-root ratio is $1-D_a/2$ and the stopped likelihood has integral $\tau$. Drop the stopping indicator after bounding the prefix factor by two. The unstopped model address is independent of the field. Thus (11) applies under the original weights.
+
+On the crossing event, $x=\sqrt{L_\ell}\ge2$ satisfies $x\le2(x-1)^2$. Continuing beyond the stop can increase squared distance by at most $2\E_{Q^*}[\sqrt{L_\ell}\mathbf1_{\rm cross}]\le4H_{\rm stop}^2$. Projecting away the background gives a single probability law $\nu_*$ independent of the end weights such that
+\[
+             \HH^2(\mu_w^W,\tau\nu_*)\le C r a_d^p=:\varepsilon.       \tag{12}
+\]
+The argument also allows an expected number of calls under the comparison law for a bounded horizon. This stopping estimate is a version of the one-sided Hellinger chain inequality. Its Wilson input is the shared-background construction on the previous page.
+
+\pagehead{DIX \quad / \quad 1}{Returning to the physical transfer}
+Let $u$ be a centered real unit slice vector. In any common dominating measure on transcripts, write $m$ for the physical transcript density, $v$ for $\nu_*$, $d_\pm$ for the densities with left weights $u_\pm$ and right weight one, and $q$ for that with weights $|u|$ at both ends. The masses of $d_\pm$ agree and $\int q=\alpha\le1$. From (12),
+\[
+ \|\sqrt{d_+}-\sqrt{d_-}\|_2^2\le4\varepsilon,\qquad
+ \|\sqrt q-\sqrt{\alpha m}\|_2^2\le4\varepsilon .
+\]
+Here norms are with respect to the dominating measure. In a central spatial observation the two caps are conditionally independent with identical predictions given the middle slice and the coins. Hence
+$(d_++d_-)^2\le m q$ by conditional Jensen.
+
+On $q\le4m$ we have $(\sqrt{d_+}+\sqrt{d_-})^2\le4m$. On $q>4m$ use $(d_+-d_-)^2/m\le q\le4(\sqrt q-\sqrt{\alpha m})^2$. Therefore
+\[
+ \|\E[u(X_-)\mid W]\|_2^2=\int \frac{(d_+-d_-)^2}{m}
+                \le32\varepsilon .                                  \tag{13}
+\]
+The integrand is zero at $m=0$. This controls rare readings without requiring $u$ bounded.
+
+\sub{The inverse is used only on a spectral interval}
+For a spatial transcript the conditional expectation in (13) is the prediction of $K^{s/2}u$ at the middle slice. Set $u=K^{-s/2} f$ on the indicated spectral subspace and use homogeneity. Its squared norm is at most $e^{sE}$. This proves the first half of (1). By taking adjoints, for any centered reading $F$ of one deterministic spatial patch,
+\[
+             \langle F,K^s F\rangle\le C a_3^p\|F\|_2^2 .           \tag{14}
+\]
+Averaging over coins precedes the last formula for a randomized reading. Real and imaginary parts give the complex extension.
+
+\pagehead{DIX \quad / \quad 2}{A moving observation window}
+For a spacetime transcript define $D=d_++d_-$ and $A=\{D>4m\}$. Off $A$ the integral in (13) costs at most $32\varepsilon$. Integrating (12) for weights $(|u|,1)$ and $(1,1)$ gives
+\[
+  2\sqrt{m(A)}\le\sqrt{D(A)}\le\sqrt{v(A)}+\sqrt\varepsilon
+                 \le\sqrt{m(A)}+2\sqrt\varepsilon .
+\]
+Thus $m(A)\le4\varepsilon$, $v(A)\le9\varepsilon$ and $q(A)\le16\varepsilon$. Jensen on $A$ and $x^2\le(x-y)^2+2|xy|$ yield
+\[
+ \|\E[u(X_-)\mid W]\|_2^2
+ \le 64\varepsilon+2\langle u,(I-K^s)u\rangle .
+\]
+Either cap may be used. The squared distance from $f$ at an interior slice to the same $f$ at the nearer end is at most $sE$ by the spectral theorem. Contract the difference under conditional expectation and use the squared triangle inequality. This proves (1).
+
+\sub{What happens to the signed Gram comparison?}
+With $\mathcal F_i$ the history, for centered $g(W)$ put $d_i=\E[g\mid\mathcal F_i]-\E[g\mid\mathcal F_{i-1}]$ and $H_i=\E[d_i\mid \mathcal F_{i-1},X_-]$. Take a fixed rule or include its initial seed as an extra reveal. Then
+\[
+ \E[g\mid X_-]=\E[\textstyle\sum_i H_i\mid X_-].
+\]
+In VII, CDI (13), one sufficient test bounds the norm before this last projection. Here adjunction bounds the squared norm after it by $32\varepsilon\sum_i\|d_i\|_2^2$ on the central slice. This is exactly the aggregate used by the cap. No size-free bound on the stronger Gram form has been obtained.
+
+\pagehead{DIX \quad / \quad 3}{What a single reveal can and cannot buy}
+For a fixed separated list, $A$ denoting the prefix and $Y$ the left cap, convexity and (11) imply
+\[
+ \int\HH^2(\mathcal L(W_i^{\rm new}\mid A,Y),Q_i)\,\dd P(A,Y)
+          \le C a_d^p .
+\]
+Indeed $(A,Y)$ are in the exterior and the physical measure uses weights $(1,1)$. For any martingale increment $d_i$ and truncation height $L$,
+\[
+      \|H_i\|_2\le C L a_d^{p/2}
+                 +\|(|d_i|-L)_+\|_2 .
+\]
+To prove this, apply the projection difference $\E[\cdot\mid A,Y]-\E[\cdot\mid A]$ to the clipped increment. Subtract the same clipped reading averaged under $Q_i$ at fixed prefix. This prefix function disappears. Use the density $L^1$ distance bound $2\HH$ and bound the discarded part by contraction. This proves a diagonal estimate, with no general relative bound when the increment is very rare.
+
+\sub{One nonlinear case uniform in the number of patches}
+For a distinguished fixed patch, allow any output $\Phi(W_1,\OO)$ whose law when $W_1$ is replaced by $Q_1$ is exactly the same for every exterior. This includes parity with one independent model-balanced bit, however many other bits outside the neighborhood are used. By (11) the joint comparison with the actual exterior costs $C a_d^p$ under the weights. After applying $\Phi$, the reference is the required common law multiplied by $\tau$. Thus (13) holds with this single-patch cost whenever the output depends only on central spatial data and independent coins.
+
+\status{This case covers nonlinear outputs with a specific invariance. A majority of weakly biased bits need not have it. Nested reveal increments are orthogonal. Their predictions using the cap can be strongly aligned.}

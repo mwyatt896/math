@@ -1,0 +1,49 @@
+--- shape ---
+DXCVII exact checks passed. 256 path averages, 81 interpolation nodes, 10368 connection and 15552 curvature coefficients, 1024 ordered charge coefficients.
+DXCVII wave checks passed. 105 direct mixed coefficients, error below 1e-12.
+--- wick ---
+DXCVIII: 64 exact centered color contractions, 144 numerical disjoint cutoff pairings at tolerance 1e-12, overlap control passed.
+--- spectral ---
+DCI alias identities, cases: 1497
+DCI rest mass to 1 and first threshold jump per color and vector: 0.000316628698882 0.0031544723115
+DCI normalized inner derivative at first common threshold: 2.560302467
+--- series ---
+weighted moments 1 (1, 1)
+weighted moments n1**4 + n2**4 + n3**4 (3/5, 5/7)
+weighted moments n1**6 + n2**6 + n3**6 (3/7, 45/77)
+weighted moments (n1**4 + n2**4 + n3**4)**2 (41/105, 1619/3003)
+mean [1, -1/6, 19/1800, -583/1587600, 1573/190512000]
+second moment [1, -1/3, 11/225, -422/99225, 374/1488375]
+variance [0, 0, 0, 0, 1/1063125]
+band coefficients [1, -5/84, 11/6480, -211/6985440, 187/495331200]
+angle loss 5/63504
+relative energy-only error 1/707616000
+mean [1, -1/6, 5/504, -221/698544, 3197/495331200]
+second moment [1, -1/3, 1/21, -172/43659, 9266/42567525]
+variance [0, 0, 0, 0, 38/42567525]
+rotated variance 8/414696698325
+all exact checks passed
+--- extrap ---
+m 1 gamma^2 1/1063125 C_m 1/1063125
+m 2 gamma^2 32/619485191325 C_m 2/15487129783125
+m 3 gamma^2 1/476250790640625 C_m 1/860268948162624000000
+m 4 gamma^2 128/1256827939331023434375 C_m 1/1190210025772370403440640000000
+m 5 gamma^2 396377/931650075111250917866897578125 C_m 396377/119113615695431183044706879253660334817280000000
+EX2 exact checks passed for 2 through 23 grids, z=10.
+--- schedule ---
+I1/I2 composition and cancellation at 128 arguments passed
+Sampled a/pi 1.0000, fixed and moving maxima on 731 points: 1 1
+Sampled a/pi 1.0500, fixed and moving maxima on 731 points: 7 3
+Sampled a/pi 1.1000, fixed and moving maxima on 731 points: 7 3
+Sampled a/pi 1.2500, fixed and moving maxima on 731 points: 7 3
+Sampled a/pi 1.4142, fixed and moving maxima on 731 points: 7 7
+Seven-node check, coefficient norm at one spatial point 6.84155
+Delayed three-time interpolation at the double diagonal and late-time suppression passed
+a/pi 1.01, predicted late-window error exponent 6.05411354
+a/pi 1.05, predicted late-window error exponent 5.23475733
+a/pi 1.10, predicted late-window error exponent 4.38692794
+a/pi 1.20, predicted late-window error exponent 3.09976338
+a/pi 1.25, predicted late-window error exponent 2.59969910
+T10 lower inequalities on 130 active fibers
+Weighted cap mass has the predicted quadratic scale
+Three-node collision, t^2 times interpolation size converges in the sampled cases

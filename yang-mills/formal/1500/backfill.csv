@@ -1,0 +1,10 @@
+Sections,Scope,Lean status,Remaining
+1479-1480,Conditional moments,Paper audit,Reflection and partition ratio
+1483-1484,Grade estimate,Partial F1500,Full polynomial and Fisher comparison
+1489-1490,Angles,A1500 scalar steps,Operator comparisons
+1491-1492,Momentum,Paper,Slab transfer and grid
+1493-1494,Mean grade,Paper,Analytic smoothing
+1495-1496,Order stability,Paper,Schur pivots and conditional variance
+1497-1498,Physical width,E1500 scalar steps,Reflection and Wilson lower estimate
+1499-1500,Truncation,F1500 finite sums,Uniform grade control
+Synthesis,Reciprocal estimate,Mixed1500 arithmetic,Random centering and operator proof

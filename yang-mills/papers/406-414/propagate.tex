@@ -1,0 +1,137 @@
+\pagehead{CDX \quad / \quad 1}{Keep the neighboring quadratic forms}
+This independent route uses every endpoint pair. It applies to the strictly positive Wilson bridge at a fixed cutoff, with either the physical or the neutral kernel, and to finite controls. Fix the endpoints throughout. Write $U_n$ for the worst squared maximal correlation of $X_1,X_2$ at length $n$.
+
+Let $f_i$ depend on $X_1,\ldots,X_i$, modulo functions of the prefix $X_{<i}$. The squared norm in this space is $\E\Var(f_i\mid X_{<i})$. Choose the representative of conditional mean zero when computing inner products. Define
+\[
+ \begin{aligned}
+   L_i f_i&=\E[f_i\mid X_{<i},X_{i+1}],\\
+   D_i[f_i]&=\E|f_i-L_i f_i|^2 .
+ \end{aligned}
+\]
+Use $L_i f_i$ as a reading at the next site, modulo its enlarged prefix. Write $D_i$ also for the self-adjoint operator of the loss and $D_i(f,g)$ for its polarized form. The operator depends on the bridge law. The rule for $L_i$ uses just the prefix and the next site by the Markov property.
+
+\sub{The term that survives recentering}
+On each prefix let $P_i$ be the prediction from $i$ to $i+1$ followed by its adjoint, with only the original prefix fixed. Thus $D_i=I-P_i$. In the next space the squared norm becomes
+\[
+                \|L_i f_i\|^2
+       = \langle f_i,(D_i-D_i^2)f_i\rangle.                     \tag{P1}
+\]
+Indeed the first prediction has second moment $\langle f_i,P_i f_i\rangle$. Its conditional mean with $X_i$ restored is $P_i f_i$. Subtract the squared norm of this mean, as in VII (11).
+
+\status{Each $D_i$ used below is injective on the quotient since the conditional pair has strictly positive density. No uniform lower bound on $D_i$ is used in (P1).}
+
+\pagehead{CDX \quad / \quad 2}{A tridiagonal test for propagation}
+Fix $0<u<1/2$, $a=1-u$, depth $k\ge1$ and length $m\ge k+3$. Assume $U_j\le u$ for $m-k\le j<m$. Require on every bridge of length $m$ and for all adapted readings $f_1,\ldots,f_{k+1}$ that
+\[
+ \begin{split}
+   uD_1[f_1]+\sum_{i=2}^k D_i[f_i]+aD_{k+1}[f_{k+1}]
+          \ \ge\ 2\sum_{i=1}^k D_{i+1}(f_{i+1},L_i f_i).
+ \end{split}                                                    \tag{P2}
+\]
+Then $U_n\le u$ for all $n\ge m$.
+
+\sub{Proof}
+The test passes to length $n\ge m$ by conditioning on $X_m$. Each polarized loss is an expectation of products of local residuals through $X_{k+2}$. Use uncentered readings in this argument. Subtracting a prefix function has no effect on any of these residuals. One may begin with bounded readings and pass by density.
+
+Induct on $n$. Conditional on the first $k$ sites the remaining length is $n-k$, already controlled. Thus $D_{k+1}\succeq aI$, and we may increase the last diagonal in (P2) to $D_{k+1}^2$. For fixed $f_k$, the infimum of the last two terms after moving the right side to the left is
+\[
+ \inf_h\left(\|D_{k+1}h\|^2-2\langle D_{k+1}h,L_k f_k\rangle\right)
+                    =-\|L_k f_k\|^2 .
+\]
+The range is dense by self-adjointness and injectivity. By (P1) this changes the preceding diagonal $D_k$ to $D_k^2$ if $k>1$. Successive elimination leaves $uD_1-D_1+D_1^2\succeq0$. The spectrum of $D_1$ avoids $(0,a)$, and injectivity removes zero since it would be isolated. Thus $U_n\le u$.
+
+\status{The test prices all intermediate readings together. At depth one it is precisely VII (12) with $k=1$. Startup is still essential to this argument.}
+
+\pagehead{CDX \quad / \quad 3}{A matrix inverse inside each prefix}
+At depth two the intermediate variable is a reading of $Y=X_2$ given $X_1=x$. Use coordinates modulo constants. Denote its variance matrix by $V$, its loss by $D$ and the next loss after prediction by $E$. Thus $D[v]=D_2[v]$ and $E[v]=D_3[L_2v]$, both evaluated conditionally on $x$. In these coordinates (P1) gives
+\[
+                 B=D-DV^{-1}D,\qquad B[v]=\|L_2 v\|^2 .
+\]
+Matrix inverses here and on the next page are on finite quotient spaces. The original form (P2) avoids inverses.
+
+Write $T f=L_1 f$ and let $N=D-E/a$. For $N\succ0$ the depth-two test becomes
+\[
+        \E_x\big[(Tf)^\top D N^{-1} D(Tf)\big]\le uD_1[f].          \tag{P3}
+\]
+Indeed minimizing over $f_3$ in (P2) subtracts $E[f_2]/a$. The next minimum over $f_2$ subtracts the left side of (P3). Both $D$ and $E$ depend on $x$. Taking their averages before the inverse could understate the cost.
+
+\sub{Compare with the preceding test}
+VII (12) used $D+E/a^2$ in place of $D N^{-1} D$. In coordinates with $D=I$ the respective scalar multipliers on an eigenvalue $z$ of the transformed $E$ are
+\[
+                 1+z/a^2,\qquad (1-z/a)^{-1}.
+\]
+The latter is smaller for $0<z<au$ and larger for $au<z<a$. Thus the new test can strengthen a calculation, but either one may be preferable on a given bridge.
+
+\status{The inverse retains joint information about the two losses. The example below checks that the resulting difference can change a propagation decision.}
+
+\pagehead{CDX \quad / \quad 4}{Interpolate between the two tests}
+One can choose the intermediate comparison without assuming simultaneous diagonalization. Use $0\le b\le1$ and $s=a+bu$. In (P3) replace $D N^{-1}D$ by
+\[
+             H_b=D+\frac E{sa}
+                +\frac b{sa}E(saD-bE)^{-1}E .                     \tag{P4}
+\]
+Require $saD-bE\succ0$. Use the same value of $b$ throughout the right endpoint mixture at fixed left endpoint and $x$. The endpoints $b=0,1$ recover the two tests of the preceding page.
+
+\sub{Proof in finite state spaces}
+At a given $x$, both $D$ and $E$ mix linearly over right endpoints, with the conditional mixture weights given $x$. The last term in (P4) is jointly convex as a quadratic form. Indeed $v^\top E(saD-bE)^{-1}Ev$ is the supremum over $h$ of $2h^\top Ev-h^\top(saD-bE)h$. Hence the inequality tested at length $m$ passes to every longer length by conditioning on $X_m$.
+
+At such a length, induction at $n-1,n-2$ gives $B\preceq uD$ and $aB\preceq E$. For invertible $B,E$, combine the inverse bounds with weights $1-s,s$ to get
+\[
+             B^{-1}\succeq (1-b)D^{-1}+sa E^{-1}.
+\]
+But $V=D(D-B)^{-1}D=D+(B^{-1}-D^{-1})^{-1}$. Thus $V\preceq D+(sa E^{-1}-bD^{-1})^{-1}=H_b$ by inversion and multiplication. For singular forms take $E_\epsilon=E+\epsilon D$ and $B_\epsilon=(1-\epsilon)B+\epsilon uD$ for small $\epsilon>0$. The two inequalities persist and one can pass to the limit. Finally $\E_x V[Tf]=\|L_1 f\|^2$, giving the same conclusion by (P1).
+
+\pagehead{CDX \quad / \quad 5}{A decision that changes at depth two}
+Take the $s=1$ transfer of VII p.~17, prior to its ground-state transform,
+\[
+  K=\begin{pmatrix}
+    15/2&5/2&5\\
+    5/2&1317/38&1\\
+    5&1&47/3
+    \end{pmatrix}.
+\]
+Set $u=.42$, $m=14$. Compare the largest quotient of each left side against $D_1$, over all readings and all nine pin pairs. Rational tests of two-by-two determinants after removing constants give the following enclosures.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Quantity & Lower & Upper\\ \midrule
+Startup $U_{12}$ & $.40345$ & $.40346$\\
+Startup $U_{13}$ & $.39379$ & $.39380$\\
+VII (12), depth two, Perron right boundary & $.420784$ & $.420785$\\
+VII (12), depth two, all pins & $.420839$ & $.420840$\\
+(P3), all pins & $.419746$ & $.419747$\\
+\bottomrule
+\end{tabularx}}
+
+The positive vector $(4,38,3)^\top$ is a right eigenvector of $K$ with eigenvalue 35. Replacing the terminal pin by this vector gives a mixture of fixed terminal pins. The prefix law for this mixture is independent of length once the first four sites are available. Since VII (12) is linear in that law, the third row rules it out at this $u$ at every admissible length for depth two. The new test passes at length 14.
+
+\sub{Reproduction}
+On a bridge from $i$ to $j$ of length $l$, site $q$ has probabilities proportional to $(K^q)_{iz}(K^{l-q})_{zj}$. The two-neighbor law is the case $l=2$. The file \texttt{propagate.py} forms $D$ from these neighbor covariances and $E$ by repeating the same operation on the next conditional bridge.
+
+\status{This finite control compares proof criteria at the same stride, depth and target. It supplies no bound for Wilson couplings on the continuum trajectory.}
+
+\pagehead{CDX \quad / \quad 6}{Project in the downstream quadratic form}
+Return to the original depth-two test of VII (12). All expectations now use the true law. At one endpoint pair write $Tf=\E[f(X_1)\mid Y]$ on the centered spaces. Put $A_1(f)=\|f\|^2-\|Tf\|^2$. The downstream form $W$ of VII (24) satisfies $0\preceq W\preceq w_* I$, $w_*=(1-u)^{-2}$. We want to bound $r^2=\sup_f W[Tf]/A_1(f)$.
+
+Take $t>0$ and $M=W+tI$. Use a finite centered family $F_i$ spanning every centered competitor in VII (5). Form
+\[
+     C_{ij}=\langle F_i,M F_j\rangle,\qquad
+     H_{ij}=\langle T^*M F_i,T^*M F_j\rangle.
+\]
+Then
+\[
+               H\preceq t C\quad\Longrightarrow\quad
+                    r^2\le t+(w_*+t)\eta.                         \tag{P5}
+\]
+Indeed the matrix test says that the projection of $Tf$ onto this span in the $M$ inner product has squared $M$ norm at most $t\|f\|^2$, by duality over linear combinations of the $F_i$. The squared $M$ error is at most $(w_*+t)\eta A_1(f)$ by the competitor from VII (5), centered if necessary. Add these orthogonal pieces and subtract $t\|Tf\|^2$.
+
+With $u=.45$, $\eta\le.00038$ and $t=.445$, VII (25) extends a pass at every covering point to every endpoint pair with
+\[
+      r^2\le\left[e^{.001}\sqrt{t+(w_*+t)\eta}
+                          +\sinh(.001)/.55\right]^2<.44976 .
+\]
+Keep both original startup tests. The new test needs the corrected features $M F_i$, including their downstream correlations. The price in (P5) is linear in $\eta$.
+
+\status{This projection is separate from (P3). The upper bound $w_*$ was proved for the original form $W$. Using it on an inverse in (P3) would require a separate estimate.}
+

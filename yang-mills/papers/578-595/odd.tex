@@ -1,0 +1,209 @@
+\pagehead{DLXXXI \quad / \quad 1}{What two boundary slices predict}
+Use the Wilson cylinder and the odd probes of XXIII, DLXV. Assume
+\[
+ \beta\ge t^{3.80},\qquad L_{\min}\ge C_*t,\qquad
+                  r\to\infty,\quad r\le t,\quad |rq|\le P
+\]
+for fixed $P$ and sufficiently large $C_*$. Write $Q_i(k)$ for the spatial Fourier sum at $q$ of the $i$th probe on the slab $[k,k+1]$, with the normalization $1/\sqrt v$. Put $Q(k)=\sum_iQ_i(k)$. For $a>0$ write $n_a=\lfloor ar\rfloor$ and let $P_a$ be conditional expectation given all links in the two closed regions
+\[
+              x_4\le -n_a,\qquad x_4\ge n_a+1 .
+\]
+This projection is in the Hilbert space of the entire stationary process. On interior readings it is a function of just the two boundary slices, by the Wilson Markov property. It allows arbitrary joint functions of those slices.
+
+\sub{A strict loss at each fixed ratio}
+For fixed $0<a<b$ we obtain
+\[
+ \boxed{\displaystyle
+     \|P_a Q(0)-P_b Q(0)\|_2^2\asymp_{a,b,P} r^{-5}.}              \tag{B1}
+\]
+In particular $a=1,b=2,r=t$ is permitted. The left side is the mean conditional variance of the inner prediction given the outer slices. Since the projections are nested, the estimate implies a contraction for the two-sided prediction. The lower bound uses the actual local conditional law.
+
+The constants throughout may depend on the group, representation and fixed geometric choices. We give no numerical value for the contraction. In particular the estimate does not compare its ratio to $2^{-5}$.
+
+\pagehead{DLXXXI \quad / \quad 2}{Several sources in the same strip}
+Choose fixed distinct times $-a<\theta_1<\cdots<\theta_N<a$. For complex coefficients $v_{ji}$ set
+\[
+ Z=\sum_{j=1}^N\sum_{i=1}^3v_{ji}Q_i(\lfloor r\theta_j\rfloor),
+ \qquad \|v\|^2=\sum_{j,i}|v_{ji}|^2.
+\]
+We claim that for all sufficiently large indices
+\[
+ c\|v\|^2\le r^5\|(P_a-P_b)Z\|_2^2
+                 \le r^5\|P_a Z\|_2^2\le C\|v\|^2 .             \tag{B2}
+\]
+Constants may also depend on the list of times. Applying (B2) again to $b,2b$ gives $r^5\|P_bZ\|_2^2\gtrsim \|v\|^2$. Thus for nonzero $v$ the ratio $\|P_b Z\|_2^2/\|P_a Z\|_2^2$ stays in a compact subinterval of $(0,1)$. The upper endpoint follows by subtracting the lower bound in (B2).
+
+\sub{The immediate upper estimate}
+For an interior slab separated from both boundary slices by at least $cr$, use the local exterior predictions at radius $6l$ for $l=\lfloor c' r\rfloor$ with $c'>0$ small enough. The two exterior time regions are contained in the exterior of each such box. Thus one can first condition each individual reading on its own box exterior and then sum and condition on the time regions. By XXII (O3), with the extension on DLX.1, the intermediate sum costs $O_c(r^{-5/2})$ in second norm. Contraction gives the upper estimate.
+
+The same proof applies when the entire strip is translated. It also applies to prediction onto any collection of time slices a distance at least $cr$ from the source. This last version will be used to test the difference of the two predictions.
+
+\pagehead{DLXXXI \quad / \quad 3}{Freeze the box while the probe moves}
+Here is the needed regularity in the source time. On every compact subinterval of $(-b,b)$ the vectors
+\[
+                 r^{5/2}P_b Q_i(\lfloor ru\rfloor)
+\]
+are locally within $O(r^{-.01})$ in second norm of Hilbert-valued holomorphic functions of $u$, uniformly bounded on fixed complex disks about each real point. The disks can shrink near the boundary. This asserts an approximation on the real axis. No noninteger translation is made in the Wilson law.
+
+Fix $u_*$ and $k_*=\lfloor ru_*\rfloor$. At each spatial site use the fixed exterior of radius $6l$ about the cell at $k_*$, taking $l=\lfloor c' r\rfloor$ as on page 2. Keep this same exterior for $|k-k_*|\le l/4$. Let $\chi$ be a smooth scaled cutoff about that fixed cell, one through $3.5l$ and zero beyond $4.5l$. For a face with base $x$ in the moving cell, keep its orientation and form the shell test
+\[
+     e_x=\delta_x-\Delta(\chi G_0\delta_x),\qquad T_x=\langle e_x,X\rangle,
+\]
+with the scaled transported logs $X$ of XXII. For now the reading tree starts at the moving vertex. Replace each complementary pair by the centered inner product of its two shell vectors, averaged over the vertices with the orientations of XXII, DLVIII.2.
+
+Against this fixed exterior the second norm of the conditional replacement error is $O(l^{-4-.01})$ by XXII (Y10a). Indeed about every moving vertex the cutoff is one through $3l$ and zero past $5l$, with the same difference bounds. Those are exactly the cutoff properties used in (Y7)--(Y10a). The fixed exterior lies outside the required $11l/2$ ball about the moving vertex. The quartic correction in DLVIII.2 is covered by (Y10a).
+
+\pagehead{DLXXXI \quad / \quad 4}{A complex parameter in the Green coefficients}
+Move each pair together into a tree rooted at the fixed cell. The common connector preserves the inner product. Each $l^2 e_x$ has bounded two-norm, so the frame change costs $O(l^{-4-.17})$ in the product by (Y2), the smooth-test estimate of XXII, DLVI.1 and H\"older. The logs in this new tree no longer depend on the source time.
+
+All nonzero rows of $e_x$ are in the fixed transition shell up to one step. On that shell write $G(y)=G_0(y-x)$ and use
+\[
+ e_x(y)=-G(y)\Delta\chi(y)
+     +\sum_{|h|=1}(\chi(y+h)-\chi(y))(G(y+h)-G(y)).
+\]
+This formula follows by the product rule for the positive lattice Laplacian. It removes the point source exactly. For each row choose an axis of separation $\gtrsim l$ at $k=k_*$. Use the same axis and sign on the neighboring terms in that row. In this axis the lattice Green formula is
+\[
+ G_0(z)=\int_{[-\pi,\pi]^3}
+    \frac{\exp(i\xi\cdot z_\perp-\omega(\xi)|z_\parallel|)}
+         {2\sinh\omega(\xi)}\,\frac{\dd^3\xi}{(2\pi)^3},
+ \quad \cosh\omega=1+\sum_j(1-\cos\xi_j).
+\]
+This follows by solving the decaying one-dimensional difference equation after transverse Fourier transform.
+
+Replace $k$ by $ru$ in $x$, keeping the chosen sign in place of the absolute value. In a small complex disk about $u_*$ the integrand is bounded by $C e^{-c l|\xi|}/|\xi|$, since $\omega\asymp |\xi|$. This also covers a complex transverse shift by taking the disk sufficiently small. A neighboring difference costs an extra $C|\xi|$. Thus $G$ costs $O(l^{-2})$, its difference $O(l^{-3})$, and each continued test coefficient $O(l^{-4})$.
+
+\pagehead{DLXXXI \quad / \quad 5}{Preserve spatial cancellation in the error}
+Set rows outside the fixed shell to zero. The resulting coefficients are holomorphic and agree with the desired ones on the integer sources in the smaller disk. The smooth-test estimate of XXII, DLVI.1 holds for all coefficients of that sup norm, by splitting real and imaginary parts. Use the bilinear continuation of the color pairing. The continued centered product costs $O(l^{-4})$ in second norm. Condition it on the fixed local exterior. By the Gibbs equations this gives a function on a fixed collar of width $O(l)$.
+
+Project this collar function onto the odd part under each of the three spatial reflections through the fixed cell center. The projections commute and have norm one. At integer sources the true conditional prediction is already odd under each reflection, so the error bound on page 3 survives. This step is necessary because the fixed tree may break the separate parities.
+
+For any such odd gauge-invariant translated collar function $F$, XXII, DLVIII.4 gives
+\[
+    \left\|v_{\rm sp}^{-1/2}\sum_y e^{iq\cdot y} F_y\right\|_2
+                     \lesssim l^{3/2}\|F\|_2
+\]
+where $v_{\rm sp}$ is spatial volume. It uses the nonpositive axial correlations beyond the collar width successively on all three axes. The bound applies also to the difference from the true prediction, which has the same collar support, and to complex functions by splitting real and imaginary parts.
+
+Sum and apply $P_b$. On the complex disk the result after scaling by $r^{5/2}$ is bounded. At integer sources the error after scaling is $O(r^{-.01})$ by the preceding inequality and nesting. Cauchy's estimate on a smaller disk pays $O(r^{-1})$ for replacing $\lfloor ru\rfloor/r$ by $u$. This proves the regularity assertion on page 3. All tree and cutoff choices are translated spatially before this sum.
+
+\pagehead{DLXXXI \quad / \quad 6}{The transfer has a singularity at the source}
+Let $g_{i,q}$ be the terminal vectors of the three probes and set
+\[
+   L_r(z)=r^5\left(\ip{g_{i,q}}{K^{rz-1}g_{j,q}}\right)_{ij},
+                    \qquad \Re z>1/r .
+\]
+Complex powers use the positive spectral measure and vanish at eigenvalue zero. The matrices are locally bounded on the open right half-plane for all sufficiently large $r$ on each compact set. Every sequence has a subsequence tending locally uniformly there to an analytic $L$, with
+\[
+   \lim_{u\downarrow0}u^5 L(u)=\frac d{8\pi^2} C_0,\qquad
+                C_0=(I+3\mathbf1\mathbf1^\top)/10.                \tag{B3}
+\]
+Here $\mathbf1$ has three entries. In particular the leading matrix is invertible.
+
+Indeed take $rq\to p$ on a subsequence. Use XXIII (U4) for the odd probes with scaling parameter $r$ and powers nearest $ru-1$. The three terms in its error have orders
+\[
+       r^{-.019}u^{-5-.019},\qquad (r/t)^4u^{-1},\qquad (r/t)^5
+\]
+for fixed $u>0$. Positive spectral comparison between adjacent powers bounds the real transform. Its trace at the real part bounds every complex entry. Local compactness follows by Cauchy estimates and subsequence extraction, and each limit satisfies
+\[
+ \left\|L(u)-\int_0^\infty e^{-uE}\mathcal D(E,p)\,\dd E\right\|
+                         \lesssim u^{-1}+1 ,
+\]
+using the density in XXII (O5). Rescale energy by $u$, use homogeneity of degree four, and take $u\downarrow0$. The leading coefficient is $4!\,d C_0/(192\pi^2)$ by dominated convergence. This proves (B3) even at $r=t$. We have used only short-time information about the limiting transform.
+
+\pagehead{DLXXXI \quad / \quad 7}{Why the shell must carry information}
+Suppose (B2) fails along unit coefficients converging to $v$, with $r^{5/2}\|(P_a-P_b)Z\|_2\to0$. For component $i$ consider
+\[
+       f_{r,i}(u)=r^5\ip{P_b Z}{Q_i(\lfloor ru\rfloor)} .
+\]
+Insert $P_b$ on the right. By pages 2--5 the functions have a subsequence converging locally uniformly on $(-b,b)$ to real-analytic functions $f_i$. Indeed pair the bounded left vector $r^{5/2}P_bZ$ with the local holomorphic approximants and use a countable disk cover. Take the subsequence on page 6 as well.
+
+On every compact subinterval of $(a,b)$ the probe on the right lies in the inner exterior. Thus pairing it with $P_a Z$ gives its pairing with $Z$. The difference from pairing with $P_b Z$ tends to zero after scaling. To see the required power, $(P_a-P_b)Z$ depends only on the four boundary slices. All four are at distance $\gtrsim r$ from the test slab on this compact subinterval. Condition the test on these slices and use page 2. The cost is bounded by
+\[
+                 C r^{5/2}\|(P_a-P_b)Z\|_2=o(1).
+\]
+Using the time-reversal sign of the odd probes now gives
+\[
+         f_i(u)=-\sum_{j,l}\overline{v_{jl}}\,L_{li}(u-\theta_j),
+                                      \qquad a<u<b .
+\]
+
+Choose the largest $j_*$ with $v_{j_*}\ne0$. The right side extends analytically to $u>\theta_{j_*}$. Hence the identity persists on $(\theta_{j_*},b)$. The left side is bounded near $\theta_{j_*}$, and all earlier terms on the right remain bounded there. Multiplying by $(u-\theta_{j_*})^5$ contradicts (B3) for at least one component. This proves (B2), and hence (B1).
+
+\status{The four-slice conditioning uses the Markov property. Testing against a raw slab by Cauchy--Schwarz would lose the power needed for the contradiction.}
+
+\pagehead{DLXXXI \quad / \quad 8}{A compact operator of unbounded limiting rank}
+Take a fixed nondegenerate closed interval $I\subset(-a,a)$. Define a linear map on $L^2(I;\mathbb C^3)$ into the Wilson process space by
+\[
+    T_r h=r^{5/2}\sum_i\int_I h_i(u)
+                  (P_a-P_b)Q_i(\lfloor ru\rfloor)\,\dd u .
+\]
+List singular values in decreasing order, adding zeros if necessary. For fixed $j$ and for $n\ge1$, respectively,
+\[
+  \boxed{\displaystyle
+     \liminf_{r\to\infty}s_j(T_r)>0,\qquad
+     \sum_{j>n}s_j(T_r)^2\le C(e^{-cn}+r^{-.02}).}               \tag{B4}
+\]
+Both statements hold along arbitrary admissible sequences. In particular the first assertion does not assert a lower bound uniform in $j$.
+
+For the upper bound apply pages 3--5 to both projections. Use finitely many fixed subintervals covering $I$, each inside the half-radius disk of an approximant. Partition $I$ accordingly. Taylor expansion through degree $k$ on each piece has error $O(2^{-k})$ by the uniform complex bound. The resulting operator has rank at most $C_I(k+1)$, with squared Hilbert--Schmidt error at most $C(4^{-k}+r^{-.02})$ by integrating the squared vector errors. The singular value tail is bounded by this error by orthogonal projection onto the approximating range. Adjust constants for small $n$.
+
+For the lower bound choose $j$ distinct interior points of $I$ and one component. Their rescaled vectors have Gram matrix bounded below by (B2). By Cauchy's estimate and the uniform approximation, replacing each by its average on a disjoint interval of radius $\varepsilon$ about that point costs $O_I(\varepsilon+r^{-.01})$ per vector. Choose $\varepsilon$ sufficiently small at fixed $j$. The normalized indicators of these intervals form an orthonormal set, with their images equal to these averages times $\sqrt{2\varepsilon}$. The minimum principle proves the claim.
+
+\pagehead{DLXXXI \quad / \quad 9}{The part explained by additive predictions}
+For the total probe at the central slab let $n=n_a$ and $g=\sum_i g_{i,q}$. Denote the slices at $-n,n+1$ by $X_-,X_+$. Let $A_n$ be the best approximation to $Q(0)$ by a sum of gauge-invariant functions of the individual slices. Then
+\[
+ \begin{aligned}
+ A_n&=h_n(X_+)-h_n(X_-),\\
+ h_n&=(I-K^{2n+1})^{-1}K^n g,\\
+ \|A_n\|_2^2&=2\int\frac{\lambda^{2n}}{1-\lambda^{2n+1}}\,
+                                      \dd\mu_{Q,q}(\lambda).
+ \end{aligned}                                                     \tag{B5}
+\]
+Here $\mu_{Q,q}$ is the transfer measure of $g$. At fixed parameters the inverse exists on the centered space. The right and left conditional means of the probe are $K^n g$ and $-K^n g$ by time reversal. Those of $A_n$ agree by reversibility over $2n+1$ steps, proving the projection formula. Taking the squared norm of the difference proves the integral. The remaining part $P_aQ(0)-A_n$ has zero conditional mean at each endpoint.
+
+At $q=0$, $n\to\infty$ and $n=o(t)$, one obtains
+\[
+ \lim n^5\|A_n\|_2^2=\frac{3d}{128\pi^2}\sum_{j\ge1}j^{-5},
+ \qquad
+ \lim\frac{\|A_n\|_2^2}{\|K^n g\|_2^2}
+                      =2\sum_{j\ge1}j^{-5}.                     \tag{B6}
+\]
+Indeed put $E=-n\log\lambda$. The rescaled measure has limiting density $dE^4/(64\pi^2)$ in the variable $E$ by XXII (O5). The first inverse estimate XXIII (H2) controls the integrable limit at zero in (B5), since $n/t\to0$. It also controls the exponential tails. Expand $e^{-2E}/(1-e^{-2E})$ as a positive series and use $\int_0^\infty E^4 e^{-2jE}\dd E=24/(2j)^5$. The one-sided value uses only $j=1$ without the factor two.
+
+\pagehead{DLXXXI \quad / \quad 10}{A test with identical two-point data}
+The two-sided estimate contains information absent from the terminal transfer measure. To see this take a stationary three-state chain with uniform law and transition
+\[
+      K_\theta=\theta I+(1-\theta)\mathbf1\mathbf1^\top/3,
+                        \qquad 0<\theta<1 .
+\]
+Use the current $C(i,j)$ equal to $1$ on a forward step of the three-cycle, $-1$ on a backward step, zero on a stay. Normalize it to $Y=C/\sqrt{2(1-\theta)/3}$. It is time odd, has unit variance and has zero conditional mean at each endpoint. All strictly separated lags vanish.
+
+Yet its two-boundary mean at distance $n$ is nonzero. If $V_{ij}=K_\theta(i,j)Y(i,j)$, conditioning on the two endpoints $i,j$ gives
+\[
+ \frac{(K_\theta^n V K_\theta^n)_{ij}}{K_\theta^{2n+1}(i,j)}
+             =\theta^{2n}\frac{1-\theta}{1-\theta^{2n+1}}Y(i,j).
+\]
+Both sides vanish on the diagonal. Off diagonal this follows because $V$ has zero row and column sums. Squaring against the stationary endpoint law gives
+\[
+             \|\E[Y\mid X_-,X_+]\|_2^2
+                = \theta^{4n}\frac{1-\theta}{1-\theta^{2n+1}}.   \tag{B7}
+\]
+For $n=\lfloor ar\rfloor$ take $\theta=e^{-c/r}$. Adding $r^{-2}Y$ to an independent centered reading increases its squared prediction norm, after multiplication by $r^5$, by a quantity tending to
+\[
+                       \frac{c e^{-4ac}}{1-e^{-2ac}}.
+\]
+For two different rates one may use two independent chains on a common product space. Both additions give the same contact variance $r^{-4}$ and the same zero change at every nonzero lag. They give different limiting predictions and can give different shell losses. This example tests positive reversible Markov transfers. It is not a modification allowed in the Wilson proof.
+
+\pagehead{DLXXXI \quad / \quad 11}{A measurement inside the intervening strip}
+In fact the loss in (B2) can be tested in any fixed nonempty open subinterval $J$ of $(a,b)$. There exist finitely many $u_l\in J$ and a constant $c>0$ independent of $r,t,q$ such that
+\[
+ \boxed{\displaystyle
+ \max_{l,i} r^5\left|\ip{(P_a-P_b)Z}{Q_i(\lfloor ru_l\rfloor)}\right|
+                             \ge c\|v\|.}                         \tag{B8}
+\]
+To see this choose a countable dense sequence of points in a closed interval of positive length inside $J$. If the assertion fails, take a sequence of unit coefficients with all the first $k$ tests below $1/k$ at scales tending to infinity. The two limits on page 7 then agree at all the selected points, hence on an open interval. The same continuation to the final source gives the contradiction. These witnesses also give (B2) by four-slice conditioning. Their number and the constant have no quantitative bound here.
+
+\sub{Scope of the scale comparison}
+For the total probe (B1) controls one exact change of outside information. For example at fixed coupling and a fixed momentum admissible on all scales in question, summing the orthogonal squared losses on consecutive doublings telescopes. Up to the last controlled radius the losses are of order $r^{-5}$ on each doubling. After division by the natural squared scale $r^{-5}$, they are of order one. This gives no small summable bound on the difference between the normalized profile and a prescribed model.
+
+The proof needs the short-distance pole (B3) and the bounded analytic approximation to the prediction on a disk of radius proportional to the separation. At $r\gg t$ neither estimate at the required normalization follows from the inputs used here. No conclusion on the physical mass gap or existence of continuum fields follows.

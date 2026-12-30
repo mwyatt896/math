@@ -1,0 +1,125 @@
+\pagehead{CDXCIII \quad / \quad 1}{An error test that survives rare questions}
+Use the stationary record $Z$ of XV, with $d$ steps in a slab and $m=b-d\ge1$ unused steps. Thus $UV^*=K^d$, $C=V^*K^mU$. Write $\omega$ for its law. A record event $A$ has multiplication operator $\mathbf1_A$. Put
+\[
+ P_A=U\mathbf1_A V^*,\qquad S_A=K^{m/2}P_A K^{m/2}.
+\]
+Use spectral half powers. No assumption about their pointwise kernels is needed. Let $a=\omega(A)>0$ and $e(A)=\Pr(Z_1\notin A\mid Z_0\in A)$. Then
+\[
+     \boxed{1-2e(A)\le\|S_A\|,\qquad
+     \|S_A\|^2\le \lambda_1^m+(1-\lambda_1^m)a .}\tag{D1}
+\]
+Here $\lambda_1$ is the largest nonconstant eigenvalue of $K$. The probability of three consecutive hits is at least $a(1-2e(A))$, by subtracting the first and second exit flows. It equals $\langle\mathbf1_A,C\mathbf1_A C\mathbf1_A\rangle$ and the middle operator $C\mathbf1_A C=V^*K^{m/2} S_A K^{m/2}U$ has norm at most $\|S_A\|$. For the upper bound, apply $K^{m/2}$ to $u=U\mathbf1_A f$ for a unit vector $f$. We have $\|u\|\le1$ and $|\langle1,u\rangle|\le\sqrt a$. Bound the constant and centered components separately. The other factors are contractions.
+
+\sub{Replace a question before measuring its mass}
+If $A$ agrees with $G$ outside $B$, then
+\[
+      \|S_A-S_G\|\le\|P_B\|,\qquad
+      |\omega(A)-\omega(G)|\le\|P_B\|. \tag{D2}
+\]
+Indeed $| (P_A-P_G)f|\le P_B|f|$, by positivity of the conditional predictions. Also $\omega(B)=\langle1,P_B1\rangle$. Thus the error charged to the lower bound in (D1) is independent of $1/a$.
+
+\pagehead{CDXCIII \quad / \quad 2}{What a sparse-reading reduction would require}
+Take $W_c$ to be the straight coarse links of the slab. A possible coarse test at physical time is
+\[
+    \Gamma_c=\sup\{\|S_G\|:\ G\in\sigma(W_c),\ \omega(G)\le2/3\}.
+\]
+When $\lambda_1^m$ is bounded away from one, (D1) makes $\Gamma_c$ uniformly less than one. The converse requires a way of replacing persistent events. In particular, if $\omega(A)\le1/2$, $A$ agrees with a coarse answer $G$ outside $B$, and $\|P_B\|\le\delta\le1/6$, then
+\[
+                  e(A)\ge (1-\Gamma_c-\delta)/2. \tag{D3}
+\]
+The proof applies (D2) to (D1). No relative lower bound on the probability of $A$ occurs. One may use the full coarse sigma field or impose gauge invariance throughout if the replacement respects it.
+
+A two-sided conditional variance comparison might fail for a rare question because the coarse answer could have many more false positives than genuine hits. Here a small transfer through the discrepancy is enough. The test $\Gamma_c$ can still depend on all physical boundary states. A bound on typical coarse trajectories alone would not estimate it.
+
+\sub{Interpretation by periodic observations}
+For integer $m$ the expression $\tr[(S_G S_G^*)^k]/\tr K^{2kb}$ is the probability that $G$ holds on each of $2k$ successively reflected slabs with a gap of $m$ steps between each pair around the Wilson ring. Indeed cycling a half power through the trace restores the integer gaps. The rule at every other slab is reflected in its entirety. Taking $2k$-th roots and then $k\to\infty$ at fixed parameters recovers $\|S_G\|$ by compactness and the simple vacuum.
+
+\status{This is a coarse long-run test. The order of limits matters. The claim that $\Gamma_c$ stays uniformly below one is open. We next bound the error of concrete replacements without assuming that claim.}
+
+
+\pagehead{CDXCIII \quad / \quad 3}{A local uniform estimate for the actual Wilson weights}
+Use the four-dimensional anchors and adjustable chart of XV, CDLXXXIX. For any fixed $p>0$ take $h$ large, spatial periods at least $20h$, and
+\[
+ \beta\ge C_1 h^{14}\log h,\quad
+ \epsilon_*=K_0 h^2\sqrt{\log h/\beta},\quad
+ d=\lceil C_2 h^{5/2}\log h\rceil,\quad \xi=h^{5/2}.
+\]
+Partition space into the original grid boxes of side lengths in $[h,2h]$. For a box $i$ write $B_i$ for the event that its column over all $d$ steps including caps contains some frozen correction, a location causing a freeze, or the center or part of the ball of an active auxiliary mark. Use starting sites for links. By choosing $K_0,C_1,C_2$ in that order depending on $p$ and the group and representation,
+\[
+                        \|P_{B_i}\|\le\delta=h^{-p}. \tag{D4}
+\]
+
+Take $M>2p+30$. A freeze in this column requires by XV's fillings a face with $V\ge c\epsilon_*^2/h^4$ within an enlarged column with $O(h^3d)$ faces. By (G1) in XV the probability of $s$ prescribed distinct rough faces on a full ring is at most $h^{-Ms}$. In $\ell$ specified abutting slabs in either orientation the probability of a freeze witness in each is at most $(C h^3 d)^\ell h^{-M\ell/2}$. Choose one face per slab and use that a cap face can occur twice.
+
+Given the whole field, each auxiliary mark of radius $j$ has probability at most $2h^{-M}e^{-cj/\xi}$ by XV, CDLXXXVII. A ball meeting the box has at most $C(h+j)^3$ possible centers. Thus the conditional probability of any such hit is at most $Ch^{-M}\xi^4$. Use fresh seeds across slabs. Use the conditional seed estimate first, then the face bound. Summing over the two causes on each slab, the probability of a hit in all $2k$ slabs is at most
+\[
+            \left(Ch^3 d h^{-M/2}+Ch^{-M}\xi^4\right)^{2k}.
+\]
+Alternate orientations without intervening gaps, as in XV (F2). The $2k$-th root limit is $\|P_{B_i}\|$, proving (D4).
+
+\pagehead{CDXCIII \quad / \quad 4}{Which additional values can be ignored?}
+Consider a question that reads $W_c$ and then inspects the corrections in at most $r$ specified columns, including the labels and the stored values in those columns. Replacing the inspected lists by empty ones gives a coarse answer $G$. Require the rule to have a measurable default on inconsistent lists. The two answers agree outside $\bigcup_{i\in I}B_i$ where $I$ is the inspection set. Positive domination and (D4) give the error $r\delta$ in (D2). The resulting exit estimate (D3) holds for every mass in $(0,1/2]$ if $r\delta\le1/6$.
+
+\sub{Decision rules with data-dependent locations}
+A decision tree can choose its next location from the entire coarse record and the lists it has seen. Until the first hit it follows the path on which every correction list is empty. If there are at most $J$ possible such paths, each of length at most $r$, their deterministic union gives the error $Jr\delta$. For any fixed polynomial bound on $Jr$ the constants in (D4) can make this vanish.
+
+For auxiliary marks alone there is no $J$ factor. Allow the rule to know the complete adaptive record before adding auxiliary marks. Given all links, its empty path is then fixed. The conditional chance of any hit on that path is at most $Cr h^{-M}\xi^4$. The absence of all hits on this path makes the output equal to its default. The event kernel for a hit is thus dominated pointwise by $Cr h^{-M}\xi^4 K^d$, by integrating the seeds at fixed field and then the bridge. Equation (D2) now compares against a reading of the adaptive record. If the default output uses only $W_c$, the comparison is against a coarse reading.
+
+\status{These estimates allow arbitrary dependence on the values that are read. For the physical freeze masks the unconditional face bound cannot simply be conditioned on the coarse record. A coarse product can itself force a large face. This is why a deterministic union was used there.}
+
+
+\pagehead{CDXCIII \quad / \quad 5}{A connected cluster can pay for its unknown location}
+Partition the slab into grid boxes in all four directions. Assign the terminal cap to the last time box. Call a box occupied if it contains a physical freeze or a location causing one. Here do not include auxiliary marks. Join touching boxes, including corners. For $s\ge1$ let $H_s$ be the event that some connected component of occupied boxes has at least $s$ boxes. With $N$ the number of boxes and with adjustable constants as before, for any fixed $p>0$,
+\[
+                        \|P_{H_s}\|\le N h^{-ps}. \tag{D5}
+\]
+
+A prescribed connected set of $s$ occupied boxes needs a rough face within $Ch$ of each box. Each face can serve at most a constant number $D_0$ of boxes by the minimal side length $h$. Include the shared cap multiplicity in $D_0$. There are at most $Ch^4$ choices per box. The bounded graph degree $\Delta$ gives at most $N\Delta^{2(s-1)}$ connected sets by walking around a spanning tree. Every component of size at least $s$ contains a connected subset of size $s$. For each of $2k$ abutting reflected slabs make all these choices. At least $2ks/D_0$ distinct faces are specified. The joint probability is at most
+\[
+       \left[N\Delta^{2(s-1)}(Ch^4)^s h^{-Ms/D_0}\right]^{2k}.
+\]
+Choose $M$ sufficiently large and take roots as in part 3. The estimate holds for all $s$ with the same constants.
+
+A question may now erase all data organized by such large components with error at most $Nh^{-ps}$ in (D2), provided its answer changes only on $H_s$. For example $s\ge1+2\log N/(p\log h)$ gives error at most $h^{-p}$. A path touching both time caps requires $s\ge d/(2h)$.
+
+\status{Even with a high power, this path bound can fail to be small when $\log N$ greatly exceeds $(d/h)\log h$. It also leaves the collective effect of many small, disconnected components.}
+
+\pagehead{CDXCIII \quad / \quad 6}{Transport of an adaptively chosen witness}
+Suppose each record in $A$ selects a witnessing column, with no restriction on the search. Write $A=\bigsqcup_i A_i$, $A_i\subset B_i$ and $a_i=\omega(A_i)$. Allow any fixed directed graph of moves between columns with in- and out-degrees at most $D$. The probability of three consecutive hits of $A$ for which both moves are allowed is at most
+\[
+   \sum_{i\to j\to k}
+          \langle\mathbf1_{A_i}, C\mathbf1_{B_j} C\mathbf1_{A_k}\rangle
+       \le \delta\sum_{i\to j\to k}\sqrt{a_i a_k}
+       \le \delta D^2 a .\tag{D6}
+\]
+Here $\|C\mathbf1_{B_j}C\|\le\|P_{B_j}\|$, and the last step uses $2\sqrt{a_i a_k}\le a_i+a_k$. If $u$ is the conditional probability given $A_0$ of staying in $A$ but making a forbidden move, the same three-hit probability is at least $a(1-2e(A)-2u)$ by stationarity. Hence
+\[
+                       e(A)+u\ge (1-\delta D^2)/2.
+\]
+There is no volume factor. A persistent signal requiring a correction on every hit must frequently change its selected location beyond any fixed polynomial-size neighborhood with $\delta D^2=o(1)$.
+
+\sub{Longer paths without a selected intermediate label}
+For $n\ge2$ the probability of hits of $A$ at times zero and $n$ joined by a length-$n$ allowed path between their selected locations, with a correction at every intermediate location, is at most $aD^n\delta^{n-1}$. For each path the intervening operator is
+\[
+   C\mathbf1_{B_{i_1}}C\cdots\mathbf1_{B_{i_{n-1}}}C
+    =V^* K^m P_{B_{i_1}} K^m\cdots P_{B_{i_{n-1}}}K^m U .
+\]
+Its norm is at most $\delta^{n-1}$. Sum over paths by the same endpoint inequality. The existence of a signal in the coarse field or its transmission through ordinary, unmarked links has not been excluded.
+
+
+\pagehead{CDXCIII \quad / \quad 7}{Counterexample to replacing transport by persistence}
+Here is a finite reversible transfer showing the limits of the preceding implications. Let the slice state be a fair bit, $J$ the refresh kernel and $N$ the number of labels. In one step draw $N$ independent Bernoulli marks of parameter $q$. If any are active, copy the input bit to the output and write its value on all active labels. If none are active, refresh the bit independently and record no value. The coarse variable is constant. Put
+\[
+              t=(1-q)^N,\qquad K=(1-t)I+tJ .
+\]
+This is a positive semidefinite reversible Markov kernel with strictly positive entries. For $d=1$ the record is an exact separator. With any value recorded the two caps are deterministic given the record. In the empty case they are independent. For any nonempty prescribed subset $I_0$ of labels, the transfer through the event that all of them are active is $q^{|I_0|} I$.
+
+Use one unused step so $m=1$. Let $A$ mean that a one is recorded. Its mass is $(1-t)/2$. Given $A$, the next input after the unused step equals one with probability $1-t/2$. Consequently
+\[
+           e(A)=1-(1-t)(1-t/2)\longrightarrow0
+               \quad(q\to0,\ N=\lceil q^{-2}\rceil).
+\]
+Every prescribed label has arbitrarily small transfer norm $q$. Nevertheless, the union can preserve a bit that has zero predictability from the coarse variable. Even restricting $A$ to at most $\lceil 2Nq\rceil$ active labels changes the answer with probability tending to zero by the binomial variance bound. The mass still tends to $1/2$, so the exit fraction still tends to zero.
+
+\status{This is an abstract test with a globally copied bit. It has no local Wilson action. It shows why excluding connected paths of defects, even with strong joint probabilities and a storage cutoff, cannot by itself exclude a slow mode stored redundantly in many separated places.}
+

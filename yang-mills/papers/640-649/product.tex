@@ -1,0 +1,88 @@
+\pagehead{DCXLI \quad / \quad 1}{A test that rules out every depth}
+Let $P=K^n$ be the stationary transition at a chosen stride. Its bridges agree with those of the unnormalized transfer $T_n$. As in DCXXXIX, write $\gamma(x,z)=2(1-\rho(x,z))$ using the maximal correlation of the two interior slices of a three-stride bridge. In (N2) the first interior point $Z_1$ of a separate $r$-site bridge from $y$ to $v$ pays the potential $\gamma(x,Z_1)$. For $r\ge1$ and any nonzero bounded real $u$ in $L^2(\nu)$, where $\nu=P(y,\cdot)$, we have
+\[
+ \lambda_r(x;y)\le
+ \frac{\int\gamma(x,z)u(z)^2\,\nu(\dd z)+2\Var_\nu u}
+      {\int u(z)^2\,\nu(\dd z)}.                                  \tag{P1}
+\]
+Indeed the defining lower bound holds on every bridge. Test it on $u(Z_1)$ and integrate the unnormalized quadratic inequality over $v$ with law $P^{r+1}(y,\cdot)$. This restores the forward trajectory from $y$. Only the first projection can cost anything. Its averaged conditional variance is bounded by the total variance of $u(Z_1)$. For $r=0$ the minimum of $\gamma(x,\cdot)$ already gives (P1).
+
+\sub{Two useful trials}
+Take $y=x$ so that $\Delta_r\le\lambda_r(x;x)-1$. The constant trial gives
+\[
+ \Delta_r\le\int\gamma(x,z)P(x,\dd z)-1.                          \tag{P2}
+\]
+For $0<\tau<2$ take $u=(\gamma(x,\cdot)+2-\tau)^{-1}$. Subtracting $\tau$ times the denominator in (P1) leaves $\nu u-2(\nu u)^2$. Consequently
+\[
+ \int\frac{P(x,\dd z)}{\gamma(x,z)+2-\tau}>\frac12
+ \quad\Longrightarrow\quad \Delta_r<\tau-1\quad\text{for all }r.     \tag{P3}
+\]
+These upper bounds also constrain any limit obtained by increasing the depth.
+
+\pagehead{DCXLI \quad / \quad 2}{A minimum across independent channels}
+Assume $P$ has a strictly positive continuous density on a compact state space with a full-support reference probability. Suppose $\gamma$ is continuous, as in DCXXXIX. Take $d$ independent copies, resampling each entire time slice at once. Write $\gamma^{[d]},\Delta_r^{[d]}$ for the resulting quantities. Then
+\[
+ \gamma^{[d]}(\mathbf x,\mathbf z)=\min_{j\le d}\gamma(x_j,z_j).
+\]
+Indeed the bridge laws factor. The conditional expectation from one interior slice to the other is a tensor product. Split each single-coordinate space into constants and centered functions. On the component centered in exactly a nonempty set $J$ of coordinates the norm is the product of the corresponding maximal correlations. The maximum occurs on a singleton. This proves the identity, including the case of a zero maximum.
+
+Set $g_*=\min_{x,z}\gamma(x,z)$ and choose a minimizing pair $(x_*,z_*)$. For $\eta>0$ let $a_\eta=P(x_*,\{z:\gamma(x_*,z)\le g_*+\eta\})>0$. Use $\mathbf x=(x_*,\ldots,x_*)$ in (P2). The chance that every coordinate misses the displayed set is $(1-a_\eta)^d$. Since $\gamma\le2$ and the projection costs are nonnegative,
+\[
+ g_*-1\le\Delta_r^{[d]}
+ \le g_*-1+\eta+2(1-a_\eta)^d.                                  \tag{P4}
+\]
+Thus the gain over the worst fixed boundary tends to zero uniformly over all depths, even when depth depends on $d$. The centered norm of the physical transition for these copies stays equal to that of one copy by the same tensor decomposition.
+
+\status{The operation that loses information is taking a worst correlation direction after seeing both endpoints. Different spatial channels can realize that maximum for different pairs. A single scalar potential forgets the identity of the channel.}
+
+\pagehead{DCXLI \quad / \quad 3}{Fourteen copies reverse the conclusion}
+Consider a two-state coordinate refreshed at rate one from $\pi(1)=p$, $0<p<1/2$. Its transition at time $t>0$ is $P=sI+(1-s)\mathbf1\pi^\top$, $s=e^{-t}$. In every product dimension the generator has gap one. Write $p_i=\pi(i)$ and
+\[
+ R_i=\frac{s\,[s+(1-s)p_i]}{(1+s)[s^2+(1-s^2)p_i]} .
+\]
+Then $\rho(i,j)=\sqrt{R_iR_j}$. In fact the two-state table of the interior pair, up to a scalar, is $Q_{ab}=P_{ia}P_{ab}P_{bj}$. Its maximal correlation is $|\det Q|/\sqrt{Q_{0+}Q_{1+}Q_{+0}Q_{+1}}$. Insert $\det P=s$, $Q_{a+}=P_{ia}(P^2)_{aj}$ and $Q_{+b}=(P^2)_{ib}P_{bj}$ to obtain the formula. The displayed fraction decreases with $p_i$, so $\gamma(1,1)$ is the minimum.
+
+\sub{Return to the strict example of DCXXXIX}
+Take $p=1/50$, $s=3/20$. One copy passes with $\Delta_1\ge .08$. The same formulas give $\gamma(1,1)<.965$ and $\gamma(1,0)<1.480$. From the all-ones start, the minimum equals $\gamma(1,1)$ except when every arriving bit is zero. That exception has probability $q_d=(833/1000)^d$. For $d\ge14$,
+\[
+ \frac{1-q_d}{1.967}+\frac{q_d}{2.482}
+ \ge \frac{1-q_{14}}{1.967}+\frac{q_{14}}{2.482}>.5002 .
+\]
+By (P3) with $\tau=.998$, every depth gives $\Delta_r^{[d]}<-.002$. Applying the one-copy bound before taking the product still certifies the physical gap, since the largest centered eigenvalue is unchanged. This argument uses exact independence.
+
+\pagehead{DCXLI \quad / \quad 4}{An artificial logarithmic time scale}
+Keep the preceding process and allow $p$ to depend on $d$. Put
+\[
+ t_*=\tfrac12\log((1-p)/p),\qquad b(t)=\tanh(t/2)\tanh(t-t_*).
+\]
+Directly $1-2R_1=(1-s)[p-(1-p)s^2]/((1+s)[p+(1-p)s^2])=b(t)$. The minimum and (P2) at the all-ones start give at every depth
+\[
+ b(t)\le\Delta_r^{[d]}(t)\le b(t)+2[(1-p)(1-s)]^d.               \tag{P5}
+\]
+Write $t_{\rm cert}=\inf\{t>0:\sup_r\Delta_r^{[d]}(t)>0\}$. Whenever $a=4\exp(-(d-1)e^{-t_*})<1$,
+\[
+               t_*-\artanh a\ \le\ t_{\rm cert}\ \le\ t_* .
+\]
+Indeed $b(t)>0$ above $t_*$. For success below $t_*$, divide (P5) by $(1-s)/(1+s)$ to get $\tanh(t_*-t)<4(1-s)^{d-1}\le a$. No monotonicity in $t$ was assumed.
+
+\sub{A family with a surviving fluctuation}
+Let $p=d^{-\alpha}$ with $0<\alpha<1/2$ and $d$ large. The earliest possible positive test occurs at $(\alpha/2)\log d+o(1)$. At $t=(\alpha/2)\log d+u$ for fixed real $u$, (P5) gives $\Delta_r^{[d]}(t)\to\tanh u$ uniformly in $r$. The true relaxation time is one. Under stationarity the centered count of ones divided by $\sqrt{dp(1-p)}$ has variance one and covariance $e^{-t}$ with its initial value.
+
+The same limit holds for the symmetric expression in (N2) before its infimum for any two starts each with at least $dp/2$ ones. Indeed each such starting set misses the arriving ones with probability at most $e^{-d(1-s)p^2/2}$ by independence, even from the other start. The size condition holds with probability tending to one by Chebyshev for each stationary marginal.
+
+\pagehead{DCXLI \quad / \quad 5}{A diagnostic for interacting Wilson slabs}
+Return to the physical Wilson kernel on a finite spatial torus. Fix the orbit $x$ and sample $z$ from $P(x,\cdot)$. Choose a finite list of bounded gauge-invariant readings on each of the two interior slices of the three-stride bridge from $x$ to $z$. Count in $N(z)$ the pairs with positive variances and absolute correlation at least $(1+\epsilon)/2$, with $0<\epsilon<1$. If
+\[
+             m=\E N>0,\qquad \Var N\le\epsilon m^2,                \tag{P6}
+\]
+then $\Delta_r\le0$ for every depth. In fact Cauchy--Schwarz gives $\Pr(N>0)\ge m^2/\E N^2\ge1/(1+\epsilon)$. On that event $\gamma(x,z)\le1-\epsilon$, while everywhere $\gamma\le2$. Apply (P2). No independence among the readings is required. For instance, $m\ge cL$ and $\Var N\le CL$ for $L$ tested pairs would suffice once $L\ge C/(\epsilon c^2)$.
+
+\sub{A version without the vacuum eigenfunction}
+For a chosen $r\ge1$, write $T=T_n$ and use any continuous $\phi>0$. In the constant trial mix the terminal point $v$ with density proportional to $T^{r+1}(x,v)\phi(v)$. The bridge denominator cancels. The arriving law for (P2) is now
+\[
+    \nu_{r,\phi}(\dd z)=
+       \frac{T(x,z)(T^r\phi)(z)}{(T^{r+1}\phi)(x)}\,\dd z
+\]
+relative to the orbit reference measure. Condition (P6) under this law obstructs the chosen depth. To exclude all depths one must have such a bound at each depth or use the stationary-transition version above.
+
+\status{The product counterexample establishes a failure of the scalar criterion. Whether Wilson plaquette readings or other physical observables actually satisfy (P6) at the relevant scales remains open.}

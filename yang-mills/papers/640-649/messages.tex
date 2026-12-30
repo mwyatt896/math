@@ -1,0 +1,92 @@
+\pagehead{DCXLIV \quad / \quad 1}{A test using adjacent slices}
+Consider a bridge of $r$ interior slices between $z_0=y$ and $z_{r+1}=v$, with $x$ the extra endpoint in (N2). Write $L=\gamma(x,z_1)+2\sum_{i=1}^r(I-\E_i)$ and denote the bottom of its spectrum by $\lambda$. This is before taking the infimum over $v$. We give a test on the exact bridge, then an example in which including adjacent pairs does more than any increase in the depth of a restricted test.
+
+For any positive function $f$ bounded above and away from zero, put $R_f=Lf/f$. Then
+\[
+              \inf_z R_f(z)\le\lambda\le\sup_z R_f(z).
+\]
+The upper bound uses $f$ itself as a trial. For the lower bound let $z^{(i)}$ be $z$ with coordinate $i$ resampled conditionally. Reversibility gives the identity for real $u$
+\[
+ \langle u,Lu\rangle-\E[R_f u^2]
+ =\sum_i\E\left[f(z)f(z^{(i)})
+ \left(\frac{u(z)}{f(z)}-\frac{u(z^{(i)})}{f(z^{(i)})}\right)^2\right].
+\]
+This is the ground state comparison for a reversible jump operator. On a finite positive bridge a positive minimizing eigenvector makes the comparison exact. Indeed taking absolute values cannot increase its energy, and any zero propagates along all one-coordinate changes by the eigenvalue equation.
+
+\sub{Choose the form of the positive test}
+Let $f(z)=\prod_i a_i(z_i)\prod_{i=1}^{r-1} c_i(z_i,z_{i+1})$ with positive factors. In $\E_i f/f$ every factor outside the triple $(z_{i-1},z_i,z_{i+1})$ cancels. This property makes the lower bound inexpensive to check at fixed slice alphabet even for long intervals.
+
+\status{On a Wilson torus each coordinate is a whole spatial slice. The comparison uses the actual single-slice conditional law. Positive test functions need no input value for a vacuum eigenfunction.}
+
+\pagehead{DCXLIV \quad / \quad 2}{Minimize the ratio by passing two indices}
+Set $c_0=c_r=1$ and write $B(a,c;\dd t)$ for the midpoint law proportional to $T_n(a,t)T_n(t,c)\dd t$. For each position define
+\[
+ \begin{aligned}
+  W_i(a,t,c)&=a_i(t)c_{i-1}(a,t)c_i(t,c),\\
+  D_i(a,b,c)&=2\left(1-
+      \frac{\int W_i(a,t,c)B(a,c;\dd t)}{W_i(a,b,c)}\right).
+ \end{aligned}
+\]
+Then $R_f=\gamma(x,z_1)+\sum_i D_i(z_{i-1},z_i,z_{i+1})$. For continuous positive data on compact spaces, or finite tables, compute
+\[
+ \begin{aligned}
+  M_1(y,b)&=\gamma(x,b),\\
+  M_{i+1}(b,c)&=\min_a\{M_i(a,b)+D_i(a,b,c)\},\\
+  \min_z R_f(z)&=\min_b M_{r+1}(b,v).
+ \end{aligned}
+\]
+Only $a=y$ is allowed initially. At stage $i$ all earlier positions except the two displayed have been minimized out, by induction on $i$. For $d$ states the numerator integral costs $O(d^3)$ operations per position for all $a,c$ together. Including the minimizations gives $O(rd^3)$ arithmetic and $O(d^2)$ working storage for prescribed factors and fixed $x,y,v$. This excludes input formation and bit costs.
+
+\sub{Finding factors}
+In the logarithms of the factors, each fixed-path ratio is concave since its variable terms are negative exponentials of linear functions with positive weights. The minimum is concave as well. In finite dimensions a minimizing path supplies a supporting upper plane by differentiating its ratio. The following certificates can be checked with rational arithmetic independently of any optimization routine.
+
+\status{The calculation separates the depth of the interval from the number of adjacent coordinates entering each factor. It leaves the size of the slice alphabet as a distinct cost.}
+
+\pagehead{DCXLIV \quad / \quad 3}{A strict improvement on the fourth step}
+Take the reversible binary chain $P=sI+(1-s)\mathbf1\pi^\top$ with $s=27/200$ and $\pi(1)=1/200$. Write $b_{ac}=P_{a1}P_{1c}/(P^2)_{ac}$, the probability of a one in the middle, and $h_a=b_{a1}-b_{a0}$ on this page only. The two interior binary variables of the bridge with ends $a,c$ have regression slopes $h_a,h_c$ in the two directions. Their product is squared correlation. Consequently
+\[
+ \gamma(a,c)=2(1-\sqrt{h_a h_c}),\qquad
+ G<\gamma<G+10^{-5}\quad\text{entrywise},\qquad
+ G=\begin{pmatrix}1.76197&1.41603\\1.41603&.56732\end{pmatrix}.
+\]
+The enclosures follow by squaring positive rational numbers.
+
+\sub{Depth three fails}
+Set $x=y=v=1$. In binary lexicographic order from $000$ to $111$, take the eight values of $f$ to be
+\[
+             (100,142,316,411,228,423,561,816).
+\]
+Substitution with the upper enclosure gives $\max_z R_f(z)<.987$. The repeated endpoint in (N2) gives $\Delta_3<-.013$.
+
+\sub{Depth four passes}
+Take $a_i(t)=A_i^t$ and $c_i(t,u)=C_i^{tu}$ where
+\[
+ A=(2.098,3.159,2.550,1.360),\qquad C=(.775,.683,.971).
+\]
+With $C_0=C_4=1$ put $w=A_i C_{i-1}^a C_i^c$. The cost is $D_i(a,b,c)=2(1-(1-b_{ac}+b_{ac}w)/w^b)$. Starting the recursion at $G$ gives a minimum above $1.029$ for all eight triples $x,y,v$. Thus $\Delta_4>.029$.
+
+\status{The script checks all ratios directly and independently recomputes the minima from the two-index recursion. The obstruction here concerns a test. The true energy of this chain at stride one is $-\log s$.}
+
+\pagehead{DCXLIV \quad / \quad 4}{Why individual factors fail at every depth}
+Keep $x=y=1$. For $f=\prod_i t_i^{z_i}$ with any $t_i>0$ and any probability $\nu$ on paths, set $b_i=b_{z_{i-1},z_{i+1}}$, $u_i=\E_\nu[(1-z_i)b_i]$ and $d_i=\E_\nu[z_i(1-b_i)]$. Averaging $R_f$ bounds its minimum above by
+\[
+ \E_\nu\gamma(1,z_1)+2\sum_i[u_i(1-t_i)+d_i(1-1/t_i)]
+ \ \le\ \E_\nu\gamma(1,z_1)+2\sum_i(\sqrt{u_i}-\sqrt{d_i})^2.
+\]
+The last step is arithmetic--geometric mean. Every positive product of individual binary factors has this form up to scale. Use the following auxiliary law on six bits, first bit most significant.
+\[
+\begin{array}{c|rrrrrr}
+ \text{binary word as integer}&16&21&40&42&48&52\\
+ 10^4\,\nu&1706&554&2370&1648&1674&2048
+\end{array}
+\]
+For $1\le r\le5$ use the first $r$ bits and $v=1$. The five upper bounds are respectively below $.773,.856,.924,.966,.997$.
+
+For $r\ge6$ take $v=0$ and append the exact bridge from bit six to $v$. Each $i>6$ has $u_i=d_i$ by conditioning. In the sixth term only, replace $z_7$ in the average of $b_6$ by a Bernoulli variable of parameter
+\[
+  t(c)=P_{c1}(P^{r-6})_{10}/(P^{r-5})_{c0}\in[0,P_{c1}],
+  \qquad c=z_6 .
+\]
+The interval follows since $(P^j)_{10}\le(P^j)_{00}$. The displayed upper bound is convex in the two parameters by concavity of geometric mean. At all four rectangle corners it is below $.997$ by rational enclosure of the roots.
+
+\status{At each depth some outer endpoint defeats every individual-factor lower certificate based on the minimum ratio. Including neighboring pairs passes at depth four. This separation concerns the certificate class, even though the exact quantity in (N2) is nondecreasing in depth.}

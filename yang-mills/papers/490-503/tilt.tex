@@ -1,0 +1,159 @@
+\pagehead{DI \quad / \quad 1}{Rare questions on a Wilson patch}
+The loss $1/p$ in CDXCIV (P5) raises a natural question. Can a very rare reading of the patch persist? We move the Gaussian comparison inside an operator norm. This requires a reflection argument on the whole ring, since the two end weights used to test the norm need not respect spatial reflection.
+
+Use the setup, patch $W$, comparison law $\nu$ and coordinates of CDXCIV. Restrict to $1\le k\le h^{1/64}$, set $R=kh$, and take $\beta\ge h^{14}$. The spatial periods are even and at least $100h^{7/2}$. Place the patch inside a time slab of length $b$, at least $10M$ steps from both ends, where $M=\lceil h^{21/8}\rceil$. Work on the stationary cylinder. For a bounded reading $F$ let $T_F$ be the operator defined by
+\[
+       \langle u,T_F v\rangle=\E[\overline{u(L)}Fv(R_{\rm cap})],
+       \qquad T_1=K^b ,
+\]
+where $L,R_{\rm cap}$ denote the full cap slices. In particular, the right cap here is distinct from the patch scale $R$. We claim
+\[
+       \boxed{\sup_{|F(W)|\le1}
+          \|T_F-\nu(F)K^b\|\le C k^7 h^{-1/8}.}\tag{X1}
+\]
+The estimate refers to real or complex tests. It is enough to prove the bilinear bound for arbitrary nonnegative $u,v$ of unit norm, by decomposing real and imaginary parts. Write $\mathbb E_w$ for integration with weight $w=u(L)v(R_{\rm cap})$ and $\tau=\mathbb E_w1\le1$. Do not divide by $\tau$.
+
+\status{The proof only needs ordinary Wilson weights, the rough-face estimate (G1) and the frame and Gaussian calculations in CDXCIV. The exponent is deliberately conservative. The final exit bound applies even if the probability of the tested question tends to zero arbitrarily fast.}
+
+\pagehead{DI \quad / \quad 2}{Moments under arbitrary end weights}
+For any bounded nonnegative insertion $H$ in the slab the alternately reflected full-ring identity gives
+\[
+ \|T_H\|=\lim_{n\to\infty}
+    \left(\E_{\rm ring}\prod_{j=1}^{2n} H_j\right)^{1/(2n)} .\tag{X2}
+\]
+The time period is $2nb$. Each $H_j$ is the original insertion in its own slab, reversed on alternate slabs. Indeed the expectation equals $\tr[(T_H T_H^*)^n]/\tr K^{2nb}$ by the same cancellation as XV (F2). The identity works for a nonnegative weight in place of an indicator by integration of the bridge kernels. All weights used here are bounded at fixed parameters.
+
+For any face $p$ strictly inside the slab, apply (X2) to $e^{c_0\beta V_p}$ for a fixed $0<c_0<1/2$. All copies of this face are distinct, so (G1) bounds the norm by a constant. Thus for any deterministic convex combination of interior face energies
+\[
+         B=\sum_p\theta_p\beta V_p,\qquad
+         \mathbb E_w e^{c_0 B}\le C .\tag{X3}
+\]
+This uses Jensen and holds for every pair of end weights. We may combine finitely many deterministic weighted averages into one and adjust constants.
+
+\sub{What is lost by tilting}
+For transformed links $A_l$ in a coordinate frame based at the origin, a link within radius $r$ requires only $Cr$ elementary faces, by sliding one unit step past each subsequent segment. Consequently the pointwise bounds
+\[
+   |X_p|\le C\sqrt{\beta V_p},\qquad
+   d_\rho(A_l,1)\le C r\,\beta^{-1/2}(1+B_l)^{1/2}
+\]
+hold with a deterministic average $B_l$ as in (X3). Use the same signed coordinate paths as in XIV. The stronger square-root dependence on $r$ proved for the full ring is not assumed here.
+
+
+\pagehead{DI \quad / \quad 3}{First cancel the total area}
+Write $H_0=k^2h^{3/2}$ and $\gamma_0=k^3h^{-1/8}$. Let $f$ be a deterministic Lie-valued face test supported in a cube of radius $CR$ at the patch origin. Assume
+\[
+ \|f\|_1\le C H_0,\qquad \|f\|_2\le Ch^{-1/2},
+ \qquad \sum_x f_{\mu\nu}(x)=0\ \text{for each orientation}.
+\]
+Put $Y=\langle f,X\rangle$ in any one coordinate frame. Use the cutoff inverse at radius $M$, exactly as in CDXCIV, part 3,
+\[
+        g=\chi(\cdot/M)\Delta^{-1}f,\quad a=d^*g,\quad z=dg,
+             \qquad r=f-\Delta g .
+\]
+The first-difference Green bound summed in shells gives $\|a\|_\infty\le CH_0$ and $\|a\|_1+\|z\|_1\le CH_0 M$. In the cutoff annulus the zero sum allows subtraction of the kernel at the origin. The Green bounds through order two yield $|\nabla^j\Delta^{-1}f|\le CH_0 R M^{-3-j}$ for $j=0,1$. Applying the cutoff commutator gives $\|r\|_1\le CH_0 R/M$.
+
+\sub{Pointwise score error}
+For the infinitesimal variation $D_a$ of XIV, CDLXX, part 5,
+\[
+          |Y-D_a(\beta S)|\le C\gamma_0(1+B). \tag{X4}
+\]
+Indeed the error per face incidence in XIV (P5) is bounded by $C|a_l| M(1+B')/\sqrt\beta$ using part 2 and the arithmetic-geometric mean inequality. The cube estimate of XIV (P3) likewise gives $|(dX)_c|\le CM(1+B'')/\sqrt\beta$ pointwise. Pair with $z$ and also use the residual bound against $X$. The total coefficient is at most $C(H_0M^2/\sqrt\beta+H_0R/M)\le C\gamma_0$. Combine the averages with their deterministic absolute weights.
+
+\pagehead{DI \quad / \quad 4}{An exponential bound from a small score error}
+For the same deterministic variation,
+\[
+                      |D_aY|\le C h^{-1}(1+B).
+\]
+The leading term $\langle f,da\rangle$ equals the squared norm of the projection of $f$ onto curls, since the cutoff is one around the support. It costs at most $\|f\|_2^2$. In differentiating each face at fixed base path the rotation and logarithm errors are bounded by $CR\|a\|_\infty(1+B')/\sqrt\beta$ as in XIV (P6). Differentiating the base path also costs this much since the path has length $O(R)$. Multiply by $\|f\|_1$. The resulting coefficient $CH_0^2R/\sqrt\beta$ is at most $Ch^{-1}$ in the given range of $k$.
+
+Put $L(t)=\mathbb E_w e^{tY}$. All varied links are strictly interior and the variation is divergence free for Haar. Integration by parts gives
+\[
+ L'(t)=\mathbb E_w[e^{tY}(Y-D_a(\beta S)+tD_aY)] .
+\]
+This remains valid for measurable end weights by disintegrating over the caps. For $0\le t\le c/\gamma_0$, the coefficient of $(1+B)$ on the right is at most $C\gamma_0$ in absolute value, since $h^{-1}\le\gamma_0^2$. The elementary inequality $xy\le x\log x-x+e^y$ applied with $x=e^{tY}$ and $y=c_0 B$ gives
+\[
+       L'(t)\le C\gamma_0\{L(t)+ c_0^{-1}tL'(t)+C'\}.
+\]
+Take the constant $c$ sufficiently small to absorb the derivative. Since $L(0)\le1$, integration gives $L(t)\le C$. Negating $f$ yields the other sign, so
+\[
+                 \|T_{\exp(tY)}\|\le C,\qquad |t|\le c/\gamma_0 .
+                 \tag{X5}
+\]
+This argument only bounded exponential moments for tests with zero signed total area. The next step removes that restriction.
+
+
+\pagehead{DI \quad / \quad 5}{Reflect the exponential before taking roots}
+Remove the zero-sum hypothesis in part 3. First take only one orientation, choose a spatial in-plane axis $j$, and put it last in the coordinate paths. Take the part of $Y$ on the positive side $x_j\ge0$, denoted $Y_+$. Reflect in $x_j=0$, writing $\theta Y_+$ for the reflected function of the links. It is the negative of the corresponding sum on the mirror faces. Indeed reflection reverses orientation, the base shifts by one step in direction $j$, and its conjugation is absorbed exactly by the last straight path. Thus $Y_++\theta Y_+$ is balanced and satisfies the two size bounds of part 3.
+
+Use the full periodic law in (X2). In this law reflection in the spatial plane and its opposite cut separates conditionally independent halves of identical reflected law. The product $D=\prod_{\ell=1}^{2n}\exp(tY_{+,\ell})$ is supported on one such half, including the cut. Time reversals commute with this spatial reflection. Conditional Jensen gives
+\[
+               (\E_{\rm ring}D)^2\le\E_{\rm ring}[D\,\theta D].
+\]
+The right side has the balanced exponential in every slab. Taking $2n$-th roots by (X2) and then using (X5) proves
+\[
+                \|T_{\exp(tY_+)}\|^2
+                    \le \|T_{\exp(t(Y_++\theta Y_+))}\|\le C .
+\]
+In particular $\mathbb E_w|Y_+|\le C\gamma_0$ by both signs. The negative half works identically.
+
+To change back to a prescribed frame, interchanging whole coordinate segments uses at most $CR^2$ faces. The transported color error paired with $X_p$ then costs at most $CR^2/\sqrt\beta$ in weighted first moment by (X3) and Cauchy--Schwarz. Thus after summing the orientations,
+\[
+             \mathbb E_w|\langle f,X\rangle|
+                 \le C(\gamma_0+H_0 R^2/\sqrt\beta)
+                 \le C'\gamma_0 .\tag{X6}
+\]
+No spatial symmetry was imposed on either cap weight.
+
+\pagehead{DI \quad / \quad 6}{Return to the unbalanced coarse loops}
+Use the patch coordinates $Y_i=\sqrt{\beta/h}\,\ell(C_e)_i$ of CDXCIV, where here $i$ abbreviates the chord and color. Use its face fillings $f_i$ and the near cutoff $N=4R$. The residual $\epsilon_N$ is supported in a cube of radius $CR$ with $\|\epsilon_N\|_1\le CH_0$ and
+$\|\epsilon_N\|_2\le C H_0/N^2\le Ch^{-1/2}$. Thus (X6) applies in the original frame without balancing the loops.
+
+For the near score use $D_i=D_{a_N}$ and the matrix $Q$ of CDXCIV. The estimates under the end weights become
+\[
+ \mathbb E_w|D_i(\beta S)-Y_i|\le C\gamma_0,\qquad
+ \mathbb E_w|D_iY_j-Q_{ij}|\le C k^5 h^{-3} .\tag{X7}
+\]
+Indeed (X4)'s score and cube computation with $N$ in place of $M$ costs $C H_0R^2/\sqrt\beta$ plus the residual in (X6). Approximating the logarithm by the face sum as in CDXCIV, part 3 costs at most $CR^4/\sqrt{\beta h}$ using the crude link bound of part 2. For the derivative, a prefix of $O(R)$ transformed links costs at most $CR^2/\sqrt\beta$ in weighted first moment. Multiply by $CRH_0/\sqrt h$ for all insertions. This gives the second bound with the same leading term $Q_{ij}$.
+
+\sub{The tilted comparison}
+The CDXCIV Gaussian interpolation uses no differentiation of the end weights. Its comparison measure now has mass $\tau$ and covariance $Q$ after normalization. For smoothing radius $h^{-1}$ the integrated discrepancy is at most
+\[
+               C k^4\gamma_0+C k^{13} h^{-3}\log h.
+\]
+Here the number of colors times chords is $O(k^4)$ and $Q\ge I/16$. These derivative bounds hold for every fixed pair of end weights.\par
+
+
+\pagehead{DI \quad / \quad 7}{A uniform exit bound down to arbitrary event mass}
+In undoing the smoothing the weighted cutoff tail on the chords is at most $Ck^4 R^4/\beta$ by the same crude link estimate. Each distributed chord translation of CDXCIV, part 7, fixes the two caps, preserves Haar, and obeys
+\[
+             \mathbb E_w(D_v(\beta S))^2
+                      =\mathbb E_w D_v^2(\beta S)\le C\tau .
+\]
+Thus the identical translation-in-variation argument costs $Ck^4/h$ in desmoothing. The covariance replacement costs $Ck^4\log h/h$. Gauge rotations at the patch vertices leave the end weights fixed, so the tree is still independent Haar after normalization when $\tau>0$. Together these bounds give (X1) since all terms are bounded by $C k^7 h^{-1/8}=:\eta$. The estimate tends to zero even at $k=h^{1/64}$.
+
+Take an event $A$ on the patch with any mass $p>0$, and repeat it every $b$ steps. By (X1) with the constant end weights, $|\nu(A)-p|\le\eta$. Hence the operator $T_A=T_{\mathbf1_A}$ has norm at most $p+2\eta$. The probability of three consecutive hits equals $\langle 1,T_A^3 1\rangle$ by the ordinary slice Markov property. Both $\|T_A1\|$ and $\|T_A^*1\|$ are at most $\sqrt p$ by conditional Jensen. Subtracting two exit flows for the lower bound now gives
+\[
+       \boxed{\Pr(A_1^c\mid A_0)\ \ge\ (1-p-2\eta)/2 .}\tag{X8}
+\]
+For a single-slice event with even $b$, center the observation in its slab. Then $T_A=K^{b/2}\mathbf1_A K^{b/2}$ and $\|\mathbf1_A K^b\mathbf1_A\|=\|T_A\|$. Bounding the two-hit probability gives $1-p-2\eta$ directly.
+
+\status{This excludes even very rare persistent questions on one such patch at the stated stride. A global function of many patches need not inherit this estimate. The two-cap test also leaves physical continuum reconstruction open.}
+
+
+\pagehead{DI \quad / \quad 8}{Adaptive spatial queries with no location count}
+The estimate also holds with a common exterior multiplier. For a given patch let $\mathcal O$ be all links in its slab outside distance $12R$ of the root. For every bounded measurable $F(W,\mathcal O)$ of norm at most one,
+\[
+ \left\| T_{F(W,\mathcal O)}
+              -T_{\int F(x,\mathcal O)\,d\nu(x)}\right\|
+                               \le \eta . \tag{X9}
+\]
+Indeed (X3)--(X6) are estimates on the absolute error under the end weights and require no exterior multiplier. They bound the errors in the near integration by parts even if the exterior argument of $F$ is arbitrary. The near variation has support within $8R+O(1)$ and leaves the exterior fixed. The final translations and gauge changes also fix it. Thus the CDXCIV joint comparison works with the same constants. In particular, the larger radius $M$ limits the distance from the caps, but only the shorter radius limits neighboring observations.
+
+Consider a rule querying at most $r$ patches in this slab. It chooses the first patch without seeing the field and each next patch from its previous replies. Require along every possible transcript that each new patch lies in the exterior of each earlier one, and all have the prescribed cap margins and size bounds. The final output is bounded by one. Independent private random seeds are allowed.
+
+Replace the first reply by an independent draw from its comparison law. The entire remaining computation, for any first reply, uses only the exterior, so (X9) costs at most $\eta$ in operator norm. Conditional on the independent model replies already inserted, the next query location is fixed. Apply (X9) successively and average over these independent choices. If $F$ denotes the output and $c$ its expected value in the model with fresh independent replies at each call, then
+\[
+                       \|T_F-c K^b\|\le r\eta .\tag{X10}
+\]
+There is no union over candidate addresses. Equation (X8) follows with $r\eta$ for binary outputs repeated with fresh seeds each stride. This excludes even rare persistent answers with $r\eta=o(1)$ under these observation restrictions.
+

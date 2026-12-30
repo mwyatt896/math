@@ -1,0 +1,92 @@
+\pagehead{CDXXV \quad / \quad 1}{A one-link estimate at every coupling}
+Use the periodic four-dimensional Wilson law with a nontrivial unitary action representation $\rho$ of dimension $d$ on a compact connected simple Lie group $G$. Fix a bi-invariant metric and write $D=\dim G$. For an orthonormal basis $X_j$ use the convention
+\[
+ -\sum_j d\pi(X_j)^2=c_\pi I,\qquad
+ c_\rho=\frac1d\sum_j\tr(-d\rho(X_j)^2),\qquad \Lambda=6c_\rho/D .
+\]
+The first formula is for an irreducible unitary $\pi$. The second allows a reducible action. Since the algebra is simple, the invariant form $-\tr(d\rho(X)^2)/d$ equals $(c_\rho/D)\|X\|^2$.
+
+Given all other links, $g$ has density proportional to $\exp(\beta h(g))$ against Haar, where $h(g)=\sum_{k=1}^6\Re\tr\rho(gu_k)/d$ for six fixed staples. We may reverse plaquette orientations. For every nontrivial $\pi$,
+\[
+ \left\|\E_e\pi(g)\right\|_{\rm op}\le r_\pi,\qquad
+ r_\pi=\left(\frac{\beta\Lambda}{\beta\Lambda+c_\pi}\right)^{1/2}.
+\]
+Here $\E_e$ is the conditional average on this link. The estimate is uniform over every exterior, including frustrated staples.
+
+\sub{Proof}
+Differentiate along $\exp(tX)g$. Then $-X^2h\le\Lambda\|X\|^2$ since $-d\rho(X)^2$ is positive semidefinite and each $\rho(gu_k)$ unitary. Integration by parts gives
+$\E_e(\beta Xh)^2=-\beta\E_e X^2h\le\beta\Lambda\|X\|^2$.
+Thus the map sending coefficients to a linear combination of the scores $\beta X_jh$ has norm at most $\sqrt{\beta\Lambda}$ in conditional $L^2$, also for complex coefficients. Its adjoint has the same bound.
+
+For a unit vector $v$, set $Q=\pi(g)v$ and $w=\E_e Q$. Integration by parts gives $d\pi(X_j)w=-\E_e[(Q-w)\beta X_jh]$. Apply the adjoint bound to each coordinate and sum to obtain
+\[
+ c_\pi\|w\|^2\le\beta\Lambda\,\E_e\|Q-w\|^2=\beta\Lambda(1-\|w\|^2).
+\]
+Connectedness gives $c_\pi>0$. The same norm bound holds for reversed links by taking adjoints. For the round fundamental $\mathrm{SU}(2)$ action, $c_\rho=3$ and $\Lambda=6$. Aligned staples give $1-I_2(6\beta)/I_1(6\beta)\sim1/(4\beta)$ by CDXXVIII, matching the first-order loss in the estimate.
+
+\pagehead{CDXXV \quad / \quad 2}{Integrate almost the whole perimeter}
+For $b\ge2$ use a spatial square of side $b$ in a torus with spatial periods at least $4b$. Read its holonomy by $F=\tr\pi(\mathrm{Hol})/\dim\pi$ for nontrivial irreducible $\pi$. Mark every horizontal link on the square, and every vertical link except the first and last on each side. This gives
+\[
+ L=4b-4 \quad\text{marks on one square}.
+\]
+No elementary face contains two marks. Adjacent collinear links share no face, opposite sides are at least two steps apart, and the vertical end links have been excluded.
+
+Take the four copies at fine times $\pm(r+1)b,\ \pm(r+2)b$ with temporal period at least $(2r+5)b$. Denote the union of their marks by $S$. No face connects two marked times. Given $S^c$, the links in $S$ are independent because each Wilson factor involves at most one. This conditioning retains the full return through the ring.
+
+\sub{Use the zero trial}
+Put $P^{(0)}=\Re(\overline{JU}\,U)$, the integrand $P_z$ with $s=0$. In each square take conditional means inside the ordered matrix product. Every remaining link acts by a unitary matrix, and each averaged link costs at most $r_\pi$ in norm. The conditional normalized trace therefore has modulus at most $r_\pi^L$. Independence across the four squares now gives
+\[
+ J_0=P^{(0)}-\E[P^{(0)}\mid S^c],\qquad
+ \E J_0=0,\qquad |P^{(0)}-J_0|\le4r_\pi^{2L}.
+\]
+This is an explicit correction at every exterior. Only one-link integrals and matrix products are required. With fixed representations and $b/(1+\beta)\to\infty$, the error tends to zero. In particular it vanishes on the translated smooth configurations of CDXXIV.
+
+\status{This estimate also suppresses correlations of the unscaled square with any bounded reading outside the marks. A small prediction error can result from losing the physical signal itself. The argument gives no rate in the physical propagation time.}
+
+\pagehead{CDXXV \quad / \quad 3}{What a correction must cost}
+Specialize to fundamental $\mathrm{SU}(2)$ for both action and reading. The square readings are real. Allow any trial $s$ and $0<z<1$. Consider a finite sum of one-link controls
+\[
+ J_0=\sum_j(H_j-\E_{e_j}H_j),\qquad
+ \epsilon=\E[(P_z-J_0)_+].
+\]
+Use integrable real $H_j$. Let $\ell_j$ bound its Lipschitz constant in the indicated link alone, in the Euclidean distance of unit quaternions. For now the bounds are deterministic. Repeated links are allowed.
+
+Put $a_-=JU$, $a_+=U$, and use the test
+\[
+ W=(a_-a_+-a_+^2)_+,\qquad 0\le W\le 1 .
+\]
+The upper bound follows by maximizing over $a_+$ at fixed $|a_-|\le2$. Completing the trial square gives $P_z\ge a_-a_+-a_+^2$. Thus $WP_z\ge W^2$. Since each link occurs in at most one of the four squares, $W$ is $6$-Lipschitz in each link. Indeed the two partial derivatives before clipping are bounded by $2$ and $6$, and the trace divided by two is $1$-Lipschitz.
+
+\sub{Estimate under the original distribution}
+For a conditional link $g$ and a staple completion $v$ making an incident face $p$ the identity, $\|g-v\|^2=2V_p$. With $g'$ an independent conditional copy, the covariance formula gives
+\[
+ \begin{aligned}
+ \E[W(H_j-\E_{e_j}H_j)]
+ &\le 3\ell_j\,\E\|g-g'\|^2
+ \le 6\ell_j\,\E\|g-v\|^2\\
+ &\le 18\ell_j/\beta .
+ \end{aligned}
+\]
+The middle inequality uses the conditional mean as the best constant. The last uses $\E V_p\le3/(2\beta)$ from IX, p.~35. Consequently for $\beta>0$,
+\[
+ \E W^2\le\epsilon+(18/\beta)\sum_j\ell_j .
+\]
+
+\pagehead{CDXXV \quad / \quad 4}{The linear cost is attained}
+As $b/(1+\beta)\to\infty$ the four square holonomies converge jointly to independent Haar variables. Conditional products of irreducible matrix coefficients vanish whenever any representation is nontrivial by the marked-link bound. Their span is uniformly dense by Peter--Weyl. Hence $c_0=\lim \E W^2>0$. Each Haar half trace has full support on $[-1,1]$. With positive limiting probability $a_->3/2$ and $1/2<a_+<1$, where $W\ge1/4$. For $\beta\to\infty$ and $\epsilon\to0$ this forces $\liminf\sum_j\ell_j/\beta\ge c_0/18$.
+
+\sub{A matching construction}
+Order all $4L$ marks and put $H_1=P^{(0)}$, $H_{j+1}=\E_{e_j}H_j$. Their controls telescope to the collective correction since the marked variables are conditionally independent. If $k$ earlier marks in the same square have been integrated, the current slope is at most $2r_\pi^k$. None of the earlier staples uses that link. The trace is linear in its quaternion, each previous factor has norm at most $r_\pi$ and the other time difference has modulus at most two. As $r_\pi^2=2\beta/(2\beta+1)$ here,
+\[
+ \sum_j\ell_j\le 8\sum_{k=0}^{L-1}r_\pi^k\le 8/(1-r_\pi)=O(1+\beta).
+\]
+
+\sub{Allow the slopes to follow the field}
+Let each $\ell_j$ be measurable outside its own link, with $\sum_j\ell_j\le B$ pointwise. Assign $\ell_j/B$ to a fixed incident face $p(j)$, adding any unused mass to one fixed face. For these weights $w$ the covariance proof gives
+\[
+ \E W^2\le\epsilon+12B\,\E\sum_iw_iV_i
+ \le\epsilon+\frac{12B}{t\beta}(\log C_t+2A_*).
+\]
+The last step requires the menu hypotheses of CDXXVII. Bounded information cost $A_*$ still requires $B$ of at least linear order in $\beta$ for vanishing error.
+
+\status{This lower bound prices one-link sensitivity for an expected positive part. It allows no extra translation corrections and makes no lower claim for the signed mean alone.}

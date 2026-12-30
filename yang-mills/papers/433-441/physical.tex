@@ -1,0 +1,94 @@
+\pagehead{CDXXXVI \quad / \quad 1}{A nonabelian test of the boundary rate}
+Consider the two-dimensional fundamental $\mathrm{SU}(2)$ Wilson cylinder of CDXIX, with $d\ge3$ spatial links and time period $P=Nb$ in fine steps. One stride contains $b$ steps. Haar class measure is $\pi(d\theta)=(2/\pi)\sin^2\theta\,d\theta$. The one-step transition on spatial holonomy classes has kernel
+\[
+ K(v,w)=\sum_{p\ge0}\lambda_p\,\chi_p(v)\chi_p(w),\quad
+ \chi_p(\theta)=\frac{\sin((p+1)\theta)}{\sin\theta},\quad
+ \lambda_p=\left(\frac{I_{p+1}(\beta)}{I_1(\beta)}\right)^d .
+\]
+Here $\beta>0$, $\lambda_0=1$ and $q=\lambda_1$. Temporal link integration projects onto class functions. Convolution on each spatial link by the normalized Wilson density gives the displayed character multiplier, as in CDXXVI. Equivalently multiply a holonomy representative by an independent central increment whose law is the $d$-fold convolution of that density and take its class. The ring is the cyclic product of $K$ divided by $\tr K^P$.
+
+\sub{Resample two short bands}
+Take a bounded centered reading of the classes in $[0,b]$. Predict it on the pair of slices $(-j,b+j)$, with predictor $H_j$ and $V_j=\E|H_j|^2$. Let $1\le s\le j$ and $P>b+2j+2$. Resample the $s$ spatial slices inward at either end including the two prediction slices, and \emph{all} temporal connectors between the two pins of each band, including the connectors to the pins. This is an allowed set in X, CDXXXII. Call the squared residual $u_{j,s}$ and put $\Delta_j=V_j-V_{j+1}$.
+
+For $m=b+2j-2s$ and $D_m=\sup K^m/\inf K^m$,
+\[
+ \boxed{\left(1-\frac{D_m}{s+1}\right)\Delta_j
+                 \le u_{j,s}\le\Delta_j .} \tag{C1}
+\]
+The supremum and infimum range over both arguments. Integration through the entire band leaves only its two holonomy classes. Keeping the end connectors fixed would require another argument.
+
+\pagehead{CDXXXVI \quad / \quad 2}{Changing the order of increments}
+Fix the outer classes $O$ at $-j-1,b+j+1$. In a reference experiment start at their representatives and run independent walks inward for $n=s+1$ steps, using reversibility on the right. Pair the two increments at step $i$ into $g_i$ in the product group. They are independent identically distributed central elements. The first pair of new classes gives $Y=H_j$ and the final pair gives the inner pins $Z$.
+
+Given $O$, the actual law on the two paths is this reference law tilted by $K^m(Z_{\rm left},Z_{\rm right})$. This is the middle segment between the inner pins. The remaining return factor depends only on $O$. By the Markov property the band residual is the residual given $O,Z$. The full decrement is the residual given $O$ alone, since prediction from those outer pins equals $H_{j+1}$.
+
+\sub{Loss under the reference law}
+At fixed $O$ write $Y=f(g_1)$. For consecutive increments the transformation
+\[
+             (g,h)\longmapsto (h,h^{-1}gh)
+\]
+preserves the ordered product and the joint law by centrality. It moves the second increment one place earlier unchanged. Thus any $g_i$ can be moved to the front without changing $Z$. With subscript zero for the reference law,
+\[
+ \E_0[Y\mid O,Z]=
+ \E_0\left[n^{-1}\sum_i f(g_i)\mid O,Z\right].
+\]
+The variance of the right side at fixed $O$ is at most $\operatorname{Var}_0(Y\mid O)/n$ by independence. The tilt depends only on $Z$, so the conditional prediction at $O,Z$ is unchanged. Its variance under the tilt is at most the upper density ratio times its reference variance. The variance of $Y$ is at least the lower density ratio times its reference variance. Both follow by minimizing over constants. The ratio of the two density bounds is $D_m$. Subtract the predicted variance and average over the true law of $O$ to obtain (C1).
+
+\status{The increment argument holds for central walks on compact groups. The explicit bounds below use the spatial circle and its character spectrum.}
+
+\pagehead{CDXXXVI \quad / \quad 3}{A reading that survives refinement}
+Take $f=\chi_1/2$, $G=f(X_0)-f(X_b)$ where $X_t$ is the spatial holonomy class at fine time $t$. Let $b,\beta\to\infty$ with $bd/\beta\to\tau\in(0,\infty)$ and $ab=\ell$ fixed. Then $q^b\to e^{-3\tau/2}$ by CDXXVIII, part 2. In the long-ring limit the reflected pairing at $2k$ strides tends after refinement to
+\[
+       (1-e^{-3\tau/2})^2 e^{-3k\tau}/4 .
+\]
+Indeed in stationarity $Kf=qf$ and $\|f\|^2=1/4$. The return kernel tends uniformly to one as $N$ grows with fixed $k$, uniformly for sufficiently fine meshes, by the following bound.
+
+\sub{Uniform estimates in the interior of the ring}
+CDXXVI gives $\lambda_p\le q^p$. Hence for $q^h\le1/16$,
+\[
+ \|K^h-1\|_\infty\le\sum_{p\ge1}(p+1)^2q^{ph}\le5q^h .
+\]
+For $j\ge Jb$, $j\le kb$ with $J$ large, and $N\ge4k+6$, the predictor has the expansion
+\[
+ H_j(x,y)=(1-q^b)q^j h(x,y)+O_{C^1}(q^{2j}),
+ \qquad h(x,y)= f(x)-f(y).
+\]
+In fact the numerator of the bridge prediction is the kernel of
+$K^j(M_f K^b-K^b M_f)K^j$ with $M_f$ multiplication by $f$. The denominator is $K^{2j+b}$. Keeping the constant and fundamental modes in the two outer kernels gives the displayed first-order term. All remaining terms obey the bound by the series above, since the character is a sum of $p+1$ unit exponentials of frequencies at most $p$. The same derivative estimate applies on the group with its round metric.
+
+The two endpoint density is proportional to $K^{2j+b}(x,y)K^{P-2j-b}(y,x)$. Thus $V_j\asymp q^{2j}$ uniformly in this range. All constants may depend on $\tau$.
+
+\pagehead{CDXXXVI \quad / \quad 4}{How sharp is the observed fraction?}
+Use $s_j=\min(j,s)$ with $s$ fixed or $s\to\infty$, $s/b\to0$. Take $j\ge Jb$ in the preceding range. Then $D_m=1+O(q^{2j})$. For growing $s$, (C1) already gives $u_{j,s}/\Delta_j\to1$. For fixed $s$, we show that the fraction tends to $s/(s+1)$ as the mesh is refined and then $J$ increases.
+
+Use an auxiliary law with outer classes independent Haar and the reference walks of part 2. The true density relative to it is proportional to the middle kernel of part 2 times $K^{P-b-2j-2}$ on the outer pair. Thus it is $1+O(q^{2j})$ uniformly. Relative comparisons of squared residuals follow by minimizing over the same predictors under the two laws.
+
+Under the auxiliary law write $R=K\otimes K$, $\psi=H_j$ as a function of a class pair, and $\langle\cdot,\cdot\rangle$ for the Haar pair inner product. The full decrement in this law is
+\[
+     D_0=\langle\psi,(I-R^2)\psi\rangle.
+\]
+Project the residual after observing $O$ onto $h(Z)-q^n h(O)$ with $n=s+1$. Its squared norm is $(1-q^{2n})\|h\|^2$ and the cross moment is $q^{n-1}(1-q^2)\langle\psi,h\rangle$ since $Rh=qh$. Hence the fraction of $D_0$ explained by adding $Z$ is at least
+\[
+ \frac{q^{2n-2}(1-q^2)}{1-q^{2n}}
+ \frac{(1-q^2)|\langle\psi,h\rangle|^2}{D_0\|h\|^2}.
+\]
+The second factor is $1+O(q^j)$. Indeed the seminorm given by $I-R^2$ on a Lipschitz function $v$ is at most $C\sqrt{1-q}\,\operatorname{Lip}(v)$, by comparing the first-step value to the starting value. Each central increment has mean squared chord distance $2(1-q)$ from identity. Apply this to the remainder of part 3. Thus $D_0\asymp(1-q^2)q^{2j}$ and the first factor tends to $1/n$. For fixed $n$ this bounds the auxiliary band fraction above by $1-1/n+o(1)+O(q^j)$, since conditioning on $O,Z$ captures at least this projected part. The density comparison transfers the upper bound to the physical fraction with an additional $O(q^{2j})$ error. Together with (C1) this proves sharpness.
+
+\pagehead{CDXXXVI \quad / \quad 5}{The rate on the cylinder}
+Take the single-step lower estimates $L_{j,j+1}=u_{j,s_j}$ in X, CDXXXII, writing $\mathcal L_k$ for the resulting sum. For fixed $s$ set $\omega=s/(s+1)$, and for $s\to\infty$, $s/b\to0$ set $\omega=1$. Then
+\[
+             \boxed{\lim_{k\to\infty}\frac1k
+                   \liminf_*\mathcal L_k=3\tau\,\omega.} \tag{C2}
+\]
+The same holds with upper limits. The star first refines at fixed spatial circumference and fixed temporal length $N\ell$ on the cylinder, then sends $N$ to infinity. Take $d$ growing proportionally to $b$ for fixed physical circumference on the isotropic mesh.
+
+Indeed the terms before $Jb$ cost at most $\log(4/V_{Jb})=O_\tau(1+J)$ by telescoping. In the remaining range $D_0$ from part 4 and the density comparison give $\Delta_j/V_{j+1}=O(1-q)=O(1/b)$. Thus uniform replacement of the logarithms by their linear terms costs $O(k/b)$ at fixed $k$. By parts 2--4 the fraction of the full loss captured is $\omega+o(1)+O(q^{Jb})$ uniformly there, with the little-oh in refinement. The full log loss from $Jb$ to $kb$ is
+\[
+        \log(V_{Jb}/V_{kb})=2(k-J)b\log(1/q)+O_\tau(1).
+\]
+Take refinement, then large period, then large $k$ and finally large $J$. This proves (C2). The calibrated energy is $3\tau\omega/(2\ell)$. A growing band of vanishing physical width recovers the entire fundamental energy and the corresponding separated signal is nonzero.
+
+\sub{What is special about the circle?}
+The spatial circle has no purely spatial plaquettes. In four dimensions these give additional weights at the intermediate slices. The product-preserving permutation can change those weights. Replacing the resulting costs by a worst-case oscillation would introduce a volume-dependent bound. A transfer of (C1) to that setting needs independent control of the changed conditional law.
+
+\status{This calculation checks the rate mechanism in a process with noncommuting increments on a two-dimensional cylinder. It supplies no estimate of the four-dimensional physical spectrum.}

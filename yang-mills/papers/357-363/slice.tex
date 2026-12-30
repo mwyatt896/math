@@ -1,0 +1,529 @@
+\input{style}
+\def\numtag{CCCLVII--CCCLXIII}
+\hypersetup{pdftitle={A local Wilson probe after repeated sweeps}}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\im}{\operatorname{Im}}
+\begintext
+\pagehead{OVERVIEW \quad / \quad PERIODIC WILSON TIME, II}{A local Wilson probe after repeated sweeps}
+Does smoothing after the block sweep eliminate the slow fluctuation that defeated an earlier estimate? Here we give a counterexample argument for the coupling-independent version of the new test. It uses a bounded, gauge-invariant observation in a spatial cube on one time slice of a periodic four-dimensional $\mathrm{SU}(2)$ lattice.
+
+\sub{The scope of the answer}
+We take the coupling sufficiently weak at each lattice size. This freedom is essential. Nothing here establishes failure on the prescribed interacting trajectory. A proof based only on block geometry, positivity and going sufficiently far into weak coupling would have to confront the example.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.33}
+\begin{tabularx}{\linewidth}{@{}p{.174\linewidth}Xp{.235\linewidth}@{}}
+\toprule
+Step & Result & Scope\\ \midrule
+CCCLVII & One late sweep depth per volume can certify decay. & Conditional\\
+CCCLVIII & Approximate the field in the reflected norm at one separation. & Conditional\\
+CCCLIX & Center concentration and a Gaussian curvature limit. & Fixed periodic lattice\\
+CCCLX & Project the actual block updates onto centered quadratic Gaussian observables. & Fixed lattice, then diagonal\\
+CCCLXI & A local probe with a polynomial lower bound on its time difference. & Rapid weak coupling\\
+CCCLXII & The slow component survives the sweep and violates the heat-filtered test. & Rapid weak coupling\\
+CCCLXIII & Compare block loss with a Wilson diffusion at one time. & Finite inequality\\
+\bottomrule
+\end{tabularx}}
+
+\sub{Reading guide}
+Pages 2--6 give the test and the alternative sufficient condition. Pages 7--18 develop the obstruction. Pages 19--21 give a new comparison at every coupling. The supplements record other ways to test the earlier spatial and temporal hypotheses. The last pages separate the evidence from the outstanding physical work.
+
+\status{Working proofs for review. The explicit calculation concerns a choice of bare couplings. It neither proves nor disproves a physical Yang--Mills mass gap.}
+
+\pagehead{SETUP \quad / \quad THE EXACT TEST}{What must survive the transformation?}
+Use positive links with Haar measure and density proportional to $\exp(-\beta V)$,
+\[
+ V=\sum_p(1-\op{Re}\tr \rho(U_p)/d_\rho).
+\]
+Here $\rho$ is faithful and unitary. The counterexample uses fundamental $\mathrm{SU}(2)$. Take period $P=Nb$ in each direction, lattice spacing $a=\ell/b$, block stride $b$, and $N$ divisible by 12 and at least $m+4$, $m\ge16$. First let $b\to\infty$ at fixed $N$, then let $N$ grow. The sufficient tests also work on the rounded grids of CCCLI with the same finite propagation and $ab\to\ell$ in the ordered limits.
+
+For link set $B$, $P_B$ predicts from its exterior and $Q_B=I-P_B$. Block $B_i$ uses starts within coordinate radius $b-1$ of $bi$. On rounded grids use $c_j=\lfloor jP/N\rfloor$, $b=\lfloor P/N\rfloor$ and starts strictly between $c_{i_r-1}$ and $c_{i_r+1}$ in each coordinate $r$. Write
+\[
+ H=\sum_i Q_{B_i},\quad \En(u)=\langle u,Hu\rangle,\quad
+ R_i=Q_{W_i},
+\]
+where $W_i$ joins $m^4$ consecutive blocks. Order the 16 parity classes lexicographically, time first. Use each $P_{B_i}$ once in that order to obtain $S_0$ and set $D=S_0^*S_0$. Write $T$ for translation of a path observable by $b$ time steps. For $d_f=(I-T)f$ the earlier test W asks for
+\[
+ g\sum_i\|R_i u\|^2\le m^4\En(u)+o(1),\quad
+ u=e^{-sH}S_0D^j d_f,\qquad g>B/c. \tag{1}
+\]
+The error tends to zero at fixed volume for each required pair $j,s$. An unbounded set of fixed integers $j$ and for each such $j$ an unbounded set of fixed $s$ were allowed. We keep those quantifiers.
+
+\sub{The distinction that matters}
+A coupling-independent form of (1) would have to apply along every sufficiently weak bare-coupling sequence for every bounded local test. It suffices for the physical route to check appropriate representatives of a total family of renormalized fields on the selected sequence. The two demands differ in both quantifiers.
+
+\pagehead{SETUP \quad / \quad TWO FINITE ESTIMATES}{Constants and propagation}
+For $n=m+1$, $t=1-5/(n^2+1)$, define
+\[
+\begin{aligned}
+ c&=\left(\frac{5n(n+1)}{6(n^2+1)}\right)^4,\qquad A=t(1+t)^3/8,\\
+ B&=(1-t)(1+t)^3+\frac{(n-3)(n-2)(n-1)(n^2+6n+5)}{n(n^4-1)}-t^4,\\
+ \Gamma&=(cg-B)/A,\qquad K=59^2 .
+\end{aligned}
+\]
+We use the finite comparisons of CCCXLII and CCCXLIV,
+\[
+\begin{split}
+ cm^4\En(u)^2&\le \Big(\sum_i\|R_i u\|^2\Big)(A\|Hu\|^2+B\En(u)),\\
+ \En(S_0 z)&\le K(\|z\|^2-\|S_0 z\|^2).
+\end{split}\tag{2}
+\]
+The first uses the autocorrelation of the weights $j(n-j)$ in each axis with a positive semidefinite correction. The second sums the discarded components using the strictly upper triangular color matrix with entries $2^{\op{popcount}(i\ {\rm xor}\ j)}$ above the diagonal. The exact earlier algebra checks are bundled. For the second comparison the coarser constant $80^2$ also works by counting all other neighboring centers. Either choice suffices below.
+
+\sub{How physical separation enters}
+If the center layers touching $h$ and $d$ have cyclic separation greater than $2p+1$, then
+\[
+ \langle h,F(D)d\rangle=\langle h,d\rangle\qquad
+ (\deg F\le p,\ F(1)=1). \tag{3}
+\]
+Indeed $D^p$ has at most $2p+1$ successive runs of time parity after merging runs. An active prediction can add only opposite-parity neighboring layers. Each discarded defect is orthogonal to the still untouched $h$. The same argument works for a family of orthogonal projections with commuting distant updates, when a layer touches the vector if some defect in that layer acts nontrivially. We use this version in a quadratic space below.
+
+\pagehead{CCCLVII \quad / \quad A SHORTER SUFFICIENT TEST}{One sweep depth per volume}
+Take bounded slab probes with ordinary $L^2$ norms bounded in the ordered limits. Their temporal widths stay bounded in physical units. Use $d=d_f$ and a depth $j_N\to\infty$, fixed before removing the cutoff. For a common $0<q<1$ suppose
+\[
+ \limsup_b\big(\|S_0D^{j_N}d\|^2-q\|D^{j_N}d\|^2\big)\le0 \tag{4}
+\]
+at every sufficiently large fixed $N$. The depth may grow as slowly as desired. The comparison remains meaningful when both norms vanish in the limit.
+
+\textbf{Proof.} The moments $M_i=\langle d,D^i d\rangle$ satisfy $M_{i+1}^2\le M_i M_{i+2}$ by Cauchy--Schwarz. A cutoff limit on $[0,1]$ therefore has nondecreasing consecutive moment ratios, apart from the trivial case of support at zero. Equation (4) bounds the ratio at $2j_N$ by $q$, hence every earlier ratio. Taking a subsequent volume limit gives $M_i\le q^i M_0$ for each fixed $i$, which excludes spectral mass above $q$.
+
+Use $F_p(x)=\mathcal T_p(2x/q-1)/\mathcal T_p(2/q-1)$, with $\mathcal T_p$ the first-kind Chebyshev polynomial. It fixes one, has modulus at most one on $[0,1]$ and at most $2e^{-2p\alpha}$ on $[0,q]$, where
+\[
+ \alpha=\op{arcosh}(1/\sqrt q).
+\]
+Apply (3) with $h$ the reflection of the probe moved backwards by $k$ coarse steps. Choose $2p=k-O_f(1)$. Taking both limits at each fixed $k$ bounds the absolute difference of its reflected moments at $k,k+1$ by $C_f e^{-k\alpha}$. The spectral conclusion is on page 6.
+
+\status{Condition (4) bypasses both the window comparison and the separate removal of auxiliary zero modes. An even weaker sufficient input is a cutoff-limit bound $M_{2j_N}\le C q^{2j_N}$ with $C$ uniform in volume. Use log-convexity between moment zero and that last moment. Neither input is established for the physical trajectory.}
+
+\pagehead{CCCLVIII \quad / \quad 1}{How accurately must a field be represented?}
+Write $S$ for the positive one-step physical transfer, top normalized on slice space, with kernel $k_w$ for $S^w$ against the stationary measure $\pi$. The periodic normalization is $Z_P=\tr S^P$. Let a separated field word occupy a padded slab of $w$ fine steps strictly less than half the circumference, with $aw$ bounded. Write $B$ for its inserted transfer kernel over that slab. Use reflection giving the adjoint kernel for the reflected word. At additional separation $jb$,
+\[
+ C_j(B)=Z_P^{-1}\tr(B^* S^{jb} B S^{P-2w-jb})
+ = Z_P^{-1}\sum_{i,l}\lambda_i^{P-2w-jb}\lambda_l^{jb}|B_{li}|^2 ,
+\]
+in an eigenbasis of $S$. Exponent zero means identity. Write $M=P-2w$, and $C_{\rm rev}$ for the expression at separation $M$ fine steps. Use kernels with finite displayed norms, bounded in the ordered limits for the target at both endpoints. Fixed positive margins keep words away from contacts.
+
+\sub{An approximation criterion}
+For each accuracy $\varepsilon>0$ choose a bounded gauge-invariant slab probe with kernel $B_\varepsilon$ at this same width. Require ordinary $L^2$ norms bounded in the ordered limits for this accuracy and
+\[
+ \limsup_N\limsup_b C_0(B-B_\varepsilon)\le\varepsilon^2 . \tag{5}
+\]
+The sup bound may depend on $N,\varepsilon$ at fixed physical size. The ordinary norm cost may diverge as $\varepsilon\downarrow0$. For probes depending only on the two endpoint slices this is the explicit minimization problem
+\[
+ \frac1{Z_P}\inf_{|h|\le R}\|(B-h k_w)S^{M/2}\|_{\rm HS}^2
+\]
+with pointwise kernel multiplication and the ordinary probe norm also controlled. The inverse density from the earlier conditional-mean estimate is absent. Endpoint probes are one option. If the old conditional prediction has uniformly integrable square at each volume, clip it at a suitable volume-dependent height. Ordinary $L^2$ error bounds reflected error by Cauchy--Schwarz, so the old condition suffices.
+
+\pagehead{CCCLVIII \quad / \quad 2}{Pass the gap through the approximation}
+Assume the physical word correlations converge in the stated order to a positive reconstructed spectral measure at times $j\ell$. Require (4) on the approximants with the same $q$ for every word and accuracy. Assume (5), including the endpoint bounds on page 5. No common cost bound across accuracies is needed.
+
+\textbf{Step 1.} For the error kernel $E$, H\"older in the sum on page 5 gives
+\[
+ C_j(E)\le C_0(E)^{1-jb/M} C_{\rm rev}(E)^{jb/M}.
+\]
+The two approximate endpoint norms are bounded by the ordinary squared probe norm by reflection and Cauchy--Schwarz. Since $jb/M\to0$ in the ordered limits at fixed $j$, the limiting upper error in $\sqrt{C_j}$ is at most $\varepsilon$ by the triangle inequality.
+
+\textbf{Step 2.} Approximate correlations may have only subsequential limits. They still give moments on $[0,1]$. For $\lambda_i>0$ the sum is the $j$th moment of $x=(\lambda_l/\lambda_i)^b$ with mass $Z_P^{-1}\lambda_i^M |(B_\varepsilon)_{li}|^2$. Zero baselines drop out for $jb<M$. Cap $x$ at one. By convexity on $[0,M]$ the change is at most $(jb/M) C_{\rm rev}(B_\varepsilon)$, which tends to zero. Extract limits on the compact interval. For these limits page 4 gives
+\[
+ 0\le\int x^j(1-x)\,d\nu_\varepsilon(x)\le C_\varepsilon e^{-j\alpha}.
+\]
+Hence $\nu_\varepsilon((e^{-\alpha},1))=0$ by testing compact subintervals.
+
+\textbf{Step 3.} The masses stay bounded by (5). Step 1 gives convergence of every moment to that of the target as $\varepsilon\to0$. Polynomial density passes the closed support $[0,e^{-\alpha}]\cup\{1\}$ to the target. On a countable total family, positivity passes the exclusion to almost every component of a phase average. Spectral projections commute with physical time translation. Thus the covered physical space has no energies in $(0,\alpha/\ell)$. The hypotheses include actual reflection covariance, rounded-time convergence and density of the field states. They leave nontriviality and vacuum properties separate.
+
+\pagehead{CCCLIX \quad / \quad 1}{The order of limits in the counterexample}
+\textbf{Claim for review.} For fundamental $\mathrm{SU}(2)$ there is a choice $\beta_b\to\infty$ and a family $0\le f_{b,N}\le1$ supported on a single spatial slice in a cube of side $b+O(1)$ with the following property. For any fixed admissible $m$ and $g>B/c$, at every sufficiently large compatible $N$, the heat-filtered window test (1) fails. In fact it fails for all sufficiently large fixed $j$ and then all sufficiently large fixed $s$, with the cutoff limit taken at each pair. The late sweep comparison (4) also fails for this probe for any fixed $q<1$.
+
+We first send $\beta\to\infty$ on a fixed torus to derive estimates, then make one diagonal choice of $\beta_b$ on page 12. The constants in the fixed-torus proof may grow arbitrarily with $P$. A proof uniform on the physically selected coupling sequence cannot be inferred from this order.
+
+\sub{Four global holonomies}
+Identify $\mathrm{SU}(2)$ with unit quaternions. Then $V=\tfrac12\sum_p |U_p-1|^2$. Fix a spanning tree of the cut-open fundamental cube by site gauge transformations. The remaining link coordinates have product Haar reference by successive changes of variables. Choose one seam link $H_i$ per direction, representing a based fundamental loop. Write every other free link as an error $E_e$ times its reference value, identity off a seam and $H_i$ on seam $i$. Haar invariance gives product coordinates also in these variables. Write $x_i=\im H_i\in\R^3$.
+
+At fixed $P$ there are constants $0<c_P<C_P<\infty$ such that $c_P U\le V\le C_P U$, with
+\[
+ U=\sum_e |E_e-1|^2+\sum_{i<j}|x_i\times x_j|^2 . \tag{6}
+\]
+Each error and each commutator loop has zero winding, so is a finite product of transported plaquette boundaries on this torus. Use the triangle inequality and $|H_iH_j-H_jH_i|=2|x_i\times x_j|$. Conversely, setting the errors to identity leaves just plaquettes equal to identity or seam commutators up to orientation and conjugation. Perturbing their four factors gives the other inequality.
+
+\pagehead{CCCLIX \quad / \quad 2}{Why the adjoint holonomies disappear}
+Let $I(\beta)$ integrate the exponential of minus $\beta$ times the cross-product sum in (6) over the four Haar variables. We need
+\[
+ I(\beta)\asymp\beta^{-3}\log\beta .
+\]
+Near the centers, the imaginary coordinates have density comparable to Lebesgue measure. Take $r=\max_i|x_i|\le1/2$, fixing the index attaining the maximum. Below $\beta^{-1/4}$ the volume is $O(\beta^{-3})$. Above it, hold the largest vector fixed. Each other vector has parallel length at most $2r$ and perpendicular Gaussian integral at most $C/(\beta r^2)$. The radial integral is bounded by
+\[
+ C\int_{\beta^{-1/4}}^{1/2}r^2(\beta r)^{-3}\,dr .
+\]
+For the matching lower bound integrate the three other vectors over cylinders of parallel half-length $r/4$ and perpendicular radius $1/(4r\sqrt\beta)$. Every cross-product then has size $O(\beta^{-1/2})$. For $r\ge1/2$ the two perpendicular coordinates of a Haar unit quaternion have bounded joint density on the disk. Dropping the remaining constraints gives $O(\beta^{-3})$. The same last bound, with a changed constant, holds for $r\ge\epsilon$ for every fixed $\epsilon>0$.
+
+\sub{Consequences at fixed side}
+If $d$ counts the error links, the unnormalized Wilson integral $\mathcal Z(\beta)$ is comparable to $\beta^{-3d/2-3}\log\beta$ by (6) and the three real directions per error link. In particular
+\[
+ \E_\beta \exp(\beta V/2)=\mathcal Z(\beta/2)/\mathcal Z(\beta)=O_P(1).
+\]
+Here the constant depends on side $P$. All scaled plaquette distances $\sqrt\beta\,|U_p-1|$ have bounded moments of every fixed order. The probability of $r\ge\epsilon$ is $O_{P,\epsilon}(1/\log\beta)$. Thus every fixed closed path has adjoint holonomy tending to identity in probability, hence in all finite moments. Center signs themselves can remain random. This is the reason for working with transported curvature and scalar products.
+
+\pagehead{CCCLIX \quad / \quad 3}{A fixed-lattice Gaussian limit by differentiation}
+Use real lattice forms with unweighted inner products, forward exterior difference $d$ and adjoint $d^*$. Let $\mathcal V$ be one-forms modulo closed forms, with inner product $\langle v,z\rangle_M=\langle dv,dz\rangle$. Use the co-closed, mean-zero representatives when needed. Choose fixed lattice paths transporting every plaquette base to one root. Put
+\[
+ X_v=\sqrt\beta\sum_p(dv)_p\,{\rm Ad}_{U_{\rm path(p)}}\im U_p\in\R^3 .
+\]
+Use transports to the root throughout. Two choices with the same root give $o(1)$ differences in all finite $L^p$ norms by page 8 and H\"older. Changing root rotates all vectors by a common rotation up to such errors. The vectors are gauge covariant. Their scalar products are invariant.
+
+\sub{An integration by parts}
+For coordinate link $e$ and root unit vector $a_r$ of color $r$, use the left Lie variation of that link along the transport of $a_r$ back to its initial vertex. Write $\partial_{er}$ for this vector field. The chosen path may contain the link. Its derivative and the Haar divergence of the vector field are bounded at fixed $P$. In every fixed finite $L^p$,
+\[
+ \sqrt\beta\,\partial_{er}V=X_e^r+o(1),\qquad
+ \beta^{-1/2}\partial_{er}X_v^s=\delta_{rs}\langle e,v\rangle_M+o(1). \tag{7}
+\]
+Indeed differentiating $1-\op{Re} U_p$ gives its imaginary part paired with the transported generator with incidence sign. For the second formula differentiating $\im U_p$ gives the same signed generator up to $O(|U_p-1|)$. Transport choices agree in the adjoint limit. Terms differentiating the transporting paths are bounded times the unscaled plaquette deviations after division by $\sqrt\beta$.
+
+Integrate $\partial_{er}$ against the Haar density times $e^{-\beta V}$. The divergence term divided by $\sqrt\beta$ vanishes. Applied to $e^{i\sum_s X_{v_s}^s}$, (7) gives
+$\E[X_e^r e^{i\sum_s X_{v_s}^s}]=i\langle e,v_r\rangle_M\E e^{i\sum_s X_{v_s}^s}+o(1)$.
+By linearity and the characteristic-function equation, the limit is three independent isonormal Gaussian copies on $\mathcal V$. Tightness and passage of moments follow from page 8.
+
+\pagehead{CCCLX \quad / \quad 1}{The sector seen by a scalar observation}
+Use the real symmetric tensor square $\mathcal V^{\odot 2}$, with $v\odot z=(v\otimes z+z\otimes v)/2$ and the inherited inner product. Define
+\[
+ J_\beta(v\odot z)=
+ \frac{X_v\cdot X_z-3\langle v,z\rangle_M}{\sqrt6}.
+\]
+Gaussian fourth moments and page 9 give $J_\beta^*J_\beta\to I$ in operator norm at fixed $P$. This map records centered quadratic functions of the three colors.
+
+Let $\Pi_i$ be the orthogonal projection in $\mathcal V$ onto classes represented by forms supported in block $B_i$. Put
+\[
+ L_i=I-\Pi_i,\qquad P_i^{(2)}=L_i\otimes L_i\big|_{\mathcal V^{\odot 2}},
+ \qquad H_2=\sum_i (I-P_i^{(2)}).
+\]
+We claim that each Wilson prediction acts to leading order by
+\[
+ \|P_{B_i} J_\beta-J_\beta P_i^{(2)}\|_{\rm op}\longrightarrow0 .
+ \tag{8}
+\]
+
+\sub{When one factor is inside the block}
+It suffices by linearity to take $v=e$ one of its links. In (7) perform the integration by parts with $X_z^r$ times an arbitrary bounded function of the exterior. The derivative of that function in the interior direction is zero. The explicit error from the derivative, divergence and action terms tends to zero in $L^2$ before exterior averaging by (7) in $L^4$ and the moment bounds. Thus
+\[
+ \big\|P_{B_i}(X_e^r X_z^r)-\langle e,z\rangle_M\big\|_2\to0 .
+\]
+Summing the colors annihilates the centered product in the limit. No derivatives of an exterior conditional law are needed. This proves (8) on tensors with at least one local factor. The complementary calculation requires comparing two interiors with identical exterior links.
+
+\pagehead{CCCLX \quad / \quad 2}{The part left unchanged by an update}
+Suppose $\Pi_i v=\Pi_i z=0$. Take two conditional replicas in the block, keeping the exterior. Both have the original Wilson marginal. A local gauge construction compares their curvatures.
+
+Translate the block to starts $[1,2b-1]^4$. In a slightly larger nonwrapping box, all vertices incident to exterior links are connected by exterior links there. On the lower faces a link enters from outside. On the upper side outgoing exterior links join the surrounding collar. The remaining vertices have only interior links incident to them. Fix an exterior tree on the pins, common to the two replicas, then attach every free vertex to the pins by interior trees separately in each replica. The gauge transformations agree on the pins, so the exterior links still coincide.
+
+Every local link in the box, including those needed to close incident plaquettes, is now identity up to an error of order $\beta^{-1/2}$ in each fixed finite moment. Indeed tree cycles stay inside a contractible larger box, so their distance to identity is bounded by sums of finitely many plaquette distances. The tree paths can be taken within the collar and the block. Set $u$ equal to the difference of the rescaled imaginary link coordinates, extended by zero outside. In each color the difference of scaled plaquette curvatures is $du$ up to a vanishing error in every finite moment, by expanding the four factors. Untouched plaquettes have identical values.
+
+\sub{Keep a common frame}
+One may choose the root on the pinned collar. Use paths inside the enlarged box for all touched plaquettes. For untouched plaquettes take any paths with that root. The two transports differ by $O(\beta^{-1/2})$ in finite moments since only interior links have changed. Changing from the original root and paths leaves each scalar product unchanged up to a vanishing error by page 9. Thus the difference in either vector in the common frame has leading term $\langle dv,du\rangle$ or $\langle dz,du\rangle$, zero in each color. The scalar replica difference tends to zero in $L^2$. Half its squared norm is the squared prediction loss.
+
+This proves (8) on the complementary tensors. Multilinear expansion covers all tensors. Passing from a fixed basis to operator norm here uses finite dimension at fixed $P$.
+
+\pagehead{CCCLX \quad / \quad 3}{One diagonal carries all finite tests}
+Let $S_2$ be the sweep of the $P_i^{(2)}$ in the original order and $D_2=S_2^*S_2$. Distant local subspaces are orthogonal since their curls have disjoint support. Thus (2), second line, and (3) apply on this space as well. At fixed $N$, $0\le H,H_2\le N^4 I$.
+
+Consider a bounded slice probe $f$ with
+\[
+ J_\beta^*f=\kappa v\otimes v+o(1),\quad
+ J_\beta^*Tf=\kappa Tv\otimes Tv+o(1),\quad \|v\|_M=1,\quad\kappa>0. \tag{9}
+\]
+The next pages construct it. For each $b$ choose $\beta_b\ge b$ sufficiently large that the errors in (8), (9) and the isometry assertion are at most $1/b$ for every $N\le b$ under consideration. Include the finitely many correlation comparisons on page 15 at this accuracy. Each requirement is finite dimensional or a scalar limit at fixed $P$. This makes a single sequence independent of any later choice of $j,s$. No growth rate for $\beta_b$ is claimed.
+
+\sub{Spectral domination}
+Write $y=v\otimes v-Tv\otimes Tv$, $v_j=S_0 D^j d_f$ and $y_j=S_2 D_2^j y$. Take adjoints in (8). For fixed $N,j$ and polynomial $p$, telescope the finitely many factors to obtain
+\[
+ \|J_\beta^* p(H)v_j-\kappa p(H_2)y_j\|\to0,\qquad
+ \|p(H)v_j\|^2\ge \kappa^2\|p(H_2)y_j\|^2-o(1).
+\]
+Along the chosen diagonal the constants may depend on $N,j,p$ but are independent of $b$. For simultaneous weak limits of the two spectral measures on $[0,N^4]$ we therefore have $\nu\ge\kappa^2\nu_2$. Approximate the square root of a nonnegative continuous test by polynomials to see the measure inequality. The statement also holds for $D,D_2$ on $d_f,y$.
+
+\status{The clipped probe need not be purely quadratic. A single positive quadratic component suffices. This avoids exchanging an unbounded sweep count with the weak-coupling limit.}
+
+\pagehead{CCCLXI \quad / \quad 1}{A bounded observation on one physical slice}
+Work on slice zero. Use the three spatial coordinates $1,2,3$ and let $D_i$ be forward differences. For large integer $b$ take the spatial weight
+\[
+ \psi(x)=\prod_{j=1}^3\sin^4(\pi x_j/b)\quad(x\in[0,b]^3),
+ \qquad \psi=0\ \text{elsewhere}.
+\]
+Take the real two-form $\eta$ with sole component $\eta_{12}=bD_2\psi$ on this slice. Let $w=d_{\rm sp}^*\eta$ in space. On the full torus let $v_0=\Delta^{-1}d^*\eta$, with the zero Fourier mode removed and $\Delta=dd^*+d^*d$. Put $\mathcal A=\|dv_0\|^2$ and $v=v_0/\sqrt{\mathcal A}$. The vector $v$ is an analysis device. The measurement itself uses only the slice.
+
+\sub{Remove the nonlocal potential from the observable}
+For a two-form $\xi$, write $X[\xi]$ for the curvature sum of page 9 with weights $\xi$ in place of $dv$. At fixed $P$,
+\[
+ X[\eta]=X_{v_0}+o(1)
+\]
+in every finite moment in a common frame. Indeed $\eta-dv_0$ is co-closed by the commuting lattice difference identities. It has zero mean, so it equals $d^*\zeta$ for a three-form $\zeta$, for example $\zeta=d\Delta^{-1}(\eta-dv_0)$. Around each elementary cube the oriented face products transported consistently to one vertex multiply to identity in a suitable order, by cancellation of edge words. Linearizing gives a vanishing signed sum of scaled imaginary parts up to $o(1)$. The other root paths have the same adjoint limit by page 8. Pair with $\zeta$ at fixed lattice size.
+
+Choose all paths for $X[\eta]$ within this slice and the enlarged support cube, with a root there. Define
+\[
+ \boxed{ f=\min\{1,\ |X[\eta]|^2/\mathcal A\}. } \tag{10}
+\]
+The scalar is gauge invariant. All field-dependent data come from a cube of side $b+O(1)$. The deterministic normalization can also be computed from the Fourier sum on the next page.
+
+\pagehead{CCCLXI \quad / \quad 2}{A spatial Fourier estimate}
+For $Z$ a standard three-dimensional Gaussian, put
+\[
+ \kappa=\E\left[\min(1,|Z|^2)\frac{|Z|^2-3}{\sqrt6}\right]>0.
+\]
+Strict positivity follows by taking two independent copies of the squared radius and pairing differences of increasing functions. Joint Gaussian convergence and conditional Gaussian projection onto $X_v$ give (9). More explicitly, conditional on $X_v$, the centered quadratic associated with $u\odot z$ has expectation $\langle u,v\rangle_M\langle z,v\rangle_M(|X_v|^2-3)/\sqrt6$ in the limit. Translation changes the common root by a rotation, which cancels.
+
+\sub{Periodic Green function}
+Use unitary spatial Fourier transform, frequencies $p_i=2\pi r_i/P$, $\lambda_i=4\sin^2(p_i/2)$, and $\lambda=\sum_{i=1}^3\lambda_i$. With $\cosh\omega=1+\lambda/2$, solve the one-dimensional periodic recurrence to get
+\[
+ \begin{aligned}
+ G_\lambda(t)&=\frac{e^{-\omega t}+e^{-\omega(P-t)}}{2\sinh\omega(1-e^{-\omega P})},\quad 0\le t\le P,\\
+ C(t)&=\langle v_0,T_{\rm fine}^{t}v_0\rangle_M
+     =\sum_{p\ne0}|\widehat w(p)|^2G_\lambda(t),\\
+ |\widehat w(p)|^2&= b^2\lambda_2(\lambda_1+\lambda_2)|\widehat\psi(p)|^2,\quad
+ \mathcal A=C(0).
+ \end{aligned} \tag{11}
+\]
+Here $T_{\rm fine}$ shifts one fine step. The identity follows from $d^*dv_0=d^*\eta$ and inversion of $\Delta$ on co-closed forms. The zero spatial frequency contributes nothing.
+
+For nonzero frequencies $\omega P$ is bounded below, so $G_\lambda(0)\le C/\sqrt\lambda$. Parseval and Cauchy--Schwarz give $\mathcal A\le C\|w\|\|\eta\|\le C' b^2$. Indeed $\|\eta\|^2=O(b^3)$ and $\|w\|^2=O(b)$ by bounded first and second derivatives of the rescaled, zero-extended pulse. The constants here and on page 15 are absolute.
+
+\pagehead{CCCLXI \quad / \quad 3}{How much of the signal remains?}
+Take an integer $k\ge1$, $N\ge100k$ and $b$ sufficiently large. Keep only frequencies satisfying
+\[
+ \frac1{40kb}\le r_i/P\le\frac1{20kb}\qquad(i=1,2,3).
+\]
+There are at least $(N/(80k))^3$ of them. The phase spread across the support of $\psi$ is at most $3\pi/10$, and $\sum\psi\ge c_1 b^3$. Projection onto the middle phase gives $|\widehat\psi|\ge c_2 b^3/P^{3/2}$. On this box $\omega\asymp1/(kb)$. The weight scales as $b^2(kb)^{-4} b^6/P^3$, giving
+\[
+ |\widehat w|^2\ge c_3 b^4/(k^4P^3),\quad
+ G_\lambda(kb)\ge c_4 kb,\quad
+ G_\lambda(kb)-G_\lambda((k+1)b)\ge c_5 b .
+\]
+For the last bound the numerator of the difference in (11) is
+$e^{-\omega kb}(1-e^{-\omega b})(1-e^{-\omega(P-(2k+1)b)})$.
+Each omitted frequency contributes a nonnegative difference. Summing also gives $\mathcal A\ge c_6 b^2$ by taking $k=1$. Therefore with $\rho_k=C(kb)/\mathcal A$,
+\[
+ \rho_k\ge c_7 k^{-6},\quad \rho_k-\rho_{k+1}\ge c_8 k^{-7},\qquad
+ \boxed{\langle T^{-k}v^{\otimes2},y\rangle=\rho_k^2-\rho_{k+1}^2\ge c_9 k^{-13}.} \tag{12}
+\]
+Here $T$ acts on both tensor factors. The exponent is a lower-bound exponent. We do not assert it is the exact asymptotic.
+
+\sub{The bounded probe also has a reflected signal}
+At fixed $P$ the limiting clipped two-slice correlation is the correlation of the same radial function of two Gaussian triples with scalar cross-correlation $\rho_k$. Expand in orthonormal Hermite polynomials. Each degree contributes a nonnegative squared coefficient times a power of $\rho_k$. The quadratic radial coefficient is $\kappa$. The constant cancels. The decrement is at least $\kappa^2(\rho_k^2-\rho_{k+1}^2)$. This passes to the diagonal at fixed $N,k$. It is a physical slice observation, with no winding loop in its definition.
+
+\pagehead{CCCLXII \quad / \quad 1}{The slow component has positive energy}
+The distinction between zero and small positive auxiliary energy is essential. Put $H_1=\sum_i\Pi_i$. On the Maxwell quotient and its symmetric square we have
+\[
+ H_1\ge\delta_N I,\qquad H_2\ge\delta_N I,\qquad \delta_N=(2+N^2)^{-1}. \tag{13}
+\]
+Use tensor products $\chi_i$ of the one-dimensional linear hats with value one at a center and zero at its two neighbors. They are supported on the prescribed starts and sum to one. At each start $\sum_i\chi_i^2\le1$ and on each unit bond $\sum_i|D_\mu\chi_i|^2\le2/b^2$.
+
+For co-closed mean-zero $v$, decompose it as $\sum_i\chi_i v$. By the lattice curl-divergence identity and the discrete product rule,
+\[
+ \sum_i\|d(\chi_i v)\|^2
+ \le\sum_i\|\nabla(\chi_i v)\|^2
+ \le 2\|dv\|^2+16b^{-2}\|v\|^2
+ \le (2+N^2)\|dv\|^2 .
+\]
+The last step uses the torus Laplacian minimum $4\sin^2(\pi/P)\ge16/P^2$ off constants. In the Maxwell inner product pair each piece with $\Pi_i v$ and use Cauchy--Schwarz. This proves (13) for $H_1$. On the full tensor square $I-L_i\otimes L_i\ge\Pi_i\otimes I$. Sum and restrict the quadratic form to the symmetric square. No lower bound uniform in $N$ is needed here.
+
+\sub{Support after inversion}
+Although $v$ is obtained from an inverse Laplacian, $\Pi_i v=0$ whenever block $i$ misses the source slice. Indeed $\langle u,v\rangle_M=\langle u,d^*\eta\rangle/\sqrt{\mathcal A}$ for any local $u$. The source has only spatial links on that slice. Thus $v^{\otimes2}$ touches only center layer zero, and $y$ touches at most layers zero and one. This verifies the locality needed to apply (3) after taking the quadratic projection.
+
+\pagehead{CCCLXII \quad / \quad 2}{How much survives an arbitrary sweep?}
+Let $\sigma$ be the $D_2$ measure of $y$ at finite $b,N$. For $0<q<1$ let $\alpha=\op{arcosh}(1/\sqrt q)$. Apply (3) to $h=T^{-k}v^{\otimes2}$ and the Chebyshev polynomial on page 4, with $p=\lfloor(k-2)/2\rfloor$, $k\ge2$ and $N\ge100k$. By (12), $\|h\|=1$ and $\|y\|\le2$,
+\[
+ c_9 k^{-13}
+ \le |\langle h,F_p(D_2)y\rangle|
+ \le 4e^{-2p\alpha}+\sqrt{\sigma((q,1])}. \tag{14}
+\]
+Fix $q<1$, then choose $k$ large so the first term is at most half the lower bound. A positive mass $\eta_k=c_9^2 k^{-26}/4$ survives above $q$ for every large $b$ and every $N\ge100k$.
+
+\sub{A quantitative version}
+For growing $k$ choose $\alpha_k=16\log k/k$ and $q_k=\op{sech}^2\alpha_k$. Equation (14) still gives $\sigma((q_k,1])\ge\eta_k$ eventually. Thus for every $j\ge0$,
+\[
+ \langle y,D_2^{2j}y\rangle\ge\eta_k q_k^{2j}.
+\]
+The same lower bound times $\kappa^2$ holds in any fixed-volume cutoff limit for the actual moment of $d_f$ by page 12. At fixed $j$ and sufficiently large $N$ take $k=\lceil\sqrt{j}\log(j+2)\rceil$. Since $-\log q_k\le\alpha_k^2$, this gives an ordered lower bound of order $j^{-13}(\log(j+2))^{-26}$ for large $j$.
+
+Even if $j_N$ grows faster than the volume, (4) would force the limiting $2j_N$th moment to be at most $4q^{2j_N}$ by log-convexity. Fix $k$ with $q_k>q$ and then take $N$ large. The lower bound contradicts this. The late sweep test fails on the same probe.
+
+\pagehead{CCCLXII \quad / \quad 3}{The heat filter cannot remove the obstruction}
+Take $\Gamma>0$ from page 3. Choose $q_0=K/(K+\Gamma/4)$ and $q_1\in(q_0,1)$. Use (14) at $q_1$ and fix the resulting $k,N$. For $y_j=S_2D_2^j y$,
+\[
+ \|y_j\|^2\ge\eta_k q_1^{2j+1},\qquad
+ \langle y_j,H_2 y_j\rangle\le
+ \tfrac{\Gamma}{4}\|y_j\|^2+4Kq_0^{2j}.
+\]
+The second inequality uses (2) and splits $K\int(1-x)x^{2j}\,d\sigma$ at $q_0$. For every sufficiently large fixed $j$ the energy is at most $\Gamma\|y_j\|^2/2$. By (13), at least a third of the squared norm lies in $[\delta_N,3\Gamma/4]$ for $H_2$. Increase $N$ if necessary to have $\delta_N<\Gamma/2$.
+
+Along any simultaneous weak limit, page 12 and closedness of that interval put mass at least $w_j=\kappa^2\eta_k q_1^{2j+1}/3$ there for the actual $H$ measure $\nu$ of $v_j$. For every sufficiently large fixed $s$ we obtain
+\[
+ \int x(x-\Gamma)e^{-2sx}d\nu
+ \le -\tfrac14 w_j\delta_N\Gamma e^{-3s\Gamma/2}
+      +4N^8 e^{-2s\Gamma}<0 . \tag{15}
+\]
+The positive part used $\|H\|\le N^4$ and $\|v_j\|\le2$. In contrast, (1) and (2) imply the same integral is nonnegative. Indeed the limiting energy of $e^{-sH}v_j$ is positive by the interval mass. Cancel it after applying (1) to the first line of (2). The result is $\|Hu\|^2\ge\Gamma\langle u,Hu\rangle$ in the limit. This proves the claimed contradiction. \hfill$\square$
+
+\status{For each margin the separation is fixed first, then a sufficiently large volume. Each $j,s$ is fixed before removing the cutoff. Neither a thermal trace bound nor a spatial mixing hypothesis was used to rule out W on this family.}
+
+\pagehead{CCCLXIII \quad / \quad 1}{An inequality at the actual Wilson coupling}
+Which part of a surviving signal still moves under continuous changes of links? Work on the finite periodic Wilson law at \emph{any} $\beta>0$, with a compact connected gauge group and a fixed bi-invariant metric. Take $D_\rho>0$ such that $\|d\rho(v)\|_{\rm op}\le D_\rho |v|$. Define the nonnegative weighted gradient generator
+\[
+ \mathcal L=\sum_e\mathcal L_e,\qquad
+ \mathcal L_e=\nabla_e^*\nabla_e,\qquad
+ \kappa_b=12\beta D_\rho^2(1-\cos(\pi/b))\le\frac{6\pi^2\beta D_\rho^2}{b^2}.
+\]
+Adjoints use the full four-dimensional Wilson density. This diffusion is an auxiliary operation on configurations. Physical time evolution remains the Wilson transfer.
+
+\textbf{Comparison.} For $b\ge2$ put $c_*=\cos(\pi/b)$, $h_*=(1+c_*)/2$ and
+\[
+ R_b=h_*\left(\frac{b}{2\cot^2(\pi/(2b))}\right)^4,\qquad
+ C_b=(b+1)^4 R_b.
+\]
+For the block operator of page 2, including periodic rounded grids with consecutive spacings $b$ or $b+1$,
+\[
+ \boxed{\quad H\ \ge\ C_b^{-1}\mathcal L(\mathcal L+\kappa_b I)^{-1}.\quad} \tag{16}
+\]
+On equal grids replace $(b+1)^4$ by $b^4$ in $C_b$. In both cases $C_b\to(\pi^2/8)^4$. No exponentially growing comparison constant in $\beta$ or the number of links appears.
+
+\sub{Localization at link midpoints}
+Let $a$ be the product of four copies of $\sin(\pi j/b)$ on $1\le j<b$, zero elsewhere, normalized to sum one. For every fine site $z$ use
+\[
+ a_z(e)=\tfrac12\big(a(x-z)+a(x+e_i-z)\big),\qquad e=(x,i).
+\]
+The starts are in $z+[0,b-1]^4$. This cube fits in one block. In each axis choose the latest center at or before the right endpoint. Its previous center is strictly left of the interval. At most $(b+1)^4$ translates are assigned to each block, or $b^4$ on equal grids.
+
+\pagehead{CCCLXIII \quad / \quad 2}{Retain the mixed second derivatives}
+Write $L_z=\sum_e a_z(e)\mathcal L_e$ and take a smooth real $h$. For two distinct links, integration by parts in the two independent group coordinates gives
+\[
+ \langle\mathcal L_e h,\mathcal L_f h\rangle
+ =\|\nabla_f\nabla_e h\|^2
+ +\E\,{\rm Hess}_{ef}(\beta V)(\nabla_e h,\nabla_f h).
+\]
+Indeed commuting $\nabla_e$ past $\mathcal L_f$ differentiates only its drift. This avoids any assumption of convexity of the full action.
+
+The one-step normalized overlap of the scalar sine is $c_*$ by its Dirichlet recurrence. Thus $\sum_z a_z(e)=1$, $\sum_z a_z(e)^2=R_b$. Set $r_{ef}=R_b^{-1}\sum_z a_z(e)a_z(f)$. It lies in $[0,1]$ with $r_{ee}=1$. Expanding gives the exact identity
+\[
+ R_b^{-1}\sum_z\|L_z h\|^2
+ =\|\mathcal L h\|^2-
+ \sum_{e\ne f}(1-r_{ef})\langle\mathcal L_e h,\mathcal L_f h\rangle .
+\]
+Drop the negative mixed-derivative squares for an upper bound. Mixed Hessians vanish off common plaquettes. A single plaquette contributes at most $\beta D_\rho^2$ in mixed operator norm for each ordered pair of distinct links, by differentiating the normalized trace.
+
+For opposite edges of a plaquette $r_{ef}=c_*$. For adjacent edges the four endpoint overlaps before normalization by $h_*$ average to $(1+2c_*+c_*^2)/4=h_*^2$, hence $r_{ef}=h_*$. Each of the six plaquettes through a link costs $(1-c_*)+2(1-h_*)=2(1-c_*)$. By symmetry and $2ab\le a^2+b^2$,
+\[
+ \sum_z\|L_z h\|^2\le
+ R_b\left(\|\mathcal L h\|^2+
+              \kappa_b\langle h,\mathcal L h\rangle\right). \tag{17}
+\]
+The gain of two powers of $b$ comes from comparing adjacent weights before taking absolute values. Estimating the original mixed terms separately would lose it.
+
+\pagehead{CCCLXIII \quad / \quad 3}{One rescaled diffusion time suffices}
+If $i(z)$ is the assigned block, $P_{B_{i(z)}}L_z h=0$ by conditional integration by parts. Hence for any $u\in L^2$,
+\[
+ \begin{aligned}
+ |\langle u,\mathcal L h\rangle|^2
+ &=\left|\sum_z\langle Q_{B_{i(z)}}u,L_z h\rangle\right|^2\\
+ &\le C_b\,\En(u)\big(\|\mathcal L h\|^2+
+                         \kappa_b\langle h,\mathcal L h\rangle\big).
+ \end{aligned}
+\]
+Take $h=(\mathcal L+\kappa_b I)^{-1}u$ using smooth approximation, valid by ellipticity on a compact manifold. The last parenthesis equals $\langle u,\mathcal L h\rangle$. Cancel if positive to obtain (16). Complex probes follow by taking real and imaginary parts.
+
+\sub{A target on the selected Wilson law}
+Let $z=D^{j_N}d_f$ and $u=S_0z$. Run stationary Wilson gradient diffusion with semigroup $e^{-t\mathcal L}$ for $t_b=1/\kappa_b$. If for some common $\delta>0$,
+\[
+ \tfrac12\,\E |u(X_{t_b})-u(X_0)|^2
+ =\langle u,(I-e^{-\mathcal L/\kappa_b})u\rangle
+ \ge\delta\|u\|^2-o(1), \tag{18}
+\]
+then (16) and $x/(1+x)\ge(1-e^{-x})/2$ give $\En(u)\ge\gamma\|u\|^2-o(1)$ for any $\gamma<\delta/[2(\pi^2/8)^4]$. Equation (2) gives (4) with $q=K/(K+\gamma)$. This applies only to the representatives required by page 6. It demands no spectral gap on the whole diffusion space.
+
+For smooth $u$ put $m_i=\langle u,\mathcal L^i u\rangle$. Cauchy--Schwarz in its spectral measure gives the alternative
+\[
+ \En(u)\ \ge\ \frac1{C_b}\frac{m_1^2}{m_2+\kappa_b m_1}
+\]
+with value zero at $m_1=0$. The comparison itself requires no smoothness of $u$.
+
+\status{The finite-lattice inequality is unconditional. The remaining dynamical estimate (18) concerns a swept field difference at one depth and one auxiliary time of order $b^2/\beta$. The rapid weak-coupling example rules out imposing it universally.}
+
+\pagehead{SUPPLEMENT \quad / \quad TIME}{A comparison without a shorter thermal trace}
+The one-depth route bypasses the original gluing tests. For the earlier W route there is a different way to remove an auxiliary zero atom. Let $w$ be bounded with vanishing window losses. Suppose $z=(I-T)w$ is approximable in $L^2$ by the exterior of each of several erased half-circles in time. For a bounded slab probe $f$ of width $d<P/6$ with a fixed fractional margin, three placements near thirds suffice. We claim that $\langle w,(I-T)f\rangle\to0$ at fixed physical volume.
+
+Let $q=\lceil P/2\rceil$, $n=P-q$, $\epsilon=q-n$. Record the exterior prediction of $z$ as an insertion $A$ of length $n$, including any conjugation. Write $B$ for the insertion of $f$ of length $d$. At shifts interior to the erased interval the correlation is approximated by $Z_P^{-1}\tr(A S^j B S^{q-d-j})$. On $0<\op{Re}\zeta<(n-d)/P$ continue it by the trace of the product
+\[
+ S^{\epsilon/2} A,\qquad
+ S^{P\zeta} B S^{n-d-P\zeta+\epsilon/2}.
+\]
+Each factor has Hilbert--Schmidt norm at most the respective sup bound times $\sqrt{Z_P}$. Indeed $|A|\le\|z\|_\infty k_n$ pointwise. For odd $P$, use positivity of the kernel in $\tr(A^* S A)$. At integer shifts the other factor has the form $C_j S^{\epsilon/2}$ with $|C_j|\le\|f\|_\infty k_n$. For real intermediate shifts use log-convexity of the squared norm in the transfer eigenbasis. Imaginary powers cost at most one on the positive spectrum.
+
+Translate the resulting vertical strips to the three placements and their periodic repeats. Along subsequences normal limits exist, and agree on real overlaps by the vanishing prediction errors on the increasingly fine grids and local equicontinuity. The limits glue to a bounded entire function and hence a constant. The exact time average is zero because $z$ is a difference. Compact real subintervals covering the circle give uniform convergence to zero. Move $T$ across the inner product and shift the test to get the claim.
+
+\status{This argument requires half-circle prediction. Vanishing loss on the smaller windows alone has not been shown to imply it on the interacting sequence.}
+
+\pagehead{SUPPLEMENT \quad / \quad SPACE}{Use the largest directional response}
+At a split of an erased region $U=A\cup B$, condition on its exterior $Z$. Let $X,Y$ be the two exclusive wings, integrating the overlap. The conditional density is smooth and positive at finite cutoff. Set
+\[
+ I_X=\Cov_{Y\mid X,Z}\big(\nabla_X\log p(Y\mid X,Z)\big).
+\]
+The interaction contribution to the score comes from the sum of the log partition functions of the overlap corridors. Wrapped cuts retain both interfaces. Terms depending only on $X$ disappear from the covariance.
+
+For $p(X)=\E[f(Y)\mid X,Z]$, differentiate under the integral. The directional derivative is the covariance of $f$ with the directional score. Hence
+\[
+ |\nabla_X p|^2\le\Var(f\mid X,Z)\,\lambda_{\max}(I_X).
+\]
+If the $X$ marginal has Poincaré constant $C_X$ and $I_X\le K_X I$ uniformly in $X$ at this $Z$, total variance implies
+\[
+ \eta^2\le \frac{C_XK_X}{1+C_XK_X}
+\]
+for squared maximal correlation between the two wings. The projection onto each of two centered wing spaces has sum of norms squared at most $1+\eta$ on unit vectors, by the norm of the addition map. Thus the two child losses sum to at least $1-\eta$ times the union loss on that fiber. Tightness of $C_X K_X$ in the exterior law suffices for bounded probes. Discard the small set with large product and then use the positive margin on the rest. Iterate over a finite cover as in CCCLIII, or up to half-circles in time.
+
+\sub{Why the direction matters}
+For independent copies of a smooth positive nonconstant convolution channel on a compact connected group with Haar input, the Poincaré constant tensorizes by conditional variance. The score covariance is block diagonal with common largest eigenvalue. Thus the estimate is independent of the number of copies. Yet the mean affinity of two conditional output laws for independent inputs is the product of the one-copy means, tending to zero. Whole-wing affinity can therefore be too expensive even when this comparison works.
+
+\pagehead{SUPPLEMENT \quad / \quad CHECKS ON THE ROUTE}{A regime where the comparison works}
+Choose a bi-invariant metric with $\op{Ric}\ge r_G>0$ on a compact connected simple group. For the Wilson action, on any pinned region,
+\[
+ \|\op{Hess}(\beta V)\|_{\rm op}\le24\beta D_\rho^2.
+\]
+Differentiate one plaquette twice along product geodesics. Its contribution in absolute value is at most $\beta D_\rho^2(\sum_{e\in p}|v_e|)^2$. Use Cauchy--Schwarz on the four edges and count six plaquettes per edge. When $\lambda_*=r_G-24\beta D_\rho^2>0$, integrated weighted Bochner gives $\|\mathcal L h\|^2\ge\lambda_*\langle h,\mathcal L h\rangle$. Apply this to eigenfunctions on the compact connected product. The Poincaré constant is at most $1/\lambda_*$, also for marginals by lifting.
+
+At a split, the score of the observed $Y$ is the conditional projection of the centered full force in the $X$ direction. For each unit direction the conditional force variance is at most $(24\beta D_\rho^2)^2/\lambda_*$ by the conditional Poincaré bound and the Hessian estimate. Thus one can take $C_X K_X\le (24\beta D_\rho^2/\lambda_*)^2$ in the preceding test. This checks a genuine interacting regime.
+
+More directly $u=S_0D^{j_N}(I-T)f$ is centered. In this same regime the left-hand side of (18) is at least $(1-e^{-\lambda_*/\kappa_b})\|u\|^2$. For any fixed coupling strictly in this range, (18) follows for all large $b$. This is a consistency check at strong coupling. It does not justify taking a physical asymptotically free limit there.
+
+\sub{Why a choice of representative matters}
+A large auxiliary norm may come from fluctuations with negligible reflected signal. Page 5 permits discarding them at a controlled reflected error. Conversely the probe in (10) survives at separated times. One cannot dismiss its slow component as a zero-norm state just because it has an unusual normalization. For a specified continuum family, the issue is precisely which such components must be represented on its own sequence.
+
+\pagehead{DECISION \quad / \quad THE NEXT TRANSFORMATION}{What the counterexample changes}
+The earlier program paid for the same kind of variance loss on a broad class of inputs. The example blocks that strategy when it is supposed to work for every sufficiently weak bare coupling. Its temporal signal comes from a localized, normalized probe. Passing from a linear field to an invariant square and then clipping does not remove it. For any proposed uniform exponential rate, sufficiently large tori retain an obstruction after arbitrarily many fixed sweeps. This is compatible with ergodicity on every finite lattice.
+
+\sub{A shorter route worth testing}
+Keep the actual bare coupling, period, insertion renormalizations and subsequences. For one separated field word first minimize the error in (5) at a fixed reflected separation. Use that freedom to select a bounded representative. Only then measure loss after sweeping a physical time difference of that representative.
+
+At a fixed accuracy, set $j_N$ to grow slowly, for example $\lfloor\log N\rfloor$. For $u=S_0D^{j_N}(I-T)f$ the scale to test is
+\[
+ \mathcal R_b(u)=\frac{\langle u,\mathcal L(\mathcal L+\kappa_b I)^{-1}u\rangle}
+                       {\|u\|^2}.
+\]
+Use the additive-error version of (18) if the denominator degenerates. By functional calculus a fixed positive lower bound on the relative spectral mass above $a_0\kappa_b$ for some $a_0>0$ suffices. Conversely a positive lower bound on $\mathcal R_b$ forces a positive fraction above a sufficiently small multiple of $\kappa_b$ by splitting the spectral integral. The issue is how the interacting law moves weight at that scale. No lower bound follows from knowing the scale alone.
+
+\sub{A check against circularity}
+The resolvent estimate is one-way. Its failure for a given representative would leave the direct sweep estimate (4) available. Failure of (4) can also occur on a representative that could be replaced in reflected norm. In contrast, a genuine polynomial lower tail for a separated physical correlation on the selected sequence would be direct evidence against a gap in that reconstructed sector. Establishing such a lower tail on our freely chosen sequence does not establish it on the selected one.
+
+\status{A resolution would need the full existence statement and a positive physical gap in the same nontrivial theory for every compact simple group, or a disproof of that statement. Neither is established here.}
+
+\pagehead{REFERENCES \quad / \quad VERIFICATION}{What was checked and what was imported}
+{\small
+\textbf{Research record.} Draft 18 of \emph{A Mathematical Theory of Puzzles and Intelligence}, pp.\ 280--282, treats derivative and inverse moments in a continuous-time Hamiltonian model. Pages 303--306 compare conditional prediction with transfer decay. The comparison on pp.\ 19--21 of this note uses the four-dimensional Wilson density instead. The two finite estimates on p.\ 3 come from CCCXLII and CCCXLIV in \emph{Wilson windows and the spectrum seen by local observables}. The test is equation (3) on p.\ 13 of \emph{Periodic Wilson time and the mass-gap test}.
+
+\textbf{Physical scope.} See Jaffe and Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, \S4. The \href{https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf}{November 10 assessment}, especially \S\S4--6, describes the selected family and subsequent phase construction. It explicitly leaves the gap open. Neither the diagonal in this note nor a formal Gaussian substitution has been identified with its coupling prescription.
+
+\textbf{Periodic zero modes.} Coste, Gonz\'alez-Arroyo, Jurkiewicz and Korthals Altes, \emph{Zero Momentum Contribution to Wilson Loops in Periodic Boxes}, Nucl.\ Phys.\ B262 (1985), 67, and \href{https://arxiv.org/abs/2303.01008}{Asano and Nishimura} discuss weak coupling and the exceptional logarithm for four-dimensional $\mathrm{SU}(2)$. Here the two-sided comparison (6) is used only at fixed side. The conditional action on centered quadratic observables and the diagonal argument need their own justification.
+
+\textbf{Methods.} Compare \href{https://arxiv.org/abs/1602.01210}{Anshu, Arad and Vidick} for projection estimates, \href{https://arxiv.org/abs/1509.06360}{Gosset and Huang} for finite propagation and Chebyshev bounds, and \href{https://arxiv.org/abs/1309.0862}{Menz} for mixed derivative methods in Gibbs measures. No novelty claim is intended.
+
+\textbf{Verification.} Internal cross-checks covered the torus coordinates, conditional differentiation, replica comparison, Fourier powers and gradient localization. A missing factor $b^2$ in a preliminary Fourier estimate was corrected to $b^4/(k^4P^3)$ on p.\ 15. The bundle includes a small four-dimensional Maxwell matrix check, periodic Green inversions, scaled frequency sums, midpoint and grid tests, thermal inequalities, a one-plaquette integration-by-parts check and the earlier exact geometry script. The small matrices test identities only. No computer check proves the analytic limits, and there is no formal verification or external referee report.}
+\end{document}

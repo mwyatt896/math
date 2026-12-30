@@ -1,0 +1,75 @@
+\pagehead{DCXLVII \quad / \quad 1}{Keep the fluctuating coordinate}
+A small $\gamma(x,z)$ in a large product says that some reading predicts too well for these particular ends. When the ends change, the reading can change as well. We keep one label through both the two-site calculation and the neighboring bridge. The resampling dynamics remain those of the full slice.
+
+\sub{Split a projection}
+Write a slice $U$ in a fixed order of coordinates $U_1,\ldots,U_d$. More generally take an increasing sequence of information sets ending in the full slice. For site $i$ define the conditional increments
+\[
+ Q_{i,a}F=\E[F\mid X_{-i},U_{\le a}]
+                -\E[F\mid X_{-i},U_{<a}],\qquad U=X_i .
+\]
+They are mutually orthogonal projections with sum $h_i$. On a raw ring one may reveal spatial links. In an orbit ring one needs measurable functions of the orbit.
+
+For fixed exterior endpoints $x,z$ of the pair $U=X_i,V=X_{i+1}$, choose symmetric scores $0\le m_a(x,z)\le1$. The hypothesis, for every real square-integrable function $F$ of the two interior sites, is
+\[
+ 2\langle h_i F,h_{i+1}F\rangle
+ \ \ge-\sum_a m_a(x,z)
+     \big(\|Q_{i,a}F\|^2+\|Q_{i+1,a}F\|^2\big).                  \tag{L1}
+\]
+Here $X_{-i}$ fixes $V$ and the endpoints, and likewise for $i+1$. All terms can be formed directly on the two-site bridge. In finite dimension this is a positive semidefinite matrix constraint linear in the scores.
+
+The choice $m_a=\rho$ for all labels is always valid. Indeed on the centered pair space the norm of the sum of the projections onto the individual sites is $1+\rho$, by taking the squared norm of $(f,g)\mapsto f(U)+g(V)$ from the orthogonal direct sum. Thus $h_i+h_{i+1}$ has lower bound $1-\rho$ there. Squaring and expanding proves (L1).
+
+\pagehead{DCXLVII \quad / \quad 2}{A sufficient inequality for every label}
+For label $a$ use (N2) with $\gamma_a(x,z)=2(1-m_a(x,z))$ on the same side bridge over full slices. Call the answers $\lambda_{r,a}$ and $\Delta_{r,a}$. If (L1) holds then
+\[
+        \boxed{\quad H^2\ \ge\ \left(\min_a\Delta_{r,a}\right)H .\quad} \tag{L2}
+\]
+A label is retained while the outer endpoints are integrated. The minimum over labels comes afterwards.
+
+\sub{Proof}
+Put $g_{i,a}=Q_{i,a}F$. For cyclic distance at least two the conditional law of sites $i,j$ given the rest factors. Thus $h_j$ commutes with every $Q_{i,a}$, by separate integration including the conditional projections onto prefixes. The ordered distant terms in $\|HF\|^2$ are exactly $\sum_a\|h_jg_{i,a}\|^2$ for each ordered $i,j$. Apply (L1) to the adjacent pairs, fixing the rest. The diagonal and adjacent contribution is bounded below by the sum over $i,a$ of
+\[
+ \E\left[
+ \left(\frac{\gamma_a(X_{i-1},X_{i+2})
+             +\gamma_a(X_{i-2},X_{i+1})}2-1\right) g_{i,a}^2
+ \right].
+\]
+Take $M>2r+4$. For each label use the distant terms $j=i+2,\ldots,i+r+1$ and the reflected terms on the other side. Conditional on the complement of the right interval its potential and these terms give at least
+$\E[\lambda_{r,a}(X_{i-1};X_{i+1})g_{i,a}^2]/2$ after integration. The other side gives the reversed arguments. No ordered pair is used twice. Summing and using $\sum_{i,a}\|g_{i,a}\|^2=\langle F,HF\rangle$ proves (L2).
+
+\status{Only the conditional factorizations at nonadjacent times were used. Coordinates within a slice may interact. The cost of their interaction is in (L1) and in the labeled bridge tests.}
+
+\pagehead{DCXLVII \quad / \quad 3}{The product theorem}
+Let the transition be a product of $d$ possibly different positive reversible kernels. Each coordinate is one factor. For the ordered filtration of page 1 we claim that the pointwise smallest possible symmetric scores in (L1) are
+\[
+                         m_a(x,z)=\rho_a(x_a,z_a),               \tag{L3}
+\]
+where $\rho_a$ is the two-site bridge maximal correlation in factor $a$.
+
+\sub{Sufficiency}
+At fixed endpoints the pairs $(U_a,V_a)$ are independent across $a$. Decompose the pair Hilbert space orthogonally by the set $S$ of coordinates centered in the pair, with constants on its complement. All projections in (L1) preserve these subspaces. For example a prefix conditional expectation is a tensor product of identities on the revealed pairs and projections onto functions of $V_a$ on the others. Those projections preserve constants and centered functions. The increment for label $a$ vanishes unless $a\in S$.
+
+On the space for nonempty $S$, the projections onto the $U$ and $V$ functions have angle cosine at most $\prod_{a\in S}\rho_a$. Indeed the two ranges are tensor products of centered one-variable spaces in $S$, and the cross conditional expectation is the tensor product of their conditional expectations. Hence the argument of page 1 works on this subspace with score $\prod_{a\in S}\rho_a$. For every active label it is bounded above by $\rho_a$. Orthogonality proves (L1) with (L3), including the constant space where both sides vanish.
+
+\sub{Necessity in this class}
+Restrict (L1) to functions of a single pair $a$. Only its own increment is active. If $D=h_i+h_{i+1}$ on that pair, (L1) becomes $D^2\ge(1-m_a)D$. On the centered space the spectral bottom of $D$ is $1-\rho_a$ by the same synthesis norm formula. For the strictly positive continuous compact-space kernels under consideration the correlation is strictly below one. Spectral calculus gives $m_a\ge\rho_a$. A trivial one-point factor can simply be removed.
+
+\pagehead{DCXLVII \quad / \quad 4}{No loss with the number of copies}
+For each label in (L3), the side bridge in (N2) has a potential depending only on its own factor. Let $\E_j^{(b)}$ integrate the site at time $j$ in factor $b$ given its other times. The projections on different factors commute and
+\[
+     h_j=I-\bigotimes_b\E_j^{(b)}
+         \ \ge\ I-\E_j^{(a)}\otimes I_{\rm others}.
+\]
+This proves the factor lower bound on the bridge bottom by integrating the other factors as spectators. Functions of the selected factor alone attain its infimum in the limit. The far endpoint is free in that factor. The same equality therefore holds after taking the far-end infimum and combining left and right. With the minimal scores,
+\[
+ \boxed{\displaystyle
+         \min_a\Delta_{r,a}=\min_a\Delta_r(P_a) .}                \tag{L4}
+\]
+In particular, for any number of copies of the example of DCXLI.3 the labeled margin at depth one is at least $.08$. The scalar margin for fourteen copies is below $-.002$ at every depth. Both conclusions concern the same whole-slice ring.
+
+\sub{An exact boundary for this argument}
+The equality in (L4) identifies the best test with the stated order and symmetric diagonal scores. It does not make the certificate necessary for a gap. For a single coordinate it gives (N2) again. The critical examples of DCXLII still apply.
+
+For an interacting transfer one may fix a candidate margin and solve (L1) and the bridge inequalities together. In a finite alphabet, introduce variables $b_a(x;y)$ and impose the operator in (N2) with $\gamma_a$ to be at least $b_a(x;y)I$ for every $v$, together with $b_a(x;y)+b_a(y;x)\ge2(1+\Delta)$. All constraints are linear matrix inequalities in the scores and auxiliary variables. They can be large.
+
+\status{The test preserves the identity of each fluctuation before combining neighboring bridges. No efficient bound on the size of the matrices and no general Wilson decomposition into independent spatial modes follow from the product theorem.}

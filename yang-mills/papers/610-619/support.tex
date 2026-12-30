@@ -1,0 +1,102 @@
+\pagehead{DCXI \quad / \quad 1}{The spatial cost of three time samples}
+We quantify the finite displacement lists left unspecified by XXV, DCVIII. This section concerns the integral in XXV, (T5). Set $a=\theta x/2$ and let $\eta$ denote relative norm error. For finitely many integer lags $m\ge0$ write
+\[
+ p_m(y)=\sum_{j\in\mathbb N_0^3} c_{m,j}\prod_i\cos(j_i y_i),
+ \qquad M=\sum_{m,j}|c_{m,j}|.
+\]
+Let $S$ count distinct displacement triples $j$ with some nonzero coefficient, $D$ be their largest coordinate and $K_i$ count distinct values of $j_i$. These are counts before periodic identification in a finite box. For $a>\pi$ and sufficiently small $\eta$ we have
+\[
+          \boxed{\min\{K_i\log(2+M),\ D+\log(2+M)\}\ge c_a\,\eta^{-2}}                  \tag{D1}
+\]
+This holds for each axis $i$ and any finite set of nonnegative lags. Both $S$ and $D+1$ are at least $K_i$.
+
+\sub{Simultaneous attainment in the first range}
+Suppose $\pi<a\le5\pi/4$, and $0<\gamma\le\Delta_*(a)$ from XXV, (T10). For lags $N,N+1,N+2$ one can achieve
+\[
+ \begin{aligned}
+ \eta_N &\le e^{(-\gamma+o(1))N},&
+ M_N &\le e^{(2a+4\gamma+o(1))N},\\
+ S_N &\le e^{(2\gamma+o(1))N},&
+ D_N+1 &\le e^{(2\gamma+o(1))N}.
+ \end{aligned}                                                   \tag{D2}
+\]
+Even the number of nonzero pairs $(m,j)$ is at most $3S_N$. The spatial exponents are optimal among families with $\log(2+M_N)=O(N)$ by (D1). The coefficient exponent is optimal among lags at least $N$ by XXV, (B1).
+
+For the upper bound one may request accuracy on a slightly larger band $a+o(1)$ chosen in advance. We give a fixed-slack version first. Its constants and allowable extension can depend on that slack.
+
+\pagehead{DCXI \quad / \quad 2}{Where high spatial frequencies are needed}
+Fix $0<\delta<\min(\gamma,\Delta_*)/4$. Use the charts of XXV, DCVIII.2--5, counting the rows with $r_j+r_l\le 2a$ at each chart center. There are finitely many relevant lifts even up to cutoff $a+1$. All uncounted rows have strict slack at each center. Shrink each chart so the uncounted rows stay out up to $a+\sigma$ for some chart-dependent $\sigma>0$. Take a finite subcover and its smallest $\sigma$, reducing it to at most $\delta$. This works also at $a=5\pi/4$ by the strict exclusion on DCVIII.4.
+
+For a chart with just the central diagonal, the polynomial of degree at most two in the time variable matches that diagonal and suppresses the selected mixed rows. The remaining active rows have decay excess at least $\Delta_*-\delta$. On a chart with two diagonals the interpolant matches all three rows away from the seam. The seam cutoff loses only fine weight in a layer of width $O(\epsilon)$, where $\epsilon=e^{-2\gamma N}$. Thus the error through $a+\sigma$ is $O_\delta(e^{-(\gamma-\delta)N})$. Here and below cutoffs are smooth with values in $[0,1]$.
+
+\sub{Remove the radial cusp}
+Near the torus origin there is a single diagonal. Multiply all coefficients by a cutoff vanishing for $|y|\le\rho$ and equal to one past $2\rho$, with $\rho=e^{-2\gamma N/5}$. The added norm cost is $O(\rho^{5/2})$ by the factor $|y|^2\dd^3y$ of XXV, (P2). Indeed the new residual is a convex combination of the previous residual and the fine target.
+
+Split the smooth partition into origin, seam and regular pieces. Each seam piece meets only one seam, normal to a coordinate axis, by the two-diagonal geometry. Charts away from the origin and the collisions may be taken with closures avoiding them. Use an origin chart supported well inside the cube. Its cutoff has derivatives of order $k$ bounded by $C_k\rho^{-k}$.
+
+\pagehead{DCXI \quad / \quad 3}{Truncate each direction at its own rate}
+Set $A=2a+2\delta$. For each localized coefficient $f$ and fixed multi-index $\alpha$,
+\[
+ \|\partial^\alpha f\|_\infty
+   \le C_{\alpha,\delta}(1+N)^{C_\alpha} e^{(A+4\gamma)N}
+             \prod_i H_i^{\alpha_i},
+ \qquad
+ H_i=\begin{cases}
+ \epsilon^{-1}&\text{seam normal},\\
+ \rho^{-1}&\text{origin chart},\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+On regular charts differentiation costs powers of $N$ since the relevant denominators stay separated. On the origin chart, derivatives of the radius of order $q\ge1$ cost $O_q(|y|^{1-q})$. The chain rule gives the bound there even with $4\gamma$ omitted. On a seam chart, XXV, DCVIII.4 extends $t^2 Q$ smoothly in the normal coordinate $t$. Dividing a smooth odd numerator by $t$ integrates its first derivative along the segment to zero. This costs one extra derivative, absorbed by the polynomial in $N$. The cutoff divided by $t^2$ costs $O_k(\epsilon^{-2-k})$ in normal derivatives alone.
+
+The Fourier one-norm stays within $C_\delta(1+N)^C e^{(A+4\gamma)N}$. For the origin use $H^2$ with loss at most $\rho^{-2}$. For the seam multiply the localized smooth numerator by the one-dimensional factor of Fourier cost $O(\epsilon^{-2})$ from XXV, DCVIII.5.
+
+Truncate separately on each piece at $|j_i|\le H_i e^{\delta N}$ on each axis. The uniform tail is bounded by the sum over axes of
+\[
+ C_k (H_i e^{\delta N})^{-k}
+           \|\partial_i^k f\|_{H^2}
+ \le C_{k,\delta}(1+N)^{C_k}
+                  e^{(A+8\gamma-k\delta)N}.
+\]
+Indeed $H^2$ controls the Fourier one-norm and two extra derivatives cost at most $e^{4\gamma N}$. Take $k\delta>A+9\gamma$. Total row weight is bounded, so this suffices in norm. Since $\prod_iH_i\le e^{2\gamma N}$, the grids use at most $C_\delta e^{(2\gamma+3\delta)N}$ frequencies in all. Average reflections to get cosine polynomials.
+
+\pagehead{DCXI \quad / \quad 4}{A bound uniform in the choice of times}
+To finish (D2), send $\delta$ to zero in stages. For each stage wait until the requested excess in $a$ is at most its $\sigma$, and all polynomial and constant factors cost at most $e^{\delta N}$ for this and all larger $N$. This argument supplies no numeric modulus for the allowable excess at fixed slack.
+
+\sub{Proof of the spatial lower bound}
+Use the first axis. Choose $0<w<1$ and a fixed positive-area patch of $v\in\mathbb R^2$ with $Y=(\pi+t,v)$ in a closed shell inside $\pi<|Y|<a$ for $|t|\le w$. Shrink them so $|L(Y)|\asymp |t|$ and the density of (P2) is bounded below. Thus the proof also works for any fixed smaller interior energy interval containing that shell. By (P2) with time factors, there exists a $v$ in this patch such that
+\[
+ G(t)=\sum_m p_m(Y)e^{-2m|Y|},\qquad
+ \int_{-w}^w |1-L(Y)G(t)|^2\dd t\le C\eta^2.                    \tag{D3}
+\]
+The choice may depend on the decoder.
+
+For integer $p\ge2$ put $\chi(t)=(1-t^2/w^2)_+^p$ on $[-\pi,\pi]$, extended periodically. For each $m$ the factor $\chi(t)e^{-2m|Y|}$ can be approximated uniformly within $C e^{-2p}$ by a trigonometric polynomial of degree $C_0p$, with $C_0$ fixed. Indeed the analytic branch of $\sqrt{(\pi+t)^2+|v|^2}$ has positive real part on a fixed complex neighborhood of the interval. The interior expression there is bounded by $C_1^p$, uniformly in $m$. Cauchy's estimate gives a $p$th derivative bound $p!C_2^p$ on the interval. The derivatives through order $p-1$ vanish at the endpoints, so $p$ integrations by parts give Fourier tails bounded by
+\[
+       2p! C_2^p\sum_{j>C_0p} j^{-p}\le C e^{-2p}
+\]
+for $C_0$ sufficiently large.
+
+\pagehead{DCXI \quad / \quad 5}{A thin layer forces many distinct questions}
+Choose $p=\lceil C_3\log(2+M)\rceil$ large enough that replacing all localized time factors gives a trigonometric polynomial $U$ with
+\[
+       \|U-\chi G\|_\infty\le1,\qquad
+       \#\operatorname{supp}\widehat U\le C\min\{p K_1,D+p\}=:B_*.
+\]
+Each normal cosine shifts a block of $O(p)$ frequencies in two directions. All shifts stay in $[-D,D]$. All lags use the same blocks, and the sum of absolute multipliers is at most $M$.
+
+Take $T=C_4\eta^2$ with $C_4$ a sufficiently large constant. For small $\eta$, $2T<w$. If $pT$ exceeds a small fixed constant then (D1) already holds since $K_1\ge1$. Otherwise $\chi\ge1/2$ on $[T,2T]$ for small enough $T$. By (D3) the residual has magnitude at most $1/2$ somewhere in this interval. Hence $\|U\|_\infty\ge c/T$. On the other hand
+\[
+ \int_{|t|\ge T}|U|^2\dd t\le C\left(1+\frac1T+
+                                  \frac{\eta^2}{T^2}\right)\le C'/T ,
+\]
+using $|G|\le C(1+|1-LG|)/|t|$ on the patch and the uniform approximation elsewhere on the circle.
+
+Cauchy--Schwarz on the Fourier support and Parseval now give
+\[
+ \|U\|_\infty^2\le C B_*
+        \left(2T\|U\|_\infty^2+C'/T\right).
+\]
+Divide by the squared supremum and use its lower bound to obtain $1\le C'' B_* T$. Permuting axes proves (D1).
+
+\status{The radius and the number of distinct displacements have the same leading exponent. Filling the entire cube of that radius would overcount the required measurements. This is a bound for the specified linear observation class in the limiting integral.}

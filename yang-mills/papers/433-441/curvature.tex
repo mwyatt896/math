@@ -1,0 +1,87 @@
+\pagehead{CDXL \quad / \quad 7}{Use the sign of the second variation}
+We can improve the upper estimate for $M_q$. Use both spatial slices $X_q$ and the untapered motion $\Pi_q W_0$, with $A_h=\E|W_0|^2>0$. Write $\tau=\tr/d$, $|Z|_d^2=\tau(Z^*Z)$, and identify group and algebra elements with their matrices under $\rho$ and its derivative. For a face $p$, use the sum $w_p$ of the four squared speeds in the original metric, and set
+\[
+ L_q=\frac{\E\sum_p w_p V_p}{4A_h}.
+\]
+Each link occurs four times. This is the weighted face cost controlled by (G1) and the entropy charge.
+
+Move the generators of a plaquette variation to its base point, in traversal order, including the signs of reversed links. Write $U(t)=(\prod_{r=1}^4 e^{tZ_r})U$ and put $C=\sum_r Z_r$, $B=\sum_{r<l}[Z_r,Z_l]$. Then $U''(0)=(C^2+B)U$ and
+\[
+ V''(0)=|C|_d^2-\tfrac12|C(U-I)|_d^2
+                  -\Re\tau\big(B(U-U^*)/2\big).
+\]
+This follows by separating the Hermitian and skew-Hermitian parts. In the last term subtract an imaginary scalar from $(U-U^*)/2$, since $\tr B=0$. Centering the extreme sine eigenvalues leaves operator norm at most $\min(1,\sqrt{dV_p})$. Indeed the squared half range is at most half the sum of squares of the sines.
+
+The matrix $(\operatorname{sign}(l-r))_{r,l=1}^4$ has norm $1+\sqrt2$ by its squared singular values $3\pm2\sqrt2$. Its entries are the coefficients of $Z_rZ_l$ in $B$. Apply trace Cauchy--Schwarz to the four $Z_r$ and the four matrix-weighted sums of $Z_l$ times the centered skew part. Since $\sum_r|Z_r|_d^2\le\lambda w_p$, averaging gives
+\[
+ \boxed{M_q\le K_q+4(1+\sqrt2)\lambda A_h\min(1,\sqrt{dL_q}).} \tag{M5}
+\]
+
+\pagehead{CDXL \quad / \quad 8}{A second curl and a lattice identity}
+A different expansion permits a cost linear in $L_q$. On either slice let $a_i(x)$ be the matrix velocity at the source of spatial link $u_i(x)$, so the link moves as $e^{ta_i(x)}u_i(x)$. Define orthogonal shifts and their differences by
+\[
+ T_i f(x)=\ad_{u_i(x)} f(x+\hat i),\qquad D_i=T_i-I .
+\]
+Here $i=1,2,3$. Use the real trace inner product $\Re\tau(X^*Y)$ and its sum over sites and both slices. Write $\|\cdot\|$ for the resulting norm.
+
+At a face $i<l$ abbreviate $a=a_i$, $b=T_i a_l$, $c=T_l a_i$, $f=a_l$ at the same base site. The moving plaquette is
+\[
+      e^{ta}e^{tb}Ue^{-tc}e^{-tf}.
+\]
+The previous circulation $C$ is $a+b-\ad_U(c+f)$. Use now
+$C'=a+b-c-f=D_i a_l-D_l a_i$. By moving the two trailing factors to the front inside the trace, part 7's exact identity holds with $C'$ and
+\[
+             B'=[a,b]+[c,f]+[a+b,c+f].
+\]
+
+\sub{Commute the spatial shifts}
+With $\langle\cdot,\cdot\rangle_d$ the pointwise real trace inner product, we have
+\[
+ \sum_{i<l}\|D_i a_l-D_l a_i\|^2+
+ \Big\|\sum_i D_i^* a_i\Big\|^2-\sum_{i,l}\|D_i a_l\|^2
+ =2\sum_p \langle b,(\ad_U-I)c\rangle_d .
+\]
+Indeed $T_i^*=T_i^{-1}$ by periodicity. Expand the squares, cancel the diagonal terms and combine the cross terms into twice the pairing of $a_l$ with $(D_lD_i^*-D_i^*D_l)a_i$ for each $i<l$. Apply $T_i$ to both entries. The second becomes $(T_iT_lT_i^{-1}T_l^{-1}-I)T_l a_i=(\ad_U-I)c$. This proves the identity on the original lattice.
+
+\pagehead{CDXL \quad / \quad 9}{Absorb the error with the spatial differences}
+Let $\mathcal C_q$ and $\mathcal D_q$ denote the expectations of the first and second terms on the left of the lattice identity, respectively. Then
+\[
+ \boxed{M_q\le 2\mathcal C_q+\mathcal D_q+56d\lambda A_h L_q.} \tag{M6}
+\]
+The first term uses the direct curl $C'$. The circulation in $K_q$ includes a further rotation of the reversed links.
+
+\sub{Proof}
+At one face put $P=a-c$, $Q=b-f$, $r=|P|_d^2+|Q|_d^2$, $w=|a|_d^2+|b|_d^2+|c|_d^2+|f|_d^2$, $E=U-I$ and $m=\|E\|_{\rm op}$. Write $Y=(a+b+c+f)/2$. Then
+\[
+ B'-2[c,b]=[P,b+Y]+[Q,c+Y].
+\]
+The linear map from $(a,b,c,f)$ to $(b+Y,c+Y)$ has squared norm five. Its rows have squared lengths three and inner product two. Thus replacing $B'$ by $2[c,b]$ in $-\Re\tau(B'E)$ costs at most
+\[
+                 2m\sqrt{5rw}\le r+5m^2 w.
+\]
+Next $-2\Re\tau([c,b]E)=2\langle b,[E,c]\rangle_d$. The lattice identity uses $(\ad_U-I)c=[E,c]U^*$ in the second entry. The difference in the pairing including its factor two costs at most $4m^2|b|_d|c|_d\le2m^2w$.
+
+Insert this comparison in the signed second variation, dropping the nonpositive square. On summing, the $r$ terms are precisely the off-diagonal part of $\sum_{i,l}\|D_i a_l\|^2$ and are absorbed by its negative sign. Finally $m^2\le2d V_p$, $w\le\lambda w_p$. The remaining cost is at most $7\cdot2d\lambda\,\E\sum_p w_pV_p$, giving (M6).
+
+\pagehead{CDXL \quad / \quad 10}{How the divergence returns during transport}
+Suppose $h$ is gauge invariant and $W_0=\nabla h$ in the left multiplication convention. Then $\mathcal D_0=0$. Indeed an infinitesimal gauge motion at the vertices changes the links by source velocities $-D_i\xi$. Orthogonality for every $\xi$ gives zero divergence in the original metric, hence also after applying the representation derivative.
+
+Use temporal gauge on the two strips only, by transporting back to the initial slices. Now $a_i$ is independent of $q$. Let $V_{x,i,r}^{\rm time}$ denote the face cost between levels $r$ and $r+1$ above link $(x,i)$, and $v_i(x)=|W_{0,i}(x)|^2$ in the initial metric. For $q\ge1$ use both strips and sum over $x$ and $0\le r<q$ in
+\[
+ L_T=\frac{\E\sum_{x,i,r}v_i(x)V_{x,i,r}^{\rm time}}{q A_h},
+ \qquad
+ L_X=\frac{\E\sum_{x,i\ne l,r}v_l(x+\hat i)V_{x,i,r}^{\rm time}}{2q A_h}.
+\]
+Both are normalized weighted costs. Each is at most $(\log C_t+2J)/(t\beta)$ using its own relative entropy $J$ against the Wilson law times the uniform choice of temporal face. Sum the two weights at a common face before forming $J$.
+
+For either sign of the adjoint transport, telescoping the unitary matrices gives
+\[
+ |(\ad_{u_i(q)^{\pm1}}-\ad_{u_i(0)^{\pm1}})Z|_d^2
+ \le 8dq |Z|_d^2\sum_{r<q} V_{x,i,r}^{\rm time}.
+\]
+Indeed each successive operator norm difference of the links is at most $\sqrt{2dV_{x,i,r}^{\rm time}}$, and conjugation costs two such differences. Apply Cauchy--Schwarz to the three divergence terms or the two curl terms and use the triangle inequality in mean square. This gives
+\[
+ \mathcal D_q\le24d\lambda A_h q^2 L_T,\qquad
+ \sqrt{\mathcal C_q}\le\sqrt{\mathcal C_0}+q\sqrt{32d\lambda A_h L_X}.
+\]
+These bounds can lose strength over long strips. The signed curvature, the two curl estimates and the resulting costs can be compared at each level.

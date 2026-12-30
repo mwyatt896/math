@@ -1,0 +1,71 @@
+\pagehead{DXXX \quad / \quad 1}{A local test of the long tail}
+Can the enlarged square bounds of DXXIV at a fixed exponent $14/5\le a_*<7/2$, the hierarchy of cancelled moments and reflection positivity together exclude the first coherent scalar? Here is a counterexample to that inference, on a single local lattice with isotropic interactions. The nearest-neighbor coupling grows only logarithmically in a macroscopic length. The probe has the same near-pair power as XVIII, DXVIII.
+
+\sub{Two independent background fields}
+Use the coarse cylinder $(\mathbb Z/L\mathbb Z)^3\times\mathbb Z$ with even $L\to\infty$, $N=L^3$, pitch $16h$ in fine units. Use $\beta\ge h^{14}$, $L\le e^{\beta/6}$, and take $h$ divisible by four. Put Ising spins $X_x=\pm1$ at the sites, paying weight $e^{-\beta}$ on each disagreeing nearest-neighbor bond in any axis. Independently take a centered three-component Gaussian field $\phi$ with independent components of covariance
+\[
+   G=(I-P/2)^{-1},\qquad P=\text{simple nearest-neighbor random walk kernel}.
+\]
+Let $g=G(0,0)\in[1,2]$. With fresh independent standard Gaussian vectors $\xi_x$ put
+\[
+ U_x=\sqrt{1-h^{-1}}\,\xi_x+\phi_x/\sqrt{hg},\qquad
+ S_x=\tfrac12(1+\eta X_x)|U_x|^2,\qquad \eta=h^{3-4a_*}.
+\]
+Each $U_x$ is standard normal. Observe $B_{x,\lambda}=e^{-\lambda S_x}$, $\lambda>0$. The single-site law of the cutoff of rate one has limiting variance $3^{-3/2}-2^{-3}>0$.
+
+If a compact trace is desired, use $W_x\in SU(2)$ with $1-\mathrm{Tr}(W_x)/2=\min(1,h S_x/\beta)$ and a fresh uniform conjugating frame. Replacing $S_x$ by $\beta V(W_x)/h$ in the cutoff costs at most $e^{-\lambda\beta/h}$ pointwise. The compact probe is a site decoration. There is no Wilson plaquette action.
+
+\pagehead{DXXX \quad / \quad 2}{Positivity and a common exterior}
+The Ising row transfer is a positive diagonal scaling of the tensor product of bond matrices with diagonal one and off-diagonal $t=e^{-\beta}$. The Gaussian row kernel has a positive product of row factors times $\exp(c\,\phi\cdot\phi')$ for $c>0$, a positive semidefinite kernel by the exponential series. The massive Gaussian weights give a Hilbert--Schmidt transfer by strict positivity of the quadratic action, including for the two-row periodic ring. The independent noise is refreshed at each step. Thus the stationary row transfer is positive semidefinite and reversible. The same arguments apply in every coordinate direction before taking infinite time. In particular the sign and ratio-measure formulas (3)--(6) of XVIII apply to these even site readings.
+
+\sub{A local representation of conditional independence}
+Insert a midpoint variable on every bond. For the spins factor the bond matrix as the square of its positive symmetric square root, whose entries are nonnegative. For Gaussian neighbors with interaction $e^{c\,u\cdot v}$ integrate a fresh standard Gaussian $z$ against the product
+\[
+     e^{\sqrt c\,z\cdot u-c|u|^2/2}
+     e^{\sqrt c\,z\cdot v-c|v|^2/2}.
+\]
+Integrating the midpoint variables recovers the same site law. Given all midpoints, distinct sites are independent. Use the resulting exterior $\mathcal O_r$ outside sup radius $11r/2$ in fine units, including exterior midpoint variables. At $r=h$ all midpoints lie outside, so the common exterior calculation of XVIII (1) applies.
+
+\sub{The conditional variance of the smoother field}
+For $h\le r\le h^{a_*}$ put $k=\max(0,\lfloor11r/(32h)\rfloor-2)$. Assume $L\ge10h^{a_*-1}$. Enlarge the information by revealing all spins and the Gaussian field outside the coarse radius-$k$ box. Every exterior midpoint has both endpoints outside this box. Given those fields it adds no information about the interior. The missing local Gaussian variance can therefore be bounded by killing the random walk at the box boundary.
+
+\pagehead{DXXX \quad / \quad 3}{The whole cancellation hierarchy survives}
+More precisely, the conditional covariance of $\phi_0$ is the diagonal of $(I-P_{\rm box}/2)^{-1}$ times the color identity by Gaussian conditioning, with $P_{\rm box}$ the principal submatrix. Its difference from $g$ is at most $2\,2^{-2(k+1)}$ by the return series. Thus conditionally $U_0$ has law $N(\sqrt v Z,(1-v)I_3)$ where $Z$ is marginally standard normal and
+\[
+  0\le v\le C h^{-1}e^{-c r/h}\le C h^3/r^4,\qquad \eta\le h^3/r^4 .
+\]
+The independent site noise at zero has not been revealed. Conditional on the enlarged information, put $u=(1+\lambda)^{-1}$, $z=1-u$, $a=(1+\eta X_0)(1-v)-1$, $b=(1+\eta X_0)v$. Gaussian integration gives
+\[
+  \E[B_{0,\lambda}\mid\text{enlarged information}]
+    =u^{3/2}(1+az)^{-3/2}
+             \exp\left(-\frac{b z|Z|^2}{2(1+az)}\right).
+\]
+After removing $u^{3/2}$, the $J$th derivative in $z$ is bounded on $[0,1]$ by $C_J(|a|+b)^J(1+|Z|^{2J})$, by the product rule, $b\ge0$ and $|a|\le1/2$ for large $h$. For fixed rates and unit coefficients satisfying
+\[
+         \sum_i c_i u_i^{3/2}(1-u_i) u_i^p=0,
+                      \qquad 0\le p\le J-2 ,
+\]
+all positive Taylor degrees through $J-1$ vanish in the combination, as in XVIII (12) at variance one. The constant term is deterministic. Center, take the second norm and project back onto the exterior. Consequently
+\[
+ \left\|\E\left[\sum_i c_i(B_{0,\lambda_i}-\E B_{0,\lambda_i})
+               \mid\mathcal O_r\right]\right\|_2
+        \le C_J(h^3/r^4)^J.
+\]
+This includes the ordinary cutoff at $J=1$ and all fixed orders at $r=\lfloor h^{a_*}\rfloor$. No unbounded constant in $L$ occurs.
+
+\pagehead{DXXX \quad / \quad 4}{The first scalar still survives}
+Take the rate-one cutoff and let $A$ be its centered sum divided by $\sqrt N$ on a time slice. Condition first on all spins. For distinct sites at coarse distance $j$ the scalar component correlation of their vectors $U$ is $u=G(x,y)/(hg)\le2h^{-1}2^{-j}$. With $a_x=1+\eta X_x$ the conditional cutoff covariance is
+\[
+ [(1+a_x)(1+a_y)-a_x a_y u^2]^{-3/2}
+                       -[(1+a_x)(1+a_y)]^{-3/2}\asymp u^2 .
+\]
+In particular nearest neighbors have covariance of order $h^{-2}$ since $G(x,y)\ge1/16$, and the spin contribution is $O(\eta^2)$. The conditional covariance row sums are bounded by the exponential decay. The conditional mean is $(2+\eta X_x)^{-3/2}$. Hence
+\[
+ A=d_h\sqrt N\,\overline X+R,\quad |d_h|\asymp\eta,\quad
+ \E[R\mid X]=0,\quad \E R^2\le C ,
+\]
+where $\overline X$ is the row average and $d_h$ the half-difference of the two conditional means.
+
+For the spin transfer write $T=M Q M$, where $M$ is the diagonal half spatial weight and $Q$ the tensor product of the bond matrices. Its largest eigenvalue is at least one. Since $Nt\to0$, $\|Q\|\le2$ and $\|Q-I\|\le2Nt$. The unit Perron equation gives probability at most $4t$ for a nonconstant row since $M\le\sqrt t$ there. The stationary probability of a row change is at most $2Nt$ by the off-diagonal transfer $M(Q-I)M$. Thus $\E\overline X^2\ge1-4t$ and the squared mass of $\overline X$ above energy $1/L$ is at most $4Nt/(1-e^{-1/L})=o(1)$.
+
+\status{If $N/h^{8a_*-6}\to\infty$, the fraction of $A$ in positive energies at most $1/L$ tends to one. This holds even for $L\asymp e^{\beta/6}$. Positivity, locality, the near-pair power and all fixed-order conditional estimates together do not exclude this outcome. The first scalar needs a Wilson-specific argument.}

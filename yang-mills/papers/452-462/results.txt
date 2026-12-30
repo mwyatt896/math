@@ -1,0 +1,40 @@
+--- forest.py ---
+G3: four SU(2) torus substitutions verified on 880 distinct faces.
+G2-G3: 30 finite gauge channels passed overlap, quotient and reference checks.
+--- replica.py ---
+E1: 24 full pair and component expansions with exact finite marginals passed.
+E1 geometry: 1012 minimal cuts in five complete grid enumerations passed.
+E3: 240 SU(2) incident-face exchange cost tests passed.
+E4: 108 path orbit sums and 54 variable-cost tangent tests passed.
+E6: 60 exhaustive small conditional paths passed.
+--- channel.py ---
+L1-L5: 45 exhaustive three-fiber trees with 81 leaves each passed.
+L3: 36 six-staple angular mixture comparisons passed.
+--- coins.py ---
+L6: binomial race probabilities and live expected costs passed on 40 trees.
+--- bridge.py ---
+F2 and F6: 96 complex paired histories and direct signed changes passed.
+F3-F4: 3000 momentum selections passed.
+Spatial propagation inputs: 300 signed trace moments and 50 analytic tails passed.
+--- group.py ---
+A1: 24 SU(2) central endpoint comparisons passed.
+A2: 1344 open and 1024 twisted site counts on a cubic torus passed.
+A3: 36 open and 72 twisted joint laws on the two-element square passed.
+--- ring.py ---
+R1: 30 SU(2) truncated character comparisons and asymptotic constant passed.
+R1: 720 mixed-prior checks on interacting bridge columns passed.
+R2: 8 pinned discrete square rings, 24 correlations and 264 binary errors passed.
+--- path.py ---
+W6: exact rational comparison, both strict margins passed.
+W7: B* numerical optimization 0.0419186252 at omega 1.4764147
+scaled A=20, m=8, eta=0.96132225
+scaled A=500, m=188, eta=0.99417114
+scaled A=10000, m=3750, eta=0.99558578
+scaled A=1e+06, m=375000, eta=0.99566214
+W2-W5: 384 link mixed differences, gauge rotation inequalities and 192 bridge marginals passed.
+--- local.py ---
+U3: 200 Fourier Hodge projections passed.
+144 geometric kernel comparisons passed. 36^3 spatial quadrature C_0 to C_6: [8.62250512e-01 9.79042461e-02 1.21039012e-02 1.68396256e-03
+ 2.76761804e-04 5.67781936e-05 1.50055445e-05]
+128 output optimizers and 512 product checks passed.
+All nine suites passed.

@@ -1,0 +1,90 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XIII}{What survives a change of boundary?}
+The previous note asked whether a distant Wilson field can preserve a single yes-or-no answer. We tried to match configurations with opposite answers but the same observations. The issue was whether the cost of normalizing a proposal reflected the difficulty of the physical prediction.
+
+\sub{Two results separate those questions}
+For the ordinary isotropic Wilson law at large $\beta$, the overlap of the physical joint distribution with any independent output proposal is exponentially small in the number of spatial sites. Removing gauge copies helps, yet an exponential cost persists. We exhibit a gauge-invariant pair of small loops that detects the mismatch. The same obstruction persists across every fixed number of fine time steps.
+
+For unequal temporal and spatial couplings we prove a volume-independent gap estimate by comparing conditional paths of entire links. In the limit of continuous time the estimate retains the nonlinear spatial plaquette potential. The spatial lattice spacing stays fixed. We also compute the boundary of this particular comparison.
+
+\sub{Where to start}
+{\renewcommand{\arraystretch}{1.23}\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{2--4} & Setup and main statements.\\
+\textbf{5--19} & Gauge copies, local exchange and limits on persistent bits.\\
+\textbf{20--28} & A sequential way to test a single answer.\\
+\textbf{29--37} & One fixed question translated in space and time.\\
+\textbf{38--50} & Interacting bridges and a first volume-independent estimate.\\
+\textbf{51--59} & Whole paths, periodic return and the Hamiltonian bound.\\
+\textbf{60--68} & A microscopic test defeating independent proposals.\\
+\textbf{69--71} & Supporting estimate, verification and literature.
+\end{tabularx}}
+
+\status{This is a working mathematical supplement. Neither a nontrivial four-dimensional continuum theory nor its physical mass gap has been established.}
+
+\pagehead{CDLII \quad / \quad 1}{The physical observable}
+Use a four-dimensional rectangular periodic lattice of periods at least four. For a positive-dimensional compact connected Lie group and a faithful unitary representation $\rho$ of dimension $d_\rho$, put
+\[
+ V(g)=1-\Re\tr\rho(g)/d_\rho,\quad
+ S=\sum_p V(U_p),\quad d\mathbb P\propto e^{-\beta S}\,d\mathrm{Haar}.
+\]
+$U_p$ is the oriented plaquette product. Haar is the product of probability measures on links in one orientation. Use the full ring without sector restrictions. In CDLVII--CDLX replace $\beta S$ by separate temporal and spatial sums with coefficients $\beta_t,\beta_s$.
+
+Let $T$ shift by one stride of $b$ fine time steps, with physical duration $\ell$ fixed. Write $P=Nb$ for the even time period. Take a gauge-invariant $|F|\le1$ supported on $[0,Wb]$ for an integer $W\ge0$. With $\Theta_t$ linear reflection at fine time $t$ and $G=F-TF$, put
+\[
+ D_{2k}=\E[\overline{\Theta_0 G}\,T^{2k}G]
+       =\E[\overline G\,\Theta_{-kb}G],\quad k\ge2 .
+\]
+Use $X_i$ for the spatial links at $-i$ and $R$ for those at $R_*=P/2-kb>(W+1)b$. The two half rings are independent reflections given $X_{kb},R$. In XII we obtained
+\[
+ \begin{aligned}
+ D_{2k}&=\|\E[G\mid X_{kb},R]\|_2^2,\qquad \text{(P4)}\\
+ \|H_R\|_2&\le\frac b e\left(\frac1{R_*-(W+1)b}+\frac1{P-R_*}\right),
+ \quad H_R=\E[G\mid R].\quad\text{(P5)}
+ \end{aligned}
+\]
+The second estimate uses positivity of the transfer and $x^r(1-x^b)\le b/(er)$ for $0\le x\le1$ in the two eigenvalue orderings. See XII, p.~3. We refine at fixed physical lengths and then enlarge volume for each fixed $k$. Write $\limsup_*$ in that order. The right side of (P5) vanishes.
+
+\pagehead{CDLII \quad / \quad 2}{One bit and the amount that can be matched}
+Choose one stride $[a,a+b]$ with $a=mb$ and $k\le m\le2k-2$. Its start and end are $X=X_a$, $Y=X_{a+b}$. For a binary gauge-invariant event $A=A(X,R)$ let
+\[
+ \begin{aligned}
+ p&=\Pr(A\mid R),\qquad q=\Pr(A\mid Y,R),\\
+ \alpha&=\E[p(1-p)],\quad\Phi=\E[q(1-q)],\quad
+ \psi=\E\min(q,1-q).
+ \end{aligned}
+\]
+The balance $\alpha$ discounts answers known from $R$ alone. The least binary prediction error $\psi$ is the mass shared by the two joint output measures for opposite answers. The elementary comparison $\Phi\le\psi\le2\Phi$ lets us work with either quantity.
+
+In XII, CDL we called a record $A_i(X_i,R)$ persistent when
+\[
+            \Pr(\exists i\in[a,a+b]: A_i\ne A_a)\le\epsilon\alpha(A_a)
+\]
+for fixed $0<\epsilon\le1/2$. Use signs of gauge-invariant polynomials of the degree in CDLVI, part 1. Write $W(k)$ for the ordered upper limit of the largest $\min_i|\E[GA_i]|$ over records and strides. With $D(k)=\limsup_*D_{2k}$, XII, p.~46 gives
+\[
+ \begin{split}
+ W(k)&\le\tfrac12\sqrt{D(k)},\\
+ D(k)&\le\max\{4(1-(\epsilon/1024)^2)^{k-1},\ 2\sqrt{512W(k)}\}.
+ \end{split}\tag{B3}
+\]
+This is the conditional reduction used in the local tests. The later transfer and microscopic estimates do not require (B3).
+
+A bound $D(k)\le C_F e^{-\gamma k}$ excludes spectral values corresponding to energies $0<E<\gamma/(2\ell)$ for that reading, given the positive limiting moment representation of XII. A gap for the theory requires a common exponent over the appropriate total family, approximation bounds and reconstruction.
+
+\pagehead{CDLII \quad / \quad 3}{Three outcomes and their logical scope}
+\sub{The cost of reproducing an output}
+Let $Q(du)L_u(z)\,dz$ be the joint law of hidden links and the two observed slices $Z=(Y,R)$. A round of the recursion in XII, CDLI, matches the minimum of the remaining weights of opposite answers on independent draws $u,u'$ at the same $z$. That minimum is at most $\sqrt{L_u(z)L_{u'}(z)}$. For $v$ spatial sites, even on the gauge quotient, we find
+\[
+     \iint Q(du)Q(du')\int\sqrt{L_u L_{u'}}\,dz\le C e^{-cv}.
+\]
+This holds for large enough $\beta$ and periods. It limits a particular algorithm for comparing hidden records. It places no upper bound on $\psi$.
+
+\sub{The cost of reproducing just an answer}
+Propose each successive output link using the two answer-conditioned laws with their posterior weights exchanged. The chance of surviving all the acceptances, with $R$ drawn in proportion to its conditional balance, is exactly $\Phi/\alpha$. The accumulated rejection cost on the proposal paths is the quantity to control. Evaluation can still involve difficult conditional draws. CDLVI gives a separate test using only ordinary translated observables.
+
+\sub{A direct bound in an interacting regime}
+With $\beta_t=\sigma/a$, $\beta_s=g a$ and fixed spatial spacing, the limit $a\downarrow0$ gives the Hamiltonian on p.~58. Let $\lambda$ be the trace metric constant and $D_G$ the group diameter, as on p.~38. For compact connected groups with simple Lie algebra,
+\[
+ \sigma g\lambda D_G^2\le1/24
+ \quad\Longrightarrow\quad E_1-E_0\ge (375\sigma\lambda D_G^2)^{-1}.
+\]
+The derivation gives the same estimate on all finite spatial tori under the stated assumptions. It also handles the relative gauge rotation at the end of a pinned arc. The comparison breaks down on the isotropic weak-coupling route.
+

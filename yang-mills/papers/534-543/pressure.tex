@@ -1,0 +1,165 @@
+\pagehead{DXL \quad / \quad 1}{Center the slab before varying the transfer}
+We work at fixed spatial size $v$ and coupling $\beta$ on the stationary Wilson cylinder of XIX. A time step contains its temporal faces and half the spatial faces at either endpoint. Let $Z$ be the centered sum of $\beta V$ on this slab with those weights. This is $\sqrt v$ times the uniform unit-cell observation $A$ of XIX, DXXVII.2. Include the temporal links in the slab even if they were integrated out when writing the transfer kernel. The full slab law is invariant under reversal of its endpoints $X_0,X_1$, and $Z$ is even.
+
+Let $p(\beta)=v^{-1}\log\lambda_0(T_\beta)$ and put
+\[
+ K_s f(X_0)=\E[e^{sZ}f(X_1)\mid X_0],\qquad K_0=K .
+\]
+In the fixed stationary coordinates $K_s$ is self-adjoint. Conjugating the physical transfer with coupling $\beta(1-s)$ by the original ground state and including the scalar centering gives
+\[
+ L(s)=\log\lambda_0(K_s)=
+       v\{p(\beta(1-s))-p(\beta)+s\beta p'(\beta)\}.
+\]
+At fixed parameters $Z$ is bounded and the top level is simple and isolated. Hence the leading eigenvector and level are analytic locally. Write $R=(I-K)^{-1}$ on centered functions only, and set
+\[
+ g=\E[Z\mid X_0],\qquad h=Rg,\qquad
+ V_1=Z+h(X_1)-h(X_0).
+\]
+The subscript on $V_1$ distinguishes this increment from the Wilson potential $V$. Here $h$ is an endpoint function. It is bounded for each finite cylinder by the smoothing of $K$ and $h=g+Kh$. No uniform bound on $R$ is used.
+
+\sub{A martingale difference}
+The conditional mean of $V_1$ given $X_0$ is zero. Reversal gives $\E[Z(h(X_1)-h(X_0))]=0$. Hence
+\[
+ \E V_1^2=\E Z^2+2\langle g,h\rangle
+          =v\chi,\qquad \chi=\beta^2p''(\beta),
+\]
+by the time sum of XIX. Put $W=\E[V_1^2\mid X_0]-v\chi$.
+
+\pagehead{DXL \quad / \quad 2}{A trial vector that is exact to third order}
+For $m\ge1$ let $Z^{(m)}$ be the sum of the $m$ consecutive centered slabs and write
+\[
+ u=2h(X_0),\qquad
+ V_m=Z^{(m)}+h(X_m)-h(X_0),\qquad U_m=u+V_m.
+\]
+The individual differences forming $V_m$ are orthogonal conditionally on $X_0$, by the martingale property. It follows that
+\[
+ \E[V_m\mid X_0]=0,\qquad
+ \E[V_m^2\mid X_0]=m v\chi+W_m,\qquad W_m=\sum_{j=0}^{m-1}K^j W .
+\]
+Use $f_s=\exp(s h)$ in the Rayleigh quotient of $K_s^m$. Its log is
+\[
+ F_m(s)=\log\E e^{sU_m}-\log\E e^{su}\le m L(s).
+\]
+The endpoint normalization subtracts exactly the term that would count the past response twice.
+
+\sub{The residual of the trial}
+Let $z_s=f_s/\|f_s\|$ and $B_s=K_s^m$. Conditional expansion at $s=0$ gives
+\[
+ \frac{B_s f_s}{f_s}=\E[e^{sV_m}\mid X_0]
+       =1+\tfrac12s^2(mv\chi+W_m)+O(s^3).
+\]
+The remainder need only hold at fixed cylinder and fixed $m$. Subtracting the Rayleigh quotient, whose second derivative is $mv\chi$, yields
+\[
+         (B_s-e^{F_m(s)})z_s=\tfrac12s^2 W_m+O_{L^2}(s^3).
+\]
+In particular the discrepancy of the two log levels starts at order four. With $\kappa_j$ denoting scalar cumulants this gives
+\[
+ \boxed{-v\beta^3p'''(\beta)=
+   \frac{\kappa_3(U_m)-\kappa_3(u)}m
+     =\frac{\E V_m^3+3\E[uW_m]}m.}                               \tag{R1}
+\]
+The second equality uses centering and the conditional identities. The next page proves the order-four assertion and identifies its sign.
+
+\pagehead{DXL \quad / \quad 3}{A positive correction at the fourth derivative}
+Let $P_s$ be the orthogonal projection onto the leading eigenvector of $B_s$. On the complementary subspace use the inverse of $e^{mL(s)}-B_s$. Extend it by zero on the leading vector, calling the result $R_s$. The leading level is simple at $s=0$ by positivity and simplicity for $K$. At fixed parameters $R_s$ is continuous in norm at zero by spectral isolation. Exactly,
+\[
+ e^{mL(s)}-e^{F_m(s)}
+     =\langle d_s,R_s d_s\rangle,\qquad
+ d_s=(e^{mL(s)}-B_s)z_s .
+\]
+This follows by spectral expansion, since $z_s$ is a unit vector. The scalar difference is initially $O(s^3)$ because the first two derivatives agree. Hence $d_s=-s^2W_m/2+O_{L^2}(s^3)$. Taking logs preserves the leading order-four difference since both levels start at one. Thus
+\[
+ mL(s)-F_m(s)=\frac{s^4}{4}
+     \langle W_m,(I-K^m)^{-1}W_m\rangle+o(s^4).
+\]
+
+\sub{Eliminate the block inverse}
+Define $D_m=\kappa_4(U_m)-\kappa_4(u)$ and $D_0=0$. On centered vectors $W_m=(I-K^m)RW$. Therefore
+\[
+ \boxed{\displaystyle
+ v\beta^4p''''(\beta)=\frac{D_m}{m}
+       +\frac6m\langle RW,(I-K^m)RW\rangle.}                    \tag{R2}
+\]
+The factor six is $4!/4$. The second term is nonnegative. A lower estimate on $D_m/m$ can be used without bounding this inverse. There is still a first Poisson solution $h$ inside $D_m$.
+
+Taking two differences in $m$ gives
+\[
+       D_{m+1}-2D_m+D_{m-1}
+          =6\langle W,K^{m-1}W\rangle\ge0 \qquad(m\ge1).
+\]
+Hence $D_m/m$ increases to $v\beta^4p''''(\beta)$ at each fixed cylinder, using boundedness of $RW$ there. No convergence rate uniform in $v$ follows.
+
+\pagehead{DXL \quad / \quad 4}{A one-sided test on physical couplings}
+Take the hypotheses of XIX, DXXIV, throughout the relative interval $|t|\le\delta=r^{-2}$ around the target $\beta$, so in particular $\beta(1-\delta)\ge r^{4+\zeta}$. Write $\beta_t=\beta(1+t)$ and $P(t)=p(\beta_t)$. Taylor's formula applied to $P''$ on either side of zero gives the exact identity
+\[
+ \chi(\beta)=\frac{P'(\delta)-P'(-\delta)}{2\delta}
+       -\frac1{4\delta}\int_{-\delta}^{\delta}
+                    (\delta-|t|)^2 P''''(t)\,\dd t.
+\]
+Indeed integrate the second-order remainder for $P''$ on each half. The third derivative cancels regardless of its size. By XIX (P1) the secant term is
+\[
+       \frac{c_*}{1-\delta^2}+O(r^{-4}/\delta)
+                       =c_*+O(r^{-2}),\qquad c_*=3d/2 .
+\]
+Use (R2) at each physical $\beta_t$, including its own centering and endpoint function. For any positive integer $m$ this yields
+\[
+ \boxed{\displaystyle
+ \chi(\beta)\le c_*+Cr^{-2}
+   + C r^{-2}\int_{-\delta}^{\delta}
+                 \left[-\frac{D_m(\beta_t)}{v m}\right]_+\,\dd t .} \tag{R3}
+\]
+Here $[a]_+=\max(a,0)$. The factor $(1+t)^{-4}$ is uniformly bounded. A signed lower bound on the weighted integral before taking positive parts also suffices.
+
+\sub{Conditional consequence}
+A volume-independent $O(1)$ bound for the integral in (R3) would give the required upper bound on $\chi$ at the prescribed coupling. For example a lower bound $D_m/(vm)\ge-Cr^2$ on this interval suffices. A bound $-Cr^2(1+\chi(\beta_t))$ also suffices by the mean estimate XIX (P5). The lower estimate on $\chi$ at the target is already in XIX (P4). Substituting both bounds into the proof of XIX (P9) would yield its truncated inverse moment without averaging over couplings.
+
+\pagehead{DXL \quad / \quad 5}{Which moments must actually be bounded?}
+For $m=1$ write $C_j=\kappa_j(V_1\mid X_0)$. The exact difference is
+\[
+ \boxed{\begin{aligned}
+ D_1={}&\E C_4+3\Var W+4\Cov(u,C_3)+6\Cov(u^2,W).
+ \end{aligned}}                                                    \tag{R4}
+\]
+Expand the fourth power of $u+V_1$ and subtract the Gaussian pairings. Indeed $C_2=v\chi+W$ and $\E[V_1^4\mid X_0]=C_4+3C_2^2$. The terms involving $(v\chi)^2$ and $v\chi\,\E u^2$ cancel identically. A bound based on uncentered absolute fourth moments could lose a full power of spatial volume.
+
+\sub{An explicit positive contribution}
+Using more time steps improves the one-step test by the nonnegative amount
+\[
+             \frac{D_m}{m}-D_1
+   =6\sum_{j=1}^{m-1}(1-j/m)\langle W,K^{j-1}W\rangle .
+\]
+It follows by summing the second differences. More generally, the last term in (R2) for $m=1$ is at least
+\[
+         12\langle W,\phi\rangle-6\langle\phi,(I-K)\phi\rangle
+\]
+for any real centered $\phi$. Complete the square in the Dirichlet form. Thus a chosen trial function can capture a positive part of the fourth response without estimating the full reduced inverse.
+
+\sub{Scope of the reduction}
+The first Poisson solution remains in (R4). In the unit positive ground-state normalization it equals $-\beta\,\partial_\beta\log\psi_\beta$. Indeed differentiating the eigenvector equation in the original stationary coordinates gives $(I-K)h=g$, and differentiating its squared norm fixes the mean at zero. A volume-independent estimate on its norm has not been assumed or obtained.
+
+\status{The unconditional calculation identifies a one-sided sufficient test and the exact positive correction. Controlling the negative part in (R3) uniformly in volume is open. Taking $m$ arbitrarily large without estimating $D_m$ would merely recover the original pressure derivative.}
+
+
+\pagehead{DXL \quad / \quad 6}{A narrow peak of acceptable height}
+The positive-part bound in (R3) is sufficient and can lose cancellation. To test its scope consider a two-state transfer at one site, with $a=r^{-5}$ and $\epsilon=r^{-8}$. In the parameter $t$ around the reference coupling put
+\[
+  T(t)= e^{-at}(1+t)^{-c_*}
+       \begin{pmatrix} e^{at}&\epsilon\\ \epsilon&e^{-at}\end{pmatrix}.
+\]
+The matrix is strictly positive and positive definite. Its prefactor and entries have a nonnegative-energy representation at the reference parameter. Use an independent gamma mark of shape $c_*$ and rate one, adding energy $0$ or $2a$ on equal-spin steps and $a$ otherwise. All moments near zero exist. One can truncate the mark at $r$ with exponentially small errors through any fixed derivative order. Independent spatial copies retain the same pressure per site. This is a comparison transfer without Wilson plaquettes.
+
+Apart from $-at-c_*\log(1+t)$ the log leading level is
+\[
+  H(t)=\log\left(\cosh(at)+\sqrt{\sinh^2(at)+\epsilon^2}\right).
+\]
+Direct differentiation gives $|H'|\le a$ and
+\[
+ H''(t)=\frac{a^2\epsilon^2\cosh(at)}
+                   {(\sinh^2(at)+\epsilon^2)^{3/2}}\le r^{-2}.
+\]
+Thus the analogue of (P1) and even the desired pointwise bound on $(1+t)^2P''(t)$ hold throughout $|t|\le1/2$.
+
+However $r^2 H''(r^{-3}y)$ converges with its first two derivatives in $y$, locally uniformly, to $(1+y^2)^{-3/2}$. Its second derivative is negative near zero. Hence $P''''(t)\le-c r^4$ on $|t|\le c' r^{-3}$ for large $r$. The nonnegative correction in (R2) implies $D_m/(vm)\le-c''r^4$ there for every block length. The integral in (R3) therefore grows at least like $r$.
+
+\status{Passing to positive parts discards cancellation even for a peak of acceptable height. The signed integral on page DXL.4 retains it. This test does not furnish a counterexample to the Wilson statement.}
+

@@ -1,0 +1,67 @@
+\pagehead{DLIX \quad / \quad 1}{The whole matrix at moving momentum}
+Keep DLVIII's hypotheses. For $q\in[-\pi,\pi)^3$ on the grid put $p=bq$, and let $G_b(q;a,x)$ have entries $b^5\ip{g_{i,q}}{(\Pi_{x/b}-\Pi_{a/b})g_{j,q}}$. Write
+\[
+ s=E^2-|p|^2,\qquad {\bf 1}=(1,1,1)^\top,\qquad
+ C_0=\frac{I+3{\bf 1}{\bf 1}^\top}{10}.
+\]
+For $E>|p|$, set $c_k=E^2p_k^2-p_i^2p_j^2$ for distinct $i,j,k$. Let $L$ have off-diagonal entries $L_{ij}=-c_k$ and row sums zero. Set
+\[
+ {\cal D}(E,p)=\frac{d}{192\pi^2}\left(s^2 C_0+\frac25 L\right)
+\]
+inside this cone and zero elsewhere. Values at the endpoints are immaterial. For fixed $0\le a<x$ we claim
+\[
+ \boxed{\sup_q\left\|G_b(q;a,x)-\int_a^x{\cal D}(E,bq)\,\dd E\right\|
+                  \longrightarrow0 .}                           \tag{O5}
+\]
+The norm is the matrix operator norm. At $p=0$ the correction vanishes, giving (O1). At general $p$ the row sums alone would miss $L$ completely.
+
+\sub{Why the correction matters}
+At $E=|p|$ the polynomial for $L$ can have a nonzero one-sided limit although each row sum vanishes. A bound by the scalar spectral density would therefore discard part of the interaction. We prove a lower bound in the opposite direction.
+
+\pagehead{DLIX \quad / \quad 2}{Four derivatives recover the mixing}
+Write $R^2=|y|^2+u^2$ with $u>0$. Use the spatial Fourier transform with phase $e^{ip\cdot y}$ and the Laplace kernel $e^{-uE}$. The transform of $R^{-8}$ has energy density $\pi^2 s_+^2/192$ by XXI, DL.4. In four dimensions
+\[
+ \Delta_{\rm cont} R^{-8}=48R^{-10},\qquad
+ \Delta_{\rm cont} R^{-10}=80R^{-12}.
+\]
+The Laplacian acts as $s$ on these transforms. Hence $R^{-12}$ has density $\pi^2 s_+^4/(192\cdot3840)$. This calculation is at positive time. It requires no choice of contact terms at the origin.
+
+For $i\ne j$, reversing the time sign in (O4) leaves the kernel
+\[
+ \frac{4d}{\pi^4}(y_i^2y_j^2+u^2 y_k^2)R^{-12}.
+\]
+Each $y_l$ acts as $-i\partial_{p_l}$ and $u$ acts as $\partial_E$ by integration by parts. Extend $s_+^4$ here by zero to $E<0$. Its first three derivatives match zero on the cone, so four differentiations create no boundary mass. Inside,
+\[
+ (\partial_i^2\partial_j^2-\partial_E^2\partial_k^2)s^4
+       =288s^2+384(p_i^2p_j^2-E^2p_k^2) .
+\]
+Here $\partial_i$ acts on $p_i$. Multiplying by $4/3840$ gives exactly the off-diagonals of (O5) in units $d/(192\pi^2)$. The row sums from (O4) give the diagonal. A direct check at $p=0$ recovers the angular integral of DLVIII.6.
+\pagehead{DLIX \quad / \quad 3}{A positive matrix with signed edge weights}
+Let $x_i=p_i^2$ and $P=\sum_i x_i$. Although an individual $c_k$ can be negative, $L$ is positive semidefinite for $s\ge0$. Indeed, increasing $E^2$ by $s$ from $P$ adds the sum of the three positive forms $s x_k |v_i-v_j|^2$. At $E^2=P$ the diagonal entries are $(x_j+x_k)^2$, and every principal minor of size two equals
+\[
+ (x_j+x_k)^2(x_i+x_k)^2-(x_ix_j-Px_k)^2
+          =4P x_1x_2x_3 .
+\]
+The determinant vanishes by the row sums. The principal minor criterion proves the claim. Thus for $E>|p|$,
+\[
+ \boxed{\displaystyle {\cal D}(E,p)\succeq
+                  \frac{d}{1920\pi^2}(E^2-|p|^2)^2 I.}          \tag{O6}
+\]
+In particular every band with $x>|p|$ and $0\le a<x$ has full limiting rank three, uniformly on compact subsets of that momentum region.
+
+\sub{The bounded momentum limit}
+If $bq\to p$ finite, DLVIII.5--6 gives every positive-time Laplace value of the limiting matrix. Apply the compact moment argument of XXI, DL.4 to each quadratic form. Explicitly, set $k=\lfloor b\rfloor$, push the measure weighted by $b^5\lambda^k$ to $w=\lambda^k$ on $[0,1]$, and take lags $(j+1)k+1$ for $j\ge0$. The limiting weighted measure has no atoms at either band endpoint. Remove $w$ on the band, where it is bounded away from zero. Polarization and continuity of the integrated polynomial give (O5) along such sequences.
+
+\pagehead{DLIX \quad / \quad 4}{Uniformity over all spatial weights}
+It remains to treat $|bq|\to\infty$. For $m/b\to u>0$, subtract the collar covariances as in DLVIII.6. The normalized cost is $O((b/t)^5)$ uniformly. Inside the remaining cube the rescaled array $b^8$ times the signed covariance is uniformly approximated on compact sets of $y/b$ by (O4) with its time sign reversed. Its tails in the normalized counting norm $b^{-3}\ell^1$ are uniformly small by the power-eight bound. Thus in that norm it can be approximated to arbitrary fixed tolerance by samples of a fixed smooth compactly supported function.
+
+For such samples choose $l$ maximizing $|q_l|$. Summation by parts along $l$ costs at most $C/(b|1-e^{iq_l}|)$ after normalization, which tends to zero. The box embeds for large $t$ since $L_{\min}/b\to\infty$. The Laplace value therefore tends to zero. For each component the positive transfer mass up to $x/b$ is bounded by $e^{(m-1)x/b}$ times that lag value in rescaled units. This gives the zero limit on all bounded bands. Subsequence extraction proves (O5).
+
+\sub{A consequence for observation design}
+Let $h(y)\in\mathbb C^3$ have $\sum_y|h(y)|^2=1$ and expand it unitarily in the basis $e^{iq\cdot y}/\sqrt v$ with coefficients $\widehat h(q)$. Let $g_h$ predict the corresponding linear combination of the $Q_i$. Distinct momenta are orthogonal and translations commute with the projection. Hence uniformly over all such $h$,
+\[
+ b^5\|(\Pi_{x/b}-\Pi_{a/b})g_h\|^2
+  =\sum_q \widehat h(q)^* \left(\int_a^x{\cal D}(E,bq)\,\dd E\right)
+                      \widehat h(q)+o(1).
+\]
+The error is a supremum, with no factor counting momenta.

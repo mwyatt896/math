@@ -1,0 +1,162 @@
+\pagehead{CDXCVI \quad / \quad 1}{How long must the fitting rings be?}
+A second route tests the first excitation using only finite product integrals. It does not ask for a lower bound on the probability of the event carrying the excitation. We give an error bound in terms of the length of the longest ring and the total spectral weight. The integrals can still require high precision.
+
+Use the hypotheses and notation of XV, (F1)--(F6). Fix a finite spatial torus and $b=d+m$, $m\ge1$. Let $D=D_LD_R$ on the fitting records and assume $\eta<1$. Set
+\[
+ t_j=\tr D^j,\qquad x_i=\nu_i/\nu_0,\qquad
+ R=\sum_i x_i,\quad y=\sqrt{x_1},\quad \theta=\lambda_1(K)^b .
+\]
+The $\nu_i$ are the decreasing nonzero levels of $D$, padded with zeros. Equation (F6) gives $|y-\theta|\le2\eta$. Although $D$ need not be self-adjoint, cycling the factors as in (F6) gives $t_j=\sum_i\nu_i^j$. The products are trace class by the Hilbert--Schmidt bounds for the two connecting kernels.
+
+\sub{Price the effective count in two ways}
+We have
+\[
+       \boxed{R\le\frac{t_1^2}{t_2}\le R^2,\qquad
+        R\le\frac{\tr K^{2b}}{(1-\eta)^2}.}\tag{T1}
+\]
+The first pair follows from $1\le\sum x_i^2\le R$. For the second, $S$ in (F5) has largest singular value at least $1-\eta$. Its squared Hilbert--Schmidt norm is the cyclic integral of two oppositely directed fitting slabs with gaps $m$. Removing the fitting constraints gives $\tr K^{2b}$. This uses the integer gaps after cycling, with no pointwise assertion about half powers.
+
+Thus an upper bound $M\ge\log R$ is available from the first two traces. For $b\ge d+2$ one may instead take the a priori bound $v\varepsilon_h-2\log(1-\eta)$ under (C4) of XV, with the requisite constants. The same construction works on the original $D=T^{2b}$ with $\eta=0$.
+
+\pagehead{CDXCVI \quad / \quad 2}{Two lengths and a positive square}
+For a single $q\ge1$ let $r_q=1-t_{2q}/t_q^2$. This removes the unknown vacuum normalization. One has
+\[
+ \boxed{\frac12 y^{2q}\le r_q\le2R y^{2(q-1)}.}\tag{T2}
+\]
+Indeed normalize $x_i^q$ to probabilities $p_i$. Then $r_q=1-\sum p_i^2\ge1-p_0\ge y^{2q}/(1+y^{2q})$. Also $1-p_0^2\le2\sum_{i>0}x_i^q$. At $q=1$ the exponent zero on the right means one. This gives a finite bracket even at arbitrarily small gaps. In particular along a family with $q\to\infty$, $M=O(q)$ and $\eta\to0$, exponential smallness of $r_q$ implies a uniform separation of $\theta$ from one. The reverse implication holds if $M=o(q)$.
+
+\sub{A representation without a signed subtraction}
+In the open Haar convention let $P$ denote the $d$-step transfer with the fitting test inserted. Its kernel integrates the Wilson bridge and the event. For even $m$ put $A=T^{m/2}PT^{m/2}$. Then $t_q=\tr(AA^*)^q$. Let $H$ be the product of $q$ alternating factors $A,A^*,A,\ldots$ starting with $A$. Thus $HH^*=(AA^*)^q$. With Haar integration on four complete slices,
+\[
+  r_q=\frac{1}{2t_q^2}
+     \int \left[H(x,y)H(x',y')-H(x,y')H(x',y)\right]^2
+          \,dx\,dx'\,dy\,dy'.\tag{T3}
+\]
+Expand the square. The direct terms each integrate to $t_q^2$, the cross product to $t_{2q}$. The identity also has a Hilbert--Schmidt kernel interpretation for odd $m$.
+
+\status{This identity compares complete slice kernels with the internal fitting constraints. The two traces themselves can be evaluated on fitting records alone. A positive integral may still be extremely small.}
+
+
+\pagehead{CDXCVI \quad / \quad 3}{A polynomial filter for moment data}
+Using many lengths improves the dependence on the desired absolute accuracy. For any summable list $a_0\ge a_1\ge\cdots\ge0$ with $a_0>0$ write
+\[
+   R_a=\frac{\sum_i a_i}{a_0},\qquad
+   L_N(a)=\sup_{\deg P\le N}
+     \frac{\sum_i a_i^2 P(a_i)^2}{\sum_i a_i P(a_i)^2}.
+\]
+Use real polynomials with nonzero denominator. The quotient is computable from moments through degree $2N+2$ by the generalized Rayleigh principle, on the quotient by the denominator's null space. For $N\ge1$ we claim
+\[
+  0\le1-\frac{L_N(a)}{a_0}
+       \le\frac{8s^2}{N^2},\qquad
+            s=\max(1,\lceil\log_4 R_a\rceil).\tag{T4}
+\]
+Scale to $a_0=1$. Take $l=\lfloor N/s\rfloor$, and use the Chebyshev polynomial $T_j(\cos t)=\cos(jt)$ to form
+\[
+   B(x)=\frac{1}{l+1}\sum_{j=0}^l T_j(2x-1),\qquad P=B^s.
+\]
+Then $B(1)=1$ and $|B(x)|\le\min(1,1/[(l+1)\sqrt{1-x}])$ for $0\le x<1$ by summing the geometric series before taking real parts.
+
+Set $\epsilon=4/(l+1)^2$. On $1-x\le\epsilon$ the contribution to the normalized deficit costs at most $\epsilon$. On $1-x>\epsilon$,
+\[
+     (1-x)|P(x)|^2\le (l+1)^{-2s}\epsilon^{1-s}
+                                =\epsilon\,4^{-s}.
+\]
+The denominator is at least one. Thus the remaining cost is at most $R_a\epsilon\,4^{-s}\le\epsilon$, proving (T4). The extremal value $a_0$ is used only in proving the estimate.
+
+\pagehead{CDXCVI \quad / \quad 4}{Separate the first two levels with finite traces}
+Use the lists $a=(\nu_i)_i$ and $c=(\nu_i\nu_j)_{i<j}$. The latter lists the spectrum on the second exterior power of the positive representative. The two moment lists are
+\[
+                 \sum_i a_i^j=t_j,\qquad
+                 \sum_k c_k^j=\tfrac12(t_j^2-t_{2j}).
+\]
+Write $L_N(c)=0$ for a zero list. Define
+\[
+      \widehat y_N=\min\{1,\sqrt{L_N(c)}/L_N(a)\}.
+\]
+For every integer $N\ge1$, using only $t_1,\ldots,t_{4N+4}$,
+\[
+       \boxed{|\widehat y_N-\lambda_1(K)^b|
+           \le 2\eta+72(1+M)^2/N^2.}\tag{T5}
+\]
+In particular no inverse separation between adjacent levels occurs.
+
+\sub{Why a tiny second level does not spoil the bound}
+Suppose $y>0$. Put $u=L_N(a)/a_0$ and $w=L_N(c)/c_0$. Then $R_c\le R^2/(2y^2)$ since $c_0=a_0^2y^2$. The two values of $s$ in (T4) satisfy
+\[
+         s_a\le1+M,\qquad
+         \sqrt y\,s_c\le 3(1+M).
+\]
+Indeed $\sqrt y\log(1/y)\le2/e$. With $z=y\sqrt w$ we have $\widehat y_N\ge z$ and $u\widehat y_N\le z$. Hence
+\[
+         y-\widehat y_N\le y(1-w),\qquad
+         \widehat y_N-y\le1-u .
+\]
+Apply (T4) and (F6). The zero case follows immediately.
+
+For example, if $N/(1+M)\to\infty$ and $\eta\to0$ along a chosen family, $\limsup\widehat y_N<1$ is equivalent to $\limsup\lambda_1(K)^b<1$. The estimate alone does not establish either inequality.
+
+
+\pagehead{CDXCVI \quad / \quad 5}{How accurate must the input traces be?}
+The exact moment quotients may be ill-conditioned. Here is one sufficient input precision, with the generalized eigenvalue calculation still interpreted exactly. Normalize $a_i=\nu_i/t_1$, so its power sums $t_j/t_1^j$ lie in $[0,1]$. Assume a certified upper bound $M$ and errors at most $\tau$ on those normalized sums through $4N+4$. Clip them to $[0,1]$. Errors in the induced moments of the list of pair products are at most $2\tau$.
+
+For either list use the estimated numerator and denominator matrices of the preceding Rayleigh quotient. Subtract $3(N+1)\tau I$ from the numerator and add it to the denominator. Take the positive part of the largest generalized eigenvalue. The denominator is now positive definite for $\tau>0$ since each matrix error has norm at most $2(N+1)\tau$. These modified estimates are lower bounds for the respective exact quotients, with common null directions contributing no positive value.
+
+For a list with maximum $x_*>0$, the polynomial in (T4) rescaled by $x_*$ has coefficient norm at most $(7/x_*)^N$. Indeed the recurrence for $T_j(2x-1)$ bounds the sum of absolute coefficients by $7^j$, and multiplication is submultiplicative for this norm. Its true denominator is at least $x_*$. In (T4) the extra relative deficit is at most
+\[
+             10(N+1)\tau\,7^{2N} x_*^{-2N-2}.
+\]
+This follows by reducing the numerator and increasing the denominator by at most $5(N+1)\tau(7/x_*)^{2N}$ each.
+
+For $0<\delta<1$ take
+\[
+       0<\tau\le\frac{\delta}{10(N+1)}
+                     \left(\frac{\delta^2 e^{-2M}}{7}\right)^{2N+2}.
+\]
+The leading level is at least $e^{-M}$. If $y\ge\delta$ the leading pair product is at least $\delta^2e^{-2M}$. Thus (T5) holds with an extra $\delta$, assuming $8(1+M)^2/N^2+\delta<1$ so the first denominator estimate stays positive. For $y<\delta$ only the upper error needs a bound. Computing the integrals to this precision remains a separate task.
+
+\pagehead{CDXCVI \quad / \quad 6}{A finite trace obstruction with integer multiplicities}
+Can the dependence on $M$ disappear from any method using only finitely many traces? We construct two positive reversible examples with identical first $n$ traces and different second levels. These test what follows from the spectral count alone.
+
+Fix $n\ge1$, $0<u\le1$, $a=\cosh u$ and $m=\lceil\cosh(nu)\rceil$. Take the polynomial part at infinity
+\[
+     P(Y)=\left[T_n(Y)
+                  \left(\frac{Y-a}{Y-1}\right)^{1/m}\right]_+ .
+\]
+Use the branch tending to one for the fractional power. This degree-$n$ polynomial has all roots in $(-1,1)$. To see this, the polynomial part of $T_n(Y)/(Y-1)^k$ is the Taylor remainder after removing terms of degree below $k$ about $1$, divided by $(Y-1)^k$. Its norm on $[-1,1]$ is at most $T_n^{(k)}(1)/k!$. Indeed $T_j'(\cos t)=j\sin(jt)/\sin t$ expands in the Chebyshev basis with nonnegative coefficients by a finite geometric sum. Iteration bounds each derivative by its endpoint value. Since $|\binom{1/m}{k}|\le1/m$ for $k\ge1$,
+\[
+     \|P-T_n\|_\infty
+       \le \frac1m\sum_{k=1}^n\frac{(a-1)^k T_n^{(k)}(1)}{k!}
+       =\frac{\cosh(nu)-1}{m}<1 .
+\]
+The alternating signs at the $n+1$ extrema imply the root claim.
+
+Now take the roots of $T_n$ with multiplicity $m$ and one point $a$. Compare to the roots of $P$ with multiplicity $m$ and one point $1$. Their power sums through $n$ agree. Indeed the ratio
+\[
+         \frac{P(Y)^m(Y-1)}{T_n(Y)^m(Y-a)}=1+O(Y^{-n-1})
+\]
+by construction. Taking its logarithm gives the power-sum differences divided by the corresponding orders.
+
+
+\pagehead{CDXCVI \quad / \quad 7}{Realize both lists by strictly positive transfers}
+Apply the same affine map
+\[
+                Y\longmapsto \frac{1+Y}{(1+\epsilon)(1+a)}
+\]
+to the two lists with $0<\epsilon\le1$, and append the common vacuum $1$. Their first $n$ traces still match, including the vacuum. The two second eigenvalues are
+\[
+              \frac{1}{1+\epsilon}\quad\text{and}\quad
+              \frac{1}{1+\epsilon}\frac{2}{1+\cosh u}.
+\]
+They differ by at least $c u^2$ with a numerical $c>0$, and the same holds for their square roots. For either spectrum $\log R\le\log(mn+2)\le C+\log n+nu$. In fact $R$ is comparable to $mn$, by the first moment of the unperturbed root list.
+
+\sub{A stochastic realization}
+Write either ordered spectrum as $1=\gamma_0>\gamma_1\ge\cdots\ge\gamma_{J-1}>0$, $J=mn+2$, and put $\gamma_J=0$. On a uniform $J$-point space take a sequence of refining partitions with $j+1$ cells at step $j$, splitting one cell at a time. With $E_j$ the associated averaging projections, the matrix
+\[
+                  \sum_{j=0}^{J-1}(\gamma_j-\gamma_{j+1})E_j
+\]
+is symmetric and stochastic, strictly positive entrywise by its first term. On each successive one-dimensional increment the sum telescopes to the required eigenvalue. The same construction with square roots gives a positive square root. Hence such a spectrum can also be realized as a product of two positive factors.
+
+For fixed $u>0$ and $\epsilon\downarrow0$, one sequence has a closing gap while the other remains separated. For $nu\ge\log n$ the unresolved edge difference is of order at least $(\log R/n)^2$ at fixed trace order $n$ for these examples. This explains the accuracy scale in (T5) for general moment data.
+
+\status{These examples concern abstract reversible systems. A Wilson-specific estimate could use additional geometric information invisible in the traces.}
+

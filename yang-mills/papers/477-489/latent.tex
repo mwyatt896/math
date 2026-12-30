@@ -1,0 +1,263 @@
+\pagehead{CDLXXXVII \quad / \quad 1}{Can the sparse record separate the sides exactly?}
+Equation (B3) leaves a small error per spatial site. It need not be a small error for an event depending on the whole volume. We now construct an augmented record making the two exteriors exactly independent conditional on that record. We allow independent auxiliary coins and use the actual conditional partition functions. We make no fast sampling claim.
+
+Fix one collar, its coarse record and all adaptive exceptions as in CDLXXXIV. Use $a,b$ for its ordered lists of free cap coordinates and put $L(a,b)=\log Z(a,b)$. Every zero substitution is allowed by the product of balls. All mixed differences used here are taken with the same fixed masks and stored data. Write $\xi=h^{5/2}$. Equation (A3) gives for two single coordinates at distance $s$
+\[
+             |\Delta_i\Delta_j L|\le C\beta h^{-5} e^{-cs/\xi}.
+\]
+Subtract the two one-sided functions, leaving the interaction
+\[
+             U=L(a,b)-L(0,b)-L(a,0)+L(0,0).
+\]
+Order the first cap arbitrarily but deterministically. Let $a^{\le i}$ retain the entries through $i$, setting later ones to zero. Then
+\[
+ U=\sum_i u_i,\quad
+ u_i=[L(a^{\le i},b)-L(a^{<i},b)]
+        -[L(a^{\le i},0)-L(a^{<i},0)] .
+\]
+Telescoping the $b$ entries one at a time costs at most
+\[
+                    |u_i|\le C\beta h^{-5}\xi^3 e^{-c'd/\xi}.\tag{D1}
+\]
+Indeed the distance across the slab is at least the maximum of $d$ and the spatial distance. There are at most $C(s+1)^2$ sites per spatial sup-distance shell. This summation avoids the total number of opposite-cap coordinates.
+
+\status{The functions $u_i$ can still involve the entire first cap. Revealing that entire cap when any exceptional factor occurs would reintroduce a volume loss.}
+
+\pagehead{CDLXXXVII \quad / \quad 2}{Localize the dependence before flipping a coin}
+In $u_i$ retain the entire opposite cap, but replace earlier first-cap entries at spatial distance greater than $m$ from $i$ by zero. Denote this version by $u_{i,m}$. It has the same (D1) bound. The same-side estimate (A3) in the two brackets gives, for $m\ge1$,
+\[
+ |u_{i,m}-u_{i,m-1}|\le C\beta h^{-5}(1+m)^2 e^{-cm/\xi}.
+\]
+Only the shell at distance $m$ needs to be restored. Define $w_{i,0}=u_{i,0}$ and $w_{i,m}=u_{i,m}-u_{i,m-1}$ for $m\ge1$. Use the geometric mean of the last bound and twice (D1), reducing the exponential rate and absorbing the polynomial shell size. This gives a common envelope
+\[
+       |w_{i,m}|\le b_m=C\beta h^{-5}\xi^3 e^{-c_1(d+m)/\xi}.
+       \tag{D2}
+\]
+Only the finitely many radii through the spatial diameter are needed. At fixed $b$, each $w_{i,m}$ uses first-cap links within radius $m$ only. No smallness assumption on the product of the volume and $b_m$ occurs.
+
+\sub{An exact positive expansion}
+For each $(i,m)$ introduce an auxiliary independent uniform seed. Given the collar data and caps, activate its mark with probability
+\[
+        p_{i,m}=1-\exp[-b_m-w_{i,m}]\le 2 b_m.
+\]
+An inactive mark multiplies $e^{w_{i,m}}$ by a factor making the result $e^{-b_m}$. An active one gives the nonnegative factor $e^{w_{i,m}}-e^{-b_m}$. This is an exact decomposition of each factor, valid even when the two exteriors interact primarily through the integrated variables.
+
+Discard the seeds. For every active mark add the first-cap transformed links within its radius to the record. The original coarse record already determines their reference products, so this also determines their ball coordinates.
+
+\pagehead{CDLXXXVII \quad / \quad 3}{An exact separator of sublinear expected size}
+Apply the construction to both collars and denote the augmented record by $W^+$. Its three parts are the original record, the active indices and the added first-cap coordinates. Then
+\[
+                                X\ \perp\ Y\mid W^+ .\tag{D3}
+\]
+Indeed the joint law after integrating the interior, with any fixed activity pattern, is the product of the original one-sided factors, the constants from inactive marks and the factors of active marks. Condition on all the added first-cap values. The latter factors now depend on $Y$ and the record only. The disintegrated first-side reference involves $X$ and the record only. Normalization separates, proving (D3) for almost every record. The test is covariant under vertex gauges, since zero substitutions are equivariant, the integrated factors are unchanged in the rotated frames and the index order is geometric.
+
+\sub{Count the extra values}
+Set $B=C\beta h^{-5}\xi^3 e^{-c_1d/\xi}$ as in (D2). For $B\le1/4$, subadditivity of binary entropy and the expected number of values in the marked neighborhoods give
+\[
+ \begin{aligned}
+       \E N_{\rm add}&\le C v B\sum_{m\ge0}(1+m)^3e^{-c_1m/\xi}
+                        \le C v B\xi^4,\\
+       H(\text{active indices})&\le C v B\xi\log(e/B).
+ \end{aligned}\tag{D4}
+\]
+One may pad absent indices by zeros. The index list determines which coordinates are added once the original mask is specified.
+
+For $h=\lfloor\beta^\alpha\rfloor$ with fixed $0<\alpha<1/14$, choose $d=\lceil C_\alpha h^{5/2}\log h\rceil$ so $B\le h^{-30}$. Combining (B1)--(B2) and (D4), the expected group count is $O(v h^{-3/2}\log h)$ and the discrete entropy is $o(v)$. Constants are independent of spatial volume. The same choice works for polynomial grids up to log factors satisfying (B6), with an adjusted constant.
+
+\pagehead{CDLXXXVII \quad / \quad 4}{If the coupling grows faster than a power}
+The choice in part 3 used $\log(2+\beta)=O(\log h)$ to bound a worst-case activation probability. To obtain the same expected record size without that upper restriction, shrink the good-coordinate radius for this construction alone to
+\[
+        \epsilon_*=K_0 h^2\sqrt{\log h/\beta}.
+\]
+Choose $K_0$ sufficiently large and then impose $\beta\ge C_1h^{14}\log h$ with $C_1$ sufficiently large that $\epsilon_*\le c_0 h^{-5}$. The differentiated filling argument only gets stronger. The individual mark probability in (B2) is now bounded by $C h^2e^{-cK_0^2\log h}$, smaller than $h^{-30}$ for large $h$ with this choice.
+
+In (D1)--(D2) the prefactor from a single pair of links before summing over shells can now be taken as
+\[
+              C\beta h^5\epsilon_*^2=C K_0^2 h^9\log h .
+\]
+Consequently $d=\lceil C_2h^{5/2}\log h\rceil$ with a fixed large $C_2$ still gives $B\le h^{-30}$. This proves the same bound on expected continuous coordinate count and mask entropy under just the lower restriction on $\beta$. It does not price the precision of those coordinates. Keep the original radius for the information estimate (B7), where the exceptional values incur a separate log density cost.
+
+\sub{What is local?}
+The radius in (D2) describes the dependence of a mark on the first cap with the record and second cap fixed. Sampling the mark can use the whole other cap, the retained data and conditional partition functions. Fresh randomness is discarded after producing the marks. Retaining the uniform thresholds themselves could break the cancellation that gives (D3).
+
+\status{The record may be larger than a whole slice on some configurations. Its exact independence property holds almost surely, while the storage estimate is an expectation.}
+
+\pagehead{CDLXXXVIII \quad / \quad 1}{One stationary record factors the transfer}
+Return to the infinite-time cylinder at fixed spatial volume. Denote its slice distribution by $\pi=h_0^2\,dx$. Write $K$ now on $L^2(\pi)$, via $f\mapsto h_0 f$ to Haar space. Take a single collar $[0,d]$, and denote its augmented record by $Z$ with law $\omega$. Write $L,R$ for the complete initial and final slices.
+
+\sub{The one-collar law}
+The joint law of all links in the slab is the original Wilson weight, with spatial half weights at the caps, multiplied by the two positive endpoint ground factors and normalized. This follows by taking the outside transfer power to infinity with the finite spatial torus fixed. Thus the only extra factors in the proof of (D3) are one-sided. We have
+\[
+          L\ \perp\ R\mid Z .
+\]
+No second collar is needed on a cylinder. The same mark counts hold since (G1) passes to this law on each finite set of plaquettes. The coins are sampled from the local collar and independent seeds, independently between disjoint collars given the Wilson field.
+
+\sub{Two conditional predictions}
+Define $U,V:L^2(\omega)\to L^2(\pi)$ by
+\[
+          Uf(x)=\E[f(Z)\mid L=x],\qquad
+          Vf(y)=\E[f(Z)\mid R=y].
+\]
+Their adjoints predict a cap from the record. All four operators preserve constants and conditional Jensen gives norm at most one. For square-integrable cap functions $a,b$ disintegration yields
+\[
+   \langle a,K^d b\rangle
+     =\E[\overline{a(L)}b(R)]
+     =\langle U^*a,V^*b\rangle,\qquad
+                    \boxed{K^d=UV^*.} \tag{E1}
+\]
+Conditional independence is exact here. An additive small average error in (E1) would not give the spectral conclusion that follows.
+
+\pagehead{CDLXXXVIII \quad / \quad 2}{The measured record chain has the same nonzero levels}
+Place identical collars every $b=d+m$ steps with $m\ge1$. Given the two caps of a collar, the exterior on each side is generated by the usual slice process from its own cap. Integrating over the two conditionally independent caps given the record leaves the past and future records independent given this one. The records therefore form a stationary Markov chain. Its forward operator on functions is
+\[
+                       C=V^*K^m U. \tag{E2}
+\]
+In fact given the present record we predict through the right cap, then the $m$-step gap, then the next record given its left cap. The law uses the actual Wilson endpoint weights. No postulated Wilson form for a marginal is used.
+
+\sub{Exact spectrum}
+Let $A=V^*K^m$ and $B=U$. Then $AB=C$ and
+\[
+                    BA=UV^* K^m=K^b.
+\]
+Both products are compact. For each nonzero spectral value the maps $A,B$ carry generalized eigenspaces of one product into those of the other, injectively there because the corresponding product is invertible on that space. This proves equality of the nonzero spectra with algebraic multiplicity. The product on slices is self-adjoint, so there are no nontrivial Jordan blocks away from zero in $C$. More directly,
+\[
+         C^j=V^*K^{jb-d}U,\qquad j\ge1 .\tag{E3}
+\]
+The chain on records may be nonreversible. The directed construction recorded some first-cap links.
+
+Every nonzero mode is physical. On slices the kernel already averages over vertex gauges. On records the map $V^*$ sends invariant cap vectors to invariant record functions by gauge covariance of the construction. Equivalently one can work with complex scalar functions and then restrict to invariants, retaining every nonzero level. Null spaces need not match.
+
+\pagehead{CDLXXXVIII \quad / \quad 3}{What one stride can tell us without diagonalization}
+Let $\lambda_i$ be the nonincreasing eigenvalues of $K$, starting with $\lambda_0=1$ in this normalization. Write $s_i$ for singular values in nonincreasing order. Equations (E1)--(E3) give
+\[
+       K^{jb+d}=U C^j V^*,\qquad
+       \boxed{\lambda_i^{jb+d}\le s_i(C^j)\le\lambda_i^{jb-d}.} \tag{E4}
+\]
+Indeed composition with contractions cannot increase any approximation number, by composing a rank-restricted approximation on the same sides. This avoids ordering the eigenvalues of a nonnormal operator as though they were its singular values.
+
+Let $\lambda_1=e^{-m_{\rm lat}}$ be the largest nonconstant physical eigenvalue and put
+\[
+ \rho=\sup_{\substack{f\perp1\\\|f\|_2=1}} \Re\langle f,C f\rangle .
+\]
+Use the image of a nonconstant eigenvector in (E2) for the lower bound, and centered contraction through the $m$ unused layers for the upper bound. For $\lambda_1>0$,
+\[
+  \lambda_1^b\le\rho\le\lambda_1^{b-d},\qquad
+  \boxed{\frac{-\log\rho}{b}\le m_{\rm lat}
+                   \le\frac{-\log\rho}{b-d}.} \tag{E5}
+\]
+The same two bounds hold with $\rho$ replaced by $\|C|_{\mathbf1^\perp}\|$. The Wilson action here has nonzero excited modes for $\beta>0$ in the stated setting. For example the electric convolution has positive multipliers on all irreducibles by the character expansion and density of the algebra of coefficients of a faithful representation and its dual. Its quadratic form stays strictly positive on invariant vectors under multiplication by the positive spatial half weight.
+
+\status{If $d/b\to0$, the ratio of the upper and lower estimates in (E5) tends to one independently of how small the gap is. Evaluating the supremum still requires control of the true record law.}
+
+\pagehead{CDLXXXVIII \quad / \quad 4}{A one-question criterion including rare events}
+For two consecutive records $Z,Z'$ put
+\[
+    \Phi=\inf_{0<\omega(A)\le1/2}
+               \frac{\Pr(Z\in A,\ Z'\notin A)}{\omega(A)} .
+\]
+For the invariant version use only invariant events and functions. Both versions satisfy
+\[
+                  \Phi^2/2\le 1-\rho\le2\Phi . \tag{E6}
+\]
+We give the argument to keep all normalization constants explicit. Stationarity makes the flow out of a set equal to the flow in. The energy $\mathcal E(f)=\tfrac12\E|f(Z)-f(Z')|^2$ gives the Rayleigh quotient of the additive reversibilization. Centering an indicator yields the upper bound.
+
+For a real $g\ge0$ supported on mass at most $1/2$, integrate the flows of the upper level sets of $g^2$. Then
+\[
+  2\Phi\|g\|^2\le\E|g(Z)^2-g(Z')^2|
+             \le 2\|g\|\sqrt{2\mathcal E(g)} .
+\]
+Apply to the positive and negative parts of $f$ about a median. Their energies sum to at most $\mathcal E(f)$ and their squared norms sum to at least the variance. Real and imaginary parts handle complex functions. This proves (E6).
+
+If the stride has duration $b a_{\rm lat}\to\ell>0$ and $d/b\to0$, then on this stationary finite-volume family
+\[
+ \liminf\frac{m_{\rm lat}}{a_{\rm lat}}>0
+                      \quad\Longleftrightarrow\quad\liminf\Phi>0 .
+\]
+This follows immediately by (E5)--(E6). For fixed physical boxes with $v$ of order $b^3$ and $\beta$ of order $\log b$, the choice of (D4) has $d/b\to0$ and an expected $o(v)$ stored group values. No such relation of $\beta$ to $b$ is required for the operator identity.
+
+\status{This tests the full lattice gap, a stronger requirement than controlling a single continuum reading. The stationary limit is taken first. Interchanging that limit with continuum reconstruction would require a separate argument.}
+
+\pagehead{CDLXXXVIII \quad / \quad 5}{Close the record chain back into the physical ring}
+The record construction is also exact at a finite temporal period $Nb$. Let $\sigma_z^-,\sigma_z^+$ denote the conditional laws of $L,R$ in one stationary slab given $Z=z$. They need not have densities. Let
+\[
+             q_m(y,x)=k_m(y,x)/(h_0(y)h_0(x))
+\]
+be the stationary $m$-step density relative to $\pi$. For $m\ge1$ it is bounded on this fixed spatial lattice. The record transition density relative to $\omega$ is
+\[
+        c(z,z')=\iint q_m(y,x)\,d\sigma_z^+(y)\,d\sigma_{z'}^-(x).
+\]
+For every $N\ge2$, place the same oriented collars on the ring. Their augmented joint law is
+\[
+ \boxed{\frac{\prod_{i=1}^N c(z_i,z_{i+1})}
+               {\tr K^{Nb}}\prod_{i=1}^N d\omega(z_i),
+              \qquad z_{N+1}=z_1.} \tag{E7}
+\]
+Indeed, take independent stationary slabs. Join adjacent caps with $q_m$. The endpoint ground factors of the slabs cancel those in the denominators. What remains before normalization is precisely the cyclic Wilson weight with gap interiors integrated out and independent auxiliary seeds. Given the records, the cap laws in each slab factor by (D3), so integration over the two endpoints of each gap yields the claimed product. In particular $\tr C^N=\tr K^{Nb}$, also consistent with (E2).
+
+The formula is for the whole record law. Its derivation does not replace a periodic sample by a stationary open chain. Knowing the spectrum of $C$ alone would not have proved equality of these joint distributions.
+
+\status{The record can depend on the actual values at both ends of its own slab. The extra randomness chooses which information to retain. Summing the auxiliary factors returns the original Wilson ensemble exactly.}
+
+\pagehead{CDLXXXVIII \quad / \quad 6}{Insert a Wilson observation between two records}
+A reduction of the spectrum alone does not specify how a physical observable couples to each level. Suppose $F$ is bounded and supported in a connecting gap of $m$ layers including its cap slices. Define $K_{m,F}$ on the stationary slice space by the kernel
+\[
+          q_{m,F}(y,x)=q_m(y,x)\E[F\mid y,x]_{\rm bridge},
+\]
+where the bridge is the ordinary Wilson conditional law in the gap. Replace that gap's transfer by
+\[
+                C_F=V^*K_{m,F}U,\qquad
+                |c_F(z,z')|\le\|F\|_\infty c(z,z').
+\]
+Equation (E7) with the marked factors now gives for bounded insertions in distinct gaps
+\[
+             \E_{\rm ring}\!\left[\prod_{i=1}^N F_i\right]
+          = \frac{\tr(C_{F_1}\cdots C_{F_N})}{\tr C^N}. \tag{E8}
+\]
+Unused gaps have $F_i=1$. This follows before integrating the gaps, by the same cancellation of endpoint densities. Equivalently read $c_F/c$ on adjacent records. A longer insertion can be handled by omitting collars inside it and using the full resulting bridge. Keep at least two collars. The gaps need not be equal.
+
+\sub{Why the direction of time matters}
+A reflected insertion uses the adjoint slice kernel, for reflection combined with complex conjugation. On records it becomes $V^* K_{m,F}^* U$. In general this differs from $C_F^*=U^* K_{m,F}^* V$. Positivity of physical reflected pairings comes from (E8) with the proper insertions. Using unproved reversibility of the auxiliary chain would invalidate that step.
+
+\status{Equations (E7)--(E8) are finite identities and apply before any ordered limits. Evaluating their kernels requires Wilson conditional integrals. A bound on stored coordinates is not a bound on the effort of computing those integrals, nor is a continuous group value a fixed number of bits.}
+
+\pagehead{CDLXXXVIII \quad / \quad 7}{Construct the new kernel without the unknown vacuum}
+Does the record description require the unknown leading eigenfunction as input? We remove it. Work now with the unnormalized Haar transfer $T$ with full Wilson weights and the two spatial half weights. Use the open $d$-step slab with free cap integrations and the same record construction and coin probabilities. Its finite measure on records is $\mu$, of mass $\langle1,T^d1\rangle$. Let $l_z,r_z$ be the two conditional cap probability measures in this law.
+
+Conditional independence holds as before, since removing both ground factors changes only the one-sided weights. Thus
+\[
+   T^d(x,y)\,dx\,dy=\int l_z(dx)\,r_z(dy)\,d\mu(z).
+\]
+Define $L_0 f(z)=\int f\,dl_z$ and $R_0 f(z)=\int f\,dr_z$. Both maps from Haar $L^2$ to $L^2(\mu)$ are bounded by conditional Jensen, since the cap marginal density $T^d1$ is bounded. The new operator is
+\[
+   \mathcal B=R_0 T^m L_0^*,\qquad
+   \mathcal B(z,z')=\iint T^m(y,x)\,dr_z(y)\,dl_{z'}(x).
+\]
+This is a strictly positive bounded kernel at each fixed finite lattice. Since $L_0^*R_0=T^d$, the nonzero spectrum including multiplicities is that of $T^b$. In particular
+\[
+ \frac{\lambda_1(\mathcal B)}{\lambda_0(\mathcal B)}
+             =\left(\frac{\lambda_1(T)}{\lambda_0(T)}\right)^b .\tag{E9}
+\]
+No eigenvalue or eigenfunction of $T$ is used to specify $\mu$ or $\mathcal B$.
+
+\status{This is a construction by finite integrals. The estimate for the expected size of a record is under the physical ring or stationary law. It need not hold under a flat reference giving exceptional records greater weight.}
+
+\pagehead{CDLXXXVIII \quad / \quad 8}{Recover even rare-event flows from finite rings}
+For the proof only, set $u=L_0h_0$, $w=R_0 h_0$. These are strictly positive left and right ground functions of $\mathcal B$ with eigenvalue $\lambda_0(T)^b$ and $\int uw\,d\mu=\lambda_0(T)^d$. Multiplying the open slab by the two cap ground factors gives
+\[
+    d\omega(z)=\frac{u(z)w(z)}{\lambda_0(T)^d}\,d\mu(z),\quad
+    C(z,dz')=\frac{\mathcal B(z,z')w(z')}{\lambda_0(T)^b w(z)}d\mu(z').
+\]
+This agrees with (E2). Products of the ratios telescope around a ring, so only the open kernel and $\mu$ are needed there.
+
+For each fixed finite system the one-step density $c$ of (E7) is bounded above and bounded below by a strictly positive constant. Indeed the same bounds hold for $q_m$. Hence $c_j$, the $j$-step density, tends uniformly in essential supremum to one. To see this subtract a common refresh component of mass $\varepsilon=\tfrac12\inf q_m$ from each row. The remaining Markov kernel contracts after the factor $(1-\varepsilon)$ per step in total variation. One final bounded density converts this to uniform convergence of densities.
+
+On the $N$-record ring the law of two neighbors has density relative to stationary flow
+\[
+                       \frac{c_{N-1}(z',z)}{\tr K^{Nb}}\longrightarrow1
+\]
+uniformly. Define $\Phi_N$ by minimizing the probability of a directed exit divided by the smaller of the two masses of the event and its complement, using this finite-ring law. Sets of zero denominator are omitted. Equal one-point marginals give equal flows in both directions. Uniform relative comparison of the numerator and both masses proves
+\[
+                        \lim_{N\to\infty}\Phi_N=\Phi .\tag{E10}
+\]
+This limit needs no minimum event probability. Its convergence rate can depend severely on the underlying lattice. A finite-order extraction of correlations alone does not imply the uniform relative comparison across lattice sizes.
+

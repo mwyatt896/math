@@ -1,0 +1,15 @@
+5 sign rings passed. Exact bridge rate, energy, remote recurrence and log cost.
+90 positive transfer tests passed. Angles, cycle traces and equations (6)-(12), odd and even periods.
+N= 10   Z=3.0039427   periodic C1=0.2473966
+N= 20   Z=2.8576511   periodic C1=0.2396206
+N= 40   Z=2.7870955   periodic C1=0.2360025
+N= 80   Z=2.7524736   periodic C1=0.2342543
+N=160   Z=2.7353243   periodic C1=0.2333946
+Path n= 4   physical=0.0627148092   folded=0.0229358678
+Path n= 8   physical=0.0629028818   folded=0.0121358299
+Path n=12   physical=0.0629078908   folded=0.0053211572
+Path n=16   physical=0.0629084533   folded=0.0019557284
+Path n=20   physical=0.0629085689   folded=0.0006188247
+Path n=24   physical=0.0629086021   folded=0.0001733554
+42 harmonic measure comparisons passed.
+Finite controls only. The Wilson scaling estimates remain open.

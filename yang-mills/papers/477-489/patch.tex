@@ -1,0 +1,212 @@
+\pagehead{CDLXXIX \quad / \quad 1}{A coarser record with adaptive exceptions}
+Return to the isotropic Wilson law of XIV, with fixed compact connected group $G$ and faithful unitary $\rho$. Use the same two collars from (S1) of length $d\ge4$, each joining the complete exterior records $X,Y$ including their spatial caps. On each collar separately put a fixed grid of lengths in $[h,2h]$ on the three spatial circles, $h\ge2$ integral. Keep it stationary through that collar. Require each spatial period at least $20h$. Write $v$ for the spatial volume in sites.
+
+\sub{Claim}
+Constants $c,C$ below can change with the line and depend only on $G,\rho$. For $\beta\ge C h^5$ there is a record $W$ of each pair of collars for which
+\[
+ \boxed{\E\,d_{\rm TV}(P_{XY|W},P_{X|W}\otimes P_{Y|W})
+ \le C v h^9 e^{-c(d-1)/h^{5/2}} .}\tag{A1}
+\]
+The record uses $O(vd/h^3)$ coarse links, masks and an exceptional set of additional group elements. The expected number of extra group elements is at most
+\[
+                      Cvd\, h^5 e^{-c\beta/h^{14}} .\tag{A2}
+\]
+The masks can be stored as a list of marked locations. The entire record is computed inside the two collars, including both caps. It admits a vertex gauge action, so invariant fields have invariant conditional predictions.
+
+The proof first chooses locations and coordinates to make every remaining interior conditional integral strongly convex on a product of balls. It then controls how changing one cap modifies the likelihood of the other. The same argument gives spatial localization of the mixed interactions in this likelihood. No small-field condition is imposed on the original ensemble.
+
+\pagehead{CDLXXIX \quad / \quad 2}{The local estimate for a cap interaction}
+For clarity, the stronger estimate that will follow is stated now. The two collars give separate factors at fixed record. For one collar, $Z$ denotes the integral over its interior given the free spatial cap coordinates and the record. Terms wholly on the caps can be kept with their exteriors. All temporal links, including the first and last steps, are treated in the collar.
+
+Each free cap coordinate $u_e$ ranges over the ball of radius
+\[
+                          \epsilon=c_0 h^{-5}
+\]
+in the Lie algebra, with $c_0$ a sufficiently small fixed positive number. The reference metric on the Lie algebra comes from the normalized Hilbert--Schmidt norm on $d\rho$. Distances between links refer to the maximum coordinate distance between their starting sites, with periodic spatial distances and ordinary time separation. For any disjoint sets $I,J$ of free cap coordinates, on the same or opposite ends, let $D$ be their minimum distance. Use $\Delta_I$ to denote the change from arbitrary eligible values $u_I$ to $u'_I$, and likewise for $J$. Hold other cap and record data fixed. Then
+\[
+ \boxed{
+ |\Delta_I\Delta_J\log Z|
+ \le C\beta h^5 e^{-cD/h^{5/2}}\,
+          \|u_I-u'_I\|_2\|u_J-u'_J\|_2 .}\tag{A3}
+\]
+In particular the two individual link case costs at most
+$C\beta h^{-5}\exp(-cD/h^{5/2})$. This estimate is uniform over the conditional data and arbitrary intermediate values in the product of balls, including zero. It concerns the interior factor alone. The exterior interactions when integrating the entire ring need not obey this estimate.
+
+\status{One free coordinate corresponds to one transformed cap link. Reading that coordinate on the original cap may use a path of length $O(h)$. The change of variables will be invertible on the caps, with all original forest labels retained.}
+
+\pagehead{CDLXXIX \quad / \quad 3}{Anchor paths and the exact coordinates}
+Partition each spatial row into half-open boxes by the grid. Each site $x$ has a floor corner $a(x)$ in that row. Let $P_x$ be the positive path in coordinate order $1,2,3$ from $a(x)$ to $x$, also denoting its product. These paths are a forest because every prefix has the same prescription. Use the exact change of variables
+\[
+                  A_e=P_xU_e P_y^{-1},\qquad e=(x,y),
+\]
+on all nonforest links in the collar. Orient time from $X$ to $Y$, inverting Haar links if needed. Keep the old forest labels, with $A_e=1$ on forest edges. At given labels the other transformations preserve product Haar. This reparametrizes the caps without discarding any exterior data. It also transforms the private first and last time steps. There is no gauge choice on any link beyond the caps.
+
+Retain all straight products from corner to next corner in each spatial direction at every row, and all temporal links at corners. Each spatial product is just the transformed value of its last edge, since all its earlier edges belong to the forest. The retained variables are individual Haar coordinates in the new reference measure.
+
+Define $B_e$ from the retained variables. For spatial $e$ in a box use identity when $a(x)=a(y)$, otherwise the corresponding straight product on the coarse grid. For a time step use the corresponding corner time link. This prescription agrees with $A_e$ on forest and retained edges.
+
+The two paths $P_x e$ and $B_e P_y$ have the same lifted endpoints, interpreting $B_e$ as a fine path. Both are monotone in a box of spatial widths at most $2h$ and time width at most one. Thus $A_e B_e^{-1}$ is a loop filled by at most $C h^2$ elementary faces, by interchanging neighboring steps. This remains true at periodic seams.
+
+\pagehead{CDLXXIX \quad / \quad 4}{Record just the defective neighborhoods}
+Use $d_\rho(g,1)^2=2V(g)$ and the fixed faithful representation. Let $B_p$ be the face product of the $B_e$. It is identity or a coarse spatial or temporal rectangle, again filled by at most $Ch^2$ elementary faces. Mark as bad the following locations.
+\begin{itemize}
+\item A nonforest, nonretained link if $A_e B_e^{-1}$ is outside the exponential image of $|u|<\epsilon$ in an injective chart.
+\item A face if $d_\rho(B_p,1)>\epsilon$.
+\end{itemize}
+The second mask already follows from the coarse links. Freeze every nonforest, nonretained link with starting point at spatial sup distance at most $6h$ and time distance at most three from a bad link or bad face base. Store these transformed values together with the masks and coarse links. This completes the definition of $W$. The remaining coordinates, called free, are
+\[
+                       A_e=\exp(u_e) B_e,\qquad |u_e|<\epsilon.
+\]
+
+\sub{Why the free domain factors}
+At fixed $W$, every bad link has a recorded value. The condition on each remaining link is solely membership in its own ball. All freeze decisions are determined by the recorded masks. There is no joint constraint left over. Haar in these balls has smooth positive density $J(u)$ with bounded derivatives of $\log J$ up to every fixed order uniformly on the smaller chart used here.
+
+Gauge transformations of the original sites act on a transformed link by left and right rotations at its floor corners. They act on the quotient $A_e B_e^{-1}$ by conjugation. Thus the marks are unchanged and the values in the record are covariant. The old forest labels of the caps are exterior data absent from this record.
+
+\pagehead{CDLXXIX \quad / \quad 5}{Sparsity and a conditional integral}
+Whenever a mark occurs, the corresponding loop has distance at least $c\epsilon$ from identity by local invertibility and compactness. By the triangle inequality for unitary products and the fillings of parts 3 and 4, some elementary face has $V_p\ge c\epsilon^2/h^4$. Estimate (G1) of XIV with $t=1/2$ gives
+\[
+ \Pr(\text{a specified mark})\le C h^2 e^{-c\beta/h^{14}} .
+\]
+Each mark freezes at most $Ch^3$ links. Linearity of expectation proves (A2). Also the expected squared norm of one free coordinate, taken as zero if frozen, is at most $C h^4/\beta$. Indeed the local logarithm is Lipschitz there, and the $L^2$ triangle inequality bounds the loop distance by $Ch^2/\sqrt\beta$ using (G1) again. All estimates here use the unconditional ensemble.
+
+\sub{The cap-dependent partition function}
+Write $a,b$ for all free coordinates of one collar's first and second spatial caps, and $u$ for all remaining free variables of this collar. At fixed record let
+\[
+ \begin{aligned}
+ Z(a,b)&=\int_{\mathcal B}e^{-H(a,b,u)}\,du,\\
+ H(a,b,u)&=\beta\sum_p V(A_p)-\sum_{e\ {\rm interior,\ free}}\log J(u_e),
+ \end{aligned}
+\]
+where $\mathcal B$ is the product of interior balls. The face sum uses all temporal faces and the spatial faces strictly between caps. The old interior forest labels have integrated out because they do not occur in these face products.
+
+After integrating each collar the conditional exterior law is a product reference on $X,Y$ times the two factors $Z$, up to normalization. Indeed the remaining action and Haar factors, including the two spatial caps, separate by exterior. This factorization includes all external links in their original variables or equivalently via the invertible cap coordinates.
+
+\pagehead{CDLXXIX \quad / \quad 6}{Coercivity by differentiating actual fillings}
+Keep the caps fixed. Allow interior free coordinates temporarily in the balls $|u_e|\le3\epsilon$ with the same frozen set. Consider derivatives along an interior variation $v=(v_e)$ in those coordinates. Use normalized matrix norms. By local invertibility,
+\[
+ c|v_e|\le\|\dot A_e\|\le C|v_e|,
+ \qquad \|\ddot A_e\|\le C|v_e|^2.
+\]
+Take $v_e=0$ elsewhere. Every face containing a varying link has $\|A_p-I\|\le C\epsilon$, since its $B_p$ and all incident links are good by the freeze radius. This remains true for every face of the chosen filling of any free interior edge. The same conclusion holds for varying cap links in the original balls.
+
+For each free interior $e$, take a filling $\mathcal F_e$ from part 3. For spatial links all its faces are in the same interior row. For temporal links the only swaps move the time step past the spatial path, giving temporal faces only. No cap-only face is needed. Use a shortest adjacent swap sequence aligning the two words, distinguishing steps of each coordinate by their order within that coordinate. A pair of steps crosses at most once. Its two ordinal indices and the common starting point determine the two in-plane base coordinates of the crossed face. Thus no face is repeated in a filling.
+
+Changing one pair of steps multiplies the path product on the left by a face or its inverse conjugated by the prefix. Telescope in the transformed links. The two final paths have products $A_e,B_e$, since forest links are identity. The second product is fixed in the variation. Each prefix contains $O(h)$ links. Its conjugation derivative is bounded by twice the norm of the prefix derivative times the operator distance of the face to identity. Hence
+\[
+ \|\dot A_e\|\le
+   \sum_{p\in\mathcal F_e}\|\dot A_p\|
+   + C\epsilon h^3\max_{\ell\in\mathcal N_e}|v_\ell| ,
+\]
+where $\mathcal N_e$ contains the links in the lifted box of part 3.
+
+\pagehead{CDLXXIX \quad / \quad 7}{The power of the mesh in the lower bound}
+A fixed face belongs to at most $Ch^3$ fillings by spatial locality and time width one. The same count holds for the neighborhoods $\mathcal N_e$ of a fixed link. Cauchy--Schwarz in each sum over at most $Ch^2$ faces and addition over $e$ therefore give
+\[
+     \|v\|_2^2\le C h^5\sum_p\|\dot A_p\|^2
+                    +C\epsilon^2 h^9\|v\|_2^2 .
+\]
+The choice $\epsilon=c_0 h^{-5}$ with sufficiently small fixed $c_0$ absorbs the second term. Since $V(A_p)=\|A_p-I\|^2/2$,
+\[
+ \begin{aligned}
+ \sum_p \ddot V(A_p)
+ &\ge\sum_p\|\dot A_p\|^2-C\epsilon\sum_p\sum_{e\in p}|v_e|^2\\
+ &\ge c h^{-5}\|v\|_2^2 .
+ \end{aligned}
+\]
+Here $\|\ddot A_p\|\le C\sum_{e\in p}|v_e|^2$ and only faces touching varying links contribute. Each link occurs at most six times. We decreased $c_0$ once more. The interior Haar term has bounded Hessian, giving
+\[
+             \nabla^2_{uu}H\ge m I,\qquad m=c_1\beta h^{-5}
+                   \quad(\beta\ge C h^5).\tag{A4}
+\]
+
+\sub{Locality in the new coordinates}
+Each off-diagonal block of the full Hessian in any two free links, including cap coordinates, is bounded by $C\beta$ and vanishes unless they share a plaquette. A row has a bounded number of such neighbors. In particular the operator norms of mixed cap and interior derivatives are $O(\beta)$. The retained coarse products, although nonlocal in the original links, are held fixed in these statements.
+
+\pagehead{CDLXXIX \quad / \quad 8}{Remove the boundary of the balls}
+Here is a direct proof of spatial decay from (A4). To avoid boundary regularity assumptions, let $\tau$ be a smooth radial map acting separately on each interior block, equal to identity through $2\epsilon$ and taking values in the ball of radius $3\epsilon$. It can be obtained by integrating a smooth radial speed decreasing from one to zero between $2\epsilon$ and $3\epsilon$. Its derivative is bounded by a universal constant. Let $P$ be a smooth radial convex function, zero on the ball of radius $\epsilon$, positive outside, with Hessian at least $I$ from $2\epsilon$ on and bounded second and third derivatives for fixed $\epsilon$. For example take a smooth radial second derivative increasing from zero to four by $3\epsilon/2$, strictly positive just beyond $\epsilon$, and integrate twice with zero initial data.
+
+Replace the potential on its product of balls by the global potential
+\[
+               H_s(a,b,u)=H(a,b,\tau(u))+s\sum_e P(u_e).
+\]
+For sufficiently large $s$, $\nabla^2_{uu}H_s\ge m I$. Indeed the first chain-rule term is at least $m\|D\tau\,v\|_2^2$. This covers every block inside $2\epsilon$. The other term is block diagonal with bounded blocks for fixed parameters, zero there. The penalty covers the remaining blocks. The mixed and off-diagonal estimates of part 7 persist uniformly in $s$, since the penalty is diagonal and independent of cap values.
+
+For each fixed $s$ the potential has bounded second and third derivatives in the interior and its law has all moments. As $s\to\infty$, the partition functions converge to the ball integrals by dominated convergence using any sufficiently large initial $s$. It suffices to prove the asserted mixed differences uniformly for these global integrals.
+
+\status{Only finite systems are used in taking this auxiliary limit. Its rate and the derivative bounds of order three need not be uniform in volume.}
+
+\pagehead{CDLXXIX \quad / \quad 9}{Exponential weights and the symmetric part}
+Fix two sets as in part 2. Put a scalar weight
+$w_e=\exp(\alpha\,\operatorname{dist}(e,I))$ on each free interior block and denote the diagonal matrix by $W_\alpha$. Here $\alpha=c_2 h^{-5/2}$. Write $\|x\|_\alpha=\|W_\alpha x\|_2$. If $M=\nabla^2_{uu}H_s$ then
+\[
+ \frac12(W_\alpha M W_\alpha^{-1}+W_\alpha^{-1} M W_\alpha)
+               \ \ge\ (m-C\beta\alpha^2)I\ \ge\ (m/2)I.
+\]
+Indeed each off-diagonal block of $M$ gets multiplied by $\cosh(\log w_e-\log w_f)$, with log difference at most $\alpha$ on a common face. The diagonal does not change. The block row and column sums of the norm differences are $O(\beta\alpha^2)$. Take $c_2$ small enough. Keeping the symmetric part is essential for this exponent.
+
+Let $U,U'$ denote $H_s$ at two cap choices differing only on $I$ by a vector of norm $r_I$. Write gradients in the interior. The gradient change at a fixed point is supported within distance one of $I$, so
+\[
+             \|\nabla U(y)-\nabla U'(y)\|_\alpha\le C\beta r_I .
+\]
+Integrating the symmetric bound along the line between $x$ and $y$ now gives
+\[
+ \begin{aligned}
+ &\langle W_\alpha(x-y), W_\alpha(\nabla U(x)-\nabla U'(y))\rangle\\
+ &\hspace{18mm}\ge (m/2)\|x-y\|_\alpha^2
+                          -C\beta r_I\|x-y\|_\alpha .
+ \end{aligned}\tag{A5}
+\]
+This is a deterministic inequality. We next obtain a bound between the two normalized laws, retaining their separate normalizations exactly.
+
+\pagehead{CDLXXIX \quad / \quad 10}{A coupling proof with a single proposal}
+Choose a coupling of the laws with densities proportional to $e^{-U}$ and $e^{-U'}$ minimizing $\E\|x-y\|_\alpha^2=R^2$. Such a coupling exists by tightness of fixed marginals and lower semicontinuity of cost. Take a standard Gaussian vector $g$ independent of this pair. Propose
+\[
+        x'=x-t\nabla U(x)+\sqrt{2t}\,g
+\]
+and the corresponding $y'$ using $U'$ and the same $g$. Accept each move by its own Metropolis ratio with proposal density $q_t$. For the first move this is $1\wedge e^L$ with
+\[
+ \begin{aligned}
+ L&=\log\frac{e^{-U(x')}q_t(x',x)}{e^{-U(x)}q_t(x,x')}\\
+  &=U(x)-U(x')+\tfrac12\langle x'-x,\nabla U(x')+\nabla U(x)\rangle\\
+  &\quad+\tfrac t4\big(|\nabla U(x)|^2-|\nabla U(x')|^2\big).
+ \end{aligned}
+\]
+Each marginal is unchanged because the accepted flow is the minimum of forward and reverse flows.
+
+The first two terms of the second line together are a trapezoid error of order $O(|x'-x|^3)$. Thus for fixed parameters $|L|\le C t^{3/2}(1+|x|+|g|)^k$ for $0<t<1$, by the derivative bounds in part 8. Conditional rejection probability is at most $|L|$. The costs for all four accept/reject outcomes have polynomial bounds in $|x|,|y|,|g|$, so rejections change the expected proposal cost by $o(t)$.
+
+By optimality, cancellation of the common Gaussian and (A5),
+\[
+ 0\le -2t\big((m/2)R^2-C\beta r_I R\big)+o(t).
+\]
+Taking $t\downarrow0$ proves $R\le C h^5 r_I$.
+
+\pagehead{CDLXXIX \quad / \quad 11}{Recover the cap likelihood}
+Differentiate the log partition function for $H_s$ along a unit cap vector supported on $J$. The derivative is the mean of minus the corresponding derivative of $H_s$. This differentiation is justified by bounded derivatives in the cap variables for fixed data. Compare its expectations for the two cap configurations differing on $I$.
+
+If $D>1$, the integrand is identical for the two choices and depends on interior links within distance one of $J$ only. Its Lipschitz norm there is at most $C\beta$ by part 7. The coupling therefore bounds the difference by
+\[
+                  C\beta e^{-\alpha(D-1)}R .
+\]
+When $D\le1$ add the direct cap variation $C\beta r_I$ and use the unweighted norm of the coupling. Integrate over the $J$ segment, use part 10 and take $s\to\infty$. This proves (A3). If there are no free interior coordinates, the direct cap bound suffices.
+
+\sub{Average without paying the inverse coupling}
+At fixed record draw two independent exterior pairs $(X,Y),(X',Y')$. Swapping $Y,Y'$ changes the log density by a mixed difference of the log collar factors. The exterior-only terms cancel. The total variation of the pair law from the swapped law is at most the expected absolute log change, by $(1-e^{-x})_+\le |x|$. Projection onto the first pair compares the joint law to its product of marginals.
+
+Use (A3) once per collar with all free coordinates of the respective caps. The distance is $d$. The unconditional mean square of either cap difference is at most $C v h^4/\beta$ by part 5, since each copy separately has the original law after averaging over the record. Cauchy--Schwarz now proves (A1). For a pointwise bound at fixed record one can instead use $\|u_I-u'_I\|_2\le 2\epsilon\sqrt{|I|}$, at the cost of a factor depending on $\beta$.
+
+\pagehead{CDLXXIX \quad / \quad 12}{How far the sparse record can be used}
+Let a fixed physical stride consist of $b$ steps. At fixed physical periods assume $v=O(b^3)$ with each spatial length comparable to $b$, and let $\beta\to\infty$ at any rate. Set
+\[
+ h=\max(2,\lfloor(\min\{\log b,\beta\})^\lambda\rfloor),\quad
+ 0<\lambda<1/14,\qquad
+ d=4+\lceil h^{5/2}(\log b)^2\rceil .
+\]
+The side partitions exist for large $b$ by merging a final remainder. The expected exceptional fraction in (A2) is smaller than every inverse power of $h$. Each mark has probability at most $p=C h^2e^{-c\beta/h^{14}}$ for large $b$. The joint mask entropy is at most $Cvd\,p\log(e/p)$ by subadditivity and the binary entropy bound. This comparison counts continuous data by number of group elements and discrete masks by entropy. No finite precision is assumed.
+
+The record uses an expected $O(h^{-3})$ fraction of the collar's links. The error in (A1) decreases faster than any inverse power of $b$. In particular (S9)--(S13) of XIV hold with this record and the right side of (A1) for $\eta$. Their proof requires only (S2), disjoint collars, measurability in the relevant histories and gauge covariance, all preserved here. Those estimates price the loss incurred by projecting a physical reading onto the retained variables.
+
+\sub{What remains}
+At this choice of $d$ the coarse record can still exceed one full time slice. More importantly, (A3) controls the response to cap changes when the sparse record is fixed. It does not bound a change of the record itself under its own marginal distribution. The original continuum question therefore remains open.
+

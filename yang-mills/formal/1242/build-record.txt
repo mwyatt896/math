@@ -1,0 +1,10 @@
+The interface, all six branches and the joint implication have compiled. The rebuild was paused by request. The last upstream proof import remains pending. At this snapshot 7,043 of 9,997 upstream project modules had compiled. WyattLive.lean is present as unchecked source and excluded from the verified counts.
+Lean 4.32.0 checked 361 local modules and 1,483 local theorem statements, including the previous 1,200 plus 283 new ones. The index contains 1,495 axiom reports including auxiliary definitions and instances. Every checked report is confined to propext, Classical.choice and Quot.sound. No local module required a new axiom or admitted proof. The upstream manifest check covered 37,673 entries and the pinned dependency revisions. The existence solution imports 9,997 project modules counting itself, with 1,021,995 source lines. The local logs are warning-free. The upstream build emitted linter warnings.
+
+First build with LEAN_NUM_THREADS=3, resumed with LEAN_NUM_THREADS=1. Target lake build +Comparators.Existence.Solution:olean
+Upstream project modules with compiled objects 7043
+1660 warnings in the upstream build log
+✔ [15692/15724] Built YM.UVExtension.Willow.Sails (10s)
+✔ [15693/15724] Built YM.UVExtension.Linden.Each (4.6s)
+✔ [15694/15724] Built YM.UVExtension.Linden.Arc (10s)
+✔ [15695/15724] Built YM.UVExtension.Linden.Shawl (9.8s)

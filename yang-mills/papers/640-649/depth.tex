@@ -1,0 +1,154 @@
+\pagehead{DCXLII \quad / \quad 1}{What unlimited depth computes}
+The depth in (N2) has an exact limiting interpretation. It also has a convergence rate at fixed spatial volume. This will let us construct a two-state chain in which the limiting test is precisely critical even though the physical transition has a strictly positive energy gap.
+
+Let $P$ be the stationary transition at the chosen stride, with density $p$ relative to its invariant probability $\pi$. Assume pointwise
+\[
+           0<d\le p(a,b)\le D<\infty,\qquad d\le1/2 .
+\]
+This holds for a positive continuous physical Wilson transfer at fixed finite torus by its continuous positive vacuum function and compactness. Let $V(z)=\gamma(x,z)$ for fixed $x$. Only $0\le V\le2$ is needed in the convergence proof. Start the forward Markov chain at $Z_0=y$ with no terminal conditioning. Define
+\[
+ L(x;y)=\inf_{u}\frac{\E[V(Z_1)u^2]+2\sum_{i\ge1}\|h_i u\|_2^2}
+                           {\E[u^2]},                              \tag{D1}
+\]
+where $u$ ranges over nonzero real square-integrable functions of finitely many coordinates. Each $h_i$ removes the conditional mean at site $i$ given every other site. Only finitely many terms contribute.
+
+\sub{Half-line comparison}
+For constants $C<\infty$, $0<\theta<1$ depending only on $d,D$,
+\[
+        0\le L(x;y)-\lambda_r(x;y)\le C\theta^r .                \tag{D2}
+\]
+The estimate is uniform over $x,y$ and the stated potentials. Therefore the same bound holds for $\Delta_\infty-\Delta_r$ when $L$ replaces $\lambda_r$ in (N2) to define $\Delta_\infty$. For the first inequality, condition a cylinder trial in (D1) on $Z_{r+1}=v$ and the entire future. The first $r$ sites have the required bridge law. Integrate the defining inequality for $\lambda_r$. All further projection costs are nonnegative. Thus even a trial using more than $r$ sites cannot lower (D1) below $\lambda_r$.
+
+\status{The constants can deteriorate rapidly with spatial volume. This estimate does not yield uniform control when the one-step density ratios diverge.}
+
+\pagehead{DCXLII \quad / \quad 2}{Cut a trial without its interior cost increasing}
+On an $r$-site bridge from $y$ to $v$ take $u\ge0$ with $\E[u^2]=1$. Write $\mathcal F_j=\sigma(Z_1,\ldots,Z_j)$, with $\mathcal F_0$ trivial, and
+\[
+ f_j=\sqrt{\E[u^2\mid\mathcal F_j]},\qquad
+ e_i=\|h_i u\|_2^2,\qquad
+ b_j=\|f_j-\E[f_j\mid\mathcal F_{j-1}]\|_2.
+\]
+Then $f_j$ has norm one and the same potential energy as $u$. For $i<j$,
+\[
+                 \|h_i f_j\|_2^2\le e_i,\qquad
+                 \|h_j f_j\|_2^2\le b_j^2 .                      \tag{D3}
+\]
+For the first inequality, take two conditionally independent values of $Z_i$ given the other sites in the prefix. The discarded tail has the same conditional law for both values since $Z_j$ is fixed. Bound the difference of the two norms over this tail by the norm of the difference using a common tail. Half the integrated squared difference proves the claim by the conditional variance identity. The second inequality follows since the predictors omitting $j$ include those using only $\mathcal F_{j-1}$.
+
+\sub{A bound that can be summed over cuts}
+We will show, for every $1\le s\le r$, with $A>1$ depending only on $d,D$,
+\[
+       \sum_{j=s}^r b_j^2 \le A E_s,\qquad
+                 E_s=\sum_{i=s}^r e_i .                          \tag{D4}
+\]
+To prepare the proof put $\alpha=1-d$ and $\eta=(d/D)^2$. For the $m$-step density $p_m$,
+\[
+             d\le p_m\le D,\qquad |p_m-1|\le D\alpha^{m-1}.
+\]
+Indeed $P=d\pi+(1-d)P'$ with $P'$ preserving $\pi$, so the initial probability after $m-1$ steps differs from $\pi$ by $\alpha^{m-1}$ times a difference of probabilities. Integrate the last transition. Fix $B\ge1$ with $D\alpha^{B-1}\le\eta/16$ and set $C_0=(D/d)^{B+1}$.
+
+\pagehead{DCXLII \quad / \quad 3}{Mix over a block before cutting}
+For $j+B\le r$ let $w=f_{j+B}$ and $g=\E[w\mid\mathcal F_{j-1},Z_{j+B}]$. Then
+\[
+          a^2:=\|w-g\|_2^2\le C_0\sum_{i=j}^{j+B-1}e_i .
+\]
+Given the displayed conditioning, the density of the intervening $B$ sites relative to $\pi^{\otimes B}$ is a product of $B+1$ transitions up to normalization. Its maximum to minimum ratio is bounded by $C_0$. The product variance inequality holds by orthogonal expansion in subsets of independent coordinates. It transfers with this factor by writing the variance and each conditional error as an infimum over predictors. Apply (D3) at cut $j+B$.
+
+Fix the prefix through $j-1$ and let $\mu$ be the law of $Z_{j+B}$ given this prefix. Given $Z_j=t$ as well, its density is proportional to $p_B(t,z)p_{r+1-j-B}(z,v)$. The resulting law $q_t$ dominates $(1-\eta/4)\mu$. Indeed the ratio of any two normalized rows is at least $((1-\xi)/(1+\xi))^2\ge1-4\xi$ for $\xi=D\alpha^{B-1}$. Conditioning instead through $j+B-1$, the last step similarly dominates $\eta\mu$, by comparing the one-step rows before mixing them over the intermediate prefix.
+
+View $g$ as a function of this last coordinate with the initial prefix fixed. Then
+\[
+     \Var_t\sqrt{q_t(g^2)}\le(\eta/4)\Var_\mu g .
+\]
+In fact $\Var_{q_t}g\ge(1-\eta/4)\Var_\mu g$ by domination. Average the norm of the vector $(q_t g,\sqrt{\Var_{q_t}g})$ and bound it below by the norm of its average. Subtraction of the squared lower bound from $\mu(g^2)$ proves the claim.
+
+The mean last-step variance of $g$ given the longer prefix is at least $\eta\Var_\mu g$. After integration the cut variation of $g$ at $j$ is thus at most half its last-step variation at $j+B$.
+
+\pagehead{DCXLII \quad / \quad 4}{The far end costs exponentially little}
+Replacing $g$ by $w$ changes either variation in norm by at most $a$, by contraction of conditional norms and orthogonal projections. Since $\E[w^2\mid\mathcal F_j]=f_j^2$, we obtain
+\[
+ b_j\le\tfrac32 a+\tfrac12 b_{j+B},\qquad
+ b_j^2\le\tfrac92 C_0\sum_{i=j}^{j+B-1}e_i+\tfrac12 b_{j+B}^2 .
+\]
+For the final $B$ cuts, $b_j^2\le\E\Var(u\mid\mathcal F_{j-1})\le C_0 E_j$ by Jensen and the same product comparison. Summing from $s$ proves (D4) with $A=11BC_0$.
+
+For $r\ge2$ choose $v,u$ within $\alpha^r$ of the infimum defining $\lambda_r$ and take $u\ge0$ since absolute values decrease conditional errors. Put $R=\lfloor r/2\rfloor$. In the bridge the trial $f_j$, $1\le j\le R$, costs at most $\lambda_r+\alpha^r-2E_j+2b_j^2$ by (D3). Its quotient uses only the first $j+1$ sites, since the neighbor at $j+1$ suffices for the last conditional error. Relative to the forward law their bridge density is proportional to $p_{r-j}(Z_{j+1},v)$. Its maximum to minimum ratio is at most $1+(2D/d)\alpha^{r-j-1}$. Comparing the quotients as on page 3 and using the upper bound $2+1+2=5$ on the trial cost gives
+\[
+ 0\le L-\lambda_r,\qquad
+ L-\lambda_r+2E_j\le2b_j^2+C_1\alpha^{r-j},\quad C_1=1+20D/d .
+\]
+Thus $F_s=\sum_{j=s}^R E_j\le A E_s+C_2\alpha^{r-R}$ for $s\le R$ by (D4), with $C_2=C_1/(2d)$. Since $F_{s+1}=F_s-E_s$, iteration gives
+\[
+ E_R\le(1-1/A)^{R-1}(3A/2+C_2)+C_2\alpha^{r-R}
+\]
+using $E_1\le3/2$. Now use $b_R^2\le A E_R$ in the trial bound. This proves (D2) with $\theta=\sqrt{\max(1-1/A,\alpha)}$ after enlarging $C$ for rounding and small $r$.
+
+\pagehead{DCXLII \quad / \quad 5}{When each extra slice gives a strict gain}
+Assume a finite state space, an entrywise positive invertible stochastic matrix $P$ and a nonconstant potential $V=\gamma(x,\cdot)$ at the specified $x$. Then for every $y$ and every $r\ge0$,
+\[
+                        \lambda_{r+1}(x;y)>\lambda_r(x;y).        \tag{D5}
+\]
+Choose a minimizing terminal value and a normalized eigenvector $u$ at the bottom of
+\[
+                V(Z_1)+2\sum_{i=1}^{r+1}h_i .
+\]
+One may take $u$ strictly positive. Taking absolute values cannot raise the energy and a zero in a nonnegative eigenvector propagates to all single-site replacements by positivity of their conditional probabilities. Such replacements connect all interior configurations.
+
+If equality held in (D5), the proof of monotonicity in (N2) would give $h_{r+1}u=0$ because the shorter conditional quotient is already bounded below by $\lambda_r$. Hence $u$ is independent of its last argument.
+
+\sub{Propagate independence backwards}
+Suppose $u$ uses at most the first $k$ coordinates, $1\le k\le r$. Only the conditional integration at $k$ in its eigen-equation can depend on $Z_{k+1}=b$. Write $a=Z_{k-1}$ and use $Z_0=y$. For every fixed earlier prefix there must be a constant $c$ such that
+\[
+                \sum_t P_{at}\big(u(\ldots,t)-c\big)P_{tb}=0
+                       \quad\text{for every } b .
+\]
+Invertibility and positivity imply $u(\ldots,t)=c$ for every $t$. Continue until $u$ is constant. The eigen-equation then forces $V$ constant, a contradiction. This argument also covers $r=0$ since the initial independence already forces constancy there.
+
+If $V$ is nonconstant for every $x$, the finitely many symmetric averages in (N2) all increase strictly, so $\Delta_{r+1}>\Delta_r$. Strictness by itself gives no positive lower bound on the limit.
+
+\pagehead{DCXLII \quad / \quad 6}{Every finite depth can be necessary}
+Use the two-state process in DCXLI at $s=1/2$ and $p=\pi(1)\in[.01,.25]$. In this paragraph $p$ denotes the stationary weight. All these chains have energy $\log 2$ per stride, and every matrix entry is at least $.005$. Here
+\[
+ R_i=\frac{2(1+p_i)}{3(1+3p_i)},\qquad
+                 \gamma(i,j)=2-2\sqrt{R_iR_j}.
+\]
+Thus $\gamma(x,\cdot)$ is nonconstant for both $x$. The matrix is invertible and (D5) applies. At the two ends of the parameter interval we have
+\[
+   \Delta_r(.01)<-.122\quad(r\ge0),\qquad \Delta_0(.25)>0
+\]
+by (P2) with $x=1$ and the minimum of $\gamma$ respectively.
+
+For each finite $r$, $\Delta_r(p)$ is continuous. Indeed conjugating the bridge matrices by square roots of their positive probability weights gives continuous symmetric matrices, and only finitely many minima are taken. Let $p_r$ be the largest $p$ in this interval with $\Delta_r(p)\le0$. Then $\Delta_r(p_r)=0$ and $p_{r+1}<p_r$ by strict improvement. For any $m\ge1$, choose a rational parameter just to the right of $p_m$. There $\Delta_m>0$ and $\Delta_{m-1}<0$ by continuity. The first successful depth is exactly $m$.
+
+\sub{A critical limit at a positive transfer gap}
+Let $p_*=\lim_r p_r$. The densities $P_{ij}/\pi(j)$ satisfy common bounds $d=1/2$, $D=51$ on this interval. Hence (D2) gives uniform convergence and continuity of $\Delta_\infty$. Since $\Delta_r(p_r)=0$, we get $\Delta_\infty(p_*)=0$. Strict increase then gives $\Delta_r(p_*)<0$ at every finite depth.
+
+\status{The true gap and the smallest entry can both stay bounded away from zero while the first successful certificate requires arbitrarily many slices. By (D2), their first positive margins vanish at least exponentially with depth, since $\Delta_{m-1}<0$ gives $\Delta_m\le C\theta^{m-1}$.}
+
+\pagehead{DCXLII \quad / \quad 7}{An exact example at depth two}
+Take $p=9/50$ in the same family. For $x=y=v=1$ the constant trial at depth one gives
+\[
+    \Delta_1\le
+    \frac{\sum_b P_{1b}P_{b1}\gamma(1,b)}{(P^2)_{11}}-1<-.004 .
+\]
+To certify the next depth use the positive function on the two interior sites
+\[
+  \begin{pmatrix}
+     u(0,0)&u(0,1)\\ u(1,0)&u(1,1)
+  \end{pmatrix}
+   =\begin{pmatrix}8428&8941\\9465&10000\end{pmatrix}.
+\]
+For sites $a,b$ define
+\[
+ U_1=\frac{\sum_t P_{yt}P_{tb}u(t,b)}{(P^2)_{yb}},\qquad
+ U_2=\frac{\sum_t P_{at}P_{tv}u(a,t)}{(P^2)_{av}}.
+\]
+For all $32$ choices of $x,y,v,a,b$ the entrywise ratios satisfy
+\[
+           \gamma(x,a)+4-\frac{2(U_1+U_2)}{u(a,b)}>1.008 .
+\]
+These comparisons are rational after bounding $2\sqrt{R_xR_a}$ between consecutive multiples of $10^{-9}$ by squaring. The supplied check applies the upper endpoint to each ratio and the lower endpoint to the depth-one obstruction.
+
+For each fixed $x,y,v$, multiply the ratio inequality by $u$ and take the inner product with the positive lowest eigenvector of the self-adjoint bridge operator from page 5. The inner product of the two positive functions is strictly positive. Hence every lowest eigenvalue exceeds $1.008$ and $\Delta_2>.008$.
+
+\status{At this stride an additional slice changes the sign of the sufficient test. The explicit examples here calibrate the recursion. Establishing quantitative estimates on actual Wilson bridge laws at refining spatial scales is a separate task.}

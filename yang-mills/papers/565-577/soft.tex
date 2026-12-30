@@ -1,0 +1,208 @@
+\pagehead{DLXVII \quad / \quad 1}{One law for all the diagonal cuts}
+Identify the group with its faithful unitary image in the space $W$ of complex $d_\rho$ by $d_\rho$ matrices. Use $W$ as a real Euclidean space with pairing $\langle H,J\rangle=\Re\tr(HJ^*)$. Fix $\beta,\kappa>0$. Enlarge the link space to the closed $\epsilon$-tube $K$ about the group, with normalized Lebesgue probability $q$. Reverse a link by taking its adjoint. Take $\epsilon$ small enough that all matrices in $K$ are invertible and the nearest group element $g(H)$ is unique, by compactness and the tubular neighborhood theorem.
+
+Write $H_{x,u}$ for the outgoing link in signed coordinate direction $u$ and $H_{\partial p}$ for the ordered product around a plaquette. Put
+\[
+ F(H)=H g(H)^*-I,\qquad V_\epsilon(p)=1-d_\rho^{-1}\Re\tr H_{\partial p}.
+\]
+Use product $q$ with log weight
+\[
+ -\beta\sum_p V_\epsilon(p)
+ +\kappa\sum_x\sum_{\{u,v\}:\ u\perp v}
+       \langle F(H_{x,u}),F(H_{x,v})\rangle.                     \tag{D1}
+\]
+The pairs are unordered. Left and right group multiplications and adjoint preserve $K,q$ and commute with nearest projection in the corresponding sense. In particular $F(hHk^*)=h F(H)h^*$ for group elements $h,k$. Hence (D1) is gauge invariant and invariant under signed axis permutations. Every Gibbs law is invariant under finite gauge changes by its conditional kernels.
+
+\status{Claim. Every translation-invariant Gibbs law for (D1) invariant under signed axis permutations satisfies reflection positivity on all closed diagonal halves $x_i\ge x_j$. We prove this at fixed tube width. No quantitative inverse bound as the width shrinks is used.}
+
+\pagehead{DLXVII \quad / \quad 2}{Two advancing links to one vertex}
+Use $n=x_i-x_j$ as in XXII, DLXII. Set
+\[
+ a=e_i,\qquad c=-e_j,\qquad b=a-c,\qquad \gamma=\beta/d_\rho .
+\]
+Write $U_n$ for links in layer $n$ and $Y_n$ for the links advancing from $n$ to $n+1$. For $x$ in layer $n$ put
+\[
+ A_x=H_{x,a},\quad B_x=H_{x,c},\quad C_x=H_{x,-c},\quad D_x=H_{x,-a}.
+\]
+The pair $(A_x,B_{x+b})$ ends at $x+a$. The pair $(C_x,D_{x+b})$ ends at $x-c$. Use
+\[
+ \begin{split}
+ L(P,Q)&=(\sqrt\gamma\,P Q^*,\sqrt\kappa\,F(P),\sqrt\kappa\,F(Q)),\\
+ L_x^+&=L(A_x,B_{x+b}),\qquad L_x^-=L(C_x,D_{x+b}).
+ \end{split}
+\]
+The complete log interaction joining the two sides across layer $n$, up to constants, is
+\[
+                         \sum_x \langle L_x^-,L_x^+\rangle .        \tag{D2}
+\]
+The first coordinates give the plaquette through both vertices off the layer. Among outgoing pairs pointing to opposite sides, exactly $(a,-c)$ and $(c,-a)$ are orthogonal. This gives the last two coordinates. Every advancing link occurs in just one forward pair at the cut.
+
+Let $V=U_{n+1}$. For a positive tangential edge $e=(x,y)$, $y=x+t$, define
+\[
+ S_e=A_x V_{x+a,t} A_y^*+B_x V_{x+c,t} B_y^*.                    \tag{D3}
+\]
+The only plaquette terms involving both $U_n$ and $V$ are $\gamma\langle U_{n,e},S_e\rangle$. The remaining forward interactions involving $U_n$ are corner terms with $A,B$, read from $L^+$. Indeed faces with zero such axes lie in one layer, those with one give (D3), and those with both give (D2) at their middle layer. Corners with a tangential link involve only its own layer and one adjacent set of advancing links.
+
+\pagehead{DLXVII \quad / \quad 3}{What can be read from a pair}
+At the next vertex $z=x+a$ write $R_z=g(A_x)$. Rotate into that frame:
+\[
+ \begin{split}
+ A'_x=A_x R_{x+a}^*,\quad B'_x=B_x R_{x+c}^*,\qquad
+ V'_{z,t}=R_z V_{z,t} R_{z+t}^* .
+ \end{split}
+\]
+Then $A'_x=I+F(A_x)$ and $A'_x(B'_{x+b})^*=A_x B_{x+b}^*$. Hence both primed advancing links are read from $L_x^+$. Equation (D3) holds unchanged with primed links. As an unrestricted linear system it leaves one free initial matrix per line. We show that this freedom disappears almost surely under the Gibbs law.
+
+\sub{The difference equation}
+Fix $x,t$, use $x_m=x+mb$ for all integers $m$, and set $z_m=x_m+c$, so $z_{m+1}=x_m+a$. Two candidates for $V'$ with identical data differ at $(z_m,t)$ by $d_m\in W$ satisfying
+\[
+ d_{m+1}=-(A'_{x_m})^{-1}B'_{x_m}d_m
+                  (B'_{x_m+t})^*((A'_{x_m+t})^*)^{-1}.             \tag{D4}
+\]
+Write $d_m=T_m(Y)d_0$ with $Y=Y_n$. These are continuous invertible real linear maps, with $T_0=I$. If $\sigma$ shifts the environment by $b$, then
+\[
+             T_{m+\ell}(Y)=T_m(\sigma^\ell Y) T_\ell(Y).
+\]
+All inverses here are algebraic inverses of the invertible matrices in (D4). Reverse traversal of a link in the action still uses its adjoint. A candidate in the tube must satisfy $\sup_m |d_m|\le D=\operatorname{diam} K$.
+
+\status{This argument will use recurrence of the coefficients and full support of individual links. It does not require an independent distribution of the coefficients, a typical growth exponent, or a bound on the product of the matrices in (D4).}
+
+\pagehead{DLXVII \quad / \quad 4}{Every bounded difference returns}
+For a fixed environment put
+\[
+ N_Y(v)=\sup_{m\in\mathbb Z}|T_m(Y)v|,\qquad
+ E_Y=\{v\in W:N_Y(v)<\infty\}.
+\]
+This is a norm on the finite-dimensional subspace $E_Y$. The sets
+\[
+        H_j=\{Y:N_Y(v)\le j |v|\text{ for every }v\in E_Y\},
+        \qquad j=1,2,\ldots
+\]
+cover all environments. They are measurable. Indeed a failure can be witnessed by $N_Y(v)\le1$ and $|T_m(Y)v|\ge j|v|+1/k$ for some integers $m,k$ with $k>0$. For each $m,k$ the witness conditions form a closed set with $|v|\le1$, whose projection is closed.
+
+Translation invariance makes the law of $Y$ stationary under $\sigma$. Almost surely there is a finite $j$ with $Y\in H_j$ and $\sigma^\ell Y\in H_j$ for infinitely many positive $\ell$, by recurrence on each of the countably many sets. At every such return, simultaneously for all $v\in E_Y$,
+\[
+         N_Y(v)=N_{\sigma^\ell Y}(T_\ell(Y)v)\le j|T_\ell(Y)v| .             \tag{D5}
+\]
+In particular a nonzero bounded difference cannot tend to zero in both tails on a typical line.
+
+\sub{Conditional freedom of one link}
+Given $Y$ and the other primed tangential links, each $V'_{z,t}$ has a conditional law bounded below by $c_0 q$ for a deterministic $c_0>0$ at fixed parameters. Indeed the log weight involving one link has uniformly bounded oscillation. The two frame rotations are fixed by $Y$ and preserve $q$. Apply the single-link Gibbs kernel, then condition on fewer variables. The bound holds simultaneously as a measure inequality by using a countable determining class. Here the sums $S_e$ are not conditioned upon.
+
+\pagehead{DLXVII \quad / \quad 5}{Full support removes the difference}
+Fix $\delta>0$ and condition on a typical $Y$ from the preceding page. Consider
+\[
+     C_Y=\{v\in E_Y: |v|\ge\delta,\ N_Y(v)\le D\}.
+\]
+This is compact in the norm $N_Y$. Choose a finite net inside it of radius $\eta=\delta/(4j)$. For every net point $v$ and every return $\ell$ in (D5), the displacement $d=T_\ell(Y)v$ has norm at least $4\eta$.
+
+Uniformly for such $d$, a $q$-distributed matrix $H$ has probability bounded below of satisfying
+\[
+                      \operatorname{dist}(H+d,K)>2\eta .
+\]
+Indeed take a point maximizing the linear functional in direction $d/|d|$ on $K$. The ball of radius $\eta$ there works and the prior mass of these balls has a positive infimum by compactness and full support. The conditional bound on page 4 now gives a fixed positive probability of exclusion at each return even given all the other links on the line. By iteration the probability of avoiding exclusion at $s$ specified returns is at most $(1-c)^s$ with $c>0$.
+
+Almost surely every net point is excluded at some return. This excludes the whole net neighborhood, since all trajectory errors are at most $\eta$. This conditional argument may choose the net separately at each environment. The event of a second candidate with initial difference at least $\delta$ is measurable by compact projection of the closed trajectory constraints. Take $\delta$ down to zero and use countably many lines.
+
+Consequently $(L^+,S)$ determines $V'$ almost surely. The inverse on unique fibers is measurable since the constraints are continuous on compact products. For example, intersection of a fiber with any closed set of candidates is a closed condition, and ambiguity is a countable union of closed conditions using positive separation.
+
+\pagehead{DLXVII \quad / \quad 6}{Which data the Gibbs equations determine}
+We use XXII, DLXII.2--3 twice. For stationary Gibbs layers $X_n$ with optional intervening variables $J_n$ and interactions within adjacent triples $(X_n,J_n,X_{n+1})$, copy the triple law and iterate its conditional transition given $X_n$. This stationary Markov law is Gibbs for the same specification. The entropy proof there applies unchanged to any compact link prior replacing Haar. The Gaussian version below has bounded conditional means, linear sensor terms and bounded additional local terms, as required there.
+
+In both applications the layer coordinates are $(x_i-x_j,x_j,x_k,x_l)$, a unimodular change for the two remaining axes $k,l$. All transverse arrays are countable products of standard Borel spaces. Regrouping into layers shifts the origins of some variables by one lattice step and preserves finite interaction range. In particular the relative entropy comparison uses ordinary expanding rectangles in these coordinates.
+
+First take the physical layers
+\[
+                X_n=(Y_{n-1},U_n),\qquad J_n=\varnothing .
+\]
+Equations (D2)--(D3) give precisely nearest-layer interactions in this grouping. Compare the original and Markov laws on a slab from $X_h$ through $X_n$, $h<n$, where their marginals agree. This holds initially for two layers.
+
+\sub{A conditional density identity}
+Change finitely many coordinates of $X_n$. The ratio of the conditional densities of the changed coordinates, at their replacement and actual values relative to their product prior given the rest of the slab, is common to the two laws. It equals the expected exponential of the change in full log weight conditional on the observed slab. Indeed condition first on the entire complement of the changed coordinates. Dividing the two local densities cancels their normalizer. Averaging this ratio with the posterior at the actual values gives the marginal density ratio by Bayes' rule.
+
+Equality holds almost surely for prior-almost every replacement. After canceling known terms, the forward expectations below are continuous in replacements for each fixed observation, by boundedness of the unknown local features. Hence equality holds for all replacements on a common set of full measure, by full support and countably many finite coordinate sets. This reasoning also works for replacement of Gaussian sensors.
+
+\pagehead{DLXVII \quad / \quad 7}{Separate the two forward tests}
+Change the incoming pairs on any finite set $I$ and the tangential links on any finite set $J$, jointly. The prior on each incoming pair permits all replacements in $K^2$. After canceling observed factors, page 6 gives the common conditional expectations of
+\[
+ \prod_{x\in I}\frac{e^{\langle l_x,L_x^+\rangle}}
+                         {e^{\langle L_x^-,L_x^+\rangle}}
+ \; C(U',U,L^+)\,
+ \exp\!\left(\gamma\sum_{e\in J}\langle U'_e-U_e,S_e\rangle\right). \tag{D6}
+\]
+Here $l_x$ runs over the image of $L$ on $K^2$, $U$ denotes the current tangential links, and $C$ is the exponential of the change of forward corner terms with $U$. It is a known strictly positive continuous function of finitely many forward features for each replacement. No other unknown factors involve the changes.
+
+For fixed $U'$ this determines the law of $L_I^+$ weighted by the last two factors. Indeed divide the unknown measure by the positive denominator in (D6). On the compact product of feature images, a signed difference $\tau$ with zero transform satisfies
+\[
+ 0=\iint e^{\langle l,z\rangle}\,d\tau(l)\,d\tau(z)
+     =\sum_{m\ge0}\frac{1}{m!}\left\|\int z^{\otimes m}\,d\tau(z)\right\|^2 .
+\]
+Use the real direct sum over $I$. Polynomial density gives $\tau=0$. Restore the denominator and exhaust $I$, then divide out $C$. Thus for every event in $L^+$ the conditional measures of $S_J$ restricted by that event have equal Laplace transforms for all $U'\in K^J$. The tube has interior in the full matrix space. Compact support gives uniqueness by analyticity and moments. Exhausting $J$ determines the conditional joint law of $(L^+,S)$.
+
+\pagehead{DLXVII \quad / \quad 8}{Reconstruct the physical layer}
+By pages 3--5, the two laws now agree on the conditional distribution of all primed advancing and tangential links. The almost sure reconstruction applies to each law separately since each is stationary and Gibbs. It uses the same inverse for both laws.
+
+Finite gauge changes at the vertices of layer $n+1$ leave the observed slab and the primed variables fixed. They act on the missing $R_z$ by independent right multiplications. Integrating these changes against Haar measure on any finite set shows that the $R_z$ are conditionally product Haar. Undoing the frames determines the conditional law of $(Y_n,U_{n+1})$. This extends slab equality through the next physical layer. Induction proves that the physical law is Markov across the layers $(Y_{n-1},U_n)$.
+
+\sub{A second separator for the reflection}
+These physical layers are asymmetric across the cut. Introduce a Gaussian $Z_x$ in the feature space at every $x$, independent given the links with mean $L_x^-+L_x^+$ and identity covariance. Relative to a standard Gaussian prior replace the log interaction in (D2) at $x$ by
+\[
+  \langle Z_x,L_x^-+L_x^+\rangle
+           -\tfrac12 |L_x^-|^2-\tfrac12 |L_x^+|^2 .               \tag{D7}
+\]
+Gaussian integration gives the old factor exactly. The norm terms matter for nonunitary matrices. The augmented law is Gibbs for the split specification by the local density identity. Conversely any Gibbs law for the split factors projects to a Gibbs law for (D1), by integrating all sensors incident to a finite changed link set.
+
+Use separators $X_n=(U_n,Z_n)$ and intervening links $J_n=Y_n$ now. All interactions lie in adjacent triples. The Markov law copying these triples is again Gibbs. We need to identify just one physical transition under this second comparison.
+
+\pagehead{DLXVII \quad / \quad 9}{Independence on the symmetric cut}
+Compare the augmented law with its Markov law on the common triple $(X_{n-1},Y_{n-1},X_n)$. Change $Z_n$ and $U_n$ on finite sets. In (D6) the first product becomes
+\[
+                    \prod_{x\in I} e^{\langle Z'_x-Z_x,L_x^+\rangle}.
+\]
+All sensor replacements are available. Laplace uniqueness now suffices for the first inversion, followed by the same division by $C$ and second inversion. The reconstruction on pages 3--5 applies to both link projections. Gauge changes on layer $n+1$ preserve the observed sensors, since both paths at layer $n$ transform only at their endpoints there. Formally a gauge change acts also on the sensors on its own layer by the induced orthogonal frame changes. Thus the missing frames are again conditionally Haar.
+
+It follows that the law of $(Y_n,U_{n+1})$ given the common triple in the original augmentation depends only on $X_n$, by comparison with the Markov law. This also holds given the whole augmented past through $X_n$. Indeed before revealing $Z_n$, physical Markovity makes the next physical layer independent of the earlier history given $(Y_{n-1},U_n)$. Earlier sensors use only that history and these links. The new sensor array is sampled using those links and the next physical layer. Consequently the conditional law after revealing it uses only $(Y_{n-1},U_n,Z_n)$, contained in the common triple. This follows by conditional independence even for an infinite sensor plane.
+
+The rest of the future is sampled from $(Y_n,U_{n+1})$ by the physical Markov property and the independent sensor sampling rule. Hence the augmented halves are independent given $X_n$. At $n=0$ exchange of $i,j$ fixes $X_0$ pointwise and interchanges the two halves, including the two terms in (D7). For any square-integrable link reading $f$ on the closed positive half,
+\[
+          \E[\overline{f\circ\Theta}\,f]
+                    =\E\big|\E[f\mid X_0]\big|^2\ge0 .           \tag{D8}
+\]
+Each pair uses the same physical law. The auxiliary sensors may be chosen separately for each proof.
+
+\pagehead{DLXVIII \quad / \quad 1}{Pass to one Wilson law}
+At fixed $\epsilon,\beta,\kappa$ take any local weak limit of (D1) on cubic tori whose sides diverge. The links take values in a compact space. Finite Gibbs kernels are continuous functions of finitely many boundary coordinates, so every such limit is Gibbs. It is translation invariant and invariant under signed axis permutations. Thus (D8) holds simultaneously for every pair. There is no assumption about diagonal positivity on a finite ordinary torus.
+
+Now let $\epsilon$ decrease to zero at fixed $\beta,\kappa$ and take any weak accumulation law, viewing all links in one fixed larger tube. It is supported on the group. The projected priors $g_*q$ are exactly Haar by equivariance. Every link differs from its projection by at most $\epsilon$, so the plaquette potentials approach the projected Wilson potentials uniformly, and the added corner terms are $O(\kappa\epsilon^2)$ apiece. For any finite block, numerator and denominator of the Gibbs kernel on a continuous local test therefore approach the Wilson ones on projected boundaries uniformly. The denominator stays bounded away from zero at fixed block and parameters. This proves the Wilson Gibbs equations in the limit.
+
+All signed axis permutations and translations pass, as do the inequalities (D8) on continuous finite tests. Density gives them for all square-integrable readings on a closed half. In particular the centered Wilson cells in layers $x_i-x_j\ge1$ use only links in that closed half, so XXI (P5) holds for this single Wilson law.
+
+\status{The inequalities pass by weak convergence. The conditional factorizations on the enlarged separators need not pass. This construction does not identify the law with any prescribed limit of unmodified periodic Wilson cylinders.}
+
+\pagehead{DLXVIII \quad / \quad 2}{The axial transfer of the Wilson law}
+Let $U_n$ now denote the tangential links on an ordinary axis layer $n$ and $Y_n$ the temporal links to the next layer. For the Wilson limit, XXII, DLXII.5 gives the Markov property across $U_n$, with bridges $Y_n$. Its proof uses stationarity, the Gibbs equations and strict positivity of all Fourier multipliers of the Wilson weight. This also gives the two independent reflected halves given an axial site plane, as needed for the moment inequality of XVIII, DXIX.1.
+
+The one-step prediction $P f(U_n)=\E[f(U_{n+1})\mid U_n]$ on the stationary slice space is a self-adjoint contraction by reversal and Jensen. We prove $P\ge0$ for this limiting Wilson law. The same argument works for every translation-invariant Wilson Gibbs law with axial reversal symmetry at $\beta>0$.
+
+\sub{Split the links at the midpoint}
+Write $Y_{n,x}=A_{n,x} B_{n,x}^*$ by sampling $A_{n,x}$ independently from Haar, independently of the physical field. For an edge $e=xy$ put
+\[
+       L_{n,e}=A_{n,x}^*U_{n,e} A_{n,y},\qquad
+       R_{n,e}=B_{n,x}^*U_{n+1,e} B_{n,y}.
+\]
+The temporal plaquette contributes $\gamma\langle L_{n,e},R_{n,e}\rangle$ up to constants. Split it as in (D7) with features $\sqrt\gamma L,\sqrt\gamma R$ and independent Gaussian sensors $Z_{n,e}$ on the midpoint plane. The prior on $(A,B)$ is product Haar by the change of variables from $(Y,A)$. Thus the enlarged law is Gibbs for these local weights. Reflection about the midpoint swaps $A,B$ and the two features, fixing the sensor plane. The conditional Haar splitting is invariant under that swap with reversal of $Y$. Indeed $B=Y^*A$ is Haar for each fixed $Y$ and $BA^*=Y^*$.
+
+\pagehead{DLXVIII \quad / \quad 3}{Recover the sign of the transfer}
+Take $Z_n$ as separators with $(B_n,U_{n+1},A_{n+1})$ between $Z_n,Z_{n+1}$. Apply the entropy comparison of XXII, DLXII.2--3. On the common triple
+\[
+                  (Z_{n-1},B_{n-1},U_n,A_n,Z_n)
+\]
+the replacement of $Z_n$ gives the conditional Laplace transforms of $R_n$ on all finite edge sets, exactly as in DLXVII.9. Gauge changes on plane $n+1$ leave this triple and $R_n$ fixed and multiply the $B_{n,x}$ independently on the left. They preserve the augmented Gibbs specification, since $A_{n+1}$ transforms on the same side as $B_n$. Thus $B_n$ is conditionally product Haar given the triple and $R_n$, which recovers $U_{n+1}$ as well.
+
+The original law of $(B_n,U_{n+1})$ given this triple consequently depends only on $Z_n$. Given the entire left history and $Z_n$ the same holds. Indeed before seeing $Z_n$ the law of the next physical transition given the past through $U_n$ uses only $U_n$ by the Wilson site Markov property. The independent $A_n$ and this transition suffice to generate $B_n$ and the sensor plane. Both $U_n,A_n$ are in the triple. Subsequent physical transitions use only $U_{n+1}$ and fresh randomness. This proves conditional independence across the midpoint given $Z_n$. By reflection,
+\[
+           \langle f,P f\rangle=\E\big|\E[f(U_{n+1})\mid Z_n]\big|^2 .
+\]
+In particular a centered width-one cell reading, even under reflection about its midpoint, has lags $m\ge1$ given by $\langle h,P^{m-1}h\rangle$ where $h$ is its terminal slice prediction. This applies to finite spatial sums with complex coefficients. The resulting spectral measures are supported on $[0,1]$.
+
+\status{This sign statement concerns the exact infinite-volume Wilson law. The matrix model at positive tube width needs its own pressure and spectral estimates. No uniform comparison of isolated finite-cylinder levels follows from weak convergence.}

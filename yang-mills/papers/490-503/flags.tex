@@ -1,0 +1,146 @@
+\pagehead{CDXCII \quad / \quad 1}{Remove the activation decisions}
+Let $W$ denote the adaptive four-dimensional record of XV before the random activations. This includes the straight coarse links, the masks and the links frozen around defects. Can a slow signal require knowledge of which of the tiny interactions were activated? We will replace the entire activation procedure by deterministic extra cap locations for a single test, or a field-independent choice among such lists for simultaneous spectral estimates.
+
+Fix $p>0$, $h$ sufficiently large and use the chart and slabs of XV, CDLXXXIX, parts 1--2. Thus $\beta\ge C_1 h^{14}\log h$, spatial periods are at least $20h$ and $d=\lceil C_2 h^{5/2}\log h\rceil$. Increase $C_2$ depending on $p$ as needed. Write $L,R$ for the two complete slices and $K$ for the normalized transfer on the stationary slice space. For a list $s$ of cap link locations let $D_s$ record $W$ and the transformed values at those locations. Already known values may be skipped. Write $\mathcal E_t(u)=\langle u,(I-K^t)u\rangle$.
+
+\sub{Statement}
+There is a distribution on fixed lists, independent of the Wilson field, supported on $|s|\le\lfloor v h^{-p}\rfloor$, such that for every square-integrable slice function $u$,
+\[
+ \boxed{\E_s\!\left[\E\operatorname{Var}(u(L)\mid D_s)
+            +\E\operatorname{Var}(u(R)\mid D_s)\right]
+                       \le 2q^{-1}\mathcal E_d(u),\quad q\ge1/2.}\tag{A1}
+\]
+Here $q$ is the chance a preliminary allocation fits the budget. There is no additive error and the law of the lists is common to all readings. An appropriate deterministic list can depend on the reading.
+
+\status{The bound concerns the extra cap values alone. The adaptive part of $W$ is still present even when the deterministic list is empty. No numerical evaluation of the integrated cap likelihood is needed to specify the list distribution.}
+
+\pagehead{CDXCII \quad / \quad 2}{Localize each activation on both caps}
+Fix $W$. Use $a,b'$ for free cap coordinates and $\Lambda(a,b')$ for the integrated log likelihood in XV, CDLXXXVII. Let $\xi=h^{5/2}$. Keep the first-cap order of that construction. For each free first-cap index $i$ take the increment of $\Lambda$ when that coordinate is restored after its predecessors, and subtract the identical increment with $b'=0$. The sum of these increments is the full cross interaction, modulo one-sided terms.
+
+Define $u_{i,j}$ by restricting both the predecessors and the opposite-cap coordinates to spatial sup distance at most $j$ from $i$, replacing other coordinates by zero. Put $u_{i,-1}=0$ and $w_{i,j}=u_{i,j}-u_{i,j-1}$. Sum radii through the spatial diameter. The telescope is exact. With the shrinking radius of XV, CDLXXXVII, part 4, the single-coordinate mixed difference bound has prefactor $P=C h^9\log h$.
+
+First restore the included opposite-cap entries one at a time. Since the four-dimensional distance is at least the maximum of $d$ and the spatial distance, summing the shell sizes gives
+\[
+ |u_{i,j}|\le C P \xi^3 e^{-c d/\xi}.
+\]
+For $j\ge1$ restore the first-cap predecessor shell at the new radius in the two increments, then the opposite shell. The same-side and opposite-side versions of XV, (A3) give
+\[
+ |w_{i,j}|\le C P(1+j)^2e^{-c j/\xi}.
+\]
+Take the geometric mean with twice the first estimate, absorbing powers of $j/\xi$ in the exponential. Including $j=0$ by the first bound alone, we obtain, for any chosen $M>p+12$ by increasing $C_2$,
+\[
+       |w_{i,j}|\le t_j=h^{-M}e^{-c'j/\xi}. \tag{A2}
+\]
+The point of the second localization is that given $W$ this term needs only the two indicated balls. Missing indices may be assigned zero increments.
+
+
+\pagehead{CDXCII \quad / \quad 3}{Allocate locations before seeing the field}
+For each possible first-cap spatial link $i$ and radius $j$ use an independent uniform seed $r_{ij}$. Include both balls in a provisional list $S$ whenever $r_{ij}\le 2t_j$. The list uses only these seeds and the geometry. With $O(v)$ centers and $C(1+j)^3$ entries per ball,
+\[
+               \E|S|\le C v h^{-M}\xi^4 .
+\]
+Consequently $q=\Pr(|S|\le\lfloor v h^{-p}\rfloor)\ge 1-C h^{10+p-M}$, including when the allowed list is empty. Use the law of $S$ given this event in (A1).
+
+\sub{Why the larger observation suffices}
+First use the original seed law, with no size restriction. From $W$, the seeds and the listed coordinates we can decide every activation
+\[
+            r_{ij}\le 1-\exp(-t_j-w_{i,j}).
+\]
+The right side lies in $[0,2t_j]$, and for a candidate the listed coordinates suffice by (A2). Form $Z$ by keeping $W$, the active indices and the first-cap coordinates used by active terms. Discard the seeds and all other temporary observations.
+
+As in XV, (D3), the two caps are independent given $Z$. Each inactive weight is $e^{-t_j}$ and each active weight $e^{w_{i,j}}-e^{-t_j}$ uses only the opposite cap once its listed first-cap values are given. The stationary cylinder's two ground factors are separate. Thus
+\[
+ \E\operatorname{Var}(u(L)\mid Z)+\E\operatorname{Var}(u(R)\mid Z)
+              \le\E |u(L)-u(R)|^2=2\mathcal E_d(u).
+\]
+Enlarging the observation to all seeds and $D_S$ can only decrease the two mean variances. At fixed seeds the field law is unchanged. Restrict the resulting nonnegative average to the fitting seeds and divide by $q$. This proves (A1). We used conditional independence only with the original activation law, before any restriction on the seeds.
+
+\pagehead{CDXCII \quad / \quad 4}{A fixed list for one rare question}
+Suppose $A$ is a slice event of probability $a\in(0,1/2]$ and $e=\Pr(A_b^c\mid A_0)$ for a stride $b>d$. The transfer is nonnegative, so $\mathcal E_d(\mathbf1_A)\le\mathcal E_b(\mathbf1_A)=ae$. Choose a deterministic list $s$ in (A1) with left variance at most $2ae/q$. Use the binary decision
+\[
+         B=\{\Pr(A_0\mid D_s)\ge1/2\}.
+\]
+Since $\min(t,1-t)\le2t(1-t)$, its mismatch probability is at most $\delta a$ with $\delta=4e/q$. The identical test one stride later has the same mismatch probability. Therefore
+\[
+ \Pr(B_0,B_b^c)\le a(e+2\delta),\qquad
+ \min(\Pr(B),1-\Pr(B))\ge a(1-\delta).
+\]
+For $\delta<1$ this yields the exit bound $(e+2\delta)/(1-\delta)$ using the smaller side of the cut. A gauge-invariant $A$ has an invariant version of this posterior by averaging, since the list is fixed and the observations covariant.
+
+\sub{Conversely}
+For any test of such a slab, the only connection to the next slab is through the $m=b-d$ unused steps. Let $\lambda_1$ denote the highest nonconstant slice eigenvalue. A centered test has lag-one covariance at most $\lambda_1^m$ times its variance, by conditional contraction through those steps. The one-step exit flow divided by the smaller mass is thus at least $(1-\lambda_1^m)/2$ for an indicator.
+
+If $\lambda_1^b\to1$, the slice conductance inequality of XV, (E6), applied to $K^b$ supplies slice events with $e\to0$. If $m/b$ is bounded below, the converse above forces $\lambda_1^b\to1$ whenever these list tests have vanishing exit. In particular the deterministic replacement works along subsequences and for arbitrarily rare questions. It does not assert that all deterministic lists are equally informative.
+
+
+\pagehead{CDXCII \quad / \quad 5}{A common test space for the entire spectrum}
+Draw a fresh fitting list with the law from (A1) independently in each slab. Take $D=(S,D_S)$ with this convention. Define the cap predictions from the slice space to the observation space by
+\[
+       Pu=\E[u(L)\mid D],\quad Qu=\E[u(R)\mid D],\qquad
+       J=(P+Q)/2,\quad H=(P-Q)/2 .
+\]
+The actual one-stride conditional operator of $D$ is $Q K^m P^*$, by conditioning on the two ends of the intervening gap. No Markov property of the observed process is invoked. Its self-adjoint part is
+\[
+                \mathcal A=J K^m J^* - H K^m H^* .\tag{A3}
+\]
+The two contributions differ because the observation can be time directed.
+
+Put $B=I-J^*J$ on slices. Conditional Jensen gives $\|Hu\|^2\le\mathcal E_d(u)/2$. Use the average $M_u=(u(L)+u(R))/2$ to obtain
+\[
+ 0\le B\le c(I-K^d),\qquad c=\tfrac12(1+q^{-1}).\tag{A4}
+\]
+Indeed $\langle u,Bu\rangle=\mathcal E_d(u)/2+\E\operatorname{Var}(M_u\mid D)$. Given the exact $Z$ before list restriction, the variance of $M_u$ averages to at most $\mathcal E_d(u)/2$ by conditional independence. Enlarge to all seeds and proposed values, then restrict to fitting seeds as in part 3. This charges at most $\mathcal E_d(u)/(2q)$ for the variance. There is also an estimate in the other direction of the prediction maps:
+\[
+ \begin{aligned}
+ \|H^*Ju\|^2
+ &\le \tfrac12 \E\big[|Ju-u(L)|^2+|Ju-u(R)|^2\big]\\
+ &=\langle u,Bu\rangle .
+ \end{aligned}\tag{A5}
+\]
+For the inequality write $H^*Ju$ as half the difference of the two conditional expectations of $Ju$ at the two caps, subtracting $u$ in each before using Jensen. The equality uses that $Ju$ predicts the average of the two readings.
+
+
+
+\pagehead{CDXCII \quad / \quad 6}{Relative control even when the gap is tiny}
+Order the eigenvalues $\lambda_i$ of $K$ from $\lambda_0=1$ downwards. Let $\rho_i$ be the positive eigenvalues of $\mathcal A$ in decreasing order, padded by zeros. Compactness follows from $m\ge1$. We claim
+\[
+     \boxed{0\le \lambda_i^m-\rho_i
+              \le \min\{\lambda_i^m,3c(1-\lambda_i^d)\}.}\tag{A6}
+\]
+For the upper bound on $\rho_i$, discard the negative term in (A3) and use that $J$ is a contraction. For the lower bound let $u$ be a unit vector in the first $i+1$ slice eigenvectors. By (A4) both $\langle u,Bu\rangle$ and $\langle K^m u,B K^m u\rangle$ are at most $c(1-\lambda_i^d)$. Thus
+\[
+ \begin{aligned}
+ \langle Ju,\mathcal A Ju\rangle
+ &=\langle (I-B)u,K^m(I-B)u\rangle
+         -\langle H^*Ju,K^m H^*Ju\rangle\\
+ &\ge \lambda_i^m-3c(1-\lambda_i^d).
+ \end{aligned}
+\]
+We used Cauchy--Schwarz in $B$ for the two cross terms, positivity for the quadratic term, and (A5). When this bound is positive, $J$ is injective on the trial space and division by $\|Ju\|^2\le1$ preserves the bound. The variational principle proves (A6). A nonpositive lower bound is automatic.
+
+For the first excited level the same bound holds with $\rho_1$ replaced by the supremum over individual deterministic fitting lists in the budget. Choose one with $\langle u,B_s u\rangle\le c(1-\lambda_1^d)$ for a fixed unit first eigenvector $u\perp1$, possible by averaging. Here $B_s$ uses the prediction for that one list. The proof above applies to this vector since $K^m u=\lambda_1^m u$ and $J_s u$ is centered. The upper estimate holds for every list.
+
+
+\pagehead{CDXCII \quad / \quad 7}{Where this puts the obstruction}
+Take $t=d/m\to0$ and put $x=\lambda_i^m<1$. For any nonconstant level (A6) gives
+\[
+  1\le \frac{1-\rho_i}{1-x}
+      \le 1+\frac{\min\{x,3c(1-x^t)\}}{1-x} .
+\]
+When $x\ge1/2$, the excess is at most $6ct$ since $1-x^t\le t\log(1/x)$. For $t\le x<1/2$ the excess is at most $6ct\log(1/t)$ and for $x<t<1/2$ at most $2t$. Since
+\[
+      1\le(1-\lambda_i^b)/(1-x)\le1+t ,
+\]
+we obtain uniform relative control of the deficits:
+\[
+       \boxed{\sup_{i\ge1}
+        \left|\frac{1-\rho_i}{1-\lambda_i^b}-1\right|
+                    =O(t\log(e/t)).}\tag{A7}
+\]
+The constants do not deteriorate with a small physical gap. The same conclusion holds at the first level with the deterministic supremum of part 6. This adds a relative estimate to the absolute approximation of XV, at the price of working with the stationary observation law.
+
+\sub{How many extra locations are left?}
+The parameter $p$ can be chosen arbitrarily large but fixed. For $v\le h^{p-1}$ the list is empty. For example if $h=\lfloor\beta^\alpha\rfloor$ with $0<\alpha<1/14$ and $v$ grows polynomially in $\beta$, choose $p$ accordingly. For a volume exponential in $\beta$ the allowed list need not be empty, even as its fraction tends to zero.
+
+\status{Any obstruction visible to the full slice at a physical stride must persist on the adaptive record with at most a prescribed inverse power fraction of extra cap locations. Such locations can still matter collectively. The straight coarse links alone have not been shown sufficient.}
+

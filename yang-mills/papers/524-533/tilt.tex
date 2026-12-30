@@ -1,0 +1,77 @@
+\pagehead{DXXVIII \quad / \quad 1}{Allow one orientation to vary}
+An independent route to a finite-volume spectral estimate is to average over the relative coupling of the plane being observed. This changes the model. Give that one spatial orientation weight $\alpha\in[1,2]$ and the five others weight one. The action in the exponent is now $\beta S_\alpha$. Denote the diagonal matrix of weights on two-forms by $L$. All bounds of the sheet comparison hold uniformly, with the following changes.
+
+\sub{The linear algebra of the variation}
+Replace the componentwise Green kernel on two-forms by the inverse of
+\[
+      \mathcal D_2=Ldd^*+d^*d .
+\]
+At any nonzero Fourier frequency let $P=dd^*/\Delta$, $Q=I-P$. Then $\mathcal D_2=(LP+Q)\Delta$. Relative to $P,Q$, the first factor is lower triangular with diagonal blocks $PLP$ on $P$ and identity on $Q$. Hence it has bounded inverse. Derivatives of order $j$ of the new inverse symbol are $O_j(|\xi|^{-2-j})$ since the same bound holds for the scalar inverse and the differentiated projections cost one inverse power per derivative near zero. Away from zero all symbols are smooth. The dyadic proof of the Green bounds in DXIX.2 therefore applies unchanged in absolute value, including differences up to order four. The one-form operator $\mathcal D_1=d^*Ld+dd^*$ has the same bounds by ordinary ellipticity.
+
+Set $g=\chi\mathcal D_2^{-1}f$, $a=d^*g$, $z=dg$, and $e^0=f-\mathcal D_2g$. Then $f=Lda+d^*z+e^0$, exactly the required combination in the weighted action derivative. Before cutting off,
+\[
+           d^*\mathcal D_2^{-1}f=\mathcal D_1^{-1}d^* f .
+\]
+Thus the bound on the variation along the square still comes from summing a $|x|^{-2}$ kernel on its four sides. For the uncut $a$, $\langle f,da\rangle=\langle da,Lda\rangle\le\|f\|_2^2$. The pairing with $f$ is unchanged by cutting off away from the source.
+
+\pagehead{DXXVIII \quad / \quad 2}{Checking the uniformity in the coupling}
+Use
+\[
+ q_h(\alpha)=\langle J_h,\mathcal D_1^{-1}J_h\rangle,
+ \qquad J_h=d^* f_h .
+\]
+Since $\Delta\le\mathcal D_1\le 2\Delta$ on one-forms, the new $q_h$ lies between half the old value and the old value. In particular the coefficient $c_h$ and the variance lower bound of DXIX stay uniformly controlled.
+
+\sub{Local Wilson estimates}
+The face exponential moment argument in XVII (2) works with the inverse temperature of each face in place of $\beta$. For transfer in any one direction, temporal weights now use the corresponding direction-dependent couplings, and the spatial half weights are unchanged between compared kernels. The convolution contraction still applies link by link. Reversal of coordinate axes preserves every weight. Thus the two displaced reflections and all rough link bounds of DXIX hold uniformly. In XVII (3) the action gradient now has leading term $\langle Lda,X\rangle$ with the same error bound up to a factor two. The cube identity and the derivative of $X$ are independent of $L$.
+
+Multiplication by the cutoff leaves a local second-order commutator of size $O(|\nabla\chi|\,|\nabla g_{\rm free}|+|\nabla^2\chi|\,|g_{\rm free}|)$, taking maxima over a bounded stencil. This follows by the discrete product rule for each pair of differences composing $\mathcal D_2$. Hence both the reflected tests and the differences of elementary sources have the same shell bounds. The identity in DXIX.7 becomes
+\[
+ \langle da,Lda\rangle
+ =\langle da,\mathcal D_2g\rangle
+ =q_h(\alpha)-\langle da,e^0\rangle .
+\]
+The same-color Taylor cancellation holds on each face before summation. Every higher derivative estimate through degree four used for (S1) simply acquires bounded face factors. This verifies (S1)--(S5) uniformly for the relative coupling range. The isotropic limit of $q_h$ as $h$ grows is not required.
+
+\pagehead{DXXVIII \quad / \quad 3}{A pressure derivative on the physical cylinder}
+Let $v$ be the number of fine spatial sites. For the indicated spatial orientation write $E_x=\beta V(U_{p_x})$ and $A=v^{-1/2}\sum_x E_x^\circ$. Define $p(\alpha)=v^{-1}\log\lambda_{\max}(T_\alpha)$, where $T_\alpha$ is the physical unnormalized Haar transfer with all Haar normalizations independent of $\alpha$. At fixed volume the top eigenvalue is simple and isolated. An additional change by $u$ in $\alpha$ inserts the multiplication operator $e^{-u\sum E_x/2}$ on each side of $T_\alpha$. Consequently
+\[
+ p'(\alpha)=-\E E_0,\qquad
+ p''(\alpha)=\langle A,(I+K_\alpha)(I-K_\alpha)^{-1}A\rangle
+             =:\chi(\alpha).
+\]
+To verify, first remove the mean of the source, which changes only the linear term. Work in stationary coordinates at the fixed coupling and divide by the top eigenvalue. Differentiating twice gives the direct term $\tfrac12\langle A,(I+K_\alpha)A\rangle$ and the reduced-resolvent term
+$\tfrac12\langle (I+K_\alpha)A,(I-K_\alpha)^{-1}(I+K_\alpha)A\rangle$.
+Together they give the formula. The resolvent acts on centered functions. Its finite-volume existence is sufficient for the identity, with no assumed uniform gap.
+
+\sub{Domination of all spatial coefficients}
+For $U=\sum_x b_x E_x^\circ$ with $\sum |b_x|^2=1$,
+\[
+ n^{-1}\Big\|\sum_{t=0}^{n-1} U(X_t)\Big\|_2^2
+ \le n^{-1}\Big\|\sum_{t=0}^{n-1} A(X_t)\Big\|_2^2
+ \le \chi(\alpha).
+\]
+The first inequality uses spatial Fourier diagonalization. For each axis, put the transverse Fourier and temporal sums inside the same insertion as in XVIII, DXV.1. The reading is even and all nonzero axial correlations are nonnegative by the absolute-square trace. For elementary faces at spacing one the gap between insertions can be zero. Use $P^0=I$ in the trace before pairing, which still gives nonnegative terms. Set the frequency to zero one axis at a time. The second inequality follows by spectral positivity.
+
+\pagehead{DXXVIII \quad / \quad 4}{What averaging proves and what it leaves}
+For $b\ge2$ take $n=\lfloor b\rfloor$. On a spectral level in the slow interval, every term of the time sum has correlation factor at least $e^{-1}$. Therefore
+\[
+ \|\Pi_{1/b} U\|^2\le 2e\chi(\alpha)/b.
+\]
+Apply to $H_{\rm fine}$ in (S5). The ordinary square reading satisfies
+\[
+ \boxed{\ \|\Pi_{1/b}H_B\|^2
+ \le C\left(h^4\chi(\alpha)/b+ e^{20h^2/b}Nh^{-14}\right).\ }
+\]
+This bound holds also at the isotropic point. Its first term still depends on an unknown susceptibility. Averaging over any interval $I\subset[1,2]$ of length $\delta>0$ gives a uniform estimate because
+$\int_I\chi\le C$ by the bound on $p'$ from the single-face moment.
+\[
+ \frac1\delta\int_I \sup_{\sum |c_j|^2=1}
+       \|\Pi_{1/b}\sum_j c_j B_j^\circ\|^2\,d\alpha
+ \le C\left(\frac{h^4}{\delta b}+ e^{20h^2/b}Nh^{-14}\right).
+\]
+The grid is fixed, and the corresponding elementary sheets are disjoint. For separated pitches as in DXIV the denominator for these readings is bounded below uniformly by the single-site variance and conditional independence at radius $h$, using (R1) for $\mathcal O_h$.
+
+In particular this gives vanishing slow recovery in coupling average when $N=o(h^{14})$ and $h^4=o(\delta b)$. One may take $I=[1,1+\delta]$ with $\delta$ shrinking sufficiently slowly. The conclusion applies simultaneously in all spatial coefficient directions, at couplings outside an exceptional set of vanishing relative measure by Markov's inequality.
+
+\status{No pointwise estimate at $\alpha=1$ follows from the average alone. Each finite volume can have a different exceptional set. Neither uniform continuum control nor a lower bound on the physical mass has been used or obtained.}

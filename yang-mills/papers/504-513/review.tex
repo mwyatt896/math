@@ -1,0 +1,68 @@
+\pagehead{DXII \quad / \quad 1}{A persistent signal in the variance}
+Here is a check on the proposed next step. Let $H$ be a fair sign with transition $(1+\rho HH')/2$, $0<\rho<1$. Given the new sign independently draw $r$ vectors in $\R^g$ from $N(0,(1+\delta H')I)$, $0<\delta<1/2$. Include the sign in the full state. The stationary transfer is
+\[
+                  K=\Pi_{\bf1}+\rho\Pi_H ,
+\]
+where $\Pi$ denotes orthogonal projection onto the indicated unit function. It is reversible, positive semidefinite and has strictly positive transition density relative to stationarity. With $\rho=e^{-1/b}$, the sign is an eligible slow mode.
+
+Each conditional vector is rotationally invariant, has zero first moment and has squared Hellinger cost against the standard Gaussian
+\[
+        2-2\left(\frac{2\sqrt{1+\delta H}}{2+\delta H}\right)^{g/2}
+             \le C_g\delta^2 .
+\]
+This holds even with the full sign revealed outside the probe. The probes are independent conditional on that sign. But $U=\sum_i(|Z_i|^2-g)$ has conditional mean $rg\delta H$ and expected conditional variance $2rg(1+\delta^2)$. Linear prediction from $U$ alone gives
+\[
+ \boxed{\displaystyle
+ \|\E[H\mid Z_1,\ldots,Z_r]\|_2^2
+      \ge \frac{rg\delta^2}{2(1+\delta^2)+rg\delta^2}.}              \tag{21}
+\]
+Taking $\delta=1/h$ gives order-one capture at $r\asymp h^2$ and capture approaching one above that scale. The coherent quadratic statistic is at zero spatial momentum. In particular even a rotation-invariant local variance can transmit a common scalar after averaging.
+
+\status{This is an abstract reversible example. It has no Wilson plaquette action. It excludes a general inference from conditional independence, rotational symmetry and the local distance estimate to size-free loss. The higher-order spatial structure of the Wilson law is still available.}
+
+\pagehead{DXIII \quad / \quad 1}{The next question on the physical cylinder}
+For a regular grid and an allowed bounded centered unit reading $F$, examine the zero mode first. Let $\Lambda$ be the grid, $H_0=|\Lambda|^{-1/2}\sum_j\tau_jF$ and $\Pi_E$ the physical spectral projection onto positive energies at most $E$. The quantity
+\[
+     \frac{\|\Pi_E H_0\|^2}{\|H_0\|^2}
+     =
+     \frac{\sum_j\langle F,\tau_j\Pi_E F\rangle}{\sum_j\langle F,\tau_j F\rangle}
+\]
+retains the signs of every covariance. The denominator has (19). The numerator cannot be controlled by Fourier division at zero. Even for this first test the number of terms can exceed $h^2$ by many orders.
+
+\sub{A concrete restricted target}
+On a fixed-size spatial patch take one normalized bounded function of the trace of a coarse plaquette, with uniformly bounded ratio of sup norm to standard deviation. For example test a bounded cutoff of its scaled energy and verify its variance. Seek a volume-independent bound tending to zero on $\sum_j\langle F,\tau_j K^sF\rangle$ for an admissible $s=o(b)$. A bound below $e^{-s/b}$ times the equal-time sum by a fixed factor would already exclude full slow recovery by that statistic. One possible calculation is to separate the conditional second moment of the transported annular field in (7) from its scalar trace, then estimate the spatially summed response of that trace. The variance example tests precisely this part.
+
+\sub{What a successful restricted test would leave}
+All other low momenta, nonlinear joint readings and the unrestricted frozen record would still require estimates. A lower bound on the powered finite-matrix conductance of XVI (C3) is an equivalent spectral target in its scaling regime. Using that bound as an input here would be circular. Appendix I in Draft 18 gives a different sufficient test via a uniform positive erasure price. No such lower bound is established by the price identity alone.
+
+\pagehead{DXIII \quad / \quad 2}{Verification and scope}
+The derivation is analytical. The moment and interpolation steps were checked again with variable $k$. In particular the plus sign in $D T^0$ in (7) comes from differentiating the inserted test, the smoothing integral stops short of one, and (12) has one factor of the number of replies. Squaring a total variation upper bound would not generally give the necessary squared Hellinger estimate.
+
+\sub{Reproducible checks in the companion archive}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\texttt{reflection.py}& 1,368 signed extensions with exact mass and first moments. 1,728 noncommuting $SU(2)$ reflection tests including 576 temporal faces. 4,496 strip boundaries.\\
+\texttt{score\_test.py}& 2,196 checks of both score identities in a scalar Gaussian mixture, with nonzero derivative of the inserted observable. 48 endpoint power inequalities and 30 checks of (21) and its channel distance.\\
+\texttt{chain.py}& 80 adaptive trees, 320 tilted laws and 80 two-cap bounds. A two-step example violates a naive sum of squared distances with constant one by $(2-\sqrt3)/8$.\\
+\texttt{fourier.py}& 90 transfer pairs, 360 reflected trace identities, 8,070 finite differences and 15,472 periodic Fourier modes.
+\end{tabularx}}
+
+\sub{Limits of the checks}
+The finite tests check algebraic identities, examples and parameter arithmetic. They cannot verify the Wilson estimates for every configuration or every lattice. No formal proof assistant or external referee has certified this draft. Interpretation of (17) also depends on the separate recovery argument in XVI.
+
+\status{The original problem requires a nontrivial quantum Yang--Mills theory on four-dimensional Euclidean space with the requisite axiomatic properties and a positive physical gap for each compact simple group. No continuum construction, universal gap proof or disproof follows from this note.}
+
+\pagehead{DXIII \quad / \quad 3}{Sources and dependencies}
+\sub{Earlier notes in this investigation}
+\emph{A Mathematical Theory of Puzzles and Intelligence}, Draft 18, chapter 8 and Appendix I, printed pp. 300--306, distinguish the gains from combining observations from the price of a nested history. The erasure comparison has a different observation rule from the one used here.
+
+\emph{Periodic Wilson Time VII}, CDI, pp. 19--21, gives the ordered spatial comparison. \emph{XIV}, CDLXX and CDLXXVI, supplies the coordinate frame and Green estimates. \emph{XV}, CDLXXIX and CDLXXXIV, specifies the flag and filling rules for (15). \emph{XVI}, CDXC--DIII, especially pp. 3--4, 21--28, 47--54, 67 and 73--83, fixes the physical conventions and previous bounds. Equations (1)--(14) above give the local argument using the exact current covariance. The optional record application invokes the earlier construction.
+
+\sub{External comparisons}
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977), 283--292. The kernel and projection convention used here is specified in DIV.
+
+M. Ledoux, I. Nourdin and G. Peccati, \href{https://arxiv.org/abs/1403.5855}{Stein's method, logarithmic Sobolev and transport inequalities}. Compare interpolation between a random vector and Gaussian noise, and the relation between entropy and score. The exterior conditioning and residual estimate in (7)--(8) require the additional gauge argument.
+
+D. J. Foster, Y. Han, J. Qian and A. Rakhlin, \href{https://papers.nips.cc/paper_files/paper/2024/file/4b6908c6695009dd84846e273d6c2607-Paper-Conference.pdf}{Online Estimation via Offline Estimation}, NeurIPS 2024, Lemma F.2. Compare the one-sided chain inequality for squared Hellinger distance. DVIII includes a direct proof for the present dominated experiments.
+
+A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, p. 6, for the original problem. These comparisons do not establish priority.

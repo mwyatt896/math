@@ -1,0 +1,30 @@
+--- filter ---
+DLXIX: exact interpolation, coefficient and frequency bounds, orders 1 through 40 passed
+--- pressurecheck ---
+DLXXII arithmetic checks passed, first contraction power -4.05
+--- moments ---
+Signed finite trace ratios, third differences and diagonal convexity passed.
+Signed perturbations through frequency 62 passed.
+Localized signed tests, exact degree and coefficient checks passed.
+Three-node spatial interpolation signs and reproduction passed.
+Opposite thresholds, rest weights and error majorants passed.
+--- scalecheck ---
+DLXX: constants 1/768, 1/8, 3/32, 1/1680 and 3 checked.
+416 exact variance and Hankel trace identities, 64 inverse-moment examples.
+5524 exact triangular-kernel factorizations.
+--- cut ---
+64 L^3 h / eps^2 [-0.01011662 -0.0100854  -0.01005408]
+128 L^3 h / eps^2 [-0.01083497 -0.010802   -0.01076892]
+256 L^3 h / eps^2 [-0.01120729 -0.01117343 -0.01113946]
+512 L^3 h / eps^2 [-0.01139684 -0.01136254 -0.01132812]
+1024 L^3 h / eps^2 [-0.01149248 -0.01145795 -0.01142331]
+2048 L^3 h / eps^2 [-0.01154052 -0.01150588 -0.01147112]
+4096 L^3 h / eps^2 [-0.01156459 -0.01152989 -0.01149507]
+--- helix ---
+kernel N 16 n0 5 max rel error 1.24e-14
+N 16 line test, displaced 0.0017837 on target 0.00094289
+kernel N 64 n0 21 max rel error 1.43e-14
+N 64 line test, displaced 0.18862 on target 0.23716
+kernel N 256 n0 85 max rel error 2.31e-13
+N 256 line test, displaced 0.59774 on target 3.3002
+J1 max abs error 2.8e-16, J4 max abs error 5.76e-20

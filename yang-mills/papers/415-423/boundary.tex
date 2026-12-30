@@ -1,0 +1,248 @@
+\input{style}
+\def\numtag{CDXV--CDXXIII}
+\hypersetup{pdftitle={Which Wilson boundaries matter?}}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ac}{\operatorname{arcosh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vac}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\linespread{1.22}
+\begintext
+\setlength{\parskip}{7pt}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\newcommand{\file}[2]{\href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/#1.lean}{\texttt{#2}}}
+
+\newcommand{\mc}{\operatorname{mcorr}}
+\newcommand{\oo}{\operatorname{op}}
+\newcommand{\CC}{\mathbb C}
+
+\newcommand{\half}{\tfrac12}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\nabla^2_{\!t}}
+
+\pagehead{OVERVIEW \quad / \quad PERIODIC WILSON TIME, IX}{Which Wilson boundaries matter?}
+A side boundary can reveal the entire future difference of two readings, even when prediction across a time slice decays rapidly. We exhibit this effect on a Wilson family and remove the extra cost by a reflected difference. We also obtain a pinned estimate for the full four-dimensional fundamental $\mathrm{SU}(2)$ action at $0\le\beta\le1/4$ and bounds for clusters of rough plaquettes at large $\beta$.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.29}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Step & What changes & Scope \\ \midrule
+CDXV & Subtract the reflected difference & Original finite ring\\
+CDXVI & Impose translation and trace constraints & Finite transfers\\
+CDXVII & Compare against two copies & Shorter signed tests\\
+CDXVIII & Test almost every outer boundary & Inhomogeneous $\mathrm{SU}(2)$\\
+CDXIX & Integrate the adverse tail & Independent cylinders\\
+CDXX & Eliminate a conditional denominator & Full action, local trial\\
+CDXXI & Bound rough plaquette clusters & Full action, all couplings\\
+CDXXII & Estimate every pinned stride & Full action, strong coupling\\
+CDXXIII & Charge only the excited directions & Conditional field criterion\\
+\bottomrule
+\end{tabularx}}
+
+\sub{Two results with different regimes}
+For the pinned strip, the squared prediction norm of an arbitrary centered slice reading is at most $.30$ over one fine step and at most $(.20)^b$ over the specified $b\ge2$ steps. The proof uses a conditional pair estimate and eliminates the two sides of a temporal cut separately.
+
+At large $\beta$, small connected sets of rough faces can survive on a large boundary. We give both upper and lower probability bounds. Passing from these probabilities to a bound on the response of an interacting field is still open.
+
+\status{Working draft for review. Neither a nontrivial continuum construction on $\R^4$ nor a positive gap for every compact simple group is established here.}
+
+\pagehead{SETUP \quad / \quad THE ORIGINAL TARGET}{Time differences on the physical ring}
+We continue VIII, \emph{What a bounded Wilson reading can detect}. Use the unprojected periodic Wilson law with spatial half weights, temporal gauge averaging and a positive semidefinite reversible transfer $K$ per stride. Its conjugation by the positive ground state and scalar normalization cancel from the ring and conditional bridges. The stride has fixed physical length $\ell$ and can contain many fine time steps.
+
+Let $X_i$ be the spatial slice at anchor $i$ on a ring of $N$ strides. Take $|F|\le1$ on the slab $[0,W]$. Let $T$ translate forward one stride, $J$ reflect through time zero, reversing link orientation as needed, and $\Theta F=\overline{JF}$. Set
+\[
+ G=F-TF,\quad U=T^{r+1}G,\quad
+ D_j=\E[(\Theta G)T^jG],\qquad C=X_{-h},\ X=X_0,\ Y=X_1 .
+\]
+For $r\ge0$, $h\ge W+1$ and a sufficiently large ring put
+\[
+ g=\E[U\mid C,Y]-\E[U\mid C],\quad f=\E[g\mid C,X],\quad
+ e_{r,h}=\|f\|_2^2-z\|g\|_2^2,\quad 0<z<1 .
+\]
+The forward segment supporting $U$ is conditionally independent of $X$ given $(C,Y)$, so $f=\E[U\mid C,X]-\E[U\mid C]$.
+
+\sub{The conditional field implication}
+The sufficient criterion VIII (R4) is
+\[
+            \liminf_{h\to\infty}\limsup_* e_{r,h}\le0              \tag{1}
+\]
+for every required bounded field replacement and each fixed $r$, with a common $z$. The star denotes refinement at fixed physical volume followed by increasing volume along the selected extraction. The reading and accuracy are fixed first. The allowable pin distances can depend on them. Under the separated approximation, phase support, totality and reconstruction hypotheses of VII--VIII this excludes physical energies in $(0,-\log z/(2\ell))$. We use no conclusion about the vacuum multiplicity from this estimate.
+
+\pagehead{CDXV \quad / \quad 1}{Subtract the reflection error}
+Take a finite inner region $B$ strictly in the positive half, far from the opposite seam, with $U_B=\E[U\mid B^c]$ supported in the closed positive half. This is automatic when the support of $U$ and the exterior links in plaquettes meeting $B$ lie there. In particular $B$ and the support of $JU_B$ are disjoint. Any trial $s=s(Y)$ gives the old sufficient upper bound
+\[
+       L_B=|U_B|^2-z(2\Re(\overline U s)-|s|^2),\qquad
+                        e_{r,h}\le\E L_B .
+\]
+The sharper estimate is
+\[
+ \boxed{\quad e_{r,h}\le\E L_B-\tfrac12\E|U_B-JU_B|^2 .\quad}      \tag{2}
+\]
+All conditional integrals and expectations are in the original Wilson law. The reflection inside the absolute square is linear, without complex conjugation.
+
+\sub{Proof}
+For readings in the closed positive half write $\mathcal R(A,B')=\E[(\Theta A)B']$. Reflection positivity gives a positive semidefinite form. Indeed pad both insertions to width $k$ with $2k\le N$. Their pairing is the normalized trace of $M_A^*M_{B'}K^{N-2k}$ with $M$ the insertion kernel. Assume $N$ large enough also for the reflected remote pin.
+
+Let $P=\E[U\mid C,X]$. Then $\mathcal R(JP,U)=\|P\|^2$ and $\mathcal R(JP,JP)\le\|P\|^2$ by ordinary Cauchy--Schwarz. Hence $\|P\|^2\le\mathcal R(U,U)=D_{2r+2}$. Furthermore
+\[
+ \mathcal R(U,U)=\mathcal R(U_B,U_B)
+              =\|U_B\|^2-\tfrac12\|U_B-JU_B\|^2 .
+\]
+For the first equality condition first outside $B$, then outside its reflection. For the second expand the square. Finally $\|\E[U\mid C,Y]\|^2\ge2\Re\langle U,s\rangle-\|s\|^2$. Substitution and dropping $-(1-z)\|\E[U\mid C]\|^2$ prove (2).
+
+\pagehead{CDXV \quad / \quad 2}{Choose a witness for the subtraction}
+The exact subtracted square in (2) can be replaced by a computable lower estimate. For any fixed square-integrable $w$ let
+\[
+ L_B(w)=L_B-\Re(\overline w(U_B-JU_B))+\tfrac12|w|^2.
+\]
+The excess of its mean over the right side of (2) is exactly $\tfrac12\|w-(U_B-JU_B)\|^2$. Within any real linear span take the orthogonal projection of the difference using the real inner product. This guarantees an improvement of half the squared norm of that projection. The zero witness recovers the earlier test.
+
+One can also replace $U_B$ in these formulas by $U-Z$ for any positive-side control $Z$ with zero conditional mean given $B^c$ and the same support separation. Indeed its pairing with every reflected test in use is zero. The divergence controls of CDXX therefore permit polynomial representatives. The uncorrected square charges their residual error, while an exact reflected pairing cancels that error. This identity leaves the cost of evaluating the pairing itself.
+
+\sub{A check against circularity}
+Taking $Z=0$ and $w=U-JU$ returns $D_{2r+2}$ exactly. A bound on this term by already assumed spectral decay would put the desired conclusion among the inputs. Instead CDXVIII computes the correction using a soluble family, and CDXVI--CDXVII develop independent bounds on the signed mean. In the two latter sections $L_B$ can also be used without the correction. A corrected test requires a window containing the reflected support.
+
+\status{The sign in (2) is an assertion about the mean. The true Wilson distribution of the two halves is essential. Evaluating two independent unconstrained boxes would remove their common boundary. The correction can disappear for some trials or fields.}
+
+\pagehead{CDXV \quad / \quad 3}{How much accuracy is necessary?}
+There is a second use for the corrected estimate. It allows sparse tests in the propagation offset $r$ itself. Let $A_r$ be any upper bound for the mean in (2) at offset $r$ and fixed trial. Reflection about slice $Y$ gives
+\[
+      D_{2r+2}-zD_{2r}\le
+      D_{2r+2}-z(2\Re\langle U,s\rangle-\|s\|^2)\le A_r .
+\]
+Indeed the square of the projection on $Y$ alone is at most $D_{2r}$ by the preceding proof translated one stride. This argument requires no estimate uniform in the remote pin.
+
+Suppose for each bounded replacement there is an unbounded sequence of offsets such that
+\[
+            \limsup_* A_r\le b_r,\qquad
+       b_r\ge0,\qquad \limsup b_r^{1/(2r)}\le\sqrt z              \tag{3}
+\]
+along those offsets. The same conditional gap conclusion follows. To see this take a subsequential reflected moment limit as in VII, p.~3. For a positive measure $\mu$ on $[0,1]$ of mass at most one,
+\[
+ \int t^{2r}(t^2-z)(1-t)^2\,\dd\mu(t)\le b_r .
+\]
+The total negative contribution has magnitude at most $z^{r+1}$. Any compact interval inside $(\sqrt z,1)$ carrying positive mass would give a lower bound on the positive part growing relative to $b_r+z^{r+1}$, since its left endpoint exceeds $\sqrt z$. Thus the interval has zero mass. Restore normalization and pass to the fields as in VIII, p.~12. The same $z$ is required throughout.
+
+\sub{The failure of absolute convergence alone}
+For a uniform moment measure on $[0,1]$, $D_j=2/((j+1)(j+2)(j+3))$. The excess tends to zero for every $z$, yet the measure places positive mass arbitrarily near one. This is a moment example. It explains the rate requirement in (3) when using sparse offsets. At each fixed offset, a vanishing upper error in the ordered lattice limits still suffices.
+
+\input{shell}
+\input{chess}
+\input{tail}
+\input{cylinder}
+\input{local}
+\input{gauge}
+\input{sphere}
+
+\pagehead{CDXXIII \quad / \quad 1}{Which directions have to contract?}
+Return to the full Wilson ring and (1). Open the path at the remote slice $C$. Given this pin, put all links through $X$ in block $A$ and all later ones in block $B$, including the connectors crossing the cut. The pin is excluded from both. The two blocks together carry the full conditional law. One can work in original variables. Set
+\[
+             \delta=\sqrt z,\quad \kappa=(1-\delta)/(1+\delta).
+\]
+Use $f,g$ from p.~2. They are respectively functions of $A,B$ at fixed pin and $\Re\langle f,g\rangle=\|f\|^2$. Use the true pin distribution in all norms. Choose any two square-integrable functions $a,b'$ such that
+\[
+             \E[a\mid B,C]=0,\qquad \E[b'\mid A,C]=0 .
+\]
+For example a sum of conditional one-link residuals on $A$ works for $a$, and similarly on $B$ for $b'$. The local divergences of CDXX also work. Define
+\[
+ \begin{split}
+     S&=a+b',\qquad W'=a-b',\qquad F_\pm=f\pm\delta g,\\
+     \Delta&=-\Re\langle a,b'\rangle
+                       -\tfrac{\delta}{2}(\|a\|^2+\|b'\|^2).
+ \end{split}
+\]
+Then the following is an exact identity in the true conditional problem.
+\[
+\boxed{\begin{aligned}
+ 2\delta\, e_{r,h}={}&(1-\delta)\|F_+-S\|^2+4\kappa\Delta\\
+                  &-(1+\delta)\|F_--\kappa W'\|^2 .
+\end{aligned}}                                                   \tag{4}
+\]
+Indeed $\langle S,F_+\rangle=\langle W',F_-\rangle$ since the two cross pairings vanish. Also $4\Delta=(1-\delta)\|W'\|^2-(1+\delta)\|S\|^2$. Expanding the right side leaves $(1-\delta)\|F_+\|^2-(1+\delta)\|F_-\|^2=2\delta e_{r,h}$.
+
+\pagehead{CDXXIII \quad / \quad 2}{A sufficient estimate for a chosen field}
+For a fixed bounded replacement and $r$, it suffices along favorable $h$ in (1) to make the upper limit of
+\[
+          (1-\delta)\|F_+-S\|^2+4\kappa\Delta                     \tag{5}
+\]
+nonpositive in the prescribed order of limits. Keeping the last square in (4) can further decrease the bound. The split can depend on the reading. Only the value of $\delta<1$ must be common.
+
+In CDXXII one takes $a=D_A v$, $b'=D_B v$ and solves $(D_A+D_B)v=F_+$ at fixed cutoff. This gives no residual and a uniform bound on $\Delta$ for every $v$ whenever the cut estimates there apply. For an opened ring far from both copies of the pin, the same spatial-layer count applies in temporal gauge to invariant slice tests. In particular one can also use the conditional pair estimate directly at the cut. The gauge reduction of an arbitrary path observable requires that its conditional predictors have the indicated slice invariance.
+
+\sub{The weaker target}
+When a uniform bound on all $v$ fails, (5) only tests the controls chosen for the particular right side $F_+$. For these controls $\Delta=\E d$ where
+\[
+       d=-\Re(\overline a b')-\tfrac{\delta}{2}(|a|^2+|b'|^2).
+\]
+Cancellation is allowed both on a given path and in its distribution. The controls need not arise from the same inverse. For any mean-zero control $J_0$ one can also replace $d$ by $d-J_0$, as in CDXVI.
+
+\status{There is a real cost to using (5). The conditional functions $f,g$ still depend on the return. Exact solution of the auxiliary equation only transfers the unknown to $\Delta$. One must bound the residual and the signed average independently. Formula (4) by itself is a change of variables.}
+
+\pagehead{CDXXIII \quad / \quad 3}{Price the clusters seen by the controls}
+Fix $\beta>0$, a roughness threshold $u>0$ and a listed set of plaquettes. For each listed face $i$ let $K_i$ be the size of its rough component, or zero if it is good. Use the full ring. The proof of (G2) gives
+\[
+ \Pr\{K_i\ge k\}\le80^{k-1}q^k,\qquad
+           q=\sqrt{C_t}\exp(-t\beta u/2).
+\]
+Take deterministic weights $\nu_i>0$ of sum one. The actual weights $w_i\ge0$ with sum one can depend on the entire configuration. For $p>1$ put $p'=p/(p-1)$ and
+\[
+                   H_p=\left(\E\sum_i\nu_i(w_i/\nu_i)^p\right)^{1/p}.
+\]
+For any $\gamma\ge0$ with $80qe^{p'\gamma}<1$,
+\[
+ \boxed{\E\sum_i w_i\one_{\{K_i>0\}}e^{\gamma K_i}
+       \le H_p
+       \left(\frac{qe^{p'\gamma}}{1-80qe^{p'\gamma}}\right)^{1/p'}.} \tag{6}
+\]
+Apply H\"older on paths times the fixed index measure. For the second factor sum $e^{p'\gamma k}\Pr(K_i=k)$ using the tail estimate. For $w_i=\nu_i$ one may directly use $p'=1$ and $H_\infty=1$. No independence across faces, or independence of the weights from the rough components, is required.
+
+\sub{Why the price of selection is necessary}
+Suppose $c\log M\le\beta\le C'\log M$ and $M$ listed faces tend to infinity. Choose fixed $u$ small enough for (G3) and $24C'u<1$. That bound forces at least one bad face with probability tending to one. Yet $q\to0$. A rule putting all weight on the first bad face when one exists gives a left side tending to one at $\gamma=0$. With uniform reference weights $H_p=M^{1/p'}$ for this point selection. A typical single face is an insufficient model for the selected one.
+
+\pagehead{CDXXIII \quad / \quad 4}{A quantitative target for the next step}
+Suppose one can choose the controls of (4) so that $\|F_+-S\|^2\le\eta$ and obtain the deterministic upper bound
+\[
+       d-J_0\le\epsilon+
+                L\sum_i w_i\one_{\{K_i>0\}}e^{\gamma K_i},        \tag{7}
+\]
+where $\E J_0=0$, $\eta,\epsilon,L\ge0$. The constants can depend on the cutoff and reading. Equations (4) and (6) give
+\[
+\begin{split}
+ 2\delta e_{r,h}\le{}&(1-\delta)\eta\\
+ &+4\kappa\left[\epsilon+
+ L H_p\left(\frac{q e^{p'\gamma}}{1-80q e^{p'\gamma}}\right)^{1/p'}\right].
+\end{split}                                                       \tag{8}
+\]
+For example hold $u,t,\gamma,p$ fixed, $0<t<1$, as $\beta\to\infty$. By CDXXI the price of the last term tends to zero whenever
+\[
+                 \limsup \frac{\log(1+LH_p)}{\beta}
+                                <\frac{tu}{2p'} .
+\]
+If also the other two errors vanish in the limits of (1), this suffices. This is conditional. The same bound applies directly to the integrand of (2) or VIII (10) if (7) is proved for that integrand, omitting the conversion through (4).
+
+\sub{Which estimate would be substantive?}
+Start with a single bounded local field replacement on the actual isotropic sequence. Choose blocks and controls, and establish (7) while measuring how their weights concentrate. One must include dependence on smooth large-scale holonomies, relative gauges and the number of terms. On an all-good configuration (7) still demands a sign or an error bound. Small individual plaquette actions do not by themselves imply this sign.
+
+\status{We have proved a probability estimate and a conditional conversion to the physical prediction problem. A uniform response estimate of the form (7), or an alternative signed comparison on the physical sequence, remains open. Extrapolation from the finite-coupling range of (S1) would bypass precisely this obligation.}
+
+\pagehead{REVIEW \quad / \quad PROVENANCE}{What has been checked}
+{\small
+\sub{Earlier arguments}
+VI, \emph{From short Wilson bridges to physical fields}, pp.~8--18, and VII, \emph{Which Wilson correlations must survive projection?}, pp.~2--3, give the conditional field framework. VIII, \emph{What a bounded Wilson reading can detect}, pp.~8--12 and 49--53, gives the signed comparison and its two-region sufficient condition. The underlying conventions and inputs are restated on pp.~2--5. No center projection is used for the four-dimensional estimates here.
+
+\sub{Comparisons in the literature}
+M.~L\"uscher, \emph{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun.\ Math.\ Phys.\ 54 (1977), 283--292. The lattice-time operator and the auxiliary link updates play different roles in CDXXII.
+
+R.~Peyre, \href{https://arxiv.org/abs/1004.1602}{\emph{Tensorizing maximal correlations}}. The general passage from small conditional correlations to bounds for blocks has an extensive theory. Here we give the two-block argument, Wilson link count, explicit sphere integrals and pin dependence. For stochastic dynamics at strong coupling compare H.~Shen, R.~Zhu and X.~Zhu, \href{https://arxiv.org/abs/2204.12737}{\emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling}}. We do not claim an optimal strong-coupling interval.
+
+M.~O'Carroll and P.~A.~Faria da Veiga, \href{https://arxiv.org/abs/2005.00899}{\emph{On Yang--Mills Stability and Plaquette Field Generating Functional}}. CDXXI uses an action change on specified faces. CDXVII and CDXX also identify the reflection and moment methods they use. These comparisons are for orientation. Priority has not been established.
+
+\sub{Verification and limitations}
+The source archive includes eight check suites. Rational tests cover the finite sign comparisons, the entire tilt interval in (S3), and the elimination constants. Numerical checks include independent character integrations and Fourier estimates. We checked the pair expansion and cut argument separately. The inverse calculation on p.~44 retains the nonzero pairings of its residual. Omitting them gives an incorrect intermediate assertion. None of these checks is a formal verification of the entire argument.
+}
+\end{document}

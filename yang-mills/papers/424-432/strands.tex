@@ -1,0 +1,103 @@
+\pagehead{CDXXVI \quad / \quad 1}{How much of a path survives?}
+Use the original periodic four-dimensional Wilson law with fine periods at least five. Let $G$ be the compact connected image in a unitary representation of dimension $d$. A face contributes $\beta\Re\tr(g)/d$ to the log density up to a constant. All Haar measures have mass one.
+
+Consider a path using each of its links once. Select $L\ge1$ links on the path, no two in one plaquette. Given all the other links, the selected ones are independent. Their individual log densities each contain the six incident face terms. Absorb fixed connecting products into the selected factors, inverting when required. The path product now has the form $X_1\cdots X_L$, with independent factors of densities $\rho_i$. Each face term depends on its factor through either $X_i$ or $X_i^{-1}$ with fixed unitary multipliers.
+
+\sub{A pointwise density comparison}
+Choose $D$ so that every element is $\exp H$ with $H$ in the Lie algebra and $\|H\|_{\rm op}\le D$. For example use the diameter in the bi-invariant Hilbert--Schmidt metric and a minimizing geodesic. Write $f$ for the density of the product. Then
+\[
+                 \boxed{\min f\ \ge\ e^{-3\beta D^2/L}\max f.}
+\]
+Indeed, in partial products with $p_0=I$ and $p_L=g$, the density is
+\[
+ f(g)=\int\prod_{i=1}^L\rho_i(p_{i-1}^{-1}p_i)\,dp_1\cdots dp_{L-1}.
+\]
+Replace $p_i$ by $\exp(t i H/L)p_i$ for every index, moving the endpoint to $\exp(tH)g$. This change preserves internal Haar measure. Each increment becomes $p_{i-1}^{-1}\exp(tH/L)p_i$. Each affected face has absolute second derivative in the log weight at most $\beta\|H\|_{\rm op}^2/L^2$, also for reversed orientation.
+
+For the resulting log integrand $W_t$, differentiate on the compact domain. The second derivative of $\log f(\exp(tH)g)$ is the mean of $W_t''$ plus the variance of $W_t'$ under the normalized integrand. It is at least $-6\beta\|H\|_{\rm op}^2/L$. Start at a maximizer, where the first derivative vanishes, and integrate to $t=1$ to obtain the comparison at any endpoint.
+
+\pagehead{CDXXVI \quad / \quad 2}{Reducing an entire network}
+Let $m=\max\{1,\lceil 3\beta D^2/\log 2\rceil\}$ and $K=\lfloor L/m\rfloor$. Each block of $m$ independent factors has product density between $1/2$ and $2$ by the comparison above. Convolution by such a law halves the supremum distance of any input density from one, since half the law can be taken as Haar. Extra independent factors cannot increase this distance. Thus
+\[
+                   \|f-1\|_\infty\le 2^{1-K}\qquad(K\ge1).
+\]
+All bounds hold uniformly in the conditioned links. They hold also when conditioning only on links outside the path, by averaging the conditional densities.
+
+\sub{One path at a time}
+Decompose a network into edge-disjoint paths called strands, and remaining links. Every observation of a strand uses its whole product or its inverse. Cut at internal observations. Repeated uses of the same product are allowed. For each strand $j$ choose $L_j$ links as on the previous page. A greedy choice retains at least one nineteenth of the links, since at most $6\cdot3$ others share a face with a given link.
+
+Let $\mathcal E$ contain exactly all links off the strands. Suppose the conditional product density $f_j$ of each strand given every link outside that strand satisfies
+\[
+           \chi^2(f_j\mid\text{Haar})=\int(f_j-1)^2\le c_j .
+\]
+One can use $c_j=4^{1-K_j}$ when $K_j\ge1$. Given $\mathcal E$, reveal the products sequentially. Each new density given preceding products is a mixture of the corresponding $f_j$ and inherits the same bound by convexity. Thus the joint density $R$ relative to product Haar $\nu$ satisfies
+\[
+          \int R^2\,d\nu\le\prod_j(1+c_j).
+\]
+Indeed integrate the squared successive density factors in reverse order. Each costs at most $1+c_j$, uniformly in earlier values. No matching of selected links between different strands is required. In particular neighboring strands can interact in the action.
+
+\pagehead{CDXXVI \quad / \quad 3}{What remains after the averaging?}
+Let $F$ be any bounded measurable function of these strand products and the remaining network links. Write $PF$ for its average over the products with law $\nu$ at fixed remaining links. By Cauchy--Schwarz applied to $(R-1)(F-PF)$,
+\[
+ \boxed{\big|\E[F\mid\mathcal E]-PF\big|
+       \le\left(\int|F-PF|^2\,d\nu\right)^{1/2}
+                    \left(\prod_j(1+c_j)-1\right)^{1/2}.}
+\]
+This includes arbitrary nonlinear readings of overlapping words. For $|F|\le1$ the first factor is at most one. The bound also controls the absolute pairing of $F-PF$ with any unit-bounded observation of the exterior.
+
+\sub{The surviving cycles}
+If $F$ is gauge invariant, $PF$ is gauge invariant on the remaining graph. Each vertex action on a strand product is absorbed by left and right invariance of Haar. Gauge the links of a spanning forest of the remaining graph to identity. Only its cycle variables remain, up to conjugation at the roots. In particular $PF$ is constant if the remainder is a forest.
+
+When the remainder is a forest and $\sum_j c_j\to0$, a bounded reading of the network therefore has vanishing connected correlations with bounded exterior tests. The same holds for a reflected copy on a disjoint time slab. A single-cutoff variance need not vanish.
+
+\sub{An overlapping detour}
+Consider two based words $G_0 A,G_0 B$ with common long path $G_0$ and two short returns around opposite sides of one plaquette. Their relative product is exactly $A^{-1}B$. Even two scalar traces retain information. For fundamental $\mathrm{SU}(2)$,
+\[
+ \int \frac{\tr(gA)}2\frac{\tr(gB)}2\,dg=\frac{\tr(A^{-1}B)}8 ,
+\]
+by the covariance $I_4/4$ of a uniform unit quaternion. The shared path can be arbitrarily long. A median threshold of the relative half trace gives a centered sign of variance one at each finite cutoff, since the positive density relative to Haar makes the trace law atomless. This example rules out counting the lengths of words while ignoring their shared links.
+
+\pagehead{CDXXVI \quad / \quad 4}{A sharper cost for fundamental SU(2)}
+Use $A(s)=I_2(s)/I_1(s)$, with $A(0)=0$, and $r_*=A(6\beta)$. We claim the one-strand cost in the joint bound can be taken as
+\[
+      c(L)=\frac{1+x}{(1-x)^3}-1,\qquad x=r_*^{2L}.
+\]
+Given the unselected links, a selected link is a unit quaternion with density proportional to $\exp(s n\cdot v)$, where $n$ is a unit quaternion and $0\le s\le6\beta$. This follows by adding six linear functionals of norm $\beta$. Up to unitary translations and inversion this law is central.
+
+In the irreducible representation of dimension $k+1$, the central mean is scalar with multiplier $I_{k+1}(s)/I_1(s)$. Indeed the class angle has weight $e^{s\cos\theta}\sin^2\theta$ on $[0,\pi]$. Insert the character $\sin((k+1)\theta)/\sin\theta$, divide by dimension, and use $I_{n-1}-I_{n+1}=2nI_n/s$. At zero use the Haar limit.
+
+\sub{Uniform over all representations}
+For $s>0$, $R_n=I_n/I_{n-1}$ satisfies
+\[
+       R_n'=1-(2n-1)R_n/s-R_n^2,\qquad R_n(s)\sim s/(2n)\quad(s\downarrow0).
+\]
+These follow from the Bessel series and its derivative. At a first crossing of $R_{n+1}$ with $R_n$ from below, the derivative of their difference would be negative. Hence $R_{n+1}<R_n$. Also $R_2=A$ is increasing by differentiation of the tilted mean of $\cos\theta$. Thus $I_{k+1}(s)/I_1(s)\le r_*^k$.
+
+The Fourier matrix of the product has operator norm at most $r_*^{kL}$ by independence, since the intervening rotations are unitary. Peter--Weyl gives
+\[
+     \int (f-1)^2\le\sum_{k\ge1}(k+1)^2r_*^{2kL}=c(L).
+\]
+The first factor $k+1$ in each summand is the Plancherel weight, the second converts squared operator norm to squared Hilbert--Schmidt norm. Conditioning down again preserves the estimate.
+
+\pagehead{CDXXVI \quad / \quad 5}{A sharp threshold at fixed exterior}
+Take $M$ well-separated spatial squares, each with $b\ge2$ links on a side, in a large enough torus. On each square free one straight side, so $L=b$. A second choice frees both horizontal sides and the vertical sides except for the first and last links on each, giving $L=4b-4$. No two free links share a face. In the second choice split each square into its free segments and fixed connectors. For the square holonomy concatenate the independent factors with those connectors, giving one product of $L$ factors as in CDXXVI, part 1.
+
+For either choice the conditional law of the $M$ half traces approaches the law from independent Haar holonomies in total variation uniformly over the fixed links if and only if
+\[
+                              M r_*^{2L}\longrightarrow0 .
+\]
+Indeed the conditional products are independent, so their joint $\chi^2$ is at most $(1+c(L))^M-1$. This tends to zero under the condition since $c(L)=4x+O(x^2)$ near zero. Applying half traces can only reduce total variation.
+
+\sub{Why the threshold is necessary}
+Set all fixed links to identity. Each free link has tilt $6\beta$ toward identity and each half trace has mean $u=r_*^L$, against zero for Haar. Write $P,Q$ for the two trace laws and $S$ for the sum of traces minus $Mu/2$. With total variation equal to half the $L^1$ distance, Cauchy--Schwarz gives
+\[
+ (Mu)^2\le 2\|P-Q\|_{\rm TV}\big(\E_P S^2+\E_Q S^2\big)
+          \le 2\|P-Q\|_{\rm TV}(2M+M^2u^2/2).
+\]
+Both variance bounds use independence and boundedness. Consequently
+\[
+                   \|P-Q\|_{\rm TV}\ge\frac{M r_*^{2L}}{4+M r_*^{2L}}.
+\]
+Arbitrarily close lower bounds hold on open sets of positive probability at each cutoff by continuity of the conditional means. The event need not carry a uniform probability.
+
+\status{This threshold concerns uniform conditional comparisons for the specified free links. It gives neither a lower bound on the physical signed mean nor a construction of nontrivial continuum fields.}

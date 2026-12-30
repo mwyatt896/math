@@ -1,0 +1,42 @@
+Source,Declaration,Axioms
+Check1308.lean,Check1308.dyadic,"propext, Classical.choice, Quot.sound"
+Check1308.lean,Check1308.spanGood,"propext, Classical.choice, Quot.sound"
+Check1308.lean,Check1308.denseRate,"propext, Classical.choice, Quot.sound"
+Check1308.lean,Check1308.oscillation,"propext, Classical.choice, Quot.sound"
+Check1308.lean,Check1308.oscGood,"propext, Classical.choice, Quot.sound"
+Exterior1308.lean,Exterior1308.transverse,
+Exterior1308.lean,Exterior1308.ordinary,
+Exterior1308.lean,Exterior1308.seam,
+Exterior1308.lean,Exterior1308.star,"propext, Classical.choice, Quot.sound"
+Exterior1308.lean,Exterior1308.count,"propext, Classical.choice, Quot.sound"
+Exterior1308.lean,Exterior1308.deficit,"propext, Classical.choice, Quot.sound"
+Gram1308.lean,Gram1308.weights,
+Gram1308.lean,Gram1308.balanced,propext
+Gram1308.lean,Gram1308.recover,"propext, Classical.choice, Quot.sound"
+Gram1308.lean,Gram1308.normDen,propext
+Layer1308.lean,Layer1308.color,"propext, Classical.choice, Quot.sound"
+Pair1308.lean,WyattYM.Selection.transferPair1308,"propext, Classical.choice, Quot.sound"
+Pair1308.lean,WyattYM.Selection.pairBridge1308,"propext, Classical.choice, Quot.sound"
+Persist1308.lean,Persist1308.meanBarrier,"propext, Classical.choice, Quot.sound"
+Persist1308.lean,Persist1308.varianceBarrier,"propext, Classical.choice, Quot.sound"
+Persist1308.lean,Persist1308.transverse,"propext, Classical.choice, Quot.sound"
+Persist1308.lean,Persist1308.colorLoss,"propext, Classical.choice, Quot.sound"
+Persist1308.lean,Persist1308.susceptibility,"propext, Classical.choice, Quot.sound"
+Persist1308.lean,Persist1308.robust,"propext, Classical.choice, Quot.sound"
+Physical1308.lean,WyattYM.Selection.prepare1308,"propext, Classical.choice, Quot.sound"
+Physical1308.lean,WyattYM.Selection.transfer1308,"propext, Classical.choice, Quot.sound"
+Physical1308.lean,WyattYM.Selection.bridge1308,"propext, Classical.choice, Quot.sound"
+Scale1308.lean,Scale1308.drops,"propext, Classical.choice, Quot.sound"
+Scale1308.lean,Scale1308.chain,"propext, Classical.choice, Quot.sound"
+Scale1308.lean,Scale1308.join,"propext, Classical.choice, Quot.sound"
+Scale1308.lean,Scale1308.mixed,"propext, Classical.choice, Quot.sound"
+Scale1308.lean,Scale1308.rawGram,"propext, Classical.choice, Quot.sound"
+Two1308.lean,WyattYM.Selection.sparseConvex1308,"propext, Classical.choice, Quot.sound"
+Two1308.lean,WyattYM.Selection.twoSlope1308,"propext, Classical.choice, Quot.sound"
+Two1308.lean,WyattYM.Selection.twoToThree1308,"propext, Classical.choice, Quot.sound"
+Two1308.lean,WyattYM.Selection.twoRun1308,"propext, Classical.choice, Quot.sound"
+Weak1308.lean,Weak1308.radial,"propext, Classical.choice, Quot.sound"
+Weak1308.lean,Weak1308.variation,"propext, Classical.choice, Quot.sound"
+Weak1308.lean,Weak1308.column,"propext, Classical.choice, Quot.sound"
+Weak1308.lean,Weak1308.weighted,"propext, Classical.choice, Quot.sound"
+Weak1308.lean,Weak1308.sweep,"propext, Classical.choice, Quot.sound"

@@ -1,0 +1,21 @@
+--- blocking ---
+A1-A4 and C5 on all 27 paths, residual norm squared 49/30
+W1 power 58/19, C12 rough error power -6, terminal inequalities k=3..11 d'=2..99
+C13 minimum terminal slack 3/50 C16/C17 exact multiplier moments at h=2,4,8,16,32
+--- odd ---
+DLXXXI: 180 exact finite additive and two-boundary projections, including 60 currents. Coefficient 3/128 checked.
+--- upgrade ---
+Relaxed paths visited: 20
+Smallest two-survivor saving: 0.8
+--- response ---
+DLXXXIV power bounds passed. Nonlinear derivative exponents before log factors: [-0.18, -0.07, -0.18]
+--- model ---
+L 4 m 0.4 momenta 64 four lags, Proca inverse, first level, blocking passed
+L 4 m 1.0 momenta 64 four lags, Proca inverse, first level, blocking passed
+L 6 m 0.4 momenta 216 four lags, Proca inverse, first level, blocking passed
+L 6 m 1.0 momenta 216 four lags, Proca inverse, first level, blocking passed
+L 8 m 0.4 momenta 512 four lags, Proca inverse, first level, blocking passed
+L 8 m 1.0 momenta 512 four lags, Proca inverse, first level, blocking passed
+--- cuts ---
+SC1 derivative error 7.39e-09
+SC4 3.3337518 vs 3.3337500. SC6 at m=1 1.6668763 vs 1.6668750

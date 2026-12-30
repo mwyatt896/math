@@ -1,0 +1,36 @@
+--- sign.py ---
+40 finite reflected comparisons on even and odd rings passed
+80 exact signed identities on dependent laws passed
+400 comparisons of the inverse residual passed
+--- shell.py ---
+10 corrected quadratic matrices have margin > 1e-6 for all readings
+Best fixed-pair excess 0.001779310, 27-stride obstruction 0.000024885
+26-stride excess 0.000032053, weighted certificate margin > 5e-7 for every positive return
+--- chess.py ---
+Signed pair, d=22. 3 positive pivots, trace cost 0.003570662, B 150.002745, product 0.535609
+Endpoint -- to --, reading 1[++], excess 0.00198496
+7 return lengths, even reflected products through six copies, event mass 0.1245940 on 44
+--- tail.py ---
+Distant-copy sign bounds at r=0, N=36, b=2^18: original >= 0.03030247, reflected <= -0.01021471
+40 SU(2) base return comparisons passed
+--- cylinder.py ---
+Cylinder rational constants and 8 worst-boundary margins passed
+D=1, k=5, signed 2.8376151e-05, positive 2.8376151e-05
+D=1, k=5, signed 2.8376151e-05, positive 2.8376151e-05
+D=2, k=5, signed -0.053913724, positive 0
+SU(2) weak-coupling multiplier checks passed
+--- local.py ---
+SU(2) link q upper 0.392108943, exterior excess lower 0.009692484, polynomial upper -0.033701439
+Two rectangle supports and 12 affected plaquettes checked.
+All 32 radial divergence identities and Haar norm comparisons passed.
+Large-field radial residual squared ratio after 8 steps 0.209239552
+--- gauge.py ---
+19 exact inhomogeneous transfer comparisons on adjacent Z/2 squares
+4096 exact six-staple rotations at a single link
+Four-dimensional face adjacency checked at periods 3, 4, 5
+720 fundamental SU(2) action Fourier ratio diagnostics
+--- sphere.py ---
+2048 closed rational intervals for all sphere tilts passed
+One pair upper 0.0672100711, cut rho squared upper 0.2924046977
+Two or more right layers give 0.1996910131, bulk rho below .418
+All eight suites passed.

@@ -1,0 +1,102 @@
+\pagehead{CDXLVI \quad / \quad 1}{Bound pin information by moving links in order}
+Use the four-dimensional Wilson law and the opposite cut of XI (P4)--(P7). Write $X=X_j$ for the near slice, $R$ for the far slice, and $Y=X_{j+1}, Z=X_{j-s}$ for the two pins. Here $1\le s\le j$. Given $R$, let $\nu$ be the law of $X$ and $\mathcal I_s$ the information of the law of $(Y,Z)$ given $X,R$, in the $X$ directions. Include the true far marginal in every expectation. Use Lie velocities for $u\mapsto e^{tV}u$ and the bi-invariant metric with constant $\lambda$ of XI, CDXXXV.
+
+Order the near links and take bounded directions $v_e$ using only $R$ and preceding near links. For $\delta_\nu v=-\operatorname{div}v-v\cdot\nabla\log\nu$,
+\[
+ \boxed{\|\delta_\nu v\|_2^2+\E[v^*\mathcal I_s v]
+       \le 18\beta\lambda\,\E|v|^2 .} \tag{S1}
+\]
+A direction on a single link costs at most $6\beta\lambda$ times its squared norm. These are integrated inequalities on the stated directions.
+
+\sub{Projection and integration by parts}
+The full score $U=\beta\sum_e\langle\nabla_e S,v_e\rangle$ uses the unscaled action $S$. Each direction omits its own link, so $\operatorname{div}v=0$ weakly. Projection onto $X,Y,Z,R$ yields $\delta_\nu v-v\cdot\nabla_X\log p(Y,Z\mid X,R)$ by differentiation of the marginal. Its squared norm is the left side of (S1).
+
+For every product of two score terms integrate on the later link. Neither direction depends on it. This gives $\E U^2=\beta\E S''[v,v]$, including diagonal terms by geodesic differentiation. Each incident face costs at most $\lambda$ times the squared sum of the moving speeds. Four spatial faces per link have up to four moving links each. Two temporal faces have one each. Thus $4\cdot4+2=18$. For a single link all six faces have only one moving link.
+
+\pagehead{CDXLVI \quad / \quad 2}{Which derivatives can a slow test retain?}
+One can also continue $v$ into the hidden strip. At depth $q=1,\ldots,s-1$ use $a_q\Pi_q v$, transporting at link sources along the inward time connectors as in XI, CDXL. Take deterministic $a_q$, with $a_0=1,a_s=0$. Add the translation scores for those spatial slices to $U$. Each new term has zero projection onto $X,Y,Z,R$. Order the added slices by increasing depth. All coefficients use only preceding spatial links, the far slice and the connectors.
+
+The same integration on the later link, now summing the whole Hessian, bounds the left side of (S1) by
+\[
+ \beta\lambda \E|v|^2\left(1+\sum_{q=0}^{s-1}(a_q-a_{q+1})^2\right)
+ +\beta\sum_{q=0}^{s-1}a_q^2
+       \E S''_{{\rm sp},q}[\Pi_qv,\Pi_qv].
+\]
+The temporal estimate combines the two transported generators in the trace of each temporal face. The spatial terms retain their signs. The order assumption removes all derivatives of the chosen directions. A general gradient need not satisfy this assumption.
+
+\sub{A consequence of the information bound}
+Use $J_s=\mathcal I_s+\varepsilon I$, $\varepsilon>0$. For any $f$ with $\|f\|_2\le1$ and $\E[\nabla_X f^*J_s^{-1}\nabla_X f]\le c/b$, in particular for unit tests in XI (P7),
+\[
+ \sum_e\E\big|\E[\nabla_e f\mid R,X_{<e}]\big|^2
+       \le (18\beta\lambda+\varepsilon)c/b .
+\]
+Pair the gradient against $v$ by Cauchy--Schwarz with $J_s,J_s^{-1}$ and use (S1), then optimize by conditional projection. Real and imaginary components add. There is also an estimate without ordering the derivatives of $f$. For any $n$ fixed near links $\Lambda$, write $m$ for the group dimension. Testing (S1) on each unit vector separately gives
+\[
+ \E|\nabla_\Lambda f|
+ \le\sqrt{\tfrac cb\,\E\tr_\Lambda J_s}
+ \le\sqrt{\tfrac cb\,nm(6\beta\lambda+\varepsilon)} . \tag{S2}
+\]
+
+\pagehead{CDXLVI \quad / \quad 3}{Two conditional draws on the same patch}
+We now remove the growth with $\beta$ from a comparison of records. Fix $n$ near links $\Lambda$, no two on a common plaquette. Condition on $R$ and the near links outside $\Lambda$ only. Let $P_\Lambda$ denote this conditional expectation, and take two independent draws of the full paths given this record. Denote the two sets of selected links by $x,x'$. The remaining hidden links need not agree between draws.
+
+Write $B$ for the sum of all incident face costs in both draws. For $0<t<1$ use (G1) of IX, CDXXI on the $6n$ faces in each draw. For $A>0$,
+\[
+             \Pr\{\beta B>A\}\le2 C_t^{3n}e^{-t A/4}.
+\]
+Indeed each draw has the original marginal, so a union bound suffices.
+
+\sub{A conditional change of variables}
+Let $\Gamma=\sup_{g\ne I}\operatorname{dist}(I,g)^2/V(g)$. This is finite by faithfulness, compactness and the positive quadratic term at the identity. Write $g_e=x'_e x_e^{-1}=\exp L_e$ using measurable shortest logarithms. Each selected link has an incident spatial face whose other three links agree between the draws. The chordal triangle inequality through the common value making that face the identity gives
+\[
+          \sum_e |L_e|^2\le\Gamma\sum_e V(g_e)\le 2\Gamma B .
+\]
+For $|r|\le1/2$ multiply \emph{both} links of each pair on the left by $\exp(r L_e)$, leaving every other link unchanged. This preserves product Haar since $(x_e,g_e)$ have product Haar reference and $g_e$ stays fixed. No logarithm derivative occurs.
+
+The new sum $B'$ satisfies
+\[
+ B'\le 2 B+24\sum_e V(\exp(r L_e))
+    \le (2+6\lambda\Gamma)B .
+\]
+Use $V(uv)\le2V(u)+2V(v)$, twelve faces per pair, and $V(\exp(rL))\le\lambda r^2|L|^2/2$. Thus on $\beta B\le A$ the old joint density is at most $e^{(1+6\lambda\Gamma)A}$ times the new one. The conditional normalizers are unchanged.
+
+\pagehead{CDXLVI \quad / \quad 4}{A uniform estimate for erasing near links}
+Under the assumptions of (S2), put $C=1+6\lambda\Gamma$. The conditional average over the hidden links and $\Lambda$ satisfies
+\[
+ \boxed{\begin{aligned}
+    \|f-P_\Lambda f\|_1 &\le \delta_b(n,A),\\
+    \delta_b(n,A)&=
+ e^{CA}\sqrt{\frac{2\Gamma A c n m}{b}
+                   \left(6\lambda+\frac{\varepsilon}{\beta}\right)}
+              +2 C_t^{3n/2}e^{-t A/8}.
+ \end{aligned}} \tag{S3}
+\]
+To prove this, bound the left side by $\E|f(x)-f(x')|$ with the common record suppressed. The bad event costs the second term since $\E|f(x)-f(x')|^2\le2$. On the good event join $x$ to $x'$ by the exponential paths. For the first half use the simultaneous change of variables of part 3. For the second half follow the path backwards from $x'$ using negative $r$. Each half has parameter length $1/2$ and speed at most $\sqrt{2\Gamma A/\beta}$. The sum of the integrals of the absolute derivative costs at most
+\[
+         e^{CA}\sqrt{2\Gamma A/\beta}\ \E|\nabla_\Lambda f|.
+\]
+Apply (S2). Smooth approximation extends the estimates to the form domain. At fixed cutoff the density is positive, the coefficients are smooth, and ellipticity holds for each positive regularizer.
+
+\sub{Uniformity in the size of the lattice}
+Fix the group, representation, metric, $c,t$ and $0<\varepsilon\le\beta$. With $n=o(\log b)$ choose $A=\gamma\log b$ where $0<\gamma<1/(2C)$. Since $C_t$ stays bounded, $\delta_b=O(b^{-\alpha})$ for every
+\[
+          0<\alpha<\min(1/2-C\gamma,\ t\gamma/8).
+\]
+This estimate uses neither independence of faces nor boundedness of the slow test. Its constants are uniform in the volume, offset, strip width and coupling. The comparison is in mean absolute error under the actual law.
+
+\pagehead{CDXLVI \quad / \quad 5}{How much of the reading does this remove?}
+For $G=F-TF$, write $h_j=\E[G\mid X_j,R]-\E[G\mid R]$, $v_j=\|h_j\|^2$, and let $e_j$ be the squared slow projection in XI (P7). Since $|G|\le2$, equation (S3) gives
+\[
+              \sqrt{e_j}\le\|P_\Lambda h_j\|_2+2\delta_b .
+\]
+Indeed move $P_\Lambda$ onto the unit slow test in its pairing with $G$. For a product of $l$ such projections the same bound holds with $2l\delta_b$ using a common upper error. Apply the projections to the test in reverse order and telescope using their $L^1$ contractivity. This only needs (S3) on the initial test.
+
+\sub{A limitation of this strategy}
+The whole prediction can also be insensitive to the patch. Put $\Delta_j=v_j-v_{j+1}$. In the two draws of part 3, exchange $x$ and $x'$ while keeping every hidden variable fixed. The new incident sum is at most $2B+24\sum_e V(g_e)\le50B$. On the good event the density ratio is thus at most $e^{49A}$. Compare the two values of $h_j$ through the \emph{same} $h_{j+1}(X_{j+1},R)$ of the first draw. Nested prediction gives mean squared error $\Delta_j$ before the exchange. The exchanged error on the good event costs at most $e^{49A}\Delta_j$. The two values of $h_j$ differ by at most four. Hence
+\[
+ \boxed{\|(I-P_\Lambda)h_j\|^2
+       \le(1+e^{49A})\Delta_j+16 C_t^{3n}e^{-t A/4}.} \tag{S4}
+\]
+Here the squared residual equals half the expected squared difference.
+
+At fixed $k$ the decrements through $kb-1$ sum to at most four. Choose $\gamma$ also below $1/49$. Even for a different prescribed patch at each step, (S4) tends to zero on average over the steps. Thus a single sparse erasure preserves the total prediction in mean square on average. A proof using (S3) still needs a reduction of the slow overlap on the remaining record.

@@ -1,0 +1,117 @@
+\input{style}
+\def\numtag{CCCXXXIX}
+\hypersetup{pdftitle={Weak coupling on a fixed Wilson torus}}
+\begintext
+\pagehead{01 \quad A LIMIT THAT A UNIFORM ESTIMATE MUST RESPECT}{Weak coupling on a fixed Wilson torus}
+\textbf{Question.} Can a proof of the mass gap use a bound uniform in the Wilson coupling before tying the spatial lattice size to the lattice spacing? A finite-volume calculation gives an obstruction even in the sector invariant under global center twists.
+
+\sub{Candidate theorem}
+Let $G$ be a compact connected simple Lie group and $\rho:G\to U(d)$ a faithful unitary representation. Take a fixed periodic cubic spatial lattice $\Lambda$ with three periods at least four, positive spatial links $E$, and one orientation of each plaquette. Use the isotropic Wilson action with plaquette cost
+\[
+ v(g)=1-d^{-1}\operatorname{Re}\tr\rho(g)=\frac1{2d}\|\rho(g)-I\|_{\rm HS}^2.
+\]
+The time direction has the vacuum transfer interpretation. Restrict to states invariant under site gauge transformations and under multiplying all crossing links of any spatial coordinate cut by a common central element. List the transfer eigenvalues on this subspace in decreasing order as $\lambda_0,\lambda_1,\ldots$, including multiplicity. For each fixed $k\ge1$ the argument below gives
+\[
+ \boxed{\quad 0\le -\log(\lambda_k/\lambda_0)
+      \le C_{\Lambda,G,\rho,k}\,\beta^{-1/4}\qquad(\beta\ \text{large}).\quad}
+\]
+The exponent is a bound from localization. No optimality or priority is claimed. The proof is a candidate for independent review.
+
+\sub{Physical interpretation}
+The eigenvalues in this statement are measured in lattice time steps. For each fixed box, any fixed number of neutral low levels approach the vacuum in these units. This is stronger than exhibiting one slow charged winding observable. It also rules out a single positive lower bound for $b\Delta$ valid over all joint sequences of $\beta$, lattice periods and block sizes $b$. One can choose increasing boxes first and then take $\beta$ sufficiently large in each.
+
+A physical scaling trajectory ties these quantities together. The energies of interest are divided by a spacing $a$ that also tends to zero. The constant here depends on the full finite lattice. There is no estimate for that constant as $a\to0$ and the lattice grows.
+
+\status{This is a test of the order of limits. It supplies neither a massless continuum mode nor a continuum construction. The local comparison in CCCXXXVIII remains valid.}
+\pagehead{02 \quad NORMALIZATION}{The transfer matrix and its Gaussian model}
+Write $M=G^E$ with probability Haar measure. Use the product bi-invariant metric induced by $d^{-1}\operatorname{Re}\tr(d\rho(X)^*d\rho(Y))$ at the identity. Put $n=\dim M$, $F(U)=((\rho(U_p)-I)/\sqrt d)_p$ with real Hilbert--Schmidt coordinates and $V=\|F\|^2/2$. Choose the scalar normalization
+\[
+ T_\beta=e^{-\beta V/2} C_\beta e^{-\beta V/2},\qquad
+ C_\beta(X,Y)=Z_\beta^{-1}\exp[-\beta\textstyle\sum_e v(X_eY_e^{-1})],
+\]
+where $Z_\beta$ normalizes the row integral to one. In temporal gauge this is the one-step kernel before the site gauge average. Integrating the temporal links amounts to averaging the transformed next slice over site gauges. This projection commutes with $T_\beta$ and acts trivially on invariant vectors. Cut twists commute as well, since the two center factors around each affected plaquette cancel.
+
+The convolution is positive semidefinite by the power series for the exponential of the positive-definite function $\operatorname{Re}\tr\rho/d$ and the product rule for positive-definite kernels. Its norm is one. The full kernel is compact, continuous and strictly positive pointwise. Its top eigenvector is simple and can be chosen positive by the positivity-improving property. It is invariant under both symmetry groups by uniqueness.
+
+\sub{The tangent-space norm}
+For a linear map $J$ on the input side of a Euclidean Gaussian convolution $G_1$ of covariance $I$, put
+\[
+ r(J)=\|e^{-\|Ju\|^2/4}\,G_1\,e^{-\|Ju\|^2/4}\|
+ =\exp[-\tr\phi(J^*J)],\qquad
+ \phi(x)=\arsinh(\sqrt{x}/2).
+\]
+Singular-value coordinates separate the kernel. In one dimension with squared singular value $s$, put $A=1+s/2$ and $p=\sqrt{A^2-1}$. Completing the square gives the positive eigenfunction $e^{-p u^2/2}$ with eigenvalue $(A+p)^{-1/2}$. The weighted Schur test gives the same upper bound. At $s=0$ the norm of free convolution is one. Taking products proves the formula. Since $u\mapsto\arsinh(u/2)$ is Lipschitz for $u\ge0$, the ordered singular-value perturbation bound makes $r$ Lipschitz at fixed dimension.
+
+Let $J_X=dF_X$ in orthonormal coordinates, $\mathbf 1$ the trivial configuration and $r_*=r(J_{\mathbf 1})>0$. The key issue is an upper bound near flat points, including singular points of the space of flat connections.
+\pagehead{03 \quad A TRACE COMPARISON}{Why the identity controls the upper bound}
+Set $\epsilon=\max_p\|\rho(X_p)-I\|_{\rm HS}$. On site fields with values in the complexified Lie algebra define the unitary shifts $T_i u(x)=\ad_{X_i(x)}u(x+\hat i)$, $D_i=T_i-I$, $L=\sum_iD_i^*D_i$. Complexification preserves the trace of the underlying real operators. Define $d_0 u=(D_i u)_i$ and $(d_1 a)_{ij}=D_i a_j-D_j a_i$ for $i<j$.
+
+\sub{Covariant differences}
+Each commutator of two distinct shifts or of a shift and a distinct inverse shift is $O(\epsilon)$ in norm by transport around one plaquette. Faithfulness and smoothness bound the adjoint defect by the representation defect. Vary the links by left multiplication. Using $\delta X_{ij}X_{ij}^{-1}$ and the isometric output identification, the positively oriented plaquette derivative is
+\[
+ a_i+T_i a_j-\ad_{X_{ij}}\big(a_j+T_j a_i\big).
+\]
+It follows that $J_X^*J_X=d_1^*d_1+O(\epsilon)$. With $B=(d_0^*,d_1)^{\mathsf T}$ denoting vertical stacking,
+\[
+ B^*B=L^{\oplus3}+O(\epsilon),\qquad
+ BB^*=\operatorname{diag}(L,d_1d_1^*)+O(\epsilon).
+\]
+Indeed the mixed entries in the first formula are commutators of $D_i,D_j^*$ and those in the second come from $d_1 d_0$. The diagonal identity uses normality of each $D_i$. Since $\phi(0)=0$ and $|\phi(x)-\phi(y)|\le\sqrt{|x-y|}/2$, matching nonzero spectra and perturbing ordered eigenvalues yields
+\[
+ \tr\phi(J_X^*J_X)=2\tr\phi(L)+O_\Lambda(\sqrt{\epsilon}).
+\]
+Here and below the constants also allow dependence on the group and representation.
+
+\sub{Closed walks}
+Write $L_0$ for $L$ at the identity, including Lie algebra multiplicity. Expand the kernel $e^{-tL}$ as $e^{-6t}\exp(t\sum_i(T_i+T_i^*))$. Summing the closed walks gives $\tr e^{-tL}\le \tr e^{-tL_0}$ since each transported trace has real part at most $\dim G$. Now $\phi'(x)=1/(2\sqrt{x}\sqrt{x+4})$ is a product of two positive Laplace transforms times a constant. Integrating gives $\phi(x)=\int(1-e^{-tx})\,d\mu(t)$ with $\mu\ge0$. Thus $\tr\phi(L)\ge\tr\phi(L_0)$. The identity configuration has zero error, and
+\[
+ r(J_X)\le r_*+O_\Lambda(\sqrt{\epsilon}).
+\]
+\pagehead{04 \quad THE UPPER ESTIMATE}{Localizing without taking a gauge quotient}
+Set $h=\beta^{-3/8}$. Use a smooth quadratic partition $\sum_i\chi_i^2=1$ on $M$ with patch diameters $O(h)$, bounded overlap and gradients $O(h^{-1})$. Such partitions follow from a maximal separated net, bump functions and division by the square root of their summed squares. All dimensions in this argument are fixed.
+
+The kernel of $T_\beta-\sum_i\chi_iT_\beta\chi_i$ is $T_\beta(X,Y)\sum_i(\chi_i(X)-\chi_i(Y))^2/2$. The sum is bounded by a constant times $\operatorname{dist}(X,Y)^2/h^2$, using the vector of cutoffs along a minimizing geodesic. Faithfulness gives a unique kinetic minimum at equality, with a positive definite quadratic term in the chosen metric. The normalized kinetic kernel has second distance moment $O(\beta^{-1})$ by Gaussian comparison near the diagonal and exponential decay elsewhere. Schur's test gives an error $O((\beta h^2)^{-1})$. Hence the largest patch compression controls the global norm to that accuracy.
+
+\sub{Uniform comparison on a patch}
+Choose $X$ in the closed patch minimizing $V$. If the compression has norm at most $r_*/2$ it already meets the upper estimate. Otherwise $e^{-\beta V(X)}\ge r_*/2$, since $C_\beta$ is a contraction. In particular $\epsilon=O_\Lambda(\beta^{-1/2})$ at $X$.
+
+In normal coordinates $u$ about $X$, restricted to $|u|\le Ch$, the potential multiplier differs from $\exp[-\beta\|F(X)+J_Xu\|^2/4]$ by $O(\sqrt\beta h^2)$ in supremum norm. This follows from the Taylor remainder of $F$ and the global Lipschitz bound for $z\mapsto e^{-\|z\|^2/4}$.
+
+After conjugation by the square root of the coordinate density, the kinetic compression differs from Gaussian convolution of covariance $\beta^{-1}I$ by $O(h+\beta^{-1/2})$ in norm. Indeed its cost is $\tfrac12|u-v|^2+O(h|u-v|^2)$ by Taylor expansion about the diagonal. The exponential difference is dominated after normalization by $C h\beta^{n/2}(1+\beta|u-v|^2)e^{-c\beta|u-v|^2}$. The density changes by $O(h)$ and the row normalization has relative error $O(\beta^{-1/2})$ by scaling at the minimum. Integrating proves the claim.
+
+Translate by a least-squares minimizer of $\|F(X)+J_Xu\|$. Dropping its orthogonal residual increases the positive kernel and bounds the norm from above by testing absolute values. Extend to the whole tangent space and scale by $\sqrt\beta$. The model norm is at most $r(J_X)$, even if the minimizer is outside the patch. Combining estimates gives $\|T_\beta\|\le r_*+O_\Lambda(\beta^{-1/4})$.
+\pagehead{05 \quad THE LOWER ESTIMATE}{Many distinct neutral trial states}
+Choose $k+1$ flat configurations within $O_{\Lambda,k}(h)$ of the identity whose orbits under the site gauges and center twists are pairwise separated by at least $5h$. To see this, put a holonomy $\exp(\theta Y)$ on all links crossing one cut, with $Y$ a fixed unit Lie algebra element. All other links are identity. The distance of a fixed winding holonomy to the finite center is gauge and twist invariant, Lipschitz on $M$, and equals $|\theta|$ for small angles. Choose $\theta=jKh$ for $0\le j\le k$ with $K$ sufficiently large but fixed.
+
+\sub{A uniform Gaussian cutoff}
+At each flat point the same local comparison on a ball of radius $h$ has $F(X)=0$. Its scaled ball contains a product of intervals $[-R,R]$ with $R=\sqrt\beta h/\sqrt n$ in singular coordinates. The compressed Gaussian norm is at least $r(J_X)-O_n(R^{-2})$, uniformly even for singular values near zero.
+
+For one coordinate let $K_s(x,y)$ be the weighted Gaussian kernel from page 2, $u(x)=e^{-p x^2/2}$ and $\psi(x)=(1-|x|/R)_+$. The eigenfunction equation, also valid pointwise for $p=0$, gives
+\[
+ r_s\|\psi u\|^2-\ip{\psi u}{K_s\psi u}
+ =\tfrac12\iint K_s(x,y)u(x)u(y)(\psi(x)-\psi(y))^2\,dx\,dy .
+\]
+Bound the difference by $|x-y|/R$ and use that one variable must be in the interval. Replace the kernel by the free Gaussian and $2u(x)u(y)$ by $u(x)^2+u(y)^2$. At each fixed displacement the integral of $u^2$ on any translated interval is at most that on the centered interval. The right side is $O(R^{-2})\int_{-R}^R u^2$, while the squared norm is at least one eighth of that integral. Take products. As $r(J_X)=r_*+O_{\Lambda,k}(h)$, each ball has top compression eigenvalue at least $r_*-O_{\Lambda,k}(\beta^{-1/4})$.
+
+\sub{Restoring the symmetries}
+Extend a nonnegative top eigenfunction by zero. Then $T_\beta u\ge\lambda u$ pointwise almost everywhere. Symmetry averaging preserves this inequality and yields a nonzero invariant function because its integral is positive. Normalize each average. Their supports are separated by at least $3h$, so cross terms are $O(\beta^{n/2}e^{-c\beta h^2})$ by the kernel bound and unit Haar mass. The min--max principle gives the same lower bound for $\lambda_k$. The upper estimate for $\lambda_0$ and $r_*>0$ prove the stated rate.
+\pagehead{06 \quad IMPLICATIONS AND PRIOR WORK}{What this excludes}
+Write $S$ for the vacuum-normalized transfer and $\Delta_{\rm neu}$ for its first excitation energy in the neutral sector. For a centered unit eigenfunction in the stationary slice law, set $r=e^{-b\Delta_{\rm neu}}$. Its optimal linear prediction from its two copies at times $\pm b$ has squared residual
+\[
+ 1-\frac{2r^2}{1+r^2}=\tanh(b\Delta_{\rm neu}).
+\]
+Those copies are available to every exterior in the eight-color test of Appendix I.6. The total prediction loss of this signal is therefore at most $8\tanh(b\Delta_{\rm neu})$. For fixed compatible spatial lattice and fixed $b$, the candidate theorem forces the infimum of those losses to zero as $\beta$ grows. Restricting to the center-neutral sector does not repair that quantifier.
+
+\sub{Why taking larger boxes is a separate question}
+For a diagonal example take $b_j=j+2$ and compatible spatial sides $4j b_j$. For each $j$ choose $\beta_j$ large enough that $b_j\Delta_{\rm neu}<1/j$. The preceding argument permits this choice without any rate uniform in $j$. It puts no constraint on how the physical spacing, physical box size or renormalized observables behave. One cannot use this example to exclude the desired gap on a prescribed continuum trajectory.
+
+The analysis uses one faithful unitary representation for each group. Changing its normalization changes constants. The proof concerns the usual periodic product of link spaces. It makes no assertion about nontrivial twists of the underlying bundle, the removal of the regulator or universality.
+
+\sub{Literature and review status}
+\small
+\textbf{Transfer construction.} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977), 283--292. See also K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}, Ann. Phys. 110 (1978).
+
+\textbf{Finite boxes.} M. L\"uscher, \href{https://doi.org/10.1016/0550-3213(83)90436-4}{Some analytic results concerning the mass spectrum of Yang--Mills gauge theories on a torus}, Nucl. Phys. B219 (1983), 233--261. P. van Baal, \href{https://doi.org/10.1016/0370-2693(89)91467-6}{The size of SU(2) lattice artifacts}, Phys. Lett. B224 (1989), 397. These provide context on weak coupling and finite-size effects. No claim of a first such bound is made.
+
+\textbf{Checks.} The qualitative localization and symmetry argument received a second derivation within the research team. The uniform-in-rank cutoff and the quantitative trace perturbation are included for scrutiny. Independent expert review and a comparison with the full finite-volume literature remain outstanding.
+\end{document}

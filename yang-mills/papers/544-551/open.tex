@@ -1,0 +1,73 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XXI}{Boundary records and the uniform spatial mode}
+A spatially uniform observation can detect a common signal invisible to local tests. Here we price the error of replacing remote boundaries with finite records and enlarge the range in which local estimates suffice.
+
+\sub{Candidate extension of XX (M3)}
+Let $v$ be spatial volume, $d$ the group dimension and $g_0$ the terminal prediction of the normalized sum of centered cells. In lattice units set
+\[
+ t=\left\lfloor\min\{\beta^{1/3.99}, L_{\min}/C_*\}\right\rfloor.
+\]
+For sufficiently large fixed $C_*$ the argument in DXLVIII--DL gives
+\[
+ \boxed{b^5\|\Pi_{x/b}g_0\|^2\longrightarrow
+               \frac{d\,x^5}{320\pi^2}\quad(x>0)}
+\]
+as $b\to\infty$, $b=o(t)$ and $b^5v=o(t^8)$. For bounded aspect ratios and $L_{\min}=O(\beta^{1/3.99})$, the last condition follows from $b=o(t)$. The change in power crosses the fourth power by using the older point estimates only on smaller boxes. No optimality of $3.99$ is claimed.
+
+\sub{How to read this volume}
+DXLIV--DXLV give the finite observation theorem. DXLVI--DXLVII derive a transfer test and show how a spectral redistribution can survive two exact local identities. DXLVIII--DL give the independent local proof of the displayed limit. DLI sharpens the coupling average and studies an additional reflection hypothesis in a different order of limits.
+
+\status{Private draft for mathematical review. The proofs depend on the earlier local inputs specified below. They were reviewed internally, without formal certification. Unrestricted volume and the continuum problem remain open.}
+
+\pagehead{DXLIV \quad / \quad 1}{The observable and the order of limits}
+Use a compact connected group of dimension $d>0$ with simple Lie algebra and a faithful unitary representation $\rho$ of dimension $d_\rho$. Start with normalized Haar link variables, plaquette words $U_p$ and Wilson weight $\exp(-M)$ with
+\[
+ V(U)=1-\Re\tr\rho(U)/d_\rho,\qquad
+ E_p=\beta V(U_p),\quad M=\sum_p E_p .
+\]
+Use the metric from the squared chordal distance $2V$. Take even periods, then infinite time at fixed $\beta$ and spatial periods $L_i$. Use the stationary cylinder with $v=\prod_i L_i$. The physical Wilson transfer $T$ includes temporal convolution, half spatial weights and gauge projection. For its principal pair $\Lambda,\psi$ with $\|\psi\|_2=1$, use
+\[
+ Kf=T(\psi f)/(\Lambda\psi),\quad \pi=\psi^2\,\dd U,\qquad
+ \Pi_E=\mathbf1_{\{0<-\log K\le E\}} .
+\]
+$K$ is a positive self-adjoint contraction on $L^2(\pi)$ with simple isolated top level at fixed parameters. No common isolation radius is used. For spacetime fields $A,B$, $S_{AB}$ denotes the Fourier sum of $\E[\overline{A(0)}B(x)]$ with phase $e^{-ik\cdot x}$ and counting measure on displacements.
+
+Write $D(y,n)$ for one quarter the sum of the 24 centered elementary face actions of the four-cube at $(y,n)$. A superscript $\circ$ means centering. Write $g_q$ for the prediction of $v^{-1/2}\sum_y e^{iq\cdot y}D(y,0)$ given the terminal slice at time one. Slab reversal gives the time covariance of the cell sum $C_n(q)=\langle g_q,K^{n-1}g_q\rangle$, $n\ge1$.
+
+\sub{Two scale conventions}
+In DXLIV--DXLVI use XX's fixed $\zeta>0$, $\beta\ge r^{4+\zeta}$ and $L_{\min}\ge C_* r^{1+\zeta}$. DXLVII works at fixed coupling. The local proof beginning in DXLVIII resets the assumptions and uses the scale $t$ on the first page.
+
+\pagehead{DXLIV \quad / \quad 2}{What reaches the remote shell?}
+Use XX (U1), the splitting $D=R+W$ with $\|W\|_p\lesssim_p r^{-4}$ at every fixed moment order. Both fields have support within $6r+O(1)$ of the base. The conditional mean of each constituent $R_p$ vanishes given the exterior of its radius $11r/2$ ball. Let $\mathcal E_j(y)$ retain links with both endpoints outside the closed spacetime sup ball of radius $s_j=16r\,2^j$ about $(y,0)$, using circular spatial distances. Then
+\[
+ H_j(y)=\E[D(y,0)\mid\mathcal E_j(y)]
+       =\E[W(y,0)\mid\mathcal E_j(y)],\qquad I_j=\E H_j(0)^2 .
+\]
+By nesting $I_j$ decreases weakly, $I_0\lesssim r^{-8}$ and $I_j-I_{j+1}=\|H_j-H_{j+1}\|_2^2$ at a common center.
+
+Use shells $4s_j\le |y|_\infty<8s_j$ up to the last nonempty one. Their sizes are
+\[
+ N_j=\prod_i\min(L_i,16s_j-1)-\prod_i\min(L_i,8s_j-1)
+          \lesssim r^3 8^j.
+\]
+This includes the half-period point once. For a shell pair, $W(y,0)$ lies in the exterior at zero. The prediction there depends only on the fixed-thickness exterior collar of plaquettes meeting the removed links, by cancellation in the conditional Wilson integral. It lies in the other exterior. Conditioning twice gives
+\[
+ \E[W(0,0) W(y,0)]=\E[H_j(0)H_j(y)] .
+\]
+Both conditioning steps hold on a long ring and then on the cylinder by exterior cylinder tests. A wrapped side causes no overlap since separation holds along at least one axis.
+
+\pagehead{DXLIV \quad / \quad 3}{Pay for the whole block}
+For $S=v^{-1/2}\sum_y W(y,0)$ the near sum costs $O(r^3r^{-8})$. Translation invariance and Cauchy--Schwarz give
+\[
+ \E S^2\le Cr^{-5}+\sum_{j=0}^J N_j I_j .
+\]
+Empty sums are zero. For fixed integer $m>0$, fixed $0\le\theta<1$ and nonnegative errors, suppose $I_{j+m}\le\theta 8^{-m}I_j+\epsilon_{j+m}$ whenever $j+m\le J$. Then
+\[
+ (1-\theta)\sum_{j=0}^J8^j I_j
+ \le\frac{8^m-1}{7}I_0+\sum_{j=m}^J 8^j\epsilon_j .
+\]
+Multiply by $8^{j+m}$, sum, and bound the initial terms by $I_0$. Thus a weighted error $O(r^{-8})$ suffices. This is the error version of Study 00.2, p.~14l. It allows a final incomplete block.
+
+\sub{Return to the transfer}
+Under this sufficient condition the residual lag covariance is $O(r^{-5})$ by stationarity. In XX (M4) at $q=0$, $n/b\to u>0$ and $b=o(r)$, its contribution after multiplication by $b^5$ vanishes. The rest of (M4) is local. The positive moment argument in DL then gives (M3) without an upper volume bound.
+
+Exact recovery alone would not justify the block hypothesis. On the equal mixture of two constant sign configurations, put $W(y)=r^{-4}\sigma$ with the same random sign everywhere. A single outside sign recovers every hole, $I_j=r^{-8}$ and $\E S^2=vr^{-8}$. This example tests a logical implication. It is outside the finite-coupling Wilson model.

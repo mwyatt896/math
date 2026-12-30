@@ -1,0 +1,174 @@
+\pagehead{CDXCV \quad / \quad 1}{What a massless field can retain}
+Here is a benchmark in which the two questions on page 114 of XV have different answers. Take the real, noncompact Gaussian Maxwell lattice field on $(\mathbb Z/N\mathbb Z)^3\times\mathbb Z$ with spatial zero modes removed as specified below. Fix an integral mesh $h\mid N$, $h\ge2$, and $N\ge C_0 h^2$ for a large numerical constant. Use slabs $[0,d]$ translated by a stride $b>d$, with $h\mid d$, allowing $d=0$.
+
+Take as $W$ the sums along all straight coarse edges of length $h$ in the slab, modulo gauge changes at coarse vertices. A slab reading $f$ can use all fine gauge-invariant observations there and private randomness, fresh in distinct slabs. Put
+\[
+ \mathcal E_b(f)=\tfrac12\E|f_0-f_b|^2,\qquad
+ R=1+d/h,\qquad s=\max\{h^{3/2},h^2/R\}.
+\]
+Write $A_2,A_{01}$ for the least constants in
+\[
+             \E\operatorname{Var}(f\mid W)\le A\mathcal E_b(f)
+\]
+for all square-integrable readings and for indicators respectively. Then
+\[
+        \boxed{A_2\asymp 1+s/b,\qquad
+               A_{01}\asymp 1+\sqrt{s/b}.}\tag{G1}
+\]
+The constants are numerical. In particular a single coarse slice has scale $h^2$. Averaging about $\sqrt h$ coarse slices brings it down to $h^{3/2}$.
+
+\sub{Persistence of the retained data}
+For $b\ge s$ the optimal constants in $\operatorname{Var}(g)\le D\mathcal E_b(g)$ for readings of $W$ satisfy
+\[
+              D_2\asymp 1+N/b,\qquad D_{01}\asymp 1+\sqrt{N/b}.
+              \tag{G2}
+\]
+Thus even recovery at uniformly bounded relative cost allows a vanishing physical gap when $N/b$ grows. This example makes no approximation claim for the interacting Wilson law.
+
+\pagehead{CDXCV \quad / \quad 2}{Transverse variables and a one-cap comparison}
+Use the action $\frac12\sum_p|(dA)_p|^2$ on real edge values, where $dA$ denotes the oriented sum around a face. Remove the spatially constant modes of all components at each time. For the related zero-mode prescription see \href{https://arxiv.org/abs/0804.2044}{Hayakawa and Uno, Section 2}. Removing the spatially constant vector potential is a restriction on the model. Its otherwise free time increments admit no stationary probability law on absolute values in $\mathbb R^3$.
+
+Use orthonormal spatial Fourier coordinates, $k\in(2\pi/N)\mathbb Z^3$ modulo $2\pi$, $k\ne0$, and set $q_j(k)=e^{ik_j}-1$. Remove the gradient part by imposing $q^*X_t(k)=0$ on the spatial vector. The squared spatial curl is $|q|^2|X_t|^2$. Orthogonality splits the temporal terms as
+\[
+                 |X_{t+1}-X_t|^2+|q|^2|A_4(t,k)|^2 .
+\]
+Thus $A_4$ gives independent layer variables. In a real transverse basis the stationary slice $X_t$ has independent Gaussian coordinates with lag-$u$ covariances
+\[
+         \tau_k e^{-\omega_k|u|},\qquad
+         \omega_k=2\arsinh(|q(k)|/2),\qquad
+         \tau_k=(2\sinh\omega_k)^{-1}. \tag{G3}
+\]
+Indeed this sequence inverts the temporal tridiagonal precision with diagonal $2+|q|^2$ and neighbors $-1$. The exponential covariance also gives the Markov property by Gaussian regression. Complex notation below respects conjugate pairs.
+
+For $g(X_0)=\E[f_0\mid X_0]$, the two slab readings are independent given $X_b$. Consequently
+\[
+  2\mathcal E_b(f)=\|f_0-g(X_0)\|_2^2+\|f_0-g(X_b)\|_2^2,\qquad
+  \mathcal E_b(g)\le 2\mathcal E_b(f). \tag{G4}
+\]
+The last step uses the squared triangle inequality. This comparison uses the full stride even when $d$ is near $b$.
+
+\pagehead{CDXCV \quad / \quad 3}{Reading a transverse mode through a coarse grid}
+Use low frequencies with $0<|k|_\infty<\pi/h$. Their coarse frequencies $\kappa=hk$ are all distinct modulo $2\pi$. At a coarse time $t$ take the orthonormal spatial Fourier transform of the coarse spatial edge sums, multiplying by $h^{3/2}$ to offset the change in normalization. Projection by $P_\kappa$ onto $q(\kappa)^\perp$ makes the result gauge invariant. It equals
+\[
+ Z_t(\kappa)=P_\kappa\sum_{k':\, hk'=\kappa\bmod 2\pi}
+      D(k')X_t(k'),\qquad D_{jj}(k')=\sum_{u=0}^{h-1}e^{iu k'_j},
+\]
+with $D$ diagonal. This follows by summing each plane wave over its edge and then over coarse locations.
+
+For the low term, $D(k)q(k)=q(\kappa)$ and every diagonal modulus is at least $2h/\pi$ by the sine ratio. Hence $P_\kappa D(k)$ on $q(k)^\perp$ is invertible onto $q(\kappa)^\perp$ with inverse norm at most $\pi/(2h)$. Indeed take the distance from $D(k)x$ to $D(k)\operatorname{span} q(k)$ for transverse $x$.
+
+After inversion the reading is $X_t(k)+\zeta_t(k)$. The noise comes entirely from other fine frequencies mapping to $\kappa$. Write $k'=k+2\pi m/h$ with $k'\in[-\pi,\pi)^3$ and $m\ne0$. Then
+\[
+     |D_{jj}(k')|/h\le C/(1+|m_j|),\qquad
+     \tau_{k'}\le Ch/|m|,\qquad \omega_{k'}\ge c/h .
+\]
+Summing independent frequency covariances at coarse times gives
+\[
+ \|\E\zeta_t\zeta_{t+uh}^*\|
+ \le C e^{-c|u|}\sum_{j=1}^3
+   \sum_{0<|m|\le Ch}\frac{h}{|m|(1+|m_j|)^2}
+ \le C h^2e^{-c|u|}. \tag{G5}
+\]
+At fixed $m_j$ the sum of $1/|m|$ over the other two indices costs $O(h)$ by radial shells.
+
+\pagehead{CDXCV \quad / \quad 4}{From one mode to every nonlinear reading}
+Average the recovered vectors at the first $r=\min(R,\lceil\sqrt h\rceil)$ coarse times. By (G5) the noise covariance costs $Ch^2/r$. By (G3) and Jensen the mean squared shift of a transverse unit component from its time-zero value costs at most $2\tau_k r h\omega_k\le C r h$. Thus the total error variance is at most $Cs$. One may also use the zero predictor. Different low frequencies have disjoint alias sets up to conjugation.
+
+In standardized real slice coordinates let $M$ be the covariance of $\E[X_0\mid W]$ after standardization to unit marginal variances. The coarse record is a linear Gaussian observation after taking the quotient. The conditional residual covariance $I-M$ is bounded above by the error covariance of any linear prediction. Use the averaged predictor when $s\omega_k<1$ and $k$ is low, and zero otherwise. Since $\tau_k^{-1}\le C\omega_k$ and all omitted high frequencies have $s\omega_k\ge c$, this gives
+\[
+              0\le I-M\le C s\,\Omega,\qquad
+              \Omega=\operatorname{diag}(\omega_k).
+\]
+
+For every slice reading $g$ we obtain
+\[
+                    \E\operatorname{Var}(g\mid W)
+                           \le C\mathcal E_s(g), \tag{G6}
+\]
+where real times use the Gaussian pair with correlations $e^{-s\Omega}$. To verify, take two independent slice draws conditional on $W$. Their unconditional joint law is Gaussian with cross covariance $M$. On Hermite degree $n$ the cross operator is $M^{\otimes n}$ on symmetric tensors. Indeed the pairing of the generating exponentials $e^{u\cdot X-|u|^2/2}$ is $e^{u^\top M v}$, giving the formula by coefficients and Hermite completeness.
+
+By telescoping, $I-M^{\otimes n}\le Cs\sum_i\Omega_i$ where $\Omega_i$ acts in slot $i$. It is also bounded by $I$. Split a vector at $s\sum_i\Omega_i=1$ and charge twice the sum of its two quadratic forms by positivity. This gives domination by $C'(I-e^{-s\sum_i\Omega_i})$ even though $M$ may mix frequencies. Sum over degrees to prove (G6).
+
+\pagehead{CDXCV \quad / \quad 5}{The square-root improvement for binary readings}
+In the Hermite basis, the multiplier of $\mathcal E_t$ is $1-e^{-t\sum_i\omega_i}$. Thus $\mathcal E_s(g)\le \max(1,s/b)\mathcal E_b(g)$. For an indicator we can improve this to
+\[
+          \mathcal E_s(g)\le C\max(1,\sqrt{s/b})\mathcal E_b(g).
+          \tag{G7}
+\]
+For $s\ge b$ take independent standard Gaussian vectors $X,Y$. In mode $i$ let $\theta_i=\arccos(e^{-s\omega_i})$ and define
+\[
+               Z_i(u)=\cos(u\theta_i)X_i+\sin(u\theta_i)Y_i .
+\]
+The endpoints have the desired joint law. Divide $[0,1]$ into $n=\lceil C\sqrt{s/b}\rceil$ equal parts. At adjacent points the correlations are at least $e^{-b\omega_i}$, because
+\[
+ 1-\cos(\theta_i/n)\le C' n^{-2}(1-e^{-s\omega_i})
+               \le C' n^{-2}(s/b)(1-e^{-b\omega_i}).
+\]
+The Hermite multipliers show that a step has mismatch probability at most $2\mathcal E_b(g)$. A union bound proves (G7). For the single-angle method in polynomial threshold estimates see \href{https://arxiv.org/abs/0912.2709}{Kane}. Here the angles depend on the dispersion and we impose no degree restriction.
+
+\sub{Return to a slab}
+For general $f$ use $g$ of (G4). The squared distance to functions of $W$ is at most twice the residual to $g$ plus twice the squared distance of $g$ to that space. With (G4) and (G6) this proves the $A_2$ upper estimate.
+
+For binary $f$ round $g$ to $a=\mathbf1_{\{g\ge1/2\}}$. Its mismatch with $f$ is at most $2\E[g(1-g)]\le4\mathcal E_b(f)$. Hence $\mathcal E_b(a)\le 9\mathcal E_b(f)$ by comparing the two endpoints. Apply (G6)--(G7) to $a$ and the same squared distance argument. This proves the upper bound for $A_{01}$, including arbitrarily small events.
+
+\pagehead{CDXCV \quad / \quad 6}{A signal whose aliases cannot be removed}
+Take the unit-variance standardized real cosine coordinate $Y$ at time zero with $k=(2\pi/N,0,0)$ and polarization in direction two. Its unstandardized version $X$ has variance $\tau\asymp N$ and rate $\omega\asymp N^{-1}$ by (G3). Even give the observer all raw coarse values in the fixed transverse gauge. This can only lower the error.
+
+Only the direction-two reading at $\kappa=hk$, together with its conjugate, contains the signal. It is independent of the other readings. In fact the direction-two sum vanishes on aliases with $k'_2\ne0$. When $k'_2=0$, that polarization is transverse and independent of all remaining coordinates at all times. The temporal edges are independent as well. After dividing by the common multiplier, the real cosine data are
+\[
+             X_{jh}+\zeta_j,\qquad 0\le j<R .
+\]
+Here $\zeta$ is a sum of independent aliases in the first and third directions, independent of $X$. In a fixed fraction of the $h^2$ terms one has $\omega_{k'}\ge c$, $\tau_{k'}\ge c$. Each such time covariance dominates $c'I$ because the Fourier series for $r^{|j|}$ has minimum $(1-r)/(1+r)$ at $r=e^{-h\omega_{k'}}$. Consequently the noise dominates white noise of variance $c h^2$ as a covariance matrix for every number of times.
+
+Two lower estimates follow. Replacing this noise by the independent white component improves the experiment. Write $X_{jh}=e^{-jh\omega}X_0+\varepsilon_j$ with future innovations independent of $X_0$. Revealing these innovations improves it further. Thus
+\[
+        \operatorname{Var}(X_0\mid W)\ge
+             (\tau^{-1}+R/(c h^2))^{-1}\ge c' h^2/R .\tag{G8}
+\]
+This controls short slabs. A separate argument is needed as $R$ grows because the innovations are then a substantial source of uncertainty.
+
+\pagehead{CDXCV \quad / \quad 7}{The temporal noise floor and sharpness}
+Keep the white component of the noise, now without revealing the innovations. The time sequence $X_{jh}$ has spectral density
+\[
+ Q(\theta)=\tau\frac{1-r^2}{1-2r\cos\theta+r^2},
+                  \qquad r=e^{-h\omega}.
+\]
+For a linear estimate with frequency multiplier $H(\theta)=\sum_{j<R}a_j e^{ij\theta}$ the error variance is
+\[
+ \int_{-\pi}^{\pi}
+   \big[Q|1-H|^2+c h^2|H|^2\big]\frac{d\theta}{2\pi}
+ \ge \int_{-\pi}^{\pi}\frac{Q c h^2}{Q+c h^2}\frac{d\theta}{2\pi}.
+\]
+Pointwise completion of the square gives the inequality. Gaussian regression is linear. For $|\theta|\le h^{-1/2}$ the numerator of $Q$ is of order $h$ and its denominator at most $C/h$ by $N\ge C_0 h^2$. Thus the last integral is at least $c' h^{3/2}$. Combining with (G8) and the upper bound from part 4 gives
+\[
+               \operatorname{Var}(Y\mid W)\asymp s/N . \tag{G9}
+\]
+The stride energy of $Y$ is $1-e^{-b\omega}\asymp\min(1,b/N)$. For its positive sign indicator, two independent conditioned draws have joint correlation $1-\operatorname{Var}(Y\mid W)$ after averaging $W$. The mismatch of standard Gaussian signs at correlation $r$ is $\arccos(r)/\pi$ by planar rotation. Taking half the mismatch gives a conditional variance in mean of order $\sqrt{s/N}$ and stride energy of order $\min(1,\sqrt{b/N})$.
+
+For a constant lower bound at every stride, take a transverse mode at $(2\pi/h,2\pi/h,0)$ proportional to $(1,-1,0)$. All its straight coarse sums vanish. The mode and its sign are independent of $W$, with positive variance and energy at most that variance by (G3). These examples prove both lower estimates in (G1).
+
+\pagehead{CDXCV \quad / \quad 8}{The slow answer survives the coarse reading}
+For any slab observation $f$ the variance splits into the residual and the variance of its cap prediction $g$ from (G4). Every nonconstant Hermite mode in the slice has rate at least $c/N$ by (G3). Thus
+\[
+        \operatorname{Var}(g)\le C(1+N/b)\mathcal E_b(g),
+        \qquad
+        \operatorname{Var}(f)\le C'(1+N/b)\mathcal E_b(f).
+\]
+For binary readings round $g$ to $a$ as in part 5. Then
+\[
+   \operatorname{Var}(f)\le 2\|f-a\|^2+2\operatorname{Var}(a),
+   \qquad
+   \operatorname{Var}(a)\le C\mathcal E_N(a)
+            \le C'(1+\sqrt{N/b})\mathcal E_b(a),
+\]
+using (G7) with time $N$. This gives the upper bounds in (G2).
+
+For matching lower bounds set $F=\E[Y\mid W]$ with $Y$ as in part 6. By (G9) and a sufficiently large $C_0$, its variance is at least $1/2$. By comparison at the two endpoints,
+\[
+          \mathcal E_b(F)\le C\big(\min(1,b/N)+s/N\big)
+                            \le C'\min(1,b/N),\qquad b\ge s .
+\]
+The signal $F$ is a linear, gauge-invariant function of the coarse data. Therefore $(F_0,F_b)$ is jointly Gaussian, and its two sign indicators have mismatch at most $C\sqrt{\mathcal E_b(F)}$ by the angle formula. They have variance $1/4$. This proves (G2).
+
+\status{At the grid depth used in XV the free field passes the first test even for all nonlinear readings. It fails the second uniformly as $N/b$ grows. The candidate obstruction is already a coarse transverse mode. A proof for nonabelian Wilson theory must exploit information absent from these independent Gaussian oscillators.}
+

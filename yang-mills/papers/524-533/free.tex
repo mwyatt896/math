@@ -1,0 +1,140 @@
+\pagehead{DXXXII \quad / \quad 1}{A massless comparison for the whole array}
+The following calculation tests how much a positive result about the first scalar would imply. It uses exactly the Gaussian Maxwell law of XVI, CDXCV, with $d$ independent copies, on a rectangular spatial torus of sides $L_i$ and infinite discrete time. Remove spatially constant modes. Use separated squares of side $h$ in the $(1,2)$ plane on a grid of pitches $D_i\ge12h$ dividing $L_i$. For an unused axis put $D_i=L_i$. At site $j$ take the vector $Y_j$ of oriented circulations divided by $\sqrt h$. Let $s$ be an integer with
+\[
+             h\le s,\qquad \min_i L_i\ge 100s .
+\]
+For all sufficiently large $h$, any centered unit $L^2$ function $A$ of the \emph{whole array} of squared lengths satisfies
+\[
+ \boxed{\quad 0\le\langle A,K^s A\rangle\le C h^3/s^5 .\quad}       \tag{F1}
+\]
+Here $K$ is the Gaussian field transfer. $A$ can even use the absolute value of each color coordinate separately. The constant is independent of volume and of the function. For a full grid of pitch $16h$ the uniform sum of the ordinary cutoffs $e^{-|Y_j|^2/2}$, centered and normalized, attains this order.
+
+The same sharp order holds for the maximum squared spectral projection onto energies up to $1/s$. At $s=h^2$ this gives order $h^{-7}$ for arbitrary nonlinear decisions from the scalar array. Yet transverse modes of energy tending to zero are present as the torus grows. Thus even a sharp, volume-independent bound of this kind is compatible with a massless theory. XVI's coherent mode used a different instrument, the entire connected coarse edge mesh.
+
+\sub{The role of a new conditional question}
+A direct even Hermite estimate gives only $O(s^{-2})$. To control the second and fourth Hermite degrees we ask how well the \emph{unseen signs} of the Gaussian coordinates can be predicted from all magnitudes. Their conditional law is an interacting spin system. Its correlations may be large on rare arrays. We will bound its effect in mean square.
+
+\pagehead{DXXXII \quad / \quad 2}{The covariance of the circulation}
+Let $G_s(x)$ denote the scalar lag covariance of one color at spatial displacement $x$. In the notation of XVI (G3), write $u_i=e^{ik_i}-1$, $\omega=2\arsinh(|u|/2)$, $H_h(t)=\sum_{a=0}^{h-1}e^{iat}$ and $V_L=\prod L_i$. Then
+\[
+ G_s(x)=\frac{1}{h V_L}\sum_{k\ne0} e^{ik\cdot x}
+  |H_h(k_1)H_h(k_2)|^2(|u_1|^2+|u_2|^2)
+  \frac{e^{-s\omega}}{2\sinh\omega}.
+\]
+Indeed the circulation is the sum of the curls over the square. Its current is transverse. The Fourier multiplier at zero extends continuously by zero.
+
+For $s\ge h$, or when the periodic spatial distance $|x|_\infty\ge12h$, this implies
+\[
+ |G_s(x)|\le Ch^3\sum_{z\in\mathbb Z^3}
+                (1+s+|x+Lz|_\infty)^{-4},                      \tag{F2}
+\]
+where $Lz$ is componentwise. Before summing the two face sheets the infinite-lattice covariance is a sum of two second differences of the four-dimensional Green function. XVII, DV.3 bounds it by $C(1+s+|x|_\infty)^{-4}$. The spatial sum is absolute, so periodizing samples its continuous Fourier transform at the torus frequencies. Sheet offsets have size at most $h$ and summing both sheets contributes $h^4/h$.
+
+For the variance at the origin the infinite-volume current has squared norm four, hence energy under $\Delta^{-1}$ at least $1/4$. Summing the Green bound along four line segments gives a constant upper bound. Nonzero periodic images contribute $O(h^3/L_{\min}^4)$. Thus $c\le G_0(0)\le C$.
+
+\sub{Three distinct bounds}
+Write $Q,R$ for the equal-time and lag-$s$ covariance matrices of the whole vector of loop coordinates. Summing (F2) on the lifted grid, whose spacing is at least $12h$, gives
+\[
+ \sup_i\sum_{j\ne i}|Q_{ij}|\le C/h,\qquad
+ \|R\|_{\rm op}\le C/s,\qquad \sup_i R_{ii}\le C h^3/s^4 .
+\]
+The last estimate uses $L_{\min}\ge100s$. In particular $P=Q^{-1}$ has bounded absolute row sums and off-diagonal row sums $O(1/h)$ by a Neumann series.
+
+\pagehead{DXXXII \quad / \quad 3}{Correlations of the hidden signs}
+We need a finite Gaussian lemma. Let $Y\sim N(0,Q)$ with $cI\le Q\le CI$ and $P=Q^{-1}$ of off-diagonal absolute row sums at most $\epsilon$, sufficiently small in terms of $C$. Write $Y_i=a_i\sigma_i$, $a_i=|Y_i|$. Given $a$ the signs have weight proportional to $\exp(\sum_{i<j}J_{ij}\sigma_i\sigma_j)$ with $J_{ij}=-P_{ij}a_i a_j$. Define
+\[
+ \kappa_{i_1\ldots i_m}(a)=
+    \operatorname{cum}(Y_{i_1},\ldots,Y_{i_m}\mid a),\qquad
+ w(k,I)=\|\partial_{a_k}\kappa_{I}(a)\|_{4},
+ \quad I=(i_1,\ldots,i_m).
+\]
+For $m=2,4$ we claim
+\[
+ \sup_k\sum_I w(k,I)+
+ \sup_{i_1}\sum_{k,i_2,\ldots,i_m}w(k,I)\le C_m .                 \tag{F3}
+\]
+All odd cumulants vanish by simultaneous sign reversal. Here a conditional cumulant is the corresponding derivative at zero of the conditional log moment generating function.
+
+\sub{A connected expansion}
+Expand each edge weight as
+$e^{|J|}[(1-p)+p\mathbf1_{\sigma_i\sigma_j=\operatorname{sgn}J}]$, $p=1-e^{-2|J|}$. The second term opens that edge. Given the signs, edges open independently with probabilities at most $2|P_{ij}|a_i a_j$.
+
+For $n$ bounded sign monomials of modulus one, take $n$ independent replicas of signs and edges, conditional on $a$. Their joint cumulant in one copy is the expectation of
+\[
+ \sum_{\pi} (-1)^{|\pi|-1}(|\pi|-1)!
+   \operatorname{Avg}_{\phi}
+     \prod_{B\in\pi}\prod_{j\in B}X_j^{(\phi(B))}.
+\]
+Here $\pi$ partitions the $n$ arguments and $\phi$ assigns distinct replicas to its blocks, averaged uniformly over injections. This follows by expanding the logarithm, since distinct replicas implement products of moments.
+
+\pagehead{DXXXII \quad / \quad 4}{Why disconnected terms cancel}
+Take the union of the open graphs across replicas. Join also the sites belonging to a single monomial. If the arguments are disconnected, partition them into two nonempty groups on opposite sides of this disconnection, choosing the split deterministically from the graph. Independently permute the replica labels on one side. This preserves the joint weight and the union graph because all crossing edges are closed in every copy. Average over these permutations. Each partition term now depends only on its two restricted partitions, since the assignments on the two sides become independent uniform injections.
+
+For fixed restrictions with $b,c$ blocks, the sum of coefficients is zero. Indeed, merging $j$ matched pairs of blocks across the cut gives
+\[
+ \sum_{j=0}^{\min(b,c)}
+ \binom bj\binom cj j!(-1)^{b+c-j-1}(b+c-j-1)!=0.
+\]
+After removing a constant factor the sum is the $b$th difference of the degree $b-1$ polynomial $\prod_{u=1}^{b-1}(c-j+u)$, which vanishes also at the omitted indices $c<j\le b$. Thus the modulus of the cumulant is at most $C_n$ times the probability of connection.
+
+\sub{Use the derivative as a connecting edge}
+Write $\kappa_I=(\prod_j a_{i_j})\operatorname{cum}_a(\sigma_{i_1},\ldots,\sigma_{i_m})$. A derivative on the prefactor fixes one $i_j=k$. Differentiating the log partition function in the interaction inserts one more argument, giving the additional term
+\[
+ -\left(\prod_j a_{i_j}\right)\sum_{l\ne k}P_{kl}a_l
+   \operatorname{cum}_a(\sigma_{i_1},\ldots,\sigma_{i_m},\sigma_k\sigma_l).
+\]
+For this term the connection event includes the deterministic edge $kl$. All marked sites must be joined in the union plus that edge. Choose a tree joining them, including $kl$ by forcing this edge into a spanning tree, then pruning unmarked leaves. The first derivative term uses the same construction without an extra edge. Repeated marked sites are allowed.
+
+\pagehead{DXXXII \quad / \quad 5}{A dimension-free estimate for the derivative}
+The tree has at most six leaves and maximum degree at most six. Apart from the designated edge, all its edges must be open somewhere in at most five replicas. Their joint probability is at most the product of $10|P_{uv}|a_u a_v$, conditioning on the sign lists. The missing $|P_{kl}|$ is already in the derivative formula. Each tree with $r$ edges therefore costs at most
+$C_1^{r+1}\prod_{uv}|P_{uv}|$ in $L^4$. Indeed each magnitude appears to a bounded power before taking the norm. Bound those fourth powers by a constant times $e^{a_i^2/(4C)}$ and use the Gaussian determinant on the tree vertices, whose covariance is at most $CI$.
+
+For either fixed mark $k$ or $i_1$, root at that vertex. The number of ordered tree shapes with assigned marks and possible designated edge is at most $C_2^{r+1}$ by a depth-first traversal and polynomially many label choices. Sum over positions successively from the leaves, allowing coincident vertices for this deterministic upper bound, with diagonal weights set to zero. It costs at most $\epsilon^r$. The convergent geometric series proves (F3).
+
+\sub{Why the remaining coordinates do not cost a volume factor}
+Let $:Y^{\otimes n}:$ be the Wick polynomial from differentiating $e^{u\cdot Y-u^\top Q u/2}$ in $u$ at zero. Write $T_n(a)$ for its conditional mean given $a$. Differentiate the conditional generating function by multiplying it by the derivative of its logarithm. For $n=2,4$,
+\[
+ \partial_{a_k}(T_n)_I=
+  \sum_{\substack{S\subseteq\{1,\ldots,n\}\\|S|=2,4}}
+       (\partial_{a_k}\kappa_{I_S})\,(T_{n-|S|})_{I_{S^c}} .
+\]
+Here $T_0=1$. Thus any two untouched positions stay inside a centered conditional quadratic. For any matrix $B$, its contraction with $T_2$ has fourth norm at most $C'\|B\|_F$. This follows by conditional Jensen, whitening, diagonalizing the symmetric part of the resulting matrix and expanding the fourth moment of a sum of independent centered Gaussian squares.
+
+\pagehead{DXXXII \quad / \quad 6}{The bound on the first two even degrees}
+Use $B$ for a symmetric tensor of order $n=2,4$ and $B:T_n$ for full contraction. The $L^2$ norm of the $k$th derivative of this contraction is at most
+\[
+ \sum_{m=2,4:\ m\le n}
+ C_n\sum_{|I|=m} w(k,I)\,\|B_{I,\cdot}\|_F ,
+\]
+where $|I|$ denotes tuple length. Apply Gaussian Poincar\'e to $B:T_n$ as a function of $Y$, using the magnitude derivative almost everywhere. This function is locally Lipschitz with polynomial derivative growth at fixed dimension. The inequality follows by whitening and expanding in Hermite degrees. Cauchy--Schwarz and (F3) now give
+\[
+ \operatorname{Var}(B:T_n)\le C_n'
+     \sum_{i_1}\max_{i_2}\|B_{i_1i_2,\cdot}\|_F^2 .              \tag{F4}
+\]
+Indeed use the first bound in (F3) when squaring at fixed $k$, the second after summing in $k$. Further fixed tensor indices only decrease a slice norm.
+
+\sub{Projection onto the observed array}
+Whiten by $Z=Q^{-1/2}Y$. The lagged cross-covariance of $Z$ is $M=Q^{-1/2} R Q^{-1/2}\ge0$, of norm $O(1/s)$. The lag pairing on Hermite degree $n$ acts by $M^{\otimes n}$, by the generating function identity for Gaussian pairs. For a unit reading of magnitudes its degree-$n$ lag weight is the supremum of the squared pairing with
+\[
+             B:\,{:Y^{\otimes n}:}/\sqrt{n!},\quad
+ B=L^{\otimes n} U,\quad L=Q^{-1/2}M^{1/2},
+\]
+over symmetric tensors $U$ of Frobenius norm one. Indeed the normalized Wick correspondence in $Z$ coordinates is an isometry, and taking the square root of $M^{\otimes n}$ gives the displayed dual expression. Conditional projection onto the magnitudes and (F4) bound this pairing.
+
+\pagehead{DXXXII \quad / \quad 7}{Sharpness for the ordinary cutoff}
+For $B=L^{\otimes n}U$ the right side of (F4) is at most
+\[
+ C_n (\sup_j\|L^\top e_j\|^2)\,\|L\|_{\rm op}^{2(n-1)}
+              \le C_n' h^3/s^{n+3}.
+\]
+Contract the second index at its largest row norm and use operator norms on the other $n-1$ indices, summing the first index in squares. The diagonal of $LL^\top=PRP$ is at most $C h^3/s^4$ by the absolute row sums of $P$ and positivity of $R$. Also $\|L\|_{\rm op}^2\le C/s$. Odd degrees vanish and the degrees at least six together contribute $O(s^{-6})$. This proves (F1) by summation. The same upper bound times $e$ holds for squared projection onto energies at most $1/s$ by spectral positivity.
+
+\sub{A matching example}
+Write $q=G_0(0)$ and $w(k)$ for the nonnegative multiplier in the formula on page DXXXII.2, including $1/h$ and omitting $1/V_L$ and the lag exponential. On a full grid of pitch $16h$ the lag covariance of two ordinary cutoffs at separation $x$ equals
+\[
+  [(1+q)^2-G_s(x)^2]^{-d/2}-(1+q)^{-d}.
+\]
+The equal-time variance of their centered $N^{-1/2}$ sum is bounded above and below by (F2) off the diagonal and the positive one-site variance. Expand the lag expression into even powers of $G_s$. After summing over the grid each term is a positive spectral measure, since the spatial phases select total momentum zero modulo the grid dual and temporal exponents add. The convergent series at lag zero gives finite measures. All their time moments identify the actual spectral measure by polynomial approximation on $[0,1]$.
+
+The quadratic term alone contributes mass at least
+$c N V_L^{-2}\sum_k w(k)^2$ over pairs $(k,-k)$ with $1/(8s)\le k_i\le1/(4s)$. Here $2\omega(k)\le1/s$, $w(k)\ge c h^3/s$, and the number of such modes is at least $c V_L/s^3$ because $L_i\ge100s$. As $N=V_L/(16h)^3$ this gives $c h^3/s^5$ in the low band, and at least $e^{-1}$ times this much in the lag pairing.

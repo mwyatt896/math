@@ -1,0 +1,74 @@
+\pagehead{DII \quad / \quad 1}{Remove the bound on the size of a reading}
+A small error for every bounded event need not control a reading normalized by its tiny standard deviation. The operator comparison of DI gives additional information. We use it twice, once with a single endpoint source and once with two.
+
+Take a window of $s$ fine steps with complete caps $X,Y$. Let $W$ be the transcript of the patches in DI, including any independent query coins. We may further process the replies. Write $\Gamma$ for any number satisfying
+\[
+  \|T_F-\E[F]K^s\|\le\Gamma\qquad (|F(W)|\le1). \tag{U1}
+\]
+Here the mean is physical. By (X9)--(X10) one may take $\Gamma=2r\eta$ for $r$ admissible adaptive patches, by testing constants to change the scalar. The estimate holds for the entire transcript since the bounded output can be any function of that transcript.
+
+For a real centered slice vector $u$ of norm at most one set $a=\E[u(X)\mid W]$. By choosing $F$ to be the sign of $a$ in (U1), with endpoint sources $u,1$, we obtain
+\[
+                     \E|a|\le\Gamma .
+\]
+Let $A=\{|a|>1\}$. It has mass at most $\Gamma$. Now use (U1) on this event with endpoint sources $u,u$. The identity for a product in terms of two squares and a difference gives
+\[
+ \begin{aligned}
+  \tfrac12\E[\mathbf1_A(u(X)^2+u(Y)^2)]
+    &\le \Pr(A)+\Gamma+\mathcal E_s(u),\\
+  \mathcal E_s(u)&=\langle u,(I-K^s)u\rangle .
+ \end{aligned}
+\]
+On the complement $a^2\le |a|$. Jensen on $A$ proves
+\[
+       \boxed{\|\E[u(X)\mid W]\|^2\le 5\Gamma+2\mathcal E_s(u).}
+       \tag{U2}
+\]
+The same holds at $Y$. By homogeneity the first term may be multiplied by $\|u\|^2$. Apply to real and imaginary parts for complex $u$.
+
+\pagehead{DII \quad / \quad 2}{Uniform loss of correlation for arbitrary readings}
+Let $P,V$ be prediction of the two caps from the transcript $W$. Repeat the same transcript experiment after $b>s$ steps. As in (A3) the lag operator on centered readings is $V K^{b-s}P^*$, even when the observations have memory. With $m=b-s$,
+\[
+     \mathcal E_s(K^{m/2}u)
+           \le\sup_{0\le x\le1}x^m(1-x^s)\|u\|^2
+           \le \frac{s}{em}\|u\|^2 .
+\]
+This uses $1-x^s\le-s\log x$. Apply (U2) to both factors to get, for all centered square-integrable transcript readings,
+\[
+ \boxed{
+ \frac{|\E\overline{f(W_0)}g(W_b)|}{\|f\|_2\|g\|_2}
+   \le \min\left\{1,5\Gamma+\frac{2s}{e(b-s)}\right\}.}\tag{U3}
+\]
+No lower bound on the probability of any label appears. For a binary event of mass $p$, the corresponding exit is at least $1-p$ times one minus this upper bound on correlation.
+
+\sub{The sharper spatial statement}
+If all queries are on the central slice and $s$ is even, put $a=\E[K^{s/2}u\mid W]$. Given that slice the two caps are independent even with the private transcript randomness, and have identical conditional predictions. Thus for $A=\{|a|>1\}$,
+\[
+       \E[\mathbf1_A a^2]\le
+       \E[\mathbf1_A u(X)u(Y)]\le\Pr(A)+\Gamma .
+\]
+The first-moment argument is unchanged. Therefore $\|a\|^2\le3\Gamma$ for unit centered $u$. By taking the adjoint,
+\[
+       \|K^{s/2}\E[f(W)\mid\text{central slice}]\|^2
+                   \le3\Gamma\|f(W)\|^2 \tag{U4}
+\]
+for every centered $f$. This controls the entire lag operator at separations at least $s$ even when $b=s$.
+
+\pagehead{DII \quad / \quad 3}{A necessary observation cost for a slow signal}
+Take the spatial version and let $f$ be any unit, centered, invariant reading on the complete slice with energy support in $[0,E]$. Write $u=K^{-s/2} f$ on this spectral subspace, where the inverse is bounded by $e^{sE/2}$. The prediction inequality preceding (U4) gives
+\[
+            \boxed{\|\E[f\mid W]\|_2^2\le3\Gamma e^{sE}.}\tag{U5}
+\]
+Equivalently every centered deterministic reading of the spatial transcript of norm one has at most this much spectral mass in that interval. With private coins the equivalent statement applies to the reading averaged over the coins. Both directions follow from the same operator norm by adjunction.
+
+Set $s$ even of order $h^{21/8}$ with a sufficiently large constant. For $k\le h^{1/64}$ and the other hypotheses of DI, suppose a rule explains a fixed fraction $\delta>0$ of a unit slow mode with $sE\le1$. Then
+\[
+             r\ge c\delta h^{1/8}k^{-7} .\tag{U6}
+\]
+This charges the number of separated straight-product patches it must query. The locations may depend on earlier replies. A global calculation involving all coarse links, adjacent patches, or additional data identifying defects need not satisfy that observation restriction.
+
+\sub{Why this is a partial answer to page 114}
+For single-slice questions of the specified class, the second inequality there holds with constant at most $(1-3\Gamma)^{-1}$ when $3\Gamma<1$. For slab questions use (U3) with a sufficiently long gap. In a growing physical box with $\beta$ comparable to $\log b$ one can have $s/b\to0$ and $r\eta\to0$ together. Thus these estimates exclude a whole observation class without proving a uniform bound for functions of the complete coarse field.
+
+\status{A slow eigenvector can have negligible projection on every small observation and still have unit norm. The cost bound is conditional on achieving a specified overlap and is not a lower bound on the energy of the eigenvector.}
+

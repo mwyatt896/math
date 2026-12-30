@@ -1,0 +1,88 @@
+\input{style}
+\def\numtag{CDXXIV--CDXXXII}
+\hypersetup{pdftitle={What survives a Wilson block update?}}
+\linespread{1.22}
+\begintext
+\setlength{\parskip}{7pt}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+
+\pagehead{PERIODIC WILSON TIME \quad / \quad X}{What survives a Wilson block update?}
+A square of fixed physical size can change by order one while every elementary plaquette has action of order $b^{-4}$. Integrating a carefully chosen set of links removes that obstruction under the actual periodic Wilson law. It also makes the unscaled square invisible to separated tests when $b/(1+\beta)$ diverges. The distinction between a small error and a surviving physical signal determines the next question.
+
+\sub{Guide to the results}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Section} & \textbf{Question and result}\\ \midrule
+CDXXIV & Which smooth configurations defeat translation averaging? An explicit periodic family gives a positive lower bound.\\
+CDXXV--CDXXVI & What does the update cost? A matching sensitivity bound for a square, and uniform estimates for whole networks of paths.\\
+CDXXVII & How does observing the field before choosing a region affect a rough-face estimate?\\
+CDXXVIII & How much information restores the amplitude? A sharp threshold for inverse moments and message costs in fundamental $\mathrm{SU}(2)$.\\
+CDXXIX & What does repeated elimination preserve on the pinned ring? An error bound with a correction at the first offset.\\
+CDXXX--CDXXXII & What can test a field that remains observable? A scale restriction on prediction prices and a sufficient criterion using successive boundaries.\\
+\bottomrule
+\end{tabularx}
+
+\sub{Two places to start}
+For the reporting theorem turn to pp.~21--24. For the physical test start at p.~28. The conditional rate is on p.~33, followed by an exactly soluble check and the assumptions still needed.
+
+\status{All unconditional results concern finite lattices, their explicit estimates or named control models. The last implication needs a uniform estimate on surviving physical fields. No continuum mass gap is proved.}
+
+\pagehead{CDXXIV \quad / \quad 1}{The Wilson question}
+Use the four-dimensional periodic Wilson law, without a center projection. For a unitary representation $\rho$ of dimension $d$, take the density relative to product probability Haar proportional to
+\[
+  \exp\left(-\beta\sum_p V_p\right),\qquad
+ V_p=1-\Re\tr\rho(U_p)/d .
+\]
+Here $U_p$ is the ordered plaquette holonomy. Use nondegenerate periods of at least four and large enough for every stated separation. The spatial slices have the reversible positive Wilson transfer with its spatial half weights and gauge averaging. All conditional means are taken in this ring, including the unobserved return segment.
+
+One stride of $b$ fine steps has physical length $\ell=ab$, with $a$ the lattice spacing. Let $T$ shift forward by a stride and $J$ reflect through time zero without conjugation. For $|F|\le1$ on a slab $[0,W]$ in strides set
+\[
+ G=F-TF,\quad U=T^{r+1}G,\quad D_j=\E[\overline{JG}\, T^jG],
+ \qquad r=0,1,\ldots
+\]
+Here $G$ is a reading. In local group calculations the same letter denotes the group. With $s$ a trial function of the first forward slice and $0<z<1$, set
+\[
+ P_z=\Re(\overline{JU}U)-z(2\Re(\bar U s)-|s|^2).
+\]
+By IX, pp.~2--5, $D_{2r+2}-zD_{2r}\le\E P_z$. Indeed the first term has mean $D_{2r+2}$. The trial payoff is at most the squared norm of the conditional prediction at slice one. Reflection positivity bounds that norm squared by $D_{2r}$.
+
+\sub{What a correction must do}
+Subtracting any integrable $J_0$ with mean zero preserves the signed estimate. A stronger sufficient bound controls $(P_z-J_0)_+$ by a vanishing error and an integrable charge on rough components as in IX (7). The next example tests the part of this assertion that remains when no face is rough.
+
+\pagehead{CDXXIV \quad / \quad 2}{A smooth signal at every fine translation}
+Take fundamental $\mathrm{SU}(2)$ on periods divisible by $4b$, $b\ge2$. At transverse coordinate $y=x_2$ and fine time $t$, put every link equal to identity except
+\[
+ U_1(y,t)=\operatorname{diag}(e^{i\theta},e^{-i\theta}),\qquad
+ \theta=\frac{\pi}{4b}\sin\frac{\pi y}{2b}
+              \left(1+\cos\frac{\pi t}{b}\right).
+\]
+Both adjacent angle differences are at most $\xi=\pi^2/(4b^2)$. Hence $\max_p V_p\le \xi^2/2$. Let $F$ be half the trace of a spatial $b$ by $b$ square in the 12 plane. With
+\[
+ d_y=\cos(\pi y/(2b))-\sin(\pi y/(2b)),\quad
+ \alpha=\pi d_y/4,\quad c=\cos(\pi t/b),
+\]
+its reading at time $t$ is $\cos(\alpha(1+c))$. Shifting by a stride flips $c$, so $JU=U$ at every translate for every integer offset. Thus
+\[
+ P_z=(1-z)|U|^2+z|U-s|^2,\qquad
+ |U|^2=4\sin^2\alpha\,\sin^2(\alpha c)\ge d_y^4c^2/4 .
+\]
+We used $|\alpha|\le\pi/2$ and the chord bound for sine. Under uniform fine translations the means of $d_y^4$ and $c^2$ are $3/2$ and $1/2$ by discrete orthogonality. Every sum $J_0$ of translation differences $H-H\circ\tau$ has zero orbit mean. Consequently
+\[
+ \boxed{\operatorname{Avg}_{\tau}(P_z-J_0)\ge3(1-z)/16 .}
+\]
+For fixed positive roughness threshold every face eventually qualifies as smooth. A smaller uniform upper error is impossible even almost surely. The continuous lower bound $\Re(\overline{JU}U)-z|U|^2$ retains a strict orbit margin in an open neighborhood. The ring has positive density and the intersection of finitely many translates of a full-measure set still has full measure.
+
+\status{The probability of this neighborhood need not be bounded below along refinement. The obstruction concerns a particular pointwise strategy.}
+
+\input{blocks}
+\input{strands}
+\input{menu}
+\input{amplitude}
+\input{reports}
+\input{pin}
+\input{shells}
+\input{route}
+\input{notes}
+\end{document}

@@ -1,0 +1,142 @@
+\pagehead{DLXXI \quad / \quad 1}{A uniform bound at positive time}
+Use the twenty-one centered Wilson measurements $W_S$ of XXII, DLX, and their terminal predictions $g_{S,q}$. Assume
+\[
+  B=\sqrt\beta\ge t^{1.90},\qquad L_{\min}\ge C_*t,\qquad
+  \delta=.019 ,
+\]
+with $C_*$ sufficiently large and $t$ a large integer. Take complex symmetric $S,T$ of Hilbert--Schmidt norm at most one. Use $J$ for the time reflection on two-forms. At integer lag $m\ge1$ define
+\[
+  C(y,m)=\E[\overline{W_S(0,0)}\,W_{JTJ}(y,m)],\qquad
+  D=C-C^{\rm out}.
+\]
+Here $C^{\rm out}$ replaces each reading by its own exterior prediction beyond radius $6t$ about its cube center. Lift $D$ by nearest spatial representatives and zero extension to $\mathbb Z^3$. For $z=(y,m)$ put
+\[
+ O(z)=\bigwedge^2(I-2zz^\top/|z|^2),\qquad
+ F(z)=\frac{d}{2\pi^4|z|^8}\tr(\overline S\,O(z)\,JTJ\,O(z)^\top).
+\]
+This is the kernel of XXII, DLX.2 with the sign appropriate to the terminal prediction. We prove
+\[
+ \boxed{\sum_{y\in\mathbb Z^3}|D(y,m)-F(y,m)|
+           \ \lesssim\ m^{-5-\delta}+m^{-1}t^{-4}.}             \tag{U1}
+\]
+The constant is independent of the periods and the lag. In particular the bound after multiplication by $b^5$ is $O(b^{-\delta}+(b/t)^4)$ for $b\le m\le 2b$. The omitted prediction term still has its own Fourier cost.
+
+The gain in $t$ comes from keeping the Green cutoff error as a second linear reading. One integration on a neighboring factor forces a pair of such errors or a derivative at the far shell.
+
+\pagehead{DLXXI \quad / \quad 2}{Use the full cutoff radius}
+Let $r=|(y,m)|_\infty$ with $1\ll r\le c t$ for small fixed $c$. Use the local replacements of XXII (Y10a) at scale $s=\lfloor r/100\rfloor$. Their error in conditional norm is $O(s^{-4-\delta})$. Indeed the proof on DLVI.3--6 gives $O(s^{-4-.02}\log^2(2s)+s^{-4.7})$ before rounding the power. This applies to the fixed local quartics and polarizations as on DLX.1.
+
+Each error can be paired against the other exterior prediction at scale $s$, costing $O(s^{-4})$ in second norm, or directly against the other shell product of that size. The first conditioning is allowed since the error is exterior to the other cube and its collar is exterior to the first. Consequently replacing both readings costs $O(r^{-8-\delta})$. Multiply each linear shell reading by $r^2$ and move it to one common tree. Equation (Y2) costs $O(r^{-.17})$ in every fixed moment after this normalization, which does not change the preceding precision.
+
+Let $f$ be any of these normalized face arrays in a single color and put $U_f=\langle f,X\rangle$. Its support is in a fixed $Cr$ box and its sup and one-norms are $O(r^{-2})$ and $O(r^2)$. For $G_0=\Delta^{-1}$ on $\mathbb Z^4$ take
+\[
+ g_f=\chi_t G_0 f,\quad a_f=d^*g_f,\quad
+ h_f=f-\Delta g_f,\quad R_f=\langle h_f,X\rangle .
+\]
+The cutoff is one through $3t$ and zero past $5t$ about the common root. The commutator $h_f$ is supported on this transition shell up to bounded offsets, with sup norm $O(r^2/t^4)$ by the first Green difference bounds. Thus by the smooth-test estimate of XXII, DLVI.1, at every fixed moment order $j$,
+\[
+                \|U_f\|_j\lesssim_j 1,\qquad
+                \|R_f\|_j\lesssim_j (r/t)^2.
+\]
+
+\pagehead{DLXXI \quad / \quad 3}{Differentiate the outer error}
+Write $D_f$ for the common-frame Haar divergence-free variation with edge array $a_f$ and the indicated color. Let $M$ be the Wilson exponent in the density $e^{-M}$. Set
+\[
+     \eta=r^{1.89}/B,\qquad \theta=r/t,\qquad P=dd^*G_0 .
+\]
+With $P$ acting separately on each color, our three estimates are
+\[
+ \begin{aligned}
+ \|U_f-D_f M-R_f\|_j &\lesssim_j\eta,\\
+ \|D_f U_{f'}-\langle f',P f\rangle\|_j &\lesssim_j\eta,\\
+ \|D_f R_{f'}\|_j &\lesssim_j\theta^4+\eta .
+ \end{aligned}                                                     \tag{U2}
+\]
+Indeed $a_f,dg_f$ are $O(1/r)$ on a fixed enlargement of the $r$ box and $O(r^2/l^3)$ on dyadic shells $l$ from there through the cutoff. Equation (Y6) sums to $O_j(r^2 r^{-.11}/B)$. The local derivative has the displayed leading term since $da_f=P f$ near both supports. The direct and path errors are $O_j(r^{1.53}/B+1/B)$ as in DLVII.1.
+
+On the far shell $|da_f|\lesssim r^2/t^4$ by two Green differences including the cutoff. Its pairing with $h_{f'}$ costs $O(r^4/t^4)$. The direct derivative error there costs at most
+\[
+ C_j\|h_{f'}\|_1(r^2/t^3)t^{.53}/B
+                \lesssim_j \theta^4\, t^{1.53}/B.
+\]
+For the path derivative the generator in the common frame is a deterministic sum of insertions along the tree. Its norm is at most $Ct/(rB)$ by length and $\|a_f\|_\infty$. Thus the commutator gives a linear test with sup norm $O((r^2/t^4)t/(rB))$. DLVI.1 bounds it by $O_j(\theta/B)$. These two estimates prove the last line.
+
+\pagehead{DLXXI \quad / \quad 4}{Pair the cutoff twice}
+Let $\mathcal U$ be a product of one or three normalized readings. We claim
+\[
+                      |\E[R_f\mathcal U]|\lesssim\theta^4+\eta .
+\]
+Take one factor $U_{f'}$ in $\mathcal U$ and write it as $D_{f'}M+R_{f'}$ plus the error in (U2). The two remainders $R_f R_{f'}$ cost $O(\theta^4)$ by H\"older. Integration by parts moves $D_{f'}$ onto the remaining factors. A hit on $R_f$ has the claimed cost by (U2). A hit on another $U$ gives a bounded deterministic contraction multiplying the same expression with two fewer $U$ factors, plus $O(\eta)$. The one-factor case has no such hit, proving both cases.
+
+Integrating the first factor in an ordinary second or fourth moment now gives all Gaussian pairings for covariance $P$, with error $O(\theta^4+\eta)$. This uses the claim just proved for the term containing one $R_f$. We have
+\[
+ \eta\le r^{-.01}\theta^{1.90}
+    \le C\big(r^{-2/105}+\theta^4\big)
+    \le C\big(r^{-\delta}+\theta^4\big),
+\]
+by weighted arithmetic-geometric mean with weights $.525,.475$.
+
+For separate boxes, the normalized cross pairing is exactly $r^4$ times the original lattice projection between the two source faces. Indeed $P\Delta=dd^*$ and $\Delta P\Delta$ have finite range, and the scale-$s$ cutoffs from page 2 are disjoint. In the centered product covariance, the within-box contractions cancel to the same precision by the second-moment estimate. Thus the error in the original units after using the two connected pairings is
+\[
+                  O\big(r^{-8}(r^{-\delta}+(r/t)^4)\big).
+\]
+All errors apply to a bounded list of source faces and colors. The passage to the full matrix uses its fixed dimension.
+
+\pagehead{DLXXI \quad / \quad 5}{Uniform lattice error in every direction}
+For the infinite lattice projection, with any bounded face offsets,
+\[
+            P(z)=\frac{O(z)}{\pi^2|z|^4}+O(|z|^{-5}),
+                         \qquad |z|\ge1 .
+\]
+Here $O(z)$ in the numerator denotes the two-form matrix on page 1. To see the rate directly, the lattice symbol acts by exterior multiplication by $\xi_j=e^{i k_j}-1$ after contraction by $\overline\xi$, divided by $|\xi|^2$. Its leading homogeneous symbol is exterior multiplication by $k$ after contraction by $k$, divided by $|k|^2$. On each annulus $|k|\asymp l\le1$ their difference has derivatives of order $a$ bounded by $C_a l^{1-a}$ by Taylor expansion and rescaling. Bounded lattice shifts multiply the symbol by a smooth phase equal to one at zero and preserve this bound.
+
+After a smooth cutoff near zero the inverse transform of the difference costs
+\[
+             C\sum_{l=1,1/2,\ldots} l^5(1+l|z|)^{-6}
+                          \lesssim |z|^{-5}.
+\]
+This uses six integrations by parts on each annulus. The complementary lattice piece is smooth periodic. The complementary continuum piece has integrable sixth derivatives, giving the same $O(|z|^{-6})$ decay off the origin by distributional differentiation. The inverse transform of the full homogeneous symbol is the signed second derivative combination of $1/(4\pi^2|z|^2)$ in XX, DXLIII.8, giving the displayed matrix.
+
+Thus replacing either cross pairing by its continuum expression costs $O(r^{-9})$ in the covariance. The two pairings give equal contributions for symmetric coefficient matrices. The two factors $1/2$ and the color sum yield $d/2$, exactly the coefficient in $F$. In particular
+\[
+                |C(y,m)-F(y,m)|
+    \lesssim r^{-8-\delta}+r^{-4}t^{-4},\qquad 1\le r\le ct.       \tag{U3}
+\]
+At bounded $r$ use the uniform face moments. This pointwise estimate contains the signed version of (O4) on the complementary products.
+
+\pagehead{DLXXI \quad / \quad 6}{Sum before inverting the transfer}
+At $r>20t$ the two collar conditionings give $D=0$. Throughout $r\le20t$, $|C^{\rm out}|\lesssim t^{-8}$ by (Y10a). For $ct<r\le20t$ one has $|C|\lesssim r^{-8}$ from the two collar bounds at radius $\lfloor r/100\rfloor$. Enlarge the constant in (U3) on this annulus, where $r/t$ is bounded below. On all remaining lifts, $D$ vanishes and $|F|\lesssim r^{-8}$. Since $C_*$ is large this proves
+\[
+             |D(y,m)-F(y,m)|\lesssim r^{-8-\delta}+r^{-4}t^{-4}
+                         \quad\text{on }\mathbb Z^3 .
+\]
+Summing by spatial shells yields (U1), including lags beyond the cutoff.
+
+Use phase $e^{iq\cdot y}$ with $q\in[-\pi,\pi)^3$ on the torus grid. The Fourier sum of the samples of $F$ differs from its continuum spatial transform by $O(m^{-11})$ uniformly in $q$. Indeed the spatial derivatives of order six have one-norm $O(m^{-11})$ by scaling, so the translates at $q+2\pi l$, $l\in\mathbb Z^3\setminus\{0\}$, cost $O(m^{-11}|l|^{-6})$ each. Periodizing the transform gives the sample sum by Fourier inversion and absolute convergence.
+
+With $p=bq$ and $H_{(p,iE)}$ as in XXII, DLX.3, the transform times $b^5$ is
+\[
+       \int_0^\infty e^{-m E/b}H_{(p,iE)}(S,T)\,\dd E
+\]
+by homogeneity, for all $b\ge1$. For entry probes $S,T$ let $J_S,J_T$ denote their axis products $J^{\alpha\gamma}$ of DLX.1. The Fourier cost of restoring $C^{\rm out}$ is at most $C t^{-8}\sqrt{J_S J_T}$ by that argument, at every lag. For bounded combinations take the respective maxima over the pairs used.
+
+\pagehead{DLXXI \quad / \quad 7}{One estimate for all positive moments}
+The Fourier sum of $C$ at lag $m$ is $\langle g_{S,q},K^{m-1}g_{T,q}\rangle$. This is why $JTJ$ was used from the outset. Set $m=n+1$. The integral on page 6 changes by at most $C b^5 n^{-6}$ on replacing $m$ by $n\ge1$. Indeed the absolute density is bounded by $C E^4$ uniformly in $p$ by its polynomial formula on $|p|\le E$, and $1-e^{-E/b}\le E/b$. Thus, for every integer $n\ge1$,
+\[
+ \boxed{\begin{aligned}
+ &\left| b^5\langle g_{S,q},K^n g_{T,q}\rangle-
+    \int_0^\infty e^{-nE/b}H_{(bq,iE)}(S,T)\,\dd E \right|\\
+ &\hspace{12mm}\lesssim
+      b^5\left(n^{-5-\delta}+n^{-1}t^{-4}
+                           +t^{-8}\sqrt{J_S J_T}\right) .
+ \end{aligned}}                                                   \tag{U4}
+\]
+In particular for $n\ge c_0 b$ with fixed $c_0>0$, the error is at most
+\[
+            C_{c_0}\big(b^{-\delta}+(b/t)^4+
+                          b^5t^{-8}\sqrt{J_SJ_T}\big).
+\]
+For the three probes of (O4), $J_S=J_T=t^3$ at all momenta. The same bound up to constants holds for all twenty-one products when $|1-e^{iq_i}|\gtrsim 1/t$ in every axis. In both cases $b\le t$ suffices to absorb the last term into $(b/t)^4$.
+
+If $b$ is real and $n=j\lfloor b\rfloor$ for any integer $j\ge1$, $b\ge2$, one may replace $n/b$ by $j$ in the integral at additional cost $O(b^{-1}j^{-5})$. Use $|j-n/b|\le j/b$ and the derivative bound $C j^{-6}$ on $[j/2,j]$. The error is thus uniform in the number of positive moments. Coefficients in linear combinations of those moments must still be charged.
+

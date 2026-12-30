@@ -1,0 +1,57 @@
+\pagehead{DXVII \quad / \quad 3}{A single threshold for the whole array}
+Let $A_t$ be the centered real zero mode at time $t$, bounded by $L$. In this calculation write $V=\E A_0^2>0$ and $C=\E A_0 A_s$ for the two spatial sums $\widehat C_0(0)$ and $\widehat C_s(0)$. Take a positive even lag $s$. Draw one independent threshold $T$ with density $|t|/L^2$ on $[-L,L]$. Compare the two bits
+\[
+           \mathbf1_{\{A_0>T\}},\qquad \mathbf1_{\{A_s>T\}} .
+\]
+Let $d_s$ be their disagreement probability and $d_*$ its value for independent readings, still using the same threshold. Put $\eta=d_s/d_*$.
+
+\sub{A test for fractional loss}
+For $w(x)=x|x|$ integration over $T$ gives $J_s=L^2d_s=\tfrac12\E|w(A_0)-w(A_s)|$. Since
+\[
+ \tfrac12(x-y)^2\le |w(x)-w(y)|\le |x-y|(|x|+|y|),
+\]
+Cauchy--Schwarz gives $(V-C)/2\le J_s\le\sqrt{2V(V-C)}$. For independent samples the triangle inequality sharpens the upper bound to $V$, so $V/2\le J_*=L^2d_*\le V$. In particular
+\[
+                 \boxed{\quad\eta^2/8\ \le\ 1-C/V\ \le\ 2\eta.\quad}
+\]
+One needs a positive fraction of the independent crossing rate. Both probabilities can be very small.
+
+\sub{What the bit remembers}
+Condition on the entire middle slice $X=X_{s/2}$. Write
+\[
+ \delta_t=\Pr(A_0>t\mid X)-\Pr(A_0>t),\quad
+ D_X=\int_{\R}2|t|\delta_t^2\,\dd t .
+\]
+Given $X$, reversibility and the Markov property make the endpoint readings independent with the same law. For each fixed threshold the decrease in disagreement from independence is twice the variance of its conditional success probability. Hence
+\[
+ D=J_*-J_s=\E D_X\ge0,\qquad
+ m=|\E[A_0\mid X]|=\left|\int_{\R}\delta_t\,\dd t\right|,
+ \qquad \E m^2=C .
+\]
+The next step controls the full scalar prediction from this integrated bit prediction without a factor growing with the size of the array.
+
+\pagehead{DXVII \quad / \quad 4}{The logarithmic cost of a threshold}
+If $D=0$, then $C=0$. Otherwise put $a_0=2+\log(4V/D)$. We claim
+\[
+                  \boxed{\quad C\le D\,[a_0+\log(2a_0)].\quad}
+\]
+Thus $\eta\to1$ implies $C/V\to0$, since $D/V\le1-\eta$.
+
+\sub{Choosing scales inside the proof}
+For $m>0$ split the integral defining $m$ at $|t|=am$ and $|t|=Rm$, with $0<a<R$. The inner part costs at most $2am$. Cauchy--Schwarz bounds the middle part by $\sqrt{D_X\log(R/a)}$. The two outer tails together cost at most
+\[
+ \E[(|A_0|-Rm)_+\mid X]+\E[(|A'|-Rm)_+\mid X]
+ \le \frac{\E[A_0^2\mid X]+V}{4Rm}.
+\]
+Here $A'$ is an independent copy of $A_0$. Multiply by $m$, include $m=0$ by the trivial bound and take expectations. This gives
+\[
+                (1-2a)C\le\sqrt{CD\log(R/a)}+V/(2R).
+\]
+If $x=C/D\ge1$, take $a=1/(4x)$ and $R=V/D$. Then $x-1\le\sqrt{x\log(4Vx/D)}$, so $x\le a_0+\log x$. First use $\log x\le x/2$, then substitute $x\le2a_0$ back into the logarithm. The case $x<1$ is immediate.
+
+\sub{A test of sharpness}
+Let $A_t=H_tU_t$ with a stationary symmetric two-state Markov sign of lag-$s$ correlation $1/2$ and independent, freshly drawn amplitudes. Take $U$ with tail $p(t)=\min(1,1/t)$ for $0<t<M$ and zero for $t\ge M$. Then $V=2M-1$ and $C=(1+\log M)^2/2$. Threshold covariance at either sign of $t>0$ is $p(t)^2/8$ almost everywhere. Thus
+\[
+ D=\tfrac12\int_0^M t\,p(t)^2\,\dd t=\tfrac12(\tfrac12+\log M).
+\]
+Consequently $C/D=\log(V/D)+\log\log(V/D)+O(1)$ as $M$ grows. This example tests the general bound. The bit still uses the full array, and its Wilson crossing rate needs a separate estimate.

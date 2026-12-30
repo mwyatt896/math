@@ -1,0 +1,57 @@
+\pagehead{DXXIII \quad / \quad 1}{Dependencies of the finite-volume argument}
+The strongest estimate for the ordinary square in this note is (8). It uses a smaller portion of XVII than the estimate for general bounded patches. The following identifies the local inputs for checking it.
+
+\sub{The field and the variations}
+Use the trace metric $d(U,1)^2=2V(U)$ and the induced Lie norm. The smooth equivariant logarithm $\ell$ is exact near identity and cut off outside the chart. Products $P_x$ follow coordinate paths in one fixed order from the chosen root. In this frame each tree edge is identity,
+\[
+ A_{xy}=P_x U_{xy}P_y^{-1},\qquad
+ X_p=\sqrt\beta\,\ell(P_xU_pP_x^{-1}).
+\]
+Insert $a_e/\sqrt\beta$ by left multiplication in the frame at the tail of edge $e$. The sum of derivatives is $D_a$. If the path uses the edge it ends with its inverse, giving right multiplication with a direction independent of that edge. In all cases the field has zero Haar divergence.
+
+We use XVII (2) for uniformly bounded moments of $\sqrt\beta\,d(U_p,1)$ on finite rings. Sliding a unit step through the later coordinate segments gives the rough bound $C_p\rho_x/\sqrt\beta$ for the transformed edge distance in each fixed moment norm, $\rho_x=1+|x|_\infty$. The two local error estimates in XVII (3)--(4) are
+\[
+ \begin{aligned}
+ \|D_a(\beta S)-\langle da,X\rangle\|_p+\|\langle z,dX\rangle\|_p
+ &\le C_p\beta^{-1/2}\sum_x\rho_x(|a_x|+|z_x|),\\
+ \|D_a\langle f,X\rangle-\langle f,da\rangle\|_p
+ &\le C_p\beta^{-1/2}\|f\|_1 R\|a\|_\infty .
+ \end{aligned}
+\]
+Here $z$ is a three-form and the support of $f$ lies at distance $O(R)$. The first line uses the plaquette gradient and the cube identity. The errors consist of transported-link distances times scaled face fields and quadratic face errors. The second uses the differentiated log and at most $O(R)$ insertions on a path. DXIX.4 uses the local form of the first line.
+
+\pagehead{DXXIII \quad / \quad 2}{An audit of the conclusions}
+\sub{Which hypotheses pay for which bound?}
+{\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule
+Scope & Input and remaining limitation\\
+\midrule
+General patch & XVII (11) and the common exterior give (1). Spatial reflection implies (3)--(5). The worst even component is still allowed to grow.\\
+Ordinary square & DXIX uses XVII (2)--(4), the coordinate frame and the Green estimates. Its long-radius proof does not require a bound on the gap or on spatial mixing. Equation (9) charges the largest scales separately.\\
+Energy family & The recursion needs each derivative order fixed. In (14) the number of rates and the order $J$ are fixed before taking the lattice limit. The large directions may depend on momentum.\\
+Powered classes & The power in (17) must be chosen for the volume and desired accuracy. The original angle can carry information lost by taking powers.\\
+Original classes & The denominator and the joint polynomial space in (20) may still encode the whole long-range response.\\
+\bottomrule
+\end{tabularx}}
+
+\sub{Independent checks}
+The extended-radius argument was rederived from the local variations. The derivative orders in (11), the use of disjoint pairs in (9) and the posterior normalization in (20) were checked separately. The companion scripts exercise finite transfer identities, reflected moments, exact Gaussian coefficients, derivative exponents, noncommuting rotations, posterior changes of density and counterexamples. The archive records the individual counts. No numerical test supplies a uniform field estimate. This draft has no proof-assistant certification or independent external review.
+
+\status{The conclusions concern projections of particular readings. A slow physical state could have very small overlap with all of them. None of the estimates asserts full spectral exclusion.}
+
+\pagehead{DXXIII \quad / \quad 3}{The next unfiltered calculation}
+The near-field power is sharp at separation $16h$, and all pairs through distance $13h^2$ together cost $O(h^{-2})$ per site. The next question is what the spatial transfer does beyond that distance. For the original normalized square, a sufficient target from (7) is a uniform bound on
+\[
+   \sum_{i=1}^l\;\sum_{\substack{2^p\le N_i/2,\ p\ge0\\
+                                   2^pD_i>13h^2}}
+           2^{lp}\,\langle F,\tau_{2^pe_i}F\rangle .
+\]
+The endpoint of the last short shell can also be charged at the near-field rate by (R1). The less restrictive target is the exact sum (6). In either approach, make explicit the cost of paired spatial levels very close in ratio. A bound derived from an assumed positive physical mass or exponential clustering would defeat the purpose. Success here would give fractional loss for a class of observations. Unrestricted records, continuum compactness, nontriviality and the axiomatic limit require further arguments.
+
+\sub{Sources and comparisons}
+\textit{A Mathematical Theory of Puzzles and Intelligence}, Draft 18, chapter 26 and appendices F.8--10 and I.6. \textit{Periodic Wilson Time} XIV, CDLXVIII.6--9, supplies the one-link angular comparison and product divergence argument. XV, CDLXXXV, equation (B8), distributes a real rotation along a coarse link. DXXI combines these ideas in the complex shift. XVII, DIV--DXIII, supplies the cylinder, the local estimates in DV--DVII and the earlier array question.
+
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix}, 1977. K. Osterwalder and E. Seiler, \href{https://www.sciencedirect.com/science/article/pii/0003491678900398}{Gauge field theories on a lattice}, 1978. E. M. Rains, \href{https://doi.org/10.1007/s004400050084}{High powers of random elements of compact Lie groups}, 1997, and \href{https://arxiv.org/abs/math/0008079}{Images of eigenvalue distributions under power maps}. These are background references. No priority claim is made for the calculations here.
+
+A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, p. 6. The original problem asks for a nontrivial theory on $\R^4$ with the stated axiomatic properties and a positive physical gap for every compact simple gauge group.

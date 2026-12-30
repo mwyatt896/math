@@ -1,0 +1,99 @@
+\pagehead{DCXLVI \quad / \quad 1}{Average one spatial link at a time}
+A poor coordinate of a product bridge can determine its entire scalar score. To prevent this, perform the temporal calculation on one link before combining the links. A separate projection argument returns the resulting estimate to the physical transfer.
+
+Use the raw temporal-gauge Wilson kernel of XXVIII, DCXXXVI on a cubic spatial torus with periods at least four. Take a time ring of $Mn$ steps with $M$ even and arbitrarily large. The anchor times are $in$, modulo $Mn$. For each link $e$ let $P_{ie}$ condition on everything outside the variables of $e$ strictly between $(i-1)n$ and $(i+1)n$. Write
+\[
+ h_{ie}=I-P_{ie},\qquad H_e=\sum_i h_{ie},\qquad H=\sum_e H_e .
+\]
+Given all other columns, the column of $e$ has electric transitions with one-site magnetic weights. Integrate its open anchor intervals to obtain a nearest-neighbor chain on the anchors. Its kernels can vary with time.
+
+\sub{Two local hypotheses}
+Require uniformly over the fixed neighboring columns and sufficiently large even $M$ that the sum of the one-anchor resampling projections $I-\E_i$ in this conditional chain have gap at least $0<\eta\le1$. Also bound by $\rho\le1$ the maximal correlation of each adjacent anchor pair given all the other anchors. The next page gives a finite test. Define
+\[
+\begin{aligned}
+ z&=12\big[\tanh((2n-1)\beta_s)+2\tanh((n-1)\beta_s)\big],\\
+ \delta&=\eta-z,\qquad C=2\rho+z.
+\end{aligned}
+\]
+For $\delta>0$ and $C>0$ the physical energy in lattice units satisfies
+\[
+ \boxed{\displaystyle E_{\min}\ge
+       \frac1n\arsinh\left(\frac{\sqrt{\delta}}{C}\right).}        \tag{B1}
+\]
+One can increase $\rho$ to avoid $C=0$. The constants involve one column and its neighboring faces, with no spatial volume factor.
+
+\pagehead{DCXLVI \quad / \quad 2}{A finite test inside a column}
+On the conditional anchor chain at consecutive sites $i,i+1$, use the two-site gap $\gamma_i(x,z)$ of (N1), with ends at $i-1,i+2$. For $x=X_{i-1}$ and $y=X_{i+1}$ form the two tests
+\[
+ \lambda_i^+(x;y),\qquad \lambda_i^-(y;x)
+\]
+as in (N2). On the right use the next $r$ sites after $y$ with potential $\gamma_i(x,Z_1)$. On the left use the preceding $r$ sites before $x$ in reverse order with potential $\gamma_{i-1}(Z_1,y)$. In each direction minimize over the far end. Use the actual conditional kernels in that direction. At $r=0$ minimize just the potential over $Z_1$.
+
+A sufficient condition is that for all $i,x,y$ and all local fields,
+\[
+ \tfrac12(\lambda_i^+(x;y)+\lambda_i^-(y;x))\ge1+\eta .           \tag{B2}
+\]
+Indeed, (N1) is the expansion of a sum of projection squares using each consecutive pair separately. The proof of (N2) conditions on each of the two side intervals separately, which gives (B2) without time homogeneity. Take $M>2r+4$. In particular $\eta=1-2\rho$ works whenever positive.
+
+\sub{Return the interior variables}
+For fixed other columns, the anchor functions reduce $H_e$ since each resampling integrates the anchor and both adjacent open intervals. On their orthogonal complement the gap is at least one. Given all anchors, interiors of distinct intervals are independent. The energy of $h_{ie}$ dominates the cost of refreshing just the interval from $in$ to $(i+1)n$, excluding its ends, because the latter conditions on more variables. Sum over $i$ and use product variance tensorization on each fiber. This bounds the expected variance given the anchors. When $n=1$ there are no private coordinates. We have proved $H_e^2\ge\eta H_e$, also after integrating over all other columns.
+
+\pagehead{DCXLVI \quad / \quad 3}{The cost of crossing a spatial face}
+Label two updates by $a,b$. Condition on variables outside their union. Each projection $P_a,P_b$ then retains only the variables exclusive to the other update. Let $c_{ab}$ bound the maximal correlation of the two exclusive sets in every such law. On the centered fiber let $U$ be the sum of the two retained function spaces. On $U$ the operator $P_a+P_b$ lies between $1-c_{ab}$ and $1+c_{ab}$ in form order, by the Gram matrix of the addition map on the direct sum. We may use strict bounds below one at fixed parameters by strict positivity and compactness, then enlarge them. On $U^\perp$ inside the centered fiber both residuals are the identity.
+
+Thus $(h_a+h_b)^2\ge(1-c_{ab})(h_a+h_b)$. Also, on $U$,
+$\|h_a h_b\|\le c_{ab}$ since $h_a h_b=(h_a+h_b-I)h_b$. On the complementary centered space $P_b=0$. On $U$, expand $h_aP_b=h_a-h_ah_b$. Both sides annihilate constants. Taking conditional second norms, then using the triangle inequality over the exterior, gives
+\[
+                 \|h_a P_b F\|\le\|h_a F\|+c_{ab}\|h_bF\|.       \tag{B3}
+\]
+For adjacent updates of one link the exclusive sets communicate through their two adjacent anchors. Given the two anchors, the exclusive tails are independent and their respective laws depend only on the nearer anchor. Conditional expectation onto those anchors is contractive, reducing the bound to $\rho$. More distant updates of that link have zero cost.
+
+\sub{Different links}
+If two links share a face and their intervals share $L$ time sites, the cross term in the log density has oscillation at most $2L\beta_s$. Two conditional rows in either direction have log ratio oscillation at most $4L\beta_s$. Thus each conditional map contracts oscillation by $\tanh(L\beta_s)$ by the density bound in DCXXXVI.2. Composing with its adjoint and taking powers on centered bounded functions gives $c_{ab}\le\tanh(L\beta_s)$ by the spectral theorem and density. Other pairs of distinct links have zero cost. Each link has twelve neighbors with overlap lengths $2n-1,n-1,n-1$ at the three relevant shifts. Hence the spatial row sum is at most $z$.
+
+\pagehead{DCXLVI \quad / \quad 4}{A sweep returns to the physical transfer}
+Expand $H^2$ by columns. Within each column use $H_e^2\ge\eta H_e$. For each unordered pair across columns the anticommutator is bounded below by $-c_{ab}(h_a+h_b)$ by page 3. Hence $H^2\ge\delta H$. The ring law has positive bounded density above and below at fixed size. Functions unchanged by all updates are constant by product equivalence, giving the gap $\delta$.
+
+Order the projections $P_a$ by taking all even centers first, then all odd centers. Let $V$ be their product in order of application, $u$ a centered input, and $d_b$ the norm removed at step $b$. Then $\sum_b d_b^2=\|u\|^2-\|Vu\|^2$. Immediately after step $a$ its residual vanishes. By (B3),
+\[
+ \|h_a Vu\|\le\sum_{b>a}c_{ab}d_b,\qquad
+ \delta\|Vu\|^2\le C^2(\|u\|^2-\|Vu\|^2).
+\]
+The last step uses the row and column sums of the upper triangular matrix. Indeed Cauchy--Schwarz bounds each squared sum by $C\sum_{b>a}c_{ab}d_b^2$, and summing over $a$ costs at most one more $C$. This is the projection sweep argument of
+\href{https://arxiv.org/abs/1602.01210}{Anshu, Arad and Vidick} with individual angle bounds.
+
+Every function of odd anchors survives the first half. Every function of even anchors survives the adjoint of the second half. Their centered correlation is therefore at most $\|V\|_{\mathbf1^\perp}\le C/\sqrt{C^2+\delta}$.
+
+Take sums on the two parities of a physical eigenfunction with normalized stride eigenvalue $s>0$. By the ring trace calculation (K3) applied upstairs, variance per parity site tends to $(1+s^2)/(1-s^2)$ and cross covariance per parity site to $2s/(1-s^2)$, summing even and odd lags respectively. The physical eigenfunction lifts since the unique positive raw ground state is gauge invariant and the transfer commutes with gauge transformations. Thus $\operatorname{sech}(-\log s)=2s/(1+s^2)\le C/\sqrt{C^2+\delta}$, proving (B1). The sweep avoids an invalid upper bound of a sum of one-link variances by the full-slice variance.
+
+\pagehead{DCXLVI \quad / \quad 5}{Wilson bounds at a fixed spatial spacing}
+Given neighboring columns, a single-link magnetic weight at one time has log oscillation at most $8\beta_s$. Between neighboring anchors the open-interval kernel differs from free $n$-step convolution by an integrated tilt with log oscillation at most $8(n-1)\beta_s$. Endpoint factors can be assigned to the single-site weights. Using the free convolution bound of DCXXXVI.2 and the conditional row argument on page 3 gives
+\[
+ \rho\le \tanh\left(\frac{\beta_t D_G^2}{4n}+4(n-1)\beta_s\right).
+\]
+This is uniform in all neighboring columns. For $\beta_t=\sigma/a$, $\beta_s=ga$, $\ell=\sigma D_G^2/2$, $a=\ell/n$ and $g\ell\le1/2000$, take $\rho=.465$. Then $z\le.024$, $\delta\ge.046$ at depth zero and $C\le.954$. The energy divided by $a$ exceeds $1/(5\ell)$. This illustrates the comparison on interacting Wilson links. XXVIII already gives a wider small-coupling range.
+
+\sub{Stability of a deeper local certificate}
+Suppose a homogeneous free column passes (B2) at depth $r$ with margin $\eta_0$. Suppose the added single-time log weights have oscillation at most $b$. A sufficient lower bound on the left side of (B2) after tilting is
+\[
+ (1+\eta_0)\exp\{-b[(3n-1)+((r+1)n-1)]\}.                     \tag{B4}
+\]
+Indeed a fixed-end pair bridge has $3n-1$ interior time sites. Comparing unnormalized integrals in the variance quotient costs at most the ratio of the largest and smallest total weights. The side bridge similarly has $(r+1)n-1$ sites. Compare its potential and its projection energies as infima of squared errors, as in (N4), using the worse factor for their nonnegative sum. For $r=0$ just the first cost suffices. The proof needs uniformity only over the local fields on these intervals. Strong magnetic interactions can still defeat the spatial estimate.
+
+\pagehead{DCXLVI \quad / \quad 6}{A strict separation with interacting columns}
+Take $d\ge30$ binary columns on a circle, stride one. Start with the chain in XXVIII, DCXXXIX.3, with stationary mass $1/50$ at one and second eigenvalue $.15$. Tilt its product ring measure at each time by
+\[
+         \exp\left\{.005\sum_{j=1}^d\mathbf1_{\{x_j=x_{j+1}\}}\right\}.
+\]
+The transfer is the reversible product kernel with half tilts on both sides. It remains positive definite. This is a finite comparison model.
+
+Each column sees a log weight of oscillation at most $.01$. Use $r=1$ and $\eta_0=.08$ from (N3). Equation (B4) gives a local margin at least $1.08e^{-.03}-1$. Two spatial neighbors cost $z\le2\tanh(.005/2)<.005$ by page 3. Thus $\delta>.042$ and $C\le2.005$ even using $\rho=1$. Equation (B1) gives energy above $.10$ uniformly in $d$.
+
+\sub{Why the scalar test fails at every depth}
+Set $x=y=\mathbf1$. If any coordinate of $z$ equals one, the two-site full-slice score satisfies $\gamma(x,z)<.965e^{.02}<.985$. Indeed test only the two interior bits of that column. Conditioning on the other columns can only decrease the numerator for this trial. Integrating out the other columns tilts the two-bit law by a density with maximum-to-minimum ratio at most $e^{.02}$, from the two incident spatial edges at both interior times. Use the free pair minimizer in the quotient.
+
+Under the stationary transition out of $y$, condition also on the slice after $z$ and all other bits of $z$. Each bit equals one with probability at least $e^{-.01}(.167/1.15)>.14$, using the smaller of the two free midpoint probabilities. Successive conditioning bounds the chance of all zeros by $.86^d$. The constant trial averaged over the far end in (N2) now gives for every depth
+\[
+              \Delta_r\le .985+1.015(.86)^d-1<0.
+\]
+The strict separation survives a nonzero interaction. This example gives no estimate at weak bare gauge coupling.

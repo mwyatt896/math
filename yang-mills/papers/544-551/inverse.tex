@@ -1,0 +1,90 @@
+\pagehead{DXLVII \quad / \quad 1}{Two exact spatially local forms}
+Fix $\beta>0$ and finite spatial periods. Let $g_i$ predict the real centered Wilson cell $D_i$ at the end of its unit slab, and $\mu_q$ be the spectral measure in $K$ of its unit spatial Fourier sum. Define
+\[
+ \begin{aligned}
+ L_{ij}&=\E[D_iD_j]-\langle g_i,K^{-1}g_j\rangle,\\
+ B_{ij}&=\langle K^{-1}g_i,K^{-1}g_j\rangle-\langle g_i,g_j\rangle.
+ \end{aligned}
+\]
+Both forms have finite spatial range independent of $\beta$ and volume. In particular
+\[
+ 0\le B(q)=\int (\lambda^{-2}-1)\,\dd\mu_q(\lambda)\le C_\beta.
+\]
+Here $C_\beta$ is uniform in all spatial periods. It can grow exponentially in $\beta$ in the argument below. Inverse powers are at transfer level zero, the high-energy end.
+
+Work in temporal gauge on the gauge-invariant subspace of Haar $L^2$. The transfer is $T=MCM$, with $M$ the positive half spatial weight and $C$ the product of link convolutions by $k(U)=e^{-\beta V(U)}$. These preserve the invariant subspace. Temporal links are absorbed at one endpoint by a gauge change, also in the cell insertions. Let $T\psi=\Lambda\psi$ with unit positive $\psi$. Under multiplication by $\psi$, $K$ becomes $T/\Lambda$ and $g_i$ becomes $F_i\psi/\Lambda$, for the transfer insertion $F_i=MC_iM$ made by multiplying the convolution kernel by $D_i$. The symmetry under time reversal makes $F_i$ self-adjoint.
+
+The insertion $C_i$ is a linear combination of $C$, spatial endpoint multipliers times $C$ on either side, and products with one link kernel replaced by $-\beta\partial_\beta k$. This uses the Wilson action itself. On smooth functions we use the two operators
+\[
+ A_i=M^{-1}(C^{-1}C_i)M,\qquad
+ A_i^\dagger=M(C_i C^{-1})M^{-1}.
+\]
+They are mutually adjoint on this core. Neither $C^{-1}$ nor $T^{-1}$ is assumed bounded.
+
+\pagehead{DXLVII \quad / \quad 2}{Why the inverse products are legitimate}
+Take $\tau=\rho\oplus\bar\rho$ of dimension $D$. For an irreducible $\pi$ of dimension $d_\pi$, write $m_{\pi n}$ for its multiplicity in $\tau^{\otimes n}$. The single-link convolution coefficient is
+\[
+ c_\pi=e^{-\beta}\sum_{n\ge0}\frac{(\beta/D)^n m_{\pi n}}{d_\pi n!}>0.
+\]
+Indeed the coefficients of tensor powers form a self-adjoint separating algebra by faithfulness, hence are dense, so every irreducible occurs by orthogonality. Normalize these summands to the law of $N$ and write $n_\pi$ for the first contributing index. The ratio of the term at $n_\pi+j$ to the first is bounded by $D^{n_\pi}\beta^j/j!$. For $j\ge C(1+n_\pi+\beta)$ this is at most $e^{-j/2}$, so $\E_\pi N\le C(1+n_\pi+\beta)$.
+
+The least occurrence obeys $n_\pi\le C(1+\sqrt{\mathcal C_\pi})$ for quadratic Casimir $\mathcal C_\pi$. Indeed, on the simply connected cover a common positive multiple of each fundamental weight descends through the finite center. Subtract those multiples from the dominant weight leaving one of finitely many allowed remainders. The corresponding finite list of representations occurs in fixed tensor powers. The highest weights add under the Cartan component of tensor products, and their coordinate sum is bounded by the stated Casimir expression.
+
+For $\sigma$ occurring in $\pi\otimes\tau$ we have $m_{\sigma,n+1}\ge m_{\pi n}$ and $d_\sigma\le D d_\pi$, hence
+\[
+ c_\sigma\ge c_\pi(\beta/D^2)\,\E_\pi[(N+1)^{-1}].
+\]
+Jensen's inequality and self-duality give polynomial bounds for both ratios. Also $-\beta c'_\pi/c_\pi=\beta-\E_\pi N$. Thus on each affected link the differentiated kernel divided by $C$ and conjugations of spatial multipliers by $C$ preserve smooth functions. Indeed multiplication by a matrix coefficient only couples the neighboring labels above, whose dimensions and counts grow at most polynomially by the dimension formula. The rapid Peter--Weyl decay of smooth inputs survives. Only a fixed number of links is involved, with bounds polynomial in $\beta\ge1$ from some fixed Sobolev norm into $L^2$.
+
+\pagehead{DXLVII \quad / \quad 3}{Locality and its cost}
+The operator $C^{-1}C_i$ acts only on the spatial links used by the cell. All factors of $M$ on plaquettes disjoint from these links cancel, leaving a bounded halo for $A_i$ and $A_i^\dagger$. The smooth positive state $\psi$ satisfies
+\[
+ TA_i\psi=F_i\psi,\qquad A_i^\dagger\psi=F_i\psi/\Lambda .
+\]
+Consequently $K^{-1}g_i$ exists and corresponds to $A_i\psi$. For disjoint halos the two operators at different sites commute on smooth inputs, so
+\[
+ \langle A_i\psi,A_j\psi\rangle
+ =\langle\psi,A_i^\dagger A_j\psi\rangle
+ =\langle A_j^\dagger\psi,A_i^\dagger\psi\rangle.
+\]
+All variables are real. This proves the assertion for $B_{ij}$. With $C_{ij}$ the kernel weighted by $D_iD_j$, the other difference is
+\[
+ L_{ij}=\Lambda^{-1}\langle M\psi,(C_{ij}-C_i C^{-1}C_j)M\psi\rangle .
+\]
+For disjoint link supports the two products coincide tensor factor by tensor factor.
+
+For fixed local derivatives of order $k$, differentiating $T\psi=\Lambda\psi$ gives $|\partial^k\psi|\le C_k(1+\beta)^k\psi$, since only boundedly many Wilson factors vary and the kernel and state are positive. The fixed Sobolev estimates on page 2 applied in the halo, with the local multipliers $M^{\pm1}$, therefore give $\|A_i\psi\|_2\le Ce^{C\beta}$ for $\beta\ge1$. This bound and finite range give the claim uniformly in spatial size.
+
+With $x=1-\cos t$, $z=(1-\lambda)^2/(2\lambda)$, the slab moment formula now gives
+\[
+ S_{DD}(q,t)= L(q)+\int\frac{\dd\nu_q(z)}{x+z},
+ \qquad \dd\nu_q=\text{image of }\tfrac12(\lambda^{-2}-1)\dd\mu_q .
+\]
+Its total positive mass is $B(q)/2$. In particular $0\le C_n(q)-C_{n+h}(q)\le hB(q)/2$ for $n\ge1$, by $1-\lambda^h\le h(1-\lambda)$. No low-energy weight at zero momentum follows from this first difference alone.
+\pagehead{DXLVII \quad / \quad 4}{A redistribution preserving both identities}
+At the covariance level even both finite-range forms and exact susceptibility permit changing the positive bands at zero momentum. Start from the spatial periodization of the reference $G$ of XX, and alter only the uniform spatial frequency. Here we verify temporal positivity in that sector explicitly.
+
+Use $p_i=2\sin(k_i/2)$ and $\omega=2\operatorname{arsinh}(|p|/2)$. For a pair of cell faces with slab displacement $n\ge1$, the spatial Fourier projection of XX, DXXXVIII.9 equals $A_{ij}(k)e^{-n\omega}$, using face indices $i,j$. Indeed the scalar denominator contributes $e^{-n\omega}/(2\sinh\omega)$, and expanding both differences only shifts the time indices to nonnegative lags. Endpoint offsets lie inside the two slabs. Thus by Parseval
+\[
+ C_n^G(0)=\frac d{32}\sum_{i,j}\int
+ |A_{ij}(k)|^2 e^{-2n\omega}\frac{\dd^3k}{(2\pi)^3}.
+\]
+The measure in $C_n=\int\lambda^{n-1}\dd\mu$ uses $\lambda=e^{-2\omega}$ and one extra factor $e^{-2\omega}$. One equal spatial $(1,2)$ pair has $A=(p_1^2+p_2^2)/(2\sinh\omega)$. On a fixed angular cone at small radius $s=|k|$, $A\ge cs$ and $\partial_s(2\omega)\asymp1$. This gives $\dd\mu_G(E)\ge c E^4\dd E$ for sufficiently small positive $E=-\log\lambda$. Hence $\dd\nu_G(z)\ge c' z^2\dd z$ there since $z=\cosh E-1$.
+
+The spatial contact identity of this model can also be seen directly. Continue the positive-lag expression to $n=0,-1$. For scalar Green terms with a negative integer time argument $-j$, the continued value differs from the true one by $\sinh(j\omega)/\sinh\omega$, a polynomial in $\cosh\omega=1+|p|^2/2$. Each such correction has bounded spatial support. Squaring at the same displacement preserves that support for the difference. This accounts for the contact at $n=0$ and the difference between continued $n=-1$ and actual $n=1$ by time reversal.
+
+\pagehead{DXLVII \quad / \quad 5}{A change invisible to the pressure}
+Let $a_i$ be independently uniform in $[1,2]$, $[4,5]$, $[8,9]$, respectively. For a small fixed $c>0$, add to $S(0,t)$ the nonnegative term below, with $x=1-\cos t$.
+\[
+ F_b(x)=c b^{-8}\E_a\frac{x}{\prod_{i=1}^3(x+a_i/b^2)} .
+\]
+It vanishes at $x=0$ and is $O_b(x^{-2})$ at infinity. Thus it does not change the susceptibility, contact $L$, or total mass $B/2$ of the Stieltjes measure. In detail its signed perturbation in that measure is
+\[
+ \Delta\nu=cb^{-6}\E_a\sum_{i=1}^3
+ \frac{-a_i}{\prod_{j\ne i}(a_j-a_i)}\,\delta_{a_i/b^2}.
+\]
+The signs are $-,+,-$, and the bounded residues sum to zero for each triple. Its density has magnitude at most $Ccb^{-4}$ on the three intervals. By page 4, choosing $c$ sufficiently small preserves positivity of $\nu$ and $\mu$ for all large $b$.
+
+The central interval of scaled energies $bE$ is strictly separated from the other two for large $b$. On it the positive mass in $\nu$ grows by at least $c'b^{-6}$, and $2/(\lambda^{-2}-1)\asymp b$. Thus a fixed positive band of $\mu$ changes by at least $c''b^{-5}$. The uniform spatial pattern is the only one changed. At a single site the increase in variance is $O(b^{-5}/v)$, since $F_b(x)\le C b^{-4}(1+b^2x)^{-2}$ and $x\asymp t^2$ on $[-\pi,\pi]$. For $v\gg r^8/b^5$ this fits the small local residual budget. Spatially the additional covariance is constant at every fixed time displacement, with nonnegative temporal Fourier transform.
+
+\status{This is a test of covariance constraints. No local Wilson action giving these modified data has been constructed. In particular the centered marked field need not obey the Wilson integration identities.}

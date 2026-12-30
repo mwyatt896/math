@@ -1,0 +1,80 @@
+\pagehead{DXCII \quad / \quad 1}{Recover the cost of the perimeter}
+Under (R1)'s period hypotheses, put $N=mn$, $l=m+n$ for an embedded rectangle with each spatial side at most half its period. We obtain at each fixed moment order $p$
+\[
+   \boxed{\|\operatorname{dist}(W,1)\|_p
+               \lesssim_p \sqrt l/B + N/B^2 .}                    \tag{R5}
+\]
+Use the smaller of this and (R1). It suffices to treat $N\le B^2$. Use the same common planar tree as on DXCI.1. For a unit Lie vector $u$ put $Y=\sum_{j\in I}\langle u,X_j\rangle$ on the sheet, and $V=\sum_{i\in I} V_i^u$ from (R2). Here $V$ denotes a derivative. The deterministic reference value is
+\[
+    D_I=\langle {\bf1}_I,dd^*G_0{\bf1}_I\rangle
+         =\langle d^*{\bf1}_I,G_0 d^*{\bf1}_I\rangle\le C l .
+\]
+Lift the sheet to the infinite lattice in the same orientation. The boundary current $d^*{\bf1}_I$ has four straight sides. The kernel $|G_0(z)|\le C(1+|z|)^{-2}$ sums to a constant along any such side from any edge. This proves the bound.
+
+For the cutoff radius $R=\lfloor\beta^{1/4}\rfloor$ in (R2), the corresponding deterministic sum $\sum_{i,j\in I}(da_i)_j$ differs from $D_I$ by $O(N R^{-2})$. The kernels coincide up to radius $3R-O(1)$ and the power-four bound is summable on the plane with tail $O(R^{-2})$. Periodic wrap cannot shorten within-sheet separations in the two active coordinates.
+
+\status{A bound by the sum of absolute values before summing the derivative would have given an area term in place of $D_I$.}
+
+\pagehead{DXCII \quad / \quad 2}{Use the same color twice}
+We show
+\[
+ \boxed{\|VY-D_I\|_p\lesssim_p
+               N/B+N\sqrt l/B+N\sqrt{Nl}/B^2 .}                \tag{R6}
+\]
+Take the separate tree at $i$ with the same order of axes as the common tree. For a sheet edge at $x$ the two paths from the common root through $i$ and directly to $x$ differ, after cancellation, by a rectangle of area $\le C l(1+|x-i|)$. Indeed the first-coordinate run from $i$ must pass only the earlier second-coordinate run to $i$. Only nonzero insertion weights require this comparison. The lifts there are unambiguous since $|x-i|\le 5R+O(1)$ on the support. Thus for the rotation $O_{ix}$ relating the two insertion frames, (R1) gives
+\[
+       \|O_{ix}-I\|_p\lesssim_p
+                   \sqrt{l(1+|x-i|)}/B.
+\]
+This also applies when either run is reversed. Each transformed sheet edge differs from identity by $O_p(\sqrt l/B)$ by the width-one case.
+
+For the direct derivative of $X_j$ the four insertions therefore give the deterministic curl $(da_i)_j u$ plus an error
+\[
+           O_p\big(k(i-j)\sqrt{l(1+|i-j|)}/B\big).
+\]
+Use smoothness of the log and the short prefixes on the face. The kernel with the additional square root remains summable in two dimensions, giving the middle term of (R6).
+
+In the path derivative, the bracket in the $u$ component vanishes if the generator is $u$. Subtract $u$ from $O_{ix}u$ before estimating. At edge $x$ group the sum of all $X_j$ whose paths use that edge. Its $2p$ norm is at most $C_p\sqrt N$ by (R3). The generator has the extra factor $k(i-x)/B$. Summing the same convergent kernel gives $C_p N\sqrt{Nl}/B^2$. Adding the cutoff error proves (R6).
+
+\pagehead{DXCII \quad / \quad 3}{A Gaussian law on growing squares}
+For even $p$, integrate one factor of $Y$ in $\E Y^p$ by (R2). The point errors cost $C_p(N/B)\|Y\|_p^{p-1}$. The derivative term costs $C_p\|VY\|_{p/2}\|Y\|_p^{p-2}$. Since $l\le 2N$ and $N\le B^2$, (R6) gives
+\[
+                 \|Y\|_p\lesssim_p \sqrt l+N/B.
+\]
+The ordered product proof of DXCI.5--6 also gives
+\[
+              W-I_\rho=B^{-1}\sum_{j\in I} X_j+O_p(N/B^2).
+\]
+Indeed on $Z\le1$ the error after the linear piece is $O(Z^2)$, and the same holds on $Z>1$ by unitarity and the definition of $Z$. The difference between that piece and the scaled sum costs $O_p(N/B^2)$ by the single-letter expansion. This proves (R5). Here $I_\rho$ in a matrix expression denotes the identity.
+
+\sub{A growing square}
+Let $m=n=h\to\infty$, $h=o(\beta^{1/3})$ under the same geometric hypotheses. Define $g_*=\sum_{j\in\mathbb Z}G_0(j e_1)>0$. Then
+\[
+ \boxed{\sqrt{\beta/h}\,\ell(W)
+                 \ \Longrightarrow\ N(0,4g_* I_d).}             \tag{R7}
+\]
+There is convergence of every fixed moment. In fact $D_I/h\to4g_*$. Each side gives $g_*$ by dominated convergence. Opposite sides cost $O(1)$ before division by $h$ and adjacent directions are orthogonal. Equation (R6) divided by $h$ tends to zero in all fixed moments. The sum of the point errors divided by $\sqrt h$ tends to zero since $h^{3/2}/B\to0$.
+
+\pagehead{DXCII \quad / \quad 4}{A scale change of the square itself}
+For $Y_0=Y/\sqrt h$ and each positive integer $k$, the integration thus gives
+\[
+ \E Y_0^k=(k-1)4g_*\,\E Y_0^{k-2}+o(1)
+\]
+for $k\ge2$, with first moment tending to zero. The moment bounds on page 3 justify every pairing by H\"older. The Gaussian is moment determinate and the argument holds in every fixed color direction. The product approximation and smooth log transfer the conclusion to (R7), using inversion or conjugation of the based loop as necessary. One may work at the root with the oriented loop of DXCI.1. Reversal preserves the centered Gaussian law and changes of base preserve the conjugation-invariant law by gauge invariance and equality of the conjugacy classes.
+
+In particular
+\[
+       \frac{\beta}{h} V(W)\ \Longrightarrow\ 2 g_*\,\chi_d^2,
+       \qquad
+       \frac{\beta}{h}\E V(W)\longrightarrow 2d g_* .             \tag{R8}
+\]
+The Hessian of $V$ in our metric is the identity. The Taylor errors vanish in moments by (R5) since $\sqrt h/B\to0$. Hence for squares at $h$ and $2h$ on the same trajectory the ratio of their mean actions tends to two. The conclusion concerns the leading fluctuation of thin bare loops. A positive string tension cannot be read from it.
+
+\sub{Effect on the face flux}
+For $s\le B$, (R5) also improves the boundary estimate in (C5). Each child plaquette has fourth norm in distance at most $C(\sqrt s/B+s^2/B^2)$. Thus
+\[
+ \sum_{s<h}\sqrt{2s}\|f_s\|_2
+       \lesssim \sum_{s<h}\big(s^{-1/2}/\beta+s^{5/2}/\beta^2\big)
+       \lesssim 1/\beta+h^{5/2}/\beta^2 .
+\]
+The sum is dyadic. This controls the coefficient of the coboundary before applying any spectral projection. It still costs more at very small energies than the bound based on predicting the flux in DXC.

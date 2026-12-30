@@ -1,0 +1,61 @@
+\pagehead{DCXVI \quad / \quad 1}{A simultaneous rate in lattice size}
+For the original family suppose $\pi<a\le5\pi/4$. With fixed $\gamma\in(0,\Delta_*]$ and $N=\lfloor\sqrt{\log b}\rfloor$, (F6) and (D2) allow one sequence with
+\[
+ \begin{aligned}
+   \eta_b &\le \exp[-(\gamma-o(1))\sqrt{\log b}],\\
+   M &\le \exp[(2a+4\gamma+o(1))\sqrt{\log b}],\\
+   D+1,\ S_{\rm count} &\le\exp[(2\gamma+o(1))\sqrt{\log b}].
+ \end{aligned}
+\]
+Here $S_{\rm count}$ denotes the number of spatial triples, unrelated to the exterior cutoff in DCXII. The three lags begin $N$ whole slabs in the past. In this example $a=1.1\pi$ and $\gamma=1$ are allowed. The leading exponents of the coefficient price and spatial count are then $2.2\pi+4$ and $2$. The spatial list is the same throughout a given cylinder calculation.
+
+\sub{Allow a little slack for polynomial decay}
+For any fixed small $\delta>0$ in (F5), put $A_\delta=2a+4\gamma+2\delta$. Let $\kappa_\delta>0$ be any exponent for which the unpriced remainder in (F3) at that buffer is $O_\delta(b^{-\kappa_\delta})$. Take $N=\lfloor c\log b\rfloor$ with $c>0$ small enough that
+\[
+ c(2\gamma+3\delta)<.001,\qquad
+             2c(A_\delta+\gamma)<\kappa_\delta .
+\]
+The truncated support in DCXI fits (WM). The remainder times the squared price is $o(b^{-2c\gamma})$, absorbing the polynomial in $N$. This gives
+\[
+         \eta_b\lesssim_\delta b^{-c(\gamma-\delta)},\qquad
+         M\le b^{c A_\delta+o(1)} .
+\]
+The proof does not keep $c$ positive and fixed as $\delta$ tends to zero. The exponent need not have a practical size.
+
+\pagehead{DCXVI \quad / \quad 2}{Separate the observation scale from its spare room}
+The strong powers of $b$ can be relaxed when less growth is needed. Take any real $q=q(b)\to\infty$, $q\le b$, and set
+\[
+ \boxed{\begin{gathered}
+     B\ge b^{7/2}q^{.10},\qquad L_{\min}\ge C_* b q^{.025},\\
+     T=\lfloor b q^{.004}\rfloor,\qquad S=\lfloor b q^{.025}\rfloor .
+ \end{gathered}}                                                   \tag{G}
+\]
+In (WM) allow displacements through $q^{.001}$, endpoint gaps through $b q^{.002}$ and rounding errors through $C q^{.001}$. Then its right side is $C q^{-.01}$. The time factor remains $e^{-u}$ for a separation of $b$ links. In particular (F6) holds for $N=o(\log q)$ with the growth restrictions expressed in $q$.
+
+\sub{Recheck the powers}
+We have $B/S^{7/2}\gtrsim q^{.0125}$. In DCXIII both $H^2/B$ and $nT/B$ are $O(b^{-1.5})$, since $n\le T$. Four positive orders cost $O(b^{-6})$ and the eighth-degree remainder costs $O(b^{-9})$, enough for (L) since $n^4 b\le b^{5.016}$. In DCXIV the normalized frame, action and far-defect errors are bounded respectively by
+\[
+            C q^{-.094},\quad C q^{-.0625},\quad C q^{-.05}.
+\]
+The derivative error is $O(b^{-1.5}q^{-.075})$. Rounding costs $O(q^{.004}/b)$ relatively to the $b^{-8}$ scale. The near count costs $O(q^{.012})$ and the tail $O(q^{-.020})$. These estimates prove the claim. Use $J=\lfloor .001\log q\rfloor$ in DCXV. All displacement caps, upper lag cutoffs and prices there can use $q$ in place of $b$.
+
+Thus $B/b^{7/2}\to\infty$ and $L_{\min}/b\to\infty$ already allow a growing schedule by choosing $q$ sufficiently slowly, subject to grid divisibility. The case $q=b$ recovers the main statement.
+
+\pagehead{DCXVI \quad / \quad 3}{A test with no decoder at all}
+Use (G) and only the fine target. The separated estimates also imply a uniform time profile on the original Wilson cylinders. By (S4) the model density is $d u^4/(64\pi^2)$. Therefore, for $C_0'\le s\le q^{.002}$,
+\[
+       b^5\langle Z_1,K^{\lfloor sb\rfloor}Z_1\rangle
+         =\frac{3d}{8\pi^2 s^5}+O(q^{-.01}).                     \tag{G1}
+\]
+This uses the integral of $u^4 e^{-su}$, equal to $24/s^5$. For each fixed $0<\nu<.002$ the formula has vanishing relative error uniformly up to $q^\nu$.
+
+\sub{What this implies for the first energy}
+Take $s=q^\nu/2$ and $n=\lfloor sb\rfloor$. The ratio of the pairings at $2n$ and $n$ tends to $2^{-5}$. Indeed (WM) permits an endpoint discrepancy of two. If $E_{\min}$ is the bottom positive transfer energy in lattice units, the spectral theorem bounds that ratio above by $e^{-nE_{\min}}$. Hence
+\[
+                      n E_{\min}\le5\log 2+o(1).
+\]
+The estimate is an upper bound. It cannot exclude arbitrarily light states.
+
+In fact $b q^\nu E_{\min}\to0$ by first using any larger exponent strictly below $.002$. These statements concern the shrinking weak-coupling window of (G). At a putative physical lattice spacing $\alpha$ with $\alpha b q^{.002}\to0$, even $E_{\min}=\alpha$ would satisfy these upper bounds. The time interval used by (G1) then shrinks in physical units.
+
+\status{Recovering a fine signal and proving a positive physical gap ask for different estimates. A proof of the latter must exclude all lower energies in the reconstructed physical spectrum.}

@@ -1,0 +1,151 @@
+\pagehead{CDLXXXIII \quad / \quad 1}{Rare cap events and rare walls}
+The unconditional screening estimate (S1) in XIV leaves open the cost relative to the probability of a rare cap question. Here is a distinction for the original Wilson action. At typical walls the screening can hold in likelihood ratio, simultaneously over all cap events. Exceptionally frustrated walls can preserve a bit almost perfectly, even at large depths. The second assertion below is for a fixed grid size.
+
+\sub{Setup and statement}
+Use the two disjoint collars of XIV, CDLXV. Each has depth $d$, and $M$ counts cells in both, with side lengths in $[h,2h]$, $h\ge2$. The wall record $W$ contains the links in the spatial cut planes and the time links at their vertices. The two exterior arcs between collars, including their caps, are $X,Y$. Delete duplicate wall coordinates once $W$ is specified. Set
+\[
+ \begin{aligned}
+ C_*&=\sup_{\beta>0}Z_{\beta/4}/Z_{3\beta/2},\quad
+ L=8(1+45\log C_*),\qquad n=d-2,\\
+ a&=\exp[-n\exp(-130Lh^6)]+e^{-nh^3/4}.
+ \end{aligned}
+\]
+Here $Z_s=\int e^{-sV(g)}dg$, and $C_*<\infty$ by compactness and the quadratic minimum. Assume $n\ge\max(1,2400\beta)$ and $a<1$. For all walls outside a set of probability at most $p_*=M e^{-nh^3/2}$,
+\[
+ \boxed{e^{-u}\le
+ \frac{dP_{XY\mid W}}{d(P_{X\mid W}\otimes P_{Y\mid W})}
+ \le e^u,\qquad u=2M\artanh a.}\tag{R1}
+\]
+This is a statement about the exact conditional distribution. In particular, at such walls it controls relative errors even for pairs of events with arbitrarily small nonzero conditional probabilities.
+
+\status{Under (S8) with $\beta=O(\log b)$, both $u$ and $p_*$ vanish faster than any inverse power of the refinement parameter $b$. The extra relation between $d$ and $\beta$ in this strengthening was unnecessary for (S1).}
+
+\pagehead{CDLXXXIII \quad / \quad 2}{Compare all fixed caps at once}
+Fix $W$. Integrating internal links gives the conditional joint density of $X,Y$, up to normalization, in the form
+\[
+             l_W(X)r_W(Y)\prod_c K_c(x_c,y_c).
+\]
+Here $x_c,y_c$ are private spatial cap links of one cell, and $K_c$ integrates that cell's internal spatial and time links. Assign purely cap factors to $l_W,r_W$ and omit factors depending only on the walls. A face in either collar cannot meet private links of two cells. In particular, at fixed exterior and walls the resulting internal bridges are independent.
+
+Use two independent rings given $W$. In cell $c$ count only transitions $1\le t\le d-2$, numbering the first transition $0$. Let $U_{ct}$ be the sum over the two copies of temporal face costs at that step and spatial face costs on its next row, including wall faces. This list contains no private cap link. Put
+\[
+ \mathcal B_c=\{\beta\sum_{t=1}^{d-2} U_{ct}>Lnh^3\},
+ \qquad q_c(W)=\Pr(\mathcal B_c\mid W).
+\]
+By (S7), $\E q_c\le e^{-nh^3}$. Indeed each copy separately has the original Wilson marginal, and the list per copy has at most $90nh^3$ distinct faces. Apply (G1) and Cauchy--Schwarz to the two copies exactly as there. Thus $q_c(W)\le e^{-nh^3/2}$ simultaneously for all cells off a set of probability $p_*$ or less.
+
+\sub{The price for pinning}
+Changing the two private caps of a bridge changes at most $2\cdot3(2h)(2h+1)^2\le75h^3$ temporal factors. Since $0\le V\le2$, its unnormalized density changes by a factor in $[e^{-150\beta h^3},e^{150\beta h^3}]$. Normalizing doubles the exponent and taking two copies doubles it again. Thus for any four cap values the paired bridge density is at most $e^{600\beta h^3}$ times the mixture with the original random caps, conditionally on $W$. It follows that $\Pr(\mathcal B_c)$ under any such pinning at a good wall is at most $e^{-nh^3/4}$.
+
+\pagehead{CDLXXXIII \quad / \quad 3}{Convert swaps to a cross ratio}
+For one cell write $K=K_c$. Fix two cap pairs of candidate values $x,x'$ and $y,y'$. Assign each pair to the two copies in either order with fair independent signs before multiplying by the two Wilson densities. The product of the two assignment signs has expectation
+\[
+  \frac{K(x,y)K(x',y')-K(x,y')K(x',y)}
+       {K(x,y)K(x',y')+K(x,y')K(x',y)} .\tag{R2}
+\]
+Cap-only factors cancel. Values may be tagged to distinguish ties.
+
+First make the interior row forest changes from XIV, CDLXV, part 2 in each copy. They leave the pins and wall fixed, preserve Haar on the remaining links and leave every face cost unchanged. Condition on unordered pairs of nodes as in (S4), with the outgoing time links in each node and the first node also carrying the cap assignment. Label the endpoint pairs by their tags. The signs form a single zero-field Ising chain, since each temporal face joins only consecutive nodes and simultaneous interchange preserves the paired action. Summing the internal signs gives conditional expectation $\prod_t\tanh J_{ct}$ for the endpoint sign product. This is the single-cell version of (S5).
+
+Off $\mathcal B_c$, (S6) and Jensen give
+\[
+ \left|\prod_t\tanh J_{ct}\right|
+ \le\exp\left[-\sum_{t=1}^{d-2}e^{-2|J_{ct}|}\right]
+ \le\exp[-n\exp(-130Lh^6)] .
+\]
+Here the two outer bonds are bounded by one. The event uses the actual pair ordering. The law used for (R2) is a mixture of the four pinned bridge laws, so the estimate of part 2 still controls its failure. Hence (R2) is bounded in absolute value by $a$.
+
+It follows that each logarithmic cross ratio is bounded by $2\artanh a$ in absolute value. Add over the cells to bound the logarithmic cross ratio of the full density by $u$. Writing the resulting inequality between the two products of joint densities, then integrating out the primed exterior records, proves (R1). There is no union bound over the possible cap assignments.
+
+\pagehead{CDLXXXIII \quad / \quad 4}{A relative estimate for the predictor loss}
+For any square-integrable $A(X,W)$ and $B(Y,W)$, center at $W$, writing the results $A^\circ,B^\circ$. At good walls (R1) implies
+\[
+ |\E[\overline{A^\circ}B^\circ\mid W]|
+ \le \rho\,\|A^\circ\|_{2\mid W}\|B^\circ\|_{2\mid W},
+ \qquad \rho=\min(1,e^u-1).
+\]
+Indeed subtract one from the density ratio in the product integral. At other walls use Cauchy--Schwarz alone. If $\mathcal B$ denotes the exceptional walls, an additional term
+$\|\mathbf1_{\mathcal B}A^\circ\|_2\|\mathbf1_{\mathcal B}B^\circ\|_2$ therefore suffices above $\rho\|A^\circ\|_2\|B^\circ\|_2$ unconditionally. In particular a relative statement follows for readings whose normalized residuals have uniformly integrable squares as $p_*\to0$.
+
+\sub{Application to (S9)}
+In the notation there, $H_i$ is the predictor on the two earlier caps of a pair of collars, $H_{i+d}$ the projection onto the more distant arc $Y$, and $L_i=\E[H_i\mid W]$. Use $X$ for the nearer arc. At good walls, conditional duality gives
+\[
+ \|\E[H_i\mid Y,W]-L_i\|_{2\mid W}^2
+      \le\rho^2\|H_i-L_i\|_{2\mid W}^2.
+\]
+On bad walls the left side is at most four since $|H_i|\le2$. By nesting and orthogonality, for $v_i=\|H_i\|_2^2$,
+\[
+ \boxed{(1-\rho^2)\|H_i-L_i\|_2^2
+                   \le v_i-v_{i+d}+4p_* .}\tag{R3}
+\]
+This charges only the exceptional-wall probability additively. The within-wall correlation bound enters as a relative correction. It says nothing yet about the transmission of $L_i$ itself.
+
+\pagehead{CDLXXXIII \quad / \quad 5}{A frustrated wall in the Wilson theory}
+We give a counterexample to removing the exceptional walls uniformly. Use $G=\mathrm{SO}(6)$ in its faithful defining representation, $V(g)=1-\tr(g)/6$. This compact connected group has simple Lie algebra. Use a spatial torus of side four and a grid of side $h=2$ in all directions. Use time period $P=2d+2$ with collars $[0,d]$ and $[d+1,2d+1]$. The two exterior arcs have length one each, including their caps as usual. Every spatial row is a cap or an internal row.
+
+\sub{Specify one wall configuration}
+Fix all wall time links to identity and give the shared spatial links the same values in every row. The center of a spatial cell has three odd coordinates. Its six adjacent tips have two odd coordinates. All spatial links except the six arms in each cell are shared. Each arm runs from the center to a tip labelled by $\pm i$, $i\in\{1,2,3\}$ the even coordinate of the tip.
+
+A wall link from a tip of type $i$ to a vertex with even coordinates $i,j$ has value $I$ if $(i,j)$ is a cyclic successor pair $(1,2),(2,3),(3,1)$, and $-I$ otherwise. All remaining shared spatial links have value $I$. This prescription agrees across cells and both orientations. For every face through a center the two wall links multiply to $-I$.
+
+Write $Q_s$ for the arm matrix oriented from center to tip $s$. Omitting wall-only terms, the spatial energy in that cell is
+\[
+   \sum_{\{s,t\}:\, |s|\ne |t|}\left(1+\tfrac16\tr Q_s Q_t^\top\right).
+\]
+The sum runs over twelve unordered pairs. In the normalized Frobenius metric the arms are unit vectors. Choosing one arm of each type gives a triangle whose sum of three inner products is at least $-3/2$, with equality exactly when the three vectors sum to zero.
+
+\pagehead{CDLXXXIII \quad / \quad 6}{The bit is a sign of a plaquette}
+Each pair belongs to two of the eight triangles. Thus the minimum spatial energy per cell is at least six. Its excess above six equals
+\[
+        \frac14\sum_{s=\pm1,t=\pm2,u=\pm3}
+                         \|Q_s+Q_t+Q_u\|_{\rm F}^2/6 .
+\]
+The minimum is attained. Take equal arms within each type and use $I,-I/2+\sqrt3 J/2,-I/2-\sqrt3 J/2$ on the three types, where $J$ is block diagonal with three standard quarter-turn blocks. They are all in $\mathrm{SO}(6)$.
+
+At one selected cell use the oriented spatial plaquette $W_p$ in directions $+1,+2$. At the specified walls $W_p=-Q_{+1}Q_{+2}^{\top}$. For all walls define
+\[
+             A=\operatorname{sgn}\operatorname{Pf}(W_p-W_p^\top).
+\]
+The Pfaffian transforms by the determinant under orthogonal congruence. The bit is gauge invariant and changes sign under simultaneous conjugation by a matrix of determinant $-1$. This symmetry preserves the specified walls and the Wilson measure. The tie set has zero conditional probability since the analytic Pfaffian is nonzero on a minimizing row and the arm density is positive. In particular each row has a balanced bit.
+
+\sub{A definite energy price for a change}
+Let $S$ be the sum of the spatial excesses in a row, and $T$ the temporal cost for a transition inside the collar. If
+\[
+         (S(Q)+S(Q'))/2+T < c_0=1/4096 ,
+\]
+then the bit is the same on the two rows. Indeed write $R=Q_{+1}Q_{+2}^\top$. The triangle bound and the operator norm inequality for differences of $BB^\top$ give
+$\|I+R+R^\top\|_{\rm op}\le6\sqrt{12c_0}<1/2$
+by comparing $B=Q_{+1}+Q_{+2}$ with $-Q_{+3}$. Thus $R-R^\top$ has least singular value at least $\sqrt7/2$. Each arm differs from its successor by at most $\sqrt{12c_0}$ in operator norm after a common center time rotation. The two skew matrices then differ by at most $4\sqrt{12c_0}$. Their straight interpolation is nonsingular, proving the sign claim.
+
+\pagehead{CDLXXXIII \quad / \quad 7}{A bound uniform in the length of the collar}
+Keep the spatial size fixed as above. Let $K$ be the kernel between the private arm rows inside a collar. Its weight is $\exp[-\beta((S+S')/2+T)]$ integrated over the eight center time links. Use probability Haar throughout. At the two exterior transitions let $K_*$ integrate the other 56 time links too, with their temporal plaquettes included. The wall-only spatial energies are constants already removed. Both kernels are symmetric by time reversal, with entries bounded by one.
+
+For $\beta\ge1$ and $\lambda=\|K\|$,
+\[
+       \lambda\ge c\beta^{-420},\qquad K_*\ge c\beta^{-840} K
+       \quad\text{pointwise in the second inequality}.
+\]
+For the first bound test on the normalized indicator of a ball of radius $\beta^{-1/2}$ around a minimizing row and restrict center time links to the same radius around identity. The energy vanishes to second order there. The 48 arms and eight time links contribute $15(48+8)/2$ to the power by Haar volume. For the second restrict all 56 additional links to radius $1/\beta$ about identity. The exponent changes by a bounded amount since all derivatives are bounded on the fixed compact configuration space.
+
+The conditional normalization is $\tr(K^d K_* K^d K_*)\ge c\beta^{-1680}\tr K^P\ge c\beta^{-1680}\lambda^P$ by positive kernel comparison and even $P$. For a selected ordinary transition restrict its kernel to differing signs. Its entries and operator norm are bounded by $e^{-c_0\beta}$. The two $K_*$ factors have Hilbert--Schmidt norm at most one. The trace bound on the numerator is therefore $e^{-c_0\beta}\lambda^{P-3}$. Union over the $d$ transitions of the first collar gives
+\[
+       \Pr(A_0\ne A_d\mid W=w_*)\le C d\beta^{2940} e^{-\beta/4096}.
+       \tag{R4}
+\]
+The specified wall is $w_*$. In particular the bit persists even for $d=\lceil\beta^2\rceil$, well beyond the cap-pinning threshold as $\beta\to\infty$.
+
+\pagehead{CDLXXXIII \quad / \quad 8}{Positive-probability walls defeat uniform loss}
+The specified wall itself has probability zero. We need a statement that survives essential suprema and respects gauge invariance.
+
+At fixed $d,\beta$, conditional moments of the two cap bits are continuous at $w_*$. Use the conditional density obtained from the positive continuous Wilson weight on the remaining links. The two discontinuity sets of the signs have Haar measure zero there, so dominated convergence applies to each moment. Their conditional variances are one at $w_*$ and their correlation is at least one minus twice the right side of (R4).
+
+For $d=\lceil\beta^2\rceil$, there are therefore sets $E_\beta$ of walls with positive probability where the conditional variances are above $1/2$ and the conditional correlation exceeds $1-o(1)$. Take strict thresholds on these moments, with an extra $1/\beta$ of slack on the correlation. The sets are gauge invariant by change of variables on the free links. Each contains an open neighborhood with positive probability under the strictly positive marginal. By (R1) these sets have probability tending to zero.
+
+\sub{Consequences for the unrestricted relative problem}
+Let $F$ be the residual of $A_0$ given $W$, divided by its conditional standard deviation on $E_\beta$, multiplied by $\mathbf1_{E_\beta}/\sqrt{\Pr(E_\beta)}$ and zero elsewhere. Define $H$ similarly with $A_d$. They are physical gauge-invariant functions of $(X,W)$ and $(Y,W)$ with conditional means zero and unit global $L^2$ norms. Then
+\[
+                            \E[FH]\longrightarrow1 .\tag{R5}
+\]
+These residuals concentrate on a subset of the exceptional walls in part 4. This example uses the original isotropic Wilson density and a fixed grid with $h=2$. It refutes a uniform claim over this family of collars. It does not assert failure on every growing grid or for observables supported entirely off the walls.
+
+\status{A rare cap realization at an ordinary wall is controlled by (R1). An atypical wall can itself stabilize a discrete choice. Neither feature supplies an unconditional lower bound on slow spectral weight, since the physical probability of the walls carrying that choice can vanish.}

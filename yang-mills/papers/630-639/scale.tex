@@ -1,0 +1,148 @@
+\pagehead{DCXXXI \quad / \quad 1}{How nonlinear information moves in time}
+Use the stationary physical slice process of XXVII. Take a step of $n$ lattice times, put $S=K^n$ and label the resulting slices $X_i$, $i\in\mathbb Z$. At fixed finite spatial volume $S$ is nonnegative, self-adjoint, Markov and compact, with simple stationary eigenvalue. Set
+\[
+  L=S(I+S^2)^{-1},\qquad A_n=(I-S^2)(I+S^2)^{-1}.
+\]
+For any real slice function $f$ in the stationary second-norm space define
+\[
+ \begin{aligned}
+ B_i f&=\E[f(X_i)\mid X_{i-1},X_{i+1}],\\
+ R_i f&=B_i f-(Lf)(X_{i-1})-(Lf)(X_{i+1}),\\
+ e_n(f)&=\|R_i f\|_2^2,\qquad
+ \eta_n=\sup_{f\ {\rm nonconstant}} e_n(f)/\ip f{A_n f}.
+ \end{aligned}
+\]
+The indices on $B_i,R_i$ specify position at step $n$. All second norms include the actual stationary law. Conditioning $R_i f$ on either end gives zero since $(I+S^2)L=S$. Projection onto sums of separate endpoint readings therefore gives, as in XXVII (W3),
+\[
+  d_n(f)=\ip f{A_n f}-e_n(f),\qquad 0\le\eta_n\le1 .
+\]
+The deficit $e_n$ measures the extra predictive power of joint endpoint access. We will propagate \emph{this deficit} over a long segment. No identity of the form $d_{mn}=F(d_n)$ is assumed.
+
+\sub{An all-integer bound}
+For every positive integer $m$,
+\[
+                 \boxed{\displaystyle
+                  \eta_{mn}\le\frac{4m^2-1}{3}\,\eta_n .}          \tag{P1}
+\]
+The order $m^2$ cannot be improved uniformly, already for two-state systems. Applying a doubling estimate repeatedly would yield a larger exponent. We will solve once on the full segment, retaining the signed local errors before taking norms.
+
+\pagehead{DCXXXI \quad / \quad 2}{Solve the finite path before averaging}
+For $|i|\le m$ let $G_i$ be a function of $S$. At scalar argument $s=e^{-x}\in(0,1)$ its values are
+\[
+ G_0(s)=\frac{\tanh(mx)}{\tanh x},\qquad
+ G_i(s)=G_0(s)\frac{\sinh((m-|i|)x)}{\sinh(mx)} .
+\]
+Use continuous limits at $s=0,1$. In particular $G_{\pm m}=0$. For $|i|<m$,
+\[
+ G_i-L(G_{i-1}+G_{i+1})=\mathbf1_{\{i=0\}}I,\qquad
+ LG_{m-1}=S^m(I+S^{2m})^{-1}.
+\]
+Indeed $L(s)=1/(2\cosh x)$, so the homogeneous recurrence is the addition law for $\sinh$. At zero index the jump equals $G_0(s)\tanh x/\tanh(mx)=1$. The boundary identity follows by cancellation.
+
+Write $P_{\rm out}$ for conditioning on $X_{-m},X_m$ and $R^{[m]}_0$ for the residual at the middle at step $mn$. The exact recursion is
+\[
+            \boxed{R^{[m]}_0 f=P_{\rm out}
+                   \sum_{i=1-m}^{m-1}R_i(G_i f).}                  \tag{P2}
+\]
+To verify it, replace $B_i(G_i f)$ in the sum by $(G_i f)(X_i)$ before applying $P_{\rm out}$. The Markov property gives the same result, since the replacement difference has zero mean given all slices other than $i$. Collect the coefficients of each remaining slice. The middle contributes $f$, the other interior coefficients vanish and the two outer coefficients are $-LG_{m-1}f$. This is exactly the right additive subtraction at the new step.
+
+\status{The smoothing coefficients use the actual transfer. Equation (P2) is an operator identity, with no assumed efficient implementation or prior estimate of its spectrum. Conditional projection can lose information. We use the identity in the direction of an upper bound on that loss of additivity.}
+
+\pagehead{DCXXXI \quad / \quad 3}{Bound the neighboring terms}
+Residuals $R_i g,R_j h$ are orthogonal for $|i-j|\ge2$. At a shared separating slice they have conditional mean zero on both sides. At larger separation condition on the past through the left endpoint of the later residual. For adjacent residuals stationarity and reversibility give a symmetric form
+\[
+             Q(g,h)=\E[(R_0g)(R_1 h)] .
+\]
+The variance of $\sum_{j=1}^k(\pm1)^j R_j g$ is $k e_n(g)\pm 2(k-1)Q(g,g)$. Sending $k$ to infinity, then polarizing and rescaling the two functions, gives
+\[
+                    |Q(g,h)|\le\tfrac12\sqrt{e_n(g)e_n(h)} .
+\]
+Set $b_i=\sqrt{e_n(G_i f)}$, with endpoints zero. Projection in (P2) contracts the norm. Consequently
+\[
+           e_{mn}(f)\le\sum_i b_i^2+\sum_{i=-m}^{m-1}b_i b_{i+1}.
+                                                                    \tag{P3}
+\]
+This is a bound for one function before any supremum.
+
+By scalar functional calculus $A_{mn}=G_0 A_n$, $G_0\le m$, and convexity of $\sinh$ gives $G_i/G_0\le (m-|i|)/m$. Thus for $w_i=m-|i|$,
+\[
+               b_i^2\le\eta_n\,\frac{w_i^2}{m}\ip f{A_{mn}f}.
+\]
+The sums of $w_i^2$ and $w_iw_{i+1}$ are $(2m^3+m)/3$ and $(2m^3-2m)/3$ respectively. This proves (P1). If only a reducing subspace of $S$ is under study, the same proof holds with all input functions restricted to it.
+
+In the notation of XXVII, $v_n(f)=\ip f{(I-S^2)f}$ and $c_n=\inf d_n/v_n$. With $r=\|S\|_{\mathbf1^\perp}$,
+\[
+      c_{mn}\ge
+      \frac{(1-(4m^2-1)\eta_n/3)_+}{1+r^{2m}} .                   \tag{P4}
+\]
+This uses $A_{mn}\ge (I-S^{2m})/(1+r^{2m})$ on the centered space. The unknown $r$ remains in (P4). Assuming it uniformly below one would already assume a contraction at the original scale.
+
+\pagehead{DCXXXI \quad / \quad 4}{A necessary quadratic price}
+Let $p\in(0,1)$, $q=1-p$, and take the reversible two-state transition with stationary masses $(q,p)$ and centered eigenvalue $s=e^{-t}$, $t>0$. Concretely the transition is $s I+(1-s)\Pi$, with $\Pi$ stationary averaging. Take $f(y)=(y-p)/\sqrt{pq}$ for $y=0,1$. Use $t$ as the time index instead of $n$ on this page.
+
+The endpoint masses at distance $2t$ are
+\[
+ w_{00}=q(q+p s^2),\quad w_{11}=p(p+q s^2),\quad
+ w_{01}=w_{10}=pq(1-s^2).
+\]
+The residual values $R_{ij}$ for these endpoints satisfy $w_{ij}R_{ij}=D(-1)^{i+j}$, by their two zero conditional means. For ends $0,1$, the chance of a midpoint one is $(s+(1-s)p)/(1+s)$ by multiplying the transitions. Subtract $p$ and the additive correction $s(1-2p)/(1+s^2)$ and divide by $\sqrt{pq}$. This gives
+\[
+       D=(1-2p)\sqrt{pq}\,s^2(1-s)^2/(1+s^2).
+\]
+The centered space is one-dimensional. Summing $D^2/w_{ij}$ and dividing by $(1-s^2)/(1+s^2)$ yields
+\[
+ \eta(t)=\frac{(1-2p)^2s^4(1-s)^2}
+               {(1+s)^2\{s^2+pq(1-s^2)^2\}} .
+\]
+For $p\ne1/2$ this is asymptotic to $(1-2p)^2t^2/4$. At each fixed $m$ the ratio $\eta(mt)/\eta(t)$ tends to $m^2$ as $t\downarrow0$. Thus the best universal amplification of the relative deficit lies between $m^2$ and $(4m^2-1)/3$. At $m=2$ the upper bound is five. Iterating only that bound would produce $m^{\log_2 5}$ for dyadic $m$.
+
+\status{At $p=1/2$ the deficit vanishes for every time even if the energy $-\log s$ tends to zero in a sequence of models. Exact additivity alone cannot establish a uniform mass gap.}
+
+\pagehead{DCXXXI \quad / \quad 5}{How restrictive is perfect additivity?}
+At fixed finite Wilson volume the nonzero transfer eigenfunctions are bounded, because the kernel is continuous on the compact orbit space and the vacuum density is strictly positive. Suppose more generally that a compact reversible nonnegative Markov transfer $S$ with simple vacuum has this boundedness. Then $\eta_n=0$ forces at most one nonconstant positive-eigenvalue direction. If present, its unit real eigenfunction takes just the values $\pm1$ with equal probabilities.
+
+\sub{Proof by products of eigenfunctions}
+Let $h,k$ be unit centered eigenfunctions at $s,t>0$. Test the identity $R_0 f=0$ against $h(X_{-1})k(X_1)$, for all $f$. Conditioning on the middle for the first term and on each end for the two additive terms gives
+\[
+                   \big[st I-(s^2+t^2)L\big](hk)=0.
+\]
+For $k=h$, only the constant eigenfunction has $L$-eigenvalue $1/2$. Hence $h^2=1$ almost surely, proving the last assertion. If $h,k$ are orthogonal then $hk$ has unit norm and mean zero. Assume $s\ge t$. The function $x/(1+x^2)$ is strictly increasing on $[0,1]$, so $hk$ has $S$-eigenvalue $u=t/s$. Equality $s=t$ would force an additional vacuum. Otherwise $u<1$. Applying the same identity to $h,hk$ forces $k$ to have eigenvalue $\min(s/u,u/s)$, strictly greater than $su=t$ since $s,u<1$. This is impossible.
+
+Conversely a transfer of the form $\Pi+s\,h\otimes h$ with $h$ a balanced sign and $0\le s<1$ has zero deficit. Its bridge depends only on the endpoint signs, and the conditional distribution inside a sign class is stationary restricted to that class. Use page 4 at $p=1/2$.
+
+\sub{A restriction on a possible small-step hypothesis}
+For a fixed reversible semigroup with these hypotheses at positive times, $\eta(t)=o(t^2)$ as $t\downarrow0$ forces $\eta(T)=0$ at every fixed $T>0$ by (P1) with $t=T/m$. The same estimate applies along each such subdivision sequence. It does not let us identify operators on different lattice cutoffs.
+
+\pagehead{DCXXXI \quad / \quad 6}{Why the relative deficit needs a restricted test}
+The worst normalized deficit can be misleading even in a tensor product. Use $k$ independent balanced signs, each with eigenvalue $s=e^{-t}$. The individual nonlinear residuals vanish identically. The products satisfy
+\[
+                         c(t)=\frac1{1+s^2}
+\]
+by the product argument of XXVII, DCXXIX.3 and the one-sign test. Nevertheless take $f$ equal to the product of all $k$ signs. This is a unit centered eigenfunction with eigenvalue $s^k$. The endpoint prediction factors over signs. For one sign its squared norm is $2s^2/(1+s^2)$. Thus
+\[
+ \frac{e_t(f)}{\ip f{A_t f}}
+   =\frac{(2s^2/(1+s^2))^k-2s^{2k}/(1+s^{2k})}
+                 {(1-s^{2k})/(1+s^{2k})}.
+\]
+If $k t\to a>0$ and $t\downarrow0$, this tends to
+\[
+             \frac{e^{-a}-2/(1+e^{2a})}{\tanh a}
+                 =\frac{e^{-a}(1-e^{-a})}{1+e^{-a}}>0 .
+\]
+Here $2s^2/(1+s^2)=e^{-t}/\cosh t$. This finite example has no spatial interaction, yet no vanishing estimate on the full $\eta(t)$ holds uniformly in the number of factors. The optimal $c(t)$ remains unchanged. In particular passing to (P1) and then taking the worst deficit could impose a volume cost that the original comparison did not have.
+
+\sub{A normalization stable under arbitrary dilation}
+For an $S$-reducing subspace on which $e_n(f)\le D\ip f{A_n^3 f}$, (P3) yields
+\[
+                  e_{mn}(f)\le2D\ip f{A_{mn}^3 f}
+                        \qquad(m\ge1).
+\]
+Indeed bound each neighboring product by half the sum of squares. For $s=e^{-x}$, summing squared hyperbolic sines gives
+\[
+ \sum_i(G_i/G_0)^2
+   =\coth x\coth(mx)-m/\sinh^2(mx)
+   =G_0+(G_0-m)/\sinh^2(mx)\le G_0 .
+\]
+Use $A_nG_0=A_{mn}$ and take continuous limits. The exponent three is minimal for such a uniform rule. In the unbalanced two-state family on page 4, the best constant for power $p<3$ tends to zero like $t^{3-p}$ but stays positive at fixed $mt$.
+
+\status{The cubic hypothesis is a new cost to check. Already two balanced signs give relative deficit of order $t$ on their product, so the cubic constant diverges there despite a stable $c(t)$. No uniform physical Wilson estimate follows without further input.}

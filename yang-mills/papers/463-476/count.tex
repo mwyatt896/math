@@ -1,0 +1,101 @@
+\pagehead{CDLXXV \quad / \quad 1}{How much information can many probes share?}
+We return to the endpoint $r=\lfloor c\beta^{1/7}\rfloor$ with $c$ small. A lower bound on information passed between two arrays of probes gives a different count of states. Its energy cutoff will grow with volume.
+
+For a single probe $Z=Z_{+,0}$, write $\mathcal O_L$ for the records outside the four-dimensional cube of radius $3Lr$ at the root. Take $L$ a large fixed integer. With $r$ sufficiently large, even spatial periods at least $10r^2$ and infinite time, we claim
+\[
+ \left\|\E[Z\mid\mathcal O_L]-\E Z\right\|_1
+       \le C L^{-6}+C_L(\sqrt{\eta}+\eta),
+ \quad \eta=r^{-2}+r^{7/2}/\sqrt\beta .\tag{P20}
+\]
+The same bound holds for a single reflected probe. This controls prediction of this one observable. It gives no uniform estimate on all events inside the box.
+
+\sub{An exactly local inverse for a modified source}
+Center the profiles as in CDLXXII and use a cutoff about zero. For $f=f_r$, $g=\Delta^{-1} f$, define
+\[
+     g_L=\chi(x/(Lr))g,\qquad f_L=\Delta g_L .
+\]
+The modified test may use both signs of time. We use it only to compare laws. For $h=d^*g_L,z=dg_L$ the residual is zero, and $dd^*g_L=\Pi f_L$. The first-difference bounds still hold, $\|f_L\|_1\le C_Lr^2$, and the paths and varied edges are strictly inside the cube. Multiply the characteristic function in (P7) by any exterior $W$ with $|W|\le1$. Its derivative in all those edges is zero, and the initial value becomes $\E W$. Thus
+\[
+ |\E[W e^{i\langle f_L,X\rangle}]-(\E W)e^{-\|\Pi f_L\|^2/2}|
+          \le C_L\eta .
+\]
+Coefficients in the color directions are allowed as before. The estimates first hold on sufficiently long rings.
+
+\pagehead{CDLXXV \quad / \quad 2}{Undo the local change before using transfer}
+Let $F=f-f_L$. The residual lives on the cutoff annulus for large $L$. By (P10), $\|F\|_\infty\le C r^{-2}L^{-8}$ and $\|F\|_2\le C L^{-6}$. We need a mean estimate for the actual $X$, since its pointwise second moment alone would cost the much larger $\ell^1$ norm.
+
+For this step use the unconditional characteristic identity for $F$ with auxiliary inverse $\chi(x/r^2)g-g_L$. Its residual has $\ell^1$ norm $O(r^{-2})$, the first-difference costs are $O(r^{7/2})$ and the test lies inside radius $2Lr+O(1)$, where the large cutoff is constant. The comparison variance is exactly $\|\Pi F\|_2^2$. For any unit color direction this gives
+\[
+  \E|e^{i\langle F,X\rangle}-1|^2
+   =2(1-\Re\E e^{i\langle F,X\rangle})
+   \le C L^{-12}+C_L\eta .
+\]
+For arbitrary coefficients the right side may be multiplied by a polynomial in their absolute values. By Gaussian integration and Cauchy--Schwarz the original $Z$ and the observation $Z_L$ from $f_L$ therefore satisfy
+$\E|Z-Z_L|\le C L^{-6}+C_L\sqrt{\eta}$.
+
+The weighted comparison of part 1 applied with $W$ and with 1 gives
+$|\operatorname{Cov}(Z_L,W)|\le C_L\eta$. Undoing the approximation and taking the supremum over exterior $W$ proves (P20). One can first use continuous cylinder tests to pass from the finite rings to the ground-state law, then bounded measurable exterior functions by density.
+
+\status{This use of a local inverse does not require a conditional version of (P1) or of (G1). All errors are averaged under the original law. The temporary observation $Z_L$ is gone before invoking the temporal Markov property.}
+
+\pagehead{CDLXXV \quad / \quad 3}{An extensive lower bound by binary observations}
+At $N$ spatial centers separated in periodic sup distance by at least $8Lr$, use reflected pairs $Z_{-,i}$ and $Z_{+,2r,i}$. A product grid gives $N=\prod_i\lfloor L_i/(8Lr)\rfloor\asymp_L v/r^3$. At each probe output a bit with probability of one equal to $1/4+Z/2$, independently given the field. Call the two arrays $X,Y$ and use natural logarithms for entropy. By (P12), for sufficiently small $c$,
+\[
+       \operatorname{Cov}(X_i,Y_i)\ge\delta/8,\qquad
+       I(X_i;Y_i)\ge 2(\delta/8)^2=:\gamma_0 .
+\]
+Indeed total variation from the product of the marginals dominates the discrepancy on the event $(1,1)$. Use Pinsker's inequality.
+
+\sub{Pay for dependence within one array}
+Previous past bits depend only on the exterior of the current past box and independent coins. The mean absolute change in the probability of $X_i=1$ on conditioning on previous bits is at most half the right side of (P20), by conditional Jensen. Both probabilities lie in $[1/4,3/4]$, where binary entropy is Lipschitz with constant $\log 3$. First choose $L$ large and then $c$ small and $\beta$ large, so each conditional entropy loss is at most $\gamma_0/2$. Therefore
+\[
+ \begin{aligned}
+ H(X)&\ge\sum_i H(X_i)-N\gamma_0/2,\\
+ H(X\mid Y)&\le\sum_i H(X_i\mid Y_i),\\
+                     I(X;Y)&\ge\gamma N,\qquad \gamma=\gamma_0/2 .
+ \end{aligned}\tag{P21}
+\]
+All choices are independent of spatial volume. The use of binary noise prevents ill-conditioned entropy comparisons even when the underlying probe is concentrated near an endpoint.
+
+\pagehead{CDLXXV \quad / \quad 4}{Turn the shared information into a trace}
+Let $C:L^2(Y)\to L^2(X)$ be conditional expectation. By (P13) applied to complete records, $C=A^*K^{2r}B$, where $A,B$ are conditional predictions on the two facing slices. They are contractions into the gauge-invariant Hilbert space, including the constant vector. In the orthonormal indicator bases the matrix entries are $p_{xy}/\sqrt{p_xp_y}$. Jensen under the joint law gives
+\[
+ \gamma N\le I(X;Y)\le
+ \log\sum_{x,y}\frac{p_{xy}^2}{p_xp_y}
+   =\log\|C\|_{\rm HS}^2\le\log\tr K^{4r} .\tag{P22}
+\]
+Thus the logarithm of the vacuum-normalized periodic partition function per spacetime site at temporal length $4r$ is at least $c_0/r^4$. The observations were sampled at infinite time. The finite-temperature trace enters through an operator bound.
+
+\sub{Separate the number of states from the total trace}
+Let $P_E$ be the spectral projection onto energies at most $E$. By orthogonality in the slice space and the contraction bounds,
+\[
+ e^{\gamma N}\le\|K^{2r}B\|_{\rm HS}^2\le
+     \operatorname{rank}P_E+e^{-4rE}\|B\|_{\rm HS}^2 .
+\]
+The domain dimension would give $\|B\|_{\rm HS}^2\le 2^N$. In fact the noise in the records gives $(5/4)^N$, as shown next. Consequently
+\[
+ \boxed{\operatorname{rank}P_E\ge e^{\gamma N}-1,\qquad
+              E=\frac{N\log(5/4)}{4r}.}\tag{P23}
+\]
+Subtracting the single vacuum still gives an exponential number of states for large $N$. This energy ceiling scales with volume.
+
+\pagehead{CDLXXV \quad / \quad 5}{The cost of the observation noise}
+Generate latent bits independently given the field with probabilities of one equal to the probe values. Then flip each with probability $1/4$ independently. This gives exactly the recorded output probabilities of part 3.
+
+Write $\rho_*$ for the latent law and $M_p$ for the symmetric stochastic matrix of independent flips of rate $p$ on $N$ bits. Put $p_*=M_{1/4}\rho_*$ and $v_*=M_{1/10}\rho_*$ in column notation. By Jensen applied conditionally on the slice, using the normalized indicators of output strings,
+\[
+ \begin{aligned}
+  \|B\|_{\rm HS}^2
+  &=\sum_y\frac{\E[\Pr(Y=y\mid\text{slice})^2]}{p_*(y)}\\
+  &\le\sum_y\frac{\sum_x\rho_*(x) M_{1/4}(y,x)^2}{p_*(y)}
+   =(5/8)^N\sum_y\frac{v_*(y)}{p_*(y)} .
+ \end{aligned}
+\]
+The last equality squares each one-bit transition entry. Now $p_*=Mv_*$ with $M=M_{3/16}$ by composition. The matrix $M$ is positive semidefinite by the two one-bit eigenvalues. For $z_y=v_*(y)/p_*(y)$ we have
+\[
+        (\textstyle\sum_y z_y)^2/2^N\le z^\top M z\le\sum_y z_y .
+\]
+The lower bound retains the constant eigenvector. For the upper bound use $2/(p_i p_j)\le p_i^{-2}+p_j^{-2}$ termwise with $p_i=p_*(i)$, and sum using symmetry and $Mv_*=p_*$. Thus $\sum z_y\le2^N$, proving the claimed estimate.
+
+\status{(P16) counts levels near $1/r$. The exponential count (P23) has an energy ceiling of order $v/r^4$. Neither assertion excludes additional states below any positive physical mass.}
+

@@ -1,0 +1,44 @@
+\pagehead{SYNTHESIS \quad / \quad 1}{What changed in the proof route}
+The original operator still matters. The auxiliary resampling operator acts on paths. The physical Hamiltonian acts on states at one time. Equation (K3) is the step that connects them, and its direction is essential.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}X@{}}
+\toprule
+Argument & Result and restriction\\
+\midrule
+DCXXXI--II & A worst nonlinear deficit can grow quadratically in the time multiplier. The Gaussian color quotient leaves a vanishing margin in the massless limit. Neither estimate supplies a Wilson lower gap.\\[4pt]
+DCXXXIII--V & Joint prediction can be excessive even on the first eigenfunction of a gapped process. Testing only binary readings can also hide a closing gap. Smoothing, or comparing ordered conditional increments of the same observable, gives more selective tests.\\[4pt]
+DCXXXVI--VII & A comparison of entire interacting link columns gives a gap, a surviving plaquette and an infinite spatial lattice with continuous time under the explicit smallness hypothesis. Optimizing just the stride has a calculable ceiling.\\[4pt]
+DCXXXVIII--IX & A finite-time inequality and its enlarged version both suffice for the full transfer. A two-state example passes the averaged test while failing the uniform two-site bound. The estimates on the required growing Wilson slices remain open.\\
+\bottomrule
+\end{tabularx}
+
+\sub{Next target}
+At physical time stride $n\alpha\to t_0>0$, seek a uniform positive lower bound in (N2), allowing $r$ to grow with the regulator. Here $\alpha$ denotes the temporal spacing on a proposed trajectory that also refines space. The test involves only fixed-end kernels and conditional integrations. A more informative bound would estimate the two contributions in (N2) together before taking the infimum. Numerical finite-torus success alone cannot supply the required uniformity.
+
+\status{The gap criterion and the construction of a nontrivial continuum theory remain separate obligations. In particular (I7) shows why a strong spatial contraction would endanger the latter for polynomially normalized local readings.}
+
+\pagehead{REVIEW \quad / \quad 1}{Checks and remaining assumptions}
+\sub{Analytical checks}
+The cubic normalization in DCXXXI and both sides of the color-frame estimate in DCXXXII were rederived. The spin example was checked separately against its exact gap and relative perturbation estimate. Its growing degree precludes an inference about a bounded-degree Wilson graph. The two-variable martingale calculation does not assume the conditional expectations commute.
+
+The finite-torus column proof was checked for the simultaneous anchor coupling, the dependence of the minimizing law on the weights, and the passage from raw to physical slices. For the infinite lattice the key additional checks were the one-column spatial comparison, the order of the Perron limits and survival of a gauge-invariant fluctuation. The proof of (N1) was rederived counting ordered distance-two pairs. The test with $r=1$ uses the exact cost of both orientations.
+
+\sub{Check archive}
+The eight scripts include 144 conditional-matrix recursions, 4,980 Hermite checks, 186 rotation identities, 231 polynomial comparisons for the spin example, 639 cut checks, 200 Gaussian sweeps and 159 weighted window calculations. They include exact rational bounds on both rows of (I1), the threshold in (I6), and the improved two-state test in DCXXXIX. Selected finite matrix and Gaussian calculations also use floating point. The code does not simulate a four-dimensional continuum theory.
+
+\sub{What the infinite-volume statement means}
+The spatial unit was fixed before the time limit. No control was obtained as that spatial unit shrinks along an isotropic weak-coupling trajectory. No four-dimensional rotation invariance or continuum field reconstruction is claimed. The stationary representation on the fixed lattice does not prove uniqueness in other representations. The arguments in this volume are mathematical research drafts, without formal proof verification or external peer review.
+
+\pagehead{REVIEW \quad / \quad 2}{Literature and scope of the claims}
+\sub{Lattice dynamics}
+K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice} (1978), established positivity and an infinite-volume analysis at strong coupling. H. Grundling and G. Rudolph, \href{https://arxiv.org/abs/1512.06319}{Dynamics for QCD on an infinite lattice}, develop Hamiltonian dynamics and gauge-invariant ground states in an operator-algebraic setting.
+
+D. Yarotsky, \href{https://arxiv.org/abs/math-ph/0412040}{Ground states in relatively bounded quantum perturbations of classical lattice systems}, gives stability and gap results around a gapped product ground state. This is a close comparison since independent electric links have a simple constant ground state, and the magnetic term is a bounded local perturbation. Our direct argument is aimed at explicit constants, an estimate for the conditional variance and the limit of the Wilson transitions. The qualitative existence of strong-coupling lattice gaps has substantial precedent.
+
+\sub{Conditional and local comparisons}
+P. Rebeschini and R. van Handel, \href{https://arxiv.org/abs/1308.4117}{Comparison theorems for Gibbs measures}, provide context for the block couplings. R. Peyre, \href{https://arxiv.org/abs/1004.1602}{Tensorizing maximal correlations}, is relevant to the rectangle in DCXXXV. D. Gosset and E. Mozgunov, \href{https://arxiv.org/abs/1512.00088}{Local gap threshold for frustration-free spin systems}, develop the weighted finite-size method following Knabe. Our calculation uses a weighted conditional resampling operator and preserves the distant-pair terms for the successive boundary tests.
+
+\sub{Original problem}
+A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory}, section 4. The nontrivial theory on $\R^4$ and the positive physical gap for every compact simple group are still required. This reference check was targeted. We have made no determination of originality.
+
+\status{Earlier internal inputs are identified by their section numbers. The archive preserves XXVII and its sources, plus the earlier transfer and Gaussian reference calculations needed here.}

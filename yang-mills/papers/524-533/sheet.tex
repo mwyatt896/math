@@ -1,0 +1,102 @@
+\pagehead{DXXVI \quad / \quad 1}{What the first scalar measures}
+Use the hypotheses of XVIII, DXIV, on the physical cylinder. For a square of side $h$ with holonomy $W$, let $\mathcal S$ denote its $h^2$ elementary faces in the same plane. Write $Z^\circ=Z-\E Z$, and use
+\[
+ B=e^{-\beta V(W)/h},\quad
+ E_p=\beta V(U_p),\quad
+ \overline E=h^{-2}\sum_{p\in\mathcal S} E_p,\quad
+ c_h=(1+q_h)^{-d/2-1}.
+\]
+Here $q_h$ is the exact square covariance in XVIII and $d$ is the group dimension. Keep the common exterior $\mathcal O_r$ of the one square as in DXIX, with $h\le r\le h^2$. We claim
+\[
+ \boxed{\quad
+ \left\|\E[B^\circ+c_h h^3\overline E^\circ\mid\mathcal O_r]\right\|_2
+ \le C h^5/r^6 .\quad}                                           \tag{S1}
+\]
+At $r=h^2$ the residual costs $h^{-7}$ in norm. The corresponding bound for $B^\circ$ by itself was $h^{-5}$. The new assertion identifies a physical elementary-action measurement that carries the leading prediction. Its own long-range response must still be bounded.
+
+\sub{Everything in one frame}
+Work in the coordinate gauge of the square's lower corner. Write $X_p=\sqrt\beta\,\ell(P_xU_pP_x^{-1})$, $Y=\sqrt{\beta/h}\,\ell(W)$ and $H=h^{3/2}$. Use one cutoff $\chi$ equal to one through $3r$ and zero after $5r$. For a face array $f$, set
+\[
+ g_f=\chi G_0 f,\quad a_f=d^*g_f,\quad z_f=dg_f,\quad
+ e^0_f=f-\Delta g_f.
+\]
+Use $f_p=\delta_p$ for one elementary face and $f_h=H h^{-2}\sum_{p\in\mathcal S}f_p$ for the full square. For every unit color $u$ the variation $D_f=D_{a_f\otimes u}$ of XVIII is linear in $f$, has zero Haar divergence and stays strictly inside the conditioning boundary. No independent choice of exterior or frame is made for the smaller faces.
+
+\pagehead{DXXVI \quad / \quad 2}{Differences of elementary sources}
+Write $\tau_p=u\cdot X_p-D_{f_p}(\beta S)$ and $\tau_h=u\cdot Y-D_{f_h}(\beta S)$. For each fixed moment order $m$, we will show
+\[
+ \|\tau_p\|_m\le C_m r^{-2},\qquad
+ \|\tau_p-\tau_{p'}\|_m\le C_m h/r^3
+                      \quad(p,p'\in\mathcal S).                   \tag{S2}
+\]
+The relevant estimates are averaged over the stationary field. For $f=f_p$ or $f_p-f_{p'}$ put $\sigma=1$ or $h/r$, respectively. On the transition shell the Green derivative bounds give
+$\|e_f^0\|_\infty\le C\sigma/r^4$. Indeed the difference of two sources costs $O(h)$ first differences of the Green function. The cutoff commutator has either two derivatives on the cutoff or one each on the kernel and the cutoff. Thus XVIII (R3), by rescaling its amplitude, gives
+$\|\langle e_f^0,X\rangle\|_m\le C_m\sigma/r^2$ in the chosen color.
+
+\sub{The nonlinear error retains the displacement gain}
+In the proof of XVII (3), each edge or cube error is a transported-link distance times a scaled face field, plus face-only errors of order $\beta^{-1/2}$. By XVIII (R2), at root distance $t=1+|x|_\infty\le 6r$ this costs $C_m\sqrt{t/\beta}$ per coefficient in $L^m$. The identity $f=da_f+d^*z_f+e_f^0$ thus leaves an error bounded by
+\[
+ C_m\beta^{-1/2}\sum_x\sqrt t\,(|a_f(x)|+|z_f(x)|)
+            \le C_m\sigma r^{3/2}/\sqrt\beta \le C_m\sigma/r^2.
+\]
+Inside $O(h)$, summing first Green differences costs $O(h^{3/2})$ with the weight. On dyadic shells beyond that region, the unweighted sum costs $O(t)$ for one source and $O(h)$ for the difference, including the cutoff commutator. Sum the geometric series and use $\beta\ge r^7$. This proves (S2).
+
+\pagehead{DXXVI \quad / \quad 3}{The square of the mean and the mean of squares}
+Use a bar for the arithmetic mean over $\mathcal S$. By linearity,
+\[
+      \tau_h/H-\overline\tau=u\cdot(Y/H-\overline X).
+\]
+The linear terms in the logarithms of the full word and the face sum agree by the signed boundary of the sheet. In the root frame every transformed link within $O(h)$ has $L^m$ distance $O_m(\sqrt{h/\beta})$ by XVIII (R2). The quadratic word error is $O_m(h^3/\beta)$ before multiplying by $\sqrt\beta/h^2$. Each elementary face error is $O_m(h/\beta)$ before multiplying by $\sqrt\beta$. These Taylor bounds extend outside the chart by compactness and the squared sum of link distances. Hence
+\[
+ \|\tau_h/H-\overline\tau\|_m\le C_m h/\sqrt\beta.
+\]
+Use (S2), H\"older and $\overline{\tau^2}-\overline\tau^{\,2}
+=(2h^4)^{-1}\sum_{p,p'}(\tau_p-\tau_{p'})^2$ to get
+\[
+ \|\tau_h^2-H^2\overline{\tau^2}\|_2
+ \le C H^2\left(\frac{h}{r^2\sqrt\beta}+\frac{h^2}{r^6}\right)
+ \le C h^5/r^6 .                                                  \tag{S3}
+\]
+The last inequality uses $r^4\le h\sqrt\beta$, valid throughout our range. Matching one elementary source without the sheet average would generally lose one power of $h/r$.
+
+\sub{An exact conditional identity}
+For $(Z,D,\tau)$ equal to $(u\cdot Y,D_{f_h},\tau_h)$ or $(u\cdot X_p,D_{f_p},\tau_p)$, integrate by parts twice:
+\[
+ \E[Z^2\mid\mathcal O_r]
+ =\E[\tau Z+DZ\mid\mathcal O_r]
+ =\E[\tau^2+2DZ-D^2(\beta S)\mid\mathcal O_r].
+\]
+The same second moment appears in the quadratic coefficient of the characteristic function in DXX.3. We need only the centered variation of the last two terms.
+
+\pagehead{DXXVI \quad / \quad 4}{Removing the deterministic Hessians}
+For $DZ$ on the full square, XVIII (R5) gives $q_h+O_{L^2}(h^3/\beta)$. On an elementary face, the leading term is $\langle f_p,da_{f_p}\rangle$ with error $O_{L^2}(h/\beta)$. Indeed the generator in the face frame is paired with its own color. The linear correction is a commutator orthogonal to that color. Along this variation the derivative of the frame $P_x$ acts by an infinitesimal rotation about $u$ and also drops out. The four transformed face links have distances $O_{L^4}(\sqrt{h/\beta})$, and $\|a_{f_p}\|_\infty\le C$.
+
+The same-color Hessian calculation of DXIX.7 and (R2) give
+\[
+ \|D_f^2(\beta S)-\|da_f\|_2^2\|_2\le Cr\|a_f\|_2^2/\beta.
+\]
+Here the inner norms are deterministic lattice norms. A first Green difference is square summable in four dimensions. The cutoff derivative term has bounded two-norm as well, since its size per point is $O(r^{-3})$ for one source on an $O(r^4)$ shell. Consequently $\|a_{f_p}\|_2\le C$ and $\|a_{f_h}\|_2\le CH$. After centering, the derivative errors multiplied by the corresponding weights cost $O(H^2 r/\beta)\le O(h^5/r^6)$. Summing over an orthonormal color basis in (S3) proves
+\[
+ \|\E[(|Y|^2-H^2\overline{|X|^2})^\circ\mid\mathcal O_r]\|_2
+                       \le C h^5/r^6.                            \tag{S4}
+\]
+The elementary approximation $|X_p|^2=2E_p+O_{L^2}(1/\beta)$ follows from the fourth-order potential remainder on the exact chart. Off the chart use the bounded moments of every fixed order of $\beta V(U_p)$ to the same effect. Its total weighted error fits (S4).
+
+\pagehead{DXXVI \quad / \quad 5}{The unfiltered reading and a susceptibility}
+Use DXX.2 with the large-radius derivative estimates (11) of XVIII, $J=2$. For the real Gaussian test $e^{-|y|^2/2}$ the odd terms vanish. In each color $u$, the conditional degree-two insertion is
+$\E[\tau_h^2+D_{f_h}\tau_h+(D_{f_h}(u\cdot Y)-q_h)\mid\mathcal O_r]$,
+which by the exact identity equals $\E[(u\cdot Y)^2\mid\mathcal O_r]-q_h$. The mean Hessian of the test is $-c_h I$. Therefore
+\[
+ \|\E[(B+\tfrac12 c_h |Y|^2)^\circ\mid\mathcal O_r]\|_2
+             \le C((H/r^2)^4+h^3/\beta)\le C h^5/r^6.
+\]
+The chart replacement uses DXIX.8. Combine with (S4) to obtain (S1), including the factor of two between the square norm and the action.
+
+\sub{A consequence for the original Wilson observable}
+Let $H_B$ be any sum of $N$ centered readings $B^\circ$ on translated disjoint sheets with coefficients of Euclidean norm one. Let $H_{\rm fine}$ be the corresponding sum of $E_p^\circ$ on the elementary faces, with coefficient $1/h$ times the coefficient of the containing sheet. Its coefficient norm is one. Project each error in (S1) onto the same future slice at time $10h^2$, with $r=h^2$. For the physical projection $\Pi_{1/b}$,
+\[
+ \boxed{\quad
+ \|\Pi_{1/b}(H_B+c_h h^2 H_{\rm fine})\|_2
+ \le C e^{10h^2/b}\sqrt N\,h^{-7}.\quad}                        \tag{S5}
+\]
+Thus a slow-weight estimate $\|\Pi_{1/b}H_{\rm fine}\|^2=o(h^{-4})$ would give vanishing slow overlap of the original reading for $N=o(h^{14})$ and $h^2=O(b)$. The estimate is uniform in the chosen spatial coefficients. Only disjointness of the sheets was used here. The enlarged exteriors need not be disjoint.

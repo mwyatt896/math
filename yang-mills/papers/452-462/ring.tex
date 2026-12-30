@@ -1,0 +1,149 @@
+\pagehead{CDLVIII \quad / \quad 1}{A full lattice with two coupling strengths}
+Consider a four-dimensional periodic Wilson lattice with all spatial faces at $\beta_s\ge0$ and all temporal faces at $\beta_t>0$. The spatial periods are arbitrary and at least four. Work on a ring of $P=Nb$ time steps, $N$ even, with the cuts and margins of XII, CDXLII. A stride of $b$ steps is divided into $J\in[1,b]$ integer blocks with lengths $m$ equal to $m_-=\lfloor b/J\rfloor$ or $m_+=\lceil b/J\rceil$.
+
+Use a compact connected Lie group with a bi-invariant metric and faithful unitary action representation. Let $\lambda$ be the maximum of $-\tr(d\rho(A)^2)/d_\rho$ over unit Lie generators, and $D_G$ the group diameter. Put
+\[
+ r=\frac{\beta_t\lambda D_G^2}{2m_-},\qquad
+ u=2(m_+-1)\beta_s,\qquad c=12\tanh(u/2).
+\]
+Assume
+\[
+ c<1,\qquad
+ \gamma=12\beta_s+6r+24u+\frac{108u e^{4u}}{1-c}<1 .
+ \tag{R1}
+\]
+For every value of the far slice $R$, the maximal correlation between gauge-invariant readings on any two other stride slices $d$ strides apart on the path cut at $R$ is at most $\gamma^{dJ}$. Here maximal correlation is the supremum of the absolute pairing of centered unit $L^2$ readings under the conditional law.
+
+\sub{Implications}
+For every invariant starting bit and every tested stride in XII, CDL, and for the reflected field difference of that note, respectively,
+\[
+ \boxed{\psi(A)\ge(1-\gamma^{2J})\alpha(A),\qquad
+ D_{2k}\le\|H_R\|_2^2+4\gamma^{2kJ}.}\tag{R2}
+\]
+This is a sufficient small-interaction region, uniform in spatial volume, for the exact Wilson action. It allows a large temporal coupling with a small positive spatial coupling. The magnetic action over the whole lattice can be arbitrarily large.
+
+\pagehead{CDLVIII \quad / \quad 2}{Keep the gauge rotation around the ring}
+Start and end at the spatial slice $R$. Run time in the direction of increasing $j$ for the slices $X_j$ at time $-j$. Keep the gauge at $R$ fixed. Successive vertex rotations make every time link the identity except the last one at each vertex. Equivalently the final spatial endpoint is
+\[
+                     (hR)_e=h_v R_e h_w^{-1},\qquad e=(v,w),
+\]
+with one variable $h_v$ per spatial vertex. The reference on these variables is product Haar. Indeed the partial products of the time links are Haar changes of variables, and the induced rotations preserve spatial Haar. The unused rotations integrate out. Gauge-invariant readings on intermediate slices are unchanged. We keep the $h_v$ in the weighted law.
+
+\sub{Integrate the open blocks}
+Keep every spatial link at the block endpoints. Given endpoints $x,y$, the electric part on each link $e$ is an independent chain of $m$ central increments with density $f(g)\propto \exp[-\beta_t V(g)]$, where $V=1-\Re\tr\rho/d_\rho$. The block factor up to constants is
+\[
+ \prod_e f^{*m}(x_e^{-1}y_e)\, B(x,y),\qquad
+ B=\int\prod_p\phi_p(z)\prod_e d\eta_e^{x_e,y_e}(z_e).
+\]
+Here $\eta_e$ is the probability bridge of that chain, with $z_e$ the $m-1$ intermediate link values. For each spatial plaquette position $p$,
+\[
+ \phi_p=\exp\Big[-\beta_s\sum_{l=1}^{m-1} V(U_{p,l})\Big]\in[e^{-u},1].
+\]
+The magnetic weights at retained slices occur once separately. At $R$ they are constant, also after rotation.
+
+The log oscillation of $f^{*m}$ is at most $r$. Move the partial products $p_i$ of the increments to $\exp(t i A/m)p_i$ along a shortest path from a maximizing endpoint to a minimizing endpoint, $|A|\le D_G$. Haar is unchanged. Each increment moves by a conjugated generator of norm $|A|/m$. The log integrand has second derivative at least $-\beta_t\lambda |A|^2/m$. The log integral adds a nonnegative variance. Integrate twice from the maximum.
+
+\pagehead{CDLVIII \quad / \quad 3}{A comparison for changes of boundary values}
+Here are the two influence estimates we use. For site variables on a finite product, let $C_{ij}$ bound the change in total variation of the conditional distribution at $i$ when only $j$ changes. Set $C_{ii}=0$. If the unnormalized log density has mixed difference at most $L_{ij}$ in absolute value when both sites are varied, then
+\[
+                           C_{ij}\le\tanh(L_{ij}/4)\le L_{ij}/4
+\]
+for the least such coefficient. Indeed the likelihood ratio is in $[a,b]$ with $b/a\le e^{L_{ij}}$ and mean one. The chord bound on its positive excess gives $(b-1)(1-a)/(b-a)$, maximized at $b=1/a=e^{L_{ij}/2}$, with the constant case immediate.
+
+\sub{Propagate one change}
+Suppose $\|C\|_\infty<1$ in maximum row sum. When only the prior of site $f$ changes, the oscillation of the expectation of a bounded function $g$ between the two laws is at most
+\[
+                  \sum_i \operatorname{osc}_i(g)\,[(I-C)^{-1}]_{if}.
+\]
+Here $\operatorname{osc}_i$ is the maximum change on varying site $i$ alone. To prove this, start coupled copies with the two required marginals. Pick one site uniformly and redraw the two conditionals by maximal coupling. Each marginal stays stationary. The vector of disagreement probabilities $p$ after one update is bounded by
+\[
+                   (1-1/n)p+(Cp+\mathbf e_f)/n
+\]
+using the pre-update $p$ on the right, with $n$ the number of sites. Iteration gives the asserted bound by telescoping $g$ across differing coordinates.
+
+When a set of boundary sites $S$ is fixed and changed, apply the same argument on the free sites $U$. The matrix of propagated influences from $S$ is
+\[
+                        (I-C_{UU})^{-1} C_{US} .
+\]
+Use a vector of boundary disagreements in place of the single changed site. All conditional densities used here are positive on compact products, so the common minimum of the two densities supplies measurable maximal couplings.
+
+\pagehead{CDLVIII \quad / \quad 4}{Control the interaction generated by the interior}
+The sites in one open block are now entire bridge columns indexed by spatial links. Let $n_{eg}$ count spatial faces shared by distinct links $e,g$, setting the diagonal to zero. The row sum is $12$, since four incident faces each have three other links. The conditional influence matrix is bounded by
+\[
+ C_{eg}=n_{eg}\tanh(u/2),\qquad D=(I-C)^{-1},\qquad
+ \|D\|_\infty\le(1-c)^{-1}.
+\]
+Indeed each shared log weight has range at most $u$ and mixed difference at most $2u$. This works for every choice of normalized bridge priors.
+
+Remove the four factors incident to $e$. The remaining integral $B_{-e}$ does not use the prior at $e$. Under its normalized law on the other columns,
+\[
+ \frac B{B_{-e}}=\E_{-e} g_e,\qquad
+ g_e=\int\prod_{p\ni e}\phi_p\,d\eta_e,\qquad
+ e^{-4u}\le g_e\le1.
+\]
+We have $\operatorname{osc}_g(g_e)\le u n_{eg}$ by telescoping the factors. Change the prior of $f\ne e$ arbitrarily. The preceding comparison bounds the resulting change of $\log(B/B_{-e})$ by $u e^{4u}\sum_g n_{eg}D_{gf}$. Removing sites and factors preserves this upper comparison by the nonnegative matrix series.
+
+\sub{Mixed differences of the integrated factor}
+Subtract this estimate for two choices of the prior at $e$. The $\log B_{-e}$ terms cancel. The absolute mixed log difference in the two priors is at most
+\[
+               L_{ef}=2u e^{4u}\sum_g n_{eg} D_{gf},
+ \qquad \sum_{f\ne e}L_{ef}\le\frac{24u e^{4u}}{1-c}.
+\]
+For two variations affecting the same column use $8u$ by the direct ratio above. These estimates charge the spatial interaction \emph{inside} a block without a factor counting all spatial links.
+
+\pagehead{CDLVIII \quad / \quad 5}{Count the appearances of a retained variable}
+The remaining sites are individual spatial links at the retained times and individual vertex rotations $h_v$ at the return. Count an appearance whenever a site enters the endpoint data of one column in one interval. A retained link has two appearances. A rotation has six, from the six spatial links incident to the vertex.
+
+Each column has at most three appearances of free sites, one at the start and at most two at the end. The latter case occurs only when the endpoint is $hR$. For counting mixed differences one may first give each appearance its own copy of the variable and then vary all copies by telescoping. The bounds of part 4 hold even when copies are different, since they hold for arbitrary endpoint priors.
+
+\sub{Sum the influences}
+Fix one appearance of a target site. There are at most two other variables on that column. Its electric log factor and integrated magnetic log factor together have mixed difference at most $2r+8u$ for each of them. The other columns contribute at most three times the row sum in part 4. Division by four as in part 3 gives the row cost per appearance
+\[
+ \frac14\left(2(2r+8u)+3\cdot\frac{24u e^{4u}}{1-c}\right)
+             =r+4u+\frac{18u e^{4u}}{1-c}.
+\]
+Magnetic weights at retained times contribute at most $12\beta_s$ per site, since each of the twelve neighboring incidences has mixed difference at most $4\beta_s$. Thus the full row sum is bounded by $\gamma$ in (R1).
+
+Assign the rotation variables the time index of the last endpoint. Every possible dependence now stays at the same time index or moves by at most one block. The pinned starting slice contributes no free site at the initial end. In particular there is no path shortcut through the return rotations.
+
+\status{The coarse variables have weak conditional interactions even if the original time neighbors are nearly perfectly correlated. We next convert the row estimate into an $L^2$ estimate for unrestricted functions of a whole slice.}
+
+\pagehead{CDLVIII \quad / \quad 6}{From single-site influence to whole-slice loss}
+Let $S,T$ be two free time slices at distance $q$ blocks, with $R$ still pinned. The matrix of influences from changes of $S$ to $T$ obtained in part 3 has maximum row sum at most $\gamma^q$. Indeed regard the retained influence bounds as transition weights of a chain killed with the deficit of each row. The series on the free sites sums the weights of paths first hitting $S$. Starting at $T$ they must survive at least $q$ transitions. The same estimate holds in reverse.
+
+For a bounded function $f$ on $T$ write $|f|_{\rm osc}=\sum_i \operatorname{osc}_i(f)$ over the sites of that slice. Let $Af=\E[f(T)\mid S,R]$. For each changed site in $S$, apply the comparison in part 3 to the oscillations of $f$. Sum over the changed site. The row bound just proved gives
+\[
+ |Af|_{\rm osc}\le\gamma^q|f|_{\rm osc},\qquad
+ |A^*Af|_{\rm osc}\le\gamma^{2q}|f|_{\rm osc}.
+\]
+On bounded centered real functions, the supremum norm is at most the oscillation sum. Thus the $L^2$ norm of $(A^*A)^l f$ is at most $\gamma^{2ql}|f|_{\rm osc}$. By the spectral theorem and density, the centered $L^2$ norm of $A$ is at most $\gamma^q$, also after complexification. This step removes all dependence on the number of sites in the original oscillation sum.
+
+Gauge-invariant functions of physical slices agree with their readings after the temporal rotations. Hence the same maximal correlation bound applies with $q=dJ$. For a starting event, variance decomposition gives
+\[
+ \E\operatorname{Var}(A\mid Y,R)\ge(1-\gamma^{2J})\alpha(A).
+\]
+Here $A$ denotes the event again. Since $p(1-p)\le\min(p,1-p)$, this proves the first claim of (R2).
+
+\pagehead{CDLVIII \quad / \quad 7}{Use the field insertion directly}
+Condition on $X_0,R$ in addition to the pinned slice convention above. The reading $G$ belongs to one arc, including the shared spatial slice $X_0$. The slice $X_{kb}$ belongs to the other arc. Locality gives
+\[
+ \widehat H_{kb}-H_R
+     =\E\!\left[\E[G\mid X_0,R]-H_R\mid X_{kb},R\right].
+\]
+The inner centered prediction is invariant under independent gauge rotations at $X_0$, by changing the integrated variables. Applying the preceding result to the two slices and integrating over $R$ gives
+\[
+             \|\widehat H_{kb}-H_R\|^2
+              \le\gamma^{2kJ}\|G-H_R\|^2\le4\gamma^{2kJ}.
+\]
+Use XII (P4) to conclude (R2). The proof of (P5) uses only transfer positivity, unchanged by the two nonnegative couplings.
+
+\sub{A region with diverging temporal coupling}
+Put $H=\lambda D_G^2$. For example, suppose $\beta_t\to\infty$, $b/\beta_t\to\infty$ and $\beta_s\beta_t H\le10^{-4}$. Choose $J=\lfloor b/(6\beta_t H)\rfloor$ eventually. Then
+\[
+ r\to1/12,\qquad\limsup u\le0.0012,\qquad
+ \limsup c\le0.0072,\qquad\limsup\gamma<0.661.
+\]
+Here $J$ diverges, so every such bounded difference pairing vanishes in the ordered limits at fixed $k$. This can erase the physical signal entirely. For an alternative with fixed $J$, take $b/(J\beta_t H)\to6$ with the same condition on $\beta_s$. The argument gives a finite positive lower decay rate without proving nontriviality.
+
+\status{Large equal couplings are outside this region. At $m_+=1$ the retained magnetic cost is already too large, and at $m_+\ge2$ the interior comparison also fails. Progress for isotropic refinement requires controlling the generated and retained interactions together beyond absolute mixed differences.}
+

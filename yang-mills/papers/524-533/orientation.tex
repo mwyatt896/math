@@ -1,0 +1,95 @@
+\pagehead{DXXIX \quad / \quad 1}{Six central squares and one action density}
+The sheet bound (S1) gives a way to reach the isotropic pressure derivative using a bounded observation. Fix even $h$, set $r=h^2$ and use the assumptions of XVIII, DXIV. Choose a four-dimensional cube of side $h$, with bottom at time zero. In each coordinate plane $\alpha$ take the central $h$-square with its two transverse coordinates at $h/2$ relative to the cube. Write $B_\alpha=\exp[-\beta V(W_\alpha)/h]$ and
+\[
+                    R=\sum_{\alpha} B_\alpha^\circ.
+\]
+Three terms involve time. This is a spacetime observation. The conclusion below concerns prediction of a physical state from that observation.
+
+\sub{Cell convention}
+For a unit four-cube at $x$, let $D(x)$ be the sum of the centered elementary actions $E_p^\circ$ over its 24 two-faces with weight $1/4$ each. Each elementary face belongs to four such cells. This density is even under every coordinate reflection through the cell center. In the cube of side $h$, put
+\[
+ \overline E_\alpha^{\,Q}=\frac1{h^4}
+     \sum_{p\parallel\alpha} w_p E_p ,
+\]
+where the sum runs over faces in the closed cube. Each transverse boundary coordinate contributes a factor $1/2$ to $w_p$. Thus the weights sum to $h^4$ in each orientation and
+$\sum_\alpha(\overline E_\alpha^{\,Q})^\circ=h^{-4}\sum_{x\in Q}D(x)$,
+where $Q$ indexes the $h^4$ unit four-cubes.
+
+Let $\mathcal U$ retain links outside the sup ball of radius $6r$ around the cube center. With $c_h=(1+q_h)^{-d/2-1}$ as in (S1) we obtain
+\[
+ \boxed{\left\|\E\!\left[R+\frac{c_h}{h}\sum_{x\in Q}D(x)
+                           \ \middle|\ \mathcal U\right]\right\|_2
+          \le C(h^{-7}+\sqrt{h/\beta}).}                         \tag{O1}
+\]
+The centering of every constituent in its transverse coordinates is essential to the estimate.
+
+\pagehead{DXXIX \quad / \quad 2}{Use the first moment of the transverse weights}
+For one orientation let $\mu$ be the uniform distribution on the central sheet's $h^2$ faces and $\nu$ the weights $w_p/h^4$ on the parallel faces in the whole cube. Their first moments agree, including the two transverse coordinates. Work in the sheet root frame throughout. Equations (S2) and the elementary-variation proof of (S4) apply to all these parallel elementary faces since each is at distance $O(h)$ from the root. The wider exterior $\mathcal U$ uses less information than each of the original single-sheet exteriors. For time-oriented squares the proof is unchanged. The split in XVIII, DXIX.2 uses one spatial axis of each face, and the fields and their interior variations live on the full four-dimensional lattice.
+
+For a unit color and $\tau_p$ as in (S2) the difference test $f=\sum_p(\mu_p-\nu_p)f_p$ obeys
+\[
+  \left\|\sum_p(\mu_p-\nu_p)\tau_p\right\|_m
+       \le C_m(h^2/r^4+h^{3/2}/\sqrt\beta).
+\]
+Indeed cancellation through degree one gives $\|e_f^0\|_\infty\le Ch^2/r^6$ by the second-order Green remainder, so (R3) of XVIII costs $Ch^2/r^4$. In the nonlinear error of (S2), the weighted one-norm inside $O(h)$ costs $O(h^{3/2})$. On outer shells of radius $t$, the unweighted one-norm is $O(h^2/t)$ by third Green differences, including the cutoff derivative. The weight $\sqrt t$ leaves a summable geometric series starting at $h$.
+
+Subtract the two averages of $\tau_p^2$. Each differs from the square of its own mean by $O_{L^2}(h^2/r^6)$ by (S2). The difference of the squares is bounded by the display times $C/r^2$, using fourth moments. By the twice-integrated elementary identity of (S4), summing over colors, the centered derivative and chart errors cost $O(r/\beta)$ per unit of weight. Thus
+\[
+ h^3\|\E[(\overline E_\alpha-\overline E_\alpha^{\,Q})^\circ
+               \mid\mathcal U]\|_2
+ \le C h^3\left(h^2/r^6+h^{3/2}/(r^2\sqrt\beta)+r/\beta\right).
+\]
+At $r=h^2$ this and (S1) prove (O1).
+
+\pagehead{DXXIX \quad / \quad 3}{Prediction from a sparse spacetime observation}
+Let $v$ be the number of fine spatial sites, $p(\beta)=v^{-1}\log\lambda_0(T)$ for the unnormalized Wilson transfer, and $\chi_\beta=\beta^2p''(\beta)$. We record the susceptibility input in the precise form used here. For spatial coefficients $w$ write $D_w(t)=\sum_x w_xD(x,t)$. Then
+\[
+ \left\|\E[D_w(0)\mid X_{1+a}]\right\|_2^2
+       \le \frac{\chi_\beta}{2(2a+1)}\|w\|_2^2,\qquad a\ge0.        \tag{O2}
+\]
+Indeed on a long ring take the variance per unit time of the full-time sum. Its spatial Fourier spectrum is maximal at zero by the even insertion argument of XVIII (3), applied to each spatial axis with the temporal sum transverse. Here slab width and pitch both equal one. In the trace formula the zero power is the identity, including on the nullspace. The terms with at least one zero transfer level then have support only at the first and last nonzero shift, with nonnegative symmetric coefficients. Their cosine sum is maximal at zero as well. At zero momentum the variance per unit time for unit spatial coefficients is $\beta^2$ times the second derivative of ring log pressure per site. Pass to infinite time at fixed spatial size and coupling by the simple leading transfer level. Equivalently, differentiate the isolated eigenprojection twice, with the remaining trace powers decaying exponentially at these fixed parameters.
+
+On the cylinder the positive-lag covariances of $D_w$ are $\langle g,K^{n-1}g\rangle$ at lag $n\ge1$, where $g(X_1)=\E[D_w(0)\mid X_1]$. This follows from reflection about the slab midpoint and the Markov property. They are nonnegative and decreasing. Summing them with the equal-time variance gives the same limiting susceptibility by the transfer expansion. Lag $2a+1$ is the left hand side of (O2).
+
+\sub{Coupling average}
+The Wilson rough-face estimate of XVII (2) gives $-\beta p'(\beta)\le C$. Therefore $B_*^{-1}\int_{B_*}^{2B_*}\chi_\beta\,d\beta\le C'$ for $B_*\ge h^{14}$. We do not assume a pointwise susceptibility bound along a prescribed scaling trajectory.
+
+\pagehead{DXXIX \quad / \quad 4}{The volume range of the isotropic channel}
+Place $N$ spatial translates of the cube on the slab $[0,h]$ at periodic separations larger than $40h$. Let $R_c=\sum_j c_j R_j$ with $\sum|c_j|^2=1$. Set $A_c(X_h)=\E[R_c\mid X_h]$. For integer $a\ge10h^2$, equations (O1)--(O2) give
+\[
+ \boxed{\|\Pi_{1/b}A_c\|_2^2\le C e^{2a/b}
+          \left[N(h^{-14}+h/\beta)+h^3\chi_\beta/a\right].}       \tag{O3}
+\]
+In fact $K^a A_c$ is the prediction given $X_{h+a}$. This slice belongs to every $\mathcal U_j$. Use Cauchy--Schwarz on the errors in (O1). In each of the $h$ time layers the coefficient vector of the unit cell actions has squared norm $c_h^2 h^3/h^2=c_h^2h$ by disjointness of the cubes. Sum the norms in (O2) over the $h$ layers, then use the spectral theorem.
+
+\sub{Normalization}
+The variance of a single $R$ stays bounded below. To check this, the smooth two-loop interpolation of XVIII, DXVIII.1--3 applies to any pair of these six central squares. Connect the bases to one root by paths of length $O(h)$, use one coordinate frame and the respective oriented fillings. The interpolation only requires $\|f_i\|_1\le Ch^{3/2}$, bounded segment count, word length $O(h)$ and the shell separation. Its Gaussian covariance term for two real exponentials is nonnegative for any cross entry $u_h$, by the determinant formula there. Each individual variance stays positive. Thus the sum has variance at least a constant. The predictions of the six centered readings from outside radius $12h$ of the center each cost $O(h^{-1})$ in norm by (R1) of XVIII, including the time-oriented readings. Conditional independence across the disjoint interiors gives $\|R_c\|^2\ge c>0$.
+
+At $a\asymp b\gg h^3$ the bound tends to zero in coupling mean when $N=o(h^{13})$ and $B_*\ge h^{14}$, or $N=o(h^{14})$ and $B_*\ge h^{15}$. This measures overlap relative to the spacetime observation. It gives no such estimate for the normalized endpoint prediction alone or for the individual orientations.
+
+\pagehead{DXXIX \quad / \quad 5}{What the trace estimate alone can exclude}
+At every fixed spatial coefficient pattern, the six projected vectors of the preceding calculation have a sum of norm controlled by (O3). On a spatially cubic torus, for an invariant grid and constant coefficients, permutations of the spatial axes commute with the physical projection. They permute the three temporal and three spatial readings separately. Within their two-dimensional space of permutation-invariant coefficient choices, the equal-weight combination is controlled. A difference between the spatial and temporal sums remains allowed. The two zero-sum triples of coefficients also require independent control. Diagonal reflection on a tilted periodic cut was not used.
+
+\sub{A test with a silent sum}
+On a unit-cell lattice put a hidden spin $X$ on each four-cell taking values in the $20$ vectors in $\{\pm1\}^6$ with three positive entries. Give each pair of neighboring cells the weight $\exp[-J\mathbf1_{\{X\ne X'\}}]$. Independently given these spins, emit six signs $Y_\alpha$ per cell of means $\delta X_\alpha$ with $0<\delta<1$. The model is invariant under the coordinate symmetries of its lattice, including simultaneous relabeling of the six orientations. Its transfer is strictly positive and positive semidefinite by the positive single-bond matrix, diagonal spatial weights and independent emissions. This is a comparison model with no Wilson action.
+
+At each cell the orientation sum has conditional mean zero and variance $6(1-\delta^2)$. Consequently every distinct-cell correlation of that sum is zero. For a contrast $Y_1-Y_2$, the conditional second moment of the mean under the uniform spin law is $(12/5)\delta^2$, since $\E[X_1X_2]=-1/5$.
+
+Take a connected periodic spatial row of $v$ cells and $J=10v$. The leading transfer level is at least one. As in XVIII, DXVII.2, a nonconstant row has probability at most $20^v e^{-J/2}$ and a change of row has probability at most $20^v e^{-J}$. At any positive polynomial time lag, with probability tending to one the row remains a single constant spin. Thus the normalized spatial contrast with coefficient $1/\sqrt v$ at every site has lag covariance $(12/5+o(1))v\delta^2$. Its equal-time variance adds exactly $2(1-\delta^2)$ to the hidden contribution. If $v\delta^2\to\infty$ the ratio tends to one. Controlling the isotropic sum alone leaves a real logical gap.
+\pagehead{DXXIX \quad / \quad 6}{Spend the gradient gain on the same observation}
+The unweighted cube in (O1) is a choice of representation of the first scalar. We can change the averaging weights without changing $R$. Replace $h^{-4}\sum_{x\in Q}D(x)$ by the weighted sum with probability weights
+\[
+ \nu(x)=h^{-1}\prod_{i=1}^3 v(x_i),\qquad
+ v(j)=\frac{2}{h+1}\sin^2\!\frac{\pi(j+1)}{h+1},
+ \quad 0\le j<h .
+\]
+Here $x_i$ are relative cell indices. The time weight stays constant. The spread of parallel faces induced by the cell weights has mass one in each orientation. Its centroid is still the cube center by reflections. DXXIX.2 used only that mass, centroid and support, so (O1) holds with $c_h h^3\sum_x\nu(x)D(x)$ as the comparison term.
+
+For each time layer, summing over the separated cubes with coefficients $c_j$ of two-norm one gives a spatial weight $w$ including the factor $c_h h^3$. Then $\|w\|_2^2\le Ch$, $\|\nabla w\|_2^2\le C/h$. Indeed $v$ has squared norm $O(1/h)$ and its zero extension has squared first-difference norm $O(1/h^3)$. The difference supports for distinct cubes are disjoint.
+
+Use (P8) at $r=h^2$ with, for example, $\zeta=1/2$. Propagation to the terminal slice for each layer acts by a contraction commuting with $\Pi_{1/b}$. Summing the $h$ norms costs a factor $h^2$ after squaring. As in (S5) invert the delay $10r$ on the error only. For $b\ge h^2$ and $\delta\ge h^{-6}$ this yields
+\[
+ \boxed{\mathcal A\sup_{\|c\|_2=1}\|\Pi_{1/b} A_c\|^2
+       \le C\left(N(h^{-14}+h/\beta_0)+h/b\right).}             \tag{O4}
+\]
+Indeed (P5) gives $\mathcal A|\chi-c_*|\lesssim h^{-4}+h^{-8}/\delta\lesssim h^{-2}$. This comparison improves the time scale in (O3). Its independent use is to identify the action component. DXXIV already gives a larger range of arrays at sufficiently long delays.

@@ -1,0 +1,167 @@
+\pagehead{CDLI \quad / \quad 1}{Match configurations giving opposite answers}
+Part 7 of CDL asks how well a binary question can survive a stride. We next give a sufficient geometric test. The comparison pairs different starting configurations according to the two answers.
+
+For a start event $A=A(X_a,R)$ put $X=X_a$, $Y=X_z$, $z-a=b$. At fixed $R=r$ let $p=\Pr(A=1\mid r)$, and let $\nu_1,\nu_0$ be the laws of $X$ for the two answers. Skip fibers with $p(1-p)=0$. Write $P_x$ for the conditional law of $Y$ given $X=x,R=r$. Define the mixtures $q_i=\int P_x\,d\nu_i(x)$ using densities relative to the same reference, and let
+\[
+ h(r)=\int\sqrt{q_1 q_0}.
+\]
+The least mean-square error given $Y,r$ is
+\[
+ p(1-p)\int\frac{q_1q_0}{p q_1+(1-p)q_0}
+                   \ \ge\ p(1-p)h(r)^2
+\]
+by Cauchy--Schwarz. It is at most the least binary error. For every measurable choice of coupling $\pi_r$ of $\nu_1,\nu_0$, Cauchy--Schwarz at each output gives
+\[
+ h(r)\ge \int\!\left(\int\sqrt{P_x P_{x'}}\right)d\pi_r(x,x').
+\]
+
+\sub{The relevant distribution of pairs}
+Weight the law of $r$ by $p(1-p)/\alpha(A)$ and then draw the pair from $\pi_r$. Denote expectation under this experiment by $\E_A$. If $\alpha(A)>0$, averaging and Jensen give
+\[
+             \boxed{\psi(A)/\alpha(A)\ge
+             \left(\E_A\int\sqrt{P_xP_{x'}}\right)^2.}\tag{C1}
+\]
+A single well-chosen coupling suffices. A bad coupling gives no obstruction to other choices. The actual time return is included throughout.
+
+\pagehead{CDLI \quad / \quad 2}{Pay only the action changed by the match}
+At a fixed $(x,x',r)$ consider the outer arc from $X$ through $Y$ to $R$. Given its endpoints, the Wilson law on its links $u$ has normalized density
+$e^{-\beta S_x(u)}/Z_x$ relative to Haar. Omit endpoint-only factors. Denote expectation here by $\E_x$. Let $\Psi$ be an invertible Haar-preserving change of the arc variables fixing the observation $Y$. Write
+\[
+ C(x,x',r)=\beta\left\{
+ \E_x[S_{x'}(\Psi u)-S_x(u)]
+ +\E_{x'}[S_x(\Psi^{-1}u)-S_{x'}(u)]\right\}.
+\]
+This is the sum of the two directed relative entropies of the pushed first law and the second law. The log normalizations cancel. Restriction to $Y$ decreases both entropies. For two densities $p_1,p_0$, Jensen gives $\log\int\sqrt{p_1p_0}\ge-D(p_i\|p_{1-i})/2$ for either $i$. Average these two inequalities and use (C1). Thus
+\[
+ \boxed{\frac{\psi(A)}{\alpha(A)}
+       \ \ge\ \left(\E_A e^{-C/4}\right)^2
+       \ \ge\ e^{-\E_A C/2}.}\tag{C2}
+\]
+If a fraction $s$ of the weighted pairs admits cost at most $C_0$, the first bound already gives $s^2e^{-C_0/2}$, regardless of the remaining costs. The choices must be measurable. Randomized choices of bijections can also be averaged.
+
+\sub{A first explicit four-dimensional choice}
+For $\Psi=I$ only the first temporal plaquettes remain. With $\langle u,v\rangle=\Re\tr(u^*v)/d_\rho$ in the action representation, write their cost as $\sum_e(1-\langle x_e,B_e(u)\rangle)$, with $B_e$ the adjacent link transported to the same endpoints. Put $m_e(x)=\E_x B_e$. Then
+\[
+       C=\beta\sum_e\langle x_e-x'_e,m_e(x)-m_e(x')\rangle.
+\]
+This is nonnegative and at most $4\beta n$. The latter estimate deteriorates with the cutoff. Gauge-equivalent representatives can be chosen before comparing because the output law is unchanged by initial gauge transformations.
+
+\pagehead{CDLI \quad / \quad 3}{A comparison uniform in the far endpoint}
+The cylinder gives an independent check of (C1) for every compact connected simple group with the action of CDXLIII. Let $D_G$ bound the norm of a shortest Lie logarithm, and $L=db$ be the number of central increments in one stride. Let $f_L$ be their product density on the group. Then
+\[
+        \frac{\min f_L}{\max f_L}\ge
+        \exp[-\beta\Lambda D_G^2/(2L)]=:\zeta .
+\]
+Indeed in the product integral use partial products $p_i=g_1\cdots g_i$ with $p_0=I$, and fix $p_L=g$. Move each to $\exp(t i A/L)p_i$ for real $t$ and integer $i$. Each increment varies by left multiplication with a conjugate of $\exp(tA/L)$. The log integrand has second derivative bounded below by $-\beta\Lambda |A|^2/L$ by the unitary trace estimate. Haar on the intermediate products is preserved. Differentiating the log integral adds a nonnegative variance. Start at a maximum and reach a minimum at $t=1$.
+
+Averaging over conjugacy classes preserves common upper and lower bounds. At fixed $r$, $P_x$ is proportional to the stride kernel from $x$ times a common positive weight of $Y$ for the remaining arc to $r$. Relative to that latter weight normalized alone, every $P_x$ has density at least $\zeta$. Thus every pair has affinity at least $\zeta$, independently of the return time. In particular
+\[
+                   \psi(A)\ge\zeta^2\alpha(A).
+\]
+This argument does not need a long-time asymptotic for the return. In the scaling of CDXLIII, $\zeta^2\to e^{-\Lambda D_G^2/\tau}>0$. Taking $\epsilon$ strictly smaller in (B2) eliminates every informative persistent question. The resulting rate is positive but weaker than the spectral calculation.
+
+\status{Independence of the increments is used for the cylinder. On a four-dimensional lattice, spatial faces change under the partial-product motion. The comparison (C2) still holds on the physical lattice, with those changes included.}
+
+\pagehead{CDLI \quad / \quad 4}{What must a four-dimensional match accomplish?}
+The next target can be stated without an auxiliary eigenvalue. Fix a field replacement. Suppose for some $\sigma>0$ that every starting polynomial event of the degree allowed by CDL, parts 5--6, whose original contrast satisfies
+\[
+                      |\E[A G]|>C_F e^{-\sigma k}
+\]
+admits a coupling and changes of variables as in (C2) with cost at most $C_0$ on a fraction at least $s>0$ of the weighted pairs. Impose this for each tested stride in the second half and sufficiently far along the ordered limits at fixed $k$. Then for $\epsilon<s^2 e^{-C_0/2}$, $\epsilon\le1/2$, no such question can begin a persistent record of the kind in (B3) with conditional balance. If $\alpha=0$ its contrast is at most $\|H_R\|$ and vanishes in the limits.
+
+Consequently $W(k)\le C_F e^{-\sigma k}$, and (B3) gives an exponent for $D(k)$ at least
+\[
+ \min\big\{-\log(1-(\epsilon/1024)^2),\ \sigma/2\big\}.
+\]
+Uniformity of $\sigma,s,C_0$ across the required bounded readings and fixed accuracies would suffice for the physical gap argument of CDXLII. The constants in this implication are conservative.
+
+\sub{Where the comparison could fail}
+A question might encode the difference in a spatial region whose size diverges under refinement. Updating a few links can then preserve the question with high probability, as anticipated by CDXLVI. A useful match would move the interior links together while keeping the observed end of the stride fixed. The two expected action changes in (C2) provide an explicit way to price that move under the actual law. They can have opposite signs. Bounding every plaquette change in absolute value loses this cancellation.
+
+\status{The required four-dimensional matches are open. A failure of this sufficient condition would leave the binary equivalence (B3) intact. Any transfer to the continuum still requires the physical field and reconstruction hypotheses.}
+
+\pagehead{CDLI \quad / \quad 5}{Why even the best pair can mislead}
+Can (C1) detect every case in which a bit is forgotten? Consider this finite channel with $R$ constant and a fair bit. A start with answer one specifies a uniformly chosen row of an $m$ by $m$ square. With answer zero it specifies a uniformly chosen column. Output a uniformly random point of the indicated line.
+
+Each mixture is uniform on the square. Thus $\psi=1/2$ and $\alpha=1/4$. Yet every possible pair of lines with opposite answers shares just one point and has affinity $1/m$. Even optimizing (C1) over all couplings yields only $1/m^2$ on its right. If desired, mix a uniform refresh of probability $m^{-4}$ into every row law and every column law. Mixtures stay identical and affinities increase by at most $2m^{-2}+m^{-4}$ by subadditivity of the square root.
+
+\sub{Move the match to after the observation}
+At output $(i,j)$ the relevant match is between row $i$ and column $j$. An advance choice of the paired line cannot exploit that dependence. We therefore match opposite answers separately at each observed output, using the actual unconditioned ensemble as the source of proposals.
+
+Return to the Wilson ring. Write $Z=(Y,R)$ and $u$ for \emph{all} remaining links, including $X$. Write $dz$ for probability Haar on $Z$, and $Q$ for the marginal of $u$ under the full law. The joint distribution is
+\[
+       Q(du)L_u(z)\,dz,\qquad
+ L_u(z)=\frac{\exp[-\beta S_{\partial}(u,z)]}
+ {\int\exp[-\beta S_{\partial}(u,z')]\,dz'} ,
+\]
+where $S_{\partial}$ contains only faces meeting the observed links. Purely hidden weights cancel. Computing $L$ requires normalization over two spatial slices and retains all their spatial interactions. Given a full draw, keep its hidden links. No sample conditioned on a prescribed $Y,R$ is required.
+
+\status{The square is a channel counterexample to reversing the coupling bound. It is separate from the positive transfer example in CDXLVIII.}
+
+\pagehead{CDLI \quad / \quad 6}{An exact recursion for the best binary error}
+Define two residual weights, initially $a_0(u,z)=L_u(z)A(X,R)$ and $b_0(u,z)=L_u(z)(1-A(X,R))$. At step $t$ match them by
+\[
+ \begin{aligned}
+ J_t(u,v,z)&=\min\{a_t(u,z),b_t(v,z)\},\\
+ a_{t+1}(u,z)&=a_t(u,z)-\int J_t(u,v,z)\,Q(dv),\\
+ b_{t+1}(v,z)&=b_t(v,z)-\int J_t(u,v,z)\,Q(du).
+ \end{aligned}
+\]
+Each matched amount is an accepted change from hidden links $u$ to $v$ at unchanged observed links $z$. Both marginals fit within the residuals. All weights stay nonnegative. Put $M_0=0$ and add the integral of $J_t$ against $Q(du)Q(dv)\,dz$ to obtain $M_{t+1}$.
+
+For each $z$ put $r_t=\int a_t\,dQ$, $s_t=\int b_t\,dQ$. Both lose the same mass. The integral of $\min(r_0,s_0)$ is exactly the least guessing error $\psi(A)$, since these are the two joint densities of output and label. Consequently
+\[
+              e_t:=\psi(A)-M_t=\int\min(r_t,s_t)\,dz .
+\]
+If $L_u(z)\le H$ uniformly then $J_t\ge a_t b_t/H$. Integrating first at fixed $z$ and then applying Jensen yields
+\[
+ e_{t+1}\le e_t-H^{-1}\int r_t s_t\,dz\le e_t-e_t^2/H .
+\]
+Taking reciprocals until zero, with $e_0\le1/2$ and $H\ge1$, proves
+\[
+               \boxed{0\le\psi(A)-M_t\le H/(t+2H).}\tag{C3}
+\]
+This proves convergence with no optimization over couplings. The same proof works for any channel with a bounded density. On the unperturbed square take counting probability on the output and one independent start in each argument. Then $H=m$ and $e_t=\tfrac12(1-1/(2m))^t$. The cost of independent proposals can indeed grow with the number of lines.
+
+\pagehead{CDLI \quad / \quad 7}{A bound charged only to the observed links}
+Let $n$ count spatial links on one slice. For fixed hidden links, start at a maximum of $L_u$ and move each observed link by a shortest group geodesic, with speed $v_e$. A face contributes at most $\lambda(\sum_{e\in p}|v_e|)^2$ to the absolute second derivative of $S_\partial$, by unitary invariance and trace Cauchy--Schwarz. Use at most four moving links per face and six faces per link. The derivative at the maximum vanishes. Integration twice and product Haar normalization give
+\[
+ \sup_{u,z} L_u(z)\le H:=
+ \left[\int \exp\{-12\beta\lambda\,\mathrm{dist}(1,g)^2\}\,dg\right]^{-2n}.
+\]
+The bracket is bounded below by $c(1+\beta)^{-\dim G/2}$ using the ball of radius $(1+\beta)^{-1/2}$ in a fixed local chart, shrinking by a fixed factor if necessary. This bound is independent of the depth of the hidden arc.
+
+\sub{A test using only accepted changes}
+Fix $0<\epsilon\le1/2$. Use $t=\lceil bH\rceil$ in (C3). On each lattice let $V_k$ be the largest contrast $|\E[AG]|$ in the sense of a supremum, over the starting polynomial events of CDL and late strides satisfying $M_t\le\epsilon\alpha(A)$. A persistent record predicts its start from its end, so $W_k\le V_k$. Conversely any start event, admissible or otherwise, has contrast at most $\sqrt{D_{2k}}/2$ by (B1) and ordinary centering. The criterion can be used with the stricter inclusion
+\[
+ \{\psi\le\epsilon\alpha\}\subseteq\{M_t\le\epsilon\alpha\}
+                  \subseteq\{\psi\le\epsilon\alpha+1/b\}.
+\]
+Thus $V(k)=\limsup_*V_k$ has positive exponential decay rate exactly when $D(k)$ does. The middle test uses no unknown posterior for the starting answer.
+
+\status{The bound on the number of rounds still grows exponentially in the number of observed links. Each round also requires integration. The open target is to lower-bound accepted mass relative to balance for informative questions, uniformly under refinement.}
+
+
+\pagehead{CDLI \quad / \quad 8}{When does the number of rounds matter?}
+An independent bound sharpens (C3). At each $z$ start $C_0(z)=H$ and put $m_t(z)=\min(r_t,s_t)$, $C_{t+1}=C_t-m_t$. Both residual weights are bounded by $C_t$. Indeed
+\[
+ a_{t+1}(u,z)=\int (a_t(u,z)-b_t(v,z))_+\,Q(dv)
+             \le C_t-s_t
+\]
+and the other inequality is symmetric. Put $c_t=\int C_t\,dz$. Since $J_t\ge a_t b_t/C_t$ where $C_t>0$, Cauchy--Schwarz gives
+\[
+ c_{t+1}=c_t-e_t,\qquad
+ e_{t+1}\le e_t-\int m_t^2/C_t\,dz\le e_t-e_t^2/c_t .
+\]
+Use zero on empty fibers and stop at zero error. Thus $q_t=e_t/c_t$ decreases weakly from $q_0\le1/(2H)$. Consequently
+\[
+ e_t=H q_t\prod_{j<t}(1-q_j)\le Hx(1-x)^t,\qquad
+ x=\min\{1/(2H),1/(t+1)\}.
+\]
+This uses the maximum of $q(1-q)^t$ on the allowed interval. The square attains equality through round $2m-1$.
+
+\sub{The price of a faster recursion}
+If we can compute the total residual density $h_t(z)=r_t+s_t$ at every output, replace $J_t$ by $a_t b_t/h_t$, zero where $h_t=0$. The two integrated marginals remain feasible. Now $m_{t+1}=m_t^2/h_t\le m_t/2$, so $e_t\le2^{-t-1}$. This rule can exceed the pointwise acceptance limit $\min(a_t,b_t)$. Even $h_0$ is a marginal of the physical ensemble. The smaller count of rounds alone gives no estimate on the work in these normalizations.
+
+\status{The equivalence on p.~53 alone would hold even with all starting events. Its useful content is the explicit sufficient test. One must force enough matched mass for events with significant field contrast. Faster approximation to a possibly tiny mass cannot supply that lower bound.}
+

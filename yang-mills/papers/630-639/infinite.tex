@@ -1,0 +1,208 @@
+\pagehead{DCXXXVII \quad / \quad 1}{An infinite spatial lattice with continuous time}
+Fix spatial lattice spacing one, $\sigma>0$, $g\ge0$, and set $\ell=\sigma D_G^2/2$. Take increasing periodic spatial tori and temporal steps $a\downarrow0$ with $\beta_t=\sigma/a$ and $\beta_s=ga$. In the range below we obtain a reversible Feller semigroup on the product of spatial link groups over $\mathbb Z^3$. It has a unique stationary probability. On the gauge-invariant subspace the Hamiltonian of the stationary semigroup has a simple vacuum and a nonempty excited spectrum bounded below as follows.
+\[
+\begin{array}{c|cc}
+\toprule
+ \text{Range} & \text{Gap at least} &\text{Two-end comparison}\\
+\midrule
+ 0\le g\ell\le 1/64 &1/(3\ell)& c_{28\ell/5}>.724\\
+ 0\le g\ell\le 1/48 &1/(25\ell)& c_{45\ell}>.718\\
+\bottomrule
+\end{array}                                                       \tag{I1}
+\]
+In this section the subscript on $c$ for a continuous-time process is the time between successive slices. All tests are square integrable. Existence here means a specific limit of the normalized transfers, including their stationary correlations. The proof first takes the time limit at fixed torus. We give the uniform spatial estimate separately and discuss joint limits.
+
+\sub{Why this limit merits a separate argument}
+A common lower bound on finite-torus energies could pass to a theory with no fluctuating local observables. Finite-volume Markov processes can also converge in distribution without their limits being Markov. We prove uniform convergence of the action on each continuous local observable and give a variance lower bound for a plaquette. These steps do not require a uniform lower bound on the vacuum wavefunction.
+
+\status{The group, representation, metric and spatial grid remain fixed. A continuum time coordinate on $\mathbb Z^3$ does not give a Euclidean theory on $\mathbb R^4$.}
+
+\pagehead{DCXXXVII \quad / \quad 2}{Recover the lost end of a convolution}
+In DCXXXVI replace $\tau$ by a positive upper bound for the column contraction and recompute $A_j,q(s)$. Let $\tau e^{sb}<1$, $q(s)\le1$ and $s>0$. We can take
+\[
+                       C_s=2/\tau                              \tag{I2}
+\]
+in (WC1) and (WC3). In the interacting case $q(0)<1$ by strict growth and in the free case it is zero. Write $r=\tau e^{sb}$, $u=12\tanh\beta_s$ and $q_+=u\sum_{j\ge0} A_j e^{sj}\ge q(s)/2$. The vector $F_t=(2/\tau)e^{-st}$ on the interior satisfies
+\[
+ \frac{[(I-M)F]_t}{F_t}
+ \ge 1-q(s)+r^{k+1}q_+\ge r^{k+1}/2,\qquad t=kb+h,\quad 0\le h<b.
+\]
+Indeed the sum defining $M$ omits every displacement $j\ge(k+1)b$ toward the initial end, and these terms are exactly the shifted nonnegative-index series. Multiplication by $F_t$ gives at least $\tau^k e^{s(b-h)}\ge A_t$. Reflect for the other end. The nonnegative inverse in DCXXXVI.4 proves (I2).
+
+\sub{Two parameter choices}
+For $a=x\ell/b$, $s=h/b$, $g\ell\le m$, use $\tau\ge\tanh(1/(2x)+4xm)$. The integral comparison in DCXXXVI.6 gives
+\[
+ q(s)\le\frac{12mx}{h}\left(
+ \frac{e^h-1}{1-\tau e^h}+\frac{1-e^{-h}}{1-\tau e^{-h}}\right).
+\]
+\[
+\begin{array}{ccccc|cc}
+ m&x&h&\tau &n/b&q(s)\text{ below}&1-C_s^2e^{-2sn}\text{ above}\\
+ \hline
+ 1/64&4/5&4/15&.589&7&.985&.724\\
+ 1/48&3/4&.03&.6226&60&.998&.718
+\end{array}
+\]
+In the last column the entries are strict lower bounds, with slack independent of $b$. The physical rate is $s/a=h/(x\ell)$. The supplied rational check bounds the exponentials by Taylor intervals.
+
+\pagehead{DCXXXVII \quad / \quad 3}{Pass the normalized kernel to continuous time}
+On a fixed finite torus denote the raw symmetric transfer by $T_a=\widetilde T$ from DCXXXVI. Define
+\[
+                  H=\frac1{2\sigma}\sum_e\mathcal L_e+g S_s
+\]
+on product Haar, with $\mathcal L_e$ the positive metric Laplacian. This elliptic operator on a compact manifold has a smooth positive simple ground state. Indeed the free heat kernel is strictly positive for positive time by connectedness, and the bounded potential preserves positivity improvement by heat-kernel comparison or Feynman--Kac.
+
+For smooth $f$, $a^{-1}(T_a-I)f\to-Hf$ uniformly. In exponential coordinates the free single-link increment has even density, covariance $a I/\sigma+o(a)$ and third absolute moment $O(a^{3/2})$. To see this, $V(e^X)=|X|^2/2+O(|X|^4)$ and the only minimum is the identity. Rescale $X$ by $\sqrt a$ in a small inversion-symmetric ball, dominate by a Gaussian, and bound its complement exponentially. Taylor in the invariant frame gives the Laplacian. The spatial half factors contribute $-g S_s$. The estimate is uniform for sets bounded in three continuous derivatives. Telescoping on $e^{-tH}f$, smooth up to $t=0$ for smooth initial data, proves
+\[
+                  T_a^{\lfloor t/a\rfloor} f\longrightarrow e^{-tH}f
+\]
+uniformly on bounded time intervals. Both operators are sup norm contractions, so continuous $f$ follow by approximation.
+
+\sub{A fixed-volume lower bound only}
+Take $b=\lfloor x\ell/a\rfloor$ in either row of page 2. Replacing $x$ there by $ba/\ell$ preserves all strict inequalities eventually. The kernel $T_a^b$ relative to product Haar lies between positive constants $m_0,M_0$ independent of small $a$ at this fixed torus. Indeed the product free kernel has bounded log oscillation per link by DCXXXVI.2 and integrates to one. The magnetic weight is between $\exp(-bag\|S_s\|_\infty)$ and one. These constants may deteriorate with volume.
+
+\pagehead{DCXXXVII \quad / \quad 4}{Why the vacuum also converges}
+Write $T_a\psi_a=\Lambda_a\psi_a$ and temporarily normalize the positive ground function by $\int\psi_a=1$. The bounds on $T_a^b$ imply $m_0\le\Lambda_a^b\le M_0$ and
+$m_0/M_0\le\psi_a\le M_0/m_0$. The normalized $b$-step kernel therefore dominates the common probability density $\psi_a(y)$ times $m_0/M_0$, by dividing $T_a^b(x,y)\psi_a(y)$ by its row integral.
+
+Fix $x_*$ in the spatial configuration space. For every $j$ the ratio
+\[
+             \frac{T_a^{bj}1(x)}{T_a^{bj}1(x_*)}
+       =\frac{\psi_a(x)}{\psi_a(x_*)}
+          \frac{\widetilde K_a^{bj}(1/\psi_a)(x)}
+               {\widetilde K_a^{bj}(1/\psi_a)(x_*)}
+\]
+differs from $\psi_a(x)/\psi_a(x_*)$ by at most $C(1-m_0/M_0)^j$. Subtract the common part at each step to contract oscillation. For fixed $j$ the left side converges by page 3. Sending $j\to\infty$ in its heat-semigroup limit gives the positive ground function ratio for $H$, by the same argument for that kernel.
+
+Restore unit second norm. Then $\psi_a\to\psi$ uniformly. Testing the eigenfunction equation at time $\lfloor t/a\rfloor$ gives $\Lambda_a^{\lfloor t/a\rfloor}\to e^{-tE_0}$ uniformly on compact time intervals, where $E_0$ is the lowest eigenvalue of $H$. Thus the stationary measures converge, and on every continuous function
+\[
+ \widetilde K_a^{\lfloor t/a\rfloor} f
+         \longrightarrow P_t f=e^{tE_0}\psi^{-1} e^{-tH}(\psi f)
+\]
+in sup norm, uniformly for bounded times.
+
+\status{These fixed-volume constants disappear before taking the spatial limit. The raw process is used here so that conditioning on a spatial column is literal. The invariant functions are preserved throughout.}
+
+\pagehead{DCXXXVII \quad / \quad 5}{Spatial comparison uniform in the time step}
+Two spatial links are neighbors if they share a face. Compare tori with a common finite patch of links, including all faces touching the columns we resample. Let $I$ be those columns and let a test $f$ depend on links $J\subset I$ at graph distance at least $R$ from the complement. Denote the oscillation from moving link $e$ alone by $o_e(f)$.
+
+Consider bridges of length $N$ on the two tori. Keep individual links in the proof of (WC2). The matrix on $I\times\{1,\ldots,N-1\}$ is
+\[
+   M_{(e,i),(l,j)}=m_{el}\tanh(\beta_s) A_{i-j},
+\]
+where $m_{el}$ counts common faces for distinct links, $m_{ee}=0$. Each row sum is at most $q(0)\le Q<1$, using $Q=.985$ or $.998$ from page 2 for small $a$. Fix a target time $k$. Minimize with weights $(I-M^\top)^{-1}u$, $u_{e,i}=o_e(f)\mathbf1_{i=k}$. Only columns of $I$ are resampled. Exterior neighbor discrepancies are bounded by one. Nonnegative rather than strictly positive weights suffice for the same replacement argument.
+
+The resulting bound on the difference of expectations is $u^\top(I-M)^{-1}$ applied to three sources. Exterior mismatches have source equal to the omitted neighbor row sums. Every path to them takes at least $R$ spatial moves. Thus they contribute at most $Q^R/(1-Q)$ per unit of $u$. For initial and final ends the sources are bounded respectively by $A_i$ and $A_{N-i}$ at every column, with zero for an agreeing end. The two supersolutions on page 2 apply without any spatial factor. This proves the bound
+\[
+ \sum_{e\in J}o_e(f)\left[
+ \frac{Q^R}{1-Q}+ C_s e^{-sk}\mathbf1_{x_I\ne x_I'}
+                     +C_s e^{-s(N-k)}\right].                     \tag{I3}
+\]
+Here we used $s=h/b$ for either row. The two marginal laws can have different numbers of exterior variables. They agree on the specification of every common column, which is all the resampling argument uses.
+
+\pagehead{DCXXXVII \quad / \quad 6}{Construct the limiting process}
+Send $N\to\infty$ with $k$ fixed at each finite torus to remove the last term of (I3), as in DCXXXVI.4. With both time margins tending to infinity we obtain the same spatial estimate for stationary expectations. On one torus take all columns to remove the spatial term. Pass to $k=\lfloor t/a\rfloor$ and let $a\downarrow0$. The initial-end factor becomes $C_s e^{-\mu t}$ for $\mu=h/(x\ell)$ and $C_s=2/\tau$.
+
+Put $\Omega=G^{E(\mathbb Z^3)}$, using one orientation per link. To view a finite-volume result on $\Omega$, restrict the initial configuration to a centered fundamental box, assigning periodically wrapped links by their initial vertices. Continuous cylinder functions on $\Omega$ are uniformly dense. By (I3) the finite $P_t f$ for every such function are uniformly Cauchy on $\Omega$, even uniformly in $t\ge0$ for a common start. Denote the limit by $P_t^\infty$. The stationary integrals likewise give a probability $\pi_\infty$ by positivity and compactness.
+
+Contraction extends $P_t^\infty$ to $C(\Omega)$. For the semigroup law approximate $P_u^\infty f$ uniformly by a cylinder function. The corresponding finite-volume error is uniformly small on all starts for large tori since every finite start has an extension to $\Omega$. Apply the finite semigroup law and contract the error. Strong continuity at zero follows from the time-uniform spatial comparison and strong continuity on one large torus. This constructs a Feller semigroup. The same estimates permit joint limits of the discrete transitions on bounded time intervals, by first comparing to a fixed large torus at the same $a$.
+
+Stationarity and reversibility pass on continuous cylinders by uniform approximation of the evolved functions. For any starting configuration,
+\[
+ |P_t^\infty f(x)-\pi_\infty f|\le C_s e^{-\mu t}\sum_e o_e(f)
+\]
+for continuous local $f$, by comparison on one torus with an arbitrary second start. Hence the stationary probability is unique for this semigroup. This does not assert uniqueness among all infinite-volume quantizations.
+
+\pagehead{DCXXXVII \quad / \quad 7}{Pass the gap and the two-end inequality}
+Write $P_t=P_t^\infty$ here. The stationary semigroup extends by Jensen and density to a strongly continuous symmetric contraction on $L^2(\pi_\infty)$. Its generator in the convention $P_t=e^{-tH_\infty}$ is nonnegative self-adjoint. Gauge equivariance and invariance under arbitrary spatial vertex transformations follow on local tests by assigning any finite set of vertex transformations on the approximating tori. Thus the invariant subspace is reducing. Gauge-averaging continuous cylinders preserves locality and gives a dense set there.
+
+For continuous local $f$ the finite centered correlation bound (WC1) and the limits above yield
+\[
+  \|P_t f-\pi_\infty f\|_2^2
+    =\langle f,P_{2t}f\rangle-|\pi_\infty f|^2
+    \le e^{-2\mu t}\Var_{\pi_\infty}(f).
+\]
+This uses the raw version of (WC1), whose proof holds before passing to the orbits. Density and spectral calculus give the gap and the one-dimensional zero eigenspace in the raw space and its physical sector.
+
+\sub{A conditional variance can be delicate in a weak limit}
+Take the relevant time $t$ from (I1) and $n$ from the corresponding row on page 2. For every pair of continuous local tests $f,G$ with $G$ on two slices, pass the finite inequality
+\[
+ \E|f(Y)-G(X,Z)|^2
+       \ge c\,\big(\E|f(Y)|^2-\E[f(X)f(Z)]\big)
+\]
+for real tests to the limit. The right side uses the Markov property and reversibility. Triple expectations converge by the semigroup construction and uniform approximation by sums of products. The strict slack permits a fixed $c$ above the tabulated value. Only now minimize over $G$ by density in the limiting endpoint law, then approximate arbitrary $f$ in second norm. This proves the two-end inequality, including the restriction to physical observations.
+
+\status{The argument passes inequalities for every fixed predictor before optimizing. Weak convergence of the joint law alone would not justify replacing the finite optimized conditional variance by its limit.}
+
+\pagehead{DCXXXVII \quad / \quad 8}{Verify a surviving physical fluctuation}
+Fix a spatial plaquette $p$ and set $F=V(U_p)$. On the stationary raw discrete cylinder condition on all other columns and on the two ends of one of its links at times $\pm b$. In this interval the midpoint density of the free link relative to Haar is proportional to a product of two $b$-step convolutions. Its log oscillation is at most $2\ell/(ba)$ by DCXXXVI.2. The four spatial faces per time add at most $8ga(2b-1)$ to this bound, since all interior reweightings lie between their common extreme products. The normalized density dominates Haar multiplied by the negative exponential of the total oscillation.
+
+With the other links fixed, varying this link under Haar gives the Haar distribution of $U_p$ by translation and inversion. Variance is the infimum over constants of squared error. The conditional lower bound and total variance therefore imply after both limits
+\[
+    \Var_{\pi_\infty} F\ge v_*=
+          e^{-2/x-16gx\ell}\Var_{\rm Haar}V>0.                    \tag{I4}
+\]
+Nonconstancy follows from faithfulness and the nonzero Lie algebra.
+
+\sub{An upper energy test on the same observable}
+On every continuous-time torus the ground transform gives
+\[
+ \langle F\psi,(H-E_0) F\psi\rangle
+    =\frac1{2\sigma}\int\sum_e|\nabla_e F|^2\psi^2
+    \le\frac2{\sigma}.
+\]
+This is integration by parts using the ground equation. Only four links enter and each directional derivative is bounded by one in the normalized metric. Thus $\langle F,(I-P_t)F\rangle\le 2t/\sigma$ on each torus, and then in the limit. Divide by $t$ and decrease $t$ to zero to bound the first energy moment by monotone convergence. The spectral measure of $F-\pi_\infty F$ consequently has positive mass in
+\[
+                       [\,\mu,\ 4/(\sigma v_*)\,].
+\]
+This verifies a fluctuating, finite-energy, gauge-invariant sector. No assertion of an isolated particle pole or a continuum local field is needed.
+
+\pagehead{DCXXXVII \quad / \quad 9}{Continuous paths and the local interaction}
+We can see the magnetic interaction in the infinite-volume law itself. On a finite torus use the Feynman--Kac representation for $H$ from page 3. The stationary path law on an interval has the two ground functions at its ends and the weight $\exp(-g\int S_s\,\dd t)$ relative to independent stationary link Brownian motions, up to normalization. This follows by applying the formula between successive observation times and cancelling intermediate ground factors.
+
+Fix a finite set $D$ of spatial links and a time interval $[a_0,a_1]$. Given the other paths and the endpoints on $D$, the conditional law inside is the product of link Brownian bridges with generator $-\mathcal L/(2\sigma)$ reweighted and normalized by
+\[
+       \exp\left(-g\int_{a_0}^{a_1}
+            \sum_{p:\ p\cap D\ne\varnothing} V(U_p(t))\,\dd t\right).
+                                                                    \tag{I5}
+\]
+The exterior beyond both times can be included by the Markov property. Only finitely many neighbor paths occur.
+
+\sub{Take the spatial limit in path space}
+For tightness use a single link and add a unit of time at each end of any compact interval. The magnetic weight ratio in that enlarged conditional law is bounded by $\exp(8g(a_1-a_0+2))$. Restricted to the original interval, an unweighted bridge has density relative to stationary Brownian motion bounded by the squared maximum of the time-one heat kernel divided by the strictly positive minimum at time $a_1-a_0+2$. This follows by conditioning at the two inner times. The resulting uniform domination proves tightness. Countably many links and compact intervals follow by allocating summable tail probabilities. Finite-dimensional distributions are already fixed by page 6, so the continuous path limit is unique.
+
+For any bounded continuous cylinder test inside the interval, its bridge integral in (I5) varies continuously with endpoints and neighboring paths. For the unweighted bridge this follows by heat-kernel continuity for interior times and uniform tightness on the two half intervals, using the same density argument forward and backward. The weight is bounded continuous with positive lower bound. Pass the conditional identity against continuous exterior cylinders and then use a monotone class argument. This proves (I5) in the limit.
+
+\pagehead{DCXXXVII \quad / \quad 10}{Where varying the stride must stop}
+Is the range in (I1) limited by the particular constants chosen there? For the explicit envelope of DCXXXVI.1 one can optimize over \emph{every} integer stride $b=b(a)$. The supremum of $m=g\ell$ allowing a strictly positive limiting rate by that envelope is
+\[
+ \boxed{m_*=\max_{y>0}
+       \left(\frac{y}{12(1+e^y)}-\frac1{18(1+e^y)^2}\right),
+        \quad .02095931<m_*<.02095932.}                          \tag{I6}
+\]
+This is a limit of the comparison, with no asserted physical transition there.
+
+For $m>0$, $q(0)=12\tanh(ga)(2b/(1-\tau)-1)$. If $x=ba/\ell\to\infty$, this diverges. If $x\to0$, the temporal option in $\tau$ has $1-(\tanh\beta_t)^b\le 2b e^{-2\sigma/a}$, and the second option has deficit at most $2e^{-1/x}$. Both are $o(x)$, so the row sum again diverges. Along any remaining subsequence take $x\to x_0\in(0,\infty)$. The temporal option tends to one, giving
+\[
+               q(0)\longrightarrow
+           12m x_0(1+\exp(1/x_0+8mx_0)).
+\]
+For a limit strictly below one, page 2's bound at small fixed $h>0$ still works by continuity, with $s=h/b$. Conversely a positive limiting $s/a$ requires the limiting zero-rate sum to be strictly below one. Already the terms $b/2\le j<b$ and their negatives have a strictly positive excess from $\cosh(sj)-1$.
+
+At fixed $x_0$ the transition value is unique by monotonicity in $m$. Set $y=1/x_0+8mx_0$ there and eliminate $x_0$ using $mx_0=1/(12(1+e^y))$. This gives (I6), with positive values corresponding to $x_0>0$. The unique maximum satisfies $y=1+e^{-y}+4/(3(1+e^y))$ by differentiation. The two sides are strictly oppositely ordered as functions of $y$. The bracket is checked by rational intervals.
+
+\pagehead{DCXXXVII \quad / \quad 11}{What the same bound forbids in a spatial limit}
+There is a direct way to test whether this successful estimate could suffice along a sequence of finer spatial lattices. Let $F$ be a bounded reading of finitely many links at finitely many times in the raw process. Put $J(F)=\sum_{e,t}o_{e,t}(F)$ for the sum of single-coordinate oscillations. Suppose $G$ is bounded and its spatial links are at graph distance at least $R$ from those of $F$, with no restriction on the relative time ordering. In the regimes of page 5,
+\[
+       \boxed{|\Cov(F,G)|\le
+             \|G\|_\infty J(F)\,\frac{Q^R}{1-Q}.}                 \tag{I7}
+\]
+The statement includes physical readings of these links. The continuous-time assertion here concerns continuous finite-time cylinder functions.
+
+\sub{Proof}
+In a large finite time interval condition on all paths outside the spatial neighborhood of radius $R-1$ of the links of $F$ and on both temporal ends inside. Choose the interval to include both tests. The variable $G$ is then known. Compare any two such conditioned laws inside by the column argument of page 5, now using the target weights $o_{e,t}(F)$ at every sampled coordinate. All unresolved exterior mismatches cost at most one each. The spatial term is at most $J(F)Q^R/(1-Q)$, and the temporal terms tend to zero as the two margins tend to infinity. This bounds the oscillation of the conditional expectation of $F$ and hence its deviation from its mean. Take the limits as on pages 6--7.
+
+\sub{A constraint on any continuation}
+If the spatial spacing $a_s$ now shrinks and $Q$ stays strictly below one uniformly, two tests supported a fixed positive spatial distance apart have $R\gtrsim 1/a_s$. Even polynomial growth of $\|G\|_\infty J(F)$ cannot prevent their connected correlation from tending to zero. In particular, increasing the temporal resolution and keeping a strict spatial contraction cannot give a nonzero separated covariance for this class.
+
+\status{This excludes a proposed use of the bound, not the existence of a spatial continuum limit outside its hypotheses. A viable proof of propagation at fixed physical distances must allow spatial correlation lengths in lattice units to grow.}

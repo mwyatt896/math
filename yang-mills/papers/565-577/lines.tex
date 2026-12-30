@@ -1,0 +1,157 @@
+\pagehead{DLXXIV \quad / \quad 1}{Use reflection before choosing momentum}
+Take a symmetric Wilson law obtained by the two limits in DLXXIII at fixed $\beta$. We first require no pressure selection. For $B=\sqrt\beta\ge t^{1.90}$ let $D$ be the centered Wilson cell of XXII. Let $U$ be its prediction on the exterior of the sup box of radius $6t$ about its center. Write
+\[
+ S=\text{spectral measure of }D,\qquad
+ F=\text{spectral measure of }U,\qquad S=A\,\dd k+F ,
+\]
+where $\dd k$ denotes normalized Haar measure on $\mathbb T^4$. A symbol for a measure can also denote its density where it exists. We have
+\[
+ \int F\le Ct^{-8},\qquad
+ A=\sum_{|z|_\infty\le20t} a_z e^{ik\cdot z},
+ \qquad |a_z|\lesssim(1+|z|)^{-8}.                              \tag{L1}
+\]
+
+Indeed the ingredients of the local proof in XXII, DLV--DLVII survive in this Gibbs law. The single-face moments follow from DLXXIII.2. All finite-support integration identities follow by the Gibbs equations, including tests on the exterior by cylinder approximation. The two-half inequality in XVIII, DXIX.1 follows from the axial site Markov property and reflection symmetry, or passes for finite tests from the two opposite site cuts on the soft cubes. All the Green arrays, tree changes and small-radius point estimates in XIX and XXII use these ingredients in embedded boxes. There is no winding restriction on the infinite lattice. These are the inherited analytical inputs.
+
+Thus (Y10) gives $\|U\|_2\lesssim t^{-4}$ by conditioning down. Its collar version follows by the local conditional integral. Two such integrations show equality of the covariances outside the indicated cube. Inside, use the power-eight estimate of DLVII and the bound on $U$. This proves (L1).
+
+\pagehead{DLXXIV \quad / \quad 2}{A measure inequality along a line}
+Let $M_d$ average translations of a measure by $ud$ for uniform $u$ on the circle. Use an axis $d=e_i$ or a difference $d=e_i-e_j$. Define
+\[
+ \xi_d(k)=
+ \begin{cases}
+  |1-e^{ik_i}|,&d=e_i,\\
+  |\sin((k_i-k_j)/2)|,&d=e_i-e_j .
+ \end{cases}
+\]
+For $0<h\le1$ we have a positive measure comparison, including when $F$ has a singular part,
+\[
+       \boxed{\mathbf1_{\{\xi_d\ge h\}} F
+                 \le C(t+h^{-1}) M_d F.}                         \tag{L2}
+\]
+Disintegrate along parallel circles with common base measure on the quotient equal to the sum of the projections of $F,S$ and Haar. The fiber measures of $S,F$ differ by $A$ times the Haar quotient density and normalized circle measure. Write $a_n$ for the Fourier coefficients of the $S$ fiber.
+
+On an axis use angle $k_i$. The sequence $a_{n+1}$ is a moment sequence of a positive measure on $[0,1]$. In fact DLXVIII.3 gives this for all finite transverse arrays. Test the moment inequalities with squared transverse trigonometric polynomials and disintegrate. By density and a countable set of rational coefficient tests, the unshifted and once-shifted Hankel forms are positive almost everywhere.
+
+On a diagonal put $k_i=\alpha+u$, $k_j=\alpha-u$ where $2\alpha$ is the fixed quotient angle. A site with coordinates $(l+n,l)$ has phase $(2l+n)\alpha+nu$. The exchange reverses $n$ and fixes $2l+n$. Testing (D8) on layers $n\ge1$ with separate transverse polynomials gives positivity of $[a_{m+n+2}]_{m,n\ge0}$ on almost every line, as in XXI, DLI.8. Remove the phases $e^{in\alpha}$ by a diagonal unitary on each finite matrix.
+\pagehead{DLXXIV \quad / \quad 3}{Keep both ends of the moment spectrum}
+For clarity, the diagonal moment law is on $[-1,1]$. In the polynomial inner product defined by the Hankel form, $\|x^j p\|$ is bounded in $j$ for each polynomial and log-convex by Cauchy--Schwarz. Hence multiplication by $x$ is a contraction, also respecting the null space. The spectral theorem gives the asserted measure. For the axial form the shifted inequality makes this contraction positive.
+
+Choose even $N>40t$ with $N=O(t)$. For $n\ge N$ the coefficients of the $F$ fiber agree with $a_n$ by (L1). With $j=1$ or 2 in the axial or diagonal case, the positive tail of the Poisson regularization at $0<\rho<1$ is, up to conjugation,
+\[
+       \int \frac{(\rho e^{iu})^N x^{N-j}}
+                     {1-\rho x e^{iu}}\,\dd\sigma(x).
+\]
+Here $u=k_i$ on an axis. The numerator without its phase has integral at most $a_N$ by the sign of $x^{N-j}$. That coefficient is at most the mass of the $F$ fiber. The denominator has modulus at least $|\sin u|$ on a diagonal. On an axis it is at least $|1-e^{iu}|/2$ since $0\le\rho x\le1$. Each lower coefficient costs at most the same fiber mass. Add the conjugate tail.
+
+On any arc avoiding the indicated exceptional set, dominated convergence gives a density there and the bound $C(t+\xi_d^{-1})$ times the fiber mass. The Poisson regularizations converge weakly to the whole fiber measure, so this also rules out a singular part on the arc. Integrating over the quotient proves (L2). No bounded-density hypothesis entered this argument.
+
+\pagehead{DLXXIV \quad / \quad 4}{Move the largest angle last}
+Write $|k_i|$ for circular distance to zero and $K=\max_i |k_i|$. Away from the origin,
+\[
+           0\le F(k)\le C t^{-8}(t+K^{-1})^4 .                  \tag{L3}
+\]
+This is a density statement. On $K\ge h$ start with a separate tree for each angle of size at least $h/100$. As long as a small coordinate remains, pair it with the largest angle in the tree of the initial maximum by (L2) in a difference direction. Before averaging the separation is at least a fixed multiple of $h$. Indeed the pair sum is conserved on its circle. The next largest angle in that tree is at least half the previous largest less $h/200$ by the circular triangle inequality. There are at most three additions. Each still unused small coordinate is unchanged. Each averaging costs at most $C(t+h^{-1})$.
+
+After all additions apply the axial bound to one currently largest coordinate of the growing tree. The other initially large vertices are still unchanged and can be averaged axially at the end.
+
+There are finitely many choices. Split by indicators at each step and dominate the final nonnegative integrals after dropping the indicators. Formally apply the restricted inequality (L2) to the inner measure at the next step, after translating the preceding indicator. Its support satisfies the next separation bound. The edge differences and one unit vector per tree form an integer basis by stripping leaves. Thus the four averages give $\dd k\int F$. This proves (L3) on dyadic annuli, leaving only a possible atom at the origin.
+
+\pagehead{DLXXIV \quad / \quad 5}{An integrated bound with one fewer factor}
+For $k=(\omega,q)$ the following estimate holds for almost every $q$:
+\[
+       \int_{|\omega|\ge1/t} F(\omega,q)\,\frac{\dd\omega}{2\pi}
+                          \lesssim t^{-5}.                        \tag{L4}
+\]
+If $\max_i|q_i|\ge1/(100t)$, carry out page 4 on just the three spatial coordinates, at threshold $1/(100t)$. This gives at most $Ct^3$ times the temporal marginal of $F$, tensored with spatial Haar. Integration in time gives the claim, in this case even without the time restriction.
+
+Otherwise start with the time vertex and attach the three small spatial coordinates by differences as on page 4. The three directions together with the time unit vector form an integer basis. Integrate over the starting temporal angle, retaining the spatial marginal. For a fixed tree the resulting marginal is spatial Haar times the original mass. Thus the cost is again $Ct^3\int F$. These statements follow equally by testing nonnegative continuous spatial functions before integrating, so the possible atom creates no ambiguity.
+
+\sub{The gain from a fourth time difference}
+For every integer $1\le b\le t$, (L3)--(L4) imply
+\[
+ \operatorname*{ess\,sup}_q
+ \int |1-e^{ib\omega}|^4 F(\omega,q)\frac{\dd\omega}{2\pi}
+                   \lesssim t^{-5}.                              \tag{L5}
+\]
+Below $1/t$, use $C b^4|\omega|^4 t^{-8}|\omega|^{-4}$ and integrate. The possible joint atom is killed by the multiplier. Above $1/t$ the multiplier costs at most 16. Thus the comparison does not need the susceptibility for positive bands bounded away from zero.
+\pagehead{DLXXIV \quad / \quad 6}{Read the density at a fixed momentum}
+The answer away from the joint origin is yes. We show $S$ has a locally Lipschitz version there. At an axial frequency separated from zero the line formula is
+\[
+ S(c)=a_0+2\int\frac{c-x}{1-2xc+x^2}\,\dd\sigma(x),
+       \qquad c=\cos u,\quad 0\le x\le1 .
+\]
+On a diagonal circle away from $u=0,\pi$ the formula is
+\[
+ S(c)=a_0+2a_1 c+2\int\frac{2c^2-1-xc}{1-2xc+x^2}\,\dd\sigma(x),
+                         \quad -1\le x\le1 .
+\]
+These follow by the Abel calculation on page 3, now starting at the first available moment. Symmetry makes $a_1$ real. On ordinary Haar lines use the absolutely continuous part of the quotient, rescaling the fiber to Haar base. A possible joint atom is on an exceptional line.
+
+Both functions are convex in $c$ on the stated interiors. For the first this follows by differentiating once to get the nonnegative integrand $2(1-x^2)/(1-2xc+x^2)^2$ and using $x\ge0$. For the second the second derivative of the integrand including the factor two is $8(1-x^2)/(1-2xc+x^2)^3$. Thus on each smaller arc the derivative is bounded by local secant bounds from (L1),(L3). Near $u=\pi$ on an axis use the nonnegative increasing derivative in $c$, bounded there by a secant to the right.
+
+At any nonzero point use axial derivatives for the nonzero coordinates and differences with one such coordinate for each zero coordinate. They span four-space and stay separated from their exceptional sets in a neighborhood. The uniform line bounds give bounded weak derivatives there by Fubini. Mollification gives the locally Lipschitz representative. It is nonincreasing in each absolute axial angle, including by continuity across the other coordinate planes.
+
+\pagehead{DLXXIV \quad / \quad 7}{An exact positive-energy reading}
+Let $q$ be any fixed spatial momentum including zero. Use normalized spatial packets with squared Fourier modulus concentrating at $q$. For each packet let $\mu$ be the positive spectral measure of the cell's terminal prediction for the axial operator in DLXVIII.3. It suffices to use finite arrays. For integers $m\ge1$, $l\ge1$,
+\[
+ \int \lambda^{m-1}(1-\lambda^l)^4\,\dd\mu(\lambda)
+\]
+is the packet average of the time coefficient of $S$ with multiplier $e^{im\omega}(1-e^{il\omega})^4$, by expanding the difference. The integrand after multiplication is bounded at the joint origin by (L3), and the multiplier kills any atom. Its time integral is continuous in spatial momentum by page 6 and dominated convergence. Thus each of the displayed quantities has a unique limit.
+
+For $l=1$ the packet measures weighted by $(1-\lambda)^4$ converge weakly by polynomial approximation on $[0,1]$. Their mass is controlled by the case $m=1$. Denote the limiting weighted measure by $\sigma_q$. It has no atom at $\lambda=1$ because its moments tend to zero by the Riemann--Lebesgue lemma applied to the time integral. On $[0,1)$ define
+\[
+                     \dd\mu_q=(1-\lambda)^{-4}\dd\sigma_q .
+\]
+The displayed formula then holds at $q$ for every $l$ by multiplying by the polynomial $(1+\lambda+\cdots+\lambda^{l-1})^4$. The measure need only be locally finite away from one. This construction never asserts convergence of unweighted packet mass near one.
+
+\status{Zero spatial momentum has a canonical positive-energy reading in this state. It is defined through packet limits after infinite volume. An isolated mode on a finite spatial torus need not tend to it.}
+\pagehead{DLXXIV \quad / \quad 8}{Pressure controls only the last corner}
+Return to a selected state of DLXXIII.4 with $\beta_0\ge r^{4+\zeta}$ and $r\le t\le\beta_0^{1/3.80}$. We claim
+\[
+            \boxed{\|F\|_\infty\lesssim r^{-4}.}                   \tag{L6}
+\]
+The bound $S\le c_*+Cr^{-4}$ passes to the continuous version away from zero. Its coordinate monotonicity gives a continuous extension at zero with value its supremum. Indeed any nonzero point in the cube of radius $h$ can be compared from below with $(h,h,h,h)$ by increasing the absolute coordinates. The diagonal limit is at least the value at any point with all coordinates nonzero, and such points are dense. There is no atom since $S$ has a bounded density.
+
+To control $A(0)$ compare with the compact covariance of XXI (P1) at radius $r$. That proof uses only finite identities and moments in local boxes, hence applies in this state by page 1. Inside distance $20r$ the two residual covariances cost $O(r^{-8})$ each. From $20r$ to $20t$ use (L1) and the finite range of the earlier compact difference. The sum of absolute differences is $O(r^{-4})$. Thus
+\[
+                  A(0)=c_*+O(r^{-4}),\qquad F(0)\lesssim r^{-4}.
+\]
+From (L3) we already have $F\lesssim t^{-4}$ outside the cube of radius $1/t$. To recover the inside it is important to interpolate all four coordinates. A direct bound using just $S(0)-A(k)$ would allow a quadratic error.
+
+\pagehead{DLXXIV \quad / \quad 9}{Interpolate one coordinate at a time}
+In the axial variable $z=2(1-\cos k_i)$ the third divided differences of $S$ are nonpositive. This follows from the axial formula on page 6 by differentiating three times on distinct positive nodes, using $0\le x\le1$ there. Pass by continuity to every transverse point and to distinct nodes including one zero by taking limits. Also $A$ is separately even by the centered symmetric exterior choice. As a function of $z$ its third derivative is bounded by $Ct^2$, using the sixth absolute displacement moment of (L1) and the degree-six derivative bound $C n^6$ for the third derivative of a degree-$n$ Chebyshev polynomial.
+
+For $|k_i|\le1/t$ interpolate at angles $0,2/t,5/t$ in $z$. The sign of the remainder places $S$ below the interpolant. Subtracting $A$ costs $O(t^{-4})$. The three coefficients are bounded, with the last nonpositive. The second node is outside the small cube, hence
+\[
+     F(k)\le C F(k\text{ with } k_i=0)+Ct^{-4}.
+\]
+Apply at most four times to prove (L6). All interpolation here is on the actual continuous representatives in this chosen state.
+
+\sub{Integrating the narrow region}
+Combining (L3), (L4) and (L6) gives
+\[
+ \sup_q\int F(\omega,q)\frac{\dd\omega}{2\pi}
+   \lesssim t^{-5}+\int_0^{1/t}
+                 \min(r^{-4},t^{-8}\omega^{-4})\,\dd\omega
+   \lesssim r^{-3}t^{-2}.                                         \tag{L7}
+\]
+Split at $\omega=r/t^2$. This is stronger than using the pressure bound throughout the entire small interval. The constants depend on the fixed slack $\zeta$.
+
+\pagehead{DLXXIV \quad / \quad 10}{The scalar conclusion in the selected law}
+For $\beta\ge t^{3.80}$, $b\to\infty$, $b=o(t)$ and $bq\to p$, take the large-volume state of DLXXIII.1 at each prescribed coupling. For $0<a<x$ one obtains
+\[
+ \boxed{\displaystyle
+ b^5\mu_q\{a<b(-\log\lambda)\le x\}
+       \ \longrightarrow\ \frac d{64\pi^2}
+               \int_a^x(E^2-|p|^2)_+^2\,\dd E.}                  \tag{L8}
+\]
+Indeed in the formula on page 7 use $l=\lfloor b\rfloor$ and $m=1+jl$, $j\ge1$. The $F$ term costs $O(t^{-5})$ by (L5), also at every specified momentum by continuity of the weighted integral. For $A$ use the finite-support comparison of DLXXI (U1) with $S=T=I/\sqrt6$ and multiply by six. Its proof applies with no torus boundary. The limit is the indicated density weighted by $e^{-jE}(1-e^{-E})^4$. As in XXII, DLIX.3, ordinary polynomial approximation on $w=\lambda^l$ for the measures weighted by $b^5 w(1-w)^4$ gives (L8) after removing the weight on the positive band.
+
+For the selected couplings and states of page 8 we may take $a=0$ provided
+\[
+                          b^5=o(r^3t^2).
+\]
+Here all unweighted packet moments pass by continuity, with no mass at one by temporal Fourier decay. Use (L7) in place of (L5), then the same argument with weight $b^5w$. For example $\beta_0=t^{3.80}$ and $r=\lfloor t^{.94}\rfloor$ allow $\zeta=.01$ and $b=o(t^{.964})$. No uniformity near the endpoint for arbitrary prescribed coupling has been inferred.
+
+\status{This result uses all spatial momenta in the specified infinite-lattice law. It is compatible with the finite-cylinder counterexample to an exchange of limits in XXII, DLXIII.}

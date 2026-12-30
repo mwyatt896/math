@@ -1,0 +1,67 @@
+\pagehead{DXXV \quad / \quad 1}{A separate scale for higher moments}
+Take $r=\lfloor h^a\rfloor$, $14/5\le a<7/2$ and write
+\[
+ \gamma=H/r^2\asymp h^{3/2-2a},\qquad \eta=h^{-13/4}.
+\]
+The first prediction is $O(\gamma^2)$. Use the larger $\eta$ for higher derivatives. For each fixed $m$ and moment order $p$,
+\[
+ \|D^m\tau\|_p\le C_{m,p}\eta^{m+1},\qquad
+ \|D^mL_u\|_p\le C_{m,p}\eta^{m+2}.                              \tag{C1}
+\]
+For $m=0$ and for $D\tau$ use (B11).
+
+\sub{The higher derivatives}
+Along the same-color flow, the insertion directions are fixed in the original frames by the tree calculation in XVIII, DXIX.7. In particular $\|a\|_\infty\le C/\sqrt h$ and $\|a\|_2^2\le Ch$ for the edge array $a$. Indeed inside $Ch$ the side current gives $|a_e|\lesssim1/(\sqrt h\,s)$ at distance $s\ge1$ from the closest side, counting incidence at one. Each dyadic tube has $O(hs^3)$ sites. Outside, use $CH/s^3$ at root distance $s$. With $Y_u=u\cdot Y$ the two borderline derivatives obey
+\[
+ \begin{aligned}
+ \|D^2Y_u\|_p &\lesssim_p \sqrt{h/\beta}\ h^{3/2}/\sqrt\beta
+                                \le h^{-12},\\
+ \|D^3(\beta S)\|_p&\lesssim_p h(\beta h)^{-1/2}\sqrt{r/\beta}
+                                \lesssim h^{-47/4}.
+ \end{aligned}
+\]
+Indeed both derivatives vanish at identity links, the first by collinearity and the second by inversion symmetry. In the smooth insertion coefficients the first differences cost the sum of the word distances for the first line and the sum on a single face for the second. Use (B2) and bounded face incidence as in XVIII, DXX.6.
+
+At order $j\ge3$ the word derivative is bounded by $C_j(h/\beta)^{(j-1)/2}$, since the total absolute edge coefficient on the word is $O(\sqrt h)$. At $j\ge4$ the action costs at most $C_j h(\beta h)^{-(j-2)/2}$. The inequalities at $j=3,4$ and the slopes in $j$ prove (C1).
+
+\pagehead{DXXV \quad / \quad 2}{The first surviving scalar}
+Write $[Z]=\E[Z\mid\OO_r]-\E Z$. With $q=q_h$, $c_h=(1+q)^{-d/2-1}$, the following estimate concerns the actual Wilson square:
+\[
+             \boxed{\|[B+\tfrac12 c_h |Y|^2]\|_2\le C h^{-13}.}     \tag{C2}
+\]
+Set $\Phi_P(t)=\E[P\exp(it\lambda Y_u-(1-t^2)q\lambda^2/2)\mid\OO_r]$. The exact identity from interior integration by parts is
+\[
+ \Phi_P'=i\lambda\Phi_{\tau P+DP}-t\lambda^2\Phi_{L_uP}.
+\]
+Start at $P=1$, integrate from zero to one and iterate down to degree at least four in $\lambda$. The product rule and (C1) bound the integrated terminal terms in $L^2$ by $C\eta^4(\lambda^4+\lambda^5)$ for $\lambda\ge0$. The odd endpoints have zero real part. The quadratic coefficient after the Gaussian factor is
+\[
+ -\tfrac12\E[\tau^2+D\tau+L_u\mid\OO_r]
+ =-\tfrac12\big(\E[Y_u^2\mid\OO_r]-q\big).
+\]
+The identity follows by first substituting $Y_u=\tau+D(\beta S)$ in one factor of $Y_u^2$ and then doing so again in $\tau Y_u$.
+
+Average over $\lambda u$ standard normal in $\R^d$. Since
+$\E[\xi\xi^\top e^{-q|\xi|^2/2}]=c_h I$ for this law, centering leaves the coefficient $-c_h/2$ on $[|Y|^2]$. Within the exact chart the error for the actual exponential is at most $C h/\beta$ by the fourth-order potential remainder and Gaussian decay. The complement has arbitrarily small polynomial probability by (B2) on the word. This proves (C2).
+
+\status{The conditional scalar is measured in the original exterior. No claim has been made that the random field $Y$ has an exactly Gaussian distribution.}
+
+\pagehead{DXXV \quad / \quad 3}{A hierarchy for fixed families of readings}
+For $P$ distinct positive rates $\lambda_i$ take centered combinations of $\exp[-\lambda_i\beta V(W)/h]$ with coefficient vector $v$ of Euclidean norm one. Denote the result by $U_v$. Set $t_i=(1+q_h\lambda_i)^{-1}$. For $2\le J\le P$ impose
+\[
+ \sum_i v_i t_i^{d/2}(1-t_i)t_i^k=0,\qquad 0\le k\le J-2 .
+\]
+Then
+\[
+ \|\E[U_v\mid\OO_r]\|_2\le C_{P,J}h^{-13J/2}.                   \tag{C3}
+\]
+Indeed iterate the previous identity to degree $2J$. For the chart test at $z=\sqrt{h/\beta}$ use the even cutoff of XVIII, DXX.4. At even degree $w$ with $2\le w<2J$ the endpoint depends on mean derivatives of order $w$ against $N(0,q_h I)$. In their Taylor coefficient of order $j$ in $z$, integrate these derivatives onto the Gaussian. A contributing term after extracting $t_i^{d/2}$ is a constant times
+\[
+       (1-t_i)^l t_i^{(j+k)/2},\qquad l\le j/2,\quad k\le w,
+\]
+by the even potential expansion and the Gaussian moment of degree $j+2l+k$. Odd orders vanish. The polynomial has degree at most $j+w/2$ and the full coefficient vanishes at $t_i=1$ since a constant test has zero derivatives. Hence the constraints remove all orders through $J-1-w/2$. Remainders cost $C\eta^w z^{J-w/2}\le C\eta^{2J}$, with uniform Schwartz bounds as in XVIII. This proves (C3).
+
+For $J=1$ there are no constraints and (B11) gives the stronger $Ch^{3-4a}$ by the real Fourier test. The corresponding squared error exponents are
+\[
+               \nu_1=8a-6,\qquad \nu_J=13J\quad(J\ge2).
+\]
+The total number of rates and derivative orders must stay fixed. The first direction remains present for every individual positive rate.

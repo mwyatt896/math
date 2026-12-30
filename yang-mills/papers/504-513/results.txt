@@ -1,0 +1,16 @@
+reflection.py
+Exact odd extensions with zero mass and four zero first moments 1368
+Reflected SU(2) based faces and logarithms 1728 including temporal 576
+Strip boundaries 4496 including chords 3058 total fine area 115620
+score_test.py
+Score and product identities: 2196 error below 1e-9
+Four symmetric Gaussian mixtures, H^2/shift^4 between .11 and .14
+Endpoint power checks: 48
+Variance channel: 30 distances and projection lower bounds
+chain.py
+80 adaptive trees, 34 with early crossings, 320 tilted laws
+80 two-cap bounds, 12 with a heavy tail, naive sum excess 0.033493649
+fourier.py
+Positive transfer pairs: 90 reflected trace identities: 360
+Signed finite differences: 8070 periodic Fourier modes: 15472
+All four finite checks passed. The analytic claims need independent review.

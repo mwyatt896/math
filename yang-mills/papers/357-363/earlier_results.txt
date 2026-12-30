@@ -1,0 +1,29 @@
+Polynomial identities and inequalities passed at m=16+X for all real X>=0.
+The combinatorics use integral m and compatible periods.
+m= 16, threshold 26686346/115008417 = 0.2320381994
+      g=23/50  Gamma=0.1423194947  2 asinh(sqrt(Gamma/108))=0.0725863531
+      g=1/4    Gamma=0.0112137840  2 asinh(sqrt(Gamma/108))=0.0203791795
+m= 24, threshold 4022212683186/34864501953125 = 0.1153669910
+      g=23/50  Gamma=0.1970989636  2 asinh(sqrt(Gamma/108))=0.0854138463
+      g=1/4    Gamma=0.0769979249  2 asinh(sqrt(Gamma/108))=0.0533956696
+      g=1/5    Gamma=0.0484024395  2 asinh(sqrt(Gamma/108))=0.0423369248
+m= 32, threshold 923035086/13451140571 = 0.0686213248
+      g=23/50  Gamma=0.2143512731  2 asinh(sqrt(Gamma/108))=0.0890712601
+      g=1/4    Gamma=0.0993379364  2 asinh(sqrt(Gamma/108))=0.0606469731
+      g=1/5    Gamma=0.0719538086  2 asinh(sqrt(Gamma/108))=0.0516174801
+m= 64, threshold 39594104484226/2123476880078125 = 0.0186458844
+      g=23/50  Gamma=0.2267036526  2 asinh(sqrt(Gamma/108))=0.0916000172
+      g=1/4    Gamma=0.1188361481  2 asinh(sqrt(Gamma/108))=0.0663304263
+      g=1/5    Gamma=0.0931534090  2 asinh(sqrt(Gamma/108))=0.0587293348
+      g=1/50   Gamma=0.0006955479  2 asinh(sqrt(Gamma/108))=0.0050755275
+      g=1/16   Gamma=0.0225258762  2 asinh(sqrt(Gamma/108))=0.0288831043
+      g=81/4096 Gamma=0.0005801763  2 asinh(sqrt(Gamma/108))=0.0046355120
+m=128, threshold 1593678509061718/328024073478359375 = 0.0048584194
+      g=23/50  Gamma=0.2264946494  2 asinh(sqrt(Gamma/108))=0.0915578128
+      g=1/4    Gamma=0.1219911753  2 asinh(sqrt(Gamma/108))=0.0672048475
+      g=1/5    Gamma=0.0971093958  2 asinh(sqrt(Gamma/108))=0.0599630454
+      g=1/50   Gamma=0.0075349894  2 asinh(sqrt(Gamma/108))=0.0167053043
+      g=1/16   Gamma=0.0286845020  2 asinh(sqrt(Gamma/108))=0.0325928661
+      g=81/4096 Gamma=0.0074232158  2 asinh(sqrt(Gamma/108))=0.0165809415
+Exact margins checked.
+16-color norm bound 59 passed.

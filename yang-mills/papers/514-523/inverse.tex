@@ -1,0 +1,38 @@
+\pagehead{DXVI \quad / \quad 1}{A Wilson version of the inverse moment}
+Take a real unit reading even in every active axis. Order the axes. Let $A_i$ be the normalized sum over the first $i$ axes with all those momenta zero, and put $V_i=\|A_i\|^2$, $A_0=F$. Apply (3) to $G=A_{i-1}$ in axis $i$, with measure $\nu_i$. Summing the nonzero displacements telescopes the variance increments.
+\[
+ \boxed{\Chat_0(0)-1=\sum_{i=1}^l\int_0^1 L_{N_i}(x)\,\dd\nu_i(x),}
+ \qquad
+ L_n(x)=\frac{2\sum_{j=0}^{n-2}x^j}{1+x^{n-2}} .                  \tag{6}
+\]
+All increments are nonnegative. In particular $L_n(1)=n-1$ and
+\[
+       L_n(x)\asymp \min\{n,(1-x)^{-1}\},\qquad 0\le x\le1 .
+\]
+For the lower comparison use $1-x^{n-1}\ge1-\exp[-(n-1)(1-x)]$. Thus the static question has an exact formulation in terms of positive measures on one interval. The measures already contain correlations along earlier axes.
+
+\sub{Which moment is it?}
+Appendix F.8--10 of Draft 18 bounds an inverse generator moment for spatial cube sums in a continuous-time $SU(2)$ Hamiltonian, with an average over the coupling for its quantitative estimate. Here $x$ is a ratio of \emph{two} spatial transfer levels raised to the grid pitch. It can approach one even when neither level is near the vacuum. The weighting includes the insertion matrix elements and the remaining spatial length. This distinction precludes substituting the Hamiltonian bound into (6).
+
+Only finitely many moments at fixed grid enter (6). Representing them by a shorter positive quadrature, as in Chapter 26, still requires estimating their values. An atom at $x=1$ of mass $u$ alone contributes $(n-1)u$.
+
+\pagehead{DXVI \quad / \quad 2}{The scale at which a moment is needed}
+For $F_i(t)=\nu_i([1-t,1])$, the layer-cake formula gives exactly
+\[
+ \int\min\{n,(1-x)^{-1}\}\,\dd\nu_i
+   =\nu_i([0,1])+\int_{1/n}^1 F_i(t)t^{-2}\,\dd t,\qquad n=N_i .
+\]
+To cover a family of tori it is enough that the sum of these quantities stay bounded. Conversely, (6) makes this necessary for this particular static route. For example $F_i(t)\le A_h t^{1+\eta}$ on $1/n\le t\le1$ with fixed $\eta>0$ would cost $O_\eta(A_h)$ per axis. A first-power upper bound alone permits logarithmic growth.
+
+\sub{A sufficient test using only two squares}
+The spatial transfer of (3) also bounds the modulus of the equal-time correlation at a displacement $j$ by $c_i(j_i)=\langle F,\tau_{j_i e_i}F\rangle$ when $j_i\ne0$. Indeed insert the transversely shifted copy in the eigenbasis sum. Cauchy--Schwarz with the same positive weights bounds it by two equal diagonal sums, since transverse translation commutes with the transfer. Take the time limit afterwards. Each $c_i(n)$ is nonnegative and decreasing up to half the period, by (3).
+
+Assign each grid index to an axis of largest signed periodic distance. There are at most $C_l n^{l-1}$ indices at radius $n$. Therefore
+\[
+ 0\le\Chat_0(0)-1
+ \le C_l\sum_i\sum_{p\ge0:\,2^p\le N_i/2}
+                         2^{lp}c_i(2^p).                          \tag{7}
+\]
+This bound sacrifices cancellations. Its advantage is a fixed local insertion throughout. DXIX controls the scales up to a spatial separation of order $h^2$ in fine steps and supplies a uniform per-pair bound thereafter.
+
+\status{The inverse moment and the dyadic test play different roles. The first is exact up to numerical factors. The second is only sufficient. Neither gives a decay law by itself.}

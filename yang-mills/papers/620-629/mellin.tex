@@ -1,0 +1,129 @@
+\pagehead{DCXXII \quad / \quad 1}{How much does the next scale add?}
+Restrict the observer to taking scalar linear combinations of earlier smoothed copies of the same fine charge. It cannot apply another transfer power to a stored vector. If that operation were free, $K^{2b}Z_1$ would follow exactly from $K^b Z_1$.
+
+Use $A=3d/(8\pi^2)$ from XXVI (G1). For smoothing times $s_j=s_0 e^{j\ell}$ with log spacing $\ell>0$, put
+\[
+        X_j=(2s_j)^{5/2}K^{s_j}Z_1/\sqrt A .
+\]
+The dyadic choice uses $\ell=\log2$ with integral $s_0$. General real times here refer to spectral calculus or the comparison model. In the model $\langle Z_1,K^t Z_1\rangle=A/t^5$ at positive time, hence
+\[
+  \langle X_i,X_j\rangle_{\rm mod}
+     =\left(\frac{2\sqrt{s_i s_j}}{s_i+s_j}\right)^5
+     =g((i-j)\ell),\qquad g(t)=\cosh^{-5}(t/2).
+\]
+These are Gram matrices of a single set of vectors, with no independence assumption. The unscaled $s_j^{5/2}K^{s_j}Z_1$ would give the prefactor $A/32$.
+
+\sub{Fourier analysis in log scale}
+Let $F_\ell(\theta)=\sum_{k\in\mathbb Z}g(k\ell)e^{ik\theta}$. With $\widehat g(u)=\int g(t)e^{-iut}\,\dd t$, the substitution $x=e^t$ and the beta integral give
+\[
+ \widehat g(u)=\frac{32}{24}|\Gamma(5/2+iu)|^2
+     =\frac{4\pi}3\frac{(u^2+1/4)(u^2+9/4)}{\cosh(\pi u)} .
+\]
+The second identity follows by recurrence and reflection. Comparing Fourier coefficients by inversion yields
+\[
+             F_\ell(\theta)=\ell^{-1}\sum_{j\in\mathbb Z}
+                \widehat g((\theta+2\pi j)/\ell)>0.               \tag{M1}
+\]
+Both series converge absolutely and uniformly at fixed spacing. The frequency $\theta$ is dual to the scale index. It is not a transfer energy.
+
+\pagehead{DCXXII \quad / \quad 2}{Sharp bounds uniform in the list length}
+For every finite coefficient list,
+\[
+ m_\ell\sum_j|c_j|^2\le
+       \Big\|\sum_j c_j X_j\Big\|_{\rm mod}^2
+       \le M_\ell\sum_j|c_j|^2,\qquad
+ m_\ell=F_\ell(\pi),\quad M_\ell=F_\ell(0).                       \tag{M2}
+\]
+Indeed the middle is the integral of $F_\ell|\sum c_j e^{ij\theta}|^2$ against $\dd\theta/(2\pi)$. To check the minimum, use the product
+$\cosh(t/2)=\prod_{j\ge0}(1+t^2/(\pi^2(2j+1)^2))$
+from the sine product. Hence $g(t)=\mathbb E e^{-S t^2}$ for $S$ the sum of independent gamma variables of shape five and rates $\pi^2(2j+1)^2$. Their mean sum is finite and $S>0$ almost surely. By absolute summability $F_\ell$ is the expectation of
+$\sum_{k\in\mathbb Z}q^{k^2}e^{ik\theta}$ for $q=e^{-S\ell^2}$.
+
+For $0<q<1$ the product
+\[
+       P(z)=\prod_{j\ge1}(1+q^{2j-1}z)(1+q^{2j-1}/z)
+\]
+is analytic off zero and satisfies $P(q^2z)=P(z)/(qz)$. Its Laurent coefficients therefore obey $p_{k+1}=q^{2k+1}p_k$. Since $p_0>0$, the circle sum above equals $P(e^{i\theta})/p_0$. Each positive factor pair decreases on $[0,\pi]$. This proves the stated extrema.
+
+The bounds are sharp as the list length increases. Take $c_j=1/\sqrt n$ or $(-1)^j/\sqrt n$ on $n$ consecutive indices. Their energies converge to the respective endpoint values by summing the diagonals with weights $(1-|k|/n)_+$.
+
+\status{For dyadic spacing the best lower and upper squared-norm constants are approximately $0.0075018497071$ and $3.3992701784981$. A small absolute perturbation can matter much more in alternating sums than in positive sums.}
+
+\pagehead{DCXXII \quad / \quad 3}{The optimal error with the full past}
+Let $V_n$ be the least squared residual when $X_n$ is predicted from $X_0,\ldots,X_{n-1}$. Reverse the list, putting coefficient one at the target. By (M2) this amounts to minimizing the integral of $F_\ell|P|^2$ over polynomials of degree at most $n$ with $P(0)=1$. Write $\log F_\ell=\sum_{k\in\mathbb Z} a_k e^{ik\theta}$, with real even coefficients. The positive analytic symbol has a zero-free strip about the real axis, so the coefficients decay exponentially. The function
+\[
+              H(z)=\exp\Big(a_0/2+\sum_{k\ge1}a_k z^k\Big)
+\]
+is analytic and nonvanishing in a disk larger than the unit disk, with $|H|^2=F_\ell$ on its boundary circle $|z|=1$. By Parseval the squared norm of $HP$ is at least $H(0)^2$. The Taylor sections of $H(0)/H$ attain this value in the limit. Thus
+\[
+     \boxed{V_n\downarrow V_\infty(\ell)=
+         \exp\left(\frac1{2\pi}\int_{-\pi}^{\pi}\log F_\ell(\theta)
+                      \,\dd\theta\right)>0 .}                     \tag{M3}
+\]
+This is the classical Szeg\H{o}--Kolmogorov formula, here proved for a smooth positive symbol. See \href{https://www.ma.ic.ac.uk/~bin06/Papers/bmissv4-1.pdf}{Bingham and Missaoui, section 1.5}.
+
+\sub{Perturb the entire optimization}
+Let the actual Gram matrix differ in operator norm by at most $\epsilon<m_\ell$. Put $\delta=\epsilon/m_\ell$. All quadratic forms, including the minimized squared residual, lie between $1-\delta$ and $1+\delta$ times their model values. This follows before minimizing by (M2). Relative squared errors dividing by the actual target norm squared acquire at most the factors $(1\pm\delta)/(1\mp\delta)$. If each entry error is bounded by $\lambda g((i-j)\ell)$, the row sum permits $\epsilon=\lambda M_\ell$ independently of length. Consequently fixed spacing, $n\to\infty$ and $\epsilon\to0$ suffice for (M3) on the corresponding cylinders.
+
+\pagehead{DCXXII \quad / \quad 4}{A rational check on the infinite past}
+At $\ell=\log2$, the supplied check proves
+\[
+ \boxed{0.2710788834220144<V_\infty<0.2710788834220146 .}         \tag{M4}
+\]
+Thus the relative norm error tends to $0.5206523633\ldots$. In contrast, one preceding observation gives squared error $1-g(\log2)^2=1-(8/9)^5$. The infinite list reduces that error but leaves a strictly positive fraction.
+
+Write $G$ for the half-line Gram operator, indexed from zero with target first. For any finite trial vector $c$ with $c_0=1$, let $r$ be $Gc$ with the zeroth entry removed. Every change supported on the other coordinates adds at least $-2\|r\|\|v\|+m_\ell\|v\|^2$ for change $v$. Hence
+\[
+       c^*Gc-\|r\|^2/m_\ell\le V_\infty\le c^*Gc .
+\]
+In \texttt{mellin.py} the floating solve only selects the trial vector. Set $d_j=2^{5j/2}c_j$ using rational trial values for $d_j$, through index $n=52$, with $d_0=1$. Put
+\[
+ B_{ij}=32/(2^i+2^j)^5,\qquad t_i=\sum_{j=0}^n B_{ij}d_j .
+\]
+Then $c^*Gc=\sum_i d_i t_i$ for these real trials, and
+\[
+ \|r\|^2\le \sum_{i=1}^n 2^{5i}t_i^2+
+         \frac{32^2}{31\,2^{5n}}\left(\sum_{j=0}^n |d_j|\right)^2.
+\]
+The tail follows by $B_{ij}\le32\,2^{-5i}$. For the bound $m_\ell>0.0075$ sum (M2)'s endpoint series through $k=34$, enclosing $\sqrt2$ by rational bounds. The two tails together cost at most $64\sum_{k>34}2^{-5k/2}$. The residual check uses outward rational rounding. A separate numerical check integrates the log of (M1).
+
+\pagehead{DCXXII \quad / \quad 5}{Price of finer scale spacing}
+Let the log step $\ell$ tend to zero. The constants in (M2)--(M3) satisfy
+\[
+ \begin{aligned}
+ M_\ell &\sim \frac{3\pi}{4\ell},\\
+ m_\ell &\sim \frac{16\pi^5}{3\ell^5}e^{-\pi^2/\ell},\\
+ V_\infty(\ell)&\sim
+          \frac{8\pi^5}{3e^4\ell^5}e^{-\pi^2/(2\ell)}.
+ \end{aligned}                                                     \tag{M5}
+\]
+At zero the main period in (M1) dominates. At $\pi$ the two nearest periods are equal and the others are exponentially smaller, giving the first two lines.
+
+For the last line restrict to $0\le\theta\le\pi$. Replacing the sum by the main period changes the integral of its logarithm by $O(\ell)$. Indeed for $\theta\ge\pi/2$ the relative contribution of the nearest competitor is at most $C e^{-2\pi(\pi-\theta)/\ell}$ by the explicit transform. Farther periods sum to exponentially small order there. For $\theta\le\pi/2$ even a polynomial factor in $1/\ell$ is absorbed by the exponential separation. Now with $u=\theta/\ell>0$,
+\[
+ \log(\widehat g(u)/\ell)
+    =\log\frac{8\pi}{3\ell}+4\log u-\pi u+
+       \sum_{s=1,3}\log\left(1+\frac{s^2}{4u^2}\right)
+          -\log(1+e^{-2\pi u}).
+\]
+The last three terms after $-\pi u$ have finite absolute integral in $u$ and thus contribute $O(\ell)$ in $\theta$. Averaging $4\log u$ gives $4\log(\pi/\ell)-4$, proving (M5).
+
+\status{Denser scale sampling lowers the ideal prediction error exponentially. The smallest eigenvalue bound falls with twice that exponential rate. Stability of the optimizing coefficients requires its own analysis. These asymptotics concern the stated observer.}
+
+\pagehead{DCXXII \quad / \quad 6}{How long a finite list is sufficient?}
+There are absolute constants $C,c>0$ so for $0<\ell\le1$,
+\[
+             0\le V_n-V_\infty\le \exp(C/\ell-c n\ell).           \tag{M6}
+\]
+Indeed $\widehat g$ is nonzero in $|\Im u|\le1/4$ with uniformly bounded logarithmic derivative there, directly by page 1. For sufficiently small fixed $\tau$ it follows that
+$|\widehat g(u+iv)-\widehat g(u)|\le\widehat g(u)/2$
+for real $u$, $|v|\le\tau$. Sum over periods in (M1) to get a zero-free strip $|\Im\theta|\le\tau\ell$. On it the real part of $\log F_\ell$ is bounded in absolute value by $C/\ell$ by comparison to the real axis and (M5).
+
+Write $U(z)=\sum_{k\ge1}a_k z^k$ as on page 3. On the closed unit disk $|\Re U|\le C/\ell$ by harmonicity and the boundary values of the real part. Up to radius $e^{\tau\ell/2}$ the same bound holds with a larger constant, since on the annulus
+\[
+            U(z)=\log F_\ell(\theta)-a_0-U(1/z),
+                        \qquad z=e^{i\theta}.
+\]
+Here the Laurent series converges by shifting the Fourier contours inside the strip. Cauchy's estimate on this outer circle bounds the tail past $n$ of $e^{-U}=H(0)/H$ on the unit circle by $C\ell^{-1}\exp(C/\ell-\tau n\ell/2)$. The weighted squared tail bounds the excess error by orthogonality to the constant after multiplication by $H$. Absorbing powers of $\ell^{-1}$ proves (M6).
+
+Consequently $n\ell^2\to\infty$ and $\epsilon=o(m_\ell)$ suffice to transfer the last line of (M5) with vanishing relative error. For a relative entry bound $\lambda\to0$ as on page 3, choosing $\ell=c_0/\log(1/\lambda)$ with $c_0>\pi^2$ makes $\lambda M_\ell/m_\ell\to0$. This conclusion requires the entire list to fit the available scales, with any rounding included in the error. It does not give a lower bound on physical energy.

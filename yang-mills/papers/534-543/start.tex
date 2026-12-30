@@ -1,0 +1,65 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XX}{Local fluctuations and collective response}
+How much of the long-time Wilson response is determined by the fluctuations in a growing box? We compute the first correction to a Gaussian action sum, isolate the part of the response that can remain outside every tested box and use the same decomposition to resolve a spectral band.
+
+\sub{The third moment in a growing box}
+For $B_Q$ the sum of the scaled elementary actions in a four-dimensional box of side $r$, we obtain, under the hypotheses on the next page,
+\[
+       r^{-4}\operatorname{cum}_3(B_Q)=3d+O(r^{-\sigma}),
+       \qquad \sigma=\min(1/2,\zeta/4).
+\]
+Here $d$ is the group dimension. The answer cancels twice the leading local variance in a derivative taken inside the box. The global pressure has additional terms. DXXXIV--DXXXVI separate the local action from a residual that can add coherently.
+
+\sub{A spectrum at a prescribed coupling}
+For the prediction $g_q$ of the spatial Fourier sum of centered unit cells, let $b$ grow with $b=o(r)$ and $bq\to p$. Under the spatial size condition (M1), for fixed $x>0$,
+\[
+ b^5\|\Pi_{x/b}g_q\|^2\longrightarrow\frac d{64\pi^2}
+              \int_0^x (u^2-|p|^2)_+^2\,\dd u .
+\]
+DXXXVII--DXXXIX evaluate separated measurements and individual faces. DXLIII.6--9 sum over spatial displacements. At exact zero momentum we require $b^5v=o(r^8)$. If all three components of $p$ are nonzero there is no upper volume restriction.
+
+\sub{Why the collective question remains}
+DXL--DXLIII give a one-sided fourth-derivative test, a comparison model with sharp pressure peaks, and a normal approximation for smooth sums with no upper bound on their support after coupling averaging.
+
+\status{Private mathematical draft. The Wilson arguments build on the local estimates in XVI--XIX. All energies here are in lattice units. Continuum existence and a physical gap remain open in this investigation.}
+
+\pagehead{SETUP \quad / \quad 1}{The physical cylinder}
+Let $G_{\rm grp}$ be a compact connected Lie group of dimension $d>0$ with simple Lie algebra and faithful unitary representation $\rho$ of dimension $d_\rho$. On even periodic lattices use normalized Haar measure on links tilted by $\exp(-\beta S)$, with
+\[
+ V(U)=1-\Re\tr\rho(U)/d_\rho,\qquad S=\sum_p V(U_p),\qquad
+ E_p=\beta V(U_p).
+\]
+Here $U_p$ is the plaquette word. Sum once over the six positive orientations at each site. Superscript $\circ$ means centering. Use the metric induced at identity by the squared chordal distance $2V$. All implicit constants allow the fixed group, representation and scale exponents.
+
+Take the infinite time limit at fixed spatial periods $L_i$ and coupling. Use $v=\prod_i L_i$ and $L_{\min}=\min_i L_i$. The physical Wilson transfer $T$ has half the spatial weights at each end of a slab, the temporal convolution and the gauge projection. For its positive top state $\psi$ of norm one and top level $\lambda_0$ write
+\[
+ Kf=\frac{T(\psi f)}{\lambda_0\psi},\quad
+ \pi=\psi^2\,\dd U,\quad
+ \Pi_E=\mathbf1_{\{0<-\log K\le E\}},\quad
+ p(\beta)=v^{-1}\log\lambda_0 .
+\]
+Use $K$ as the stationary positive self-adjoint contraction on $L^2(\pi)$ and $X_t$ for the full spatial slice. Inner products conjugate the first argument. At fixed parameters the top level is simple and isolated. No common isolation radius is assumed.
+
+\sub{Scale and pressure}
+Unless a different convention is stated, take fixed $\zeta>0$, large integer $r$,
+\[
+            \beta\ge r^{4+\zeta},\qquad L_{\min}\ge C_*r^{1+\zeta}
+\]
+with sufficiently large $C_*$. The centered cell $D(x)$ counts each of the 24 elementary faces of a unit four-cube with weight $1/4$. Its zero-frequency susceptibility is $\chi=\beta^2p''$. Write $c_*=3d/2$. We use $-\beta p'=c_*+O(r^{-4})$ from XIX (P1) and reproduce the averaging step in DXLII.
+
+\pagehead{SETUP \quad / \quad 2}{Local inputs and dependencies}
+On lattice forms use forward exterior derivative $d$, adjoint $d^*$, $\Delta=dd^*+d^*d$, $G_0=\Delta^{-1}$ on $\mathbb Z^4$ and $P=dd^*G_0$ on two-forms. Thus $d$ on forms is distinguished by context from the group dimension. The order-$j$ Green differences used below decay as $(1+|x|)^{-2-j}$. The projection has integrated diagonal $1/2$ on each orientation. The scalar kernel $G$ uses the cell averages in both variables of $(d/2)|P_{pq}|^2$. Its sum is $c_*$ by projection, and its absolute second moment is finite.
+
+Choose coordinate paths $P_x$ from a root in a fixed order. In this frame the transformed links are $A_{xy}=P_x U_{xy}P_y^{-1}$ and $X_p=\sqrt\beta\,\ell(P_x U_pP_x^{-1})$ for a face based at $x$. Use a smooth equivariant log, odd under inversion and truncated away from the identity chart. The insertion $D_a$ acts on links on the left by $a_e/\sqrt\beta$ in the frame at the tail. Its Haar divergence vanishes, including a path ending with the inverse varied edge, where one may equivalently insert from the right. The exterior $\mathcal O_t$ retains links outside the closed sup ball of radius $11t/2$.
+
+\sub{Estimates used from XIX, DXXIV}
+At scale $t$ in an embedded ball of radius $Ct$, every fixed moment norm of a scaled face is bounded. Transformed link distances cost $O(\sqrt{t/\beta})$. For deterministic face arrays in the ball,
+\[
+ \|\langle f,X\rangle\|_m\lesssim_m
+ \min\{t^2\|f\|_\infty,\ \|f\|_2+t^{-3/2}\|f\|_1\}.
+\]
+These are (B2), the final exponent of (B3), and (B5). For $O(t^4)$ entries of edge and cube arrays $a,z$ bounded by $J/t^3$, (B10) gives
+\[
+ \|D_a(\beta S)-\langle da,X\rangle\|_m+\|\langle z,dX\rangle\|_m
+   \lesssim_m J(\beta^{-1/2}+t^2\log(2t)/\beta).
+\]
+We also use the unequal scale formula (B10) and bracket estimate (B8) where indicated. Sources for the preceding volumes are included for checking these inputs.

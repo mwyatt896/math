@@ -1,0 +1,14 @@
+Cyclic density terms 4236 and 54 half-ring affinity tests passed.
+Shifted filter grid 665133 points passed.
+Two likelihood exponent identities passed exactly.
+100 finite wing laws, 900 swap identities, 2700 tail checks passed.
+All fine remainders at stride 3 passed for m = 16, 17, 64, 79.
+Switch P=  120, nonconstant=0.2975736, insertion=0.5746528, limit=0.4611742
+Switch P=  360, nonconstant=0.0409969, insertion=0.4797772, limit=0.4611742
+Switch P= 1200, nonconstant=0.0037820, insertion=0.4638606, limit=0.4611742
+Switch P= 3600, nonconstant=0.0004209, insertion=0.4617808, limit=0.4611742
+Switch P=12000, nonconstant=0.0000379, insertion=0.4613256, limit=0.4611742
+Direct Green matrix inversions and sine expansion agree.
+Rational upper bound 77.12416004 < 77.13 < 80.53 < 80.53865522.
+m=64 threshold 0.018645884425, trial Gamma 0.000695547943, alpha 0.000447004103.
+Finite checks complete. No physical scaling estimate is certified.

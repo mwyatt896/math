@@ -1,0 +1,205 @@
+\pagehead{DLXXXII \quad / \quad 1}{Keep the strip until its turn}
+The setting is the physical Wilson cylinder of XXIII. Fix $0<\zeta\le1$. Under the local and pressure inputs stated below, for some $\alpha=\alpha(\zeta)>0$ we replace the hypotheses of XXIII (Z5) by
+\[
+ \boxed{\beta\ge r^{3.80},\quad L_{\min}\ge C_*r^{1+\zeta},
+ \quad v\le\exp(r^\alpha),\quad b\to\infty,\quad b=o(r).}          \tag{F1}
+\]
+In particular the exponent on $\beta$ has no added slack. The conclusions are (Z1) for all 21 probes at prescribed coupling, (N3) through zero whenever $\max_i|q_i|\ge2\pi/r$, and the scalar endpoint at every momentum in coupling mean and on sets of relative measure tending to one. Here $bq\to p$ as in XXIII. The last assertion uses (V1) there.
+
+The difficulty with (Z3) is the factor $s^2/B$ on a box of radius $s$ with $B=\sqrt\beta$. It can exceed one. Instead represent the first nonlinear term as a face times a strip sum. Integrating the face first changes the cost of the next interaction. A second difficulty is that the filter has growing support while the original $r^{-4}$ prediction estimate may be available only up to radius $r$. We use a fixed fourth difference on intermediate shells and the growing filter farther out.
+
+\sub{Scales}
+Put $R=\lfloor r^{1+\zeta/100}\rfloor$, $n=\lfloor r^\alpha\rfloor$ with $0<\alpha<\zeta/1000$ to be reduced later. Every fixed multiple of $nR$ fits and
+\[
+          B\ge (C n R)^{1.85}
+\]
+for all large $r$. We will use the expansion of XXIII, DLXIX with variation radius $s$, first at $s=R$ for growing order $n$ and then at $r\le s\le C nR$ for a fixed order. The tree uses the translation axis first.
+
+\pagehead{DLXXXII \quad / \quad 2}{A point estimate with explicit moment growth}
+Write $O_p(a)$ for an $L^p$ bound $(Cp)^C a$, with $C$ independent of $p\ge2$. We first need the own-frame point variation of XXIII, DLXIX.3 with a fixed smooth profile at radius $l=\lfloor s^{.23}\rfloor$. Let $w=\lfloor s^{.69}\rfloor$. In its own tree, for any unit color $u$,
+\[
+                  X_i^u-D_i^u M=O_p(s^{-.46}).                  \tag{F2}
+\]
+By XVII (2), individual scaled face distances have norm $O(\sqrt p)$. In a radius $w$ tree each transformed link is $O_p(w/B)$ from identity by the exact strip. Thus the action and cube errors against arrays of total one-norm $H$ cost $O_p(Hw/B)$ there, by the first-order identities of DLXIX.4. These bounds follow also at chart complements by the smooth cutoff, compactness and the face moment bound. At the point cutoff this costs $O_p(l^2/B)$, leaving its smooth defect of sup norm $O(l^{-4})$.
+
+For that defect use the reflection in XXI, DXLIX.1--2. Move its vector reading to a lower corner of an enclosing cube, with an in-plane spatial direction last. A common connector preserves vector length. The error costs $O_p(l^2/B)$ by at most $Cl$ transformed links in the old box and bounded coefficient one-norm. For each component reflection bounds its norm by $3/2$ times the norm of the odd extension, by conditional independence of the halves. Its array $f$ has zero mass, one-norm $O(1)$ and sup norm $O(l^{-4})$.
+
+Use $g=\chi_wG_0f$ in the new frame. Then $\|f-\Delta g\|_1\lesssim l/w$ by zero mass and Green differences on the transition annulus. The arrays $d^*g,dg$ have combined one-norm $O(w)$ and sup norm $O(l^{-3})$ by first differences. Thus for $Z=\langle f,X^u\rangle$ and the variation $D$ in this color with array $d^*g$,
+\[
+            Z-DM=O_p(l/w+w^2/B).
+\]
+
+\pagehead{DLXXXII \quad / \quad 3}{Two normalized linear readings}
+In $DZ$ the path term vanishes in its own color. The leading direct derivative costs $\langle f,dd^*G_0 f\rangle\le\|f\|_2^2$ since the cutoff is one at the source. The four local insertions have error $O_p(l^{-3}w/B)$ by the transformed link bound. Haar integration as in XXI, DXLIX.2 gives
+\[
+ \|Z\|_p\le \|Z-DM\|_p+\sqrt{(p-1)\|DZ\|_{p/2}}
+                 \le (Cp)^C s^{-.46}
+\]
+for even $p$, hence (F2) by increasing the order if needed.
+
+Now read all logs in the expansion tree. For a component $Z_f$ with deterministic coefficients $f$, (F2) yields
+\[
+ \|Z_f\|_p\le (Cp)^C\left[s^{-.46}\|f\|_1+
+ \Big(\sum_{ij}|f_if_j|(k(i-j)+B^{-1})\Big)^{1/2}\right],
+ \qquad k(x)=(1+|x|)^{-3}.
+\]
+Indeed rotate each own-frame variation into the reading frame as in XXII, DLV.2. The divergence costs $O(B^{-1})$ by summability of $k$ on the path. The four direct derivatives on $X_j$ cost $C k(i-j)$ by bounded log differentials and rotations. The path term costs $O_p(B^{-1})$. Integrate one factor against $Z_f^{p-1}$ and solve the resulting quadratic inequality.
+
+In a box of radius $Cns$ define
+\[
+ L= s^{-.65}\sum_{j\in\text{strip}}\!\pm X_j,
+ \qquad U_i=s^{.40}\sum_j e_i(j)X_j .
+\]
+The strip is one transformed link's list from DLXIX.2. The defect $e_i$ uses radius $s$ and the cutoff of DLXIX.10. Then $\|L\|_p+\|U_i\|_p\le(Cnp)^C$. Indeed the one-norms cost $Cn s^{.35}$ and $(Cn)^C s^{.40}$. Sum $k$ along a bounded number of straight runs for the strip. For the defect use its sup bound $(Cn)^C s^{-4}$ before normalization and $\sum_{|x|\le Cs}k(x)\lesssim s$.
+
+\pagehead{DLXXXII \quad / \quad 4}{Integrate ordinary faces before strips}
+Use (Z3) with radius $s$ in the common tree, expanding the original cell words as in DLXIX.5. Allow three types of slots: ordinary $X$, strip $L$ and inactive $U$. Integrate an $X$ whenever possible and otherwise an $L$, breaking ties by position. Expand the chosen slot as a sum of individual faces with its weights. A derivative on any other slot expands that slot too. All untouched slots retain their grouping. The defect replacement creates one $U$.
+
+Only for an order-one term of $F_i^u$ containing a strip do we group the strip in the output. By DLXIX.4 and DLXXII.11 this term pairs an ordinary incidence face and a signed strip of one stencil link. Its coefficient before normalization is bounded by $C k(x-i)/B$ at incidence $x$, up to powers of $Cn$ at the cutoff. The color map on the strip is constant along it. A nonstrip first-order term uses ordinary faces only. In every other positive-order output keep all logs ordinary.
+
+\sub{Row bounds}
+Suppress factors $(Cn)^{C(l+1)}$ at order $l$, including zero. Write $d=0$ for input $X$ and $d=.35$ for input $L$. The following are exponents of $s$ bounding absolute coefficient sums per fixed input list.
+\[
+\begin{array}{lc}
+\toprule
+ \text{term}&\text{exponent}\\
+\midrule
+ \text{defect replacement}& d-.40\\
+ F_i^u,\ l=1,\ \text{with strip}& d-.20\\
+ F_i^u,\ l=1,\ \text{without strip}& d-.85\\
+ F_i^u,\ l\ge2& d+1-.85l\\
+ \text{derivative of order }l\ge1\text{ on type }j & d+d_j-.85l\\
+\bottomrule
+\end{array}
+\]
+Here $d_X=0,d_L=.35,d_U=.40$. Indeed a strip output contributes $s^{.65}$ instead of its length, the arrays cost $s$, and $s/B\le s^{-.85}$. The last line uses only absolute sums of the two input lists. All degree and Taylor bounds are those of DLXIX.11--12 with $B\ge s^{1.85}$.
+
+\pagehead{DLXXXII \quad / \quad 5}{The one increasing step has a forced successor}
+The leading derivative removes two slots with kernel bounded by $(Cn)^C k(i-j)$. On $X,X$ the exponent is zero. On $X,L$ it is $-.65$ by summing over the strip. On $L,L$ it is $-.30$ by summing on one strip and counting the other. A hit on $U$ costs exponent at most $d+.40-3$ by its sup bound. An input $L$ cannot hit an ordinary face by the ordering rule.
+
+Only one row can increase a power. An input $L$ with a first-order strip output costs $s^{.15}$ and produces exactly one ordinary face plus one strip. There were no ordinary faces at this step. The next input is therefore the sole ordinary face. Its next row has exponent at most $-.20$ and, if its positive order is $l$, at most $-.20l$. This follows directly from page 4 and the leading derivatives above, since it cannot make an $X,X$ contraction. Pairing these steps saves at least $.025$ per positive order. All other positive rows save at least this much separately.
+
+Use $s=R$, truncate Taylor orders at $n$ and stop when total positive order first reaches $n$ as in DLXIX.11. Counting slots rather than their individual labels still gives degree at most $3n+1$ and at most $5n+1$ integrations. A branch stopped just after the increasing step loses at most a factor $R^{.20}$ beyond the paired estimate. With the moment bounds on page 3 the total discarded cost against a unit second-norm exterior test is
+\[
+                       (Cn)^{Cn}R^{.20-.025n}.
+\]
+Indeed the product of all row prefactors is $(Cn)^{Cn}$. Taylor remainders at order $n$ cost at most $(Cn)^{Cn}R^{1.35-.85n}$ by the same analytic strip argument, with polynomially bounded moments for all other slots. The bad-chart estimate there still holds since $B^2/(nR)^2\gg n\log(nRB)$. No discarded remainder is integrated again.
+
+\pagehead{DLXXXII \quad / \quad 6}{The large box and the intermediate boxes}
+At termination only inactive slots remain. As in DLXIX.6 each terminal label occurs only in its own defect, even if a prior inactive slot was hit. Translate the root and all internal labels together. A common connector removes the root motion from the invariant contraction. The normalized defect with $l$ differences on its coefficients has moment norm at most
+\[
+                (Cnp)^{C(l+1)}(h/R)^l,\qquad l\le n,
+\]
+by page 3 and DLXIX.10, whose cutoff commutator proof gives both the one-norm and the sup bound with the same difference factor. Thus the retained part after $n$ differences costs $(Cn)^{Cn}(r/R)^n$. The discarded bound on page 5 absorbs the binomial factor. Apply the polynomial quotient of DLXIX.13 and take $\alpha$ sufficiently small depending on $\zeta$. For any coordinate direction and $1\le h\le r$ this proves
+\[
+ |\E[Y P_n(U_h)W_S]|\lesssim e^{-c_\zeta n\log r}                 \tag{F2a}
+\]
+for a unit second-norm test outside radius $C_0 nR$. Here $U_h$ in a polynomial denotes translation, and $W_S$ is the original cell probe. The root shifts fit since $n^8r=o(R)$.
+
+\sub{Why another estimate is needed}
+The near sum over a ball of radius $nR$ with only the $r^{-4}$ bound on each exterior prediction loses a factor $(nR/r)^3$. To avoid it we will prove for $r\le s\le CnR$, with fixed $C_1$ sufficiently large,
+\[
+ |\E[Y\Delta_h^4 W_S]|\lesssim r^{-4}(h/s)^4+s^{-5},
+           \qquad 1\le h\le r,                                  \tag{F3}
+\]
+when $Y$ is exterior to radius $C_1s$ and $\|Y\|_2\le1$. In this argument use fixed Taylor and stopping order $300$ on page 5 and a fixed smooth cutoff, in a box of radius $C_1s$. The discarded estimate is then $O(s^{-5})$.
+
+\pagehead{DLXXXII \quad / \quad 7}{Read a smooth array in smaller boxes}
+For fixed moment order we need
+\[
+ \Big\|\sum f_j X_j\Big\|_p\lesssim_p r^{-2}
+\]
+in the common tree on the page 6 box, for $\|f\|_\infty\lesssim s^{-4}$. We give the changes in XXII, DLV.2--4 that permit a change of tree here. At scale $s$ use point cutoff $\lfloor s^{.92}\rfloor$. XIX's bounds apply with slack $.01$ since $.92(4+.01)<3.70$ and $.92(1+.01)<1$. Thus the point error costs $O_p(s^{-1.84})$ and the transformed link costs $O_p(s^{.54}/B)$ by splitting the straight strips into shorter runs as in DLV.2. In this paragraph moment constants may depend on the fixed order.
+
+For clarity put $h_s=s^{1.54}/B\le s^{-.31}$. For a unit two-norm test let $m_s$ be the optimal linear moment bound in that box. The column estimate of DLV.3 costs
+\[
+ C_p(\log(2s)+h_s+s^{3/2}m_s/B).
+\]
+The $s^{3/2}$ is the kernel one-norm times the square root of path length. Integration as in DLV.4 gives $m_s\lesssim_p s^{.16}$, from $s^2s^{-1.84}$ and the square root of this column bound. For two trees identified by a common connector, the rotation error costs $O_p(h_s)$. Its diagonal derivative paired with the insertion color costs $O_p(h_s/B)$ by skew cancellation. Thus the same proof of (Y2) bounds the change of a unit test by
+\[
+             C_p\big(s^{.16} h_s+\sqrt{h_s\log(2s)}\big)=O_p(1).
+\]
+Split the original array into $O((s/r)^4)$ boxes of radius $r$. Each change to a near tree costs $O_p(r^2s^{-4})$ by its coefficient two-norm. The near reading costs the same by XXII, DLVI.1 at $r$ since $B\ge r^{1.90}$. Summing proves the claim. Applied to a surviving $U$ with $l\le4$ differences on its weights this gives $C_p s^{.40}r^{-2}(h/s)^l$.
+
+\pagehead{DLXXXII \quad / \quad 8}{Two surviving slots require a sharper count}
+The constant terminal disappears under differences and a single-slot terminal vanishes by adjoint invariance and simplicity. The product on page 7 for three or more slots costs $O(r^{-4})$ before the difference factors since $s\le CnR$. Retained branch coefficients are bounded by page 5. For exactly two survivors we need a further $s^{-.80}$ on their coefficient sum. We check this using just the part before the first strip input.
+
+A source of degree greater than two already pays $B^{-1}$ or better. Start with two ordinary slots. Each surviving $U$ costs at least $.05$ in exponent savings, also if paired with the increasing step on page 5, since $.40-.15>.05$. Until the first strip input all integrations use ordinary faces. Any of the following events there suffices.
+\begin{itemize}
+\item A nonstrip positive $F_i^u$ costs at least $.70$ in savings by page 4. The two surviving defects supply the other $.10$.
+\item A positive derivative on $X$ saves at least $.85$. On $U$ it saves $.45$ in addition to the $.40$ already paid to create that $U$. On $L$ it saves $.50$ after at least $.20$ to create the strip, and the two survivors supply $.10$.
+\item A leading derivative on $U$ suffices alone. A leading derivative on $L$ saves $.65$ after the $.20$ paid for that strip.
+\end{itemize}
+Otherwise only first-order strip creation, ordinary defect replacement and leading $X,X$ contraction are possible in this part. Strip creation preserves the ordinary count. Two ordinary defect replacements suffice. If a contraction removes both ordinary slots, it must follow at least one creation since otherwise the terminal is constant. No ordinary defect preceded this contraction. In the last creation one contracted label is the new incidence at $x+e$ with bounded offset $e$, and the other $j$ is fixed. Retain the contraction kernel before summing that row. The estimate
+\[
+              \sum_x k(x-i) k(x+e-j)\lesssim1
+\]
+by square summability saves the entire factor $s$ from the array. All later rows may first be summed uniformly in the strip by page 5. This proves the extra saving. Differencing only the final smooth weights as on page 6 now proves (F3).
+
+\pagehead{DLXXXII \quad / \quad 9}{Sum the shells with a bounded filter}
+Let $H_S$ be the conditional expectation of the centered $W_S$ outside the radius $6r$ box as in XXIII, DLXXVII.4. Its collar version has norm $O(r^{-4})$ by XXII (Y10a) and DLX.1. At separation greater than $20r+O(1)$ the two-probe covariance equals that with both probes replaced by these predictions. For the polynomial $P_n$ of XXIII write $Q_n=P_n/(1-x)^4$ for $n\ge4$. We use
+\[
+             \sum_j (1+j)^4 |[x^j]Q_n|\lesssim1.
+\]
+Indeed the weights at $i^8$ decay geometrically in $i$ by DLXIX.13. Divide four times by $1-x$. Each time the input has sum zero, so the coefficient at $j$ is minus the tail past $j$. Each division costs one absolute moment.
+
+For translation $U_h$ along time or a single spatial axis, $1\le h\le r$, at arbitrary lag $m$ we claim
+\[
+ \sum_y\left|\E[\overline{H_S(0,0)}\,P_n(U_h)H_T(y,m)]\right|
+                                                \lesssim r^{-5}.   \tag{F4}
+\]
+Within a sufficiently large fixed multiple of $r$ use the bounded coefficient sum and the per-site norm. Beyond $(C_0+40)nR$ replace both readings by the original ones at each shift, then sum (F2a) against the first reading using (F1). In between group sites by dyadic spatial distance $\rho$. Write $P_n(U_h)=Q_n(U_h)\Delta_h^4$. Terms of $Q_n$ with $jh>\rho/4$ cost $O(r^{-8}(r/\rho)^4)$ per site by the tail bound. At shorter shifts replace only the second reading by $W_T$, since the first collar lies in its exterior. Use (F3) there at $s=\lfloor\rho/(4C_1)\rfloor\ge r$, keeping the first collar with norm $O(r^{-4})$. This costs per site at most
+\[
+             C r^{-8}(r/\rho)^4+C r^{-4}\rho^{-5}.
+\]
+Every shell has $O(\rho^3)$ sites. Both geometric sums are $O(r^{-5})$, proving (F4).
+
+\pagehead{DLXXXII \quad / \quad 10}{Use the physical transfer at scale r}
+For a temporal translation with $h=r$, (F4) bounds the filtered normalized Fourier covariance of the predictions uniformly in the momentum. Subtract the prediction covariance at every lag. The difference vanishes beyond spatial radius $20r+O(1)$, and restoring the near predictions costs $O(r^{-5})$. In that cube the original lag $m/b\to u>0$ gives the joint Wick limit of XXII, DLX.2 by dominated summation. Every added lag $m+j^8r$ contributes $O(r^{-5})$ there. Indeed at time separation at least $r$ condition both readings at radius $\lfloor r/100\rfloor$ to obtain $O(r^{-8})$ per site. The coefficient one-norm is bounded.
+
+Use the terminal sign on the second reading. The resulting positive transfer weight $P_n(\lambda^r)$ tends uniformly to one on every fixed band $0<a\le b(-\log\lambda)\le x$. The moment argument of XXIII, DLXIX.14 now gives (Z1). For a spatial axis with $|q_i|\ge2\pi/r$, average (F4) over $1\le h\le r$ at equal time with identical probes. The real multiplier is at least $5/12$ in mean, so the prediction variance there is $O(r^{-5})$. By stationarity and Cauchy--Schwarz this controls all lags, and the unfiltered moment argument gives (N3).
+
+\sub{The scalar endpoint}
+At $q=0$ apply (F4) to the temporal filter and then apply its conjugate to the first slot, using the bounded coefficient sum. Averaging as in DLXIX.14 gives $O(r^{-5})$ for the prediction spectrum integrated over $|\omega|\ge2\pi/r$. Low-angle interpolation as in DLXIX.9 gives total variance $O(r^{-5}+r^{-1}S_{H_I H_I}(0))$, with the last spectrum at zero spacetime momentum. Its coupling mean is $O(r^{-4})$ by XXIII (V1) at $t=r$. Use the spatial interpolation of DLXXVII.2 with the spatial estimate above at its two nonzero nodes. This gives $O(r^{-5})$ for the coupling mean of the supremum of the scalar prediction variance over momenta. Markov's inequality and unfiltered moments prove the assertions on page 1.
+
+\status{The far sum in (F4) still uses the volume bound in (F1). Repeating the filter on a conditional remainder would require a new estimate for a different observable. The original local expansion does not justify that iteration.}
+
+\pagehead{DLXXXII \quad / \quad 11}{Remove the ceiling in individual directions}
+For the prescribed-coupling positive bands and the conclusion of (N3) we can weaken the volume condition further. Retain the other hypotheses of (F1). It suffices that in each spatial direction $i$,
+\[
+       \boxed{\min\{L_i,|1-e^{iq_i}|^{-1}\}\le \exp(r^\alpha).}  \tag{F5}
+\]
+A zero angle uses infinite reciprocal. In particular some components can vanish while periods in the other directions have no upper bound. We prove the Fourier version of (F4), with the absolute value outside the phased sum.
+
+\sub{An axial derivative at large separation}
+At fixed transverse displacement and lag consider the covariance $c(j)$ of the two collar readings at axial displacement $j$ on a circle of length $L$. For any fixed integer $k$ and $d=\min(j,L-j)\gg r+k$,
+\[
+                 |\Delta_1^k c(j)|\lesssim_k r^{-8}d^{-k}.
+\]
+First close time on a long ring. Use the positive axial Wilson transfer with real eigenbasis, and two collar insertion matrices $A,B'$ of common slab width $w=O(r)$, including conjugation as required. For $w<m<L-w$, the absolute sum of trace terms is
+\[
+ \frac{\sum_{a,b}|A_{ab} B'_{ba}|\lambda_b^{m-w}\lambda_a^{L-m-w}}
+      {\sum_a\lambda_a^L}
+        \le \|H_S\|_2\|H_T\|_2 .
+\]
+Indeed Cauchy--Schwarz gives two traces with the second insertion replaced by the reflected conjugate of the first, or conversely. Each is bounded by its reading's second moment by reflection invariance. This requires no parity of either reading.
+
+On $\lambda_b\le\lambda_a$ compare the differenced term at $j$ with the absolute term at $m=j-\lfloor d/3\rfloor$. The ratio is bounded by $x^{\lfloor d/3\rfloor}(1-x)^k\lesssim_k d^{-k}$ with $x=\lambda_b/\lambda_a$. Use $m=j+k+\lfloor d/3\rfloor$ on the other part, reversing the ratio. Zero levels vanish. Pass to infinite time at the fixed parameters, using the collar moment bounds there.
+
+\pagehead{DLXXXII \quad / \quad 12}{Sum only after the axial differences}
+Write $A_*=\exp(4r^\alpha)$. In a spatial cube of radius $C A_*$ the near and intermediate estimates of page 9 are unchanged. In the remaining part of that cube, (F2a) absorbs the number $O(A_*^3)$ of sites. Bounded cutoffs on these sums have no effect on the estimates.
+
+For the part outside, partition into smooth dyadic shells with radii $\rho\ge A_*$, and then directions $i$ where the circular distance in coordinate $i$ is comparable to $\rho$. To construct the cutoffs use
+\[
+       z_i=(L_i/\pi)^2\sin^2(\pi y_i/L_i),\qquad z=\sum_i z_i.
+\]
+Use a smooth dyadic partition in $\sqrt z$, absorbing the inner cutoff into the preceding cube. On each shell distribute the weight proportionally to $\phi(z_i/z)$ with $\phi$ smooth, zero through $1/4$ and positive above it. The denominator is bounded below. In the selected coordinate $L_i\gtrsim\rho$. Differences through order five of the resulting weight cost $C_k\rho^{-k}$ in order $k$, by the derivative bounds for $z_i$ on this support. The squared sine avoids a seam at the opposite point of the circle.
+
+Every shift in the filter is $o(R)$, negligible here. Apply page 11 to each shifted covariance and use the bounded coefficient one-norm of the filter. The fifth difference in direction $i$ of the weighted covariance has absolute sum at most $C r^{-8}\rho^{3-5}$ by the product rule and the number of sites. Summation by parts on the grid therefore bounds the original phased sum on this piece by
+\[
+                 C r^{-8}\rho^{-2}|1-e^{iq_i}|^{-5}
+                 \le C r^{-8}\rho^{-2}e^{5r^\alpha}
+\]
+using (F5). The dyadic sum is $O(r^{-8}e^{-3r^\alpha})$. This proves the required Fourier version of (F4). The first two paragraphs on page 10 need only this version at the indicated momentum.
+
+\status{At exactly zero momentum the large-distance differences cannot be inverted. The pressure argument for the scalar endpoint uses (F1) as stated, since its interpolation passes through that momentum.}

@@ -1,0 +1,133 @@
+\pagehead{DCXV \quad / \quad 1}{Keep the signed vector inside the spectral test}
+Write $u=b(-\log K)$. For $V_i=K^{m_i h} Z_{h,s_i}$, where $s_i$ indexes a displacement, and $V_0=Z_1$, put
+\[
+    W=\sum_{i>0} c_i V_i-V_0,\qquad M=\sum_{i>0}|c_i|,
+    \qquad \mu_b(I)=b^5\|\mathbf1_I(u)W\|^2 .
+\]
+The predictions have mean zero by odd reflection. Ignore the kernel of $K$ at infinite energy. Denote by $\mu$ the positive measure (S3) of XXV for this same linear combination. On each momentum pair, sum the signed amplitudes, with the cosine factors and lag multipliers $e^{-m_i\theta u}$, before taking the squared Frobenius norm. The measure $\mu$ can change with $b$.
+
+\sub{The separated input}
+Use the separated Wilson comparison (WM) of DCXIV. Let $D$ bound the displacement indices and take $D\le b^{.001}$, $0\le m_i\le b^{.0005}$. Require comparison of $b^5\langle V_i,K^{jb} V_l\rangle$ with the model Laplace integral to absolute error $C b^{-.01}$ uniformly for integer $j_0\le j\le b^{.001}$. The actual unlagged gap is $jb+(m_i+m_l)h$ with $m_0=0$. With $h=\theta b+O(1)$ the discrepancy from $b(j+(m_i+m_l)\theta)$ is $O(b^{.0005})$ and the gap lies below $b^{1.002}$. Thus (WM) gives the comparison with a fixed lower limit. The following choices include a weaker variant for comparison.
+\[
+ j_0=\lceil C_0\rceil,\quad\text{or}\quad
+ j_0=\lceil C_0(1+D)\rceil\quad\text{with }D=o(\log b).
+\]
+In both cases $j_0=o(\log b)$. For any polynomial $Q(z)$ supported on these powers, summing the comparisons gives
+\[
+ \left|\int Q(e^{-u})\,\dd(\mu_b-\mu)\right|
+       \le C\|Q\|_1(1+M)^2 b^{-.01},                              \tag{F1}
+\]
+where $\|Q\|_1$ sums absolute monomial coefficients. The price factor remains on the separated comparison error. We will avoid multiplying a sharp band approximation error by that price.
+
+\pagehead{DCXV \quad / \quad 2}{A polynomial with no short separations}
+Use $J=\lfloor 10^{-3}\log b\rfloor$. For $0<p<1$ let
+\[
+ q_p(z)=\sum_{k=\lceil pJ\rceil}^J
+        \binom{J}{k}z^k(1-z)^{J-k}.
+\]
+It lies in $[0,1]$ on $[0,1]$, starts at degree $\lceil pJ\rceil$ and has coefficient sum in absolute value at most $3^J$ by binomial expansion. For fixed $0<z_-<p<z_+<1$ and large $J$,
+\[
+  \begin{aligned}
+        q_p(z)&\le e^{-cJ}z^m &&(0\le z\le z_-),\\
+      1-q_p(z)&\le e^{-cJ}    &&(z_+\le z\le1),\qquad
+                      m=\lfloor\rho J\rfloor,
+ \end{aligned} \tag{F2}
+\]
+with some $c>0$ for all sufficiently small fixed $\rho>0$.
+
+Indeed $q_p(z_-)$ is bounded by
+$\exp\{J(\log(1+z_-(e^s-1))-sp)\}$ for $s>0$, by weighting each term by $e^{s(k-pJ)}$. The exponent per trial has negative derivative at zero. For the complementary sum with $z\ge z_+$ use $s<0$ and the same bound with $z_+$. For the first line divided by $z^m$, each term increases up to $z_-$ if $(p-\rho)/(1-\rho)>z_-$. This follows by differentiating $z^{k-m}(1-z)^{J-k}$. The extra factor $z_-^{-m}$ at the endpoint is absorbed by choosing $\rho$ small.
+
+\sub{Why the extra power matters}
+By (S1)--(S3),
+$\int e^{-u}\dd\mu\le C_\theta(1+M)^2$.
+Indeed the amplitudes of individual readings are uniformly bounded, and the weight $rw e^{-r-w}$ is summable after integration over $k$ and summation over reciprocal vectors since $r+w\ge|\xi|$. No bound on the untilted total mass is required.
+
+\pagehead{DCXV \quad / \quad 3}{A comparison with buffers on the model side}
+Fix $0<\sigma<x$. For all sufficiently large $b$ there is $c_\sigma>0$ such that
+\[
+  \begin{aligned}
+ (1-\varepsilon)\mu([0,x-\sigma])-R
+     &\le \mu_b([0,x])\\
+     &\le (1+\varepsilon)\mu([0,x+\sigma])+R,
+ \end{aligned} \tag{F3}
+\]
+\[
+ \varepsilon=C_\sigma e^{-c_\sigma J},\qquad
+ R=C_\sigma(1+M)^2(e^{-c_\sigma J}+3^{2J} b^{-.01}).
+\]
+The constants may depend on $x,\theta$ and the inputs. For the upper bound put $z=e^{-u}$ and take $p$ midway between $e^{-x-\sigma}$ and $e^{-x}$. Then $q_p$ is at least $1-e^{-cJ}$ throughout the band. Use positivity of $\mu_b$, then (F1), then (F2) on the model tail outside $[0,x+\sigma]$. On the enlarged band simply use $q_p\le1$.
+
+For the lower bound take $p$ midway between $e^{-x}$ and $e^{-x+\sigma}$. The polynomial $q_p-e^{-cJ}z^m$ is a minorant of the band indicator. Apply (F1), keep the contribution of $q_p$ on the smaller band and bound the subtracted integral using page 2. The minimum powers exceed $j_0$ eventually and $2J<b^{.001}$. This proves (F3).
+
+In particular the scaled squared fine norm tends to $d x^5/(320\pi^2)$ by taking the fine vector alone, using (S4), then sending $\sigma$ to zero. Every individual displaced vector has uniformly bounded scaled band norm by the same test on that vector alone.
+
+\status{At fixed buffer, $R$ decays as a power of $b$ if $\log(1+M)=o(\log b)$. The possibly large band-edge contribution enters through the signed residual on the enlarged model band. No term of order $M^2\sigma$ is needed.}
+
+\pagehead{DCXV \quad / \quad 4}{An interior test removes the lag cap}
+Fix $0<\ell<\ell'<x'<x$. The following lower estimate holds for lists of arbitrary nonnegative integer lags, under the other conditions of page 1:
+\[
+ \mu_b([\ell,x])\ \ge\
+   (1-\varepsilon)\mu([\ell',x'])-R .                            \tag{F4}
+\]
+Here $\varepsilon,R$ have the forms in (F3) with constants depending on the four endpoints. First consider only lags through $J$. Choose $p$ strictly between $e^{-x}$ and $e^{-x'}$ and $p_0$ strictly between $e^{-\ell'}$ and $e^{-\ell}$. Use
+\[
+                 H(z)=q_p(z)(1-q_{p_0}(z)).
+\]
+This is in $[0,1]$, and is at least $1-2e^{-cJ}$ throughout the inner interval. On $u\ge x$ it is at most $e^{-cJ}z^m$ by (F2). On $u\le\ell$ it is at most $e^{-c'J}$, which is bounded by $e^{-c'J/2}z^m$ after taking $\rho$ even smaller so that $\rho\ell<c'/2$. Thus subtracting $e^{-c''J}z^m$ for suitably small $c''>0$ gives a minorant. Its coefficient sum is at most $3^J(1+3^J)+1$. Apply (F1) as on page 3.
+
+Now discard lags above $J$. On $[\ell,x]$ the change in the scaled norm is at most $CM e^{-J\theta\ell/2}$ by the single-vector bound and $h/b\ge\theta/2$. The same bound holds for the model on $[\ell',x']$. Both full and truncated norms there and on the Wilson interval are at most $C(1+M)$. Hence changes in the squared norms are absorbed into $R$. This proves (F4).
+
+\status{Large lags cannot be discarded by this argument at zero energy. The positive lower endpoint can be chosen arbitrarily small and fixed before taking the lattice limit.}
+
+\pagehead{DCXV \quad / \quad 5}{A buffer already present in the construction}
+Take $\pi<a=\theta x/2\le5\pi/4$ and $0<\gamma\le\Delta_*(a)$ as in XXV, (T10). Use the three consecutive lags $N,N+1,N+2$. For each fixed small slack $\delta>0$ the construction of XXV, DCVIII can be made to satisfy
+\[
+  \begin{aligned}
+  \mu([0,x+\sigma_\delta])^{1/2}
+      &\le C_\delta e^{-(\gamma-\delta)N},\\
+  M&\le C_\delta(1+N)^C e^{(2a+4\gamma+2\delta)N}
+ \end{aligned} \tag{F5}
+\]
+for some $\sigma_\delta>0$ independent of $N$, with the displacement truncation of DCXI at that accuracy.
+
+Indeed DCXI counts pairs with equality at each chart center. Omitted pairs have uniform positive margin on a finite subcover after shrinking the charts. A margin $\sigma$ in $a$ gives $\sigma_\delta=2\sigma/\theta$ in $x$. The enlarged band retains all the row estimates on the partition supports, including at $a=5\pi/4$. Its total weight is finite so uniform truncation works there. There is no assumption that the count formula extends unchanged beyond the endpoint.
+
+\sub{An interior witness to spatial cost}
+Define $S,D,K_i$ as in DCXI and take $2\pi/\theta<\ell'<x'<x$. Use (F4) with any $0<\ell<\ell'$. The proof of (D1) uses a fixed shell inside this model interval. With $\eta_b$ the relative band error and $R$ as in (F4), small $\eta_b^2+R$ implies
+\[
+     \min\{K_i\log(2+M),D+\log(2+M)\}
+                     \gtrsim (\eta_b^2+R)^{-1}.
+\]
+Indeed $\mu([\ell',x'])\lesssim\eta_b^2+R$ by (F4) and the fine normalization. This controls (D3) on the shell. Thus if $N\to\infty$, $N=o(\log b)$, $\log(2+M)=O(N)$ and $\eta_b\le e^{(-\gamma+o(1))N}$, each $K_i$, and hence $S$ and $D+1$, is at least $e^{(2\gamma-o(1))N}$. The bound permits any finite list of times.
+
+\pagehead{DCXV \quad / \quad 6}{Transfer the rate and its price together}
+Assume $N=N(b)\to\infty$, $N=o(\log b)$ and that the displacement bound for (F5) fits page 1 eventually at every small fixed slack. This holds by (D2) for the fixed lower limit. The weaker variant suffices if $\limsup N/\log\log b<1/(2\gamma)$. Write
+\[
+              \eta_b=\frac{\|P_b W\|}{\|P_b Z_1\|}.
+\]
+By (F3) and (F5), for fixed slack $\eta_b\le C'_\delta e^{-(\gamma-\delta)N}$. Indeed $3^{2J} b^{-.01}\le b^{-.007}$, and $R$ is negligible compared with any fixed exponential in $-N$. Send the slack to zero in steps, switching only after all bounds and support conditions for the new slack hold thereafter and the logarithms of the prefactors divided by $N$ cost at most the slack. This retains the spatial upper bounds of (D2) and gives
+\[
+ \liminf_b\frac{-\log\eta_b}{N}\ge\gamma,\qquad
+ \limsup_b\frac{\log(1+M)}N\le 2a+4\gamma.                       \tag{F6}
+\]
+
+Conversely allow arbitrary lags at least $N$, with $\log(1+M)=O(N)$. For $\pi<a'=\theta x'/2<a$, DCVIII.1--2 of XXV on the smaller band gives for each sufficiently small $\delta>0$
+\[
+ \mu([\ell',x'])\gtrsim_{x',\delta}
+       \min\left(1,\frac{e^{N(a'-\delta)}}{\sqrt{(N+1)(1+M)}}\right).
+\]
+Indeed both seam radii lie near $a'$ so a fixed $\ell'<x'/2$ loses none of the patch. This contribution survives (F4), since it is at least $e^{-O(N)}$. If the first inequality in (F6) holds, then $\liminf_b N^{-1}\log(1+M)\ge 2a'+4\gamma-2\delta$. Send both margins to zero. Thus the price exponent in (F6) is sharp under these conditions.
+
+For the three consecutive lags, the four-row lower bound of DCVII.8 on the smaller band likewise gives $\limsup_b(-\log\eta_b)/N\le\Delta_*(a')$ by (F3). Let $a'\uparrow a$ and use continuity in (T10). This recovers the ceiling on accuracy within the same class.
+
+\pagehead{DCXV \quad / \quad 7}{Do the sample counts survive?}
+Consider sequences with the displacement bounds of page 1 and $\log(1+M)=o(\log b)$. Count time samples, allowing any finite spatial list obeying the input. Require $\eta_b\to0$.
+
+For fixed distinct integer lags the minimum count remains $J_*(a)$ of XXV, (T2). For schedules allowed to vary with $b$ it remains $J_{\rm move}(a)$ of (T8). To check necessity, exhaust $(0,x)$ by increasing compact interior intervals. Each strict list at a regular point eventually appears in full, since all its finitely many energies are positive. Thus some $[\ell',x']$ retains the entire list on a positive-measure subset where the relevant maximum is attained. By (F4), recovery on the cylinders would imply vanishing model error on that interior interval. The obstructions of DCVII.2 and DCVII.5 apply on the retained subset, including to varying coefficients. The lag deletion on page 4 allows arbitrary maximum lag.
+
+For sufficiency, use the finite model approximants of XXV, DCVI--DCVII. For each fixed approximant its measure has no atom at $x$ by (S3). Thus (F3) gives convergence on the original band by sending the buffer to zero. Increase the approximant index slowly enough to meet all restrictions, including $\log(1+M)=o(\log b)$. This last sufficiency argument gives no prescribed convergence rate. The quantitative three-sample result of page 6 uses the extra buffer of page 5.
+
+In particular, for $\pi<a\le5\pi/4$ the counts are seven fixed and three movable. At and below $a=\pi$ one sample suffices. For $a>\pi$ no uniformly bounded total coefficient budget gives vanishing error, even with arbitrary finite sample counts and lags. This follows from the seam lower bound of DCVII.6 on a fixed interior patch above threshold and (F4).
+
+\status{The comparison concerns one projected charge and the linear family of XXV on the original cylinder. It gives no uniform estimate for arbitrary observables or physical times.}

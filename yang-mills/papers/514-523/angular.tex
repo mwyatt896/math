@@ -1,0 +1,92 @@
+\pagehead{DXXI \quad / \quad 1}{A different recursion along the loop itself}
+Now allow arbitrary nonlinear use of a transformed observation. For each of the $N$ separated squares choose all $h$ successive links of one straight side. No elementary plaquette contains two of the chosen links. Given all other links $\mathcal H$, the marked links are independent. Every time slice except time zero is available in $\mathcal H$.
+
+Start each loop at the chosen side. Absorb its unmarked return path into the last factor. Then $W=U_1\cdots U_h$, where the factors at fixed exterior are independent with Haar densities proportional to $e^{\beta S_j(U_j)}$. Each $S_j$ is a sum of six normalized real traces with unitary multipliers, by cyclicity and inversion symmetry of the incident face terms. Let $p(W)$ be the resulting Haar density. In partial products $g_j=U_1\cdots U_j$,
+\[
+ p(W)=Z^{-1}\int \exp\left(\beta\sum_{j=1}^h S_j(g_{j-1}^{-1}g_j)\right)
+                 \prod_{j=1}^{h-1}\dd g_j,\quad g_0=1,\quad g_h=W .
+\]
+
+\sub{Spread a rotation across all private links}
+Fix a conjugated maximal torus with additive coordinates $R(v)$ of period $2\pi$. To evaluate $p(R(v)W)$ change each partial product to $R(jv/h)g_j$. Haar volume is unchanged. Each argument in the action becomes
+\[
+                      g_{j-1}^{-1}R(v/h)g_j .
+\]
+This holds for real $v$. Continue the trace and inverse trace analytically to complex arguments. Each dependence on $v/h$ is a trigonometric polynomial with bounded frequencies and coefficient sum, uniformly in the exterior and the integration variables. On any line of unit speed the real second derivative of the total exponent is bounded by $C\beta/h$. The real part of its change under an imaginary displacement of length $t\le c h$ is bounded above by $C\beta t^2/h$, since the first derivative is real on the real axis.
+
+\pagehead{DXXI \quad / \quad 2}{The angular estimate after distributing the shift}
+Write $\theta\in\mathbb T^a$ for the torus coordinates, $a=\operatorname{rank}G$. In a fixed frame set $p_R(\theta)=p(R(\theta))$ and $B_*=1+\beta/h$. For a real unit vector $v$,
+\[
+ |p_R(\theta-itv)|\le e^{C B_*t^2}p_R(\theta),\quad 0\le t\le c h,
+ \qquad \nabla^2\log p_R\ge -C B_* I.                            \tag{16}
+\]
+The complex bound follows by integrating the shifted action from the previous page. Its representation agrees with $p_R$ by analytic continuation of the periodic integral. The real Hessian is the mean exponent Hessian plus the positive covariance of the exponent gradient. Both bounds survive mixture over the conjugating frame, by the same arguments.
+
+Use the Weyl formula with density proportional to
+$D(\theta)=\prod_{\alpha>0}(2-2\cos(\alpha\cdot\theta))$.
+Write $p_c$ for the frame average and $b_+$ for the number of positive roots. For $t\le c h$ we have
+\[
+ \int |D(\theta-itv)|p_c(\theta)\,\dd\theta
+ \le C e^{Ct}(1+B_*t^2)^{b_+}\int D(\theta)p_c(\theta)\,\dd\theta .
+\]
+Indeed put $u=B_*^{-1/2}$ and denote the distance of a root angle to $2\pi\mathbb Z$ by $d_\alpha$. Each shifted factor costs at most $Ce^{Ct}(d_\alpha^2+t^2)$. In $|w|\le u$ take the half with $\nabla\log p_c(\theta)\cdot w\ge0$. There $p_c(\theta+w)\ge c_0 p_c(\theta)$ by (16). Delete the strips where a new root distance is less than $c_1u$. Their volume fraction is $O(c_1)$ by the finite root list. A fixed fraction remains where every new distance is at least $c_2(d_\alpha+u)$, using the triangle inequality for large $d_\alpha$. Compare with the ball average of $D p_c$ there and integrate over $\theta$. This adapts XIV, CDLXVIII.7 to the longer side and covers Weyl zeros.
+
+\pagehead{DXXI \quad / \quad 3}{Every function of the powered classes}
+Let $\nu$ be uniform torus measure mapped to conjugacy classes. Observe the classes of $W_i^m$ for a positive integer $m$. At every exterior, each class density relative to $\nu$ differs uniformly from one by at most
+\[
+ \delta_m=C(1+u)^{b_+}e^{-c u},\qquad
+                  u=\min(m^2/B_*,hm)\ge1 .                      \tag{17}
+\]
+To see this, normalize $Dp_c$ and shift its Fourier integral at $m\ell$, $\ell\in\mathbb Z^a\setminus\{0\}$, by $-it\ell/|\ell|$ with $t=c_3\min(m/B_*,h)$. The exponent is at most $-tm|\ell|+CB_*t^2+Ct$. Absorb $Ct$ into a constant plus $CB_*t^2$ and take $c_3$ small. Sum the resulting $C(1+u)^{b_+}e^{-cu|\ell|}$ bounds. Multiplication by $m$ keeps only those harmonics. Passing to classes preserves the uniform bound.
+
+\sub{Nonlinear observation of the whole transformed array}
+Write $\mathcal W_m$ for the class array and let $A$ be any centered unit $L^2$ reading of it. For $\delta_m<1$, any integer $a_0\ge1$ gives
+\[
+ \langle A,K^{2a_0}A\rangle\le\|\E[A\mid\mathcal H]\|^2
+ \le \tfrac12\big[(1+4\delta_m^2/(1-\delta_m))^N-1\big].        \tag{18}
+\]
+Compare the conditional product laws at two independent exteriors. Each factor has $\chi^2$ divergence at most $4\delta_m^2/(1-\delta_m)$ in either direction. One plus divergence multiplies. Bound the squared difference of conditional means by this product divergence times the conditional variance under the denominator law and average. Half the mean squared difference is the variance of the prediction.
+
+For $\log N\le C_0\beta$ one can take $m=\lceil C_1\beta/\sqrt h\rceil$ for sufficiently large fixed $C_1$ to get exponential decay in $\beta$. The observation depends on the power. No inference about the original classes follows from (18) alone.
+
+\pagehead{DXXII \quad / \quad 1}{Return to the unpowered classes}
+Now keep the classes of the \emph{original} squares. We can confine their predictive content to finitely many angular frequencies, provided we pay for a common density in the denominator. Let $\mu$ denote product Haar class measure, given by the normalized Weyl weights before taking products. Use $p_i$ for each conditional density relative to its one-site Haar class law, thus $p_i=p_c$ of (16), without $D$.
+
+\sub{A relative approximation}
+Fix $0<\epsilon<1/4$. For a Weyl-invariant frequency norm in integral torus coordinates let $\mathcal P_m$ consist of Weyl-invariant trigonometric polynomials of frequencies of norm at most $m$. For
+\[
+ L=B_*+\log(8N/\epsilon),\qquad
+ m=\left\lceil C\left(\sqrt{B_*L}+L/h\right)\right\rceil,          \tag{19}
+\]
+there are positive $\tilde p_i\in\mathcal P_m$ with
+$|\tilde p_i/p_i-1|\le\epsilon/(4N)$, uniformly at every exterior.
+
+Indeed (16) at a maximum and bounded torus diameter give $\max p_i/\min p_i\le e^{CB_*}$. The same contour shift, now without $D$, bounds the coefficient of frequency $k$ by $C(\max p_i)e^{-c\min(|k|^2/B_*,h|k|)}$. Truncate on the invariant ball. Outside it split the exponential in half. The remaining lattice sum is bounded by $C(1+B_*)^{a/2}$, comparing to a Gaussian plus an exponential. This polynomial and the ratio of maximum to minimum are absorbed in (19) by taking $C$ large. Norm equivalence changes constants only. Symmetric truncation is real and Weyl invariant. Relative accuracy ensures positivity even in regions of tiny physical density.
+
+\sub{Product approximation}
+For a given exterior $\omega$, put $p_\omega=\prod p_i$ and $\tilde p_\omega=\prod\tilde p_i$. Conditional independence gives the first equality as a density. Multiplication gives $|\tilde p_\omega/p_\omega-1|\le\epsilon$. Normalization of the truncated product is unnecessary.
+
+\pagehead{DXXII \quad / \quad 2}{Which nonlinear questions still matter?}
+With $Z$ the array of original classes, set $p=\E p_\omega$ and $\tilde p=\E\tilde p_\omega$, averaging over the exterior. The following finite-dimensional space uses a common positive denominator:
+\[
+          \mathcal R_m=\{P/\tilde p:\ P\in\mathcal P_m^{\otimes N}\}
+                     \ \subset L^2(p\,\dd\mu).
+\]
+For every exterior-measurable $Y$ of norm one, Bayes' formula gives
+\[
+ \left\|\E[Y\mid Z]-\frac{\E[Y\tilde p_\omega]}{\tilde p}\right\|_2
+       \le \frac{2\epsilon}{1-\epsilon}.
+\]
+In fact the relative posterior reweighting differs from one by at most $2\epsilon/(1-\epsilon)$ at each $Z$, so the pointwise error is at most this factor times $\E[|Y|\mid Z]$. The approximant lies in $\mathcal R_m$.
+
+By duality any unit array reading $A\perp\mathcal R_m$ satisfies
+\[
+  \|\E[A\mid\mathcal H]\|_2\le\frac{2\epsilon}{1-\epsilon},
+ \qquad
+ \|\Pi_E A\|^2\le e^{2E}\left(\frac{2\epsilon}{1-\epsilon}\right)^2 .
+                                                                    \tag{20}
+\]
+The space includes constants. For the last bound project first on $X_1$, then use the spectral theorem. No hypothesis about a physical gap enters.
+
+\sub{Size of the unresolved part}
+The dimension upper bound is $[C(1+m)^a]^N$, and $\tilde p$ itself contains a spatially coupled average. Even exact knowledge of the one-site bandwidth does not make this tensor product small. The reduction controls nonlinear questions of the separated \emph{classes}. The full edge and frozen records in XVI contain additional variables. This distinction prevents a finite angular representation from being mistaken for a contraction.

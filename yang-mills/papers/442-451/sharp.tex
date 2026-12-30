@@ -1,0 +1,103 @@
+\pagehead{CDXLIII \quad / \quad 1}{Where does the first slow mode appear?}
+Use the opposite cut of XI, CDXLI, on the two-dimensional fundamental $\mathrm{SU}(2)$ Wilson cylinder. There are $d\ge3$ spatial links, period $P=Nb$ in fine steps and $bd/\beta\to\tau\in(0,\infty)$. Keep the physical stride $\ell=ab$ fixed. As before, refine at fixed $N,k$ and then send $N$ to infinity. The far slice $R$ is at $P/2-kb$, the near one at $-j$, $1\le j<kb$. Use widths $1\le s=s_j\le j$ and regularizer $\varepsilon=1$.
+
+Let $\mathcal B=b\mathcal K_j$ from XI (P6) at fixed $R$. We will compare its resolvent in operator norm with a function of the radial Laplacian. This gives a threshold for the entire slow space, with no choice of a trial reading.
+
+\sub{The true conditional law}
+Write $x,r$ for the near and far holonomy angles. For $h$ steps the transition on angles relative to $\pi(dx)=2\sin^2 x\,dx/\pi$ is
+\[
+ K^h(x,u)=\sum_{p\ge0}\lambda_p^h\chi_p(x)\chi_p(u),\qquad
+ \lambda_p=\left(\frac{I_{p+1}(\beta)}{I_1(\beta)}\right)^d ,
+ \qquad \chi_p(x)=\frac{\sin((p+1)x)}{\sin x}.
+\]
+This is the convolution computation in XI, CDXXXVI. Put $D=P/2-kb+j$. The density of the near slice relative to product Haar is
+\[
+ m(x)=K^D(x,r)K^{P-D}(x,r)/K^P(r,r).
+\]
+The two pins are conditionally independent. Their separate laws have densities
+\[
+ K^t(x,u)\frac{K^{H-t}(u,r)}{K^H(x,r)},\qquad
+          (t,H)=(s,D),(1,P-D).
+\]
+Gauge averaging leaves the angular score unchanged when the full links of each pin are recorded. For large $N$ both $m$ and each displayed long-kernel ratio are $1+O(\eta)$ uniformly, $\eta=e^{-c_\tau(N/2-k-1)}$. Indeed $|\chi_p|\le p+1$, $\lambda_p\le\lambda_1^p$ by the decreasing Bessel ratios, and $\lambda_1^b\to e^{-3\tau/2}$.
+
+\pagehead{CDXLIII \quad / \quad 2}{A sharp bound on the information in a pin}
+Write $I_t(x)$ for the angular Fisher information of $K^t(x,\cdot)$. In a tilted pin law the score is the original score minus its new mean. Variance is the least squared error against a constant. The actual information is therefore within factors $1+O(\eta)$ of $I_t$. We need no derivative estimate on the long kernels.
+
+\sub{Spread motion along the entire product}
+For $L=dt$ take independent unit quaternions with density proportional to $\exp(\beta\Re g)$. Their product, left multiplied by a representative of angle $x$, has output angle with kernel $K^t$. This follows by character multiplication, or by iterating the central convolution. For a unit imaginary quaternion $A$, write $p_i=g_1\cdots g_i$, $p_0=1$. Replace each increment by
+\[
+ g_i'=p_{i-1}^{-1}\exp(uA/L)p_{i-1}g_i .
+\]
+The prefix products become $\exp(iuA/L)p_i$, where $i$ is the integer index. This triangular change preserves product Haar and moves the initial angle by $u$ when $A$ is its axis.
+
+The score of the changed joint law at $u=0$ is the sum of the individual translation scores divided by $L$, along axes conjugated by the preceding increments. These terms have zero mean given the past. Indeed in the inverse change the derivative of the conjugating axis is multiplied by $u$ at first order. Each unscaled score has variance $\beta\,\E\Re g\le\beta$ by integration by parts, since the second derivative of $\Re(\exp(vA)g)$ at zero is $-\Re g$. Conditional expectation of the score onto the output angle can only reduce its variance. Thus
+\[
+                 \boxed{I_t(x)\le\beta/(dt).}
+\]
+The propagation cost is divided by the number of increments. A one-increment estimate would lose this factor. The reduction uses both the independent central increments and the exact product geometry of the cylinder.
+
+\pagehead{CDXLIII \quad / \quad 3}{Recover the constant by a single statistic}
+Put $h_t=dt/\beta$, $q_t=\lambda_1^t$ and $z_t=\lambda_2^t$. Under $K^t(x,\cdot)$ the statistic $\cos u$ has mean $q_t\cos x$. Its variance divided by $q_t^2$ is
+\[
+ A_t\sin^2 x+B_t\cos^2 x,\qquad
+ A_t=\frac{1-z_t}{4q_t^2},\qquad
+ B_t=\frac{1+3z_t-4q_t^2}{4q_t^2},
+\]
+by $4\cos^2 u=1+\chi_2(u)$. Pair the centered statistic with the score to obtain the derivative of its mean. For $0<x<\pi$ Cauchy--Schwarz gives
+\[
+ h_t\le I_t(x)^{-1}\le A_t+B_t\cot^2 x
+             \le h_t+C h_t^2(1+\cot^2 x).
+\]
+For the last inequality, $q_t^2=1-3h_t+O(h_t^2)$ and $z_t=1-4h_t+O(h_t^2)$ for $h_t\le1$ by the fixed-order Bessel estimates of XI. We used $h_t/\beta\le h_t^2$. In what follows take $s=o(b)$.
+
+\sub{Two pins and the poles}
+Let $I$ be the sum of the two actual scalar informations and $\omega_s=s/(s+1)$. For $\nabla x$ in product link coordinates, $\|\nabla x\|^2=d$ almost everywhere since each link acts isometrically on the holonomy. The Fisher tensor is $I\nabla x\otimes\nabla x$. Write $\alpha=(bd/\beta)\omega_s$ and $\delta=\eta+b^{-1}$. The radial coefficient of the form of $\mathcal B$ obeys
+\[
+ \alpha(1-C\delta)\le \frac{b}{I+1/d}
+             \le \alpha+C\delta(1+\cot^2 x).
+\]
+For the lower bound use part 2 and the density ratios, including $1/d$ from regularization. For the upper bound use $1/(a_1+a_2)\le w^2/a_1+(1-w)^2/a_2$ with $w=\omega_s$ on the one-step information. The other weight is $1/(s+1)$, so the quadratic error from the longer pin stays of order $b h_1^2$.
+
+\pagehead{CDXLIII \quad / \quad 4}{Operator norm control, including gauge modes}
+The class subspace and its orthogonal complement reduce $\mathcal B$ by gauge invariance. On class functions put $\mathcal L=-\partial_x^2-2\cot x\,\partial_x$, with the smooth spherical realization in $L^2(\pi)$. Its orthonormal eigenbasis is $\chi_p$ with $\kappa_p=p(p+2)$ by the sine formula. Write $B[f]$ for the quadratic form of $\mathcal B$. For smooth class functions part 3 and $m=1+O(\eta)$ give
+\[
+ |B[f]-\alpha\langle f,\mathcal L f\rangle_\pi|
+ \le C\delta\|\mathcal L f\|_\pi^2,\qquad
+ B[f]\ge(1-C\delta)\alpha\langle f,\mathcal L f\rangle_\pi .
+\]
+Indeed $\|\mathcal L f\|_\pi^2=\int(|f''|^2+2(1+\cot^2 x)|f'|^2)d\pi$ by integration by parts. This deals with the poles without assuming uniform convergence of the Fisher information.
+
+Let $U$ multiply by $\sqrt m$, identifying the conditional space with Haar. On classes put $T=(1+\mathcal B)^{-1}$. The form of $Tm^{-1}$ in $L^2(\pi)$ is
+\[
+ \langle f,Tm^{-1}f\rangle_\pi=
+ \sup_h\{2\Re\langle f,h\rangle_\pi-\|h\|_{m\pi}^2-B[h]\}.
+\]
+The lower form estimate bounds this above by $(1+C'\delta)\langle f,(1+\alpha\mathcal L)^{-1}f\rangle_\pi$. Testing $h=(1+\alpha\mathcal L)^{-1}f$ gives the reverse bound up to $C'\delta\|f\|^2$, initially on finite character sums. Here $\alpha$ is bounded away from zero. Conjugate by multiplying $Tm^{-1}$ on both sides by $\sqrt m$.
+
+On the complement, apply the product three-sphere Poincar\'e inequality of gap three to independent vertex gauges at fixed links. Their Haar average is class projection by tree gauge fixing. The differential of their action has norm at most two by summing squared endpoint differences. These directions do not change $x$, hence the regularized inverse metric is identity there. Integrating over the slice yields $B[f]\ge(3b/4)\|f\|_{m}^2$ on this complement. Thus with class projection $\Pi$,
+\[
+ \boxed{\big\|U(1+\mathcal B)^{-1}U^{-1}-(1+\alpha\mathcal L)^{-1}\Pi\big\|_{\rm op}
+                        \le C_{\tau,k}\delta .} \tag{CY}
+\]
+
+\pagehead{CDXLIII \quad / \quad 5}{Which cutoffs leave a remainder?}
+Take $s_j=\min(j,s)$ with $s$ fixed or $s\to\infty$, $s/b\to0$, and put $\omega=\lim\omega_s$. On $s\le j<kb$ the first nonconstant eigenvalue of $\mathcal B$ tends uniformly in $j,R$ to $3\tau\omega$ in the ordered limits. This follows by comparing the second largest resolvent eigenvalue in (CY). For any $c>0$ outside the limiting list $\tau\omega\kappa_p$, the conjugated projector for $(0,c)$ converges in operator norm to projection onto
+\[
+        \operatorname{span}\{\chi_p:0<\tau\omega\kappa_p<c\}.
+\]
+Indeed the constant eigenvalue is isolated separately. On the remaining spectrum use a continuous cutoff in the open resolvent gap and approximate by polynomials. All limiting statements first take refinement and then increase the period, with the estimates uniform once both are large enough.
+
+Thus for $c<3\tau\omega$ the late projectors vanish exactly for all sufficiently large periods and sufficiently fine meshes. In XI (P6) the early terms cost at most $4cs/b$, and (P5) removes the far-only term. For every bounded normalized slab reading, including mesh-dependent readings with a fixed support margin, this gives
+\[
+                   \limsup_*D_{2k}\le 4 e^{-3\tau\omega k}
+\]
+by letting $c$ increase to the threshold. Growing subphysical bands recover physical energy $3\tau/(2\ell)$ in this cylinder test.
+
+\sub{Sharpness for the actual overlap}
+For $c>3\tau\omega$ take $F=\chi_1/2$. By XI, CDXLI, part 10, the conditional prediction after subtracting its far-only component is $(1-\lambda_1^b)\lambda_1^j F(x)+o_*(1)$ uniformly at fixed $k$. Its leading direction belongs asymptotically to the slow space, by taking an intermediate cutoff strictly between the threshold and $c$. The weighted remainder in (P6) therefore tends to
+\[
+ \frac{c(1-e^{-3\tau/2})^2}{4}
+        \int_0^k e^{-c(k-v)}e^{-3\tau v}\,dv >0.
+\]
+This is a Riemann sum using $\|F\|_\pi^2=1/4$. The endpoint $c=3\tau\omega$ is not needed. The product increment proof gives no corresponding control in four dimensions with spatial plaquette interactions.

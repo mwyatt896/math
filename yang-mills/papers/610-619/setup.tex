@@ -1,0 +1,67 @@
+\pagehead{DCX \quad / \quad 1}{What is observed on a Wilson cylinder?}
+Take a compact connected Lie group with simple Lie algebra of dimension $d$, faithful unitary representation $\rho$ of dimension $d_\rho$ and inner product $-\tr(AB)/d_\rho$. Use the four-dimensional periodic Wilson law on links, with product Haar reference, potential $V(g)=1-\Re\tr\rho(g)/d_\rho$ and action $M=\beta\sum_p V(U_p)$. The symbol $M$ in the cost calculations instead denotes a coefficient sum.
+
+With even spatial periods $L_i$, take infinite time first at fixed parameters. In the gauge-invariant slice space let $\mathcal T$ denote the transfer with spatial half weights, electric link convolutions and vertex gauge projection. The convolution is positive by the character expansion as on DCXII.2. The continuous kernel is strictly positive after the gauge average. Compactness and positivity give a simple top eigenvalue $\Lambda$ with positive eigenfunction $\psi$, normalized in Haar second norm. Indeed taking absolute values increases the top Rayleigh quotient strictly for a sign-changing real vector. The eigenfunction equation gives strict positivity, excluding a second orthogonal maximizer.
+
+Set $K f=\mathcal T(\psi f)/(\Lambda\psi)$ on the stationary slice space with weight $\psi^2$. This is a positive self-adjoint Markov contraction. Normalized long-ring pairings give its stationary process by the top spectral projection. An observable on a slab has a terminal prediction given by conditional expectation on its final slice. If the observable is odd in time reflection about its midpoint, the initial prediction is the negative of the terminal one by reversibility. For two such centered readings the covariance at endpoint gap $m$ is therefore $-\langle Z,K^m Z'\rangle$ by the Markov property.
+
+Measure energies $E=-\log K$ in lattice units. For integer $b$ let
+\[
+       u=b E,\qquad P_b=\mathbf1_{\{0<u\le x\}},\qquad
+       h=\theta b+O(1),\qquad a=\theta x/2,\quad x,\theta>0.
+\]
+Take $h$ integral dividing the spatial periods, and even for the centered family. No projection at zero transfer eigenvalue is included.
+
+\pagehead{DCX \quad / \quad 2}{The fine question and the coarse record}
+The fine density on one unit cube is $(4\pi^2\beta/d_\rho)q(c)$ of XXV, DXCVI.2. Briefly, for vertices $v$ use the unit weight vector $l_v$ made of tensor products of the sine and cosine of a smooth transition profile along each axis. Form the Hermitian block matrix of averaged shortest-path transports from $v$ to $w$ times $l_v l_w$. On nearly flat cells take its cluster projection $P$ near eigenvalue one. Integrate $-\tr(P(\dd P)^4)/(8\pi^2)$ in the cube and use the fixed smooth invariant reflection-symmetric cutoff of XXIV. This charge is odd in every coordinate. Its scaled quadratic is the sum over cyclic $(i,j,k)$ of the inner products of the four-face averages of the $i4$ and $jk$ linear curls by XXV (SQ3).
+
+On a coarse cube of side $h$ use straight products of the original links. Let $F_{ij}$ be the average of the four smooth plaquette logs in that plane transported to the lower corner by fixed coordinate paths. The log is equivariant, odd under inversion, exact near identity and cut off outside its chart. The original displaced densities at displacement $s\in\mathbb N_0^3$ are the signed reflection averages of
+\[
+     \frac{\beta}{h^4}\sum_{(i,j,k)\ {\rm cyclic}}
+          \left\langle F_{i4}(y),
+            \ad_{V_s}F_{jk}(y+hs)\right\rangle .
+\]
+Use a spatial coordinate connector $V_s$ transporting back to $y$. Reflect the entire reading through the first cube center in all sixteen coordinate sign choices with determinant weight divided by sixteen. Parity is now exact. DCXVII changes the placements.
+
+For a density of width $l$ sum over spatial origins on its grid with weight $l^3/\sqrt{\prod_i L_i}$. Denote the fine terminal prediction by $Z_1$ and the coarse ones by $Z_{h,s}$. The question is the relative Hilbert norm error in approximating $P_b Z_1$ by a finite signed sum of $P_bK^{mh}Z_{h,s}$ for nonnegative integer lags $m$. This tests projected conditional predictions. It does not provide a procedure to evaluate conditional expectations from a single draw.
+
+\pagehead{DCX \quad / \quad 3}{The model used to test that question}
+For clarity we specify the integral of XXV (S3). Pair spatial momenta $k,p$ with $\xi=k+p\in(2\pi/\theta)\mathbb Z^3$, and set $r=|k|$, $w=|p|$, $u=r+w$. For each term use orthonormal transverse polarizations $\alpha\in k^\perp,\zeta\in p^\perp$ and $H_k c=k\times c/r$. Sets with a zero leg have zero volume. The fine amplitude is supported only at $\xi=0$, where it is $-\alpha^\top H_k\zeta$. For the original coarse grid put $n=\theta\xi/(2\pi)$ and use
+\[
+ \begin{aligned}
+ e_i(k)&=\frac{1-e^{-\theta r}}{\theta r}
+         \operatorname{sinc}(\theta k_i/2)\prod_{j\ne i}\cos(\theta k_j/2),\\
+ m_i(k)&=\frac{1+e^{-\theta r}}2
+         \cos(\theta k_i/2)\prod_{j\ne i}\operatorname{sinc}(\theta k_j/2).
+ \end{aligned}
+\]
+The undisplaced amplitude is
+\[
+ \frac{(-1)^{\sum_i n_i}}{2}\sum_i
+   \big[e_i(k)m_i(p)\alpha_i(H_p\zeta)_i+
+                   e_i(p)m_i(k)\zeta_i(H_k\alpha)_i\big].
+\]
+Multiply by $\prod_i\cos(s_i\theta k_i)$ and by $e^{-m\theta u}$ for a displaced and lagged reading. On the original grid this displacement multiplier is the same on both legs. Write $\mathcal B$ for the signed sum of amplitudes including the negative fine target. The positive measure used below is
+\[
+       \mu(I)=\frac{d}{2(2\pi)^3}
+       \sum_\xi\int_{u\in I} r w
+               \sum_{\alpha,\zeta}|\mathcal B|^2\,\dd^3 k .         \tag{M}
+\]
+Cross measures are given by polarization. This integral comes from the separated quadratic contractions. DCXIV establishes the error with which it describes the specified positive-time Wilson pairings.
+
+\pagehead{DCX \quad / \quad 4}{Why the first collision matters}
+At total momentum zero, put $y=\theta k$. The fine squared norm on $[0,x]$ is $d x^5/(320\pi^2)$ in (M). The corresponding part of the squared relative error is
+\[
+ \frac{5}{4\pi a^5}\int_{|y|\le a}
+     \left|1-L(y)\sum_m p_m(y)e^{-2m|y|}\right|^2 |y|^2\,\dd^3y ,
+ \qquad L(y)=\frac{1-e^{-2|y|}}{2|y|}\prod_i\operatorname{sinc} y_i .
+\]
+Here and below $\operatorname{sinc} t=\sin(t)/t$ with value one at zero. For $a>\pi$ two different momenta on opposite sides of a period boundary can give the same spatial record and require corrections of opposite sign. The temporal factors distinguish their radii away from the exact collision. Other total momenta impose additional zero targets.
+
+\sub{Inputs to the interpolation argument}
+Fold $y$ to $(0,\pi)^3$, let $r_j=|y+2\pi j|$ and include the unordered pairs with $r_j+r_l<2a$. For $z=e^{-r_j-r_l}$ the required values of $\sum_m p_m(y)z^m$ are $1/L(y+2\pi j)$ on a diagonal and zero otherwise. See XXV, DCVI--DCVIII for the weights, time counts and local interpolation. The largest count of rows is seven for $\pi<a\le5\pi/4$. The latest position of a diagonal in increasing energy is three there. In that range the ceiling on the asymptotic accuracy exponent for lags $N,N+1,N+2$ is
+\[
+              \Delta_*(a)=\frac{2(\pi^2-a\pi/\sqrt3)}
+                                      {a-\pi/\sqrt3}.
+\]
+The fixed-list theorem uses a rank calculation. The moving-list theorem takes limits of the spaces spanned by the columns. They are different optimization problems. This volume prices their growing spatial lists and proves a comparison before the limit.

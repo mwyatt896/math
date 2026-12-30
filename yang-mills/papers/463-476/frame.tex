@@ -1,0 +1,119 @@
+\pagehead{CDLXX \quad / \quad 1}{A width-one rectangle pays only for its length}
+From here on we use the full isotropic Wilson law of CDLIII in note XIII. The group is compact, connected and of positive dimension $D$, and the action representation is faithful. For convenience take all periods even. No conditioning on a small-field event is made. The only input on the plaquette energy is (G1), reproduced at the end. It gives, for all $\beta\ge1$,
+\[
+ \|\sqrt\beta\,d_\rho(U_p,1)\|_{L^q}\le C_q,\qquad
+ d_\rho(g,h)^2=\|\rho(g)-\rho(h)\|_{\rm HS}^2/\dim\rho=2V(gh^{-1})
+\]
+for each fixed finite $q\ge1$. Use the corresponding trace metric on the Lie algebra.
+
+Let $a_n$ be the expected squared chordal distance to identity of the holonomy of a rectangle of width one and length $n$ along a chosen axis. For $2n$ no longer than half that period,
+\[
+                   a_{2n}\le2a_n .
+\]
+Indeed, cut the ring at the midpoint of the long sides and the opposite slice. Transport each of the two end links back to the midpoint along the sides. Their matrices $B_+,B_-$, oriented in the same transverse direction, are independent and identically distributed given the spatial links on the cuts, by reflection and locality. The distance between them is the loop distance. Its conditional mean square is twice the conditional variance. Estimate that variance by squared distance to the actual midpoint link, known on the cut. Each such rectangle has length $n$.
+
+\sub{Arbitrary lengths}
+For powers of two, $a_n\le n a_1$. Concatenation and the triangle inequality give $\sqrt{a_{m+n}}\le\sqrt{a_m}+\sqrt{a_n}$. Summing the square roots in the binary expansion proves
+\[
+              \boxed{a_n\le C n/\beta}\tag{P1}
+\]
+up to half the period. This avoids a quadratic loss from adding the distances of all elementary plaquettes before squaring.
+
+\pagehead{CDLXX \quad / \quad 2}{A common frame with a quantitative error}
+Work in an embedded box about zero. Choose coordinate paths $P_x$ from zero to $x$, completing each coordinate before the next and taking time first. We use the same symbol for the group product. Write
+\[
+        A_e=P_x U_{xy}P_y^{-1},\quad e=(x,y),\quad
+        R_x=1+|x|_\infty .
+\]
+For a positive unit edge $e$, the two paths to $y$ differ by commuting that last unit step through at most three straight segments and cancelling opposite steps. Each commutation costs a conjugate of a width-one rectangle. Thus (P1) gives
+\[
+              \|d_\rho(A_e,1)\|_2\le C\sqrt{R_x/\beta} .\tag{P2}
+\]
+All boxes below have radii well below half the shortest period. The constant absorbs changes by a bounded number of sites.
+
+Choose a smooth equivariant truncated logarithm $\ell$ equal to the Lie logarithm near the identity, supported in an invariant exponential chart, with $\ell(g^{-1})=-\ell(g)$. For the positive oriented face $p$ based at $x$ put
+\[
+ X_p=\sqrt\beta\,\ell(P_x U_p P_x^{-1}) .
+\]
+Use the ordinary forward lattice exterior derivative $d$ on component arrays in this one frame. We claim, for elementary cubes based at $x$,
+\[
+                       \E|(dX)_x|\le C\sqrt{R_x/\beta} .\tag{P3}
+\]
+
+\sub{Proof using the cube identity}
+The six oriented face loops of a cube, with suitable edge transports, multiply to identity in a suitable order. For example peel five faces of the cube in a disk, with conjugations to the base corner, leaving the sixth boundary in reverse. The difference between the sum of their transported signed logarithms and zero is bounded by $C\sum_p d_\rho(U_p,1)^2$ by Taylor expansion and compactness. Removing the short transports in the common frame costs products of $O(1)$ link distances and face distances in the sense of the telescoping bound $C\sum_{e,p}d_\rho(A_e,1)d_\rho(U_p,1)$. Apply Cauchy--Schwarz and multiply by $\sqrt\beta$.
+
+\pagehead{CDLXX \quad / \quad 3}{The constant field that differencing hid}
+There is a second use of reflection. For a face of orientation $(i,j)$ take its translates by $n$ steps along $i$. Transport their logarithms to a common point along the straight line of base vertices. If $n$ is odd, the midpoint between their centers is a vertex plane. For a fixed Lie vector $v$ the two real components $Y_0,Y_n$ of the scaled fields, both measured along $v$ in the frame of that plane, satisfy
+\[
+                            \E Y_0Y_n\le0 .
+\]
+Reflection reverses the $i$ step and hence the orientation of the face. Its base moves to the other end of that step, producing just the conjugation included in the straight transport. The two variables are conditional independent negatives in law given the two cut slices. Their conditional product mean is minus a square.
+
+For arbitrary separations we use the invariant scalar product of the two transported fields. For $n$ even the reflection plane bisects a time link in direction $i$. Gauge all crossing links on that plane and the opposite one to identity by rotations on one side. This is allowed because the scalar product with the connecting transport is invariant. At fixed crossing links the change of all other links preserves Haar and makes the integral independent of the crossing values. Each crossing face then gives the kernel $f(g^{-1}h)=e^{-\beta V(g^{-1}h)}$ between the corresponding links on the two halves. These kernels are positive semidefinite by the exponential series for a positive definite character average. Products remain positive semidefinite. The two remaining weights are reflected copies. Contracting matching real components across the cuts therefore gives a nonnegative quadratic form before the orientation sign.
+
+It follows in either parity that the mean squared norm of the average of $l$ successive straight-transported face fields is at most $C/l$, for $l$ smaller than a quarter period. The same transport to the initial base can be used for the entire sum, since the inner products are unchanged.
+
+
+\pagehead{CDLXX \quad / \quad 4}{The microscopic limit without differencing}
+As $\beta$ and the shortest period tend to infinity on these rings, every fixed finite set of the $X_p$ converges jointly to the centered Gaussian with covariance
+\[
+    \boxed{\Pi\otimes I_D,\quad \Pi=\text{orthogonal projection onto }
+       \overline{d\ell^2(\mathbb Z^4;\Lambda^1)}.}\tag{P4}
+\]
+We recall the inputs of XIII, CDLXI. Uniform energy bounds from (G1) give tightness. In every subsequential limit $X$, (P3) gives $dX=0$. Single-link integration by parts gives
+$\E\partial_{dh}F(X)=\E F(X)\langle dh,X\rangle$ for finite one-forms $h$. A quantitative proof follows below. Testing with a characteristic function yields jointly Gaussian curl pairings with the ordinary inner product as covariance.
+
+For a finite face test $f$ let $g_T=\int_0^T e^{-t\Delta}f\,dt$, where $\Delta=dd^*+d^*d$. Then
+\[
+ f=dd^*g_T+d^*d g_T+e^{-T\Delta}f .
+\]
+For fixed $T$ truncate the rapidly decaying coefficients, using uniform second moments. The middle term pairs to zero. For the last term use the product heat kernel on the lattice. Along one axis of each face its symmetric decreasing weights are a convex mixture of centered uniform intervals. Indeed for weights $p_j$ the coefficient of radius $j$ is $(2j+1)(p_j-p_{j+1})$. Decrease follows from the discrete heat equation on the differences, with boundary equation $u'_0=u_1-3u_0$, $u_j=p_j-p_{j+1}$. Each fixed radius has vanishing weight as $T\to\infty$ by Fourier inversion.
+
+Part 3 applies to the limit in the common frame, since for each fixed interval the path choices differ by fixed loops tending to identity. Thus the last pairing tends to zero in $L^2$ by the interval bound and averaging the other axes. Finally $dd^*g_T\to\Pi f$ in $\ell^2$ by Fourier transformation. This proves (P4) even for one face.
+
+\pagehead{CDLXX \quad / \quad 5}{Separate the gauge rotation from the score}
+Let $f$ be a real Lie-algebra valued two-form and $h$ a one-form, both with finite support inside the box. Use counting inner products and put $Y=\langle f,X\rangle$. For each positive edge $e=(x,y)$ define an infinitesimal variation by
+\[
+ U_e(t)=P_x^{-1}\exp(t h_e/\sqrt\beta)P_x U_e .
+\]
+If the path to $x$ omits $e$, this is a fixed left translation with all other links held fixed. If it uses $e$, it ends with the inverse of $e$ and $P_x=P_y U_e^{-1}$. It is then a fixed right translation. The path convention gives precisely these two cases. Both preserve Haar. Write $D_h$ for the sum of the separate derivatives at zero.
+
+Let $S$ be the unscaled Wilson action and write
+$B(h)=\sum_e\sqrt{R_x}|h_e|$. Then
+\[
+               \E|D_h(\beta S)-\langle dh,X\rangle|
+                         \le C B(h)/\sqrt\beta .\tag{P5}
+\]
+For one incident face the derivative inserts the generator at a corner of its product, with the sign of the incidence. Transport it to the face base in the chosen frame, incurring a rotation by at most four transformed links $A_{e'}$ or their inverses. For the trace metric the left gradient of $V(g)$ differs from $\ell(g)$ by $O(d_\rho(g,1)^2)$ in Lie coordinates. This follows by Taylor expansion at identity, extended by compactness. Hence the absolute error per incidence is bounded by
+\[
+ C|h_e|\left(\sqrt\beta\,d_\rho(U_p,1)^2+
+                  |X_p|\sum_{e'\in p}d_\rho(A_{e'},1)\right).
+\]
+The paths occur only in the choice of direction and the comparison of frames. The action itself uses the original links. Cauchy--Schwarz, (G1) and (P2) give (P5).
+
+\pagehead{CDLXX \quad / \quad 6}{A quantitative characteristic function identity}
+There are two contributions to $D_hY$. For changes of the face product at fixed base path, the derivative of $\ell$ differs from the identity in left coordinates by $O(d_\rho(U_p,1))$. Comparing the rotated generators as in part 5 gives
+\[
+ \begin{split}
+ \E|D_hY-\langle f,dh\rangle|
+ \le\frac{C}{\sqrt\beta}\bigg(
+   &\sum_{p,e\in p}|f_p|\,|h_e|\sqrt{R_{x(p)}}\\
+   &+\sum_p |f_p|\sum_{e\in P_{x(p)}} |h_e|\bigg)=:\mathcal R .
+ \end{split}\tag{P6}
+\]
+Here $x(p)$ is the base point. The second term comes from differentiating the base paths. A generator along such a path rotates $X_p$ by an infinitesimal adjoint action, costing at most $C|h_e||X_p|/\sqrt\beta$. This contribution matters for growing supports.
+
+Suppose $f=dh+d^*z+\epsilon$ with $z$ a three-form, and put $B(z)=\sum_x\sqrt{R_x}|z_x|$, summing components. For $a_f=\langle f,dh\rangle\ge0$ and $\varphi(t)=\E e^{itY}$,
+\[
+ \left|\varphi'(t)+t a_f\varphi(t)\right|
+ \le C\left(\|\epsilon\|_1+
+      \frac{B(h)+B(z)}{\sqrt\beta}\right)+|t|\mathcal R . \tag{P7}
+\]
+Indeed apply Haar integration by parts to $e^{itY}$ using (P5)--(P6). Replace $\langle f,X\rangle-\langle dh,X\rangle$ by $\langle z,dX\rangle+\langle\epsilon,X\rangle$ and use (P3). Integrating the scalar equation gives
+\[
+ |\varphi(t)-e^{-t^2 a_f/2}|\le
+ C|t|\big(\|\epsilon\|_1+(B(h)+B(z))/\sqrt\beta\big)+t^2\mathcal R/2 .
+\]
+For a fixed curl $f=dh$ this already proves the Gaussian characteristic function used on the preceding pages.
+

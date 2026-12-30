@@ -1,0 +1,18 @@
+beta_t   steps   partial Fourier tail    ratio majorant    weighted row bound
+   0.1       4      1.55989935556e-06    6.10372517826e-05     0.383016029116
+   1.0       5       0.00319876072189      0.0419211772576     0.410434974441
+   5.0      13        0.0553653040384       0.142485749066     0.495682484121
+  20.0      43         0.147932081564       0.197878589125     0.559717055044
+ 100.0     203          0.19007716037        0.21806838761     0.587373986386
+1000.0    2003         0.200932423098       0.223034758976     0.594601158697
+Time-continuum check in the free fundamental square spin loop
+beta_t 10.0 energy in units of step 1/beta_t 6.30428480251143 limit 6
+beta_t 100.0 energy in units of step 1/beta_t 6.030072675368409 limit 6
+beta_t 1000.0 energy in units of step 1/beta_t 6.003000747742524 limit 6
+Two-state fixed kinetic gap, increasing spatial dimension, two favored corners
+n 1 gap after compression 0.5
+n 4 gap after compression 0.02439024390243902
+n 10 gap after compression 3.38696020321761e-05
+n 20 gap after compression 5.735943979939823e-10
+n 40 gap after compression 1.645052667993988e-19
+All numerical inequalities passed. Truncated quadrature is a diagnostic only.

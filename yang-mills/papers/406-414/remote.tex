@@ -1,0 +1,112 @@
+\pagehead{CDVII \quad / \quad 1}{Measure what a past interval predicts}
+
+Use the ring law of VII, p.~2 with one fixed physical stride. Write $T$ for translation of a reading forward by one stride and $\Theta$ for time reflection about zero with conjugation. Take $F$ on $[0,W]$ with $|F|\le1$ and let
+\[
+ G=F-TF,\qquad
+ C_j(F)=\E[(\Theta F)T^j F],\qquad
+ D_j=\E[(\Theta G)T^jG]=C_j-2C_{j+1}+C_{j+2}.
+\]
+The last identity follows by translation and $\Theta T=T^{-1}\Theta$. For $r\ge0$ and $h\ge W+1$ put
+\[
+ H_{r,h}=\E\big|\E[T^r G\mid X_{-h},X_0]\big|^2.
+\]
+The two boundary slices give the same prediction as the entire interval $[-h,0]$ by the Markov property of the ring. Hence $H_{r,h}$ increases weakly with $h$ while the target remains outside. For $2\max(h,r+W+1)\le N$ we have
+\[
+                \boxed{D_r^2/4\ \le\ H_{r,h}\ \le\ D_{2r}.}       \tag{R1}
+\]
+
+\sub{Two uses of reflection}
+For the lower bound, $\Theta G$ lies in the observed interval. Replace $T^rG$ by its prediction $U$ there and use $\|\Theta G\|_2\le2$. For the upper bound, let $V=\Theta\overline U$. Then $\E[(\Theta V)T^rG]=H_{r,h}$. Reflection Cauchy--Schwarz gives
+\[
+ H_{r,h}^2\le\E[(\Theta V)V]D_{2r}\le H_{r,h}D_{2r},
+\]
+where the last inequality is ordinary Cauchy--Schwarz. Indeed, pad the two positive-time insertions to width $k=\max(h,r+W+1)$. Their reflected pairing is $\tr(B_1^* B_2 K^{N-2k})/\tr K^N$ for the corresponding insertion kernels. It is a positive semidefinite form because $K\ge0$, including for odd $N$.
+
+\status{This estimate uses a short observed exterior and a long return through the target. Conditioning on a short interior containing the target has a different geometry.}
+
+\pagehead{CDVII \quad / \quad 2}{Move the conditioning slice away}
+
+Let $C=X_{-h}$, $X=X_0$ and $Y=X_1$. The law of $C$ is $K^N(c,c)\pi(\dd c)/\tr K^N$. Given $C=c$, the pair has density relative to $\pi^2$
+\[
+                \frac{K^h(c,x)K(x,y)K^{N-h-1}(y,c)}{K^N(c,c)} .    \tag{R2}
+\]
+For $0<z<1$ take the actual predictor $g=\E[T^{r+1}G\mid C,Y]$. Define the signed excess
+\[
+ e_{r,h}=\E\Var(\E[g\mid C,X]\mid C)-z\E\Var(g\mid C).
+\]
+Complex variance uses the squared modulus. All means here include the true pin probabilities. The Markov property, total variance and translation give the exact recursion
+\[
+ \begin{split}
+ H_{r+1,h}&=z H_{r,h+1}+(1-z)m_{r,h}+e_{r,h},\\
+ m_{r,h}&=\E|\E[T^{r+1}G\mid C]|^2\le D_{2(r+h+1)} .             
+ \end{split}\tag{R3}
+\]
+For the inequality translate $C$ to time zero, enlarge the observed set to an exterior of width $W+1$, and use (R1) once $N$ is large enough.
+
+\sub{The remaining mean is inexpensive}
+By VII, p.~3, on every subsequence with all fixed moments converging in the ordered limits, the limits of $C_j$ are moments of a positive measure $\mu$ on $[0,1]$ of mass at most one. Consequently
+\[
+  \limsup_*D_{2d}\le\max_{0\le s\le1}s^{2d}(1-s)^2
+                                \le(d+1)^{-2}.
+\]
+No spectral gap enters this bound. The difference defining $G$ removes the constant part without any estimate on how fast $F$ itself decorrelates.
+
+\status{The familiar choice $z=u/(1-u)=9/11$ at $u=.45$ concerns a different conditioning law from VII (1). It cannot be substituted directly into the old argument.}
+
+\pagehead{CDVII \quad / \quad 3}{A signed criterion at sparse distances}
+
+For each normalized reading under consideration, suppose that for every fixed $r\ge0$,
+\[
+                 \liminf_{h\to\infty}\limsup_* e_{r,h}\le0 .       \tag{R4}
+\]
+One common $z$ is required. The favorable sequence of $h$ may depend on the reading and $r$. In the ordered upper limits, refine at fixed physical volume before increasing volume, keeping $h,r$ fixed. Write $B_r=\lim_{h\to\infty}\limsup_* H_{r,h}$. The limit exists by monotonicity. Apply (R3) along favorable distances. The mean term vanishes, so
+\[
+          B_{r+1}\le z B_r,\qquad
+            \limsup_* D_r\le2\sqrt{B_r}\le4z^{r/2}.              \tag{R5}
+\]
+On any moment limit this excludes $\mu((\sqrt z,1))>0$ by testing compact subintervals against $s^r(1-s)^2$. In particular the limiting second differences satisfy $D_j\le z^{j/2}D_0$. This last inequality scales with the square of the reading without a separate cost for its supremum.
+
+\sub{An all-reading sufficient condition}
+Under (R2) define
+\[
+ d^{\rm far}_{h}(c;z)=\sup_{|f|\le1}
+       \{\Var(\E[f(Y)\mid C,X]\mid C=c)-z\Var(f(Y)\mid C=c)\}
+\]
+using real readings. Then $e_{r,h}\le8\E d^{\rm far}_{h}(C;z)$ by splitting the two components of $g$ and using $|g|\le2$. Thus a zero lower limit of the ordered mean defect suffices. The diagonal matrix test can be applied to this conditional law when its feature approximation is justified there. The signed criterion alone allows compensation between pin values.
+
+\status{Equation (R4) asks for a one-step inequality on the predictors reached from a given family. The functions may contain difficult long-return integrals. Replacing their calculation by an assumed decay rate would supply the desired conclusion as an input.}
+
+\pagehead{CDVII \quad / \quad 4}{Separate the two sufficient conditions}
+
+The long-return hypothesis VII (2) at $u$ implies (R4) at $z=u/(1-u)$. Index the ring forward from $C$ so that $X$ and $Y$ are at positions $h$ and $h+1$. Predict $T^{r+1}G$ with the increasing history from position zero through position $i$, and call the mean squared martingale increments $v_i$, $1\le i\le h+1$. Then
+\[
+                e_{r,h}=\sum_{i=1}^h v_i-z\sum_{i=1}^{h+1}v_i .
+\]
+As in VI, p.~13, the comparison on the remaining bridge gives
+\[
+ v_i\le z v_{i+1}+\frac{8}{1-u}\mathcal D(i-1),
+ \qquad \mathcal D(l)=\E_{\rm ring} d_{N-l}(X_0,X_{N-l};u).
+\]
+Indeed the next prediction conditioned on the current anchor gives the current prediction. Given the preceding history its variance averages to $v_i+v_{i+1}$. Apply the defect only for $h-L+1\le i\le h$ with $h>L$. The sum through $h-L$ is at most $H_{r+1+L,h-L}$. Therefore
+\[
+ e_{r,h}\le H_{r+1+L,h-L}+\frac{8}{1-u}\sum_{l=h-L}^{h-1}\mathcal D(l).
+\]
+Take ordered upper limits, then $h\to\infty$ at fixed $L$. The sum vanishes by VII (2). The first term is at most $(r+L+2)^{-2}$ in these limits by (R1). Now send $L$ to infinity.
+
+\sub{The converse fails at the same target rate}
+Take $K=.9I+.1\Pi$ on two states with $\pi(1)=.1$ and $\Pi$ stationary refresh. First $N\to\infty$ and then $h\to\infty$ gives the stationary pair in (R2), with squared correlation $.81<9/11$. In VII (1), conditioning on left pin $1$ gives limiting probabilities $q=.91$, $s=.829$ of state $1$ at $X,Y$. The sign reading on this pin alone contributes $4(.1)[.81q(1-q)-.45s(1-s)]=.00101898$ to the limiting mean defect. Thus VII (2) fails at $.45$ even though the remote test passes. This is a finite transfer control.
+
+\pagehead{CDVII \quad / \quad 5}{From a selected reading to the field}
+
+Fix the group, a physical stride $\ell$, and one compatible construction and extraction. In the original ring, (R4) need only hold for the bounded replacements of a total family of ordered positive-time grid words, with their reflected conjugates used literally. Choose each accuracy before taking the lattice limits. Normalize each replacement by its own uniform bound at that accuracy. By (R5) the second-difference inequality for a subsequential limit is homogeneous. Restore the normalization and take the accuracy to zero using the separated product comparisons of VI, pp.~8--11. No rate for the growth of the bound with accuracy is required.
+
+Under the reconstruction inputs of VII, p.~3, the mixed second differences are moments with nonnegative weight $(1-e^{-\ell E})^2$. This gives zero averaged mass on every compact subinterval of
+\[
+                 \left(0,\,-\frac{\log z}{2\ell}\right).
+\]
+For nonnegative continuous spectral tests supported inside, continuity of the phase moments and polynomial approximation in $e^{-\ell E}$ give continuity of each tested phase value. Full phase support promotes zero average to zero at every supported phase. Totality and spectral intertwining then transfer the exclusion to the physical representation.
+
+\sub{An extra requirement for the neutral comparison}
+When working with $K_+$ instead, use (R4) also for finite linear combinations of products of the bounded local readings and their reflected copies over fixed collections of blocks, padded and translated to positive time. This covers the cylinder approximations to the square root of the invariant density on VII, p.~13. In particular the extra factors can be approximated by polynomials in the recorded real and imaginary coordinates. Apply the bound at each fixed product before passing to the density limit. The probes must be placeable away from the spatial cuts. A test only of a single neutral autocorrelation does not provide this transfer.
+
+\status{The argument is conditional on the field construction, control of its separated limits, phase properties and the stated common bound. It does not establish (R4) on an interacting continuum sequence or construct the nontrivial theory on $\R^4$.}

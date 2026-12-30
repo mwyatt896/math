@@ -1,0 +1,120 @@
+\pagehead{CDXI \quad / \quad 1}{Transport only the predicted information}
+Assume a smooth positive joint density on compact slices without boundary. Let $p$ be the density of $X$. Set $q=\E[g(Y)\mid X]-\E g$, $x=\|q\|^2$ and $t=\Var g$. The conditional score is $S=\nabla_X\log p(Y\mid X)$. Write $V=\Cov(S\mid X)$. If $g$ belongs to a fixed feature span we may first project each score component onto the conditionally centered span. Differentiation gives $\nabla q=\Cov(S,g\mid X)$ for either choice.
+
+For a trial vector field $J$, set $b=\int J^\top VJ/p$ and $d=\int q(pq+\operatorname{div}J)$ relative to volume, interpreting the divergence weakly. Integration by parts and Cauchy--Schwarz give
+\[
+        x\le\sqrt{b(t-x)}+d,\qquad
+        (1+c)x\le ct+(b-cx)/c+2d \quad(c>0).                 \tag{F1}
+\]
+The second inequality uses $2\sqrt{b(t-x)}\le b/c+c(t-x)$. This applies to the full score for arbitrary bounded readings.
+
+\sub{Signed errors}
+For an input $g$ one can instead predict its centered orthogonal projection $Pg$ onto the retained span. Then $t=\|Pg\|^2\le\Var g$. Suppose $J$ is linear in $g$ and signed quadratic upper bounds $B,D$ for $b-cx,d$ are available. At $v=c/(1+c)$ the excess is bounded by $(B/c+2D)/(1+c)$. Take the absolute row integral of its integrable symmetric kernel when available to get a diagonal allowance. This requires independent estimates of the two errors.
+
+\sub{Circle check}
+For VII, p.~4, denote the amplitude by $s$. Here $p=1$, $q=A\sin(kX)$ and $J=A\cos(kX)/k$ gives $d=0$. Pair opposite sine values to get $V\le s^2k^2\cos^2(kX)/(2(1-s^2))$. Thus $b\le cx$ with $c=3s^2/[8(1-s^2)]$. At $s=1/4$, (F1) gives $\rho^2\le1/41$ for every $k$, including the case where the earlier derivative test required a threshold above $.996$.
+
+\pagehead{CDXI \quad / \quad 2}{What can cross one Wilson time step?}
+Consider the original four-dimensional isotropic Wilson action on a spatial cubic torus of periods at least four. Use a compact connected simple group and normalized real trace $\tau$ of a unitary representation with no invariant summand. The normalized trace metric is assumed nondegenerate, with Ricci curvature at least $r_0>0$. Take $\beta\ge0$ and set
+\[
+ a=\beta(1+\beta)e^\beta\le .035,\qquad
+ B_\beta=20a^4+5a^5+(20a)^6.
+\]
+We claim that the mixed Hessian of the logarithm of the single fine-step gauge-averaged transfer kernel has operator norm at most $B_\beta$, independently of spatial size. Spatial half weights, normalization and the ground-state transform contribute no mixed derivative.
+
+\sub{Integrate the temporal links}
+For spatial link $e=(i,j)$, let $U_e=x_e u_j y_e^{-1}u_i^{-1}$ with temporal connectors $u_i$. Up to constant normalization the cross factor is
+\[
+ W(x,y)=\int\prod_e(1+h_e)\prod_i\dd u_i,\qquad
+ 1+h_e=e^{\beta\tau(U_e)}/z,\qquad z=\int e^{\beta\tau(u)}\dd u .
+\]
+All Haar measures have mass one. Since $\int\tau=0$, Jensen and the chord on $[-1,1]$ give $1\le z\le\cosh\beta$. Thus $|h_e|\le\max(e^\beta-1,\tanh\beta)\le a$. Each first derivative and each mixed derivative in unit directions of $x_e,y_e$ is bounded by $a$ too. Indeed each differentiated trace costs at most one by normalized trace Cauchy--Schwarz and unitarity.
+
+\sub{The first cancellation}
+Expand the product over subsets of the spatial links. A vertex of degree one in a subset gives zero after its connector is integrated. Distinct connected components of a surviving subset have disjoint vertices and independent integrals. Each nonempty component $\gamma$ has at least four edges and at most $m$ vertices for $m=|\gamma|$ edges.
+
+\pagehead{CDXI \quad / \quad 3}{A convergent expansion at one vertex}
+Write $N_m$ for an upper bound on the number of surviving $m$-edge connected sets through a specified vertex. For $m=4,5$ the component must be a cycle. Fewer than five vertices cannot support five edges without a triangle. There are at most twelve unit squares and three length-four wraps per vertex. A five-cycle must wrap a period of length five, giving at most three. Thus $N_4=15$ and $N_5=3$ suffice.
+
+For larger sizes explore from the specified vertex in a fixed order. Record one bit per previously untested incident edge, marking whether it belongs to the set. At most $6+5(m-1)$ bits are needed, since each new vertex was reached along a known edge. Pad with zeros. The deterministic exploration recovers the set. We can take $N_m=\binom{5m+1}{m}$ for $m\ge6$.
+
+\sub{Control the logarithm locally}
+On an induced vertex set $S$ write $Z_S$ for the sum of products of component activities over vertex-disjoint collections, including the empty collection. The activity of $\gamma$ is $\int\prod_{e\in\gamma}h_e$. Work formally in these activities with degree $m$ for a component of size $m$. Bound an absolute series by replacing each such activity by $Q^m$, $Q=.05$, after taking absolute coefficients.
+
+For $v\in S$ put $R_{S,v}=Z_S/Z_{S\setminus v}-1$. The expansion by the component through $v$ contains its activity times $Z_{S\setminus V(\gamma)}/Z_{S\setminus v}$. Delete the other vertices of the component successively to express this ratio as a product of at most $m-1$ reciprocals of $1+R$ on smaller sets. Thus an absolute series bound $\delta=.1$ follows inductively if
+\[
+                \sum_{m\ge4} N_m Q^m(1-\delta)^{1-m}\le\delta .
+\]
+Indeed at $r=Q/(1-\delta)=1/18$ the left side is at most
+\[
+ .9\left(15r^4+3r^5+\binom{31}6 r^6/(1-r\,5^5/4^4)\right)<.061,
+\]
+using $N_{m+1}/N_m\le5^5/4^4$ for $m\ge6$ by factorial cancellation.
+
+\pagehead{CDXI \quad / \quad 4}{The derivative must pay for a loop}
+The absolute series of $\log(1+R_{S,v})$ at radius $Q$ is at most $-\log(1-\delta)\le1/9$ by its power series. These expansions converge to the indicated quantities at the physical activities. This follows recursively from the geometric series for the reciprocals and the positive partition functions. At $a\le.7Q$ polynomial factors in degree still give convergent series, allowing termwise derivatives.
+
+Fix the link $e$ differentiated on the first slice and root at one of its endpoints $v$. For the whole graph the derivative of $\log W$ is the derivative of $\log(1+R_{S,v})$ because $Z_{S\setminus v}$ is independent of this link. In a monomial of degree $m$, the edge $e$ occurs at most $m/4$ times, once per component factor at most. Summing a second derivative over all possible links of the second slice costs at most $m$ further choices. This counts two hits on the same link as well. Each resulting term costs at most $a^m$ before its formal coefficient.
+
+\sub{A row bound and a column bound}
+The contribution from degrees six and higher to the sum of the block norms in this row is at most
+\[
+ \frac19\sup_{m\ge6}\frac{m^2}4(a/Q)^m\le(20a)^6.
+\]
+Indeed the ratio of successive terms is at most $.7(7/6)^2<1$. Degrees four and five contain single components only. A given edge belongs to at most four squares and one length-four wrap, and at most one length-five wrap. The two contributions are bounded by $20a^4$ and $5a^5$. Exchanging the slices gives the same bound for a column. The scalar row and column inequality on the block norms proves
+\[
+                \boxed{\|\nabla_x\nabla_y\log W\|_{\oo}
+                                    \le B_\beta.}             \tag{F2}
+\]
+\status{The minimum degree constraint was applied before taking absolute values. Differentiating an individual temporal plaquette first and estimating it in isolation would allow a term of order $\beta$.}
+
+\pagehead{CDXI \quad / \quad 5}{Construct the flux on the pinned strip}
+Assume also $\lambda=r_0-21\beta>0$. Take the actual open strip with fixed spatial endpoint slices and all intermediate spatial actions. Use the argument of CCCLXXXIV on an arbitrary strip of at least two fine steps. By successive interior gauge transformations set all temporal layers except the last to identity. The last layer of connectors is integrated. This preserves invariant readings by Haar invariance and does not change the prescribed pins.
+
+\sub{The auxiliary inverse has an independent bound}
+In these coordinates a plaquette with $k$ variable links of speeds $v_i$ contributes at most $\beta(\sum_i|v_i|)^2\le k\beta\sum_i|v_i|^2$ to the absolute second variation. This follows by differentiating along product geodesics and pairing the two unitary Lie algebra factors by trace Cauchy--Schwarz. A spatial link has four spatial faces at cost $16\beta$ in total, and two temporal faces costing at most $(2+3)\beta$. A last connector has six faces costing at most $18\beta$.
+
+Let $L$ be the nonnegative weighted Laplacian of this gauge-fixed law. Integrated Bochner gives $\|Lh\|^2\ge\lambda\|\nabla h\|^2$. Connectedness leaves only constants at zero, so positive eigenvalues are at least $\lambda$. This yields the Poincar\'e inequality with constant $1/\lambda$.
+
+\sub{A weak divergence solution}
+For an invariant centered $q(X)$ at one interior slice put $H=\int_0^\infty e^{-tL}q\,\dd t$. Then $\|\nabla H\|^2\le\|q\|^2/\lambda$. The functional
+\[
+ \nabla f(X)\longmapsto
+       \E\langle\nabla H,\nabla f(X)\rangle=\E[q(X)f(X)]
+\]
+on invariant tests uses full-strip gradients on the right of the arrow. The slice gradient norm of an invariant function is itself invariant. Hence this functional has the same bound on the original slice with density $p$. Represent it in the closure of the invariant gradients there by $J/p$. Thus $d=0$ in (F1) and $\int |J|^2/p\le\|q\|^2/\lambda$. Only invariant testing is required.
+
+\pagehead{CDXI \quad / \quad 6}{Return through the actual Wilson law}
+For a bridge of $n\ge3$ physical strides, each of $b$ fine steps, take adjacent fine slices $X,Y$ at times $j,j+1$ with $b\le j<2b$. Given $X$, the right strip has at least two fine steps. Its far pin stays fixed. The conditional score of $Y$ given $X$ equals $\nabla_X\log W(X,Y)$ minus its conditional mean. For any unit tangent direction at $X$ the corresponding derivative of $\log W$ is invariant in $Y$, and its $Y$ gradient is bounded by (F2).
+
+Apply the preceding Poincar\'e bound on the right strip. This gives $V\preceq(B_\beta^2/\lambda)I$ uniformly in $X$. Independent slice gauge invariance makes $q$ invariant for every reading $g$. Apply the constructed flux to $q$ on the entire pinned strip. Thus the cost in (F1) is at most $(B_\beta/\lambda)^2\|q\|^2$. Equivalently the squared maximal correlation across this adjacent pair is at most $B_\beta^2/(B_\beta^2+\lambda^2)$.
+
+\sub{A bound for all lengths and pins}
+The original integrated bridge is Markov. The product of the $b$ centered prediction maps therefore gives
+\[
+       \boxed{\rho^2(X_b,X_{2b}\mid X_0,X_{nb})
+                \le\left(\frac{B_\beta^2}{B_\beta^2+\lambda^2}\right)^b .}
+                                                               \tag{F3}
+\]
+For fundamental $\mathrm{SU}(2)$ the trace metric is the round unit three-sphere metric, so $r_0=2$. At $\beta=.01$ one has $B_\beta<.000073$, giving a base below $1.7\,10^{-9}$. At $\beta=.02$ the base is below $1.1\,10^{-5}$. In both cases the diagonal allowance can be zero for the proposed thresholds. The earlier order-$\beta$ mixed bound of CCCLXXXIV remains useful when smaller than $B_\beta$.
+
+\status{This is a full-action result at sufficiently small bare coupling parameter $\beta$. The counting estimate and the curvature estimate each lose validity along weak-coupling refinement. An exponentially small upper bound at a fixed strong coupling does not give a nontrivial continuum spectrum.}
+
+\pagehead{CDXI \quad / \quad 7}{Check the exponent on the original transfer}
+For fundamental $\mathrm{SU}(2)$ and spatial periods at least five, fix the whole finite geometry, including $n,b$. Let $\chi$ be the fundamental trace and $x_p$ the holonomy around a spatial plaquette. The small-$\beta$ expansion reads
+\[
+ W(x,y)=1+\frac{\beta^4}{256}
+                 \sum_p\chi(x_p)\chi(y_p)+O(\beta^5),          \tag{F4}
+\]
+with one copy per unoriented plaquette. In fact each edge contributes $(\beta/2)\chi(U_e)+O(\beta^2)$ to $h_e$. The only order-four sets are squares. Orient each consistently, using reality of $\chi$ to reverse an edge. Each of the four connector integrations pairs one fundamental matrix and one conjugate, yielding a factor $1/2$ and contracting the two index strings separately. This supplies the other factor $2^{-4}$. All remainders are uniform at fixed geometry by compactness.
+
+The plaquette traces have zero mean and norm one in product Haar measure by character orthogonality. Distinct plaquettes are orthogonal by integrating an unshared edge. The sum in (F4) is therefore the kernel of an orthogonal projection $P_{\square}$.
+
+\sub{Check centering and composition}
+Each adjacent interior pair has unnormalized density $l(x)W(x,y)r(y)$ with $l,r=1+O(\beta)$ after scalar normalizations. This follows by integrating the two finite exterior pieces with their actual pins. The coefficient of $\beta^4$ in (F4) has zero Haar row and column means. Thus the pair density relative to its two true marginals has exactly the same expansion through order four.
+
+Identify each one-slice space with Haar $L^2$ by multiplication by the square root of its marginal density. The centered prediction operator, extended by zero on constants before the identification, is $\beta^4P_{\square}/256+O(\beta^5)$ in norm. Multiply the $b$ maps and use $P_{\square}^b=P_{\square}$. This proves
+\[
+           \rho=(\beta^4/256)^b+O(\beta^{4b+1}).
+\]
+The power $\beta^{8b}$ in (F3) for the squared correlation is sharp in this fixed-geometry limit. No uniform bound on the expansion remainder as the geometry grows is used.

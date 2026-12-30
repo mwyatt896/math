@@ -1,0 +1,154 @@
+\pagehead{CDLV \quad / \quad 1}{Reveal the end of a stride one link at a time}
+Use a binary start $A=A(X,R)$, the final spatial slice $Y$ one stride away, and the same far slice $R$ as in CDL. Write
+\[
+ p=\Pr(A=1\mid R),\quad q=\Pr(A=1\mid R,Y),\quad
+ \alpha=\E[p(1-p)]>0,\quad \psi=\E\min(q,1-q).
+\]
+Write $\mathbb P_*$ for the full Wilson law reweighted by $p(1-p)/\alpha$. This changes the distribution of $R$ alone. Reveal the links of $Y$ one at a time in any order chosen from $R$ and the links already seen. The initial and final posteriors are $\pi_0=p$ and $\pi_n=q$ for $n$ links.
+
+At step $j$, condition on the prefix, including $R$. Let $P_i(y)$ be the conditional density of the next link under answer $i$ and $P(y)=\pi P_1(y)+(1-\pi)P_0(y)$, with $\pi=\pi_{j-1}$. The densities are relative to probability Haar. At fixed cutoff they are strictly positive for the prefixes in use. Indeed $A$ depends only on $X,R$, and the Wilson weights are strictly positive on the compact product. The reweighting discards deterministic initial answers.
+
+\sub{A change in the log of the conditional variance}
+At the observed value $y$ define
+\[
+ L_j=\log\frac{\pi_j(1-\pi_j)}{\pi(1-\pi)}
+     =\log\frac{P_1(y)P_0(y)}{P(y)^2},\qquad L=\sum_{j=1}^n L_j .
+\]
+This is Bayes' formula. It gives the comparison
+\[
+     \E_* e^L=\frac{\E[q(1-q)]}{\alpha}
+           \le\frac{\psi}{\alpha}\le 2\E_* e^L .\tag{L1}
+\]
+Our aim is to control the sum using quantities obtained separately at each link. The return through the other half of the ring is present in every conditional law.
+
+\pagehead{CDLV \quad / \quad 2}{A positive fraction of paths can suffice}
+Let $d_j$ be the oscillation over the next link of $\ell(y)=\log(P_1(y)/P_0(y))$, at the given prefix. These costs are known before that link is drawn if its two conditional laws are known. Put $V=\sum_j d_j^2$. If $\mathbb P_*(V\le K)\ge s>0$, then
+\[
+ \boxed{\frac{\psi}{\alpha}\ge
+ s\exp\left[-K/8-\sqrt{K\log(1/s)/2}\right].}\tag{L2}
+\]
+In particular a bound on every possible prefix is unnecessary.
+
+\sub{Proof}
+Write $X_i=\log(P_i/P)$. As functions of $\ell$, $X_1$ increases and $X_0$ decreases, with difference $\ell$. Their oscillations $c_1,c_0$ therefore sum to $d_j$. Conditional on the prefix, $\E_P e^{X_i}=1$. Hoeffding's bound gives $\E_P X_i\ge-c_i^2/8$. Indeed the second derivative of a log moment generating function is a tilted variance, at most one quarter the squared range. Integrate twice from zero.
+
+Thus $\E_P L_j\ge-d_j^2/8$ and $L_j=X_0+X_1$ has oscillation at most $d_j$. A further application of the same bound, followed by successive conditioning under $\mathbb P_*$, gives for $\lambda>0$
+\[
+       \E_*\exp[-\lambda L-(\lambda+\lambda^2)V/8]\le1 .
+\]
+On the event $V\le K$, apply H\"older to $1=e^{\lambda L/(1+\lambda)}e^{-\lambda L/(1+\lambda)}$. We obtain
+\[
+ \E_* e^L\ge s^{1+1/\lambda}e^{-(1+\lambda)K/8}.
+\]
+Optimize in $\lambda$, including limiting values for $K=0$ or $s=1$, and use (L1). Also $\psi/\alpha\ge e^{-\E_* V/8}$ by Jensen and the same conditional mean estimate.
+
+\pagehead{CDLV \quad / \quad 3}{An alternative without angular suprema}
+Define $\chi^2(f\Vert g)=\int f^2/g-1$. The conditional inverse moment at a prefix has the exact expansion
+\[
+ B_j:=\E_P e^{-L_j}=\int\frac{P^3}{P_1P_0}
+   =1+\pi^3\chi^2(P_1\Vert P_0)+(1-\pi)^3\chi^2(P_0\Vert P_1).
+\]
+The two mixed terms from expanding the cube integrate to $3\pi(1-\pi)$. Successive conditioning gives $\E_*[e^{-L}/\prod_j B_j]=1$. Cauchy--Schwarz with (L1) implies
+\[
+ \boxed{\frac{\psi}{\alpha}\ge
+       \left(\E_*\prod_j B_j^{-1/2}\right)^2.}\tag{L3}
+\]
+For example, $\sum_j\log B_j\le K$ on probability $s$ gives $s^2e^{-K}$. Replacing $B_j$ by one plus the larger divergence also works and removes $\pi$.
+
+\sub{Cancel the conditional normalizations}
+Take independent angular values $U,V$ of the next link under the \emph{same} conditional answer $i$. Then
+\[
+ \chi^2(P_i\Vert P_{1-i})
+   =\E_{i,i}\left[\cosh\{\ell(U)-\ell(V)\}-1\right].
+\]
+Indeed the expectation before subtracting one is $(\E_i e^\ell)(\E_i e^{-\ell})$ by independence and exchangeability. One factor is one, the other the integral defining $1+\chi^2$.
+
+Let $m_i(y)$ denote the conditional expectation of the link gradient $\nabla_j S$ given prefix, $y$ and answer $i$. The start event is independent of the link \emph{as a function of the coordinates}. Differentiating its constrained integral at fixed prefix gives $\nabla\ell(y)=-\beta(m_1(y)-m_0(y))$. Therefore $\ell(U)-\ell(V)$ is the integral of this gradient along any piecewise smooth path from $V$ to $U$. No ratio of global partition functions remains. The conditional expectations themselves still require integration.
+
+\pagehead{CDLV \quad / \quad 4}{The spatial price and the gauge directions}
+For the actual four-dimensional Wilson action only six plaquettes enter $\nabla_j S$. Their derivatives use the three remaining links of each face, often called the staple. Faces for which the other links are fixed by the prefix contribute zero to $m_1-m_0$. For the bi-invariant metric with group diameter $D_G$, integrating along shortest geodesics gives
+\[
+     V\le\beta^2 D_G^2\sum_j\sup_y\|m_1(y)-m_0(y)\|^2 .
+\]
+Locality of the observable differentiated here does not bound the range of its conditional response to $A$.
+
+\sub{A free part of the price}
+First reveal a spanning tree of $Y$, in an order adding a new vertex with each edge. At the new vertex a gauge rotation preserves the prefix, $X$, $R$ and both answers. Changing all incident links by this rotation shows that the next edge is Haar under either label. Thus $d_j=0$ and $B_j=1$ there. On a connected slice with $v$ vertices the remaining count is $n-v+1$. This can also be done in a gauge fixed along the revealed tree since the resulting translations are known given the prefix.
+
+\sub{A cylinder check}
+On the two-dimensional cylinder only the closing edge remains. Let the stride kernel on conjugacy classes have common bounds $0<m\le K\le M$. At fixed $R$ the density of $Y$ for either answer is a common return factor times a positive mixture of $K(x,Y)$, up to constants depending on the answer. This follows by cutting at $X,Y,R$. Revealing the tree fixes all but one factor in the spatial holonomy. The two mixtures, after removing their constant masses, each stay between $m$ and $M$. Hence $d_n\le2\log(M/m)$ and
+\[
+      \frac{\psi}{\alpha}\ge\exp[-\tfrac12\log^2(M/m)] .
+\]
+CDLI, part 3 supplies a bounded ratio under its cylinder scaling. The direct affinity estimate there remains available.
+
+\pagehead{CDLV \quad / \quad 5}{How easily can a sequence reveal a bit?}
+The following are finite channels with a fair answer and no far information. They test possible inferences about the local costs.
+
+\sub{Vanishing costs per link do not suffice}
+Given a sign answer, draw $n$ independent signs equal to that answer with probability $(1+u)/2$, $0<u<1$. The oscillation is $2\log[(1+u)/(1-u)]$ at every step. When $u=n^{-1/4}$ each cost tends to zero while $V$ grows like $16\sqrt n$. Majority vote has error at most $e^{-nu^2/2}$ by Hoeffding's bound. Consequently $\psi/\alpha\to0$. For $u=c/\sqrt n$ the sum stays bounded and (L2) gives a positive lower bound at fixed $c$.
+
+\sub{Large local divergences can also be misleading}
+Use just one output with three values. Take $0<\delta<1/4$ and laws
+\[
+     P_1=(1/2,1/2-\delta,\delta),\qquad
+     P_0=(1/2,\delta,1/2-\delta).
+\]
+The common first value ensures $\psi=1/4+\delta$, so $\psi/\alpha=1+4\delta$. Yet $d_1$ and both directed $\chi^2$ divergences tend to infinity. Both sufficient lower bounds can vanish even when the true matched mass remains large.
+
+\sub{The outstanding Wilson estimate}
+A sufficient input for the argument of CDL is a fixed $s>0$ and $K<\infty$ for each informative starting event, uniform in the sense of CDLI, part 4. One may choose a different reveal order for each such event. Either (L2) or (L3) then excludes persistence at a common sufficiently small tolerance. Only the links closing cycles are charged by the tree order. There are still extensively many such links, and their responses are conditioned on the previous ones.
+
+\status{The physical prefix estimates require no global mixing hypothesis. Establishing the needed control of the response sums under four-dimensional refinement remains open.}
+
+\pagehead{CDLV \quad / \quad 6}{Reverse the prior before proposing a link}
+The two local bounds can miss a large guessing error. We can instead identify an exact probability of survival. Given the prefix, retain the \emph{physical} posterior $\pi$. Propose the next link using
+\[
+       Q=(1-\pi)P_1+\pi P_0 .
+\]
+This is a mixture with the two prior weights exchanged. Accept the proposal $y$ with probability
+\[
+ a(y)=\frac{P_1(y)P_0(y)}{P(y)Q(y)}
+   =\frac{1}{1+4\pi(1-\pi)\sinh^2(\ell(y)/2)} .
+\]
+Indeed $PQ-P_1P_0=\pi(1-\pi)(P_1-P_0)^2$. Stop at the first rejection. On acceptance update $\pi$ by ordinary Bayes for the physical mixture $P$, then continue. No retry or normalization of a residual density is required.
+
+\sub{The surviving mass}
+The accepted subdensity is $Qa=P_1P_0/P=P e^{L_j}$. Successive multiplication, with $R$ initially drawn under $\mathbb P_*$, gives the survival probability
+\[
+       \boxed{S_{\rm alive}=\E_* e^L
+                 =\frac{\E[q(1-q)]}{\alpha}.}\tag{L4}
+\]
+This remains exact if one reveals an entire block of links at a time. The conditional laws must then be the joint laws on the chosen block. The telescoping in (L1) makes the surviving mass independent of the order and partition.
+
+\sub{Why these weights?}
+For an alternative mixture $wP_1+(1-w)P_0$ chosen before seeing the link, domination of the same subdensity at all ratios $t=P_1/P_0>0$ requires
+\[
+        wt+1-w\ge t/(\pi t+1-\pi).
+\]
+Equality at $t=1$ forces matching derivatives there, hence $w=1-\pi$. The uniqueness assertion concerns universal domination with unit acceptance capacity, not all possible proposals.
+
+\pagehead{CDLV \quad / \quad 7}{An exact bounded-cost criterion}
+Let $\mathbb Q$ use the same initial law of $R$ and proposals $Q$ as part 6, but continue even after a would-be rejection. The physical posterior update is always made. Along this path put
+\[
+ C=\sum_j\log\left[1+4\pi_{j-1}(1-\pi_{j-1})
+                         \sinh^2(\ell_j(y_j)/2)\right]\ge0,
+\]
+where $\ell_j$ is the conditional log ratio at the corresponding prefix. Independent acceptance coins and (L4) give $S_{\rm alive}=\E_{\mathbb Q}e^{-C}$. Consequently
+\[
+ \begin{aligned}
+ \mathbb Q(C\le K)\ge s &\implies \psi/\alpha\ge s e^{-K},\\
+ \psi/\alpha\ge 2c>0 &\implies
+          \mathbb Q\big(C\le\log(2/c)\big)\ge c/(2-c).
+ \end{aligned}\tag{L5}
+\]
+For the second implication, survival is at least $c$ by (L1), and is at most $u+(1-u)c/2$ for the indicated probability $u$. Thus a uniform positive ratio is equivalent to a bounded cost on a uniformly positive fraction of proposal paths. In the three-value example of part 5, the common value alone has probability $1/2$ and costs zero.
+
+\sub{The remaining local input}
+Given $\ell(y)$ the posterior update adds it to the log odds. It can be recovered from part 3 by
+\[
+      e^{-\ell(y)}=\int P_0(v)\exp\{\ell(v)-\ell(y)\}\,dv .
+\]
+Only differences enter the integral and the output integration is over one link. But sampling either conditional law and evaluating its constrained staple expectations can still require integration over a large part of the ring. Likewise the starting weight and $p$ require the law of $A$ given $R$.
+
+\status{The test no longer requires an independent estimate of a full output density at each step. The needed four-dimensional bound in (L5) is open. Small local costs must hold on enough paths of the specified proposal law, including informative rare questions.}

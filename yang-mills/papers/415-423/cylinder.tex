@@ -1,0 +1,137 @@
+\pagehead{CDXIX \quad / \quad 1}{A boundary test at weak coupling}
+Take the ordinary fundamental $\mathrm{SU}(2)$ Wilson action on a spatial circle of $d\ge3$ links, with $N$ periodic strides of $b$ time steps each. Allow $D$ independent copies. There are no plaquettes joining copies. The test may depend jointly on every copy. We will bound the positive part of the conditional mean in VIII (10), with constants independent of $D$, and show why a worst boundary test can fail.
+
+\sub{One circle}
+The slice coordinate is the conjugacy class of its holonomy, with angle $\theta$ and Haar class law $\pi(\dd\theta)=(2/\pi)\sin^2\theta\,\dd\theta$. Write $L=bd$ and take $\beta>0$. For one stride the transition density relative to $\pi$ is
+\[
+ K(u,v)=\sum_{j\ge0} q_j\chi_j(u)\chi_j(v),\qquad
+ q_j=\left(\frac{I_{j+1}(\beta)}{I_1(\beta)}\right)^L,\qquad q=q_1 .
+\]
+Indeed temporal integration projects onto gauge invariants. The remaining link factors convolve independently with the normalized central density proportional to $e^{\beta\cos\theta}$. On each link in the loop character $\chi_j=\sin((j+1)\theta)/\sin\theta$, convolution multiplies by the mean of $\chi_j/(j+1)$ under this density. Integration by parts gives the Bessel ratio above. The characters form an orthonormal basis, and the periodic law is the normalized cyclic product of these kernels.
+
+\sub{A uniform return bound}
+For integer $n$ the coefficients $I_n$ form the convolution of $(\beta/2)^l/l!$ on $l\ge0$ with its reversal. Both Toeplitz matrices have nonnegative minors of order two by monotone consecutive ratios. This property passes through convolution by Cauchy--Binet and summable tails. Thus $q_j\le q^j$ and $0<q<1$. Since $|\chi_j|\le j+1$,
+\[
+ \delta_i=\sup|K^i-1|\le\frac{1+v}{(1-v)^3}-1\le5v
+                 \qquad (v=q^i\le1/16).                         \tag{W1}
+\]
+
+\pagehead{CDXIX \quad / \quad 2}{A comparison independent of the number of circles}
+Let $X_i$ now denote the vector of $D$ class coordinates. For a bounded reading $|F|\le1$ of anchors $0,\ldots,W$ write
+\[
+ U=T^{r+1}(F-TF),\quad w=r+W+2,\quad m=w+k,\quad x=q^k .
+\]
+Choose $k\ge1$ so that $x\le1/16$ and $N\ge m+4k+1$. Take the inner strip with fixed endpoints $X_0,X_m$, then the outer strip with endpoints $X_{-2k},X_{m+2k}$. Set $X=X_0$, $Y=X_1$ and use
+\[
+ U_B=\E[U\mid X,X_m],\qquad s=\E_{\rm ring}[U\mid Y],\qquad
+ L_B=|U_B|^2-z(2\Re(\overline U s)-|s|^2).
+\]
+These are the original conditional integrals after gauge reduction. Write $\Xi$ for the exterior of the outer strip including its ends. For every $0<z<1$ we claim
+\[
+       \boxed{\E[(\E[L_B\mid\Xi])_+]\le4(q^2-z)_++552x^2.}       \tag{W2}
+\]
+The predictor $s$ is selected before fixing the exterior. It uses the known cyclic law. In one copy the open path from $Y$ through time $w$ is multiplied by $K^{N-w+1}(X_w,Y)/K^N(Y,Y)$. Use the product of these factors for all copies. This works because (W1) comes from the explicit transfer. Requiring the same predictor without a way to evaluate the return could reintroduce the original difficulty.
+
+\sub{Two elementary bounds}
+If a pair law is proportional to $(1+e)P\otimes Q$ with $|e|\le\delta<1$, its maximal correlation is at most $\delta/(1-\delta)$. For centered $f,g$ in this law integrate $f(g-\E_Qg)$. Only $e$ contributes. Use Cauchy--Schwarz in $P\otimes Q$ and compare the second moments back using $1+e\ge1-\delta$. The normalizing factors cancel.
+
+For independent pairs the maximal correlation of the two vectors is the maximum of the individual correlations. Indeed decompose by the subsets of centered tensor factors. On each nonempty subset the prediction norm is at most the product of the corresponding norms. This works also after fixing conditioning variables when the resulting pairs are independent across copies.
+
+\pagehead{CDXIX \quad / \quad 3}{Account for both sides of the ring}
+Write $P_A$ for conditional expectation given $A$ under the true ring law. We first bound $\E L_B$. Every use of (W1) below is on one circle before tensorization. In particular $\delta_i/(1-\delta_i)\le8q^i$ for $i\ge k$.
+
+\sub{What the inner endpoint adds}
+Given $X=a$, the one-copy pair $(X_w,X_m)$ has density proportional to
+\[
+             K^w(a,u)\,K^k(u,v)\,K^{N-m}(v,a).
+\]
+The middle factor gives conditional maximal correlation at most $8x$. Inside each copy the path supporting $U$ is separated from $X_m$ by $X,X_w$. By the product argument, projection orthogonality and $|U|\le2$,
+\[
+ \|U_B\|^2-\|P_XU\|^2\le (8x)^2\|U-P_X U\|^2\le256x^2.
+\]
+
+\sub{What can travel around the return}
+Given $Y$, the pair $(X_w,X)$ has linking factor $K^{N-w}$ and thus correlation at most $8x^2$. Given $Y,X_w$, the segment containing $U$ is independent of $X$. Test $U-s$ against an arbitrary unit function of $X$, conditioning on $Y$ and using Cauchy--Schwarz. This gives
+\[
+ \|P_X(U-s)\|\le8x^2\|U-s\|\le16x^2,\qquad
+ \|P_X U\|^2\le\|P_Xs\|^2+64x^2 .
+\]
+Finally the one-copy pair $(X,Y)$ tilts the stationary pair by $K^{N-1}(Y,X)$ before normalization. The minimum squared risk of prediction divided by the minimum risk of a constant decreases by at most the factor $(1-\delta_{N-1})/(1+\delta_{N-1})$, by testing the same competitors. Its stationary lower bound is $1-q^2$. Hence the squared correlation is at most $q^2+2\delta_{N-1}\le q^2+10x^2$, also for $D$ copies.
+
+Since $\E s=\E U=0$ by translation, $\|P_Xs\|^2\le(q^2+10x^2)\|s\|^2$. The trial reward has mean $\|s\|^2\le4$. Consequently
+\[
+              \E L_B\le4(q^2-z)_++360x^2.                         \tag{W3}
+\]
+
+\pagehead{CDXIX \quad / \quad 4}{The distribution of outer boundaries}
+In one copy the joint law of the two endpoint pairs $(X_0,X_m)$ and $(X_{-2k},X_{m+2k})$ has density proportional to
+\[
+ K^m(u,v)\,K^{N-m-4k}(c,a)\,
+                     K^{2k}(a,u)\,K^{2k}(v,c).
+\]
+The final two factors together differ from one by at most $2\delta_{2k}+\delta_{2k}^2\le11x^2$. The preceding comparison gives maximal correlation at most $12x^2$. This extends to all copies. The two endpoint pairs separate the interior window $[0,m]$ from the exterior $\Xi$ by the Markov property. Therefore
+\[
+ \|\E[L_B\mid\Xi]-\E L_B\|_2\le12x^2\|L_B\|_2\le192x^2.
+\]
+Here $|U|,|U_B|,|s|\le2$ and $|L_B|\le16$. Taking the positive part after conditioning and using (W3) gives (W2). At $z\ge q^2$, for every $t>0$ we obtain the actual boundary probability estimate
+\[
+       \Pr\{\E[L_B\mid\Xi]>360x^2+t\}
+                      \le\left(\frac{192x^2}{t}\right)^2 .       \tag{W4}
+\]
+One can use (W3) directly for the signed criterion. Equation (W4) quantifies the additional information about where it might fail conditionally.
+
+\sub{A matching obstruction for finite buffers}
+On one circle write $f=\chi_1/2$. In the stationary infinite chain,
+$\|f\|^2=1/4$ and $Kf=qf$. Choose the two-slice reading
+\[
+               F=(f(X_1)-q f(X_0))/(1+q),\qquad W=1 .
+\]
+Now $\E[U\mid Y]=0$. By reversibility, $\E[U\mid X_m]=-(1-q)^2q^k f(X_m)$. Thus every trial $s(Y)$ incurs
+\[
+              \E L_B\ge (1-q)^4 q^{2k}/4.                       \tag{W5}
+\]
+For fixed $q,k,r$ this lower bound holds in the large-ring lower limit by (W1). The finite window law converges in total variation and the trial may be clipped to modulus two. Hence a uniform exact sign for every bounded path reading at finite buffer is already too demanding on one circle. The error order in (W2) at $z\ge q^2$ is sharp for fixed $q$.
+
+\pagehead{CDXIX \quad / \quad 5}{Many circles can defeat the worst boundary}
+Keep $q$ in a compact subinterval of $(0,1)$ and take $r=W=0$, so $m=2+k$. As $k\to\infty$, allow $D q^{4k}\to\infty$. Write $M_t$ for the empirical mean of $f(X_t)=\chi_1(X_t)/2$ over the $D$ copies, and use
+\[
+ F=\mathbf1_{\{M_0>c_k\}},\qquad
+ c_k=\tfrac12(q^{2k+1}+q^{2k+2}).
+\]
+The same reading is used for every boundary. Fix all left outer holonomies at the identity. The right outer holonomies can be arbitrary. For $t=1,2$ the mean of one summand is
+\[
+                      q^{2k+t}+O(q^{3k}),
+\]
+uniformly in the right endpoint. Indeed, without the right endpoint this expectation follows from the character multiplier. The additional factor $K^{m+2k-t}$ is within $5q^{3k}$ of one by (W1) for large $k$. Its normalized tilt gives the stated error.
+
+The two means are on opposite sides of $c_k$ at distances bounded below by a fixed positive multiple of $q^{2k}$. The copies are conditionally independent and each summand is bounded by one. Chebyshev's inequality gives
+\[
+ \E[U\mid\Xi]=1-O\big((Dq^{4k})^{-1}\big),
+ \qquad U=\mathbf1_{\{M_1>c_k\}}-\mathbf1_{\{M_2>c_k\}} .
+\]
+The same bounds hold in small positive-measure neighborhoods of the chosen left pins, by taking $f$ there sufficiently close to one. For every trial $s$,
+\[
+ \E[L_B\mid\Xi]\ge |\E[U\mid\Xi]|^2-z\,\E[|U|^2\mid\Xi]
+                                 \ge1-z-o(1).
+\]
+This uses the tower property for the nested regions and the elementary upper bound on the trial reward by $|U|^2$.
+
+\status{At any fixed $z<1$ with $q^2\le z$, the worst conditional excess stays positive while (W2) tends to zero. This is a failure of a buffer bound uniform in the number of copies. A larger buffer chosen after fixing $D$ can change the conclusion. The empirical reading can occupy every copy.}
+
+\pagehead{CDXIX \quad / \quad 6}{The exact threshold under cylinder refinement}
+Let $\beta\to\infty$ and $L/\beta\to\tau\in(0,\infty)$. The spatial circumference in links can also grow. Under a single Wilson increment, $y=\sqrt{\beta}\theta$ has limiting density proportional to $y^2e^{-y^2/2}$ on $y\ge0$. After removing $e^\beta$ and rescaling the Haar factor, domination follows from $\sin\theta\le\theta$ and $1-\cos\theta\ge2\theta^2/\pi^2$. Hence $\beta\E\theta^2\to3$ and $\beta^2\E\theta^4$ stays bounded. Since for fixed $j$
+\[
+ \frac{\chi_j(\theta)}{j+1}=1-\frac{j(j+2)}6\theta^2+O_j(\theta^4),
+ \qquad q_j\longrightarrow e^{-j(j+2)\tau/2},
+\]
+we have $q\to q_*=e^{-3\tau/2}$. The multiplier limit follows by taking the $L$th power of the single-increment mean.
+
+\sub{Sharpness for the signed criterion}
+For fixed $r,W$ choose $k$ large enough for (W1) uniformly along the refining tail. Keep $k$ fixed while refining and then increasing $N$. Put the remote pin at $-h$ outside the outer strip, with $h>2k$ fixed before these limits. For all sufficiently large $N$ the geometry fits. By VIII (9)--(10) the signed excess is at most (W3). Sending $k$ to infinity with $h>2k$ shows that VIII (R4) holds simultaneously in the sense of a common $z$ for all normalized bounded anchor readings whenever
+\[
+                              z\ge e^{-3\tau}.
+\]
+Conversely choose $F=f$ on one copy. In the ordered limits its reflected moments are $q_*^j/4$, by (W1) and the stationary calculation. For $z<q_*^2$ the second differences $(1-q_*)^2 q_*^j/4$ violate VIII (R5) as $j\to\infty$. This proves necessity.
+
+\status{The result uses a continuous group at diverging Wilson parameter and permits nonlinear joint observations. Independent circles have exact character multipliers. Interacting transverse plaquettes in four dimensions remove the product comparison. The cylinder threshold supplies no estimate of the four-dimensional physical gap.}
+

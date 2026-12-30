@@ -1,0 +1,12 @@
+Plane obstruction and thresholds
+Rational inequalities for every n>=17 by nonnegative coefficients passed.
+m=16 g=1/4 eta_lower=0.3965941833 first_upper=0.2241126715 B0/c=0.2248085460 B/c=0.2320381994
+Gamma=0.011213783956 old=0.0017948322 signed=0.0203791795 rate_ratio=11.354365
+m=64 g=1/50 eta_lower=0.4943291012 first_upper=0.0125252295 B0/c=0.0184490200 B/c=0.0186458844
+Gamma=0.000695547943 old=0.0004470041 signed=0.0050755275 rate_ratio=11.354543
+Six zero-extension floating point and six exact Dirichlet kernel checks passed.
+Three exact bridge comparisons passed, including detour densities.
+Four exact signed-insertion and trace checks passed.
+64 exact binary correction tests passed.
+Exact copy-channel characteristic polynomial passed.
+Finite checks only. No scaling hypothesis is tested by this script.

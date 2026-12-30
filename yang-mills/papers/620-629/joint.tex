@@ -1,0 +1,40 @@
+\pagehead{DCXXIII \quad / \quad 1}{Control every signed combination}
+Use the running cylinders of DCXX. Take integer $N\to\infty$ with $N=o(\log R)$ and choose a nonempty list of widths $h_j=2^jh_0$ dividing all periods, even in the centered case. Require
+\[
+                 H\le s_j=Nh_j\le R/2 .
+\]
+These constraints allow order $\log R$ widths when the periods are chosen accordingly. They imply $h_j\ge R^{.4}$ eventually. At each width use the two-time construction of DCXXI. Denote its prediction before the common delay by $U_j$ and set
+\[
+ \begin{aligned}
+ X_j&=(2s_j)^{5/2}K^{s_j}Z_1/\sqrt A,\qquad
+ Y_j=(2s_j)^{5/2}K^{s_j}U_j/\sqrt A,\\
+ W_j&=X_j-Y_j .
+ \end{aligned}
+\]
+Let $\kappa=2\pi$ on the original grid and $4\pi$ for the full centered family. Then
+\[
+ \boxed{\displaystyle
+ \sup_{c\ne0}\frac{\norm{\sum c_j W_j}}{\norm{\sum c_j X_j}}
+                =\exp[-(\kappa+o(1))N].}                          \tag{S1}
+\]
+The lower exponent bound on the error applies to any such per-scale scheme within the price, lag and displacement constraints of DCXXI, by selecting a single index. Cross-scale decoders using all probes to reconstruct a single scale are outside this optimality statement.
+
+\sub{First secure the denominator}
+Every $s_i+s_j$ fits (R). The fine Gram matrix differs entrywise from $g((i-j)\log 2)$ by at most $\eps g((i-j)\log2)$. Its least eigenvalue is at least $m_{\log2}-\eps M_{\log2}$, strictly positive for large $R$ by (M2). An independent error bound on each $W_j$ would still cost the square root of the list length. The next step removes that loss, even for very slowly increasing $N$.
+
+\pagehead{DCXXIII \quad / \quad 2}{Move part of the delay between the errors}
+Use the moving cutoff of DCXXI with price $M=O(N)$ and $\norm{W_j}\le r_N=e^{-(\kappa-o(1))N}$. We use no mixed-width comparison. Put $V_j=Z_1-U_j$. For $N/3\le t/h_j\le R^{.0002}$, integer $t$, we have
+\[
+          \norm{K^t V_j}\le C(1+M)t^{-5/2}.                       \tag{S2}
+\]
+Indeed use (WM) with $b=q=h_j$ for each individual squared norm, then triangle inequality. Extra lags contract. The scaled model squared norm is $O((t/h_j)^{-5})$ by the bounded zero-sector factors and the exponentially suppressed other sectors. The additive error $O(h_j^{-.01})$ is smaller since $h_j\ge R^{.4}$. The gaps $2t$ and all displacements fit the caps.
+
+For $i<j$ shift $k=\lfloor s_j/2\rfloor$ powers from the larger time to the smaller by self-adjointness. Apply (S2) at $s_j-k$ and at
+$\min\{s_i+k,\lfloor s_i R^{.0001}\rfloor\}$, using contraction for any excess. Thus
+\[
+ |\ip{W_i}{W_j}|\le
+ \min\{r_N^2,\ C(1+M)^2(2^{-5|j-i|/2}+R^{-.00025})\}.
+\]
+Sum each row using $r_N^2$ for the first $C_1 N$ distances. Choose $C_1$ with $(5/2)C_1\log2>2\kappa$. The geometric tail is $o(r_N^2)$ and so is $(1+M)^2 R^{-.00025}\log R$. The row bound $O((1+N)r_N^2)$ controls the operator norm. Taking a square root and applying the denominator estimate proves (S1).
+
+\status{The estimate controls one whole span, including cancellation. At each scale it uses a new pair of spatially resolved readings. Iterating a decoder on its own output for free would be a different assumption.}

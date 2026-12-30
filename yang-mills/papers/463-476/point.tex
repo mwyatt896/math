@@ -1,0 +1,66 @@
+\pagehead{CDLXXVI \quad / \quad 1}{Go back to one elementary plaquette}
+The preceding probes change with $\beta$. We now obtain a slower quantitative rate for the original single real plaquette of CDLXIX. Let $\Gamma_j$ be the connected correlation of $\beta V_p$ with its translate by $je_4$, $p$ of orientation 12. For large $\beta$ let $M=\lfloor\beta^{1/4}\rfloor$. On periodic tori of shortest side at least $40M$, for $0\le j\le M/4$,
+\[
+ \boxed{\left|\Gamma_j-\tfrac D2 C_j(0)^2\right|\le C\beta^{-1/8}.}\tag{P24}
+\]
+Here $C_j$ is from (T3). This comparison is additive. Its use at large lag will require the main term to exceed its error.
+
+\sub{One point source}
+For a unit color and face coordinate $f$ at either of the two points $x_0$, put
+\[
+ g(x)=\chi((x-x_0)/M)(\Delta^{-1}f)(x),
+ \quad h=d^*g,\quad z=dg,\quad \epsilon=f-\Delta g .
+\]
+The scalar lattice Green function in dimension four obeys
+$|\nabla^k G(x)|\le C(1+|x|)^{-2-k}$ for $k=0,1,2$. To verify this, split the Fourier multiplier near zero by smooth dyadic shells of radius $\rho=2^{-m}$. Rescaling a shell to unit size gives bounded derivatives after division by $\rho^{k-2}$. Integrating by parts six times bounds its contribution by $C\rho^{2+k}(1+\rho |x|)^{-6}$. Sum the two geometric tails at $\rho |x|=1$. The part away from zero is smooth periodic.
+
+Consequently $B(h)+B(z)\le CM^{3/2}$ by summing shell volumes, $\|h\|_\infty\le C$, and $|\epsilon_x|\le CM^{-4}$ on an annulus of radius $O(M)$, zero elsewhere. Both tests see the exact $dh=\Pi f$ since both are deep inside the cutoff.
+
+\pagehead{CDLXXVI \quad / \quad 2}{How to cancel the residual of a point source}
+We detail the parity issue. On an odd period, reflection in a vertex slice has one opposite bond cut. In the proof of (P1) subtract the midpoint link from each transported end link and expand their squared difference. The cross inner product is nonnegative in expectation by the positive kernel at the opposite cut, as in CDLXIX, part 3. The short end paths avoid this cut. This proves the doubling estimate for the lengths needed here. For the face sign at even separation the central cut crosses links and the opposite cut is a vertex slice. Set the crossing links to identity as in CDLXX, part 3 and condition on the opposite slice. Positivity gives the same sign. The period margins above keep the compared paths away from the far cut. No parity restriction is needed in this section.
+
+Let $P$ be a monomial of degree at most three in unit color coordinates at the two points. The crude bound $\|\epsilon\|_1=O(1)$ would be insufficient. Instead we claim
+\[
+ \big|\E[P\langle\epsilon,X\rangle]\big|
+       \le C M^{-1/2}.
+\]
+Choose the coordinate order $4,3,2,1$. Group the annulus into $O(M^3)$ lines parallel to axis 1. Along each line all paths first reach the same vertex at first coordinate zero and then use straight segments. Thus between any two bases on the line the connecting transport is precisely the straight one after cancellation of backtracking. In particular, no change of frame has to be estimated here.
+
+In each line split the real weights into positive and negative parts. For either part the squared $L^2$ norm of the vector sum in the straight frame is at most $C\sum_x|\epsilon_x|^2\le C M^{-7}$ by the nonpositive inner products from CDLXX, part 3. A common rotation does not change this norm. Pair with $P$ by Cauchy--Schwarz and add over the lines to prove the claim.
+
+\pagehead{CDLXXVI \quad / \quad 3}{Recover the Wick moments with an error}
+Let $Y_i$ enumerate the $2D$ color coordinates of the two transported faces, using unit tests $f_i$. Set $Q_{ik}=\langle f_k,\Pi f_i\rangle$, including identity in color. For $f=f_i$ the Ward calculation gives
+\[
+      \E[Y_iP(Y)]=\sum_k Q_{ik}\E[\partial_k P(Y)]
+         +O(M^{-1/2}+M^{3/2}/\sqrt\beta).\tag{P25}
+\]
+Here the constants can depend on the fixed monomial. Use $\E[P D_h(\beta S)]=\E D_h P$. In (P5) any extra factor $P$ is allowed in expectation. The Taylor remainder requires a moment of the scaled plaquette distance times $P$. The rotation term needs Cauchy--Schwarz on a single transformed link distance against $P X_p$. All such moments are bounded by (G1) and H\"older, without requiring independence. The same reasoning in (P3) controls $\E[P\langle z,dX\rangle]$. The cost of these two replacements is $O(M^{3/2}/\sqrt\beta)$. Part 2 controls the residual.
+
+In $D_h P$ apply the product rule and (P6) for each unit test with the remaining factors. Each incidence costs $O(\sqrt{M/\beta})$ and the path sum is $O(M/\sqrt\beta)$ by boundedness of $h$. The main derivative is $Q_{ik}$ by part 1. This proves (P25).
+
+Induction on degree up to four now gives the centered Gaussian Wick moments with covariance $Q$ to error $O(\beta^{-1/8})$. The covariance of the two half squared norms is therefore $D C_j(0)^2/2$ to that accuracy. Finally,
+\[
+      |\beta V_p-|X_p|^2/2|\le C\beta d_\rho(U_p,1)^3
+\]
+by Taylor expansion and compactness. Its $L^2$ norm is $O(\beta^{-1/2})$ by (G1). This proves (P24) for the real Wilson action density itself.
+
+\pagehead{CDLXXVI \quad / \quad 4}{Two lags remove a logarithmic loss}
+For any infinite-volume state obtained as a limit of periodic Wilson tori at fixed $\beta$, let $m_\beta$ be the axial inverse length in (T6), allowing zero. Then at sufficiently large $\beta$,
+\[
+                       \boxed{0\le m_\beta\le C\beta^{-1/64}.}\tag{P26}
+\]
+The bound is uniform over those limits. It uses the same elementary spatial plaquette at every $\beta$.
+
+\sub{Proof}
+Let $j=\lfloor c\beta^{1/64}\rfloor$. From (T3) and the asymptotic below (T4) the leading term $D C_k(0)^2/2$ lies between $a_1 k^{-8}$ and $a_2 k^{-8}$ at $k=j,2j$ for positive constants. Choose $c$ small enough that the error in (P24) is at most $a_1(2j)^{-8}/2$. For large $\beta$ both lags satisfy the required cutoff. Pass to each periodic limit at that coupling. The ratio $\Gamma_{2j}/\Gamma_j$ is now bounded below by a positive constant independent of $\beta$ and the state.
+
+By the positive moment representation of CDLXIX,
+\[
+ \frac{\Gamma_{2j}}{\Gamma_j}
+ =\frac{\int x^{2j}\,d\nu_\beta(x)}{\int x^j\,d\nu_\beta(x)}
+ \le(\sup\operatorname{supp}\nu_\beta)^j=e^{-jm_\beta}.
+\]
+Take logarithms. Comparing the later lag with the earlier lag cancels the factor $j^{-8}$ which a comparison with the variance would have retained.
+
+\status{The axial correlation length of this real trace is at least a constant times $\beta^{1/64}$, with the convention that it is infinite if the inverse length is zero. This leaves strict positivity at each fixed coupling open. The stronger exponent in (P14) concerns the full transfer gap, with a different source and order of limits.}
+

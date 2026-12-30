@@ -1,0 +1,92 @@
+\pagehead{CDXXXVII \quad / \quad 1}{A gap hidden by the derivative test}
+In this control model the exact boundary losses recover the full physical rate with a growing band. Even the generator test behind (H3) with its exact denominator can give rate zero. Changing which derivatives enter the test recovers the rate. All claims in this section concern a nearest-neighbor transfer on a fixed two-dimensional torus.
+
+\sub{The physical variable and an extra angle}
+Use probability Haar in coordinates $(x,y)$ modulo $2\pi$. Take stride one, $a=1/b$, $N=b$ and
+\[
+ \theta=x+\frac{\sin(Ny)}N,\qquad
+ p_t(v)=\sum_{q\in\mathbb Z} e^{-tq^2}e^{iqv}.
+\]
+The single-step transition density is $p_a(\theta'-\theta)$. The coordinate change to $(\theta,y)$ preserves Haar. Thus $\theta$ follows circle heat flow, and the $y$ variables are independent uniform angles, independent of the whole $\theta$ path. The kernel is strictly positive, reversible and positive semidefinite. Its nonzero eigenvalues are $e^{-aq^2}$, so on the nonzero spectral support the first excitation in physical units is exactly one. Use the periodic law on $Rb$ steps, taking $b$ to infinity before the integer duration $R$ tends to infinity.
+
+Fix $F=e^{ix_0}$ and $G=e^{ix_0}-e^{ix_b}$. Integrating the two extra angles gives $c_N(e^{i\theta_0}-e^{i\theta_b})$, where $c_N=\int e^{-i\sin(Ny)/N}\,dy/(2\pi)\to1$. In particular the separated correlations of $F$ converge to $e^{-t}$ at positive physical time $t$ in the ordered limits.
+
+\sub{The forecast on the two endpoints}
+For $j\ge1$ set $t=aj$, $u=\theta_{-j}$, $v=\theta_{b+j}$ and
+\[
+ d_t=p_{1+2t}(v-u),\qquad
+ n_t=e^{t(\partial_u^2+\partial_v^2)}
+                 [(e^{iu}-e^{iv})p_1(v-u)] .
+\]
+Then $H_j=c_N n_t/d_t$ by integrating the two intervening segments. Write $H_0=c_N(e^{i\theta_0}-e^{i\theta_b})$ for the angle projection when the margin is zero. Its exterior predictions at positive margins are still $H_j$.
+
+\pagehead{CDXXXVII \quad / \quad 2}{The obstruction survives exact integration}
+Write $h_t=n_t/d_t$. The endpoint density relative to probability Haar in $u,v$ is $d_t w_t$ with $w_t=p_{R-1-2t}(v-u)/p_R(0)$. The return factor matters. With angular derivatives in $u,v$ put
+\[
+ V_j=c_N^2 v_R(t),\quad v_R(t)=\int |h_t|^2 d_t w_t,\qquad
+ D_j^{\rm ang}=c_N^2\int|\nabla h_t|^2 d_t w_t.
+\]
+On $0\le t\le k$ with $R>2k+2$, these functions and their fixed-order derivatives are bounded since $d_t$ is positive. Both $v_R$ and the angular gradient integral are strictly positive. Indeed $n_t$ is nonzero by injectivity of heat flow and is antisymmetric. The two forward heat equations for $n_t,d_t$ and the backward one for $w_t$ give
+\[
+ (\partial_t-\Delta)(|n_t|^2/d_t)=-2d_t|\nabla h_t|^2,\qquad
+ V_j-V_{j+1}=2aD_j^{\rm ang}+O_{k,R}(a^2).
+\]
+The second assertion follows by integration by parts and Taylor expansion.
+
+\sub{Using every coordinate}
+For a two-endpoint update use the flat $(x,y)$ generator $L=\Delta+\nabla\log W\cdot\nabla$ in the conditional density $W$ of those endpoints. One can also first integrate out the intervening spins in an inward band. In either case $W$ depends on each endpoint only through its physical angle. For the two endpoint sites $i$,
+\[
+ LH_j=\sum_i\left[(1+\cos^2(Ny_i))
+  (\partial_{\theta_i}^2 H_j+\partial_{\theta_i}\log W\,\partial_{\theta_i}H_j)
+        -N\sin(Ny_i)\,\partial_{\theta_i}H_j\right].
+\]
+The sine terms are orthogonal to the rest and to one another by uniformity of the extra angles. Thus
+\[
+ \E\|\nabla_{x,y}H_j\|^2=\tfrac32D_j^{\rm ang},
+ \qquad \E|LH_j|^2\ge\tfrac12 N^2D_j^{\rm ang}.
+\]
+The ratio of the squared first quantity to the second is at most $9D_j^{\rm ang}/(2N^2)$. Its sum through $kb-1$ is $O_{k,R}(b^{-1})$. Since $V_{kb}$ stays positive at fixed $k,R$, (R) gives zero rate from this test, also after grouping by Cauchy--Schwarz.
+
+\pagehead{CDXXXVII \quad / \quad 3}{A change of derivatives repairs the test}
+Take both inward bands of $s\le j$ spins each. Conditional on their exterior, integrate out all but the two outer endpoints. The density there is a product of factors of the form $p_a(\theta-l)p_{sa}(r-\theta)$ up to normalization, with exterior angles $l,r$. Use only the derivative in $x$ at each endpoint. This is exactly the derivative in $\theta$ at fixed $y$. The resulting conditional generator integrates to zero also given the band exterior, so it is an admissible test of the full residual $u_{j,s}$.
+
+By the wrapped Gaussian formula,
+\[
+       -(\log p_\tau)''\le1/(2\tau).
+\]
+Indeed $p_\tau$ is proportional to the sum of translates of $e^{-v^2/(4\tau)}$, as seen from the Fourier coefficients. The second derivative of log sum adds a nonnegative variance to $-1/(2\tau)$. The integrated generator identity on the flat torus, or two integrations by parts as in (H3), therefore gives
+\[
+ u_{j,s}\ \ge\ L^{\rm ang}_{j,s}
+  :=\frac{(D_j^{\rm ang})^2}
+ {B_j^{\rm ang}+(1+1/s)D_j^{\rm ang}/(2a)}
+   =2a\frac{s}{s+1}D_j^{\rm ang}+O_{k,R}(a^2)
+\]
+where $B_j^{\rm ang}=\E\|\nabla^2_{\theta}H_j\|_{\rm HS}^2$ is bounded at fixed $k,R$. The error is uniform in $s$. This estimate uses the conditional law of the endpoints after the other band spins have been integrated, so only the two exterior distances $1,s$ enter.
+
+\sub{An upper bound from the same information}
+The predictions $H_{j-s}$ and $H_{j+1}$ are both known outside the bands. Use their linear combination with weights $1/(s+1),s/(s+1)$ to approximate $H_j$. Orthogonal increments of the nested projections give
+\[
+ u_{j,s}\le
+ \frac{(V_{j-s}-V_j)+s^2(V_j-V_{j+1})}{(s+1)^2}
+ =2a\frac{s}{s+1}D_j^{\rm ang}+O_{k,R}(a^2).
+\]
+The backward Taylor remainder is $O_{k,R}((sa)^2)$ before division. Thus even for growing $s$ this derivative test loses only $O_{k,R}(a^2)$ per step.
+
+\pagehead{CDXXXVII \quad / \quad 4}{Physical rates under the same transfer}
+Put $s_j=\min(j,s)$ where either $s$ is fixed or $s=\lfloor\sqrt b\rfloor$. In the first case let $\omega=s/(s+1)$ and in the second let $\omega=1$. With single-step intervals in (R), either the exact residual $u_{j,s_j}$ or the explicit lower bound $L^{\rm ang}_{j,s_j}$ yields
+\[
+ \lim_{b\to\infty}\mathcal L_k
+       =\omega\log\frac{v_R(0)}{v_R(k)} .
+\]
+Indeed $V_{j+1}$ is bounded below on this fixed range. Replacing each log increment by its linear term costs $O_{k,R}(ba^2)$ in total. The first $s$ terms contribute $O_{k,R}(sa)$ and the remaining ones recover the fraction $s/(s+1)$ of the full telescoping logarithm up to vanishing errors.
+
+As $R\to\infty$, $w_t$ tends uniformly to one on the fixed range. In $n_0$ the Fourier coefficients at $(1,0)$ and $(0,1)$ are $1-e^{-1}$ and $-(1-e^{-1})$, respectively. Every frequency has coordinate sum one. Thus $\|n_k\|_2^2$ is comparable to $e^{-2k}$ for large $k$. Since $d_k\to1$ uniformly, the same holds for $v_\infty(k)$. Consequently
+\[
+ \lim_{k\to\infty}\frac1{2k}\lim_{R\to\infty}
+       \lim_{b\to\infty}\mathcal L_k=\omega .
+\]
+
+\sub{Why this control matters}
+The measured gap is one for the growing band and one half for a single layer. The ambient scalar generator test of part 2 registers zero in both cases. Even its exact denominator includes the extra oscillating second derivative. The angle change has uniformly bounded first derivative and inverse first derivative, while its second derivative grows with the cutoff.
+
+\status{The model isolates a failure of the chosen scalar derivative test. It preserves both a physical gap and a visible field. It does not imply that the same change of coordinates exists for the Wilson gauge action.}

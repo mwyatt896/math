@@ -1,0 +1,220 @@
+\pagehead{DXLIII \quad / \quad 1}{A time scale longer than the local box}
+Work on the physical cylinders again. Let $w$ be any unit spatial weight on the cells, with $C_n(w)$ and $\mu_w$ as in DXLII.4 before the volume limit. Set
+\[
+ \begin{aligned}
+ S_w(t)&=C_0(w)+2\sum_{n\ge1} C_n(w)\cos(nt),\\
+ I_B(w)&=B^2[S_w(0)-S_w(1/B)],\qquad B\ge1,\\
+ M_2&=\sum_{n\ge1} n^2\sum_{y\in\mathbb Z^3}G(y,n)<\infty .
+ \end{aligned}
+\]
+An exact sum of geometric series gives
+\[
+ I_B(w)=\int \frac{2B^2(1-\cos(1/B))(1+\lambda)}
+ {(1-\lambda)((1-\lambda)^2+2\lambda(1-\cos(1/B)))}\,\dd\mu_w .
+                                                                    \tag{F1}
+\]
+Indeed $C_n(w)=\int\lambda^{n-1}\dd\mu_w$ for $n\ge1$. The kernel is comparable, uniformly, to $\min(B^2,(1-\lambda)^{-2})/(1-\lambda)$. For $\lambda<1/2$ both are bounded above and below by constants, and otherwise use $1-\cos(1/B)\asymp B^{-2}$.
+
+At zero frequency $S_w(0)\le\chi$. At $1/B$ use the lower bound from (U5) and drop the nonnegative residual spectrum. Since $G$ is even separately in time and space, $1-\cos s\le s^2/2$ and $G\ge0$ give
+\[
+ \boxed{0\le I_B(w)\le M_2+C B^2
+             (H_\beta+\eta+\|\nabla w\|_2^2).}                    \tag{F2}
+\]
+In detail, decompose $1-\cos(n/B)\cos(q\cdot y)$ into $1-\cos(n/B)$ and a term bounded above by $1-\cos(q\cdot y)$. Sum the latter using the spatial second moment and average in $q$ with the normalized squared weight transform. This explains the coefficient one on $M_2$.
+
+\pagehead{DXLIII \quad / \quad 2}{The gain and its price}
+Equation (F2) uses no time cutoff in the observation box. Write
+\[
+ B_*=(\eta+r^{-4}/\delta)^{-1/2}.
+\]
+Whenever $B_*\ge1$, (F1), (F2) and (L2) give
+\[
+ \mathcal A\sup_{\|w\|_2=1,\ \|\nabla w\|_2\le 1/B_*}
+ \int\frac{\min(B_*^2,(1-\lambda)^{-2})}{1-\lambda}
+                   \,\dd\mu_w(\lambda)\ \lesssim\ 1.              \tag{F3}
+\]
+This works on all spatial volumes satisfying the scale hypotheses. In particular if $\delta\ge r^{-2+\sigma_0}$, then $B_*\asymp r^{1+\sigma_0/2}$. At $\delta=r^{-2}$ the scale remains of order $r$. The estimate can also be used at one coupling with $H_\beta$ retained. No averaging over momenta is needed for an individual Fourier pattern.
+
+\sub{A comparison with earlier choices of radius}
+This gain is relative to the chosen $r$. The same $\beta$ and spatial sizes may allow a larger local radius in XIX if one reduces the slack exponent $\zeta$. For instance $r^{1+\sigma_0/2}$ still fits with a sufficiently small positive slack. Thus (F3) by itself gives no improvement of the ultimate power of $\beta$ available by retuning XIX. Its advantage here is the explicit leading upper coefficient in (F2), which we can subtract.
+
+\sub{Remove the contribution that is already accounted for}
+The next calculation bounds the part of the inverse moment carried by energies at most $1/B$. To subtract the leading coefficient we will compare a finite number of lags with the projection model. For this step we need some control of the size of the spatial observation. Write $J=\|w\|_1^2$, bounded above by the number of sites in its support. For a uniform torus sum $J=v$. This restriction is absent from (F1)--(F3).
+
+\pagehead{DXLIII \quad / \quad 3}{Subtract the early part before testing the band}
+For any integer $1\le N\le B$, set
+\[
+ I_B^{\le N}=2 B^2\sum_{n=1}^N(1-\cos(n/B))C_n(w).
+\]
+Taking temporal Fourier coefficients in (U5), then summing with the spatial weights, gives for every $n$
+\[
+ \left|C_n(w)-\sum_{y\in\mathbb Z^3}
+           G(y,n)\Re\langle w,\tau_y w\rangle\right|
+                          \lesssim \eta+Jr^{-8}.                  \tag{F4}
+\]
+Here $\tau_y$ translates periodically. The compact comparison error has Fourier sup norm $O(\eta)$, hence the same bound for each time coefficient averaged with a probability on the spatial modes. The $W$ contribution costs at most $CJr^{-8}$ by (U1) and the triangle inequality at each endpoint. The reference kernel is periodized only in space.
+
+For the projection model set $C_n^0=\sum_y G(y,n)\lesssim(1+n)^{-5}$. The part of $M_2$ after $N$ costs $O(N^{-2})$. On the first $N$ lags
+\[
+ 0\le n^2-2B^2(1-\cos(n/B))\le C n^4/B^2.
+\]
+Thus the weight replacement costs $O(B^{-2}\log(2N))$. The spatial shift costs at most $CN^2\|\nabla w\|_2^2$ since $1-\Re\langle w,\tau_yw\rangle=\tfrac12\|w-\tau_yw\|_2^2\le C|y|^2\|\nabla w\|_2^2$. Finally sum (F4) with coefficients at most $n^2$. This gives
+\[
+ \begin{aligned}
+ |I_B^{\le N}-M_2|\lesssim{}&
+  N^{-2}+B^{-2}\log(2N)+N^2\|\nabla w\|_2^2\\
+  &+N^3(\eta+Jr^{-8}).
+ \end{aligned}\tag{F5}
+\]
+The difference $I_B-I_B^{\le N}$ is nonnegative. Its estimate uses the cancellation of $M_2$ between (F2) and (F5).
+
+\pagehead{DXLIII \quad / \quad 4}{A smaller late response on a specified class}
+For $\lambda\ge e^{-1/B}$ the kernel in (F1) is at least $cB^2/(1-\lambda)$. Its part through $N$ is at most $CN^3$. When $N\le c_0 B$ with $c_0$ sufficiently small the remaining kernel is therefore at least $c'B^2/(1-\lambda)$. The remaining kernel is nonnegative on the rest of the spectrum as well. Consequently (F2) and (F5) give
+\[
+ \begin{aligned}
+ \int_{[e^{-1/B},1)}\frac{\dd\mu_w}{1-\lambda}
+ \lesssim{}& H_\beta+\eta+\|\nabla w\|_2^2\\
+ &+\frac{N^{-2}+B^{-2}\log(2N)+N^3(\eta+Jr^{-8})}{B^2}.
+ \end{aligned}                                                    \tag{F6}
+\]
+Put $B=r$ and $N=\lceil r^{\sigma_0/2}\rceil$. Suppose
+\[
+ \delta\ge r^{-2+\sigma_0},\qquad
+ \|\nabla w\|_2^2\le\eta,\qquad J\le r^{\,8-5\sigma_0/2}.
+\]
+Then $N^3 Jr^{-8}\lesssim r^{-\sigma_0}$ and $N^3\eta\lesssim r^{-\sigma_0}$ since $\sigma_0\le1/2$. All the controlled terms fit $O(\eta)$. By (L2),
+\[
+ \boxed{\mathcal A\sup_w\sup_{b\ge r} b\,\|\Pi_{1/b}g_w\|^2
+      \ \le\ \mathcal A\sup_w
+       \int_{[e^{-1/r},1)}\frac{\dd\mu_w}{1-\lambda}
+                        \ \lesssim\ r^{-2-\sigma_0}.}             \tag{F7}
+\]
+Here $g_w$ predicts the centered cell sum at the terminal slice. On its band $1-\lambda\le 1/b$, proving the first inequality. The weight supremum uses just the specified unit weights. In particular the uniform pattern qualifies if $v\le r^{8-5\sigma_0/2}$. Under these restrictions (F2) and (F5) also imply $\mathcal A\sup_w|I_r(w)-M_2|\lesssim r^{-\sigma_0}$.
+
+\pagehead{DXLIII \quad / \quad 5}{A flat time window reaches a wider band}
+For integer $B\ge1$, with $h_m(n)=(1-|n|/m)_+$ put
+\[
+             \kappa(n)=2h_{2B}(n)-h_B(n).
+\]
+It is one up to $B$, decreases to zero at $2B$, and lies in $[0,1]$. Its Fourier series has $L^1$ norm at most three in normalized measure, since each triangular sequence has a nonnegative transform of integral one by autocorrelation.
+
+Compute $\sum_n\kappa(n)C_n(w)$ using (U5). The comparison error is $O(\eta)$ by the Fourier norm. The residual contribution has absolute value at most $CBJr^{-8}$ by (U1). In the principal term the spatial shift costs $C\|\nabla w\|_2^2$ by the second moment, and the time window costs $CB^{-4}$ by summing $(1+|n|)^{-5}$ beyond $B$. Subtract this lower bound from $S_w(0)\le\chi$. Every discarded lag contributes nonnegatively to the difference. In particular we retain $2\sum_{n\ge2B} C_n(w)$, whose integrand on $\lambda\ge e^{-1/B}$ is at least $2e^{-2}/(1-\lambda)$. Thus
+\[
+ \boxed{\int_{[e^{-1/B},1)}\frac{\dd\mu_w}{1-\lambda}
+       \lesssim H_\beta+\eta+\|\nabla w\|_2^2+B^{-4}+BJr^{-8}.}   \tag{F8}
+\]
+The Fourier series of $\kappa$ can have either sign. This is why the absolute control on the residual matters.
+
+At $B=\lceil r^{1/2+\sigma_0/4}\rceil$, the right side averages to $O(\eta)$ under the interval and gradient conditions of (F7), for $J\le r^{11/2-5\sigma_0/4}$. Thus for these weights the supremum in (F7) may start at this smaller $B$.
+
+\sub{Change the question}
+An inverse moment is sensitive to even a tiny mass at very low energy. On the next pages we determine the leading weight in a fixed rescaled energy interval without the pressure average. We will use the compact support of the covariance difference once more, this time before taking the spatial momentum limit.
+
+\pagehead{DXLIII \quad / \quad 6}{The cell spectrum at specified momentum}
+Use the unit Fourier pattern $w_q(y)=v^{-1/2}e^{iq\cdot y}$ on cells, and write $g_q$ for its endpoint prediction. Frequencies are in $[-\pi,\pi]^3$ with the allowed discrete values. Define
+\[
+ J_r(q)=\prod_{i=1}^3\min\{L_i,\ r+|1-e^{iq_i}|^{-1}\}.
+\]
+A zero component contributes $L_i$. In addition to the standing hypotheses suppose
+\[
+           b\to\infty,\quad b=o(r),\quad bq\to p\in\R^3,\quad
+                   b^5 J_r(q)/r^8\to0.                            \tag{M1}
+\]
+For any fixed $0\le a<x<\infty$, our conclusion is
+\[
+ \boxed{\displaystyle
+ \lim b^5\|(\Pi_{x/b}-\Pi_{a/b})g_q\|_2^2
+    =\frac{d}{64\pi^2}\int_a^x \mathbf1_{\{u>|p|\}}(u^2-|p|^2)^2\,\dd u .} \tag{M2}
+\]
+In particular at the uniform pattern $q=0$, under $b^5 v=o(r^8)$,
+\[
+          \lim b^5\|\Pi_{x/b}g_0\|_2^2
+                           =\frac{d\,x^5}{320\pi^2}.              \tag{M3}
+\]
+This is a limit along prescribed couplings with no exceptional set. It concerns the spatially normalized sum of centered cells.
+
+\sub{Where the size condition disappears}
+If each component of $p$ is nonzero then $J_r(q)=O(r^3)$, so the last condition of (M1) follows from $b=o(r)$ regardless of the volume. The same holds when each $|q_i|\ge c/r$, even if some $bq_i$ tend to zero. At exact zero momentum we retain a volume condition. For example $L_i\asymp r^{1+\zeta}$ with $0<\zeta<5/3$ permits $b=r^\gamma$ for $0<\gamma<1-3\zeta/5$.
+
+\pagehead{DXLIII \quad / \quad 7}{Sum the remote part before taking the limit}
+Write $C_n(q)=C_n(w_q)$ and let $n/b\to t>0$. For large parameters $n<r$. We claim
+\[
+ \begin{aligned}
+ C_n(q)={}&\sum_{y\in\mathbb Z^3}e^{iq\cdot y}G(y,n)\\
+           &+O\big(n^{-5-2\varepsilon}+r^{-5}+r^{-8}J_r(q)\big).
+ \end{aligned}                                                     \tag{M4}
+\]
+An absolute sum of the pointwise error from (A2) over a whole torus at fixed coupling would use that estimate outside its range.
+
+First take the spatial Fourier sum of the entire residual covariance at lag $n$. By stationarity and Cauchy--Schwarz its modulus is bounded by the variance of the corresponding spatial Fourier sum of $W$ at one time. This is a bounded gauge-invariant local insertion at fixed parameters, with width $O(r)$ in every axis and squared norm $O(r^{-8})$ before summation. Applying (S3) successively proves the bound $Cr^{-8}J_r(q)$. No reflection symmetry of the choice of paths inside $W$ is needed.
+
+Now $DD-WW$ in covariance is zero beyond distance $20r$. Inside that cube the subtracted residual costs at most $Cr^3 r^{-8}$ at this lag. For each pair of constituent faces of the cells, apply (A2) at separation scale $\max(n,|y|_\infty)$, absorbing the bounded shifts. Summing over the inner region costs
+\[
+           C\sum_{y\in\mathbb Z^3}(n+|y|_\infty)^{-8-2\varepsilon}
+                         \le C' n^{-5-2\varepsilon}
+\]
+in errors. The tail of $G$ outside this spatial region costs $O(r^{-5})$. The inner box embeds for sufficiently large $r$. This proves (M4). Under (M1) its error times $b^5$ tends to zero. The comparison is uniform for fixed positive compact ranges of $n/b$.
+
+\pagehead{DXLIII \quad / \quad 8}{Compute the six-orientation factor}
+For spacetime displacement $z=(y,t)$ with $t>0$, set $H(z)=1/(4\pi^2|z|^2)$. The continuum limit of the projection times $b^4$ at lattice displacements asymptotic to $bz$ is
+\[
+ \mathcal P_{ij,kl}
+ =-\delta_{jl}\partial_i\partial_k H+\delta_{jk}\partial_i\partial_l H
+   +\delta_{il}\partial_j\partial_k H-\delta_{ik}\partial_j\partial_l H .
+\]
+Indeed expand $dd^*G_0$ and use the temporal integral on DXXXVIII.9. Each pair of differences gives the corresponding pair of derivatives, with the sign from the adjoint. After rescaling the Green integral is the inverse spatial transform of $e^{-|k|t}/(2|k|)$, equal to $H$ by radial integration. Bounded offsets from face conventions disappear. The integrable bound on that page applies uniformly on compact spatial sets for fixed positive $t$.
+
+This tensor rotates by an orthogonal change of basis on two-forms. At the time axis its six eigenvalues are three copies each of $\pm 1/(\pi^2|z|^4)$ by the Hessian, or DXXXVIII.9. Equivalently it is the exterior square of the reflection $I-2zz^\top/|z|^2$, times $1/(\pi^2|z|^4)$. Its squared Hilbert--Schmidt norm is therefore $6/(\pi^4|z|^8)$. Each cell uses four copies of each orientation with weight $1/4$. We obtain
+\[
+ b^8G(\lfloor by\rfloor,n)\longrightarrow
+             \frac{3d}{\pi^4(|y|^2+t^2)^4}.
+\]
+The summable spatial bound after rescaling is $C_t(1+|y|)^{-8}$. Riemann summation in (M4) now yields
+\[
+ \lim b^5 C_n(q)=\frac{3d}{\pi^4}
+        \int_{\R^3}\frac{e^{ip\cdot y}}{(|y|^2+t^2)^4}\,\dd^3y .  \tag{M5}
+\]
+The factor six counts squared orientation entries. Squaring a sum of amplitudes would give a different leading coefficient.
+
+\pagehead{DXLIII \quad / \quad 9}{Recover the energy distribution}
+Write $s=|p|$. In three spatial dimensions the Fourier integral of $(|y|^2+t^2)^{-2}$ is $\pi^2 e^{-st}/t$. One proof inserts $\int_0^\infty a\,e^{-a(|y|^2+t^2)}\dd a$ and integrates the Gaussian. The remaining integral is $\pi^{3/2}\int_0^\infty a^{-1/2}e^{-at^2-s^2/(4a)}\dd a$. Its derivative in $s>0$ equals $-t$ times itself by $a\mapsto s^2/(4t^2 a)$, and the value at zero fixes the constant.
+
+Apply $-(2jt)^{-1}\partial_t$ at $j=2,3$ in succession. Differentiation is dominated on compact positive $t$ intervals. Formula (M5) becomes
+\[
+ \frac{3d}{8\pi^2t^5}\,e^{-st}\left(1+st+\frac{s^2t^2}{3}\right)
+     = \frac d{64\pi^2}\int_s^\infty e^{-ut}(u^2-s^2)^2\,\dd u .
+\]
+The equality follows by expanding in $u-s$. Since the cell is even in its slab, $C_{m+1}(q)=\langle g_q,K^m g_q\rangle$. Thus all positive integer Laplace tests of the scaled spectral measure converge. Push the measure times $b^5\lambda^{\lfloor b\rfloor}$ to $\lambda^{\lfloor b\rfloor}\in[0,1]$. Its polynomial moments converge, including its mass, to those of the displayed density multiplied by $e^{-u}$ and pushed to $e^{-u}$. Polynomial approximation and absence of boundary atoms permit removal of the weight on each bounded energy interval. As $\lfloor b\rfloor/b\to1$, this proves (M2) and (M3).
+
+\status{The threshold at $u=|p|$ describes the limiting weight of a particular observable. Zero limiting weight below that threshold is consistent with smaller nonzero weights there on every cylinder. There is no exclusion of states and no inference of a physical dispersion relation at fixed continuum energy.}
+
+
+\pagehead{DXLIII \quad / \quad 10}{What the comparison checks}
+\sub{An independent normalization check}
+H. B. Meyer, \href{https://arxiv.org/abs/0806.3914}{Energy-momentum tensor correlators and spectral functions}, equations (2.27), (2.28) and (2.32), computes the scalar channel at leading order in perturbation theory. In the zero-temperature limit at fixed $\omega>0$ away from $|q|=\omega$, the factor $I([1],\omega,|q|,T)$ tends to $\mathbf1_{\{\omega>|q|\}}$. This follows directly from the two integrals in (2.28). Above threshold the first integrand tends uniformly to one. Below threshold the second is exponentially small after integration.
+
+After dividing out the squared trace-anomaly prefactor $(11\alpha_s N_c/(6\pi))^2$, the coefficient in (2.32) is $d_A/[4(4\pi)^2]$ multiplying $(\omega^2-|q|^2)^2$ above threshold. This equals the coefficient in (M2) with $d_A=d$. The shape and normalization therefore have a prior perturbative counterpart. The proposed result to audit here is the limiting statement for actual Wilson cylinder observations under (M1), conditional on the earlier local estimates. We make no claim of priority.
+
+\sub{Additional references}
+M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories} (1977), gives background for the physical transfer. S. Chatterjee, \href{https://arxiv.org/abs/1602.01222}{The leading term of the Yang--Mills free energy} (2016), includes four-dimensional $U(N)$ weak coupling. A leading free energy alone does not justify taking its third derivative. For normal approximation see \href{https://www.sciencedirect.com/science/article/pii/S0167715224003080}{On Stein factors in Stein's method for normal approximation}. The bounds used in (N1) are derived on DXXXVI.4.
+
+The target is that of A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, p. 6. The cutoff scale, observables and units in this volume are insufficient to construct that theory.
+
+\pagehead{DXLIII \quad / \quad 11}{Where the calculation can fail}
+\sub{Three distinctions to preserve}
+The third derivative in (T11) varies the action only in one box. In (R1) the derivative is spatially and temporally uniform and the first Poisson solution enters. Replacing the latter by the former loses a mixed cumulant. The positive correction in (R2) does not give an upper bound on the fourth derivative.
+
+The local comparison in (A2) has an absolute error. The spatial sum in (M4) recovers a relative leading answer at fixed lag ratio only after treating the remote covariance. The discrete mark construction on DXLI.5 has errors invisible at every fixed polynomial moment precision yet can contribute arbitrarily large susceptibility. It is a different theory. A proof using only the preserved estimates would have to work on that product too.
+
+The weight on $\{0<u\le x\}$ in (M2) does not control its integral against $1/u$. For instance a mass $b^{-6}$ at lattice energy $b^{-10}$ disappears in every displayed $b^5$ band test and contributes order $b^4$ to the first inverse moment. This numerical example describes measures only.
+
+\sub{The next Wilson-specific target}
+For $W_0=v^{-1/2}\sum_y W(y,0)$ the sole remote term left in (M4) at uniform momentum is
+\[
+          b^5\,\E[\overline{W_0}\,\tau_{(0,n)}W_0],
+                  \qquad n/b\to t>0,\quad b=o(r).
+\]
+A uniform $o(1)$ estimate would remove the volume constraint of (M3). A sufficient stronger target is $\|W_0\|_2^2\le C r^{-5}$ for all admissible volumes. The current proof gives $Cvr^{-8}$. Assess spatial cancellation in the residual itself before appealing to a pressure derivative. One must retain estimates on much longer times separately for any inverse moment claim.
+
+\status{The working proofs were checked by rederivation and finite diagnostics. The latter test identities and examples. They cannot certify the uniform inequalities or the previous volumes. No formal verification, continuum construction or proof of a positive physical gap is claimed.}
+

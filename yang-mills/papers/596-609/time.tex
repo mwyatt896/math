@@ -1,0 +1,68 @@
+\pagehead{DCVI \quad / \quad 1}{Add time to the same spatial record}
+Keep the band and grid of DCV. With $J$ consecutive time samples allow vectors
+\[
+       \widehat Z=\sum_{m=0}^{J-1}K^{mh} Z_h[p_m]                 \tag{T1}
+\]
+with independent finite real cosine polynomials. By the Markov property this is a terminal prediction of slab readings taken $m$ whole widths earlier. The current slab counts as sample one. Measure limiting relative error as on DCV.1 and take its infimum over these polynomials at fixed $J$. We say recovery is possible if that infimum is zero. Coefficient sums may grow. DCIII.10 rules out interpreting recovery as equality for a fixed finite stencil.
+
+Put $a=\theta x/2$. For $y$ in the folded cube $(0,\pi)^3$ define
+\[
+ r_j(y)=|y+2\pi j|,\qquad
+ \mathcal I_a(y)=\{\{j,l\}:j,l\in\mathbb Z^3,\ r_j+r_l<2a\}.
+\]
+Pairs are unordered and repetitions are allowed. The full answer for the number of consecutive samples in the limiting problem is
+\[
+ \boxed{J_*(a)=\mathop{\rm ess\,sup}_{y\in(0,\pi)^3}
+                     |\mathcal I_a(y)|.}                           \tag{T2}
+\]
+The upper bound follows by interpolation. The matching lower bound for general $a$ needs the noncancellation argument in DCVII. We give a separate elementary proof for the first jump:
+\[
+ \boxed{\begin{aligned}
+  0<a\le\pi &: \quad J_*=1,\\
+  \pi<a\le\sqrt2\,\pi &: \quad J_*=7 .
+ \end{aligned}}                                                    \tag{T3}
+\]
+The jump concerns accuracy arbitrarily close to zero for a fixed band. The six additional contributions can have small integrated mass just above threshold.
+
+\pagehead{DCVI \quad / \quad 2}{How a pair gives a linear condition}
+Fold the first momentum in (S3) by taking residues of $\theta k$ modulo $2\pi$, then reflecting coordinates to $(0,\pi)^3$. Apply the same reflections to the other momentum. Off null seams, the representatives are
+\[
+  k=(y+2\pi j)/\theta,\qquad p=-(y+2\pi l)/\theta,\qquad
+  \xi=2\pi(j-l)/\theta .
+\]
+Every ordered pair occurs by the reciprocal sum. The cosine polynomials have the same values at either argument. Interchange and reflections with equal conditions can be grouped by adding their positive weights. Define
+\[
+ z_{jl}=e^{-(r_j+r_l)},\qquad
+ P(y,z)=\sum_{m<J}p_m(y)z^m,\qquad
+ d_{jl}(y)=
+ \begin{cases}
+       1/L(y+2\pi j)&j=l,\\
+       0&j\ne l .
+ \end{cases}                                                      \tag{T4}
+\]
+Here $z_{jl}$ is the limit of the eigenvalue of $K^h$. For $j=l$ the fine vector is present and (S4) gives the scalar ratio $L$ of DCV.2. For $j\ne l$ the fine vector is absent. Therefore the squared relative error is exactly the integral over the folded cube of
+\[
+            \sum_{\{j,l\}\in\mathcal I_a(y)}
+                   w_{jl}(y)|P(y,z_{jl})-d_{jl}(y)|^2 .          \tag{T5}
+\]
+The weights are the diagonal integrands of (S3) for the coarse vector with Jacobian $\theta^{-3}$, summed over the copies and divided by $d x^5/(320\pi^2)$. They are finite integrable and strictly positive almost everywhere by (S1)--(S2). Also $\int\sum w_{jl}|d_{jl}|^2=1$. The latter fact matters where $L$ becomes small.
+
+\pagehead{DCVI \quad / \quad 3}{Interpolate first, then approximate in space}
+Only finitely many indices can occur throughout the cube at fixed $a$. Except on a null set the nodes for distinct unordered pairs are distinct. Indeed a relation between two sums of distances holding on an open set would continue to all of real three-space off the finite set of foci by real analyticity. The cusp of $|y+2\pi j|$ at its focus requires the same multiplicity on each side. Thus no such relation holds unless the pairs agree. A nonzero real analytic function has zero set of measure zero. The same argument disposes of the cutoff boundaries.
+
+Let $J$ be the right side of (T2). At each regular point interpolate (T4) on its active list by the unique polynomial of degree less than the list length, using zero for an empty list. The coefficients are measurable by the finite Lagrange formula. Set them \emph{all} to zero wherever their maximum exceeds $M$. The squared cost there is the fine target weight alone, which tends to zero in integral by dominated convergence. This avoids any condition-number assumption on nearly coincident nodes.
+
+Approximate each bounded coefficient in $L^2((\sum w_{jl})\dd y)$ by polynomials in $\cos y_1,\cos y_2,\cos y_3$. Continuous functions are dense for the finite measure, and these coordinates separate points of $[0,\pi]^3$. Polynomial approximation and the cosine multiplication formula give finite stencils. Since $0\le z\le1$, Cauchy--Schwarz bounds the extra squared error by $J$ times the sum of the coefficient errors squared in that space. This proves sufficiency.
+
+\status{This construction uses one spatial grid and a finite number of time slices at spacing $h$. No continuum momentum labels or arbitrary functions of the transfer spectrum are available to the implemented decoder in (T1). The interpolation uses the limiting measure to choose its scalar coefficients.}
+
+\pagehead{DCVI \quad / \quad 4}{Why the first jump is from one to seven}
+Since $r_0$ is the smallest radius, any active index satisfies $2\pi|j|\le r_j+r_0<2a$. At $a\le\pi$ only the central index remains, and (P1) applies. If $\pi<a\le\sqrt2\,\pi$, only $0,\pm e_i$ remain. Distinct nonzero indices cannot pair since $2\pi|j-l|\le r_j+r_l$ and their difference has length at least $\sqrt2$.
+
+There are at most six mixed rows and at most one noncentral diagonal. Indeed two such diagonals would also give a mixed pair of distinct nonzero indices. A noncentral diagonal must be at $-e_i$ and requires $y_i>2\pi-a$. This excludes $\{0,+e_i\}$ since $r_0+r_{+e_i}\ge 2\pi+2y_i>2a$. Including the central diagonal, the count never exceeds seven.
+
+Near the origin all six mixed rows and the central diagonal are active. Their nodes are distinct almost everywhere. A polynomial of degree at most five cannot vanish on those six nodes and be nonzero at the remaining one. In fact any six distinct nonnegative integer powers are insufficient for a fixed choice of exponents. A nonzero sum of $m$ powers has at most $m-1$ distinct positive zeros by dividing by its lowest power and applying Rolle's theorem inductively.
+
+At each such regular point the attainable list of values is a closed finite-dimensional subspace. Its weighted squared distance to the target is strictly positive. Integrate this measurable least-squares distance over that positive-measure set. Even arbitrary measurable spatial coefficients cannot remove this cost. Together with page 3 this proves (T3).
+
+\status{Each choice of sampling times is held fixed while improving spatial accuracy. If the lags themselves can move to infinity as accuracy increases, the infimum can change. DCVII treats this distinction.}

@@ -1,0 +1,266 @@
+\pagehead{DLXXII \quad / \quad 1}{Match the local response to the pressure}
+Work on the physical Wilson cylinder under XXII (Y1)--(Y10a), with even spatial periods. Fix an integer $t$ and take
+\[
+ \beta_0\ge t^{3.80},\qquad \beta_0\le\beta\le2\beta_0,
+ \qquad L_{\min}\ge C_* t
+\]
+with $C_*$ sufficiently large. Let $D$ be the centered scalar cell, $W$ its conditional expectation beyond radius $6t$ about its center, and $A(0)=(S_{DD}-S_{WW})(0)$ at zero spacetime momentum. The coupling mean $\mathcal A$ is uniform on the indicated interval. We claim
+\[
+                 \boxed{\mathcal A S_{WW}(0)\lesssim t^{-4}.}    \tag{V1}
+\]
+The result applies also to any translated centered local representative of radius $O(t)$ and norm $O(t^{-4})$ agreeing with $D$ against all tests outside a fixed multiple of $t$. In particular one may use the shell square plus the conditional correction of XXII, DLIV.1, with (Y10) at the present power.
+
+\sub{Two estimates to be matched}
+Let $e=-\beta p'$ be the mean uncentered cell for cylinder pressure $p$. We will construct a finite sum $a_t(\beta)=\sum_k c_{k,t}\beta^{1-k}$ with coefficients independent of $\beta$ such that
+\[
+ e=a_t+O(t^{-4}),\qquad
+ A(0)=a_t-\beta a_t'+O(t^{-4}).                                  \tag{V2}
+\]
+This retains any correction of order $\beta^{-1}$ in both comparisons. No differentiation of a bounded error is needed. We will use the integration rule of DLXIX with two different radii. Its terminal products require a separate bound on their covariance with the entire action of a box. We prove this first.
+
+\pagehead{DLXXII \quad / \quad 2}{Test an extensive action by smooth readings}
+Put $B=\sqrt\beta$, $R=\lfloor t^{.85}\rfloor$. Work in embedded boxes of radius $Ct$ for fixed $C$, enlarging them by fixed factors when needed. Use a common coordinate tree, and consider a finite product $Y$ of readings
+\[
+      U_f=\langle f,X^u\rangle,\qquad
+      \|f\|_\infty\le C s^{-4},\qquad s\in\{R,t\}.
+\]
+Each array is supported in a box of radius $Cs$ whose center can be anywhere in the common box. Let $N(Y)=\prod_f s_f^{-2}$, counting multiplicities. For any set $\mathcal B$ of faces in the box, put $M_{\mathcal B}=\sum_{i\in\mathcal B}E_i$. The needed bound is
+\[
+       |\E Y|+|\Cov(M_{\mathcal B},Y)|\lesssim N(Y).              \tag{V3}
+\]
+Constants may depend on the fixed degree. The covariance uses ordinary multiplication. The moment estimate $\|Y\|_m\lesssim_m N(Y)$ follows by H\"older and XXII, DLVI.1. To use that estimate for a box far from the root, move the whole vector reading to a nearer tree by (Y2) at scale $Ct$ since $\|f\|_2\lesssim s^{-2}$. The connector preserves the vector norm.
+
+For a face $i$ use the divergence-free point variations $D_i$ in their own rooted frames with cutoff radius $t$ or $R_*=\lfloor t^{.94}\rfloor$. Include all basis colors. Set
+\[
+ d_1(Y)=\Big(\sum_i\|D_iY\|_m^2\Big)^{1/2},\qquad
+ d_2(Y)=\sum_i\|D_i^2Y\|_m .
+\]
+Use the needed enlarged box for these sums. We show $d_1(Y)+d_2(Y)\lesssim_m N(Y)$. Only fixed $m$ are needed, increased as necessary in products.
+
+
+\pagehead{DLXXII \quad / \quad 3}{Keep the leading derivative deterministic}
+For one color of the variation, let $O_{ix}$ rotate its inserting direction into the reading frame as in XXI, DLI.2. Put $J_{ji}=(da_i)_j$ and $k(z)=(1+|z|)^{-3}$. Then
+\[
+ D_i U_f=(J^\top f)_i\,\Omega_i+\epsilon_i,\qquad
+ \|\epsilon\|_{\ell^2 L^m}\lesssim_m t^{-.25}s^{-2}.              \tag{V4}
+\]
+Here $\Omega_i$ is the selected component of the unit vector rotated by $O_{ii}$. The matrix $J$ has bounded two-norm at either cutoff. Indeed its columns are $P\Delta(\chi G_0\delta_i)$, the projection applied to columns of a translation-invariant convolution with bounded one-norm by the cutoff commutator bound. All these estimates are on the unwrapped boxes.
+
+In the direct derivative of XXII, DLV.3, replace $O_{ij}$ by $O_{ii}$ at cost $O_m(t^{1.53}/B)$ per rotation in moment norm. This uses the same link estimates for the unrotated original fields since changing the initial color acts on the right by an orthogonal matrix. Absolute convolution for $J$ costs $O(\log(2t))$ and the other direct error costs $O_m(t^{1.53}/B)$ per unit test. The grouped path derivative costs $O_m(t^{1.5+.12}/B)$ per unit test by (Y1). These three bounds prove (V4).
+
+In particular $d_1(U_f)\lesssim_m s^{-2}$. The same bound holds after rotating the variation colors as in XXII, DLV.2, for first derivatives. For later use, if any such point field at $j$ hits $\Omega_i$, its derivative costs $O(B^{-1})$ uniformly. Indeed $\Omega_i$ uses the coordinate connector to $i$, with the kernel $k$ summable on every straight piece.
+
+\pagehead{DLXXII \quad / \quad 4}{Second derivatives along a single color}
+We need the second derivative only in the original $i$-rooted field, at radius $t$. We give the argument also for the smaller radius. For a single log $X_j$ in the reading tree,
+\[
+           \sum_i\|D_i^2 X_j\|_m
+                   \lesssim_m (t^{1.53}+t)/B^2\lesssim t^{-2}.
+\]
+Indeed freeze the reading frame at the configuration and differentiate first only the four links of the face. The inserted directions are constant along their own flow as in XXI, DLI.2. When the four links are identity and the four rotations of the color agree, the second derivative vanishes. The product then follows a single one-parameter subgroup. Smoothness of the log extension, the link estimates and neighboring rotations bound the direct second derivative by $C_m k(i-j)^2 t^{.53}/B^2$.
+
+Write $\Phi_{ij}$ for the sum of $k(i-x)$ on the reading path to $j$ and local stencil. Its column square sum is $O(t)$ and $\sum_i k(i-j)\Phi_{ij}=O(1)$ by XXI, DLI.2. Two derivatives on the transport cost $O_m(\Phi_{ij}^2/B^2)$, using bounded log moments. The mixed derivative is a bracket. For its principal part the path generator and direct term would be parallel if all their rotations agreed. Subtract the rotation at $j$ along the path. The cost is bounded by
+\[
+             C_m \Phi_{ij} k(i-j)(t^{1.53}+t^{.53})/B^2,
+\]
+including the direct first-derivative error. This proves the asserted sum. It gives $d_2(U_f)\lesssim s^{-2}$ since $\|f\|_1\lesssim1$.
+
+The product rule, Cauchy--Schwarz for two first derivatives, and H\"older now prove both derivative bounds for $Y$ on page 2. All estimates apply to subproducts, including the constant one.
+
+
+\pagehead{DLXXII \quad / \quad 5}{A summed version of the exterior bound}
+For each $i$ at the full cutoff $t$ write $\tau_i=X_i-D_i M$ componentwise in its own frame. Take $L_i$ from XXII, DLVI.5 and set $F_i=L_i+\tfrac12|\tau_i|^2$. We claim
+\[
+                 \sum_{i\in\mathcal B}|\E[Y^\circ F_i]|
+                           \lesssim N(Y).                        \tag{V5}
+\]
+The test need not be exterior. We track the extra derivatives in the proof of (Y10). Put $b_j=\sum_u\|D_j^uY\|_4$ for the radius $R_*$ fields. Then $\|b\|_2\lesssim N(Y)$, $\|b\|_1\lesssim t^2N(Y)$. Every rotated version of a first derivative costs at most $C b_j$ in fourth norm.
+
+In (Y8), using indices $i+j,i+k$ relative to $i$, the extra cost is $C b_{i+j}$ by differentiating the test. For the extension to four factors it is at most $C$ times the sum over their indices, by the same induction. The other costs are unchanged with factor $N(Y)$. After summing absolute values over $i$, this is precisely the original bound with prefactor $C t^4 N(Y)$ because
+\[
+                    \sum_i b_{i+j}\lesssim t^2 N(Y)
+                          \le t^4 t^{-1.88}N(Y).
+\]
+The deterministic coefficient tensors in the Hessian correction and in the principal quadratic term of (Y9) are translates for each face orientation and shell choice. Thus one may sum $i$ first for each relative index list. This justifies using the two weighted coefficient sums of DLVI.4 with the new test. All estimates not differentiating $Y$ carry over directly by H\"older.
+
+\pagehead{DLXXII \quad / \quad 6}{When the first integration hits the test}
+In the proof of (Y9) write the larger nonlinear test at scale $s$ as
+\[
+       Z_{i,s}=\sum_j c_j\langle F_{i,j},X_{i+j}\rangle
+\]
+in the tree rooted at $i$. Here the coefficients have one-norm $O(s)$, $\|F_{i,j}\|_m\lesssim_m s^{.53}/B$ and $\|Z_{i,s}\|_m\lesssim_m 1/B$. Suppress the bounded number of stencil and color choices. The extra derivative on $Y$ when integrating its log, summed over $i$ against a second nonlinear test or a shell reading $T_i$, costs at most
+\[
+ C(s^{.53}/B)(B^{-1}+t^{-2})\sum_j |c_j|\sum_i b_{i+j}
+                  \lesssim t^{-.27}N(Y).
+\]
+This includes the $Z_{i,s} T_i$ calculation of DLVI.4. No further derivative is applied to these extra terms. There are only $O(\log^2(2t))$ choices of the two radii. Finally $|\E[Y^\circ |T_i|^2]|\lesssim t^{-4}N(Y)$ per face by fixed moments. This proves (V5) by the full decomposition in DLVI.5--6.
+
+\sub{The exact response to a nonexterior test}
+Twice integrating the original point field, or expanding XX (T4), gives
+\[
+ \Cov(E_i,Y)
+   =\E[Y^\circ F_i]+
+     \sum_u\E[\tau_i^u D_i^uY+\tfrac12(D_i^u)^2Y].
+\]
+The second derivatives are paid for by page 4. For the first derivatives use (V4) on each factor of $Y$. Its error contribution summed over $i$ is
+\[
+                O\big(t^2 t^{-1.90}t^{-.25}N(Y)\big)
+\]
+by $\|\tau_i\|_m\lesssim_m B^{-1}+t^{-2}\lesssim t^{-1.90}$. The leading contribution needs one further integration.
+
+
+\pagehead{DLXXII \quad / \quad 7}{A leading derivative paired with a point error}
+If the derivative hit $U_f$ at scale $s_f$, denote the product of the remaining factors by $Y'$. Put $\alpha_i=(J^\top f)_i$. Thus $\|\alpha\|_2\lesssim s_f^{-2}$ and the quantity to estimate is
+\[
+             \sum_{i\in\mathcal B} |\alpha_i|\,
+                            |\E[\tau_i^u\Omega_i Y']|.
+\]
+Use (Y7) for $\tau_i^u$. The term $T_i$ and the remainder cost $O(N(Y))$ together since $\|\alpha\|_1\lesssim t^2s_f^{-2}$ and $t/B^2\lesssim t^{-2}$.
+
+For each $Z_{i,s}$ integrate its log with cutoff $R_*$ as on page 6. The point error, the diagonal derivative (Y4b) and the derivative on $\Omega_i$ cost at most
+\[
+  C t^2 s^{1.53}(t^{-1.88}/B+B^{-2}) N(Y)
+                        \lesssim t^{-.25}N(Y).
+\]
+For the derivative on $Y'$ use $b'_j=\sum_u\|D_j^uY'\|_4$ at the smaller cutoff. Cauchy--Schwarz gives
+\[
+ C(s^{.53}/B)\sum_j |c_j|\sum_i|\alpha_i| b'_{i+j}
+ \lesssim C(s^{1.53}/B)\|\alpha\|_2 N(Y')
+ \lesssim t^{-.37} N(Y).
+\]
+Both bounds sum over the dyadic radii. This proves (V3).
+
+\sub{Why a moment bound alone would lose powers}
+For two smooth readings at scale $t$, even a variance of order $t^4$ for the box action would give only $O(t^{-2})$ by direct Cauchy--Schwarz. The extra two powers in (V3) come from summing the first derivatives over the face whose action is being tested.
+
+\pagehead{DLXXII \quad / \quad 8}{Expand the mean and the response together}
+Fix one source face $p$. Use a common tree rooted there for all logs. Let the action test $M_{\mathcal B}$ include the full support of every variation in the finite expansion below, including all incident plaquettes. For a product $P$ of scaled logs put
+\[
+       \mu(P)=\E P,\qquad \nu(P)=\Cov(M_{\mathcal B},P).
+\]
+Mark all starting slots active as in DLXIX. Use a common-frame variation $D_i$ for an active component $X_i$. With $e_i=\delta_i-\Delta(\chi G_0\delta_i)$ at its chosen radius put $F_i'=X_i-\langle e_i,X\rangle-D_i M$. The rule for remaining product $P$ is
+\[
+ \begin{aligned}
+ \mu(X_iP)&=\mu\big((\langle e_i,X\rangle+F_i')P+D_iP\big),\\
+ \nu(X_iP)&=\nu\big((\langle e_i,X\rangle+F_i')P+D_iP\big)+\mu(D_iP).
+ \end{aligned}                                                     \tag{V6}
+\]
+Indeed differentiating $M_{\mathcal B}$ gives $D_iM$, and $\E[P D_iM]=\E[D_iP]$ by Haar integration. These are common-tree fields, whereas (V3) used separate point roots.
+
+Consequently a branch with $k$ hits on other slots by the product rule carries the same coefficient in both expansions. Its mean contribution uses $\mu$, and its response uses $\nu+k\mu$ on the final product. This follows by induction from (V6), including a hit on an already inactive slot. The count $k$ does not include replacement by a defect or by $F_i'$.
+
+Use cutoff radius $t$ for each original active slot. Use radius $R=\lfloor t^{.85}\rfloor$ for every newly generated active slot. In particular an original slot still to be integrated keeps the large radius even after a different slot generated an error.
+
+
+\pagehead{DLXXII \quad / \quad 9}{Absolute sums with two integration radii}
+Use the strip expansion of DLXIX.3--4 at radius $\rho\in\{R,t\}$ in the common tree of size $Ct$. The array one-norm for $a_i,d(\chi G_0\delta_i)$ costs $C\rho$, while each strip has length at most $Ct$. For each fixed input label list the absolute coefficient sums obey
+\[
+\begin{array}{lll}
+ \toprule
+ \text{term} & \text{degree in new logs}& \text{cost}\\
+ \midrule
+ \langle e_i,X\rangle &1& C\\
+ F_i'\text{ at order }l\ge1&l+1&C_l\rho(t/B)^l\\
+ D_i X_j\text{ at order }l\ge0&l&C_l(t/B)^l\\
+ \bottomrule
+\end{array}
+\]
+Every order $l$ includes exactly the factor $B^{-l}$ with deterministic remaining coefficients. This uses ordinary homogeneous Taylor terms in the face increments $X/B$, expanding the products of the strips first. In the path derivative of a scaled log there is one factor $X/B$ with a bounded signed path sum. The degree-zero derivative is $(da_i)_j$ times the color pairing. For Taylor orders $l<20$ the first omitted order bounds the remainder in each fixed moment norm as in DLXIX.4.
+
+Each defect creates one inactive slot. A derivative removes both slots involved and an $F_i'$ removes just its input slot. Mark every log created by a positive order active, with the smaller radius. Select the active slot by position independently of the labels. At a terminal branch the labels of surviving inactive slots occur only in their own $e_i$ weights. Hold all internal labels fixed before summing those weights against the terminal product. Each remaining slot therefore contributes a smooth reading to (V3). The internal coefficient sums use the displayed bounds with those surviving defect weights omitted. If a defect slot is later hit, its label becomes internal and its full weight is counted.
+
+\pagehead{DLXXII \quad / \quad 10}{A finite stopping rule}
+At the source expand $E_p$ through degrees $2\le q<20$ in the scaled logs with coefficients proportional to $B^{2-q}$. The degree-two term is $|X_p|^2/2$. The analytic even potential has no odd powers. The Taylor error costs $O_m(B^{-18})$ using the fixed face moments on chart complements.
+
+Every positive order acting on an original active slot costs at most $C t^{.10}$ by page 9 and can occur at most $q$ times. Each positive order acting on a new active slot costs at most $C t^{-.05}$. Stop and discard a branch at 300 such latter steps. Its accumulated coefficient size is bounded by
+\[
+            C B^{2-q}t^{.10q}t^{-15}\lesssim t^{-14.8}.
+\]
+The same bound suffices for every discarded Taylor remainder since $t(t/B)^{20}\le t^{-17}$. The number of steps is bounded by a fixed constant. Between positive orders every step removes at least one active slot, and each positive order creates at most twenty slots. Choose the enlargement of $\mathcal B$ once for this bound, since each step extends the box by at most $5t+O(1)$ and strips stay between their endpoints and the root. It suffices to take $C_*$ large enough for that box and all uses of (V3).
+
+There are only a bounded number of branching choices apart from the summed labels. All discarded terms cost $O(t^{-4})$ even in the response because $\|M_{\mathcal B}\|_2\lesssim t^4$ by face moments, the products have bounded fixed moments and $k$ is bounded. A discarded term is never differentiated.
+
+All terminal color tensors may be taken invariant under simultaneous adjoint rotations. The potential tensors are invariant, and the operations in (V6), with the varied color contracted against its input slot, are equivariant. Equivalently average every terminal coefficient tensor over a simultaneous rotation since the two functionals are invariant. Terms with just one surviving log vanish because the Lie algebra is simple.
+
+
+\pagehead{DLXXII \quad / \quad 11}{What a first contraction saves}
+Consider the source degree $q=2$. The remaining difficulty is a nonconstant terminal with two slots and some positive order. Such a product costs $O(R^{-4})$ by (V3), so a coefficient bound $O(t^{-.60})$ suffices. The naive accumulated cost can reach $O(t^{.20})$.
+
+If a positive derivative term occurs, it costs at most $Ct^{-.90}$. An $F_i'$ term of order at least two costs at most $Ct^{-.80}$. Either suffices even allowing $t^{.20}$ from other steps. At first order in $F_i'$ a term with no strip costs $C\rho/B\lesssim t^{-.90}$ and also suffices.
+
+We can thus assume every positive step is a first-order strip term of $F_i'$. Such a step increases the number of slots by one. Its two labels have the following summation structure. For input $i$, a face $j$ near an incidence location $x$ is paired with a face $l$ on a strip from a stencil near $x$. The absolute weights are bounded by $C k(x-i)/B$ over $|x-i|\le C\rho$, with $k(z)=(1+|z|)^{-3}$. The list for $l$ has length $O(t)$ with bounded multiplicity. Indeed in the action this is the linear change of a prefix rotation multiplying the scaled face. In a cube the linear change of a short transport acts in the same way. A pair bracket between two faces already belongs to the no-strip case. These are the first-order terms of DLXIX.4.
+
+A terminal with two slots must now have a first contraction by a degree-zero derivative. Before this contraction at least one positive step has occurred, since otherwise both original slots would have been removed. Thus at most one untouched original slot can take part. The contraction coefficient on its two labels $j,l$ is bounded by $C(1+|j-l|)^{-4}$. On the next page we use this factor before charging either label.
+
+\pagehead{DLXXII \quad / \quad 12}{Sum the last label of the first pair}
+Choose the more recently generated of the two contracted slots. Within a single strip step regard the strip label as generated after the incidence label. Before summing the chosen step, bound the rows of later operations by their absolute costs in reverse order. The contracted pair is fixed by slot position, so all these bounds are uniform in its two labels. Retain the contraction kernel $l_0(z)=(1+|z|)^{-4}$ itself. The other member of the pair is already fixed at the step being summed.
+\begin{itemize}
+\item For a strip label the sum of $l_0$ along the strip is bounded by a constant, including when paired with its own incidence label. This follows from the bounded number of straight runs with bounded multiplicities. Thus $Ct$ is replaced by $C$.
+\item For an incidence label the strip is charged its full length. For a fixed other face $a$ the sum of $k(x-i)l_0(x-a+e)$ over the incidence locations is bounded by Cauchy--Schwarz, for each bounded stencil offset $e$. This replaces $C\rho$ by $C$.
+\item For a label generated by a defect replacement at radius $\rho$, its weight has sup norm $O(\rho^{-4})$. The absolute sum with $l_0$ is $O(\rho^{-4}\log(2t))$ in place of a constant.
+\end{itemize}
+This saves a factor at least of order $R$ in all cases. In particular the total coefficient sum is $O(t^{.20}/R)=O(t^{-.65})$. Combined with $R^{-4}$ this costs $O(t^{-4.05})$ in both functionals. The reasoning allows the same spatial label to occur in more than one slot. It uses summation over a generated label before a coincidence can be imposed by a contraction.
+
+\sub{Other nonconstant terminals}
+With no positive step the two surviving slots both have radius $t$. With at least three slots the bound $Ct^{.20}R^{-6}$ suffices. For $q\ge4$ even two slots cost at most $CB^{2-q}t^{.10q}R^{-4}$. Thus all nonconstant terminals together cost $O(t^{-4})$.
+
+
+\pagehead{DLXXII \quad / \quad 13}{The coefficient and its response}
+For an initial monomial of degree $q$ let $L$ be the sum of the Taylor orders over the steps of a branch and $k$ the number of hits on other slots. The terminal degree and the power of $B$ in the coefficient are
+\[
+                        q+L-2k,\qquad 2-q-L .
+\]
+Indeed a defect replacement preserves degree. An order-$l$ positive replacement of a single slot adds $l$, while an order-$l$ hit changes the degree by $l-2$. All rules except the indicated powers of $B$ use deterministic coefficients independent of the coupling.
+
+A constant terminal therefore contributes $c\beta^{1-k}$ to $\mu$ and $k c\beta^{1-k}$ to the response by (V6). Sum these constants with the original cell weights to define $a_t$. The preceding bounds prove
+\[
+ e=a_t+O(t^{-4}),\qquad
+ \Cov(M_{\mathcal B},D)=a_t-\beta a_t'+O(t^{-4}).
+\]
+Here take $M_{\mathcal B}$ to count once each face with base in a sufficiently large box centered on the cell. It includes every incident face needed in (V6).
+
+To identify $A(0)$, first sum its defining compact covariance difference over the corresponding box of cell displacements. Each $WW$ term costs $O(t^{-8})$, hence $O(t^{-4})$ in total. Summing the $DD$ terms counts the faces of $M_{\mathcal B}$ once up to a bounded boundary layer. Every face there is at distance comparable to $t$ and costs $O(t^{-8})$ in covariance with $D$ by two disjoint collar conditionings at a small fixed fraction of $t$. Outside the box the two covariances agree exactly by exterior testing. This proves (V2).
+
+\pagehead{DLXXII \quad / \quad 14}{Average after matching}
+At fixed spatial periods the pressure is differentiable to the needed orders by the isolated top transfer eigenvalue. With $p$ the logarithm of that eigenvalue per spatial site,
+\[
+              \chi=\beta^2p''=e-\beta e'=S_{DD}(0).
+\]
+Set $f=e-a_t$. By (V2), $|f|\lesssim t^{-4}$ uniformly on the coupling interval, and
+\[
+ \begin{aligned}
+ \mathcal A S_{WW}(0)
+  &= \mathcal A(\chi-A(0))\\
+  &= 2\mathcal A f-
+          \frac{[\beta f]_{\beta_0}^{2\beta_0}}{\beta_0}
+                                  +O(t^{-4})=O(t^{-4}).
+ \end{aligned}
+\]
+This proves (V1). The nonnegative spectrum gives a coupling at which the bound holds and also
+\[
+     \mathcal A|\chi-(a_t-\beta a_t')|\lesssim t^{-4}.
+\]
+The same argument yields $O(t^{-4}/\epsilon)$ over any subinterval of length $\epsilon\beta_0$, $0<\epsilon\le1$. For a fixed smooth probability weight rescaled to the original interval, integrate by parts against that weight instead. All expansions above are finite and use the same cutoffs for every coupling in the interval.
+
+\sub{What this controls}
+The estimate compares the pressure with the compact part of the covariance at the same coupling, retaining its scalar constant terms. It does not replace that compact part by $3d/2$ to precision $t^{-4}$. Nor does it provide a pointwise bound at a prescribed coupling or control an entire time-frequency line from its value at zero. The proof uses the analytic estimates of XXII including the local point and shell bounds. These inputs remain subject to independent verification.
+
+
+\pagehead{DLXXII \quad / \quad 15}{Extract the first correction by comparing scales}
+In fact for a constant $c_1$ depending only on the Wilson theory there is the uniform expansion
+\[
+ \boxed{\begin{aligned}
+           e&=c_*+c_1/\beta+O(t^{-4}),\\
+        A(0)&=c_*+2c_1/\beta+O(t^{-4}),
+        \qquad c_*=3d/2 .
+ \end{aligned}}                                                   \tag{V7}
+\]
+The proof avoids taking a limit of differentiated remainders. Write $a_t=\sum_{j=0}^{J} a_{j,t}\beta^{-j}$. The degree bound is fixed by page 10. The coefficients use only embedded boxes, the chosen deterministic conventions and the local Wilson data. In particular they do not depend on the periods. There is no positive power of $\beta$ by the degree rule on page 13.
+
+For integers $t/2\le r\le t$, choose a single cylinder large enough for both estimates. On $t^{3.80}\le\beta\le2t^{3.80}$ both sums approximate the same $e$ to $O(t^{-4})$. Extract coefficients in the variable $t^{3.80}/\beta\in[1/2,1]$ by interpolation at $J+1$ fixed points. Thus
+\[
+                  |a_{j,t}-a_{j,r}|\lesssim t^{3.80j-4}.
+\]
+For $j=0,1$ the increments are summable toward infinity by doubling. Comparisons at all intermediate radii give unique limits with errors $O(t^{-4})$ and $O(t^{-.20})$ respectively. For $j\ge2$ sum down to a fixed starting radius by halving with upward rounding. The result is $|a_{j,t}|\lesssim t^{3.80j-4}$. All such terms together cost $O(t^{-4})$ for $\beta\ge t^{3.80}$, also when multiplied by $j+1$ in the response.
+
+The constant term tends to $3d/2$. Indeed only the original quadratic contraction with no positive order contributes. The cutoff is one at that face, so it gives $d P_{pp}/2=d/4$ per face, with cell weight six. The limit of $a_{1,t}$ defines $c_1$. This argument gives no numerical value for it.
+

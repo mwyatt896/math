@@ -1,0 +1,9 @@
+150 quaternion tests passed. Clipped quadratic coefficient 0.0916947545.
+Midpoint overlaps and all six plaquette costs passed for 40 widths. Rounded assignments passed.
+Periodic Green kernel matches 20 independent matrix inversions.
+Selected box scaled minima on grid 3.375843e-06 4.168839e-10 1.457813e-10
+4D Maxwell dimension 765, smallest H1 eigenvalue 1.748748184, quadratic sweep checks passed.
+Moment ratios and 320 Chebyshev comparisons passed.
+18 mixed derivative identities passed in single-plaquette U(1) quadrature.
+100 thermal baseline, log-convexity and clipping checks passed.
+Finite checks complete. The cutoff estimates and analytic arguments need separate proof.

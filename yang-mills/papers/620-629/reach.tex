@@ -1,0 +1,102 @@
+\pagehead{DCXXIX \quad / \quad 1}{Where the worst-boundary test loses information}
+Fix a finite Wilson cylinder. Write $r\in(0,1)$ for the largest nonconstant eigenvalue of $K$ when present, $P$ for its spectral projector and $r_2<r$ for the norm below that eigenspace and the vacuum. Then
+\[
+        \lim_{n\to\infty}r^{-n}a_n
+           =\sup_{\operatorname{Lip}(f)\le1}\operatorname{Lip}(Pf)
+           \ \ge 1 .                                              \tag{W1}
+\]
+The metric is the orbit distance $D$ of DCXXVIII. Even at the true spectral rate the leading constant can depend on how the eigenspace acts on Lipschitz tests.
+
+\sub{Proof at fixed cutoff}
+Use stationary kernels $k_n(x,y)$ for $K^n$ relative to $\pi$. Write $p(x,y)$ for the kernel of $P$. Uniformly and also in the Lipschitz seminorm in the first argument,
+\[
+               k_n=1+r^n p+O(r_2^{\,n-2}).
+\]
+Indeed sandwich the residual spectral operator at time $n-2$ between $k_1(x,\cdot)$ and $k_1(y,\cdot)$ in $L^2(\pi)$. Both the norms and the Lipschitz bound for this map of $x$ are finite by smoothness and the positive minimum of $\psi$. This argument does not claim uniformity in cutoff or volume.
+
+Center a one-Lipschitz $f$ so its sup norm is bounded by the diameter. The bridge average integrates $f(y) k_n(x,y)k_n(y,z)/k_{2n}(x,z)$ against $\pi$. The denominator is uniformly close to one. Expanding gives
+\[
+    B_n(x,z)f=r^n(Pf(x)+Pf(z))+O(r^{2n}+r_2^{n-2})
+\]
+also in the first Lipschitz seminorm, uniformly in $z,f$. Taking the supremum proves (W1), using a normalized eigenfunction for the lower bound.
+
+\status{At fixed parameters the doubling lower bound approaches the correct energy, but a diverging crossover time can hide that fact at physical thickness. The two-state example on the previous page makes this failure explicit.}
+
+\pagehead{DCXXIX \quad / \quad 2}{Average over both physical boundaries}
+Change the quantity being compared. Let $(X,Y,Z)$ be consecutive stationary slices spaced $n$ apart, and let $S=K^n$. Define
+\[
+ d_n(f)=\E\,\Var(f(Y)\mid X,Z),\qquad
+ v_n(f)=\E\,\Var(f(Y)\mid X)=\ip{f}{(I-S^2)f}.
+\]
+The first is half the mean squared difference of two independent bridge midpoints sampled with the same two ends. The second has the same interpretation holding only the initial slice fixed. Set $c_n=\inf d_n(f)/v_n(f)$ over nonconstant real square-integrable slice functions. At fixed parameters $v_n(f)>0$ by simplicity of the vacuum. The stationary boundary law is essential. Both quantities are limits of periodic-ring integrals by the top spectral projection, first for bounded tests, then by second-norm continuity.
+
+\sub{A sufficient inequality for a physical gap}
+For $1/2<c\le c_n$,
+\[
+ \boxed{\quad \norm{K^n}_{\mathbf1^\perp}\le\sqrt{(1-c)/c},
+       \qquad E_{\min}\ge\frac1{2n}\log\frac{c}{1-c}.\quad}          \tag{W2}
+\]
+Use the limiting interpretation at $c=1$. Indeed the best estimate of $f(Y)$ from $X,Z$ has mean square error no greater than that of any trial. For a unit centered eigenfunction $Sf=s f$, test $s(f(X)+f(Z))/(1+s^2)$. Its error is $(1-s^2)/(1+s^2)$, while $v_n=1-s^2$. Hence $c_n\le1/(1+s^2)$. Taking the top nonconstant eigenvalue proves (W2). In the regime of (J1) we consequently have $(c_n-1/2)_+\le Cn/(TN)$ with the notation of DCXXIV.
+
+\status{A uniform margin at $n\alpha\asymp1$ would suffice. The comparison tests every slice function, including ones concentrated on rare sets. Only the boundary pairs are averaged, using the actual interacting law.}
+
+\pagehead{DCXXIX \quad / \quad 3}{Separate the nonlinear cost exactly}
+Write $\mathcal B f=\E[f(Y)\mid X,Z]$ and set $g=S(I+S^2)^{-1}f$. The best additive predictor is $Gf=g(X)+g(Z)$. In fact the residual has zero conditional expectation given either end since $(I+S^2)g=Sf$. Orthogonality gives
+\[
+ d_n(f)=\ip f{(I-S^2)(I+S^2)^{-1}f}
+                   -\norm{\mathcal B f-Gf}_2^2 .                  \tag{W3}
+\]
+To check the first term, subtract the explained second moment $2\ip{Sf}{g}$ from $\norm f^2$. Centering removes any constant. Thus
+\[
+ 2d_n(f)-v_n(f)=\ip f{(I-S^2)^2(I+S^2)^{-1} f}
+                       -2\norm{\mathcal B f-Gf}_2^2 .
+\]
+The subtraction measures precisely what joint access to the two ends reveals beyond their separate contributions. A spectral estimate on the first term alone cannot bound it.
+
+\sub{Compatibility with independent sectors}
+Suppose several independent reversible systems all satisfy $d_n\ge c v_n$ with $0\le c\le1$. Then their product satisfies the same bound for \emph{all} tests. For each factor the inequality says
+$\mathcal B_i^*\mathcal B_i\le (1-c)I+c S_i^2$.
+The full conditional operator is the tensor product. Tensoring positive inequalities and using
+\[
+   (1-c+cx)(1-c+cy)\le 1-c+cxy\qquad(0\le x,y\le1)
+\]
+on the joint spectrum proves the assertion by induction. Testing a single factor gives equality of the best product constant with the minimum of the individual constants.
+
+\status{This stability under products helps with independent copies. Spatial plaquettes couple Wilson links. Applying the product argument directly to them would assume away the interaction.}
+
+\pagehead{DCXXIX \quad / \quad 4}{Test the change on rare boundary conditions}
+Return to DCXXVIII.6. Let $s=r^n$ remain fixed in $(0,1)$ as $p\downarrow0$, and use $f(Y)=\mathbf1_{\{Y=1\}}$. This tests the entire centered space in the two-state case. The endpoint probabilities of $11$ and each of $01,10$ are $p(s^2+(1-s^2)p)$ and $p(1-p)(1-s^2)$ respectively. The bridge probabilities of a midpoint one are $1+O(p)$ on $11$, $s/(1+s)+O(p)$ on each mixed pair and $O(p)$ on $00$. Thus
+\[
+ \begin{aligned}
+ \E[(\mathcal B f)^2]/p&\longrightarrow s^2+
+                       2(1-s^2)s^2/(1+s)^2,\\
+ c_n=\frac{p-\E[(\mathcal B f)^2]}{p(1-p)(1-s^2)}
+     &\longrightarrow 1-\frac{2s^2}{(1+s)^2}>\frac12 .
+ \end{aligned}
+\]
+Consequently the averaged test succeeds at any fixed positive physical thickness in this limit. The worst-boundary test fails at every such thickness. Independent products preserve this advantage.
+
+\sub{A distinct sufficient test}
+Put $\delta_n=\inf_{f\not\equiv{\rm const}}d_n(f)/\Var(f)$. Testing the same eigenfunction as in (W2) proves
+\[
+      \norm{K^n}_{\mathbf1^\perp}^2\le(1-\delta_n)/(1+\delta_n).
+\]
+A common positive $\delta_n$ suffices, with no half threshold. The normalization here already compares against full stationary variance. A relative test against $v_n$ can instead be phrased entirely in terms of increments. The next example tests both forms.
+
+\status{Replacing the supremum over endpoints can eliminate a real artifact. This calculation also shows why an averaged result must state its denominator. A positive lower bound relative to one-end conditional variance is insufficient by itself.}
+
+\pagehead{DCXXIX \quad / \quad 5}{Even an average can ask too much}
+There exist strictly positive symmetric Markov matrices $K$ with nonnegative spectrum and $\norm{K}_{\mathbf1^\perp}\to0$ for which $c_1,\delta_1\to0$. The midpoint can be nearly determined by the endpoints even though either endpoint alone has little predictive power.
+
+Use two sets of $m$ vertices, $m$ even. Connect them by $d=\lceil(\log m)^4\rceil$ independent uniform perfect matchings. Let $P$ be their mean permutation matrix, $J$ the uniform averaging matrix. Take
+\[
+             K=(1-m^{-1})PP^*+m^{-1}J.
+\]
+This is a strictly positive symmetric Markov matrix with nonnegative spectrum. To see that $\norm{P-J}\to0$ in probability, expand $\E\tr[((P-J)(P-J)^*)^k]$ for $k=\lceil\log m\rceil$. A matching index occurring once kills the expectation by independence. The remaining words use at most $k$ indices, number at most $k d^k k^{2k}$ and have trace bounded by $m$ in absolute value before division by $d^{2k}$, since each centered permutation has norm one. The bound $mk(k^2/d)^k$ beats any fixed exponential in $k$. Use Markov's inequality for the norm to power $2k$.
+
+\sub{A typical path knows its own midpoint}
+From a uniform start, expose all edges from vertices of depth less than four, omitting already exposed edges. There are $O(d^4)$ exposures. Each new partner is uniform among at least $m-O(d^4)$ vertices of the opposite side for its matching. A collision with a seen vertex has total probability $O(d^8/m)$. Thus with high probability the proportion of bad roots tends to zero. Select graphs satisfying both properties.
+
+Outside those roots, if neither uniform refresh occurs and none of the three immediate reversals occurs, the four matching steps give the unique shortest path in this graph between the observed ends. These exceptions cost at most $2/m+3/d$ in addition to bad roots. Guess $f$ at its midpoint for a balanced sign $f$, using zero on ambiguity. The error tends to zero while $v_1(f)\to1$. This proves the assertion.
+
+\status{This example isolates a loss from using arbitrary joint boundary predictors. It has no asserted Wilson realization.}

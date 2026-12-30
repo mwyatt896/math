@@ -1,0 +1,171 @@
+\pagehead{DXLVIII \quad / \quad 1}{A different root for each variation}
+Keep the Wilson action, trace metric, coordinate trees and truncated log of XX. Fix a box of radius $Cs$ with any required fixed enlargements, embedded in the physical cylinder. Here $B=\sqrt\beta$, and we assume
+\[
+ B\gtrsim s^{1.995},\qquad L_{\min}\ge C_*s,\qquad
+ R=\lfloor s^{.99}\rfloor,\quad \Lambda=s^{.52},\quad h=s\Lambda/B.
+\]
+Take $C_*$ sufficiently large. We use the earlier point estimates only at $R$. Indeed $.99(4+.005)<3.99$ and $.99(1+.005)<1$, allowing exponent $.005$ in XIX, DXXIV. All moment norms refer to the original law, at any fixed finite order. Work on sufficiently long even time rings and pass local estimates to the cylinder. Bounded $s$ can be treated by increasing constants.
+
+Use one tree from $o$, with fixed coordinate order, to read every scaled face log $X_i$. Write $P_x$ for its path word to $x$, and identify a face with its base in distance and path indices. For integration use a tree rooted at $i$ with the point field $D_i^v$ of XIX, DXXVII.1, in basis color $v$. This inserts $v/B$ on the left in that tree, weighted by the edge array $a_i=d^*(\chi_R G_0\delta_i)$. Put $M=\beta S$ under derivatives and set
+\[
+ V_i^u=\sum_v\langle v,\operatorname{Ad}(P_i)^{-1}u\rangle D_i^v,\qquad
+ e_i^u=X_i^u-V_i^u M+\operatorname{div} V_i^u .
+\]
+The divergence is relative to product Haar measure. Then
+\[
+ \|e_i^u\|_p\lesssim_p R^{-2},\qquad
+ \E[X_i^u H]=\E[e_i^u H+V_i^u H]
+\]
+for smooth $H$. The original point error has this bound in its own frame. Each $D_i^v$ has zero divergence. Differentiating the coefficients costs $O(1/B)$ since $|a_i(x)|\lesssim k(i-x)$ with $k(z)=(1+|z|)^{-3}$, summable down the finitely many straight segments of $P_i$. This accounts for the field dependence of the color.
+
+\pagehead{DXLVIII \quad / \quad 2}{Neighboring changes of frame}
+For any coordinate tree in the box write $A_{xy}=P_x U_{xy}P_y^{-1}$ for a transformed link. We first need
+\[
+            \|\operatorname{dist}(A_{xy},1)\|_p\lesssim_p \Lambda/B.
+\]
+Slide the unit step down the later coordinate directions as in XIX, DXXIV.3. Split each of these straight runs into pieces of length at most $R$. Comparing its end steps along a piece gives the holonomy of a width-one rectangle up to inversion and conjugation. Use XIX (B2) on that rectangle with a fresh corner, the unit direction first and long direction second. Its distance costs $O_p(\sqrt R/B)$, writing $O_p$ for an $L^p$ bound here. By the invariant metric the combined cost is $O_p((1+s/R)\sqrt R/B)$, as required.
+
+Let $P_x^i$ be the path from $i$ to $x$ in the variation tree. At the tail of a link $x$ the insertion of $V_i^u$ in the common frame is $a_i(x)O_{ix}u/B$, where
+\[
+ Q_{ix}=P_x(P_x^i)^{-1}P_i^{-1},\qquad O_{ix}=\operatorname{Ad}(Q_{ix}).
+\]
+In the common frame the open path from $i$ to $x$ has length $O(|i-x|)$ and transformed product $Q_{ix}^{-1}$. Hence
+\[
+       \|O_{ix}-I\|_p\lesssim_p(1+|i-x|)\Lambda/B\lesssim h .
+\]
+For adjacent $x,y$ we have the sharper comparison
+\[
+ Q_{iy}=A_{xy}^{-1} Q_{ix}\,P_i A^i_{xy}P_i^{-1},\qquad
+        \|O_{iy}-O_{ix}\|_p\lesssim_p\Lambda/B .
+\]
+Here $A^i$ uses the $i$-tree. The estimate uses the link bound in both trees, even when the two paths to adjacent sites separate near their root. A bound using their full path lengths could lose a power of $s$.
+
+\pagehead{DXLVIII \quad / \quad 3}{Sum the path derivatives by their edge}
+Let $m_p$ be the best constant in the linear test bound
+\[
+  \left\|\sum_j b_j X_j\right\|_p\le m_p\|b\|_2,\qquad
+               \boxed{m_p\lesssim_p s^{.02}.}                     \tag{R1}
+\]
+Use deterministic real weights on the faces. The constant can be taken over all fixed-order trees in the box. It is finite at each size by the face moments. We prove the stated estimate on the next page.
+
+Fix $\|b\|_2=1$. For a scalar component $Y$ of this sum, measure $(V_i^uY)_i$ by the counting two-norm of its individual $L^p$ norms, abbreviated $\ell^2 L^p$. First differentiate just the four links of each face with its path held fixed. In vector form this gives
+\[
+       J_{ji}O_{ij}u + O_p\big(\Lambda k(i-j)/B\big),\qquad
+       J_{ji}=(da_i)_j,\quad |J_{ji}|\lesssim(1+|i-j|)^{-4}.
+\]
+Indeed the derivative at identity is the oriented sum of insertions. The neighboring rotation estimate allows the same rotation in all four terms. Taylor's bound on the log differential costs the transformed link errors. The bound on $J$ includes the differentiated cutoff by the Green estimates. Convolution now costs $O_p(\log(2s)+s\Lambda/B)$.
+
+Differentiating the path adds a commutator with $X_j$. In the common frame every tree link is identity, so the generator $(V_i^u P_j)P_j^{-1}$ is the signed path sum of $a_i(x)O_{ix}u/B$. Group first by each traversed edge $x$. Its commutator acts on
+\[
+     \sum_{j:x\in P_j}\!\!\pm b_j X_j .
+\]
+The generator is common to this subset up to the step sign, and has norm at most $C k(i-x)/B$. The sum over $x$ of the squared subset weight norms is $O(s)$ by path length. Apply the definition of $m_p$ and Young's inequality with the truncated kernel $k$ of one-norm $O(s)$. The path cost in $\ell^2 L^p$ is at most $C m_p s^{3/2}/B$.
+
+\pagehead{DXLVIII \quad / \quad 4}{The moment estimate closes}
+For even $p\ge2$ write $Y=\sum_i b_i X_i^u$. Apply the first page with $H=Y^{p-1}$. By H\"older, Cauchy--Schwarz in $i$, and $\|b\|_1\lesssim s^2$,
+\[
+ \|Y\|_p^p\lesssim_p
+ s^2R^{-2}\|Y\|_p^{p-1}+
+ \left(\log(2s)+s\Lambda/B+s^{3/2}m_p/B\right)\|Y\|_p^{p-2}.
+\]
+Solving first for $\|Y\|_p$, then taking the supremum and summing the fixed number of colors gives
+\[
+ m_p\lesssim_p s^{.02}+
+        \sqrt{\log(2s)+s\Lambda/B+s^{3/2}m_p/B}.
+\]
+Absorb the last square root term by Young's inequality. This proves (R1), with all other finite orders following by monotonicity. The estimate applies in any alternate coordinate frame transported by a common connector, since the final vector norm is unchanged.
+
+\sub{A test with local random coefficients}
+Let $F_j$ be a Lie vector given by a smooth function of transformed links within bounded distance of $j$. The stencils have bounded cardinality. Assume uniformly bounded first and second derivatives, $F_j(I)=0$ at the identity tuple and a skew-adjoint single-link differential there in every slot. For deterministic real unit two-norm weights we claim
+\[
+        Z=\sum_j b_j\langle F_j,X_j\rangle,\qquad
+        \boxed{\|Z\|_p\lesssim_p s^{.8}/B.}                         \tag{R2}
+\]
+In particular $\|F_j\|_p\lesssim_p\Lambda/B$. The extra hypothesis on the differential enters when a variation acts on its own coefficient.
+
+Let $\Phi_{ij}$ sum $k(i-x)$ over stencil links and common paths to their endpoints, including the path to $j$. Then $\sum_i\Phi_{ij}^2\lesssim s$ and $\sum_{i,j}\Phi_{ij}^2\lesssim s^5$. Indeed $k*k$ decays at least as $(1+|x|)^{-2}$ by splitting at half separation. Along each straight segment the resulting quadratic sum costs its length. Use the triangle inequality over the bounded number of segments.
+
+\pagehead{DXLVIII \quad / \quad 5}{The diagonal derivative loses its linear term}
+For a positive transformed link $A_{xy}$ write $C_x=(V_i^u P_x)P_x^{-1}$ and $B_{xy}=a_i(xy)O_{ix}u/B$. Its derivative is exactly
+\[
+          V_i^u A_{xy}=C_x A_{xy}+B_{xy}A_{xy}-A_{xy}C_y .
+\]
+Thus $V_i^u F_j$ is, up to an error $O_p(\Lambda\Phi_{ij}/B^2)$, a bounded sum of terms
+\[
+            B^{-1}\sum_{x\in\mathcal P(j)}\!\!\pm a_i(x)L_j O_{ix}u.
+\]
+Here $L_j$ is the corresponding deterministic single-link differential, and $\mathcal P(j)$ is one of the paths or a singleton. We used the Lipschitz bound on the differential in a smooth frame, the link estimate and the exact path derivative. Inverse steps are handled by their signs in the tree.
+
+For $i=j$, replacing $O_{jx}$ by $I$ gives zero after pairing with $u$ by skew-adjointness. Bound the difference by $C_p(1+|j-x|)\Lambda/B$ in moment norm. The resulting kernel $(1+|j-x|)k(j-x)$ still sums to a constant along the paths, so
+\[
+                \|\langle u,V_j^u F_j\rangle\|_p
+                    \lesssim_p \Lambda/B^2 .
+\]
+
+\sub{When the other factor is differentiated}
+In $(V_i^u Z)_i$ the derivatives of $X_j$ cost at most
+\[
+       C_p\,\frac{\Lambda}{B}\left(\log(2s)+
+                    \frac{s\Lambda}{B}+\frac{s^{5/2}}{B}\right)
+\]
+in $\ell^2 L^p$. Use the direct convolution estimate on page 3, H\"older at higher fixed orders for $F_j$ and the Hilbert--Schmidt bound on $\Phi$ for the derivative of the path. The linearization error of $V_i^u F_j$ paired with $X_j$ similarly costs at most $C_p\Lambda s^{5/2}/B^2$.
+
+\pagehead{DXLVIII \quad / \quad 6}{Two ways to sum the rotation}
+Pair the differentiated coefficients on page 5 with $X_j$. First replace $O_{ix}$ by identity in the displayed path formula. At fixed $i$ the coefficients of $X_j$ are deterministic and bounded by $C |b_j|\Phi_{ij}/B$. Apply (R1) to this linear test in each color, then use the squared column sums of $\Phi$. The resulting cost in $\ell^2 L^p$ is at most $C m_p\sqrt s/B$.
+
+For the difference $O_{ix}-I$ group by $x$ before estimating. The vector paired with $(O_{ix}-I)u$ is now
+\[
+           \sum_{j:x\in\mathcal P(j)}\!\!\pm b_j L_j^* X_j .
+\]
+By (R1) at order $2p$ its norm costs at most $C m_{2p}$ times the subset coefficient norm, splitting into the finitely many colors. The rotation costs $C_p h$ by H\"older. As on page 3 the subset weights and the truncated convolution give the total bound $C_p h s^{3/2} m_{2p}/B$.
+
+Combining the estimates gives
+\[
+                  \|(V_i^u Z)_i\|_{\ell^2 L^p}
+                      \lesssim_p s^{1.05}/B.
+\]
+Indeed $h\lesssim s^{-.475}$, so the grouped term has exponent $1.5+.02-.475=1.045$ before division by $B$. For $\Lambda s^{5/2}/B$ this exponent is at most $.52+2.5-1.995=1.025$.
+
+\sub{Integrate a single factor}
+Use the first page with $H=\langle u,F_i\rangle Z^{p-1}$, summing with $b_i$ over $i$ and over basis vectors $u$. For even $p\ge2$ the residual and diagonal derivative cost at most
+\[
+      C_p s^2(\Lambda R^{-2}/B+\Lambda/B^2)\|Z\|_p^{p-1}.
+\]
+The derivative on the power costs $C_p(\Lambda/B)(s^{1.05}/B)\|Z\|_p^{p-2}$ by H\"older and Cauchy--Schwarz. Since $.52+.02=.54$ and $(.52+1.05)/2=.785$, solving the moment inequality proves (R2).
+
+\pagehead{DXLVIII \quad / \quad 7}{Changing the reading tree}
+Use two coordinate trees with potentially different roots and orders. Transport the second back by a single coordinate connector from the first root. All paths stay in the prescribed box up to fixed enlargement. Write $X'_j$ for that second reading after transport. For deterministic real unit two-norm weights,
+\[
+          \boxed{\left\|\sum_j b_j (X_j-X'_j)\right\|_p
+                          \lesssim_p s^{-.20}.}                    \tag{R3}
+\]
+For a scalar component $u$ put $X'_j=\Omega_j X_j$ and $F_j=(I-\Omega_j^*)u$. The difference has the same form as $Z$ on page 4, but its coefficients now involve entire paths. Their moment norms cost $C_p h$ since the loop consists of $O(s)$ transformed links.
+
+For each color $v$,
+\[
+          \|\langle v,V_j^v F_j\rangle\|_p\lesssim_p h/B .
+\]
+Indeed differentiate the connector and the two paths. At identity each insertion is along $v$ and its bracket with $v$ vanishes. Prefix rotations and insertion directions deviate from identity by $O_p(h)$ in the common frame, while $\sum |a_j|$ along each path stays bounded. This proves the estimate including the derivative of the connector.
+
+The derivative of the full difference costs $O_p(\log(2s))$ in $\ell^2 L^p$ by page 3 applied in each frame. In the second frame, neighboring rotations are compared using the second tree and the $i$-tree as on page 2. Each transport insertion along the connector or second tree depends only on $i$ and the traversed edge with its fixed prefix. Group these two path portions separately. The subset vector norms in (R1) are unchanged by the common connector.
+
+Consequently the moment inequality with $F_j$ as above bounds the left side of (R3) by
+\[
+          C_p\left[s^2 h(R^{-2}+B^{-1})+\sqrt{h\log(2s)}\right].
+\]
+This implies (R3). Controlling the final vector sum permits a change of paths which a termwise distance estimate would price too highly.
+
+\pagehead{DXLVIII \quad / \quad 8}{The gain on a shell}
+For deterministic edge and cube arrays $a,z$ in the box with sup norms at most $J/s^3$, we obtain
+\[
+ \boxed{\|D_a M-\langle da,X\rangle\|_p+
+         \|\langle z,dX\rangle\|_p
+             \lesssim_p J s^{-.20}/B.}                            \tag{R4}
+\]
+Use one common tree for these fields. Fixed color factors are understood. Either array has two-norm $O(J/s)$. Each local incidence below can be treated separately, with a bounded number of terms per face. Thus the exponent is $.8-1$ from (R2).
+
+For the first expression insert into each incident face word. The scaled left gradient $B\operatorname{grad} V$ equals the scaled log plus $O_p(B^{-2})$ by the odd expansion in log coordinates and the face moments of XVII. Moving the signed insertion through the prefix gives a rotation of the fixed color. Subtracting the direct curl leaves a coefficient vanishing at identity, with each link differential a signed bracket, skew-adjoint in the invariant metric. Apply (R2). The cubic remainder summed directly costs $O_p(Js/B^2)$.
+
+For the second expression use the face cancellation product on each cube as in XIX, DXXIV.8. Transport the six faces to one corner along fixed short paths. Undoing the rotations gives the same type of coefficient as above. The logarithm of the identity product contributes signed pair brackets divided by $2B$, with cubic remainder $O_p(B^{-2})$. Replace the transported logs inside those brackets by the original ones at cost $O_p(\Lambda/B^2)$ per cube. Pairing a bracket with the fixed color leaves one scaled face and a coefficient linear in the other face's unscaled log. Each link differential of this coefficient at identity is a signed bracket. Use (R2) again. All direct remainders fit since $s\Lambda/B\lesssim s^{-.475}$.
+
+Off the log chart the Taylor bounds used here follow in the stated norms by compactness and higher fixed face moments. In particular a fixed short product of faces leaving the chart requires a face a fixed distance from identity. These local expansions use no chart for all links of the cylinder at once.

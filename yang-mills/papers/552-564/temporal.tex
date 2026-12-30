@@ -1,0 +1,84 @@
+\pagehead{DLIV \quad / \quad 1}{A smooth representative up to a small error}
+Use XXI on the original finite spatial cylinder. Write $t$ for the new local scale and $r=\lfloor t^{.99}\rfloor$ for the pressure scale, with $\beta\ge t^{3.99}$ and $L_{\min}\ge C_*t$. Thus XXI (P1)--(P4) apply at $r$ with slack $.005$. Assume the inputs and estimates of XXI. We will only average in the coupling when treating the very bottom of the spectral band.
+
+For one face $p$ define the centered shell square $A_p=\tfrac12(|T_p|^2)^\circ$ of XXI, DXLIX.3. Define a local representative
+\[
+ U_p=A_p+\E[E_p^\circ-A_p\mid\mathcal O_t(p)] .
+\]
+Here the conditional mean has a collar version since the support of $A_p$ lies strictly inside. Use a fixed smooth cutoff profile and translated conventions for parallel faces. Thus $\E[E_p^\circ-U_p\mid\mathcal O_t(p)]=0$ and $U_p$ is supported in radius $6t$.
+
+\sub{A useful retuning of (C5)}
+In DXLIX.3--6 take the dyadic inner scale $l\asymp t^{.20}$ instead of $t^{.08}$. This still lies well inside the $t^{.9}$ integration scale and all errors in (C4) are unchanged. In the order used in (C2)--(C5), the discarded terms have decay exponents at least
+\[
+ 4.03,\quad 5.385,\quad 7.98,
+ \quad 4.182,\quad 4.595,\quad 4.19.
+\]
+The minimum is $3.99+.20(.20)=4.03$. These bounds use $t^{-2}+B^{-1}\le 2t^{-1.995}$ in the squaring step. Consequently
+\[
+   \|U_p-A_p\|_2\lesssim t^{-4-.03},\qquad \|U_p\|_2\lesssim t^{-4}.
+\]
+The improvement only needs the first conditional pairing in (C5). The interior difference $E_p^\circ-A_p$ can remain large.
+
+\pagehead{DLIV \quad / \quad 2}{Translate the center in time}
+For integer $h\ge1$ write $\Delta_h$ for forward time translation by $h$ minus identity. For each fixed integer $m\ge1$ and $mh\le t/10$,
+\[
+ \boxed{\|\Delta_h^m U_p\|_2
+      \lesssim_m t^{-4}\big((h/t)^m+t^{-.03}\big).}             \tag{T1}
+\]
+To see this, replace the $m+1$ representatives by the shell squares on page 1. Move their tests into one common frame by XXI (R3) at scale $t$. The test arrays have two-norm $O(t^{-2})$. The connector leaves each squared length unchanged. The resulting error is $O_m(t^{-4-.20})$ in second norm by the fourth moments in (C1). The same bounds hold after centering.
+
+In that frame $T_{p+jh}$ is a reading with translated deterministic shell coefficients. For each $0\le k\le m$, the $k$th difference of these coefficients is bounded in sup norm by $C_m t^{-4}(h/t)^k$. Indeed the defect is a cutoff commutator on the shell. Every derivative on the cutoff costs $t^{-1}$ and the Green differences of order $j$ cost $C_j t^{-2-j}$ there. This follows from the Fourier shell proof of XVII, DV.3 with $j+4$ integrations by parts. Telescope a shift by $h$ into unit shifts $k$ times. The restriction on $mh$ keeps the shifted shells at distances comparable to $t$ from the singularity. Apply (C1) to each differenced array. The discrete product rule on the square now gives $C_m t^{-4}(h/t)^m$ in second norm by H\"older. This proves (T1).
+
+Form $U$ from the faces by exactly the cell weights of $D$. Its autocovariance agrees with that of $D$ outside the spacetime cube of radius $20t$, by two exterior pairings. At zero spatial momentum put $F=S_{UU}$ and $A=S_{DD}-F$, now denoting time spectra.
+
+\pagehead{DLIV \quad / \quad 3}{High frequencies and positive bands}
+Fix an integer $H$ tending to infinity with $mH\le t/10$. Set $a=2\pi/H$. All circle integrals have normalized measure. By (T1) and the triangle inequality for the normalized sum of $v$ translates,
+\[
+ \int_{|\omega|\ge a} F(\omega)\,\frac{\dd\omega}{2\pi}
+ \lesssim_m v t^{-8}\big((H/t)^{2m}+t^{-.06}\big).                \tag{T2}
+\]
+Indeed its $m$th difference variance integrates $F$ against $|1-e^{ih\omega}|^{2m}$. The mean of these multipliers over $1\le h\le H$ is bounded below on $|\omega|\ge a$ by Jensen and the finite geometric sum, since $|\sum_{h=1}^H e^{ih\omega}|/H\le\pi/(H|\omega|)\le1/2$ there.
+
+\sub{At prescribed coupling}
+At lags $n/b\to u>0$, $b\to\infty$, $b=o(t)$, the Fourier coefficients of $A$ multiplied by $b^5$ have the limit in XXI, DL.4 at $q=0$, without a volume restriction. On the compact cube restore $DD$ at cost $O(t^{-5})$ per lag by $\|U\|_2\lesssim t^{-4}$, then use (M6) and the same dominated sum.
+
+Apply the forward difference of order $2m$ to these lag coefficients with $h=\lfloor b\rfloor$. The full cell lag coefficients integrate $\lambda^{n-1}(1-\lambda^h)^{2m}$ against the transfer measure $\mu_0$. The added $UU$ term costs at most the variance of the $m$th difference by the spectral formula for $F$. It therefore disappears if
+\[
+          b^5 v t^{-8}\big((b/t)^{2m}+t^{-.06}\big)\to0.           \tag{T3}
+\]
+Use DL.4's moment argument with the extra weight $(1-\lambda^h)^{2m}$. It tends uniformly to $(1-e^{-z})^{2m}$ on bounded rescaled energy intervals. Dividing on intervals bounded away from zero proves (M7) there. The weight vanishes at zero.
+
+\pagehead{DLIV \quad / \quad 4}{Interpolating above the old cutoff}
+At zero momentum the compact time coefficients $A_n$ obey
+\[
+ |A_n|\lesssim(1+|n|)^{-5}.
+\]
+This follows from the pair bound of DL.3 summed in space inside $20t$, the $O(t^{-5})$ cost of $UU$ there, and vanishing outside. Moreover
+\[
+                 A(0)=c_*+O(r^{-4}).
+\]
+Indeed compare with XXI (P1). On the cube of radius $20r$ the difference in covariance costs $O(r^{-8})$ pointwise from the two residuals. Between $20r$ and $20t$ use DL.3 for $DD$ and $O(t^{-8})$ for $UU$. Outside $20t$ both compact differences vanish. Thus $F(0)\lesssim |\chi-c_*|+r^{-4}$.
+
+Use the positive temporal transfer on the original cylinder with $z=2(1-\cos\omega)$. The third divided differences of $S_{DD}$ are nonpositive by XXI, DXLVI.4. For $|\omega|\le a$, interpolate at angles $0$, $\omega_1\in[2a,3a]$, $5a$. The three Lagrange coefficients in $z$ are bounded and the last is nonpositive. The full cell spectrum lies below the interpolant by the sign of the cubic remainder.
+
+To subtract $A$, truncate its time series at $|n|\le1/a$. The tail costs $O(a^4)$ at all four evaluations. The third derivative of the truncation in $z$ costs $O(a^{-2})$ by $\sum_{1\le n\le1/a}n^6|A_n|$ and the Markov polynomial inequality for $\cos(n\omega)$. Its interpolation error is $O(a^6 a^{-2})$. Thus
+\[
+ F(\omega)\le C F(0)+C F(\omega_1)+C a^4 .
+\]
+Average $\omega_1$ then integrate over $|\omega|\le a$. With (T2) this controls the entire residual variance by
+\[
+ \boxed{ C_m\left[H^{-5}+\frac{|\chi-c_*|+r^{-4}}H+
+      v t^{-8}\big((H/t)^{2m}+t^{-.06}\big)\right].}              \tag{T4}
+\]
+
+\pagehead{DLIV \quad / \quad 5}{The bottom of the band at selected couplings}
+Take $t\to\infty$, $\beta_0\ge t^{3.99}$, $L_{\min}\ge C_*t$, and average over $[\beta_0,2\beta_0]$. Let $0<\epsilon<1$ be fixed. Suppose
+\[
+ b\to\infty,\qquad b\le t^{1-\epsilon},\qquad
+                         b^5v=o(t^{8.06}).
+\]
+Then (M7) at zero spatial momentum holds for every fixed positive band bounded away from zero at every coupling in that interval, by (T3) with sufficiently large fixed $m$.
+
+For the full band touching zero, suppose in addition $b\le t^{.99}$, or more generally take $H$ with $b=o(H)$, $b^5r^{-4}=o(H)$ and $H\le t^{1-\epsilon'}$ for some fixed $\epsilon'>0$. For example under $b\le t^{.99}$ take $H=\lfloor t^{.995}\rfloor$. Choose $2m\epsilon'>.06$. Then by (P4) and (T4) the coupling mean of the residual variance times $b^5$ tends to zero. The lag comparison and the positive moment argument of DL apply along all sequences with $b^5\Var U^{\rm sum}=o(1)$, and therefore on sets of couplings of relative measure tending to one by Markov's inequality. Here $U^{\rm sum}$ denotes the normalized spatial sum of $U$. The same conclusion holds for prescribed couplings satisfying $b^5|\chi-c_*|=o(H)$. The full-band assertion holds in coupling mean as well by applying the moment argument to the averaged positive measures.
+
+With $b=t^{.9}$, $v\asymp t^{3.54}$, $\beta_0=t^{3.99}$ on even cubic periods, $b^5v\asymp t^{8.04}$ exceeds the earlier $t^8$ allowance but meets the new condition. All assertions concern physical cylinder observations in lattice units. The remaining $t^{-.06}$ cost arises from the centered conditional correction in (T1). No diagonal reflection or infinite-volume interchange was used.

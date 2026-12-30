@@ -1,0 +1,122 @@
+\pagehead{DXCI \quad / \quad 1}{Rectangles up to area of order beta}
+Use the stationary Wilson cylinder with even spatial periods at least $C_*\beta^{1/4}$, with $C_*$ sufficiently large. Let $B=\sqrt\beta$. For an axis rectangle of side lengths $m,n$ in lattice steps, assume each spatial side is at most its period. Time can be one of the axes. For every fixed $1\le p<\infty$ its holonomy $W$ satisfies
+\[
+ \boxed{\displaystyle
+    \|\operatorname{dist}(W,1)\|_p
+                    \lesssim_p \min(1,\sqrt{mn}/B).}             \tag{R1}
+\]
+Use chordal distance. The result is conditional on the local estimates of XXII. The only required integration radius is of order $\beta^{1/4}$, even when the rectangle is much longer. The same proof applies to the infinite-lattice states with those local inputs.
+
+First suppose each spatial side is at most half its period. Write $N=mn\le B^2$. Place a coordinate tree at one corner, taking the first rectangle direction and then the second. Use the corresponding transformed positive face words $U_j$ on the sheet. Put $X_j=B\ell(U_j)$ with the smooth log of XXII. Each component has bounded fixed moments.
+
+In this tree $W$ is an ordered product of the $N$ faces, each used once. Indeed the links along the second direction and on the first bottom edge are identity. If $H_{a,b}$ is a transformed first-direction link, then $U_{a,b}=H_{a,b}H_{a,b+1}^{-1}$. Thus $H_{a,n}^{-1}=U_{a,0}\cdots U_{a,n-1}$. Multiply in decreasing column order along the top. Reversing the rectangle only inverts the result up to conjugation.
+
+\status{We first bound linear readings and then ordered quadratic sums. The second estimate avoids a logarithmic loss when the group product is reconstructed.}
+
+\pagehead{DXCI \quad / \quad 2}{Local variations for a long tree}
+For every face $i$ use XXII, DLV.2's point variation $V_i^u$ in color $u$, with separate root at $i$ and cutoff radius $R=\lfloor\beta^{1/4}\rfloor$. Rotate its basis by the common tree path $P_i$ to the base of $i$. For a smooth local test $H$,
+\[
+ \E[X_i^u H]=\E[e_i^u H+V_i^uH],\qquad
+                     \|e_i^u\|_p\lesssim_p B^{-1}.               \tag{R2}
+\]
+Indeed in its own frame the point error is $O_p(R^{-2}+B^{-1}+R/B^2)$ by (Y7), summing (Y5) over dyadic shells. Here $O_p$ denotes an $L^p$ bound. The hypotheses hold since $B\ge R^{1.90}$ and the root boxes fit. The rotated error has the same bound. Differentiating its frame in the divergence costs $O(B^{-1})$, as the edge coefficients are bounded by $C k(i-x)$ with $k(z)=(1+|z|)^{-3}$ and sum absolutely along each path. Use periodic distance when appropriate.
+
+For the derivative of $X_j$ write
+\[
+ V_i^u X_j=D_{ij}^u+
+  B^{-1}\sum_{x\in P_j}[b_{ix}^u,X_j],\qquad
+ |D_{ij}^u|\le C k(i-j),\quad |b_{ix}^u|\le C k(i-x).
+\]
+The direct part uses four link insertions and the bounded log differential. The other part differentiates the conjugating path. Each edge $x$ has a common prefix for every path using it, so $b_{ix}^u$ is shared by that entire subset. Norm bounds use only isometry of the rotations. In particular no estimate of a long transport by its distance to identity is needed.
+
+On the sheet both the edge and face sums of $k$ are bounded by an absolute constant, since the power three is summable in two dimensions.
+
+\pagehead{DXCI \quad / \quad 3}{Test arbitrary subsets of the plane}
+Let $I$ be any $s$ of the faces, $1\le s\le N$. At fixed even $p\ge2$ take $M_p$ to be the supremum of $\|Y\|_p$ for $Y=\sum_{j\in I}c_j X_j^v$ over basis colors and real deterministic $\|c\|_2\le1$, for this fixed subset. It is finite at each size. By page 2,
+\[
+ \|V_i^u Y\|_p\lesssim
+  \sum_j |c_j| k(i-j)+B^{-1}M_p.
+\]
+Indeed group the path contributions by edge and apply the same supremum to the subset traversing that edge. Sum the absolute kernel in the plane. Integrating one factor in $\E Y^p$ by (R2), the residual costs $C_p\sqrt s\,B^{-1}M_p^{p-1}$. The derivative costs
+\[
+ C_p\left(1+\sqrt s\,B^{-1}M_p\right)M_p^{p-2}
+\]
+by the planar convolution bound $\sum_{i,j}|c_i c_j|k(i-j)\lesssim1$. Thus $M_p\lesssim_p1$ since $\sqrt s\le B$. Increasing the even order gives the estimate at any fixed moment.
+
+\sub{One more integration}
+For the same subset take $G_p$ to be the supremum of $\|Q\|_p/s$ for
+\[
+ Q=\sum_{i,j\in I} c_{ij} X_i^u X_j^v,\qquad |c_{ij}|\le1,
+\]
+over real deterministic arrays and basis colors. There is no symmetry or low rank condition. Write $Q=\sum_i X_i^u Z_i$. Each row reading $Z_i$ has fixed moment norms $O_p(\sqrt s)$, as does the analogous column reading. In particular $\|V_i^u Z_i\|_p\lesssim_p 1+\sqrt s/B\lesssim_p1$.
+
+\pagehead{DXCI \quad / \quad 4}{The derivative of the ordered sum}
+For each fixed $i$,
+\[
+                 \|V_i^u Q\|_p\lesssim_p \sqrt s+s G_p/B .
+\]
+For direct derivatives in the first factor, sum the row readings against $C k(i-j)$ where $j$ is the differentiated face. Use column readings for the other derivative. For a path edge, sum the affected rows or columns first. In each color component the resulting quadratic is another allowed test with some rows or columns zeroed. The common bracket coefficient costs $C k(i-x)/B$. Summing over edges proves the estimate.
+
+Now apply (R2) to the first factor in $\E Q^p$ with test $Z_i Q^{p-1}$. Sum the residual and the derivative of $Z_i$. Their cost is at most
+\[
+ C_p s(\sqrt s/B+1)(sG_p)^{p-1}
+\]
+using moment order $2p$ for the point error and the row. The derivative on the power costs at most
+\[
+ C_p s\sqrt s\,(\sqrt s+sG_p/B)(sG_p)^{p-2}
+\]
+by H\"older with the row and the quadratic derivative each at order $p$. Divide by $s^p$ and take the supremum to obtain
+\[
+ G_p^p\lesssim_p G_p^{p-1}+(1+G_p)G_p^{p-2}.
+\]
+This closes at the same order $p$ for the quadratic term. Consequently for any fixed moment order,
+\[
+ \boxed{\displaystyle
+ \left\|\sum_{j\in I}c_j X_j^v\right\|_p\lesssim_p\|c\|_2,
+ \qquad
+ \left\|\sum_{i,j\in I}c_{ij}X_i^uX_j^v\right\|_p
+                          \lesssim_p s\max_{i,j}|c_{ij}| .}       \tag{R3}
+\]
+The ordered pairs in a contiguous subword are one admissible array.
+
+\pagehead{DXCI \quad / \quad 5}{Two terms of the group product}
+Use the faithful unitary matrices and their operator norm. In product order put $D_j=U_j-I_\rho$, with $I_\rho$ the identity in the representation. For an interval $J$ of $s$ letters write
+\[
+ L_J=\sum_{j\in J}D_j,\qquad
+ A_J=\sum_{i<j\ \mathrm{in}\ J}D_iD_j .
+\]
+We claim
+\[
+                \|L_J\|_p\lesssim_p \sqrt s/B,\qquad
+                \|A_J\|_p\lesssim_p s/B^2.                        \tag{R4}
+\]
+Indeed $D_j=X_j/B+E_j$ in matrix coordinates, $\|E_j\|_p\lesssim_p B^{-2}$ by Taylor, compactness and the face moments. Use (R3) for both principal terms. Each single-error quadratic term costs $C_p s^{3/2}/B^3$ by grouping the linear sum before or after the selected error and using H\"older. Two errors cost $C_p s^2/B^4$. These fit since $s\le B^2$.
+
+Pad by identities to length $N'$ a power of two with $N\le N'<2N$. For fixed $1/3<\gamma<1/2$ set
+\[
+ Z=\max_{J\ \mathrm{dyadic}}
+       \frac{|L_J|+|A_J|^{1/2}}{(|J|/N')^\gamma}.
+\]
+Then $\|Z\|_p\lesssim_{p,\gamma}\sqrt N/B$. In fact choose $q\ge\max(p,2)$ with $q(1/2-\gamma)>1$. Bound the $q$th moment of the maximum by summing those of the entries. On level $l$ the $2^l$ terms each cost at most
+$C_q (\sqrt{N'}/B)^q 2^{-lq(1/2-\gamma)}$ by (R4). Padding can only decrease the number of actual letters in a block.
+
+\pagehead{DXCI \quad / \quad 6}{Multiply without a logarithmic loss}
+Write $U_J$ for the exact ordered product and $P_J=I_\rho+L_J+A_J$. If $J$ has children $J_1,J_2$ in order, then
+\[
+ P_{J_1}P_{J_2}-P_J
+     =L_{J_1} A_{J_2}+ A_{J_1}L_{J_2}+ A_{J_1}A_{J_2}.
+\]
+On $Z\le1$ this has norm bounded by $3 Z^3 (|J|/N')^{3\gamma}$. Use
+\[
+ U_J-P_J=(U_{J_1}-P_{J_1})U_{J_2}
+    +P_{J_1}(U_{J_2}-P_{J_2})+(P_{J_1}P_{J_2}-P_J).
+\]
+On descending the binary tree the amplification of any error is bounded by
+\[
+ \prod_{l\ge0}(1+2\cdot2^{-l\gamma})<\infty ,
+\]
+since the $U$ factors are unitary. Single-letter errors vanish. The sum of the local errors is at most $C Z^3\sum_{l\ge0}2^{(1-3\gamma)l}$, which converges. Adding the linear and quadratic pieces at the top gives $|W-I_\rho|\lesssim_\gamma Z$. On $Z>1$ the same conclusion follows from $|W-I_\rho|\le2$. Page 5 now proves (R1) for the initial rectangles.
+
+To allow a spatial side between half a period and a full period, split it into two parts. There are at most four subrectangles. Gluing their boundaries gives a product of conjugates of the smaller loops by cancellation along shared edges. The bi-invariant triangle inequality and Cauchy--Schwarz sum the square roots of their areas at cost at most $2\sqrt{mn}$. Above area $B^2$ use boundedness of the distance.
+
+\status{The argument gives fixed moments, with no supremum over exterior configurations. It allows a side of one lattice step and a long opposite direction. Repeated winding on one spatial period would reuse the same faces and is excluded.}

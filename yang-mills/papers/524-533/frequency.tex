@@ -1,0 +1,49 @@
+\pagehead{DXXXI \quad / \quad 1}{How many momenta can carry the scalar?}
+Take the setting of XVIII, DXIV. Write $A$ for one centered, uniformly bounded gauge-invariant spatial reading of a rectangle of width less than each active pitch. Set
+\[
+ c(j)=\langle A,\tau_j K^s A\rangle,\qquad
+ C_s(q)=\sum_j e^{-iq\cdot j}c(j),\qquad u_i=|1-e^{iq_i}|.
+\]
+Suppose $\|A\|_2\le C$ and $c(0)\le\epsilon$ with $0<\epsilon<1/2$. The Gram representation of $c$ gives $|c(j)|\le\epsilon$ and $C_s(q)\ge0$. For $l\le3$ active axes we claim
+\[
+ \boxed{C_s(q)\le C_l\epsilon\prod_i
+                  \min\{N_i,\log(2/\epsilon)/u_i\}.}
+\]
+A vanishing $u_i$ costs $N_i$. This uses the actual lagged correlation. A static bound before subtracting local variance would lose the higher moment gain in XVIII (8).
+
+\sub{Keep the order dependence of spatial differences}
+For $d_i(j)$ the circular distance of $j_i$ from zero, $p\ge1$ and $d_i(j)\ge 2p+4$,
+\[
+               |\Delta_i^p c(j)|\le C^2(C_0 p/d_i(j))^p .
+\]
+Indeed the spatial transfer in XVII, DXI.2 has terms proportional to $\lambda_b^{j_iD-w}\lambda_a^{L-j_iD-w}$. The sum of absolute insertion coefficients weighted by $\max(\lambda_a,\lambda_b)^{L-2w}$ is at most twice the ring second moment. This follows by Cauchy--Schwarz with each endpoint weight separately, then pairing each insertion with its reflected copy. For $\lambda_b\le\lambda_a$ differencing costs at most $x^{j_i-1}(1-x)^p$ for $x=(\lambda_b/\lambda_a)^D$, and in the other order it costs at most $x^{N_i-j_i-p-1}(1-x)^p$ for the reciprocal ratio. Maximize these factors, then pass to infinite time at fixed grid. There is no sign or monotonicity requirement on $c(j)$.
+
+\pagehead{DXXXI \quad / \quad 2}{A box adapted to the given frequency}
+Let $m\ge l+2$ be an integer and $R=B m$ with a sufficiently large absolute $B$. At dyadic scales $r=2^kR$, take a cyclic cutoff $\chi_{r,i}$ equal to one for $d_i\le r/u_i$ and zero for $d_i>2r/u_i$. Set it to one everywhere if $u_i=0$ or $a=r/u_i\ge N_i/4$.
+
+Otherwise convolve the indicator of $d_i\le 3a/2$ with $m$ copies of uniform measure on $[-b,b]\cap\mathbb Z$, $b=\lfloor a/(4m)\rfloor$. The convolution radius is at most $a/4$. For $0\le p\le m$ distribute one difference onto each of $p$ distinct averages. The first difference of an average has one-norm $2/(2b+1)$. Thus
+\[
+       \|\Delta_i^p\chi_{r,i}\|_\infty\le(Cm/a)^p .
+\]
+Put $\Psi_r=\prod_i\chi_{r,i}$ and $V(r)=\prod_i\min(N_i,r/u_i)$. Split unity into $\Psi_R$ and the telescoping sum of $\Psi_{2r}-\Psi_r$. The first box contributes at most $C_l\epsilon V(R)$.
+
+Telescope each product difference over its axes. In a nonzero term the factor $\chi_{2r,i}-\chi_{r,i}$ forces $u_i>0$ and $d_i>r/u_i$. After up to $m$ shifts its support stays at distance at least $r/u_i-m$. The full shifted support contains at most $C_l V(r)$ points. Forward summation by parts $m$ times in this axis costs $u_i^{-m}$. In the discrete product rule the derivatives on $c$ and the cutoff both cost $C_1 m u_i/r$ per order by the preceding estimates, including shifted arguments. The binomial coefficients are absorbed by doubling $C_1$. Hence this box difference contributes at most
+\[
+                    C_l V(r)(C_2 m/r)^m .
+\]
+Since $V(2^k R)\le2^{kl} V(R)$, choosing $B\ge 2 C_2$ bounds the tail by $C_l 2^{-m} V(R)$. Take $m=l+2+\lceil\log_2(1/\epsilon)\rceil$.
+
+\pagehead{DXXXI \quad / \quad 3}{The exceptional set on an arbitrary grid}
+Use $s=20r$ at $r=\lfloor h^a\rfloor$ from DXXV. For a unit linear combination of a fixed family of $P$ rates obeying its $J-1$ constraints, take $\epsilon=C_J h^{-\nu_J}$ by projecting at lag $s/2$ and squaring, using (C3) or (B11). Let $S_q$ be the static Gram matrix of the Fourier sums and $P_q$ their Gram matrix after projection by $\Pi_{1/b}$. The static matrix is bounded below uniformly by XVIII, DXX.7, via the limiting one-site Gram matrix and conditional independence at radius $h$. By the spectral theorem and min--max, the $J$th largest generalized eigenvalue satisfies
+\[
+ \lambda_J(P_q,S_q)\le C_J e^{20r/b} h^{-\nu_J}
+                   \prod_{i=1}^l\min(N_i,\log h/u_i).
+\]
+This takes account of every coordinate plane. In particular if $r=O(b)$ and $\tau>0$ is fixed then
+\[
+ \boxed{\frac{\#\{q:\lambda_J(P_q,S_q)\ge\tau\}}{N}
+                 \le C_{J,\tau}\, h^{-\nu_J}(\log h)^{2l-1}.}
+\]
+To prove this, write $q_i=2\pi n_i/N_i$ and $v_i=(1+\min(n_i,N_i-n_i))/N_i$. We have $\min(N_i,\log h/u_i)\le C\log h/v_i$. For uniform grid frequencies the independent $v_i$ satisfy $\Pr(v_i\le x)\le 2x$. They stochastically dominate independent uniforms divided by two. The product of $l$ independent standard uniforms has distribution function $x\sum_{k=0}^{l-1}\log(1/x)^k/k!$ on $(0,1]$, by integrating the gamma density of the negative logarithm. This gives the stated estimate without any extra fraction for zero coordinates.
+
+\status{No fixed number of lost coordinate planes appears in this estimate. The single uniform frequency can still retain essentially all its own slow weight. A small fraction of bad frequencies does not control the worst reading.}

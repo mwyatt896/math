@@ -1,0 +1,80 @@
+== schur_check.py ==
+Exact rational certificates (decimal displays rounded)
+rho* in [2818287037/5000000000, 225462963/400000000)
+unweighted s=1.5, C=1 at (a,u,v)=(2,3,3), lower 1.016833767
+C=1, F(q)/q upper (0.966925686, 0.977132107, 0.981887950), pin upper (0.607987574, 0.682423087, 0.641173320)
+  first k=9 with max F^k(1)<1, upper (0.694698467, 0.998015114, 0.831508914)
+C=103/100, F(q)/q upper (0.979232580, 0.991846945, 0.995679005), pin upper (0.615993287, 0.697837425, 0.652289107)
+  first k=36 with max F^k(1)<1, upper (0.663478254, 0.994606127, 0.808891280)
+NumPy pinned checks
+N L R  A_gap       weighted    min(H-gB)  solve_err  cov_err  cov/bound
+5 1 1  0.37904053  0.36068803  +1.26e-15  1.13e-15  5.52e-17  0.00193075
+5 2 3  0.26353001  0.24172612  -1.30e-15  1.78e-15  1.92e-16  0.00460745
+5 3 3  0.27225502  0.25068207  +4.32e-15  2.40e-15  5.31e-16  0.00424273
+6 1 1  0.32275075  0.30281401  +7.31e-16  1.83e-15  1.51e-16  0.00124237
+6 2 3  0.23270916  0.21011114  -5.17e-15  3.64e-15  2.49e-16  0.00312466
+6 3 3  0.23387999  0.21127483  +2.62e-15  2.70e-15  2.80e-16  0.00294497
+== thermal_check.py ==
+b  N  rho_grid  impurity      bound         mean_V        max_identity_error
+1  5  0.175011  3.778917e-04  1.665637e-01  6.856140e-02  8.13e-19
+1  6  0.175011  6.802417e-05  9.048296e-02  6.855040e-02  8.51e-19
+1  8  0.175011  2.203993e-06  2.843876e-02  6.854805e-02  9.30e-19
+1  5  0.192122  3.236445e-04  1.947307e-01  5.411628e-02  6.51e-19
+1  6  0.192122  6.174555e-05  1.112524e-01  5.411952e-02  5.56e-19
+1  8  0.192122  2.317525e-06  3.916576e-02  5.412035e-02  5.54e-19
+2  5  0.145418  6.800243e-05  4.130851e-03  2.620543e-02  2.71e-19
+2  6  0.145418  9.786345e-06  1.366921e-03  2.620746e-02  3.73e-19
+2  8  0.145418  2.062626e-07  1.509310e-04  2.620779e-02  4.22e-19
+3  5  0.068413  1.535210e-06  2.821825e-05  5.730457e-03  6.65e-20
+3  6  0.068413  1.037399e-07  3.942672e-06  5.730471e-03  9.34e-20
+3  8  0.068413  4.813638e-10  7.698093e-08  5.730472e-03  5.57e-20
+Passed 24 circle grids and 20 paired Gaussian/sign controls.
+== spatial.py ==
+8 direct enumerations of nested predictions
+Gaussian dispersion: b, b * W_b / N^3, same quantity with flat spectrum
+   1  0.1214740448  0.3333333333
+   2  0.0717243093  2.3219954649
+   4  0.0329569927  17.8791256454
+   8  0.0277879498  141.6352283925
+  16  0.0267561095  1130.2841727116
+Covariant trace comparison: 24 cases
+20 equivariant lifts and reversed products, 60 four-word inequalities
+== nonlinear.py ==
+Static regression verified on 3 signs and 60 positive finite transfers.
+Binary control   p, max rho, r, d, bound, signed
+                 0.2251482266  0.6000000000  0.2252339786  0.0018688651  0.2266819118  0.2266819118
+Rare-intermediate control   t, p, r, d(odd), bound, signed
+0.1000000000  0.9800097398  0.3969038207  0.3776882282  0.6246861481  0.5203278909
+0.0100000000  0.9998000000  0.3341102749  0.4368629067  0.6250127958  0.5002375996
+0.0010000000  0.9999980000  0.3333411194  0.4374936250  0.6250001297  0.5000023797
+0.0001000000  0.9999999800  0.3333334113  0.4374999363  0.6250000014  0.5000000241
+All checks passed.
+== controls.py ==
+Matched q=1 factors=11 angles=.4/.6 max relative trace error=6.33e-81
+Matched q=2 factors=201 angles=.4/.6 max relative trace error=8.39e-76
+Matched q=3 factors=3001 angles=.4/.6 max relative trace error=5.40e-79
+Matched q=4 factors=40001 angles=.4/.6 max relative trace error=4.32e-78
+Rare p=0.1 RR angle=0.909090909 weighted=0.378598863
+Rare p=1e-06 RR angle=0.999999000 weighted=0.357142950
+Gaussian pinned bridges=25 products and adjacent costs passed
+Signs N=8 1-R=0.236844 G/N=1.81171
+Signs N=32 1-R=0.0006707 G/N=186.31
+Signs N=128 1-R=2.53283e-14 G/N=1.2338e+12
+All four finite controls passed.
+== previous.py ==
+5 sign rings passed. Exact bridge rate, energy, remote recurrence and log cost.
+90 positive transfer tests passed. Angles, cycle traces and equations (6)-(12), odd and even periods.
+N= 10   Z=3.0039427   periodic C1=0.2473966
+N= 20   Z=2.8576511   periodic C1=0.2396206
+N= 40   Z=2.7870955   periodic C1=0.2360025
+N= 80   Z=2.7524736   periodic C1=0.2342543
+N=160   Z=2.7353243   periodic C1=0.2333946
+Path n= 4   physical=0.0627148092   folded=0.0229358678
+Path n= 8   physical=0.0629028818   folded=0.0121358299
+Path n=12   physical=0.0629078908   folded=0.0053211572
+Path n=16   physical=0.0629084533   folded=0.0019557284
+Path n=20   physical=0.0629085689   folded=0.0006188247
+Path n=24   physical=0.0629086021   folded=0.0001733554
+42 harmonic measure comparisons passed.
+Finite controls only. The Wilson scaling estimates remain open.
+All finite checks passed.

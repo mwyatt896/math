@@ -1,0 +1,203 @@
+\pagehead{CDLXXVIII \quad / \quad 1}{An explicit short-range law for the walls}
+Use the isotropic Wilson law $P$ on a rectangular four-dimensional ring, with compact connected $G$ of positive dimension $D$, faithful unitary $\rho$ and $\beta>0$. Fix the spatial grid of XIV, CDLXV through the entire time period $T$. In every direction take at least two intervals with lengths in $[h,2h]$, $h\ge2$. Write $v$ for the number of spatial vertices. Retain spatial links contained in grid planes and temporal links at grid vertices, meaning all vertices on the planes. Call this record $W$.
+
+Each spatial cell has its own private links. Their integrated contribution to the exact wall density couples the cell boundary around the entire time circle. We give a local replacement using only Wilson integrals on short cylinders.
+
+\sub{Statement}
+For any integer $d\ge2$ with $T\ge3(2d+1)$ there is an explicit gauge-invariant Gibbs law $Q_W$ on these same wall links. Every factor uses the boundary of a single spatial cell over at most $6d+1$ time steps. The law can be made invariant under time translation and reflection. There is also a lift $Q$ to all links. With natural-log relative entropy $\mathcal D$ and $J(P,Q)=\mathcal D(P\|Q)+\mathcal D(Q\|P)$,
+\[
+ \boxed{J(P_W,Q_W)\le J(P,Q)\le
+ C vT h^3\sqrt{\tau},\quad
+ \tau=\min\{1,2e^{-(d-1)e^{-C_1h^6}}+e^{-dh^3}\}.}\tag{M1}
+\]
+Constants depend only on $G,\rho$. For $h=\lfloor(\log b)^{1/7}\rfloor$ and $d=1+\lceil e^{C_1h^6}(\log b)^2\rceil$, with periods of order $b$, the error decreases faster than every inverse power of $b$ while $d=b^{o(1)}$.
+
+\status{This is locality of interactions in an approximating law. The remaining variables can still transmit a signal across many successive interactions.}
+
+\pagehead{CDLXXVIII \quad / \quad 2}{From a swap to conditional relative entropy}
+First take the two collars of XIV, (S1), with shared walls $W_0$, full exteriors $X,Y$, depth $d$ and $M$ cells across both collars. Write $n=d-1$, $L$ as in (S7), $A=65 Lh^6$. Then
+\[
+ \begin{aligned}
+ &\E J(P_{XY|W_0},P_{X|W_0}\otimes P_{Y|W_0})\le M\zeta,\\
+ &\zeta=A e^{-(n-1)e^{-2A}}+
+           (A+520h^3/n)e^{-nh^3}.
+ \end{aligned}\tag{M2}
+\]
+Indeed at a given wall value take two independent pairs and exchange the $Y$ entries. The relative entropy from the original law of the two pairs to the exchanged law equals twice the displayed conditional $J$, by expanding the four log densities. In (S5), conditional on unordered nodes the endpoint sign law is $(1+s_X s_Y\rho_*)/4$. Its relative entropy to the law with $s_Y$ reversed is $2\rho_*\artanh\rho_*$. Keep the unordered data, reverse the endpoint sign in this marginal law, then project to the exterior records. Data processing and the addition formula in (S5) give the bound
+\[
+                 \E J\le \sum_c \E\artanh|r_c|.
+\]
+
+For each chain let $a=n^{-1}\sum_{t<n}|J_{ct}|$ in the notation of XIV. Concavity of $\log\tanh$ and convexity of $\artanh$ give
+\[
+      \artanh |r_c|\le\artanh(\tanh^n a)\le a\tanh^{n-1}a.
+\]
+The unused terminal bond was bounded by one. On $a\le A$ use $1-\tanh A\ge e^{-2A}$. On the complement use $a$. By (S6)--(S7),
+$\Pr(a>A+y)\le e^{-nh^3-ny/(520h^3)}$ for $y\ge0$. Integration gives (M2). No lower bound on a continuous wall density was used.
+
+\pagehead{CDLXXVIII \quad / \quad 3}{What the two-collar test already buys}
+Take disjoint nested collar pairs proceeding out from an initial arc toward an opposite arc, as in XIV, (S9). Record the initial full arc, each successive wall pair, and the opposite full arc as $Z_0,\ldots,Z_{m+1}$. The two collars at each cut separate all earlier from all later records. For this paragraph allow different fixed grids at different cuts. Let $P_Z$ be the actual joint law and put
+\[
+       Q_{\rm path}=P_{Z_0}\prod_{i=0}^m P_{Z_{i+1}|Z_i}.
+\]
+Then
+\[
+ \mathcal D(P_Z\|Q_{\rm path})
+ =\sum_{i=1}^m I(Z_{i+1};Z_0,\dots,Z_{i-1}\mid Z_i)
+ \le \sum_{i=1}^m M_i\zeta_i .\tag{M3}
+\]
+The identity is the log chain rule. In each term apply (M2) at its own separator and project the two exteriors. This never conditions a rough-face bound on arbitrary earlier data. Each adjacent pair has its actual joint law under $Q_{\rm path}$ by induction.
+
+For $|F(Z_0)|\le1$ set $f_0=F$ and $f_{i+1}=\E_P[f_i(Z_i)\mid Z_{i+1}]$. The approximate predictor $f_i$ is the actual conditional expectation under $Q_{\rm path}$. For $i\ge1$,
+\[
+ \E_P|\E_P[F\mid Z_i]-f_i|^2\le 2\sum_{j=1}^{i-1}M_j\zeta_j .
+\]
+Use equality of the one-record marginals, conditional Pinsker and (M3) for the prefix.
+
+\status{The folded path law keeps exact adjacent statistics. Its transition kernels still require Wilson marginals. To obtain explicit local interactions on a single unfolded grid, we next replace the hidden variables inside the cells.}
+
+\pagehead{CDLXXVIII \quad / \quad 4}{Isolate a single cell with free ends}
+Return to the fixed grid. Every plaquette containing private links belongs to a unique cell. Indeed any private link has a strictly interior endpoint and each face touching that link stays in the closed cell. Assign all wall-only faces to a separate action. Conditional on $W$, the private histories of the cells are independent.
+
+Fix one cell and a central time $t$. Consider the cylinder on $[t-d,t+d]$. Fix only its lateral wall links $w$. Its action $S$ sums the face costs $V=1-\Re\tr\rho/\dim\rho$ on the closed cylinder, including both spatial ends and, for convenience, any wall-only terms there. Let $P^0_w$ have density proportional to $e^{-\beta S}$ on all private cylinder links, with both end rows free. Let $\mu_t$ be its central private spatial row law. This depends only on $w$.
+
+\sub{Why the free law needs a separate estimate}
+We compare an actual sample $U$ and a draw $U^0$ from $P^0_w$ using the walls of $U$. The latter has no automatic rough-face estimate from the four-dimensional ring. We claim, for a constant $K$,
+\[
+             \E \exp\{\beta(S(U)+S(U^0))/20\}
+                          \le \exp(Kdh^3).\tag{M4}
+\]
+In each row, including both ends, gauge fix the incoming positive $x$-link of every interior vertex to identity as in (S3). This uses no wall vertex rotations and removes those links from the Haar integral. Write $m$ for the number of remaining private links. Both $m$ and the number of faces are bounded by $200dh^3$, using four links per vertex and a face count at most $3(2h)^2(2h+1)(2d+1)+3(2h)(2h+1)^2(2d)\le 150dh^3$.
+
+Here and below $Z_\lambda^0(w)$ denotes the integral of $e^{-\lambda S}$ with probability Haar. The gauge-fixed and the original integrals agree.
+
+\pagehead{CDLXXVIII \quad / \quad 5}{One defining face per surviving link}
+For each private transverse link in direction $y,z$ or time, choose the face extending back one step in $x$. It relates the link to its predecessor using only forest or wall steps in direction $x$. The remaining $x$-links are the terminal ones into $x=H_x$. For each at interior $(y,z)$ choose the last $xy$ face extending one step back in $y$. It relates that link to the previous terminal one, starting with the shared line at $y=0$. All chosen faces are distinct since transverse private links have $x<H_x$.
+
+Drop all other costs for an upper bound. Integrate terminal links first in decreasing $y$, then transverse links in decreasing $x$. Each chosen face supplies one Haar integral. Thus, for fixed $a\ge1$,
+\[
+       Z_{\beta/2}^0(w)\le
+       \left(\int_G e^{-\beta V/2}\right)^m
+       \le [a(1+\beta)^{-D/2}]^m .
+\]
+We used the nondegenerate minimum of $V$ at identity. For a lower bound center each remaining link at the gauge-fixed actual configuration, within radius $(1+\beta)^{-1/2}$ in the distance $\sqrt{V(g^{-1}h)}$. The Haar mass per ball is at least $b_0(1+\beta)^{-D/2}$, $0<b_0\le1$. Each perturbed face costs at most twice the original plus $32/(1+\beta)$ by the matrix triangle inequality. Hence
+\[
+ \frac{Z_{\beta/2}^0(w)}{Z_\beta^0(w)}
+ \le \exp\{K_0dh^3+2\beta S(U)\},\quad
+ K_0=200(32+\log(a/b_0)).
+\]
+The ratio is the conditional exponential moment of $\beta S(U^0)/2$. Raise the bound to power $1/10$ using Jensen, multiply by $e^{\beta S(U)/20}$ and average. Apply XIV, (G1), at parameter $1/2$ to obtain (M4) with $K=K_0/10+100\log C_*$ and $C_*$ as in (S1).
+
+\pagehead{CDLXXVIII \quad / \quad 6}{Compare a real exterior with two free ends}
+Let $\mathcal B_t$ contain all links except private spatial rows strictly between the ends and private temporal links of the cylinder. Thus it includes both actual end rows and all walls. If $X_t$ is the central private spatial row, then
+\[
+ \E_P\,d_{\rm TV}(P_{X_t|\mathcal B_t},\mu_t)\le \tau ,
+ \qquad C_1=260B,\quad B=20(K+1).\tag{M5}
+\]
+Condition on $\mathcal B_t$ and also on both end rows in the auxiliary sample. The two interiors are now independent Wilson bridges with the same lateral walls, possibly different end values. The original central row law is needed in the original coordinates. Accordingly gauge fix the forest only in the intermediate rows of each half, leaving center and ends unchanged.
+
+The central swap node includes both outgoing sets of private temporal links. Intermediate nodes contain the spatial row and private time links outgoing toward the corresponding end. As in (S4)--(S5), reveal unordered pairs at the private nodes. Both terminal signs are fixed at $+1$, by listing the true end first. No interior node distinguishes copies except through its two-object interactions. The conditional bias of the central sign is
+\[
+          \tanh(\artanh r_-+\artanh r_+),\qquad
+          r_\pm=\prod_{s=0}^{d-1}\tanh J_{\pm,s}.
+\]
+This follows by summing internal signs with the fixed terminal, one chain per half. Reversing the central sign in its marginal law exchanges the central rows with total variation cost at most $|r_-|+|r_+|$.
+
+For either chain, (S6) on the first $d-1$ transitions bounds the sum of $2|J|$ by $130\beta h^3(S(U)+S(U^0))$. By (M4) outside probability $e^{-dh^3}$ the mean of $2|J|$ on these transitions is at most $260Bh^6$. The product estimate of (S7) then gives (M5), averaging also over the auxiliary end rows. The good event need not be measurable from unordered pairs alone.
+
+\pagehead{CDLXXVIII \quad / \quad 7}{Choose hidden slices on the circle}
+Take anchor times $t_1,\dots,t_q$ around the ring with successive gaps in $[2d+1,4d+1]$. Use $q=\lfloor T/(2d+1)\rfloor\ge3$ and absorb the remainder in one gap. In a cell, write $x_i$ for the private spatial row at $t_i$. Let $K_i(x_i,x_{i+1})$ integrate the Boltzmann weight over all private links strictly between the two rows, including the temporal links of that gap. Use half the private spatial action at each end and full weights inside. Wall-only terms are omitted. Denote the normalized private anchor law given $W$ by $\nu$ and define the independent replacement $\mu$ by
+\[
+ \nu(dx)=\frac{\prod_i K_i(x_i,x_{i+1})}{Z(W)}\,dx,
+ \qquad \mu(dx)=\prod_i\mu_{t_i}(dx_i).
+\]
+Here $dx$ denotes product Haar and $Z(W)$ is the cell integral. All densities are strictly positive, with finite bounds for any fixed parameters. They are allowed to depend on the cell. Write $\nu_i,\nu_{i,i+1}$ for marginals.
+
+Since $\mathcal B_{t_i}$ contains $W$ and all other anchor rows, conditional convexity of total variation in (M5) gives
+\[
+ \begin{aligned}
+ \E\,d_{\rm TV}(\nu_i,\mu_{t_i})&\le \tau,\\
+ \E\,d_{\rm TV}(\nu_{i,i+1},\mu_{t_i}\otimes\mu_{t_{i+1}})&\le 2\tau .
+ \end{aligned}\tag{M6}
+\]
+For the second line first replace the conditional law of $x_{i+1}$ given $W,x_i$, then replace the marginal of $x_i$. Expectations here and through part 9 are over the actual walls.
+
+\status{Using (M6) on a bounded function is immediate. The logarithms of the bridge kernels can have large oscillations at large $\beta$. The next step controls the cost of replacing arguments of those logarithms.}
+
+\pagehead{CDLXXVIII \quad / \quad 8}{A one-sided estimate on the log kernels}
+Take a positive density factor $F(x)$ of either of the following forms. The row variable $x$ may denote a pair.
+\begin{itemize}
+\item $K_i(x)$, with $x$ the two ends of its gap.
+\item The Haar density $\mu_t(x)$, with $x$ the central row of the free cylinder.
+\end{itemize}
+In both cases $F(x)$ is proportional to the integral over the other private variables $u$ of $e^{-\beta S(x,u)}$. Constants independent of $x$ cancel. Let $S^+$ include all faces in that region at full weight even when wall-only or at an end. Let $V_{\rm row}(x')$ sum spatial costs on the replacement rows including their walls. We claim
+\[
+ \log\frac{F(x)}{F(x')}
+ \le C h^3\beta
+ \left(\E[S^+(x,u)\mid x,W]+V_{\rm row}(x')\right). \tag{M7}
+\]
+The expectation uses the normalized integral defining $F$.
+
+Indeed both factors are invariant under interior vertex gauge transformations at the indicated rows, by changing incident temporal integration variables. Fix $x,x'$ to their own forests. Jensen bounds the log ratio above by $\beta$ times the mean action increase upon replacing $x$ by $x'$ with all other links held fixed in these coordinates. Spatial increases cost at most $V_{\rm row}(x')$. Each affected temporal plaquette changes only one of its spatial links, and its new cost is at most twice its old cost plus $2\Delta_e^2$. Each changed link is used at most twice. Bound the sum of $\Delta_e^2$ by (S3) using both row costs. This proves (M7) even if the two row choices differ by large gauge rotations before fixing.
+
+\status{The direction of the ratio matters. The bridge in the expectation belongs to the numerator. No estimate on a bridge forced to have mismatched ends is needed.}
+
+\pagehead{CDLXXVIII \quad / \quad 9}{The entropy cost of closing a hidden circle}
+For one cell expand the symmetric divergence at fixed walls. Writing $\mu_i=\mu_{t_i}$ and identifying densities with their measures in integrals gives
+\[
+ J(\nu,\mu)=
+ \sum_i\int\log K_i\,d(\nu_{i,i+1}-\mu_i\otimes\mu_{i+1})
+ +\sum_i\int\log\mu_i\,d(\mu_i-\nu_i).
+\]
+The normalizing constant disappears. This identity uses locality of the conditional anchor law on the circle, without imposing such locality on $W$.
+
+For each difference choose a separate maximal coupling at fixed walls. This can be done measurably by taking the common minimum of the densities and using the two residual laws independently. In each summand the log ratio is zero on equality. Otherwise apply (M7), with the first marginal of the displayed difference as numerator law. Under the joint sampling of actual walls and this coupling, the right side of (M7) has $L^2$ norm at most $C d h^6$.
+
+\sub{Check of the moment bound}
+In the first sum the numerator followed by its bridge samples the physical gap conditional on the walls. Its full face sum satisfies $\|\beta S^+\|_2\le Cdh^3$ by (G1), counting the faces. In the second sum the numerator followed by its private completion gives the free cylinder. By (M4), the same bound holds there by integrating the exponential tail above $20 Kdh^3$. Jensen gives the bounds for the conditional means. The replacement rows have one of these two marginals so their spatial costs satisfy the same bound. This reasoning does not require the two ends of the coupling to be independent.
+
+Cauchy--Schwarz with the mismatch indicators in (M6) therefore gives
+\[
+                       \E J(\nu,\mu)\le C qd h^6\sqrt\tau .\tag{M8}
+\]
+There is no accumulated inverse density or bare factor of $\beta$ in this estimate.
+
+\pagehead{CDLXXVIII \quad / \quad 10}{An explicit Gibbs action on the retained links}
+For every cell $c$ form a function of its wall values by
+\[
+ A_c(W)=\sum_i \int\log K_i(x,y)\,\mu_i(dx)\mu_{i+1}(dy)
+             -\sum_i\int\log\mu_i(x)\,\mu_i(dx).
+\]
+Each term uses only one closed cell and a time interval no longer than $4d+1+2d$. Its inputs are finite Wilson integrals, including the isolated free cylinders of part 4. The identity
+\[
+              \log Z_c(W)-A_c(W)=\mathcal D(\mu_c\|\nu_c)
+\]
+follows by substitution. This is a lower estimate on the log cell partition function at every $W$.
+
+Let $S_W$ sum wall-only faces and take $Q_W$ with Haar density proportional to
+\[
+                   \exp\left(-\beta S_W+\sum_c A_c(W)\right).
+\]
+Gauge invariance follows by the Haar changes of variables on all integrated links and on each anchor row. Put $D_-(W)=\sum_c\mathcal D(\mu_c\|\nu_c)$ and $D_+(W)=\sum_c\mathcal D(\nu_c\|\mu_c)$. Then
+\[
+       \frac{dQ_W}{dP_W}=e^{-D_-(W)}/\alpha,\qquad
+              \alpha=\E_{P_W}e^{-D_-(W)} .
+\]
+For the lift, sample anchors independently by $\mu_c$ and use the actual normalized Wilson bridges in the gaps. The two directions of the entropy chain rule give
+\[
+ \mathcal D(Q\|P)=-\log\alpha,\qquad
+ \mathcal D(P\|Q)=\log\alpha+\E_{P_W}(D_-+D_+).
+\]
+Indeed the conditional bridge laws agree, and the anchor divergence in the first direction cancels the log density correction pointwise after conditioning on $W$. Summing (M8) over at most $v/h^3$ cells and using $qd\le T$ proves (M1).
+
+\pagehead{CDLXXVIII \quad / \quad 11}{Time symmetry and the remaining dependence}
+For time symmetry average the \emph{actions} over a uniform choice of time translate and reflection of the anchor grid. This preserves the factor range. At fixed walls, for the lift take the uniform mixture of the corresponding private completions. The wall density ratio still has the form in part 10 with $D_-$ averaged over grids and $\alpha$ recalculated. The two conditional divergences are bounded above by the averaged $D_-$ and $D_+$ by convexity. Thus (M1) holds also for the symmetrized construction. We make no assertion of reflection positivity for the approximation.
+
+\sub{Which tests can be transferred?}
+Pinsker bounds the error in probability of any wall event by $\sqrt{J(P_W,Q_W)/2}$. The same bound with $J(P,Q)$ holds for any full event, even a joint failure involving all readings on the ring. For fixed physical periods and the stated choice of $h,d$, this error vanishes faster than every power. In particular a probability comparison with a polynomially small denominator transfers. A relative claim for arbitrarily rarer events needs a separate estimate.
+
+The new action permits a recursive question using actual local factors. If a wall subset is separated from the rest by a buffer wider than the factor range, conditioning on the buffer under $Q_W$ gives exact independence across the cut. The large time range is $o(b)$ in physical-stride notation, while the spatial range is one cell. No bound here restricts the strength or complexity of the induced interactions.
+
+\sub{A check against a circular inference}
+A stationary binary chain of flip probability $p_b=b^{-2}$ has zero conditional memory beyond one step. Its centered sign nevertheless has correlation $(1-2p_b)^b\to1$ across a stride of $b$ steps. On a periodic ring the nearest-neighbor weights similarly give exact separation on two cuts. Excluding persistent readings of the induced wall law requires a quantitative estimate on its interaction strengths or on particular predictions. The finite range just proved does not provide such a loss.
+

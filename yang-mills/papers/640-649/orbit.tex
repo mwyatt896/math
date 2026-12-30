@@ -1,0 +1,141 @@
+\pagehead{DCXLIX \quad / \quad 1}{The cost of fixing only an orbit}
+The single-step orbit estimate of DCXLV.6 loses its hypothesis as $\beta_t=\sigma/a$ tends to infinity. We now integrate a terminal segment of a link before estimating the influence of a change of boundary gauge. The argument works on the ordinary cubic torus, including at arbitrarily small temporal spacing.
+
+\sub{Result}
+Use the couplings in DCXL.1. Under either row below take $n=\lceil T/\delta\rceil$. For all sufficiently small $a$, independently of the size of the torus, every physical bridge of three strides has
+\[
+ \begin{array}{c|cc|c}
+ \text{Group and representation}& g\ell\ \text{at most}&T&
+                         \rho_{\rm orbit}\ \text{below}\\
+ \hline
+ \text{as in DCXL.1}&1/512&14&.15\\
+ SU(2)\ \text{fundamental}&1/64&6&.15
+ \end{array}                                                       \tag{O1}
+\]
+Thus $\gamma_{\rm orbit}>1.70$ already at depth zero, and $\Delta_r\ge.70$ for every depth. These bounds are for all endpoints, including those atypical in the stationary law. We do not need such bounds to restrict a raw energy estimate to the physical space. They test whether the physical conditional prediction itself is well behaved.
+
+\sub{Which law to couple}
+Given a fixed raw starting slice $u$ and a terminal orbit $[z]$, integrate a raw path of length $N=2n$ with terminal value $h.z$, where $h$ has product Haar prior on the vertices. Normalize after integrating the path and $h$. Its midpoint pushed to orbits is the physical conditional midpoint. This follows by gauge commutation, as in DCXLV.2. Gauge stabilizers do not require division by their orders. Haar already pushes forward to the invariant probability of each orbit.
+
+We need this midpoint law because, with both outer orbits fixed in a three-stride bridge, conditioning on either interior orbit leaves exactly a two-stride bridge for the other one.
+
+\pagehead{DCXLIX \quad / \quad 2}{Separate the boundary and interior costs}
+Compare two starts $u,u'$ differing on $D$ links with the same terminal orbit. Couple the two posterior laws of the final gauges to minimize the expected number $H_*$ of disagreeing vertices. Existence follows by compactness and lower semicontinuity. The expected number of mismatched final links is at most $6H_*$. Conditional on both gauges, lift to a coupling of the raw interiors. These lifts can be optimized separately for different objectives without altering $H_*$.
+
+Use the segment profile of DCXLIII or DCXLVIII. Put
+\[
+ q_0=12m\delta\sum_{j\in\mathbb Z}A_j,\qquad
+ J=\sum_{j\ge1}A_j .
+\]
+Assume $q_0<1$. There is a lift for which the expected total number $L$ of mismatched interior link-time variables satisfies
+\[
+                   L\le \frac{J}{1-q_0}(D+6H_*).                 \tag{O2}
+\]
+Indeed use the sum of the interior discrepancies as objective in the raw column comparison. Each changed endpoint link contributes at most $J$. Each interior mismatch contributes at most $q_0$ in the sum over columns and times. Alternatively use weights $(I-M^\top)^{-1}\mathbf1$ in the argument of DCXLIII.4.
+
+\sub{Selecting the lifts}
+All spaces at fixed torus and time step are compact metric. The raw interior laws depend continuously on their endpoints by positivity and integration. Costs here are finite sums of lower semicontinuous mismatch indicators. For clarity, the minimum cost has closed sublevel sets by projection of compact feasible sets. The same holds after restricting the coupling to any closed subset of the compact space of probabilities, allowing infinite cost when infeasible. Thus whether a minimizer belongs to a given closed set in the sense of nonempty intersection is Borel, by equality of the two values. Taking successively the first intersecting closed ball in finite covers of radii tending to zero and retaining earlier intersections selects a minimizer measurably.
+
+\pagehead{DCXLIX \quad / \quad 3}{Resample a vertex and its incident paths}
+Keep the lift of (O2). For one vertex $v$ resample its gauge $h_v$ together with the full interiors on the six incident links. First maximally couple the one-vertex marginals given each exterior, integrating those interiors. Then sample the conditional interiors. This preserves both path laws. Minimality of $H_*$ implies that the original mismatch at $v$ costs at most the expected total variation of the conditional gauge laws.
+
+Choose $b\le N$ with a bound $B$ on the log oscillation of the free $b$-step convolution. Put $p_*=\tanh((B+8(b-1)\beta_s)/2)$. If a single incident initial link changes, integrate the first $b-1$ interior variables of that link, fixing the other variables. The resulting factor is the free $b$-step convolution times an average of the magnetic weights. Those weights lie between common extrema of log ratio at most $8(b-1)\beta_s$, uniformly in the other paths. Thus the ratio for two starting links has logarithm in
+\[
+                     [-B-8(b-1)\beta_s,\ B+8(b-1)\beta_s].
+\]
+Terms at the fixed initial slice cancel in the conditional normalization. The bound survives further integration. A changed gauge at a neighbor of $v$ is treated with the last $b$ steps of their common link. Final spatial weights are gauge invariant. Factors outside the resampled star independent of $h_v$ also cancel. The density comparison in XXVIII, DCXXXVI.2, gives cost $p_*$ for either change.
+
+A changed exterior interior-time link costs at most $\tanh\beta_s$ per affected face by the same log-ratio estimate. Each initial link touches two stars. Each gauge has six neighbors. Each exterior link is in four faces with two vertices per face for which the link is exterior and the star touches the face. Count each such face once. Telescope and sum to obtain
+\[
+ H_*\le p_*(2D+6H_*)+8\tanh(\beta_s)L .                          \tag{O3}
+\]
+
+\pagehead{DCXLIX \quad / \quad 4}{Pay for relative gauge uncertainty once}
+Set $B_0=q_0/[3(1-q_0)]$. Since $8\tanh(\beta_s)J\le q_0/3$, equations (O2)--(O3) give
+\[
+ \frac{H_*}{D}\le \frac{2p_*+B_0}{1-6p_*-6B_0}                   \tag{O4}
+\]
+for unequal starts when the denominator is positive. For a new lift of the same optimal gauge coupling minimize only midpoint mismatches. With $L_n$ the raw one-end response, the bound is $L_n(D+6H_*)$ by reflection and telescoping.
+
+A bounded function on orbits pulls back to a bounded raw function with finite Hamming Lipschitz seminorm. The two physical midpoint operators therefore contract this seminorm by at most $L_n(1+6H_*/D)$ using the uniform upper bound (O4). They are adjoints for the interior marginal measures at the fixed pair of exterior orbits. Iteration, the oscillation bound on centered functions, and the spectral argument of DCXLIII.6 give the claimed maximal correlation estimate. This argument applies the two maps to invariant functions throughout.
+
+\sub{Explicit budgets}
+For the first row use $m=1/512$ and $b=\lfloor8/\delta\rfloor$. The diameter estimate gives $p_*<.125$ eventually since $\tanh(1/8)<.125$. For propagation use blocks of length $\lfloor1/\delta\rfloor$ of cost below $.47$. With $h=.45$ and $s=h\delta$, summing by blocks bounds the limiting upper row sum at rate $h$ by $24m e^h/(1-.47e^h)$. Thus $q_0<.09$, $q_h<.30$ and $L_n\le e^{-h(T-1)}/.70$. Equation (O4) gives $H_*/D<5.5$.
+
+For the second row use $b=\lfloor.8/\delta\rfloor$ and (S2)--(S3), so $p_*<.063$. The last row of (S1) gives $q_0\le q_1<.16$, $L_n\le e^{-(T-2)}/.84$ and (O4) gives $H_*/D<.80$. Both responses including the gauge cost are strictly below $.15$.
+
+\pagehead{DCXLIX \quad / \quad 5}{All fixed endpoints in continuous time}
+For each fixed spatial torus, (O1) passes to continuous time at stride $T\ell$. We justify this even at exceptional endpoints. Ordinary convergence of the unconditioned stationary law would not suffice.
+
+\sub{Uniform free kernels}
+For $b$ with $ba$ in a compact positive interval, $w^{*b}$ has bounded log oscillation by the diameter estimate. In fact the proof in XXVIII, DCXXXVI.2, bounds the second derivative of $\log w^{*b}$ from below by $-\sigma/(ab)$ on every unit-speed geodesic. It distributes the endpoint displacement across the $b$ increments and the log integral adds a nonnegative variance. Follow a geodesic for length one in the direction of the gradient. Taylor's lower bound and the oscillation bound give a uniform first derivative bound. Normalization and equicontinuity give compactness in the uniform norm. The only possible limit as $ba\to t>0$ is the free heat kernel, by the convergence on continuous functions of XXVIII, DCXXXVII.3. Subsequences give uniform convergence on compact positive time intervals. Finite products preserve it at fixed volume.
+
+\sub{Magnetic insertions}
+Expand the exponential of the Riemann sum for the bounded spatial potential $gS_s$ in the raw path integral. At each order remove small neighborhoods of coinciding time insertions and of the ends. Their contributions are bounded by their time volume times the corresponding power of the potential norm and a uniform free endpoint kernel bound. For the mesh sums include a correction tending to zero with the mesh. Away from collisions the free kernel convergence gives uniform convergence of each integrated term. Exponential domination sums the orders. This gives uniform convergence to the Feynman--Kac kernel.
+
+After relative gauge integration, positive heat kernels and compactness permit division by the bridge normalization. Pass the conditional covariance bound pointwise for continuous tests and then use density. The strict slack in (O1) survives. The same reasoning applies to the raw bounds of (W1) and (S1). We make no claim about conditioning on exceptional endpoints of the infinite spatial system.
+
+\pagehead{DCXLIX \quad / \quad 6}{Apply the recursion to spatial interactions}
+The obstruction (S9) suggests working with the quadratic errors of actual observables. We give a sufficient test that lets surrounding spatial updates repair a bad interaction. It uses the overlapping time intervals of DCXLVI. Take an even ring with arbitrarily many anchors. Label an update by $a=(i,e)$, write $h_a=I-P_a$ and $H=\sum_a h_a$. Here $a$ is an index, and we denote the temporal mesh by $a_t$.
+
+Include as neighbors the two consecutive updates on the same link and the three possible shifts on each link sharing a face. Use at most 38 neighbors. For a pair of neighbors let $c_{ab}(\omega)$ be the maximal correlation between their exclusive variables given the exterior of their union, or a measurable symmetric upper bound in $[0,1]$ depending only on that exterior. Define
+\[
+     W_a=1-\sum_{b\sim a}c_{ab},\qquad
+     J_a\subseteq\{b:b\ne a,\ b\not\sim a\}.
+\]
+The set $J_a$ is fixed before observing the configuration. Each member commutes with $h_a$ by conditional independence.
+
+\sub{Local condition}
+Fix the exterior of the union of the updates in $J_a$. In this conditional law require for every square-integrable $u$, including constants,
+\[
+   \E[W_a u^2]+\sum_{b\in J_a}\|h_bu\|^2
+                          \ \ge\ \varepsilon\|u\|^2               \tag{O5}
+\]
+uniformly for all centers and almost every exterior, with $\varepsilon>0$. Each conditional projection is the same update as in the whole law because its variables are included in the union. For empty $J_a$ this reduces to $W_a\ge\varepsilon$. In general the sites allowed to vary can affect the unfavorable conditional correlations entering $W_a$.
+
+\status{No estimate on the frequency of bad exteriors alone proves (O5). The projection terms measure the cost of concentrating a function on a bad set inside the chosen region.}
+
+\pagehead{DCXLIX \quad / \quad 7}{A sufficient condition for the physical gap}
+Under (O5),
+\[
+      H^2\ge\varepsilon H,\qquad
+      E_{\min}\ge\frac{1}{na_t}
+               \arsinh\left(\frac{\sqrt{\varepsilon}}{38}\right). \tag{O6}
+\]
+Indeed the two-projection inequality in DCXLVI.3 can be applied before averaging the exterior. The exterior-dependent coefficient $c_{ab}$ is constant under both participating updates. Write $g_a=h_aF$. Expanding $\|HF\|^2$ gives
+\[
+   \|HF\|^2\ge \sum_a\left(
+       \E[W_a g_a^2]+\sum_{b\in J_a}\|h_b g_a\|^2\right).
+\]
+Each unordered neighboring pair pays for the two squared residuals in the corresponding rows. The other pairs commute and provide an ordered sum of nonnegative terms. Now use (O5) on $g_a$ and integrate. The sweep in DCXLVI.4 is valid with uniform cost one per neighbor, giving (O6). Any smaller common bound on the row and column sums in that sweep may replace 38.
+
+\sub{An explicit conditional integral}
+For $J_a=\{b\}$, suppose $W_a+1-\varepsilon$ is bounded below by a positive constant. Then (O5) is equivalent to
+\[
+                    \E_b[(W_a+1-\varepsilon)^{-1}]\le1 .          \tag{O7}
+\]
+Subtract the right side of (O5). The form becomes $\E_b[(W_a+1-\varepsilon)u^2]-(\E_b u)^2$. Weighted Cauchy--Schwarz proves sufficiency and taking the reciprocal as the trial proves necessity. Larger sets can use the positive trial test of DCXLIV with the coefficient of each residual changed from two to one.
+
+These conditions charge bad spatial interactions to other spatial or temporal updates. For a proposed lattice trajectory it suffices for the energy estimate to keep $na_t$ bounded above and $\varepsilon$ uniformly positive. The construction of a continuum theory remains an additional obligation.
+
+\pagehead{DCXLIX \quad / \quad 8}{A case where spatial averaging changes the sign}
+Consider a circle of $d\ge7$ binary sites with periodic time. At each slice use the spatial weight
+\[
+                   \prod_{j=1}^d P_{x_j x_{j+1}},
+        \quad P=.15I+.85\,\mathbf1\pi^\top,\quad \pi(1)=1/50 .
+\]
+Across each vertical edge use $\exp(.005\,\mathbf1_{x=y})$. Split the spatial weight equally between the two sides of the transfer. The vertical matrix has positive eigenvalues and so does its tensor power with these half weights. Use unit time step and $n=1$. This model interchanges the spatial and temporal roles in DCXLVI.6.
+
+At a central site choose the two outer spatial endpoints of each adjacent pair to be ones, and arrange one neighboring time slice all zero and the other all one. The two incident time weights cancel up to constants. Both spatial correlations exceed $1-.965/2$ by DCXLI.3. Thus $W_a<-.035$ on a positive-probability exterior, so no positive pointwise bound works.
+
+\sub{Allow the two sites at spatial distance two to vary}
+Use $J_a$ consisting of these two sites in the same slice. Each temporal correlation costs at most $\tanh(.005/2)$ by the interaction log-ratio bound, a total below $.005$. The remaining potential is exactly
+\[
+  1-c_{\rm left}-c_{\rm right}
+             =(\gamma_{\rm left}+\gamma_{\rm right})/2-1 .
+\]
+Here use the exact spatial correlations. Apply the depth-one comparison separately to each side, with the other site fixed. Each of the two interior pair sites has a tilt of log oscillation at most $.01$, so its two-site gap incurs a total factor $e^{-.02}$. The one-site side bridge incurs $e^{-.01}$. By (B4) and the one-copy bound this gives
+\[
+              \varepsilon\ge1.08e^{-.03}-1-.005>.042 .
+\]
+The sweep costs at most $2.005$, giving energy above $.10$. This proves a strict gain in an interacting example. The analogous estimate with growing Wilson blocks is open.

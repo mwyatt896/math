@@ -1,0 +1,78 @@
+\pagehead{CDXXX \quad / \quad 1}{A reading spread over nested boundaries}
+Let $G$ be a bounded centered reading in a slab of the periodic Wilson lattice. The main example is $F-TF$. For $j=0,\ldots,M$, enlarge the slab at both ends, keeping $G$ strictly inside. Let $B_j$ contain the interior spatial links and all temporal links between the endpoints. Let $S_j$ be the two complete endpoint slices of spatial links. Assume no wrap or contact with the opposite seam. Write
+\[
+ H_j=\E[G\mid B_j^c]=\E[G\mid S_j],\qquad
+ V_j=\|H_j\|_2^2,\qquad R=M^{-1}\sum_{j=0}^{M-1}H_j .
+\]
+Conditioning on a set means observing its links. The second equality follows by canceling every Wilson factor disjoint from $B_j$. The marginal of the two slices still contains the return around the ring.
+
+Every $H_j$ and $R$ agree with $G$ in pairings with functions outside $B_M$. In particular one can substitute both members of a separated reflected pair successively when the enlarged slabs and their endpoints are disjoint. Nested projection gives
+\[
+ \|R\|_2^2\ge V_M,\qquad
+ \sum_{j<M}\|H_j-H_{j+1}\|_2^2=V_0-V_M .
+\]
+
+\sub{What a color can erase}
+Let a color $c$ be a collection of disjoint link blocks, no plaquette meeting two of them. Each block meets at most one $S_j$, and any meeting $S_j$ for $j<M$ lies inside $B_{j+1}$. Write $A_{cj}$ for the union of blocks meeting $S_j$, $Q_A=I-\E[\,\cdot\mid A^c]$ and $Q_c$ for the residual on the full color. Then
+\[
+ \boxed{M^2\|Q_c R\|_2^2=\sum_{j<M}\|Q_{A_{cj}}H_j\|_2^2
+ \le V_0-V_M.} \tag{H1}
+\]
+Given the exterior of the color, its blocks are independent. Each $H_j$ uses only its assigned blocks and exterior links. Its residual on the color equals its assigned residual. These residuals are conditionally orthogonal. Finally $Q_{A_{cj}}H_{j+1}=0$, giving the inequality by contraction and telescoping.
+
+\pagehead{CDXXX \quad / \quad 2}{When a uniform price is impossible}
+Take the sixteen colors of Draft 18, Appendix I.4, with its period assumptions. Denote the block parameter there by $d\ge2$. The starting vertices of the links in a block are at most $d-1$ steps from its center in each coordinate. Separate consecutive endpoints on each side by $2d$ steps, and separate the two sides by at least this much in both directions around the ring. The conditions of (H1) then hold.
+
+For a real centered unit observation $h$, the nested prediction history of a color has price $P(c,h)$ satisfying $P(c,h)^2\le4\|Q_ch\|_2^2$ by I.2--I.4. The number $p_{16}$ is the infimum of the sum of these sixteen squared prices. For real $G$ and $\|R\|_2>0$, take $h=R/\|R\|_2$ in that infimum. Thus
+\[
+ \boxed{p_{16}\le \frac{64(V_0-V_M)}{M^2\|R\|_2^2}.} \tag{H2}
+\]
+For complex $G$, compare the real and imaginary parts separately and take the smaller quotient among nonzero parts. Their weighted mean gives the same bound.
+
+\sub{A necessary scale}
+Suppose $\|G\|_2$ stays bounded and a reflected pairing of two disjoint copies as above stays bounded away from zero in modulus. Substitution and Cauchy--Schwarz give the same lower bound for $\|R\|_2^2$. With lattice spacing $a$ and fixed positive physical room on each side, take $M$ of order $1/(ad)$ when $ad\to0$. Then
+\[
+ p_{16}=O((ad)^2).
+\]
+The hypothesis can be checked at a fixed approximation accuracy if a separated field difference has a positive limiting reflected norm and the replacement errors are sufficiently small. A zero signal gives no such estimate.
+
+\status{The obstruction concerns shrinking physical block lengths. It leaves open a positive bound for fixed physical blocks. The reading $R$ uses spacetime links, so this argument gives no bound for the single-slice infimum $p_8$.}
+
+\pagehead{CDXXXI \quad / \quad 1}{Differentiate the two boundary readings}
+Take fundamental $\mathrm{SU}(2)$, one unit three-sphere per link, with the product of the round metrics of radius one. Write the Wilson density as proportional to $e^{-\beta S}$ with $S=\sum_p(1-\Re\tr U_p/2)$, on a four-dimensional torus with periods at least three. The two slices $S_j$ are now a single update. There is no spacing condition beyond strict nesting with $S_j\subset B_{j+1}$. For any nonempty consecutive range $m\le j<n$ put
+\[
+ D=\sum_{j=m}^{n-1}\E|\nabla_j H_j|^2,\qquad
+ B=\sum_{j=m}^{n-1}\E|\nabla_j^2 H_j|_{\rm HS}^2 ,
+\]
+where derivatives are on $S_j$, using the original conditional law. Include all mixed Hessian entries and sum over real and imaginary parts. Then
+\[
+ \boxed{\frac{D^2}{B+(2+24\beta)D}
+ \le\sum_{j=m}^{n-1}\|Q_{S_j}H_j\|_2^2\le V_m-V_n .} \tag{H3}
+\]
+Use zero on the left if $D=0$. The upper bound follows by subtracting $H_{j+1}$ in each residual.
+
+\sub{Proof of the lower bound}
+Condition outside $S_j$. The symmetric generator $L_j=\Delta_j-\beta\langle\nabla_j S,\nabla_j\cdot\rangle$ integrates to zero on this conditional law. Integration by parts gives $D=\sum_j\Re\E[\overline{Q_{S_j}H_j}(-L_jH_j)]$. For real $h$ the integrated Bochner identity gives
+\[
+ \E|L_j h|^2=\E\left[|\nabla_j^2 h|_{\rm HS}^2+
+ (2g+\beta\nabla_j^2 S)(\nabla_jh,\nabla_jh)\right].
+\]
+Indeed in normal coordinates, commuting derivatives in the half Laplacian of $|\nabla h|^2$ gives the Hessian square, $\langle\nabla h,\nabla\Delta h\rangle$ and the Ricci term $2|\nabla h|^2$. The drift replaces $\Delta$ by $L_j$ and adds the potential Hessian. Integrate on the compact product and use symmetry once more.
+
+\pagehead{CDXXXI \quad / \quad 2}{The covariance still needed}
+Along a product geodesic with link speeds $v_e$, the second derivative of a face action in absolute value is at most $(\sum_{e\in p}v_e)^2$. Indeed a moving unit quaternion and its inverse have first derivative of norm $v_e$ and second derivative of norm $v_e^2$. Apply the product rule and take the real part. The square is at most $4\sum_{e\in p}v_e^2$, and each link meets six faces. Thus $\nabla_j^2 S\le24g$. Cauchy--Schwarz in the preceding formula for $D$ proves (H3).
+
+\sub{An explicit interior calculation}
+Write $S_{\rm in}$ for the sum of face actions meeting $B_j$, and $\langle\cdot\rangle_j$ for the normalized integral over that interior at the two endpoints. Set $A=\nabla_j S_{\rm in}$, $N=\nabla_j^2 S_{\rm in}$ and $\widetilde A=A-\langle A\rangle_j$. Then
+\[
+ \begin{aligned}
+ \nabla_j H_j&=-\beta\langle(G-H_j)A\rangle_j ,\\
+ \nabla_j^2H_j&=\beta^2\langle(G-H_j)\widetilde A^{\otimes2}\rangle_j
+                  -\beta\langle(G-H_j)N\rangle_j .
+ \end{aligned}
+\]
+The bounded reading $G$ avoids the two endpoints. Differentiate the normalized interior integral twice in normal coordinates. The first quotient derivative centers $G$, and the two denominator terms in the second derivative center both copies of $A$. Compactness and positivity at fixed cutoff justify these derivatives even for measurable $G$. Only inward temporal faces contribute to $A,N$.
+
+For a fixed $\rho>0$, a lower bound $D^2\ge\rho V_n [B+(2+24\beta)D]$ on a range with $D>0$ gives $V_n\le V_m/(1+\rho)$. If $D=0$, smoothness and full support force the gradient of $H_m$ to vanish everywhere. The product of spheres is connected and $H_m$ is centered. Thus $H_m=0$ and $V_n=0$ as well.
+
+\status{The derivative formulas eliminate differentiation of the reading itself. They leave the size of the two conditional covariances and their averages under the actual endpoint law open.}

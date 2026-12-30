@@ -1,0 +1,161 @@
+\pagehead{DXXXIV \quad / \quad 1}{A local third cumulant at fixed coupling}
+Use the stationary isotropic Wilson cylinder of XIX. Let $r$ be a large integer, $\zeta>0$ fixed, $\beta\ge r^{4+\zeta}$ and $L_{\min}\ge C_*r^{1+\zeta}$ for a sufficiently large constant. Assume the inputs of XIX, DXXIV. In an embedded spacetime cube of side $r$ let $a,b,c$ be real arrays on positively oriented elementary faces of two-norm at most one. Write
+\[
+ F_a=\sum_p a_p E_p^\circ,\qquad E_p=\beta V(U_p),\quad
+ P=dd^*G_0,\quad \sigma=\min(1/2,\zeta/4).
+\]
+Centering uses the cylinder law. $P$ denotes the uncolored projection on two-forms of $\mathbb Z^4$, and $d$ as a scalar denotes the group dimension. We obtain the two estimates
+\[
+ \boxed{\begin{aligned}
+ \E F_a F_b&=\frac d2\sum_{p,q}a_p b_q P_{pq}^2+O(r^{-2-\sigma}),\\
+ \E F_a F_b F_c&=d\sum_{p,q,t}a_p b_q c_t P_{pq}P_{qt}P_{tp}
+                                       +O(r^{-2-\sigma}).
+ \end{aligned}}                                                   \tag{T1}
+\]
+All fixed moment norms of $F_a$ are bounded uniformly. The third estimate is an absolute comparison, including mixed signs and coincident faces. For a four-dimensional box with uniform weights the leading third moment itself is of order $r^{-2}$. An error of that order would leave its coefficient undetermined.
+
+\sub{Where the extra power enters}
+The proof keeps the outer part of the residual as an actual transported field. It integrates by parts again inside that outer shell. Rotations of the shell around a fixed color have zero derivative in that color. For other colors the derivative remains a deterministic linear test in the same frame. This is why we retain a common coordinate frame during the inner calculation.
+
+The argument gives no bound on third correlations of triples with arbitrarily large mutual separations at a given coupling. The third derivative of the full thermodynamic pressure still requires a separate argument.
+
+\pagehead{DXXXIV \quad / \quad 2}{Two scales in one frame}
+For each outer face $p$ use the coordinate tree rooted at its corner. Evaluate the scaled logs $X_q=\sqrt\beta\,\ell(P_x U_q P_x^{-1})$ in that frame for all faces, with $x$ the base of $q$. In component $u$ the notation $X_q^u$ means pairing with a unit basis color. Use the variations $D_q$ of XIX with edge coefficients
+\[
+ A_q=d^*(\chi G_0\delta_q),\qquad Z_q=X_q^u,\qquad
+ \tau_q=Z_q-D_q(\beta S).
+\]
+Here $D_q$ inserts $A_q(e)u/\sqrt\beta$ in the chosen frame, and $\chi$ is one up to $3r$ and zero past $5r$ for an inner variation, or one up to $12r$ and zero past $20r$ for an outer variation. Both cutoffs are centered at the corner of $p$. Constants absorb these fixed enlargements. Put $s_{ij}=1+|i-j|_\infty$. Then $|A_q(e)|\lesssim s_{qe}^{-3}$, and on the tested cube $(dA_q)_j=P_{jq}$.
+
+In fixed moment norms, denoted by $\|\cdot\|_m$, the point residual obeys
+\[
+ \begin{aligned}
+ T_q&=\langle\delta_q-\Delta(\chi G_0\delta_q), X^u\rangle,
+ &\|T_q\|_m&\lesssim_m r^{-2},\\
+ \|\tau_q-T_q\|_m&\lesssim_m \sqrt{s_{pq}}\,r^{-2-\sigma}.
+ \end{aligned}                                                   \tag{T2}
+\]
+The first bound uses XIX (B3) at exponent two on the cutoff defect, of sup norm $O(r^{-4})$. For the second the error consists precisely of the action and cube errors of XIX (B10). Within distance $O(s_{pq})$ of $q$, use (B10) with $\alpha=3/2$, $t\asymp s_{pq}$, $J=O(1)$ on dyadic shells of radius $s$ about $q$. Outside, use $t=s$ up to $Cr$. The resulting cost is bounded by
+\[
+ C_m\left((\sqrt{s_{pq}}+\log(2r))/\sqrt\beta
+                          +r^2\log(2r)/\beta\right).
+\]
+This proves (T2). In particular $\|\tau_q\|_m\lesssim_m r^{-3/2}$ throughout the cube and $\|\tau_p\|_m\lesssim_m r^{-2}$ at the root.
+\pagehead{DXXXIV \quad / \quad 3}{Differentiating weighted readings}
+Keep the root at $p$ even when the variation is at $q$. In the following estimates $j$ runs over the cube and $m$ is any fixed finite moment order. By the local gradient formula of XIX and (B2) there,
+\[
+ D_q F_b=\sum_j b_j P_{jq} X_j^u+R_q(b),\quad
+ \|R_q(b)\|_m\lesssim_m \beta^{-1/2}
+              \sum_j |b_j| s_{qj}^{-3}\sqrt{s_{pj}} .            \tag{T3}
+\]
+For the actual action the differentiated log is not needed here. The coefficient error is bounded by a nearby transformed link distance times a scaled face, plus $O_{L^m}(\beta^{-1/2})$. In particular $\|R_p(b)\|_m\lesssim_m \beta^{-1/2}$ by square summability of $s^{-5/2}$ in four dimensions. On the whole cube $\sup_q\|R_q(b)\|_m\lesssim_m\sqrt{r/\beta}$.
+
+The two-norm over $q$ of $\|D_qF_b\|_m$ is bounded. Indeed XIX (B5) at $\alpha=3/2$ gives for the leading part
+\[
+ C_m\left((\sum_j b_j^2 P_{jq}^2)^{1/2}
+               + r^{-3/2}\sum_j |b_j|s_{qj}^{-4}\right).
+\]
+Use projection, convolution and $\sum_{s\le Cr}s^{-4}=O(\log(2r))$, with lattice multiplicities. The error in (T3) has two-norm $O_m(r^{3/2}/\sqrt\beta)$. All these aggregate bounds also hold when the root follows $q$.
+
+\sub{Same-color Hessians}
+For $D_q$ the fixed-frame argument of XIX, DXXVII.3 gives
+\[
+ \|D_q^2 E_j-P_{jq}^2\|_m\lesssim_m s_{qj}^{-6}s_{pj}/\beta.
+\]
+Indeed the identity-link Hessian is the displayed square and the first distance error vanishes by the real trace cancellation. Summing the fixed-face Taylor bounds by H\"older gives every fixed moment order. For $q=p$ use $s_{pj}^{-5}/\beta$. In particular the two-norm of $\|D_q^2 F_b\|_m$ is bounded by convolution.
+
+\pagehead{DXXXIV \quad / \quad 4}{Centering the second insertion}
+Define $H_q=\tau_q^2+2D_q Z_q-D_q^2(\beta S)$. For a smooth insertion $U$, zero Haar divergence and two product rules give
+\[
+ \E[(Z_q^2)^\circ U]
+       =\E[H_q^\circ U+2\tau_qD_q U+D_q^2 U].                  \tag{T4}
+\]
+In using this identity for $E_q^\circ$ take half the sum over colors and add a centered error of norm $O_m(1/\beta)$ by the fourth-order potential estimate. We have
+\[
+ \|H_q^\circ\|_m\lesssim_m r^{-3},\qquad
+ H_p^\circ=(T_p^2)^\circ+O_{L^m}(r^{-4-\sigma}).                \tag{T5}
+\]
+Indeed the centered Hessian costs $O_m(r/\beta)$ by summing the preceding face bound, or $O_m(1/\beta)$ at the root. In $D_qZ_q$ the variation of the transport rotates about $u$ and drops out. The first-order corrections at the four links are commutators orthogonal to $u$ as in XIX, DXXVI.4. Its centered cost is $O_m(s_{pq}/\beta)$. Use (T2) for the remaining square.
+
+\sub{Fixed moments of the weighted actions}
+Apply (T4) to $U=F_a^{k-1}$ for even $k\ge4$ with a root at each tested face. Write $A=\max(1,\|F_a\|_k)$. The pairing with the centered error, including the chart error, costs $O_k(r^{-2}A^{k-1})$ after summing $|a_p|$ since $\|a\|_1\lesssim r^2$. The first derivative term costs $O_k(r^{-2}A^{k-2})$ by (T3) and H\"older. The second derivative costs $O_k(A^{k-2}+A^{k-3})$ by the aggregate bounds for $D_p^2F_a$ and $(D_p F_a)^2$. Thus $\E F_a^k\lesssim_k A^{k-1}$ and $A\lesssim_k1$. Boundedness at each fixed lattice legitimizes the tests before these uniform bounds.
+
+In particular all products of a fixed number of weighted readings can now be estimated in fixed moment norms.
+\pagehead{DXXXIV \quad / \quad 5}{Remove the exterior square}
+In this section $T_q$ uses the outer cutoff. For an inner variation $D_j$ of any color in the same frame, the underlying faces in $T_q$ are unchanged. Only their transports can move. The logarithmic derivative of each path is the inner color times the signed path sum of $A_j(e)/\sqrt\beta$. The sum without that prefactor is bounded by point decay on finitely many straight segments. It is deterministic since every tree edge in this frame is identity. A second derivative repeats this rotation. Hence $D_j^kT_q$ for $k=1,2$ is a finite sum of linear shell tests with coefficients bounded by $C r^{-4}\beta^{-k/2}$. By XIX (B3),
+\[
+ \|D_j^kT_q\|_m\lesssim_m r^{-2}\beta^{-k/2},\qquad
+ D_jT_q=0\ \text{if the two colors coincide}.                    \tag{T6}
+\]
+This step avoids a loss from summing absolute field values over the shell.
+
+For $\Psi=(T_p^2)^\circ$ and $V=1$ or $F_c$ we claim
+\[
+                   |\E\Psi F_b V|\lesssim r^{-5}.                \tag{T7}
+\]
+Indeed $\|\Psi\|_m\lesssim_m r^{-4}$ and its first two derivatives have that bound times $\beta^{-1/2}$ and $\beta^{-1}$. Insert $U=\Psi V$ in (T4) for $F_b$, using inner variations $D_j$ at fixed root $p$. By (T5) the first and chart terms cost $O(r^2r^{-3}r^{-4})$. The two terms from $2\tau_j D_j U$ together cost
+\[
+             O\big(r^{-3/2} r^{-4}(1+r^2/\sqrt\beta)\big)
+\]
+by the aggregate gradient bound. In $D_j^2 U$ the terms with a derivative on $\Psi$ cost $O(r^{-4}(\beta^{-1/2}+r^2/\beta))$. The deterministic part of $D_j^2 V$ disappears against centered $\Psi$. Its remaining pairing costs $O(r^{-4}r/\beta)$ by the summable Hessian error. This proves (T7).
+
+It follows from (T5) that in the outer identity, paired with $F_b V$ and summed with $a_p$, the centered insertion contributes only $O(r^{-2-\sigma})$.
+
+\pagehead{DXXXIV \quad / \quad 6}{Remove the mixed insertion}
+Fix the frame at $p$ and the color $u$. For $j$ in the cube and $V=1$ or $F_c$ we have
+\[
+                 |\E T_p X_j^u V|\lesssim r^{-7/2}.             \tag{T8}
+\]
+Use an inner variation at $j$ to replace $X_j^u$ by $\tau_j$ and a derivative. The residual costs $O(r^{-2}r^{-3/2})$. The derivative on $T_p$ vanishes exactly by (T6). This proves (T8) for $V=1$. For $V=F_c$ the remaining term is $\E T_p D_j F_c$. Apply (T3). Its error is $O(r^{-2}\sqrt{r/\beta})$. The leading part uses the case $V=1$, since $\sum_k |c_k P_{kj}|\lesssim1$. This proves (T8) in both cases.
+
+Consequently
+\[
+ \left|\sum_p a_p\,\E[\tau_p (D_p F_b)V]\right|
+                    \lesssim r^{-2-\sigma}.                      \tag{T9}
+\]
+Here use outer variations at $p$, one root per term. Replace $\tau_p$ by $T_p$ using (T2) and the two-norm bound on the gradients. The remainder in (T3) costs $O(r^{-2}r^{3/2}/\sqrt\beta)$ after summation. For the principal part apply (T8) and
+\[
+        \sum_{p,j}|a_p b_j P_{jp}|\lesssim\log(2r)
+\]
+by convolution. This also works with $b,c$ interchanged.
+
+\sub{The covariance}
+Use $U=F_b$ in (T4) and sum the outer insertions. The chart remainder costs $O(r^2/\beta)$, and (T7)--(T9) remove the first two terms to the stated precision. The last term is the deterministic Hessian plus an error with row and column sums $O(1/\beta)$ because the root follows $p$. Summing over colors and dividing by two gives the first line of (T1).
+\pagehead{DXXXIV \quad / \quad 7}{The triangle of three projections}
+For $U=F_b F_c$, (T4) and the preceding two pages leave only the cross term of the second derivative. Indeed the deterministic Hessians pair with centered readings and the errors cost $O(1/\beta)$. Thus
+\[
+ \E F_aF_bF_c=\sum_{p,u}a_p\,\E[(D_p F_b)(D_p F_c)]
+                                     +O(r^{-2-\sigma}).
+\]
+The two derivative orders cancel the factor $1/2$. Use (T3) in both factors. Each remainder costs $O(\beta^{-1/2})$ uniformly in $p$ at its own root. By Cauchy--Schwarz with the other factor in aggregate two-norm, the total error is also $O(\beta^{-1/2})$.
+
+In the frame at $p$, for any $q,t$ of the cube,
+\[
+ \left|\E X_q^u X_t^u-P_{tq}\right|
+ \lesssim r^{-2-\sigma}(\sqrt{s_{pq}}+\sqrt{s_{pt}}).           \tag{T10}
+\]
+Use the outer variation at $q$ once, yielding $\E(\tau_q X_t^u+D_q X_t^u)$. The first term costs $O(\sqrt{s_{pq}}\,r^{-2-\sigma}+r^{-7/2})$ by (T2) and the same argument as (T8) for $V=1$, now with $T_q$. In the second term the transport derivative vanishes in the paired color. Each nearby link costs $O(\sqrt{s_{pt}/\beta})$ in the derivative error by XIX (B2). This gives (T10).
+
+Multiply by $a_p b_q c_t P_{qp}P_{tp}$ and sum. For the term carrying $\sqrt{s_{pq}}$ use the two kernels $s^{-7/2}$ and $s^{-4}$. Both belong to $\ell^{4/3}$ on $\mathbb Z^4$. Convolution with $|b|,|c|$ therefore gives two bounded $\ell^4$ norms by Young's inequality. Multiply by $|a|$ and use H\"older with exponents $2,4,4$. The other term has the same bound. This proves the second line of (T1).
+\pagehead{DXXXIV \quad / \quad 8}{The coefficient per spacetime site}
+Let $Q$ be the six positive faces at every site of a side-$r$ spacetime box, counted by base vertex. Write $B_Q=\sum_{p\in Q}E_p$ and $P_Q$ for the compression of $P$ to these faces. We obtain at the prescribed coupling
+\[
+ \boxed{\begin{aligned}
+  r^{-4}\Var(B_Q)&=3d/2+O(r^{-1}),\\
+  r^{-4}\operatorname{cum}_3(B_Q)&=3d+O(r^{-\sigma}).
+ \end{aligned}}                                                  \tag{T11}
+\]
+Indeed use the weights $r^{-2}\mathbf1_Q$ of fixed norm $\sqrt6$. The two principal terms after volume normalization are $(d/2)r^{-4}\tr(P_Q^2)$ and $d r^{-4}\tr(P_Q^3)$. The third error now costs $O(r^{-\sigma})$.
+
+The compression is a positive contraction with trace $3r^4$. Its trace defect satisfies
+\[
+ \tr(P_Q-P_Q^2)=\sum_{p\in Q,\,q\notin Q}P_{pq}^2\lesssim r^3
+\]
+by summing $O((1+|x|)^{-8})$ over displacements $x$ and charging at most $Cr^3|x|$ crossing pairs at each nonzero displacement. Since $\lambda-\lambda^3\le 2(\lambda-\lambda^2)$ on $[0,1]$, both traces have the required asymptotics. In particular
+\[
+ r^{-4}\big(2\Var(B_Q)-\operatorname{cum}_3(B_Q)\big)
+                                =O(r^{-\sigma}).
+\]
+
+\sub{Limit of the substitution}
+This last difference is exactly the logarithmic derivative of the local variance when only the coupling of $Q$ is multiplied by $e^x$, and the tested action itself is multiplied by the same factor. For the derivative under a uniform change of coupling on a finite ring, another term appears, namely $-\operatorname{cum}(B_Q,B_Q,B_{Q^c})$. Likewise the derivative of the full susceptibility includes triples that do not lie in one such box. Nothing in the local comparison bounds their complete sum. An independent long-distance estimate remains necessary.

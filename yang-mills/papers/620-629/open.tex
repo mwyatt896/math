@@ -1,0 +1,50 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XXVII}{Relative accuracy across Wilson scales}
+Volume XXVI ended by asking whether a signed reconstruction stays accurate compared with the signal that actually survives. Time evolution shrinks the signal. Combining several times can shrink it further by cancellation.
+
+\sub{An estimate for the whole list}
+We compare the delayed fine charge to two consecutive coarse readings with spatial displacements, with no energy cutoff. Under the separated comparison from XXVI, the best exponential rate for the norm error is $2\pi$ per slab of delay on the original grid, or $4\pi$ with specified extra spatial observations. The same rates hold simultaneously for \emph{every signed combination} of a growing dyadic list. This comparison uses fresh observations at each scale.
+
+\sub{What the charge forces in the spectrum}
+A relative error $\varepsilon$ in a fifth-power time profile on integer times through $T$ gives a useful extrapolation scale
+\[
+                    T\min\{T,\log(1/\varepsilon)\}.
+\]
+Positive examples bound the reach of that inference. Within a long observation window we also locate many \emph{distinct} visible energies. Two different arguments give a squared logarithm count on the example cylinders.
+
+\sub{What could give a lower bound instead?}
+We switch from measuring one charge to varying the boundaries of a slab. A conditional midpoint estimate would control every excitation. We derive its doubling rule and a finite-volume test for the leading obstruction. The uniform physical-scale estimate remains open.
+
+\status{Working argument for review. All cylinder applications using the short-distance profile depend on XXVI. The new scalar lemmas and the slab criterion are independent of that approximation. No continuum existence or mass-gap claim is made.}
+
+\pagehead{DCXX \quad / \quad 1}{Transfer, readings and dependencies}
+Use the Wilson cylinder of XXVI, DCX. The group is compact connected with simple Lie algebra of dimension $d$. Use a faithful unitary representation $\rho$, inner product $-\tr(AB)/d_\rho$ in that representation and action $\beta\sum_p(1-\Re\tr\rho(U_p)/d_\rho)$. Time is infinite at fixed coupling and finite even spatial periods $L_i$. Write $B=\sqrt\beta$. The positive symmetric transfer $\mathcal T$ on gauge-invariant slice functions has a positive top eigenfunction $\psi$ of unit norm, with eigenvalue $\Lambda$. Set
+\[
+    Kf=\frac{\mathcal T(\psi f)}{\Lambda\psi},\qquad
+    \pi(\dd x)=\psi(x)^2\dd x,\qquad E=-\log K .
+\]
+Here $\dd x$ denotes normalized Haar reference on the slice or its orbit pushforward. $K$ is a compact nonnegative self-adjoint Markov operator on $L^2(\pi)$. Energies are in lattice units. A nullspace contributes nothing at positive times.
+
+$Z_1$ is the terminal slice prediction of the cutoff geometric charge of XXVI, DCX.2, spatially summed with weight $1/\sqrt{\prod L_i}$ and scaled there by $4\pi^2\beta/d_\rho$. Time oddness removes the vacuum. $Z_h$ uses reflected products of electric and magnetic square logs on a slab of width $h$, weight $h^3/\sqrt{\prod L_i}$ and density factor $\beta/h^4$. Displacements, transports and the alternative centered measurements follow DCX.2 and DCXVII.1 of XXVI, reproduced in the source archive.
+\[
+  C(t)=\ip{Z_1}{K^t Z_1}=\int e^{-tE}\,\dd\mu(E),\quad
+  A=\frac{3d}{8\pi^2},\qquad \dd\mu_*(E)=\frac A{24}E^4\dd E.
+\]
+The comparison density integrates against $e^{-tE}$ to $A/t^5$. The transfer pairing is the negative of the separated odd covariance. Confusing those signs would destroy positivity in the following arguments.
+
+\pagehead{DCXX \quad / \quad 2}{Use one cylinder for many scales}
+We take the separated estimate (WM) with the parameters of (G) in XXVI as an input. For integer $b$, $1\ll q\le b$, it requires
+\[
+        B\ge b^{7/2}q^{.10},\qquad L_{\min}\ge C_* b q^{.025}.
+\]
+At nearest endpoint gap $C_0'b\le m\le b q^{.002}$ it gives $b^5$ times a single transfer pairing as the model Laplace integral at $m/b$, with additive error $O(q^{-.01})$. For coarse readings we take $h=b$ dividing all periods and displacements at most $q^{.001}$ in grid units. For the fine pair alone there is no coarse grid or divisibility requirement. The coefficient $A$ follows by integrating $d\,u^4/(64\pi^2)$ in scaled energy $u=bE$ against the exponential.
+
+\sub{Reset the comparison length at each integer time}
+Fix an integer $J>C'_0+1$. Given large integers $H\le T$, take $q\to\infty$ with $q\le\lfloor H/J\rfloor$ and impose the above size conditions at $b=T$. For each $H\le m\le T$ use $b=\lfloor m/J\rfloor$. Then $J\le m/b\le 2J$, so the original error is relative up to a fixed factor. In particular
+\[
+             \left|m^5 C(m)/A-1\right|\le \eps=q^{-.009}.           \tag{R}
+\]
+The slack absorbs constants. The estimate is simultaneous, since it is deterministic on the same law for all these choices.
+
+For the running example let $T=R$, $H=\lceil\sqrt R\rceil$, $B\ge R^{3.6}$ and $L_{\min}\ge C_* R^{1.025}$. We may instead reset $q=b$ at every $m$, giving (R) with $\eps=R^{-.004}$ for large $R$. Letters denoting cutoff scales in previous volumes are local to their arguments.
+
+\status{The thresholds in this volume are asymptotic. The small exponents and large constants do not certify a useful numerical range at current lattice sizes.}

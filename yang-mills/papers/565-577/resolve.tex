@@ -1,0 +1,158 @@
+\pagehead{DLXXVI \quad / \quad 1}{How narrow a band can be distinguished?}
+XXII, DLXI.5 fixes an energy partition before passing to the limit. Here we allow the partition to grow with the accuracy of the lag estimates. Let $b$ be integer, $E=b(-\log\lambda)$ and $w=e^{-E}$. For the odd family let $H(E,p)$ denote the three-component density in XXII (O5), and for all 21 probes the form in (G1). Use $p=bq$ throughout, even if it varies along the sequence. Put
+\[
+                    \eta_s=b^{-.019}+(b/s)^4.
+\]
+All estimates below concern $b\to\infty$ and $b=o(s)$. The following matrix measures on $[0,1]$ will be compared:
+\[
+ \begin{split}
+ \dd\nu &= b^5 w\,\Psi(\lambda)\,\dd\mu_q(\lambda)
+                         \quad\text{pushed to } w=\lambda^b,\\
+ \dd\nu_0&= e^{-E}H(E,p)\,\dd E
+                         \quad\text{pushed to } w=e^{-E}.
+ \end{split}
+\]
+Here $\mu_q$ is the matrix measure of the Wilson terminal predictions. In each case $\Psi\ge0$ and $\Psi\le4$. The following data suffice:
+\[
+       \left\|\int w^j(\dd\nu-\dd\nu_0)\right\|
+               \le C\eta_s,\qquad 0\le j\le\lfloor\log(1/\eta_s)\rfloor .
+                                                                    \tag{M1}
+\]
+Take $s=t$, $\Psi=1$ in DLXXI. Equation (U4) gives (M1) for all odd probes at every momentum, without any upper volume bound. It also gives (M1) for the 21 probes when each $|1-e^{iq_i}|\ge c/t$. The relevant error is absolute in the rescaled measures.
+
+\pagehead{DLXXVI \quad / \quad 2}{Two additional sources of moment data}
+In DLXIX (Z5) take $s=r$, $\Psi(\lambda)=P_n(\lambda^r)$ with its growing order $n$. Then (M1) holds for all 21 probes at every momentum. To check the uniformity in $j$ take lags $1+(j+1)b$ and their shifts by the interpolation nodes. The initial lags are $o(r)$ since $\log(1/\eta_r)\le4\log(r/b)$. The shifted lags are $o(R)$ by the choice of $n$.
+
+As in DLXIX.14 the remote part after the filter is smaller than any power of $r$. In the near spatial cube the extra lags cost $O((b/r)^5)$ in rescaled units. For the original lag apply (U1) at scale equal to a sufficiently large fixed multiple of $T_*$, which fits the earlier hypotheses. Restoring the predicted part inside the near cube costs $O((b/T_*)^5)$. The omitted continuum sum outside that cube costs the same by power-eight decay. Equation (U1), spatial sampling and the one-step shift of the lag give error $O(\eta_r)$ uniformly. These arguments do not differentiate a growing number of times after making the local approximation.
+
+In the selected infinite-volume law of (L8) at a prescribed coupling one may take the scalar measure defined by packets there, locally finite away from $\lambda=1$, $s=t$ and $\Psi(\lambda)=(1-\lambda^b)^4$. In this case multiply the model density by $(1-e^{-E})^4$ as well. The same conclusion follows by (L5) and (U1) on the five lags. For this option we will restrict all intervals to a compact positive energy range. No upper bound for the mass at the vacuum is required.
+
+\status{All three comparisons involve actual positive measures. The filters affect the weights assigned to an energy. They do not increase the dimension of its projected space.}
+\pagehead{DLXXVI \quad / \quad 3}{A polynomial with a controlled negative part}
+Fix a closed energy interval $I$ in $(0,\infty)$ and an interior measurement region strictly above the cone, so that $E-|p|\ge c>0$ on $I$. Use $\eta=\eta_s$ and
+\[
+             m=\lfloor c_0\log(1/\eta)\rfloor
+\]
+with a sufficiently small absolute $c_0$. For $E_0\in I$ put $w_0=e^{-E_0}$, $\theta=\arccos(2w-1)$ and likewise $\theta_0$. Define
+\[
+ J_m(u)=\left|\frac1m\sum_{\ell=0}^{m-1}e^{i\ell u}\right|^{12},
+ \qquad K_m(w)=J_m(\theta-\theta_0)+J_m(\theta+\theta_0).
+\]
+This is a polynomial of degree $\le6(m-1)$ in $w$. It is bounded below by a fixed positive constant if $|E-E_0|\le c_I/m$ for sufficiently small $c_I>0$. Everywhere on $[0,1]$,
+\[
+             K_m(w)\lesssim_I (1+m|w-w_0|)^{-12}.
+\]
+Use the geometric sum, the distance of $\theta_0$ from $0,\pi$, and the Lipschitz bound for cosine.
+
+For a fixed large $D$ put
+\[
+           P(w)=\left(1-\frac{m^2(w-w_0)^2}{D^2}\right)K_m(w).
+\]
+Then $P\le 2\,\mathbf1_{\{|w-w_0|\le D/m\}}$. Its monomial coefficient one-norm is at most $C m^2 7^{6m}$. Indeed the trigonometric coefficients before the two shifts have total absolute sum one. The two shifts give an even polynomial in cosines. The Chebyshev recurrence at $2w-1$ costs at most $7^j$ at degree $j$. Taking $c_0$ small ensures that (M1) applies and
+\[
+              \left\|\int P\,(\dd\nu-\dd\nu_0)\right\|
+                          \lesssim \eta^{1/2}.                    \tag{M2}
+\]
+
+\pagehead{DLXXVI \quad / \quad 4}{Keep the directions that nearly disappear}
+Fix a unit probe $S$ and let $g(E)$ be its nonnegative model density before the weight $e^{-E}$, without the extra scalar filter on page 2. On the timelike side it is a polynomial of degree at most four. Extend that polynomial formally to all $E$. Write
+\[
+                     M=\max_{|E-E_0|\le c_I/m}|g(E)|.
+\]
+On that interval nonnegativity, fixed degree and equivalence of norms give integral at least $c M/m$. On the entire real line,
+\[
+              |g(E)|\le C_I M(1+m|E-E_0|)^4.
+\]
+Both facts follow by rescaling to a fixed interval and bounding the five coefficients by the supremum there. The true density is zero below threshold. The model weight is bounded below on the central interval, also for the scalar filter of page 2.
+
+Choose $D$ large so the contribution of the central interval to the integral of $P$ is at least $c' M/m$. The negative part in a fixed small neighborhood of $I$ costs at most
+\[
+ \frac{C_I M}{m}\int_{D}^{\infty}
+          (1+z)^4(1+z^2/D^2)(1+z)^{-12}\,\dd z .
+\]
+Use $z=m|w-w_0|$ and the bounded Jacobians in this neighborhood. On the complement, $|P|\le C_I m^{-10}$ and the integral of $|g|e^{-E}$ on $E>0$ is at most $C_I m^4 M$. Increasing $D$ once and then taking $m$ large therefore gives
+\[
+ \nu_S\{|w-w_0|\le D/m\}\ge c M/m-C\eta^{1/2}.                  \tag{M3}
+\]
+All constants are independent of the direction. A uniform majorant by the largest matrix entry would have lost the small directions.
+
+\pagehead{DLXXVI \quad / \quad 5}{Resolve the band before taking the limit}
+For each odd direction $M\ge c$ by (O6). The scalar density gives the same bound. For the full family take $|p|$ bounded away from zero. The integral of the unfiltered polynomial on a fixed timelike interval of positive length around $E_0$ is bounded below uniformly on unit probes by XXII, DLX.6 and compactness. The growth estimate on page 4 then implies $M\ge c m^{-4}$. Even if $p$ tends to zero the lower bound becomes $c |p|^4 m^{-4}$, by the comparison on XXII, DLXI.2 on a fixed interval bounded away from zero. One can use a slightly enlarged fixed $I$ in all these arguments.
+
+Thus intervals of radius $C_I/m$ about $E_0$ in rescaled energy have positive definite projected Gram matrices for the three odd measurements. The same holds in the full 21-dimensional case whenever (M1) is available and
+\[
+                   |p|^4\gg m^5\eta^{1/2}                         \tag{M4}
+\]
+in the sense of a ratio tending to infinity. At $p=0$ the argument on the fixed 17-dimensional complement of the rest kernel gives rank at least 17 for the full family when (M1) is available. In each case apply (M3) and use $\Psi\le4$. These are sufficient accuracy bounds. The dependence in (M4) has not been optimized.
+
+\sub{A lower bound on the number of levels}
+Take $0\le a<x$ and a ball $|p|\le p_0<x$. Choose a fixed interval $I$ strictly inside $(\max(a,p_0),x)$. Pack $c m$ disjoint intervals of the above width into it. At every allowed momentum in the ball there are at least $c m$ distinct transfer levels in the full band, by the odd result with $s=t$. Grid counting as in XXII, DLXI.3 yields
+\[
+ \boxed{\operatorname{rank}(\Pi_{x/b}-\Pi_{a/b})
+       \ \gtrsim_{a,x}\ \frac{v}{b^3}\log\min\{b,t/b\}.}          \tag{M5}
+\]
+Use a fixed positive $p_0<x$. All periods above the lower size bound are permitted. The logarithmic order follows directly from the two terms of $\eta_t$.
+\pagehead{DLXXVI \quad / \quad 6}{A limit of recovery from moment errors}
+Consider the scalar model at $p=0$ on $w\in(0,1)$, whose weighted density is $d(-\log w)^4/(64\pi^2)$. It is bounded below on $[1/4,3/4]$. Put $z=4w-2$ and for even $N\ge4$ take
+\[
+ h_N(w)=\mathbf1_{[1/4,3/4]}(w)\sin(N\arccos z),
+\]
+with zero extension. Add or subtract a fixed sufficiently small multiple of $h_N$ to obtain two positive laws. By $z=\cos\theta$, the first $N-1$ moments of the perturbation, orders $0$ through $N-2$, vanish. Indeed $\sin\theta\sin(N\theta)$ contains just frequencies $N-1,N+1$. Every higher moment costs at most $(3/4)^{N-1}$. But
+\[
+    \left|\int_{1/2}^{3/4}h_N(w)\,\dd w\right|
+      =\frac18\left(\frac1{N-1}+\frac1{N+1}\right).
+\]
+Thus exponentially small additive moment errors can conceal a discrepancy of order $1/N$ on a fixed interval.
+
+There is also a resolution obstruction. Replace the model on that same interior interval by positive quadrature on at most $N+1$ nodes matching degrees through $N$. To see existence, the normalized moment vector lies in the compact convex hull of the continuous moment curve with coordinates $w,\ldots,w^N$. Reduce any convex representation by affine dependence to at most $N+1$ points. Higher moments change by $O((3/4)^N)$, yet some subinterval of length at least $1/(2(N+2))$ contains no mass in its interior.
+
+\status{These examples test moment inversion alone. They are not candidate Wilson measures. Any uniform improvement in the order of the resolution from (M1) needs extra information about the model.}
+
+\pagehead{DLXXVI \quad / \quad 7}{How much can a single level carry?}
+We can also bound the signal from above in a moving interval. Use the same $m$ and $I$ as on page 3. Enlarge $I$ slightly while staying uniformly timelike. Write $\nu_S$ for the scalar measure in a unit direction and use the notation of page 4. Since $K_m$ itself is nonnegative and has the same coefficient bound as in (M2), the argument with no negative part gives
+\[
+  \nu_S\{|E-E_0|\le c_I/m\}
+                \le C_I(M/m+\eta^{1/2}).                           \tag{M6}
+\]
+Indeed the integral against the model on the enlarged interval costs at most $CM/m$ by polynomial growth from the central interval, and the complement costs $O(m^{-8}M)$. This applies to the extra scalar weight on page 2 as well.
+
+Take any interval $J\subset I$ with length $h\ge 1/m$. Put $G_J=\sup_{E\in J}g(E)$ for the unweighted model polynomial. For a center in the enlarged region at distance at most $(j+1)/m$ from $J$, the $M$ in (M6) is at most $C G_J(1+j)^4$. Rescale the polynomial from $J$ to see this. On $J$ we have
+\[
+               c h G_J\le\int_J g(E)\,\dd E\le h G_J .
+\]
+This holds also for a direction on which $G_J=0$.
+
+For the odd measurements, $g(E)$ has a uniform upper bound and a strictly positive lower bound for every unit direction on $I$. Equation (M6) shows that each individual energy in this region carries at most $C/m$ of the rescaled weight. Since a fixed subinterval carries order one by (O5), at least $c m$ distinct energies contribute. This gives a second proof of the count using a bound on concentration instead of locating each level.
+
+\pagehead{DLXXVI \quad / \quad 8}{Compare the mass on a moving interval}
+In fact for any interval $B\subset J$, including arbitrarily short ones, we have
+\[
+     |(\nu_S-\nu_{0,S})(B)|\lesssim_I G_J/m+\eta^{1/2} .           \tag{M7}
+\]
+Here and below an interval in $E$ is identified with its image in $w$. To prove this let $A$ be the even indicator of the corresponding arcs in $\theta$ on the circle. Convolve it with $J_m/\int J_m$ using normalized circle measure. Write $P_B$ for the result. This is an even trigonometric polynomial of degree at most $6(m-1)$ and sup norm at most one. Its monomial coefficient sum in $w$ is at most $C m 7^{6m}$. Its integral difference therefore costs $O(\eta^{1/2})$ by (M1).
+
+The normalizing integral is comparable to $1/m$. This follows from the geometric sum on $|\theta|\le c/m$ and the bound on page 3. At distance $s$ from the nearest endpoint the convolution error is bounded by the normalized kernel tail
+\[
+                 |P_B-A|\le C(1+ms)^{-11}.
+\]
+At endpoints use the trivial bound, allowing any choice of open or closed ends. Within the enlarged interval in energy, the distances in angle and energy are comparable. Cover the region at distances $[j/m,(j+1)/m]$ from the endpoints in angle by $O_I(1)$ intervals of radius $c_I/m$ in energy. By (M6), integration of the error against either measure there costs at most
+\[
+         C(1+j)^{-11}\{G_J(1+j)^4/m+\eta^{1/2}\}.
+\]
+Sum over $j$. On the complement the error is $O_I(m^{-11})$. Both total masses are at most $C G_J m^4+C\eta$ by polynomial growth from $J$, the exponential weight and (M1) at degree zero. This proves (M7).
+
+\pagehead{DLXXVI \quad / \quad 9}{A relative law for shrinking intervals}
+For $J\subset I$ let $\mathsf B_q(J)$ be the matrix $b^5\mu_q\{b(-\log\lambda)\in J\}$ and $\mathsf H_p(J)=\int_J H_{(p,iE)}\,\dd E$, restricted to the family under consideration. In the following cases one has, uniformly for $m h\to\infty$,
+\[
+ \boxed{ (1-o(1))\,\mathsf H_p(J)\ \preceq\ \mathsf B_q(J)
+                   \ \preceq\ (1+o(1))\,\mathsf H_p(J).}          \tag{M8}
+\]
+Use the actual $p=bq$ on each grid. This applies to the odd family, to the scalar family in the cases on pages 1--2, and to the full family under (M1) and (M4) for the filters specified on pages 1--2. At rest it applies on the fixed 17-dimensional complement on page 5. The order denotes positive semidefinite comparison of forms.
+
+To prove it, use (M7) on all initial subintervals of $J$ and integrate by parts to remove the smooth weight $e^{-E}$. For the packet construction remove $e^{-E}(1-e^{-E})^4$ instead. The reciprocal and its derivative are bounded on $I$. In the growing-order comparison the remaining filter is uniformly $1+O(e^{-(\inf I)r/b})$ on $I$, and can be removed by positivity. The relative error before that final operation is
+\[
+       O_I\left(\frac1{mh}+\frac{\eta^{1/2}}{hG_J}\right).
+\]
+For the full family use $G_J\ge c |p|^4 h^4$ by extending the polynomial from $J$ to a fixed interval as on page 5. The rest complement admits $c h^4$, and the odd and scalar directions admit a constant. The stated hypotheses make this relative error tend to zero uniformly over all unit directions.
+
+\status{This comparison allows the observed direction to vary with the band. A small eigenvalue at one energy need not control what a narrow interval sees.}

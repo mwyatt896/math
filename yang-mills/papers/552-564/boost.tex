@@ -1,0 +1,85 @@
+\pagehead{DLX \quad / \quad 3}{The bilinear density and the terminal sign}
+For $R^2=z^\top z=|y|^2+u^2$ put $C(z)=R^2O$. On a simple two-form $a\wedge b$ this is
+\[
+ R^2a\wedge b-2\big((z^\top a)z\wedge b+(z^\top b)a\wedge z\big).
+\]
+Thus $N_{S,T}(z)=\tr(S C(z)T C(z)^\top)$ is quartic. Our untwisted kernel is $d N_{S,T}(z)/(2\pi^4R^{12})$. Use spatial phase $e^{ip\cdot y}$ and Laplace factor $e^{-uE}$, $u>0$. For $h=2,\ldots,6$ the spatial transform of $R^{-2h}$ has density
+\[
+ c_h(E^2-|p|^2)^{h-2}\mathbf1_{E>|p|},\qquad
+ c_2=\pi^2,\qquad c_{h+1}=\frac{c_h}{4h(h-1)}.
+\]
+Indeed the first transform is $\pi^2e^{-u|p|}/u$ by XXI, DL.4. Apply $-\partial_u/(2hu)$ and integrate by parts in $E$. Thus $c_4=\pi^2/192$ and $c_6=c_4/3840$.
+
+Write $k=(p,iE)$ and $\ell=jk=(p,-iE)$. Multiplication by $(y,u)$ gives $(-i\partial_p,\partial_E)=-i\partial_\ell$. On $E>|p|$ the complex bilinear density is
+\[
+ B_k(S,T)=\frac{d c_6}{2\pi^4}
+       N_{S,T}(-i\partial_\ell)(-\ell^\top\ell)^4 .
+\]
+It vanishes outside the cone. Four derivatives of the fourth power cut off at the cone create no boundary measure, including at the vertex by homogeneity. For the terminal predictions use
+\[
+                 H_k(S,T)=B_k(\overline S,JTJ).
+\]
+The right reflection converts the second initial prediction to the terminal convention. We next verify positivity and compute the exact kernel of this form.
+
+\pagehead{DLX \quad / \quad 4}{Seventeen directions at rest}
+At $k_0=(0,im)$, $m>0$, the matrix of $H_{k_0}$ for the Hilbert--Schmidt inner product is
+\[
+ \frac{d m^4}{384\pi^2}\,
+        \E\big[T\mapsto (OJ)T(OJ)^\top\big].
+\]
+Indeed at $p=0$ the spatial integral of $R^{-8}$ is $\pi^2/(8u^5)$. In its normalized law $a^2=u^2/R^2$ has distribution $\mathrm{Beta}(5/2,3/2)$ by radial substitution. The direction of $w=y/R$ is uniform given $a$. The normalized angular average is independent of $u$, and the Laplace integral of $m^4$ is $24/u^5$.
+
+Pass from the two triples to their sum and difference divided by $\sqrt2$. In this basis $OJ=\operatorname{diag}(U,U^\top)$ with $U\in SO(3)$. Indeed the diagonal blocks of $O$ before the change are $A,-A$ with $A=(1-2a^2)I-2ww^\top$, and its upper right block is skew by the two-form reflection formula. Thus $U$ is orthogonal, equals $I$ at $w=0$ and has trace $4a^2-1$. Its law is invariant under spatial conjugation and transpose, the latter by $w\mapsto-w$.
+
+The map $X\mapsto\E[UXU^\top]$ acts by scalars on scalar, skew and traceless symmetric matrices. This follows by rotations on axial vectors and, for symmetric inputs, diagonalization followed by sign changes and permutations. Since $\E a^2=5/8$ and $\E a^4=7/16$, the mean trace of $U$ is $3/2$ and $\E[(\tr U)^2]=3$. The three scalars are therefore $1,1/2,1/10$ by taking the trace on vectors and on all matrices. Equivalently
+\[
+ \E[UXU^\top]=\tfrac3{10}\tr(X)I+\tfrac3{10}X-\tfrac15X^\top .
+\]
+For the off-diagonal block $L$ the same tensor with indices exchanged gives $\E[ULU]=\tfrac3{10}(L+L^\top)-\tfrac15\tr(L)I$. This is $3/5$ times projection onto traceless symmetric matrices. Thus the form is positive semidefinite of rank $6+6+5=17$.
+
+\pagehead{DLX \quad / \quad 5}{Transport the four missing directions}
+Write $\mathrm{tf}(h)=h-\tr(h)I/4$ and $x\odot v=(xv^\top+vx^\top)/2$. For symmetric $h$ on four-space let
+\[
+ D(h)(a\wedge b)=ha\wedge b+a\wedge hb .
+\]
+It is injective since summing $\langle e_i\wedge e_r,D(h)(e_j\wedge e_r)\rangle$ over $r$ in the bilinear metric gives $2h_{ij}+\tr(h)\delta_{ij}$. The kernel at rest is
+\[
+ \mathcal N(e_4),\qquad
+ \mathcal N(x)=\{D(\mathrm{tf}(x\odot v)):v\in\mathbb C^4\}.
+\]
+Indeed $v=e_4$ gives the scalar off-diagonal block $I/2$ in the sum and difference basis. For $v=e_i$, $e_s\wedge e_4$ maps to $e_s\wedge e_i/2$ and the reverse block is its transpose. These give the three independent skew off-diagonal blocks.
+
+For $p\ne0$, let $m=\sqrt{E^2-|p|^2}$, $n=p/|p|$, $\gamma=E/m$, and use the complex orthogonal matrix
+\[
+ W=\begin{pmatrix}I+(\gamma-1)nn^\top&ip/m\\-ip^\top/m&\gamma\end{pmatrix}.
+\]
+Then $W(-im e_4)=\ell$ and $\overline W=jWj$. For $\rho(W)S=(\bigwedge^2 W)S(\bigwedge^2 W)^\top$, the polynomial on page 3 gives
+\[
+ B_k(S,T)=B_{k_0}(\rho(W^{-1})S,\rho(W^{-1})T).
+\]
+Indeed $C(Wz)$ is the conjugate of $C(z)$ by $\bigwedge^2W$, and the same substitution holds for the gradient by orthogonality. Only the interior polynomial is transformed. As $W^{-1}j=j\overline W^{-1}$ we obtain the congruence
+\[
+ H_k(S,T)=H_{k_0}(\rho(\overline W^{-1})S,\rho(\overline W^{-1})T).
+\]
+Consequently $H_k$ is positive semidefinite of rank 17. Its kernel is $\mathcal N(k)$ by equivariance of $D$ and $\overline W(im e_4)=k$.
+
+\pagehead{DLX \quad / \quad 6}{What a band recovers}
+Keep $p\ne0$ fixed. For distinct energies $E_s>|p|$ put $k_s=(p,iE_s)$. These vectors are pairwise nonproportional. A common null direction must satisfy
+\[
+       S=D(\mathrm{tf}(k_s\odot v_s))\quad\text{for every }s .
+\]
+By injectivity, all $k_s\odot v_s$ differ only by scalar multiples of $I$. Test these differences on a real spatial unit vector perpendicular to $p$. Every product vanishes on that vector as a quadratic form, so all the scalar differences are zero.
+
+The common symmetric matrix thus gives a quadratic polynomial divisible by every linear form $k_s^\top x$. For two distinct energies the polynomial must be a multiple of $(k_1^\top x)(k_2^\top x)$. Conversely $D(\mathrm{tf}(k_1\odot k_2))$ is a nonzero common null direction. The product is nonzero and cannot be a scalar multiple of the metric by the perpendicular test. Three distinct linear factors force the polynomial to vanish. These arguments use complex polynomials with the bilinear transpose throughout.
+
+\sub{Ranks of the limiting forms}
+Positivity identifies the kernel of a positive weighted sum with the intersection of the kernels. For an integral over an interval the same conclusion follows by continuity on its timelike interior. Hence for $p\ne0$,
+\[
+ \boxed{\begin{aligned}
+   \operatorname{rank} H_{k_1}&=17,\\
+   \operatorname{rank}(H_{k_1}+H_{k_2})&=20,\\
+   \operatorname{rank}\int_a^x H_{(p,iE)}\,\dd E&=21
+         \qquad(x>\max\{a,|p|\}).
+ \end{aligned}}
+\]
+For $p=0$ every positive energy has the same kernel, so the band rank remains 17. Ranks at one or two energies refer to density matrices. A conclusion about the Wilson states follows from the band rank only under the hypotheses giving convergence of the spectral measures.

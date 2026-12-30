@@ -1,0 +1,275 @@
+\pagehead{CDLXXX \quad / \quad 1}{A common finite space of wall questions}
+Use the full four-dimensional Wilson law of XIV with $\beta\ge1$, a compact connected Lie group of dimension $D>0$ and a faithful unitary representation $\rho$. Let $W$ be one pair of complete wall records as in XIV, CDLXV. Thus in each collar the spatial graph consists of all grid planes with their tangent links, repeated through the two caps and joined by time links at its vertices. Let $N$ count its links across the two collars. Let $L$ and $l$ be the largest and smallest spatial periods, with collar depth $d\le L$. We allow different grids. Assume $\log(2L)/l$ is bounded, as in the ordered limits of (S8). Constants may depend on this bound, the group and the action.
+
+\sub{Statement}
+There is a space of real invariant wall polynomials, specified without the observable, of dimension at most
+\[
+                  e^{C N}(1+\beta)^{6D}. \tag{Q1}
+\]
+For every invariant complex $G$ using only unobserved links, $|G|\le2$, there are two real numerators and a common nonnegative denominator in this space. Their complex ratio $\widetilde H$, set to zero when undefined, satisfies
+\[
+  |\widetilde H|\le2,\qquad
+  \E|\widetilde H-\E[G\mid W]|^2\le C e^{-cN}. \tag{Q2}
+\]
+In particular the signed threshold events of the wall test can be restricted to strict positive sets in this space. The precise limit statement appears below. The dimension is exponential in the wall size. Only a fixed power of the coupling remains outside that exponential.
+
+\status{We work with the square root of the joint density before integrating out the unknown links. The resulting test requires no Wilson form or local interaction hypothesis for the marginal wall law.}
+
+\pagehead{CDLXXX \quad / \quad 2}{Fix the frame without losing the reading}
+The union of spatial grid planes stays connected after deleting the links crossing one chosen seam in each periodic spatial direction. Each plane becomes a connected rectangle and differently oriented planes intersect. The time interval needs no seam. The resulting graph in each collar is connected.
+
+Choose a spanning tree of this open graph in each collar. Set its links to identity by gauges fixed at one root per tree. Denote the remaining wall links by $x=(x_e)_{e=1}^s$, and all other links in the new frames by $y$. Given the original tree labels this change acts on all remaining variables by fixed left and right rotations. Product Haar is preserved. Gauge invariance removes the tree labels from the action and from $G$. Consequently the pair $(x,y)$ has density
+\[
+          u(x,y)^2=Z^{-1}\exp[-\beta S(x,y)]
+\]
+relative to product probability Haar, with the trees set to identity. The unobserved reading is $G(y)$ in these coordinates. Its conditional mean given $W$ is the conditional mean given $x$.
+
+\sub{Two kinds of link}
+Each chord $x_e$ for a link away from a seam is the holonomy of a loop completed by the tree, conjugated to the root. Its distance to identity can be bounded by filling the short loop between the endpoints in the ambient lattice. The filling need not lie on the wall.
+
+Orient every seam crossing positively. In a given spatial direction the completed loops crossing that seam have the same winding within a collar. Choose one reference chord $x_{e_*}$ for each such direction and collar. The loop comparing $x_e$ to $x_{e_*}$ now has zero winding. There are at most six reference chords. We will pay the full Haar volume for them.
+
+\status{All remaining root rotations act by simultaneous conjugation on each component. Invariant functions of the chords pull back to invariant functions of the original wall links.}
+
+\pagehead{CDLXXX \quad / \quad 3}{Pay logarithmically for long loops}
+In the opened coordinates intersect the box with nested dyadic partitions of sides $1,2,4,\ldots,2^J$ in four directions, with $2^J$ between $2L+2$ and $4L+4$. Use a common random integer origin modulo $2^J$ in each coordinate. Add a final level containing the entire open box. Within each cell, extend all lower forests to a spanning forest of the induced open graph. An ordinary edge first contained in a common cell at side $m$ has its final tree path inside that cell. Indeed the edge itself certifies that its two endpoints are connected there. Use $m=2^{J+1}$ at the final level and for all seam edges.
+
+An ordinary unit edge is separated by the side-$2^j$ partition with probability $2^{-j}$ given the seams. Choose the seams uniformly before the partitions. Each spatial edge crosses one with probability at most $1/l$. Hence there is a choice with
+\[
+             \sum_e \log m_e\le C N(1+\log(2L)/l)\le C' N .
+\]
+This follows by summing the tail probabilities for the dyadic levels and including the seam cost. The choices are made independently of the field.
+
+\sub{Control by ambient plaquettes}
+Write $V(g)=1-\Re\tr\rho(g)/\dim\rho$, and $V_e^*=V(x_e)$ away from seams, $V_e^*=V(x_e x_{e_*}^{-1})$ on nonreference seams. A loop in a side-$m$ cell has length $O(m^4)$ and can be filled using $O(m^5)$ plaquette occurrences inside it. To see this, connect each vertex to one corner along ordered coordinate paths. For each edge commute the extra step past at most four straight segments. Telescoping cancels the paths. For seam comparisons lift the two based loops into the covering lattice. Their concatenation with the second reversed closes in a box of diameter $O(L)$, with length $O(L^4)$. The same count applies after projection, with multiplicities.
+
+\pagehead{CDLXXX \quad / \quad 4}{A small region carrying almost all the law}
+By the triangle inequality for $\sqrt V$ and Cauchy--Schwarz,
+\[
+ V_e^*\le C m_e^5\sum_{\text{filling occurrences }p} V(U_p).
+\]
+Set $a_e=m_e^8$ and $U(x)=\sum'_e V_e^*/a_e^2$, omitting reference chords. Then $U(x)\le\sum_p w_p V(U_p)$ for deterministic nonnegative weights with
+\[
+                   \max_p w_p\le C,\qquad \sum_p w_p\le CN .
+\]
+At a given ordinary scale $m$ a face belongs to at most one cell per collar. There are $O(m^4)$ edges in it and at most $O(m^5)$ occurrences per edge. Thus its total coefficient is $O(m^{14}/m^{16})$, summable over dyadic scales. The same bound holds for the terminal level counting all its edges, including projected seam comparisons. Each edge contributes $O(m^{10}/m^{16})$ in total.
+
+By XIV (G1), $\E\exp(c_0\beta U)\le e^{CN}$ for small fixed $c_0>0$. Indeed choose independent faces with inclusion probabilities $4c_0w_p\le1$, apply Jensen to their random sum and (G1) at $t=1/2$, and multiply the Bernoulli generating functions. In particular $\E\beta U\le CN$ and
+\[
+ B=\{x:\beta U(x)\le C_0 N\},\qquad
+ \Pr(B^c)\le e^{-N} \tag{Q3}
+\]
+for large fixed $C_0$. For Haar volume, integrate $e^{-\beta U}$ first in the nonreference coordinates, using Haar invariance to remove the reference factors. With $s_0\le6$ references and $\sum_e\log a_e\le CN$,
+\[
+ \int e^{-\beta U}\,dx
+ \le\prod'_e C a_e^D(1+\beta)^{-D/2}
+ \le e^{CN}(1+\beta)^{-D(s-s_0)/2} .
+\]
+The one-link bound follows by the positive Hessian at the unique minimum. The same last bound, with enlarged $C$, holds for the volume of $B$.
+
+\pagehead{CDLXXX \quad / \quad 5}{An information bound without a spectral cutoff}
+For each hidden configuration $y$ the conditional density satisfies
+\[
+                \|p(x\mid y)\|_\infty\le e^{CN}(1+\beta)^{Ds/2}.
+\]
+Indeed choose a maximizer and vary each of the $s$ coordinates by an exponential of norm at most $a=(1+\beta)^{-1/2}$, along the corresponding product geodesic. The first variation of the full action vanishes there. The second variation is bounded in magnitude by $C\sum_e |v_e|^2$ with $v_e$ the tangent displacements. Each face product has bounded second derivatives on the compact group, contains at most four moving factors and each link occurs in six faces. Thus the density on this product neighborhood is at least $e^{-CN}$ times the maximum. Its Haar volume is at least $(c a^D)^s$.
+
+Take as comparison density $q(x)=e^{-\beta U(x)}/\int e^{-\beta U}dx$. The conditional relative entropy identity and part 4 give
+\[
+ \begin{aligned}
+ I(x;y)&\le \E\log \frac{p(x\mid y)}{q(x)}\\
+ &\le CN+\tfrac{Ds_0}{2}\log(1+\beta)\\
+ &\le CN+3D\log(1+\beta) .
+ \end{aligned}\tag{Q4}
+\]
+The difference in the first line is the nonnegative relative entropy of the $x$ marginal against $q$. By data processing the same bound holds between any gauge-invariant readings on the walls and on the unseen links, respectively. This uses the physical Wilson ensemble, including its rare configurations.
+
+\status{Mutual information controls an average over possible observations. A single perfectly transmitted binary answer needs at most $\log 2$ information. Even a sharp extensive upper bound would not rule it out.}
+
+\pagehead{CDLXXX \quad / \quad 6}{Control the simultaneous representation labels}
+Use the bi-invariant metric from the action representation and let $Y_j$ be the self-adjoint infinitesimal generators of left translations along an orthonormal Lie basis, $1\le j\le D$. In each irreducible representation the positive Casimir $\sum_j Y_j^2$ is scalar, say $\lambda$. Decompose $u$ in the $s$ wall chords by Peter--Weyl. Regard squared $L^2$ masses as probabilities of the label lists, writing $X_e=\sqrt{\lambda_e}$ and $\E_{\rm sp}$ for this probability. The masses include the $y$ integral.
+
+For any real $|t_e|\le1$ and basis choices $j_e$,
+\[
+ \left\|\exp\left(\tfrac12\sum_e t_e Y_{e,j_e}\right)u\right\|_2^2
+             \le\exp\left(C\beta\sum_e t_e^2\right). \tag{Q5}
+\]
+To verify, translate the link arguments by the corresponding imaginary parameters of magnitude $|t_e|/2$. Continue the real part of a normalized character as the average of its trace and inverse trace, both holomorphic on these paths. Real paths give real values, so the first variation under imaginary translation is purely imaginary. The second derivatives are uniformly bounded per face for parameters of size at most one. Summing as in part 5 bounds the change of the real action by $C\sum_e t_e^2$. Integrate the squared modulus of the continued amplitude.
+
+To justify the spectral formula, project onto any finite list of irreducible blocks. For real translations the coefficients transform by the finite representation matrices. Both sides are entire in each translation parameter, by integration on compact domains. Continue this equality and sum squared norms by Parseval. This also proves that the original vector belongs to the domain in (Q5).
+
+\pagehead{CDLXXX \quad / \quad 7}{A budget for the entire list}
+Independently average over the signs and choices of basis direction in (Q5). On a single irreducible block,
+\[
+ \frac1D\sum_j\cosh(tY_j)\ \ge\
+             \cosh(t\sqrt{\lambda/D})\,I .
+\]
+Test on a unit vector and average the scalar spectral distributions. Their mean square is $\lambda/D$, so Jensen for the convex function $z\mapsto\cosh(t\sqrt z)$ proves the inequality. Positivity permits tensoring over the independent chord factors. Thus
+\[
+       \E_{\rm sp}\prod_e\cosh(t_e X_e/\sqrt D)
+                    \le \exp(C\beta\sum_e t_e^2).
+\]
+For $t=(1+\beta)^{-1/2}$ and any subset $T$ of size $m$, set $t_e=t$ on $T$ and zero elsewhere. Using $\cosh z\ge e^z/2$ gives
+\[
+ \Pr_{\rm sp}\left(\sum_{e\in T}X_e>C_1(m+a)\sqrt{1+\beta}\right)
+                       \le e^{-a},\qquad a\ge0.
+\]
+For one chord, optimizing $t\in[0,1]$ in the preceding display with the quadratic cost gives
+$\Pr_{\rm sp}(X_e>x)\le2\exp[-c\min(x^2/\beta,x)]$.
+
+\sub{Choose a common truncation}
+Project onto every list satisfying
+\[
+        \sum_e X_e\le C_2 N\sqrt{1+\beta} .\tag{Q6}
+\]
+Call the projection $P$. Then $\|(I-P)u\|^2\le e^{-N}$ with large $C_2$. Optionally require also $\max_e X_e\le C_3(\sqrt{\beta\log(2N)}+\log(2N))$ to obtain an error $O(N^{-a_0})$ in squared norm for any fixed $a_0>0$, choosing $C_3$ accordingly. Below we use the sum alone for an exponential error.
+
+\pagehead{CDLXXX \quad / \quad 8}{Remove the cost of unoccupied configurations}
+For the one-chord positive Laplacian $\mathcal C$ the counting bound is
+$\tr e^{-t\sqrt{\mathcal C}}\le C t^{-D}$ for $0<t\le1$. For example, by the \href{https://www.math.stonybrook.edu/~aknapp/books/green/file3.pdf}{compact-group highest-weight theorem} the highest weights of norm at most $R$ number $O((1+R)^{r_0})$ for torus rank $r_0$. The \href{https://math.berkeley.edu/~qiuyu/papers/Spectral_Properties_of_the_Laplacian_on_Compact_Lie_Groups.pdf}{Casimir} dominates the squared weight norm, and the Weyl dimension formula gives squared dimension $O((1+R)^{D-r_0})$. Sum with exponential weights. Thus (Q6) with $t=(1+\beta)^{-1/2}$ gives
+\[
+          \operatorname{rank}P\le e^{CN}(1+\beta)^{Ds/2}
+\]
+in the wall Hilbert space only. It has constant diagonal kernel equal to this rank by translation invariance.
+
+Now use the operator $P\mathbf1_B P$ on $\operatorname{ran}P$. Its trace equals $\operatorname{rank}P$ times the volume of $B$. Let $Q$ project onto eigenvalues at least $1/2$. Part 4 gives
+\[
+ \operatorname{rank}Q\le 2\tr(P\mathbf1_B P)
+                  \le e^{CN}(1+\beta)^{3D}. \tag{Q7}
+\]
+Apply these operators in the wall coordinates, leaving $y$ unchanged. By (Q3) and (Q6),
+\[
+ \|(P-Q)u\|^2\le2\|\mathbf1_{B^c}Pu\|^2\le8e^{-N},
+              \qquad\|(I-Q)u\|^2\le9 e^{-N}.
+\]
+Both $P$ and $\mathbf1_B$ commute with complex conjugation and with the residual root rotations. Therefore $Q$ does too. The space was defined before seeing the targets. It uses both where the wall variables concentrate and how rapidly the square root of their joint density can vary.
+
+\pagehead{CDLXXX \quad / \quad 9}{Return to polynomial threshold events}
+Let $v=Qu$ and let $a(x),a'(x)$ denote integrals of $u^2,v^2$ in $y$. For $b(x),b'(x)$ insert $G(y)$ in those integrals. With $H=b/a$ use the ratio $\widetilde H=b'/a'$ when $a'>0$ and zero otherwise. This is bounded by two even at zeros. Indeed $v$ is real. We have
+\[
+ \begin{aligned}
+ \int a|H-\widetilde H|\,dx
+  &\le \int (|b-b'|+2|a-a'|)\,dx\\
+  &\le4\|u-v\|_2\|u+v\|_2\le24 e^{-N/2}.
+ \end{aligned}
+\]
+Since $|H-\widetilde H|\le4$, this proves (Q2). Joint root-rotation invariance of $u$ persists after applying $Q$. Consequently $a'$ and the components of $b'$ are invariant. Each belongs to the span of products of two real basis elements of $\operatorname{ran}Q$. Taking its invariant part gives (Q1) by (Q7). A strict positive threshold of a signed component at $t>0$ is tested simply by subtracting $t a'$ from the signed numerator.
+
+\sub{Why these are ordinary polynomials}
+Matrix coefficients in label $\lambda$ have degree at most $C\sqrt\lambda$ in the real and imaginary entries of the faithful representation. Indeed dominant weights are lattice points of a rational polyhedral cone. Split it by lattice-coordinate orthants. Each resulting semigroup has finite generators, by triangulating into rational cones and retaining the ray generators and the lattice points in their bounded parallelepipeds. Within an orthant the number of nonzero summands is at most the lattice $\ell^1$ norm.
+
+Each generator representation occurs in a fixed tensor word in $\rho,\bar\rho$ by Stone--Weierstrass and Peter--Weyl orthogonality. Highest weights add via the highest-weight tensor. Thus the total degree in chord variables is at most $CN\sqrt{1+\beta}$ by (Q6). On original links, tree words may increase this degree by a factor $O(N)$.
+
+\pagehead{CDLXXX \quad / \quad 10}{Substitute these readings in the wall test}
+Recall XIV (S9)--(S13). On a stride of $b$ fine steps let $H_j$ be the physical prediction from the starting exterior, $V_0=\E|H_j|^2$ and $\Delta$ the loss of this energy by the end. The $q$ disjoint wall pairs have predictors $L_r=\E[G\mid W_r]$, with $|G|\le2$ centered and exterior to each wall pair. For the error $\eta$ in (S1) we have
+\[
+        \E\max_r |H_j-L_r|^2\le20\Delta+32q\eta.
+\]
+Put $\rho_0=C\exp(-c\min_r N_r)$ for the bound (Q2), and let $\widetilde L_r$ be the ratios just constructed. Then
+\[
+      \E Z^2\le40\Delta+64q\eta+2q\rho_0,\qquad
+      Z=\max_r|H_j-\widetilde L_r| .
+\]
+For $0<\epsilon\le1/2$ fixed put $\delta=(\epsilon/4096)^2$. Assume $V_0>0$, $\Delta\le\delta V_0$ and $64q\eta+2q\rho_0\le\delta V_0$. Thus $\E Z^2\le41\delta V_0$.
+
+Choose a real or imaginary component $f$ of $H_j$ of variance at least $V_0/2$, and corresponding components $f_r$ of $\widetilde L_r$. Set $A_*=\{\sigma f>t\}$, $A_r=\{\sigma f_r>t\}$, and $p=\Pr(\exists r:A_r\ne A_*)$ for signs $\sigma$ and $0<t<2$. With $\int_*$ denoting summation over signs and integration against $2t\,dt$,
+\[
+       \int_*\operatorname{Var}(A_*)\ge V_0/4,\qquad
+       \int_* p\le4\E[(|f|+Z)Z]\le32\sqrt\delta V_0.
+\]
+Use the independent-copy identity and range bound for $x|x|$ as in (S12). A further check is needed because the new thresholds are only approximations to posterior thresholds.
+
+\pagehead{CDLXXX \quad / \quad 11}{Keep both agreement and signed contrast}
+Let $u_t^\sigma=\E[|H_j|\mathbf1_{\{\exists r:A_r\ne A_*\}}]$. For each sign the set of thresholds with any mismatch has length at most $2Z$. Hence
+\[
+                 \sum_\sigma\int_0^2 u_t^\sigma\,dt
+                         \le 4\sqrt{41\delta}\, V_0 .
+\]
+Discard levels with $p>\epsilon\operatorname{Var}(A_*)/2$ or $u_t^\sigma>t\operatorname{Var}(A_*)/2$. The removed integrated variance is at most
+\[
+                (64/\epsilon+16\sqrt{41})\sqrt{\delta}\,V_0<V_0/8 .
+\]
+Some remaining level has $t\operatorname{Var}(A_*)\ge V_0/64$ since the sum over both signs of $\int_0^2 2\,dt$ is eight. Each $A_r$ is measurable in the original starting exterior. Thus the signed component of $\E[G A_r]$ is at least $t\Pr(A_*)-u_t^\sigma$. The variance of $A_0$ differs from that of $A_*$ by at most $p$. We recover
+\[
+ \Pr(\exists r:A_r\ne A_0)\le\epsilon\operatorname{Var}(A_0),\qquad
+           \min_r|\E[G A_r]|\ge V_0/128 . \tag{Q8}
+\]
+
+Define $J_{\rm pol}$ as $J_{\rm w}$ of (S13) restricted to strict positive sets from (Q1), permitting the empty event. For the same physical reflected correlation $D_{\rm ref}$, the first and last predictor energies bound the stride argument of (S13) as in (S13).
+\[
+ \frac{D_{\rm ref}^2}4\le\max\left\{(1-\delta)^{k-1}D_{\rm ref},
+     \frac{64q\eta+2q\rho_0}{\delta},128J_{\rm pol}\right\}.
+\]
+Also $J_{\rm pol}\le\sqrt{D_{\rm ref}}/2$. In (S8) even a single spatial plane has order $b^2$ links, so $q\rho_0\to0$. The exponential-decay equivalence therefore survives this restriction.
+
+\pagehead{CDLXXX \quad / \quad 12}{Can the universal space be much smaller?}
+We now prove a complementary lower bound on the actual Wilson law. Take the grids of (S8) with even periods, $\beta\to\infty$, and $\min L_i\to\infty$ including time. We work on the finite rings. A wall plaquette of spatial orientation $23$ has a parallel neighbor one step along axis 1. Use the gauge-invariant mark probability
+\[
+     p(U_p)=\tfrac14+\tfrac12 Z_p,\qquad
+     Z_p=\exp(-|X_p|^2/2),\quad X_p=\sqrt\beta\,\ell(U_p)
+\]
+with the smooth truncated logarithm of XIV, CDLXX. For this pair the covariance of the two $Z$ variables tends by (P4) and (T3), with axes permuted, to
+\[
+      \left[(3/2)^2-C_1(0)^2\right]^{-D/2}-(3/2)^{-D}>0.
+\]
+Indeed each limiting color has variance $1/2$ and positive cross covariance $C_1(0)$ as in XIV. Integrating the bounded Gaussian tests gives the formula. Give each observation its own independent coin. By Pinsker the mutual information between the two resulting bits is at least a fixed $\gamma_0>0$ for sufficiently large cutoffs and coupling.
+
+\sub{A single face against its exterior}
+For large fixed integer $M$ denote by $\mathcal O_M$ all links outside a four-dimensional box of radius $4M$ about the first face base. For periods at least $40M$,
+\[
+      \|\E[Z_p\mid\mathcal O_M]-\E Z_p\|_1
+                  \le C(M^{-1/2}+M^{3/2}/\sqrt\beta). \tag{Q9}
+\]
+We detail this extension because joint convergence on each fixed set alone gives no bound against a growing exterior. It will let us use the entropy chain rule on an extensive collection of marks.
+
+\pagehead{CDLXXX \quad / \quad 13}{Prove the exterior estimate before packing}
+Let $W_*$ be any exterior function bounded by one. For a color vector $a$ let $f$ be the point two-form with value $a$ on the chosen face. Take
+\[
+   g=\chi(\cdot/M)\Delta^{-1}f,\qquad h=d^*g,\quad z=dg,
+   \qquad \epsilon=f-\Delta g
+\]
+centered at that base, with coordinate paths taking a face axis last. By XIV, CDLXXVI, parts 1--2, $B(h)+B(z)\le C|a|M^{3/2}$ and $\|\langle\epsilon,X\rangle\|_2\le C|a|M^{-1/2}$ in that common frame. The latter norm estimate follows directly by summing line norms. There are $O(M^3)$ lines, each costing $C|a|M^{-7/2}$ by the sign of the straight transported inner products and the two signs of the coefficients.
+
+Apply (P5)--(P7) of XIV to
+$\varphi(t)=\E[W_*e^{it\langle a,X_p\rangle}]$ with $0\le t\le1$. Only internal edges are varied. The factor $W_*$ is fixed in each integration, so the absolute error bounds still hold after multiplication by it. The residual is controlled by the preceding norm and the base path is empty. Since $\langle f,dh\rangle=|a|^2/2$,
+\[
+   |\varphi(1)-(\E W_*) e^{-|a|^2/4}|
+       \le C(|a|+|a|^2)(M^{-1/2}+M^{3/2}/\sqrt\beta).
+\]
+Use the scalar differential equation with initial value $\E W_*$. Integrate over a standard Gaussian $a$ to recover $Z_p$. Subtract the result with $W_*=1$ times $\E W_*$ and take the supremum over the exterior. This proves (Q9) with no condition on the marginal wall interactions.
+
+\pagehead{CDLXXX \quad / \quad 14}{An extensive number of adjacent answers}
+Use candidate first faces on all grid planes normal to axis 1, at every time through one collar. Require both endpoints in directions 2 and 3 to lie strictly inside their grid intervals. Then the parallel face translated by one step in direction 1 has all four links off the walls. For large $h$ there are at least $cN$ candidate pairs. Indeed per row there are at least $L_1/(2h)$ planes, and in each of the two other directions at least half of all starting coordinates are allowed for large $h$. The number of wall links in both collars is $O((d+1)L_1L_2L_3/h)$. Here $L_i$ are the spatial periods.
+
+For any fixed $M$ greedily retain centers of periodic sup separation at least $10M$. Each choice excludes at most $(20M+1)^4$ candidates, leaving at least $c_M N$ pairs. Let $A_i,B_i$ be the bits on the wall and off it respectively. For the first $m$ retained pairs, conditioning $A_i$ on earlier wall bits changes its probability of one in mean by at most half the right side of (Q9). Indeed earlier wall bits use only exterior links and independent coins. Use conditional Jensen.
+
+All these probabilities lie in $[1/4,3/4]$. Binary entropy has derivative of absolute value at most $\log 3$ there. Choose $M$ large first, then $\beta$ large, so that each entropy loss is at most $\gamma_0/2$. Hence
+\[
+ \begin{aligned}
+ I(A_1,\ldots,A_m;B_1,\ldots,B_m)
+   &\ge\sum_{i=1}^m\left[H(A_i)-H(A_i\mid B_i)\right]-m\gamma_0/2\\
+   &\ge m\gamma_0/2 .
+ \end{aligned}\tag{Q10}
+\]
+Here we used the entropy chain rule and conditioning on fewer variables in the subtracted term. Thus (Q4) has the right order when $\log(1+\beta)=O(N)$. This is information transmitted across one fine step transverse to a wall.
+
+\pagehead{CDLXXX \quad / \quad 15}{An exponential lower bound with a precise scope}
+Suppose some fixed linear space $\mathcal V$ of dimension $R$ in $L^2(W)$ approximates the conditional mean of every real invariant hidden observable bounded by one, with squared error at most $C e^{-aN}$ for fixed $a>0$. The ratios in (Q2) fit this framework by taking the square-integrable part of $\{p/a\}$ for the fixed common denominator $a$, with value zero on $a=0$ and $p$ in the numerator space. We claim
+\[
+                             R\ge e^{c_a N} .\tag{Q11}
+\]
+Use $m=\lfloor\kappa N\rfloor$ pairs of part 14 with $0<\kappa<c_M$ and $\kappa\log8<a$. The channel $K:L^2(B_1,\ldots,B_m)\to L^2(W)$ given by conditional expectation is a contraction. For a bit string $b$ its probability $p_b$ is at least $4^{-m}$. Testing in the normalized indicator basis gives
+\[
+ \|K\|_{\rm HS}^2
+  =\E\sum_b \Pr(B=b\mid W)^2/p_b
+  \ge e^{I(W;B)}\ge e^{m\gamma_0/2}
+\]
+by Jensen under the joint law and (Q10). The conditional probability of each string given the field is a bounded invariant function solely of hidden links. For the orthogonal projection $P_{\mathcal V}$ the simultaneous approximation therefore gives
+\[
+ \|(I-P_{\mathcal V})K\|_{\rm HS}^2
+          \le C e^{-aN}\sum_b 1/p_b\le C e^{-aN}8^m .
+\]
+Since $\|P_{\mathcal V}K\|_{\rm HS}^2\le R$, subtraction proves (Q11) for large $N$.
+
+\status{A universal linear description at exponential accuracy already pays for nearby observations. This lower bound says nothing comparable about a single physical reading, a nonlinear family or an observer restricted to distant sources. The decay of the signed contrast for those readings remains open.}
+

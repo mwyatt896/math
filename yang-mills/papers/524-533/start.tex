@@ -1,0 +1,62 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XIX}{Wilson response and action fluctuations}
+How much of the long-time response can a large array recover from a weak signal at each square? Two calculations address different parts of that question.
+
+\sub{1 \quad Keep the square, move the boundary}
+For the ordinary Wilson square cutoff, spatial grid and physical transfer on the next page, our candidate bound at any fixed $1<a<7/2$ is
+\[
+ \boxed{\begin{aligned}
+ |\widehat C_0(q)-1|&\le C_a(h^{-2}+N h^{6-8a}),\\
+ 0\le\widehat C_{20r}(q)&\le C_a N h^{6-8a},\qquad r=\lfloor h^a\rfloor .
+ \end{aligned}}
+\]
+At $a=2$ this recovers the range $N=o(h^{10})$ of XVIII. Taking $a$ closer to $7/2$ permits every fixed growth exponent below $22$, with the corresponding longer time. The endpoint is excluded. DXXIV estimates nonlinear transport errors again as quadratic observables. The improvement uses the column norm of a derivative and the order of multiplication of transported faces.
+
+\sub{2 \quad Measure what is missing from local fluctuations}
+For the uniform sum of all six elementary Wilson actions, DXXVII compares the full susceptibility with a local variance. This controls a positive sum of late correlations independently of spatial size. The estimate averages over a relative coupling interval of length $\delta$, and the bound tends to zero as $r$ grows if $\delta r^4\to\infty$. The coefficient $3d/2$ comes from an orthogonal projection on lattice two-forms. Isolating a single orientation introduces another unknown response.
+
+\sub{Two tests of the inference}
+DXXX constructs a local model in which many weak readings recover a slow mode. DXXXII derives a bound for arbitrary nonlinear use of a scalar array in a massless Gaussian model. These tests separate the information accessible to a chosen measurement from the spectrum of the full transfer.
+
+\status{Private working proof for review. Results on finite spatial cylinders depend on the local Wilson estimates of XVII and XVIII. No proof of a positive continuum mass gap or of nontrivial continuum existence is claimed.}
+
+\pagehead{SETUP \quad / \quad 1}{Physical transfer and spatial sampling}
+Take a compact connected Lie group of dimension $d>0$ with simple Lie algebra and a faithful unitary representation $\rho$. On a periodic lattice use normalized Haar measure on links with density proportional to $e^{-\beta S}$, where
+\[
+ V(U)=1-\Re\tr\rho(U)/d_\rho,\qquad S=\sum_p V(U_p).
+\]
+Use even periods. Take infinite discrete time at fixed spatial size and coupling. On the full spatial slice the Wilson transfer $T$ includes half spatial weights, temporal link convolution and gauge projection. With positive unit top state $\psi$ put
+\[
+ Ku=\psi^{-1}T(\psi u)/\|T\|,\qquad
+ \pi=\psi^2\,\dd U,\qquad \Pi_E=\mathbf1_{\{0<-\log K\le E\}}.
+\]
+Thus $K$ is a reversible positive contraction on $L^2(\pi)$. Time is physical lattice time. A bound at $E=1/b$ concerns energies in lattice units. Use $X_t$ for slices in conditioning expressions, $X_p$ for scaled face logs when indexed by a face.
+
+\sub{The unchanged instrument}
+For large integer $h$, unless stated otherwise assume
+\[
+                 \beta\ge h^{14},\qquad L_{\min}\ge100h^{7/2}.
+\]
+For one spatial square of side $h$ with word $W$ put $B=\exp[-\beta V(W)/h]$, $F=(B-\E B)/\sqrt{\Var B}$. On a periodic grid with $1\le l\le3$ active spatial axes, pitches $D_i>12h$, $L_i=N_iD_i$, $N_i\ge2$, $N=\prod N_i$, set
+\[
+ H_q=N^{-1/2}\sum_j e^{-iq\cdot j}\tau_j F,\quad
+ \widehat C_t(q)=\langle H_q,K^t H_q\rangle,\quad q_i=2\pi n_i/N_i .
+\]
+Here $\tau_j$ translates by the indicated pitches. Inner products conjugate the first entry. The transfer bound gives $\|\Pi_{1/b}H_q\|^2\le e^{20r/b}\widehat C_{20r}(q)$. In all asymptotic claims the number of group components, rates and moment orders is fixed.
+
+\status{The main estimate also applies to unit Euclidean combinations on separated grids by Fourier diagonalization. A time-extended reading uses the prediction given its terminal slice. Its original variance and its predicted variance can be different.}
+\pagehead{SETUP \quad / \quad 2}{Inputs to the recursion}
+We give the formulas used from XVII, DV, and XVIII, DXIX. We use the trace metric with chordal distance $\operatorname{dist}(U,1)^2=2V(U)$, also written $d(U,1)^2$. The Lie norm is the one induced at identity. Let $\ell$ be a smooth conjugation-equivariant truncated log, exact near identity and odd under inversion. Follow coordinate paths $P_x$ from the root in one fixed order in an embedded box. Write
+\[
+ A_{xy}=P_x U_{xy}P_y^{-1},\qquad X_p=\sqrt\beta\,\ell(P_xU_pP_x^{-1})
+\]
+for an edge and a positively oriented face based at $x$. Use $d$ on forms for the forward exterior derivative, $d^*$ for its adjoint and $\Delta=dd^*+d^*d$ with $G_0=\Delta^{-1}$ on $\mathbb Z^4$. For the square sheet $f_0$ of strength $h^{-1/2}$, $q_h=\langle d^*f_0,G_0d^*f_0\rangle\asymp1$.
+
+$D_a$ inserts $a_e/\sqrt\beta$ on the left in the frame at each edge tail. Its Haar divergence vanishes. If the path to the tail uses that edge, it ends in its inverse and the derivative can be written as a right insertion independent of this link. The exterior $\mathcal O_r$ keeps links beyond sup distance $11r/2$ from the root, with interiors including edges touching the closed ball. Variation edges inside $5r+O(1)$ leave the exterior fixed.
+
+\sub{Local bounds}
+For each fixed finite moment order, $\sqrt\beta\,d(U_p,1)$ is uniformly bounded in that moment norm, by XVII (2). At distance $O(t)$ this gives transformed edge distance $O_{L^p}(t/\sqrt\beta)$ by sliding an edge along the later segments. The leading part of $D_a(\beta S)$ is $\langle da,X\rangle$ and the leading cube relation is $dX=0$. Per coefficient, errors cost a nearby transformed distance times a scaled face plus $O_{L^p}(\beta^{-1/2})$. For a face array $f$ within $Ct$,
+\[
+ \|D_a\langle f,X\rangle-\langle f,da\rangle\|_p
+                \lesssim_p \beta^{-1/2}\|f\|_1 t\|a\|_\infty.
+\]
+Here and below $O_{L^p}$ refers to a moment norm under the field law, with counting norms on deterministic arrays.

@@ -1,0 +1,112 @@
+\pagehead{DLXI \quad / \quad 1}{How the four small eigenvalues return}
+Fix $0<a<x$, rotate $p$ to $(0,0,h)$ and take $0\le h\le a/2$. We determine the orders of the four eigenvalues missing at rest. Decompose a probe uniquely as
+\[
+       S=N+D(\mathrm{tf}(T)),\qquad T=T^\top,\quad T_{11}=0,
+\]
+where $N$ is orthogonal to the image of $D\circ\mathrm{tf}$. Use the ordinary Hermitian norms. This coordinate change and its inverse are bounded independently of the spatial rotation.
+
+The quadratic form $H_k(S,S)$ is comparable to squared distance from $\mathcal N(k)$, uniformly on this compact $(h,E)$ range by DLX.5. For the $T$ component, restrict $z^\top T z$ to $k^\top z=0$, that is $z_4=i(h/E)z_3$. This map kills precisely the $T$ corresponding to $\mathcal N(k)$. Indeed a quadratic vanishing there is divisible by $k^\top z$. The condition $T_{11}=0$ removes the scalar ambiguity, since $k_1=0$. The map has bounded norm and a bounded right inverse onto the three-variable quadratics with first diagonal coefficient zero, by using only spatial entries. Thus distance squared is comparable to $\|N\|^2$ plus the squared norm of
+\[
+ \left(T_{22},T_{12},T_{13}+i h T_{14}/E,
+ T_{23}+i h T_{24}/E,T_{33}+2i h T_{34}/E-h^2 T_{44}/E^2\right).
+\]
+All comparisons are two-sided. This calculation uses a polynomial restriction in the limiting tensor, independent of the lattice estimates.
+
+\pagehead{DLXI \quad / \quad 2}{The cost of resolving the last direction}
+On $[a,x]$ the functions $1,1/E,1/E^2$ have strictly positive Gram matrix. Integrating the preceding comparison therefore gives
+\[
+ \int_a^x H_k(S,S)\,\dd E
+ \asymp_{a,x,d}
+ \|N\|^2+\|T_{\rm sp}\|^2+
+             h^2\sum_{i=1}^3 |T_{i4}|^2+h^4 |T_{44}|^2 ,
+\]
+where $T_{\rm sp}$ is the spatial block. The min--max principle in the bounded coordinates gives the following orders as $h\downarrow0$.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Number & Eigenvalue order & Coordinates after comparison\\
+\midrule
+17 & $1$ & $N$ and the spatial block\\
+3 & $h^2$ & mixed entries\\
+1 & $h^4$ & temporal diagonal\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The same orders hold for $a=0$ at fixed $x>0$. For the lower bound use $[x/2,x]$ for small $h$. For the upper bound on $[2h,x]$ scale the pointwise comparison to energy one. The cost is bounded by a constant times $E^4$ times the previous coordinate expression with $h$ replaced by $h/E$. Its integral has the required orders. On $[h,2h]$ the polynomial norm is $O(h^4)$ and the length is $h$. Below $h$ the density vanishes.
+
+\status{A uniform absolute error $o(1)$ in the rescaled matrix suffices at a fixed nonzero momentum. To infer all 21 directions from that estimate alone along $h\to0$, an error $o(h^4)$ would suffice. No such relative error is assumed here.}
+
+\pagehead{DLXI \quad / \quad 3}{Count the states without an upper volume bound}
+Write $P_b=\Pi_{x/b}-\Pi_{a/b}$ for fixed $0\le a<x$. Under the local inputs of DLV--DLVII, for every allowed sequence $B\ge t^{1.90}$, $L_{\min}\ge C_*t$, $b\to\infty$, $b=o(t)$,
+\[
+ \boxed{\displaystyle
+ \liminf\frac{b^3}{v}\operatorname{rank}P_b
+               \ \ge\ \frac{21 x^3}{6\pi^2}.}                   \tag{G2}
+\]
+The rank counts physical states with multiplicity. It is finite for each cylinder by compactness of the transfer away from zero transfer eigenvalue.
+
+Fix $\eta>0$ small. Restrict the grid to $p=bq$ with $|p|\le x-\eta$ and $|p_i|\ge\eta$ for all $i$. There $J_t(q)\lesssim_\eta t^3$, since each reciprocal costs $O_\eta(b)$ and $b=o(t)$. Thus $b^5J_t(q)/t^8\lesssim_\eta(b/t)^5\to0$. Equation (G1) gives uniform convergence there by sequential compactness. The least eigenvalue of the limiting band matrix is positive on this compact set by continuity and DLX.6. Each such momentum consequently contributes at least 21 independent projected terminal vectors for all sufficiently large indices. The discrete translation characters for distinct momenta give mutually orthogonal subspaces.
+
+The grid spacings are $2\pi b/L_i\to0$, with cell volume $(2\pi b)^3/v$. Riemann summation gives the restricted Euclidean volume times $21/(2\pi)^3$ as a lower bound. Send $\eta\downarrow0$. The three excluded planes have zero volume. The radius is $x$ even if $a>0$ because every $|p|<x$ has positive overlap with the open energy band above its threshold.
+
+\pagehead{DLXI \quad / \quad 4}{A separate count on the exceptional planes}
+The measure-zero planes still contain the uniform observation. Here oddness gives a finite-volume statement. Suppose exactly the coordinates in $I\subset\{1,2,3\}$ of the limiting $p$ vanish. Retain the pairs odd in every axis in $I$. For them $J^{\alpha\gamma}\lesssim_p t^3$ along the sequence, so the band comparison remains valid with unrestricted periods. For $p\ne0$ the full limiting form is positive definite when $x>\max(a,|p|)$. The restriction to these probes is then positive definite too.
+
+For one specified axis, three planes contain it and three omit it, giving nine products. For two specified axes there is one product of the plane containing both with its complement. Two planes contain only the first axis and two contain only the second, giving four more. For all three axes the pairs are the three complementary products. At rest their independence follows separately from (O1).
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Limit of $bq$ & Independent probes guaranteed & Volume ceiling\\
+\midrule
+No coordinate zero &21& none\\
+One coordinate zero &9& none\\
+Two coordinates zero &5& none\\
+Zero momentum &3& none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Under $b^5v=o(t^8)$ the whole family is available at rest and yields at least 17 instead. In all rows a lower bound on dimension does not imply equality with the multiplicity of the full projection. Nor are 21 distinct eigenvalues required.
+
+\status{This count uses a small family of observables to detect states already present in the physical transfer. It gives no exclusion of other states at smaller energy.}
+\pagehead{DLXI \quad / \quad 5}{Repeat on the energy coordinate}
+The constant 21 in (G2) is useful for identifying the measurements. It is not a ceiling on the number of states. Choose $a<c<x$. For each fixed integer $N$ partition $(c,x]$ into $N$ disjoint half-open intervals. Apply (G2) to each separately. Their projections are orthogonal and all lie inside $P_b$, so
+\[
+ \liminf\frac{b^3}{v}\operatorname{rank}P_b
+           \ge N\frac{21 c^3}{6\pi^2}.
+\]
+The left side is independent of $N$. Consequently
+\[
+ \boxed{\displaystyle
+    \frac{b^3}{v}\operatorname{rank}(\Pi_{x/b}-\Pi_{a/b})
+                        \longrightarrow+\infty .}                 \tag{G3}
+\]
+No narrowing interval estimate enters. Each partition is fixed before the lattice sequence is taken. The proof gives no rate of divergence.
+
+\sub{What was implicit in XXI}
+The scalar formula (M7) by itself gives (G3) at the earlier power $3.99$. Use the grid in (G2) with one vector per momentum, then repeat the partition argument. It does not reach the individual uniform mode for unrestricted volumes. The added conclusions here are the extension in scale, the ranks within the measurement family and the independent argument at exceptional momenta.
+
+\sub{A version using only the three odd measurements}
+Even if all the other probes are set aside, (O5)--(O6) put three independent vectors in every one of these $N$ intervals at every momentum with $|bq|\le c'<c$, for all sufficiently large indices depending on $N,c,c'$. That alone proves (G3). At each such momentum there are at least $N$ distinct transfer levels in the band. This includes $q=0$. It also follows that the largest empty subinterval in $(c,x]$ in rescaled units tends to zero uniformly over this momentum ball, by taking the equal mesh finer.
+
+\status{The spectral projections used here depend on the transfer itself. The assertion concerns existence of states. It does not bound the cost of constructing a projection or measuring a narrow interval.}
+
+\pagehead{DLXI \quad / \quad 6}{Return to the unscaled transfer}
+Consider any joint sequence $\beta,L_{\min}\to\infty$. Set
+\[
+ t=\left\lfloor\min\{\beta^{1/3.80},\,L_{\min}/C_*\}\right\rfloor
+ \quad\text{and}\quad
+ e_j(0)=\text{the $j$th positive energy at momentum zero}
+\]
+in the sector odd under all three spatial reflections, counted with multiplicity. Use $+\infty$ for an absent level. Under the preceding local estimates,
+\[
+                  \boxed{\limsup t\, e_j(0)<\infty
+                            \quad\text{for each fixed }j.}         \tag{G4}
+\]
+Indeed, otherwise take a subsequence with $t e_j(0)\to\infty$ and set
+$b=\max(\sqrt t,t/\sqrt{t e_j(0)})$ with the second term zero for infinite energy. Then $b\to\infty$, $b=o(t)$ and $b e_j(0)\to\infty$. Use the odd projections of page 5 at $q=0$ on a fixed band below rescaled energy one, with $3N\ge j$. This contradicts $b e_j(0)>1$. At zero momentum the terminal conditional expectation commutes with spatial reflections, so these vectors really lie in the stated sector.
+
+\sub{Direction of the estimate}
+The same argument for the lowest excitation of the full transfer gives an upper bound. A physical lattice spacing $\alpha$ converts $e$ to $e/\alpha$. If $\alpha t\to0$, (G4) gives no small upper bound in physical units. If $\alpha t\to\infty$, a uniform positive physical lower bound on these lattice levels would be impossible. No such scaling or survival of the associated vectors in a continuum Hilbert space is proved. The question of a physical lower bound requires control at a different scale.

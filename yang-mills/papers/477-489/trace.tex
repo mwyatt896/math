@@ -1,0 +1,123 @@
+\pagehead{CDLXXXVI \quad / \quad 1}{The amplitude of two opposite slices}
+Use the isotropic transfer on the finite spatial torus, in the Haar representation. Let $K=T/\lambda_0$, let $h_0$ be its positive unit ground vector, and put $Z_m=\tr K^m$ for integers $m\ge2$. This $Z_m$ is normalized by the vacuum contribution. Use $k_n(x,y)$ for the kernel of $K^n$ on complete spatial slices. It is symmetric, strictly positive pointwise, and separately invariant under vertex gauge changes. All traces may be taken on the invariant subspace since gauge averaging kills its orthogonal complement.
+
+On a ring of $2n$ layers let $P_n$ be the joint law of the slices at 0 and $n$. With respect to product Haar,
+\[
+   p_n(x,y)=\frac{k_n(x,y)^2}{Z_{2n}},\qquad
+   p_n^0(x)=\frac{k_{2n}(x,x)}{Z_{2n}}. \tag{C1}
+\]
+Cut the two arcs and integrate all private variables on each. The half weights restore the original weight at each endpoint. The positive square root of the density is therefore a normalized transfer kernel.
+
+\sub{Optimize over all independent proposals}
+With $\operatorname{Aff}(P,Q)=\int\sqrt{dP\,dQ}$,
+\[
+ \boxed{\sup_{\mu,\nu}\operatorname{Aff}(P_n,\mu\otimes\nu)
+                   = Z_{2n}^{-1/2}.}\tag{C2}
+\]
+Indeed the numerator is the pairing of $K^n$ with two nonnegative square roots of probability densities. Both have norm at most one, allowing singular parts, so the operator norm bounds the pairing. Equality is attained by the density $h_0^2$ on both sides. The positivity of the kernel is essential for identifying the amplitude. The optimizing product law need not have the thermal marginal $p_n^0$.
+
+\status{The Hellinger quantity used for proposals in notes XII--XIV measures an exact spectral invariant here. The two arcs must have equal lengths to obtain the square in (C1).}
+
+\pagehead{CDLXXXVI \quad / \quad 2}{The trace lies between two information measurements}
+Let $I_{\rm ring}(n)$ be the mutual information of $P_n$. On the infinite-time stationary cylinder at the same coupling and finite spatial volume let $I_{\rm cyl}(n)$ be the mutual information of two whole slices separated by $n$. Then
+\[
+           \boxed{ I_{\rm cyl}(n)\le\log Z_{2n}\le I_{\rm ring}(n). }\tag{C3}
+\]
+For the second inequality, Jensen's inequality under $P$ gives $\mathrm{KL}(P\|Q)\ge-2\log\operatorname{Aff}(P,Q)$. Take $Q$ to be the product of the two actual ring marginals and apply (C2). For the first inequality the cylinder density is $h_0(x) k_n(x,y) h_0(y)$, with marginal $h_0^2$. Jensen bounds relative entropy by the log of the second moment of the likelihood ratio under the product law. That moment is $\int k_n(x,y)^2\,dx\,dy=Z_{2n}$. This proves both directions with no limit in the coupling.
+
+\sub{Return to the fixed-input proposal of XIII}
+If the first marginal is fixed to $p_n^0$ and the other is arbitrary, the squared optimal affinity is
+\[
+                  \frac{\|K^n\sqrt{p_n^0}\|^2}{Z_{2n}}
+                       \in [Z_{2n}^{-2},Z_{2n}^{-1}].
+\]
+The upper bound follows from (C2). For the lower bound, $k_{2n}(x,x)=\int k_n(x,y)^2dy\ge h_0(x)^2$ by Cauchy--Schwarz. Project onto $h_0$.
+
+\status{The two information quantities refer to different ensembles. Using a cylinder information upper bound in place of the ring upper bound would reverse the inference. Even when the traces are small per site, the two mutual informations need not agree.}
+
+\pagehead{CDLXXXVI \quad / \quad 3}{A uniform spectral counting upper bound}
+Let $v$ be the number of spatial vertices. For large integral $h$ take
+\[
+ \min_i L_i\ge20h,\quad \beta\ge C_1 h^{14}\log h,\quad
+ d=\lceil C_2 h^{5/2}\log h\rceil,\quad n\ge d+2 .
+\]
+Place a collar on each of the two arcs from 0 to $n$, with one unused step at either end. As in (B6), $C_1,C_2$ are sufficiently large constants depending only on the fixed group and representation. By (C3) and (B6),
+\[
+ \boxed{\frac{\log\tr K^{2n}}{v}
+       \le C h^{-3/2}\log h\,\log(2+\beta)=:\varepsilon_h.}\tag{C4}
+\]
+The trace includes the vacuum. Neither time nor volume has been sent to infinity. One may use the stronger right sides (B7) or (B10) with their stated extra assumptions.
+
+Let $N(E)$ count all eigenvalues of $K$ at least $e^{-E}$ with multiplicities. Compactness gives a finite count for each finite $E\ge0$. Retain just these terms in the trace to get
+\[
+                  \log N(E)\le v\varepsilon_h +2nE .\tag{C5}
+\]
+This includes eigenvectors extremely concentrated on rare configurations. It uses no boundedness of excited eigenfunctions.
+
+\sub{One choice of parameters}
+Take $h=\lfloor c(\beta/\log\beta)^{1/14}\rfloor$ for sufficiently small fixed $c$. Then $d=O(\beta^{5/28}(\log\beta)^{23/28})$ and
+\[
+       \varepsilon_h=O(\beta^{-3/28}(\log\beta)^{59/28}).
+\]
+At $n=d+2$ the log count per spatial site tends to zero for every fixed $E$, since $v\ge (20h)^3$. It also tends to zero for $E=o(v/n)$. A single low state would cost at most $\log 2$ together with the vacuum in the log trace. This estimate cannot rule it out.
+
+\pagehead{CDLXXXVI \quad / \quad 4}{Use the same scale for the upper and lower bounds}
+Take the observation scale of XIV, (P21)--(P22),
+\[
+  r=\lfloor c_*\beta^{1/7}\rfloor,\qquad n=2r,
+\]
+with $c_*$ sufficiently small and even spatial periods at least $10r^2$. That argument placed noisy binary readings on a grid of spacing $O(r)$ on the infinite cylinder. Their mutual information across $2r$ steps is bounded below by $c v/r^3$. The two arrays are separated by the two facing slices. Conditional on them their outside slabs and private coins are independent, so data processing gives the same lower bound on $I_{\rm cyl}(2r)$.
+
+For the upper bound use a different grid,
+\[
+                  h=\lfloor c'(r/\log r)^{2/5}\rfloor .
+\]
+Then $h^{14}\log h=O(r^{28/5}(\log r)^{-23/5})=o(\beta)$, and $d\le2r-2$ for small fixed $c'$. Here $4r\ge100h^2$ eventually, so (B10) applies. Combining it with (C3) gives
+\[
+ \boxed{\frac{c}{r^3}\ \le\ \frac{\log\tr K^{4r}}v\
+               \le\ C r^{-3/5}(\log r)^{8/5}.}\tag{C6}
+\]
+At fixed large $\beta$ the log trace is extensive in spatial volume while its value per site vanishes as $\beta$ grows. Here $h^{-3/2}\log h=O(r^{-3/5}(\log r)^{8/5})$ and $\log(1+\beta/h)/v$ is smaller. Using (B6) alone gives exponent $13/5$ on the logarithm. The powers of $r$ differ substantially. The lower estimate uses the growing-probe result of XIV. The upper estimate does not use it.
+
+\sub{A different way to read the upper estimate}
+At energy cap $A v/r^4$ with fixed $A>0$, the log count is bounded by $C v r^{-3/5}(\log r)^{8/5}+4A v/r^3$. For a suitable $A$, (P23) of XIV gives a lower bound of order $v/r^3$ on that log count. Neither statement is a positive lower bound on the first energy. The energy cap itself grows with volume.
+
+\pagehead{CDLXXXVI \quad / \quad 5}{Remove the vacuum without knowing its eigenfunction}
+Can the gap itself be read from classical probability laws? For $q\ge1$ take $q$ independent draws from $P_n$. Let $A_q$ be the affinity between their joint law and the law obtained by cyclically permuting only the second endpoints. Multiplying the positive square roots in (C1) and integrating around the resulting cycle gives
+\[
+          A_q=\frac{\tr K^{2nq}}{(\tr K^{2n})^q}. \tag{C7}
+\]
+This is a cyclic trace identity for the square-root density. It uses complete slice data. The square root of a marginalized density need not give the same transfer.
+
+Write $x_i=\lambda_i(K)^{2n}$ in decreasing order, so $x_0=1$ and $x_1<1$. Consider the relative determinant
+\[
+        R_q=\frac{A_q A_{q+2}}{A_{q+1}^2}-1
+           =\frac{\sum_{i<j} (x_i x_j)^q(x_i-x_j)^2}
+                  {(\sum_i x_i^{q+1})^2} .
+\]
+Expanding the two products proves the identity. The $(0,1)$ pair gives a lower bound on the numerator. The upper bound is $(\sum_i x_i^q)(\sum_{j\ge1}x_j^q)$, at most $Z_{2n}^2 x_1^{q-1}$ for $q\ge2$. The denominator tends to one. Therefore
+\[
+     \boxed{\lim_{q\to\infty}R_q^{1/q}=x_1,\qquad
+       m_{\rm lat}=-\frac1{2n}\log x_1 .}\tag{C8}
+\]
+The zero case means an infinite log gap. If $x_1>0$, retaining the pairs with $i=0,x_j=x_1$ gives $R_q\sim g_1(1-x_1)^2 x_1^q$, where $g_1$ is the multiplicity. Compactness isolates this level.
+
+\status{The vacuum normalization cancels exactly. The remaining relative determinant can be exponentially small. The identity does not bound the cost or precision of estimating it.}
+
+\pagehead{CDLXXXVI \quad / \quad 6}{An alternate edge test with no determinant}
+At fixed finite lattice and coupling take $n\to\infty$. If $\lambda=\lambda_1(K)>0$ has multiplicity $g_1$, then
+\[
+ \boxed{I_{\rm cyl}(n)\sim\tfrac12 g_1\lambda^{2n},\quad
+ \log Z_{2n}\sim g_1\lambda^{2n},\quad
+ I_{\rm ring}(n)\sim 2g_1\lambda^{2n}.}\tag{C9}
+\]
+To see this let $\pi=h_0^2\,dx$ and set $u_n=k_n/(h_0\otimes h_0)-1$. The marginal integrals of $u_n$ under $\pi$ vanish. Also $\|u_n\|_2^2=Z_{2n}-1=:s_n$ in the product measure. Spectral summation gives $s_n\sim g_1\lambda^{2n}$. The convergence $u_n\to0$ is uniform at fixed parameters. Write the centered kernel as two outer factors $K$ around the centered $(n-2)$nd power and use the bounded row norms and $\min h_0>0$.
+
+The cylinder likelihood is $1+u_n$. Integration of $(1+t)\log(1+t)=t+t^2/2+O(|t|^3)$ gives the first estimate. The ring likelihood relative to $\pi\otimes\pi$ is $(1+u_n)^2/(1+s_n)$. Its departure from one is $2u_n+o_{L^2}(\sqrt{s_n})$ uniformly small in supremum norm. Its marginal departures are $o_{L^2}(\sqrt{s_n})$ by projection. Subtract twice the marginal divergence from the joint divergence to obtain the last estimate.
+
+For any single $n$, (C3) gives
+\[
+ m_{\rm lat}\ge -\frac1{2n}\log\!\big(e^{I_{\rm ring}(n)}-1\big).
+\]
+This is useful if $I_{\rm ring}(n)<\log 2$. To get a physical lower bound by this route one needs sufficient decay of the \emph{total} information. No ground-vector minimum uniform in volume or coupling occurs in (C4), and none follows from the asymptotic expansion here.
+

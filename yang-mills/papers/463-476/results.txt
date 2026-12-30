@@ -1,0 +1,39 @@
+--- buffers.py ---
+D2-D4: 512 Fourier weights, 992 time integrals and 16 residual/packet grids passed.
+D5: 128 noncommuting Bianchi identities and 128 moving-frame derivatives passed.
+--- blocking.py ---
+Discrete benchmark, 131072 ordered pairs
+TV given walls 0.008158759 <= sign bound 0.0107709396 <= chain sum 0.0130549479
+TV with walls forgotten 0.320380904
+SU(2) row, strip and bond inequalities on 6573 spatial links
+12 signed threshold sweeps checked
+--- hamiltonian.py ---
+H1: rational margins and 18 perturbed product Hamiltonians passed.
+H2-H3: four open cube curl nullities passed.
+H4-H6: four tori verified including every strong-square edge and cube interface.
+H5: eleven SU(2) radial potential comparisons at two basis sizes passed.
+--- signed.py ---
+72 stationary signed-flip tests and 144 score comparisons passed.
+30 spectator cases and 15 late-horizon mixtures passed.
+--- channel.py ---
+CDLXVIII L7, log-cost identity and precision comparison: 36 channels, max identity residual 2.2e-13
+CDLXVIII L10: 540 SU(2) angular contour comparisons passed
+CDLXVIII L11-L12: 762 truth-table comparisons and parity tests passed
+CDLXVIII L13: 72 folds, sampled log densities/(1+beta/m^2) in [-74.97, 1.029]
+--- spectral.py ---
+CDLXIX finite Green, convolution, constants and slab differences passed
+--- probe.py ---
+256 projection matrices and eighth-difference Fourier multiplier passed.
+12 separated time-frequency inversions passed.
+Positive separated magnetic covariance, 144 series comparisons and 8 spectral Hankel checks passed.
+Radial t^20 C(t) and t^40 D_0(t) asymptotic checks passed.
+6 explicit energy-momentum convolution checks passed.
+4 SU(2) time trunks passed gauge covariance and trunk replacement.
+--- window.py ---
+temporal inversions: 120 max scaled difference 2.24e-15
+marked product transfers: 96 including 288 spectral window checks
+correlated latent bit laws: 480
+--- point.py ---
+odd/even cyclic torus strip tests: 840
+point-source Wick coefficient and spectral ratios: 10 lags
+All nine suites passed.

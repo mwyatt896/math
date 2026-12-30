@@ -1,0 +1,1512 @@
+Wilson1070.lean
+'Wilson1070.highMeanMAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilson1070.alignedMAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilson1070.blockStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilson1070.angleRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonAbsorb.lean
+'WilsonAbsorb.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAbsorb.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAbsorb.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAbsorb.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAbsorb.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonAlignment.lean
+'WilsonAlignment.alignmentDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAlignment.omittedGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonAngle.lean
+'WilsonAngle.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAngle.angleSquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAngle.gapRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonAxial.lean
+'WilsonAxial.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAxial.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonAxial.axialFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonBoundary.lean
+'WilsonBoundary.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonBoundary.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonBoundary.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonBracket.lean
+'WilsonBracket.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonBracket.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonCenter.lean
+'WilsonCenter.preserves' does not depend on any axioms
+'WilsonCenter.noLeak' does not depend on any axioms
+'WilsonCenter.iterEquiv' does not depend on any axioms
+'WilsonCenter.oddPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonCenter.sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonChain.lean
+'WilsonChain.armBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonChain.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonChain.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonChain.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonChain.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonConvex.lean
+'WilsonConvex.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonConvex.supportingLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonCopies.lean
+'WilsonCopies.varianceReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonCovariance.lean
+'WilsonCovariance.pairDifferences' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonCycle.lean
+'WilsonCycle.telescope' does not depend on any axioms
+'WilsonCycle.cycle_obstruction' does not depend on any axioms
+'WilsonCycle.centralSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonDegree.lean
+'WilsonDegree.uniformFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDegree.productBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDegree.geometricLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDegree.degreeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonDerivative.lean
+'WilsonDerivative.scoreIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDerivative.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDerivative.finiteCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonDomain.lean
+'WilsonDomain.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDomain.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDomain.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDomain.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDomain.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDomain.centered_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonEnergy.lean
+'WilsonEnergy.recombine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonEnergy.diagonalFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonEnergy.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonEnergy.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonEnergy.halfGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonFactor.lean
+'WilsonFactor.chargeAppend' depends on axioms: [propext, Quot.sound]
+'WilsonFactor.chargePerm' depends on axioms: [propext, Quot.sound]
+'WilsonFactor.factor' depends on axioms: [propext, Quot.sound]
+'WilsonFactor.dependent' depends on axioms: [propext, Quot.sound]
+'WilsonFactor.extraction' depends on axioms: [propext, Quot.sound]
+'WilsonFactor.completeFactor' depends on axioms: [propext, Quot.sound]
+WilsonFlat.lean
+'WilsonFlat.unit' does not depend on any axioms
+'WilsonFlat.compose' depends on axioms: [propext, Quot.sound]
+'WilsonFlat.commute' depends on axioms: [propext, Quot.sound]
+'WilsonFlat.winding' depends on axioms: [propext, Quot.sound]
+'WilsonFlat.blind' depends on axioms: [propext, Quot.sound]
+'WilsonFlat.doubled' depends on axioms: [propext, Quot.sound]
+WilsonGeometric.lean
+'WilsonGeometric.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonGeometric.exactSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonGeometric.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonGeometric.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonGeometric.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonGram.lean
+'WilsonGram.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonGram.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonHaar.lean
+'WilsonHaar.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonHaar.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonHaar.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonInfluence.lean
+'WilsonInfluence.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonInfluence.fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonInfluence.twoStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonInfluence.twoStageCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonIntegral.lean
+'WilsonIntegral.variance_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonIntegral.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonIntegral.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonIntegral.centered_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonJoin.lean
+'WilsonJoin.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonJoin.completeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonJoin.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonJoin.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonJoin.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonLayers.lean
+'WilsonLayers.cancel' does not depend on any axioms
+'WilsonLayers.future' depends on axioms: [propext]
+WilsonLength.lean
+'WilsonLength.conserved' depends on axioms: [propext]
+'WilsonLength.atMostTwelve' depends on axioms: [propext]
+'WilsonLength.threePlaquettes' depends on axioms: [propext, Quot.sound]
+'WilsonLength.fourTriples' depends on axioms: [propext, Quot.sound]
+WilsonLoops.lean
+'WilsonLoops.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.cancel'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.wilsonInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.dotTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.volumeTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.normProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.normStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonLoops.unitSandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonMinor.lean
+'WilsonMinor.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonMinor.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonMinor.strictFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonOdds.lean
+'WilsonOdds.tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonOrbit.lean
+'WilsonOrbit.permSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonOrbit.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonOrbit.constantSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonOrbit.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonParity.lean
+'WilsonParity.addPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonParity.evenPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonParity.onePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonParity.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonParity.evenProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonParity.oddProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPhysical.lean
+'WilsonPhysical.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPinned.lean
+'WilsonPinned.meanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonPinned.highCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonPinned.linearFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonPinned.pinnedVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonPoisson.lean
+'WilsonPoisson.poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonPoisson.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonPoisson.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonProjection.lean
+'WilsonProjection.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonProjection.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonProjection.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonRank.lean
+'WilsonRank.dependent' depends on axioms: [propext, Quot.sound]
+'WilsonRank.sharp' depends on axioms: [propext, Quot.sound]
+WilsonRatio.lean
+'WilsonRatio.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonRatio.perron' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonReplica.lean
+'WilsonReplica.pullLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReplica.replica' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonResolvent.lean
+'WilsonResolvent.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonResolvent.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonResolvent.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonResolvent.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonResolvent.epsilonCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonResolvent.safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonScale.lean
+'WilsonScale.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonScale.sumYoung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonScale.halfGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonSchur.lean
+'WilsonSchur.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonSchur.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonSchur.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonSchur.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonSchur.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonScore.lean
+'WilsonScore.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonScore.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonScore.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonSkein.lean
+'WilsonSkein.inverseUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonSkein.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonSkein.skein' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonSpectral.lean
+'WilsonSpectral.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonSpectral.frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonSpectral.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonStationary.lean
+'WilsonStationary.detailedBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonTail.lean
+'WilsonTail.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTail.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTail.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTail.finiteGeometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonTangent.lean
+'WilsonTangent.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTangent.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTangent.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTangent.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTangent.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonTelescope.lean
+'WilsonTelescope.centeredEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTelescope.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTelescope.changing' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonTilt.lean
+'WilsonTilt.rhoCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonTotal.lean
+'WilsonTotal.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTotal.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTotal.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonTotal.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+WilsonLinked.lean
+'WilsonLinked.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+HaarBackfill.lean
+'continuousSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'continuousCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWeight.lean
+'YMWeight.weight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWeight.partition_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMAction.lean
+'YMAction.continuous_plaquette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAction.continuous_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMHaar.lean
+'YMHaar.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMHaar.haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMMeasure.lean
+'YMMeasure.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMMeasure.wilsonProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMMeasure.wilsonCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMDerivative.lean
+'YMDerivative.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMDecay.lean
+'YMDecay.gram_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMDecay.uniform_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMDecay.covariance_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMDecay.exponential_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMKernel.lean
+'YMKernel.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMKernel.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMKernel.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMKernel.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMIntegral.lean
+'YMIntegral.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLaw.lean
+'YMLaw.integral_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMGauge.lean
+'YMGauge.plaquette_conjugate' depends on axioms: [propext]
+'YMGauge.plaquette_invariant' depends on axioms: [propext]
+'YMGauge.action_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMDirichlet.lean
+'YMDirichlet.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPhysical.lean
+'YMPhysical.factor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhysical.gram_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhysical.correlation_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhysical.lattice_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCov.lean
+'YMCov.centeredProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCov.covarianceCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMResponse.lean
+'YMResponse.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMVariance.lean
+'YMVariance.wilsonBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSum.lean
+'YMSum.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMShell.lean
+'YMShell.sum_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMShell.abs_sum_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMRecurrence.lean
+'YMRecurrence.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRecurrence.shellSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLocal.lean
+'YMLocal.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTail.lean
+'YMTail.shell_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTail.shell_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMInfluence.lean
+'YMInfluence.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMInfluence.influence' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMHaarShift.lean
+'YMHaarShift.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMHaarShift.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMGaugeLaw.lean
+'YMGaugeLaw.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGaugeLaw.wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMUnitCov.lean
+'YMUnitCov.variance_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMUnitCov.abs_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMInterpolate.lean
+'YMInterpolate.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLink.lean
+'YMLink.change_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMShiftLaw.lean
+'YMShiftLaw.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMIncidence.lean
+'YMIncidence.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSlice.lean
+'YMSlice.disintegrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMComparison.lean
+'YMComparison.compareLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMComparison.continuous_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMComparison.restrictLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMComparison.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMColumn.lean
+'YMColumn.wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSplit.lean
+'YMSplit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSplit.split_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSplit.split_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSplit.symm_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSplit.continuous_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSplit.continuous_split_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMProduct.lean
+'YMProduct.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMRoot.lean
+'YMRoot.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMOverlap.lean
+'YMOverlap.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOverlap.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTanh.lean
+'YMTanh.abs_le_tanh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTanh.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTanh.tanh_nat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMThreshold.lean
+'YMThreshold.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMThreshold.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMAmplitude.lean
+'YMAmplitude.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAmplitude.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAmplitude.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAmplitude.expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAmplitude.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSharp.lean
+'YMSharp.compareLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSharp.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSharpColumn.lean
+'YMSharpColumn.wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFiber.lean
+'YMFiber.splitExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFlip.lean
+'YMFlip.geometry' depends on axioms: [propext, Quot.sound]
+'YMFlip.one_shared' depends on axioms: [propext]
+'YMFlip.coefficients' depends on axioms: [propext]
+YMMoment.lean
+'YMMoment.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMMoment.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMMoment.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness.lean
+'YMWitness.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMQuot.lean
+'YMQuot.orbit' depends on axioms: [propext, Quot.sound]
+'YMQuot.same_iff' depends on axioms: [propext, Quot.sound]
+'YMQuot.plaquette' depends on axioms: [propext, Quot.sound]
+'YMQuot.plaquette_project' depends on axioms: [propext, Quot.sound]
+YMLoop.lean
+'YMLoop.traceProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLoop.skein' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMBlock.lean
+'YMBlock.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMBlock.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTemporal.lean
+'YMTemporal.normal447' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTemporal.temporal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTemporal.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLeak.lean
+'YMLeak.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLeak.compressed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMGram.lean
+'YMGram.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGram.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMEntries.lean
+'YMEntries.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMEntries.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPhysicalGram.lean
+'YMPhysicalGram.realTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhysicalGram.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhysicalGram.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMStatic.lean
+'YMStatic.reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStatic.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStatic.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStatic.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMGlue.lean
+'YMGlue.positive_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGlue.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGlue.coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPencil.lean
+'YMPencil.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPencil.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMRadial.lean
+'YMRadial.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRadial.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRadial.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRadial.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRadial.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTime.lean
+'YMTime.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTime.compareTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMGrid.lean
+'YMGrid.cancel_shared' depends on axioms: [propext]
+'YMGrid.common_conjugation' depends on axioms: [propext]
+'YMGrid.trace_invariant' depends on axioms: [propext]
+YMQuaternion.lean
+'YMQuaternion.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMQuaternion.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMQuaternion.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMNoise.lean
+'YMNoise.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMNoise.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMMode.lean
+'YMMode.forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMMode.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMMode.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFactor.lean
+'YMFactor.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFactor.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFactor.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMThird.lean
+'YMThird.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMThird.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMThird.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMThird.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMThird.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMThird.zero_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMThird.observed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMThird.no_full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSlab.lean
+'YMSlab.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeven.lean
+'YMSeven.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCover.lean
+'YMCover.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMRotations.lean
+'YMRotations.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRotations.continuous_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRotations.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRotations.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRotations.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTensor.lean
+'YMTensor.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMBochner.lean
+'YMBochner.coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMRange.lean
+'YMRange.form_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRange.range_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCorrelated.lean
+'YMCorrelated.fullSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCorrelated.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCorrelated.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCorrelated.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCorrelated.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPatch.lean
+'YMPatch.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMAssembly.lean
+'YMAssembly.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAssembly.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAssembly.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAssembly.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPairCount.lean
+'YMPairCount.patch_count' depends on axioms: [propext]
+'YMPairCount.pair_count' depends on axioms: [propext]
+'YMPairCount.total_count' depends on axioms: [propext]
+YMSpin.lean
+'YMSpin.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpin.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpin.halfTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpin.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCommute.lean
+'YMCommute.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMAngle.lean
+'YMAngle.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMMinimax.lean
+'YMMinimax.regular_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMMinimax.edge_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWeights.lean
+'YMWeights.sharedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWeights.weightedOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWeights.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWeights.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWeights.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFace.lean
+'YMFace.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFace.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSpinMap.lean
+'YMSpinMap.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpinMap.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpinMap.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPositive.lean
+'YMPositive.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPositive.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMNegative.lean
+'YMNegative.trace_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMNegative.simplex_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMNegative.simplex_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMNegative.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTransport.lean
+'YMTransport.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTransport.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTransport.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTransport.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTransport.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMOneFace.lean
+'YMOneFace.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOneFace.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLocalSquare.lean
+'YMLocalSquare.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLocalSquare.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFree.lean
+'YMFree.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFree.zeroDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFree.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTiltGap.lean
+'YMTiltGap.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTiltGap.localGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReject.lean
+'YMReject.constantResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReject.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWindow.lean
+'YMWindow.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWindow.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSignProbe.lean
+'YMSignProbe.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSignProbe.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSignProbe.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSignProbe.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReconstruct.lean
+'YMReconstruct.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMRectangle.lean
+'YMRectangle.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRectangle.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRectangle.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMGaugeLift.lean
+'YMGaugeLift.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGaugeLift.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGaugeLift.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGaugeLift.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGaugeLift.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPenalty.lean
+'YMPenalty.onRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPenalty.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMStable.lean
+'YMStable.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStable.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMProbeGauge.lean
+'YMProbeGauge.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMProbeGauge.invariantTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMProbeGauge.openFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMProbeGauge.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMProbeGauge.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMImage.lean
+'YMImage.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMImage.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMKernelLift.lean
+'YMKernelLift.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMKernelLift.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMExact.lean
+'YMExact.iff_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWilsonImage.lean
+'YMExact.wilsonImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSpectatorCost.lean
+'YMSpectatorCost.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpectatorCost.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpectatorCost.unitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpectatorCost.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpectatorCost.twoPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMAudit.lean
+'YMTensor.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTensor.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMGlobal.lean
+'YMGlobal.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGlobal.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGlobal.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMJoint.lean
+'YMJoint.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJoint.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJoint.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJoint.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJoint.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJoint.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJoint.second_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJoint.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJoint.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCost.lean
+'YMLiftCost.zcomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.zinv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.zodd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.score_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.outside_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.test_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.linkZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMOrbit.lean
+'YMOrbit.compactDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbit.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbit.dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbit.dv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbit.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbit.continuousF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbit.continuousD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbit.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReference.lean
+'YMReference.constFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.contVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.contAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.ic' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceGeometry.lean
+'YMReferenceGeometry.squarePair' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.uniqueOrigin' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.uniquePair' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.incidentOrigin' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.incident' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.squareSeparation' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.degreeOrigin' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.commonOrigin' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.inject' depends on axioms: [propext]
+'YMReferenceGeometry.plusOrigin' depends on axioms: [propext]
+'YMReferenceGeometry.plusShift' depends on axioms: [propext]
+'YMReferenceGeometry.moveOthers' depends on axioms: [propext]
+'YMReferenceGeometry.moveFaces' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.moveAdj' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.degree' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.common' depends on axioms: [propext, Quot.sound]
+'YMReferenceGeometry.separated' depends on axioms: [propext, Quot.sound]
+YMSwap.lean
+'YMSwap.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.diagSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.symmCentered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.densityInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.pairEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.YMSwap.0.YMSwap.int' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTriangular.lean
+'YMTriangular.vanishingMesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.ceilingWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.ceilingLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.powPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.momentStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.lagSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.normFromDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.lagBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.exactTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.kernelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangular.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18Geometry.lean
+'YMWitness18.columns' depends on axioms: [propext]
+'YMWitness18.squares' depends on axioms: [propext]
+'YMWitness18.exterior' depends on axioms: [propext]
+'YMWitness18.allocation' depends on axioms: [propext]
+YMJointCount.lean
+'YMJointCount.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointCount.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMJointOrbit.lean
+'YMJointOrbit.tanhRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointOrbit.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointOrbit.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointOrbit.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointOrbit.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointOrbit.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointOrbit.sharp447' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostEnergy.lean
+'YMLiftCost.predict_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.predict_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.coefficientBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMOrbitMoment.lean
+'YMOrbitMoment.sum3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitMoment.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitMoment.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceTilt.lean
+'YMReference.tiltZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.contPredictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.localFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSwapFreeze.lean
+'YMSwap.param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.putCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.putMul' depends on axioms: [Quot.sound]
+'YMSwap.putHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.partitionCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.frozenCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.partitionPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.energyCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.costCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.globalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTriangularEndpoint.lean
+'YMTriangularEndpoint.tolerant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularEndpoint.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularEndpoint.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularEndpoint.retreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularEndpoint.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularEndpoint.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTriangularHaar.lean
+'YMTriangularHaar.halfTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularHaar.matrixLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularHaar.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularHaar.massPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularHaar.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularHaar.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularHaar.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18.lean
+'YMWitness18.face' depends on axioms: [propext]
+'YMWitness18.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.continuousRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.outsideStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18Overlap.lean
+'YMWitness18.privateOpposite' depends on axioms: [propext, Quot.sound]
+'YMWitness18.overlapCount' depends on axioms: [propext]
+'YMWitness18.overlapVerified' depends on axioms: [propext]
+YMJointWilson.lean
+'YMJointWilson.coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostFraction.lean
+'YMLiftCost.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMOrbitLaw.lean
+'YMOrbitLaw.qi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitLaw.ri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitLaw.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitLaw.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitLaw.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitLaw.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceField.lean
+'YMReference.lawSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.productLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.predictorField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.fieldFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceLink.lean
+'YMLiftCost.resample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.linkOrth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.energyUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.energyBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSwapWilson.lean
+'YMSwap.totalNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18Weights.lean
+'YMWitness18.tickets_sum' depends on axioms: [propext]
+'YMWitness18.tickets_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.tickets_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.fraction18' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMJointApply.lean
+'YMJointWilson.v_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.offDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMOrbitSU.lean
+'YMOrbitSU.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitSU.semicircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitSU.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitSU.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMOrbitSU.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceWilson.lean
+'YMReference.haarPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSwapNonnegative.lean
+'YMLiftCost.farLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.farBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.residualSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.farSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.farNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSwapOverlap.lean
+'YMSwap.farZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwap.wilsonLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSwapTouch.lean
+'YMSwapTouch.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSwapTouch.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18Apply.lean
+'YMWitness18.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.distinct4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.injι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.injκ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.edgeI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.edgeJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMJointSplit.lean
+'YMJointWilson.smallDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.lower447' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.continuousFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.factorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.exactPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.exactFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.mulRead_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.w_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.equalOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCost18.lean
+'YMLiftCost.edgeMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.wilson18' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceExterior.lean
+'YMReference.integrateExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.contResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReference.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTriangularRange.lean
+'YMTriangularRange.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularRange.contL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularRange.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularRange.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularRange.trialV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularRange.trialD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularRange.seedRef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularRange.crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularRange.poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostBlind.lean
+'YMLiftCost.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.energy_of_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.centralFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.centralGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.centralBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostJoint.lean
+'YMLiftCost.countWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.count3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.tariffRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.tariffCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.joint18' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceFace.lean
+'YMReferenceFace.uniqueLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.fullLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.putAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.putCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.putUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.putHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.putLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.pullResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.coordBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTriangularSplit.lean
+'YMTriangularSplit.residualSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularSplit.generatorSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularSplit.energySplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTriangularSplit.generatorSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18Private.lean
+'YMWitness18.outerBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.edgeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.edgeSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.localPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18Response.lean
+'YMWitness18.attainable_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.realize_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.privateVisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.trace_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.lead_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.off_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.combo_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.combo_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostRepair.lean
+'YMLiftCost.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.traceContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.dualOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.dualPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostSix.lean
+'YMLiftCost.sixCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.sixSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.outerEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.rho_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.rho_447' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.frac_447' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceFaceCost.lean
+'YMReferenceFace.oneIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.splitScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.onCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceFace.faceCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18Remote.lean
+'YMWitness18.remoteGeometry' depends on axioms: [propext]
+'YMWitness18.boundaryPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitness18Upper.lean
+'YMWitness18.comboUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.chargeNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.activeCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.partCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitness18.partBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMWitnessSpan.lean
+'YMWitnessSpan.comboUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitnessSpan.comboCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitnessSpan.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitnessSpan.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitnessSpan.partCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMWitnessSpan.partBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMGlobalWilson.lean
+'YMGlobalWilson.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGlobalWilson.bochner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGlobalWilson.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMGlobalWilson.poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMJointPartition.lean
+'YMJointWilson.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.maskedPSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.partitionLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.colorLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.tested' depends on axioms: [propext]
+'YMJointWilson.colorTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.separated18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.lower18' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostAssembly.lean
+'YMLiftCost.jointBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.assembled447' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostSpan.lean
+'YMLiftCost.loopsContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.ignores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.mixedZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.avgDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.spanBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.spanPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMRightInverse.lean
+'YMRightInverse.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRightInverse.controlAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRightInverse.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRightInverse.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFaceData.lean
+'YMFaceData.continuousTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.continuousProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.continuousAgg' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMJointBessel.lean
+'YMJointWilson.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.absEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.analysisBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.row96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.bessel96' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostRegular.lean
+'YMLiftCost.regular18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.regular447' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSpanEnergy.lean
+'YMSpanEnergy.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpanEnergy.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpanEnergy.continuousGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpanEnergy.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFaceOrth.lean
+'YMFaceData.cancelProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFaceRead.lean
+'YMFaceRead.meanZeroTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.continuousRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.continuousRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.totalEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceRead.energyEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFaceSecant.lean
+'YMFaceData.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.viaPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFaceUpper.lean
+'YMFaceUpper.totalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceUpper.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceUpper.partCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceUpper.partBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMJointFrame.lean
+'YMJointWilson.trial_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.spanEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMJointWilson.span447' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMJointResidual.lean
+'YMSpanEnergy.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpanEnergy.extractionEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpanEnergy.pairSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpanEnergy.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpanEnergy.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMLiftCostUpper.lean
+'YMLiftCost.crossUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMLiftCost.spanUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReferenceLattice.lean
+'YMReferenceLattice.imageSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceLattice.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceLattice.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceLattice.incidentSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReferenceLattice.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSpanEstimate.lean
+'YMSpanEnergy.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSpanEnergy.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMVolume.lean
+'YMRightInverse.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRightInverse.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRightInverse.twoSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFacePair.lean
+'YMFaceData.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.outsideBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.onFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.onePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.aggPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFaceSchur.lean
+'YMFaceData.supportSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFaceData.schur96' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFiniteLattice.lean
+'YMFiniteLattice.smallCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFiniteLattice.plaquettes' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMResidualCriterion.lean
+'YMFiniteLattice.loss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFiniteLattice.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFiniteLattice.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFiniteLattice.fromResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMNonlinear.lean
+'YMFiniteLattice.centeredFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFiniteLattice.nonlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCutoffLaw.lean
+'YMCutoff.tiltTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.traceRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.configEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.configHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.transportLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.finiteMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCutoffLimit.lean
+'YMCutoff.faceCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.periodicAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.smear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.sameHierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.orderedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.continuumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMBoxPilot.lean
+'YMBoxPilot.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMBoxPilot.traceSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMBoxPilot.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMBoxPilot.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMBoxPilot.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMBoxPilot.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMBoxPilot.fourDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMBoxPilot.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBox.lean
+'YMTraceBox.Spectrum.ratioPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.ratioMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.ratioSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.tailPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.termBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.tailBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.logTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.costEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.costPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.costSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxSlope.lean
+'YMTraceBox.Spectrum.tailLater' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.laterSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Spectrum.laterSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMRounding.lean
+'YMRounding.bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRounding.squareEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRounding.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMRounding.rawIteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxLaw.lean
+'YMTraceBox.Law.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMNear.lean
+'YMTraceBox.Law.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.newAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.growAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxGap.lean
+'YMTraceBox.Law.cubeCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.cubeTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.scaledSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.deltaBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.traceTailBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.ratioPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.ratioGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPeriod.lean
+'YMTraceBox.Law.intervalSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.initialBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.everyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeed.lean
+'YMSeed.logDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.totalDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.continuousTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.pressureFTC' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedWilson.lean
+'YMSeed.Wilson.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.faceCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.meanEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.contMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.hasDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.deltaDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.deltaZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.deltaFTC' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedGeometry.lean
+'YMSeed.Wilson.move' depends on axioms: [propext, Quot.sound]
+'YMSeed.Wilson.different' depends on axioms: [propext, Quot.sound]
+'YMSeed.Wilson.originUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.squareInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedHaar.lean
+'YMSeed.Haar.traceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.contEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.diagonalSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedIncident.lean
+'YMSeed.Wilson.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedCompensate.lean
+'YMSeed.Haar.contExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.exteriorBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.activeCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.cancelLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.exactCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedLocal.lean
+'YMSeed.Haar.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.absExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.halo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.contCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Haar.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedBound.lean
+'YMSeed.Wilson.meanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.twoMeanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.cubeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.smallSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMBoxWilson.lean
+'YMTraceBox.Law.bulkCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.wilsonGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.fixedExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPhysicalUnits.lean
+'YMTraceBox.Law.physicalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.bootstrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Law.fourToAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMAnchor.lean
+'YMAnchor.rateFacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAnchor.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMAnchor.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFitData.lean
+YMCell.lean
+YMCell443.lean
+'YMCell.validated443' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCell444.lean
+'YMCell.validated444' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCell445.lean
+'YMCell.validated445' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCell446.lean
+'YMCell.validated446' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMPhasePilot.lean
+'YMPhasePilot.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.extendBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.adjointPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.momentSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.dyadicCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.dyadicPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.doubleStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.everyPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.dyadicMixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMPhasePilot.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSector.lean
+'YMSector.orthogonalOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSector.momentBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSector.weightedPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSector.weightedCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSector.weightedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSector.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSectorPVM.lean
+'YMSectorPVM.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPVM.zeroMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPVM.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPVM.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPVM.laplaceIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPVM.fixedSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPVM.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSectorOperator.lean
+'YMSectorOperator.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.measurableDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.measurableLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.layerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.layerInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.formBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.operatorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.operatorLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorOperator.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSectorPower.lean
+'YMSectorPower.weightedLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPower.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPower.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorPower.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReconstructWords.lean
+'YMReconstruct.denseDifferences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReconstructComplex.lean
+'YMReconstruct.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.complexMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.complexExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.complexTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReconstructSpan.lean
+'YMReconstruct.noPrefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.onSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.wordNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReconstruct.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMContinuumGap.lean
+'YMContinuumGap.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCutoffChart.lean
+'YMCutoff.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.selfMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.distinctLocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.liftStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.neMove' depends on axioms: [propext, Quot.sound]
+'YMCutoff.localChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMCutoffPeriodic.lean
+'YMCutoff.reduceByLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.residualByLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.chartStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.smallCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.allBeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.nonlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMCutoff.fromResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFitMath.lean
+'YMFit.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFit.fromCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFit.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFit.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMFit.allCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFitTail.lean
+'YMFit.machin' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFit443.lean
+'YMFit.terminal443' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFit444.lean
+'YMFit.terminal444' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFit445.lean
+'YMFit.terminal445' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFit446.lean
+'YMFit.terminal446' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFitConstants.lean
+'YMFit.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMFitEnvelope.lean
+'YMFit.realEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSectorTime.lean
+'YMSectorTime.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSectorCosts.lean
+'YMSectorTime.mean443' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.base443' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.weight443' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.weighted443' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.mean444' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.base444' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.mean445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.base445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.weight445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.weighted445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.mean446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.base446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.weight446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSectorTime.weighted446' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMNumeric.lean
+'YMNumeric.liftCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMNumeric.check443' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMNumeric.check444' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMNumeric.check445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMNumeric.check446' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReconstructSphere.lean
+'YMSphereFlux.aPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.aCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.wCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.aDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.waDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.fluxContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.fluxBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.fluxDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReconstructModes.lean
+'YMSphereFlux.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.angularMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.sqrtA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.polarFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.polarSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.polarOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSphereFlux.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReconstructScore.lean
+'YMStripScore.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStripScore.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStripScore.readCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStripScore.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStripScore.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReconstructStrip.lean
+'YMStripIBP.Along.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStripIBP.Along.negSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStripIBP.Along.exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStripIBP.ibp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMStripIBP.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReplicaResolvent.lean
+'YMReplicaResolvent.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaResolvent.pairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaResolvent.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaResolvent.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaResolvent.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReplicaCompression.lean
+'YMReplicaCompression.cubicNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaCompression.cleanCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaCompression.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReplicaPenalty.lean
+'YMReplicaPenalty.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaPenalty.payOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaPenalty.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaPenalty.fullForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaPenalty.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReplicaAffine.lean
+'YMReplicaAffine.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaAffine.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaAffine.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaAffine.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaAffine.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReplicaTime.lean
+'YMReplicaTime.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaTime.stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaTime.farCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaTime.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaTime.lagShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaTime.splitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaTime.covarianceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReplicaShell.lean
+'YMReplicaShell.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaShell.replica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaShell.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaShell.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaShell.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaShell.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReplicaIntegral.lean
+'YMReplicaIntegral.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaIntegral.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaIntegral.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMReplicaRate.lean
+'YMReplicaRate.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaRate.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaRate.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMReplicaRate.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTorus.lean
+'YMTorus.testBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTorus.shortTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTorus.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTorus.pairStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTorus.termPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTorus.onePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTorus.twoPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSameBox.lean
+'YMSameBox.overall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.fourPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.thermal' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTorusLimit.lean
+'YMTorus.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTorus.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTorus.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSameLimit.lean
+'YMSameBox.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSameTrace.lean
+'YMSameBox.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.firstRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.weightBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.folded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSameBox.fromTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedCancel.lean
+'YMSeed.Wilson.rawMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.rawSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.atOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.varianceAtOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.meanZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.meanSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.firstCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.secondCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedRenew.lean
+'YMSeed.Renew.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Renew.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMSeedWindow.lean
+'YMSeed.Wilson.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMSeed.Wilson.fixedWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxMinor.lean
+'YMTraceBox.Minors.altCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.altPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.sqCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.minorCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.sqSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.squareMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.diagMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.traceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.minorDoubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxMinorLog.lean
+'YMTraceBox.Minors.logBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.logSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.halfSlab' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxMinorSlab.lean
+'YMTraceBox.Minors.slabBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.SlabLaw.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.SlabLaw.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.SlabLaw.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.SlabLaw.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.SlabLaw.scaledSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.SlabLaw.deltaBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxCov.lean
+'YMTraceBox.Minors.cubeCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.minorNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.Minors.decorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxPower.lean
+'YMTraceBox.kinetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.gramCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.gramPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.expExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.gramExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.linkGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+YMTraceBoxGauge.lean
+'YMTraceBox.twoToOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMTraceBox.temporal' depends on axioms: [propext, Classical.choice, Quot.sound]

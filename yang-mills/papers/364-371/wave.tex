@@ -1,0 +1,541 @@
+\input{style}
+\def\numtag{CCCLXIV--CCCLXXI}
+\hypersetup{pdftitle={Wilson time, local resampling and the mass-gap test}}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Lw}{\mathcal L}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\dd}{\mathrm d}
+\begintext
+\pagehead{OVERVIEW \quad / \quad PERIODIC WILSON TIME, III}{Wilson time and local resampling}
+A mode can relax slowly under small changes of links and disappear under one conditional update. Does it contribute to a physical correlation at positive separation? We give two Wilson examples where its contribution vanishes. We show how to remove this obstruction at a cost that vanishes in a propagation estimate.
+
+The main shortcut is to follow the change in a separated correlation directly. A single late measurement on the updated field difference would suffice for a gap. Pages 22--23 give an alternative that allows slow relaxation when the two signals dissipate in different places.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.34}
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}Xp{.23\linewidth}@{}}
+\toprule
+Step & Result & Scope\\ \midrule
+CCCLXIV & Freeze temporal links and derive a spatial gradient and jump inequality. & Finite Wilson law\\
+CCCLXV & Control propagation by the ordinary norm, with no initial derivative cost. & Finite Wilson law\\
+CCCLXVI & Recover a wave identity and a physical decay rate from a spectral test. & Conditional rate\\
+CCCLXVII & Remove locally erased modes and filter divergent norms. & Exact finite tests\\
+CCCLXVIII & Construct a slow six-plaquette observation in the fundamental action. & Logarithmic slope\\
+CCCLXIX & Obtain a bounded obstruction with a mixed representation. & Logarithmic slope\\
+CCCLXX & Test the previous curvature observation with ordinary axial paths. & Fundamental SU(2)\\
+CCCLXXI & Isolate the spatial location of dissipation that still has to be controlled. & Conditional route\\
+\bottomrule
+\end{tabularx}}
+
+\status{Working proofs for review. The finite comparison and the logarithmic examples concern actual Wilson measures. The required infrared estimate on a total family of physical fields remains open. There is no claim of a Clay solution.}
+
+\pagehead{SETUP \quad / \quad CONVENTIONS}{Two time parameters}
+Take the isotropic four-dimensional periodic Wilson law with common integer period $P\ge5$, normalized Haar reference and density proportional to
+\[
+ \exp(-\beta V),\qquad V=\sum_p v(U_p),\qquad
+ v(g)=1-\frac1{d_\rho}\op{Re}\tr\rho(g).
+\]
+Count each unoriented plaquette once. The gauge group is compact and connected, the unitary representation $\rho$ is faithful and $\beta>0$. Use the bi-invariant metric $|X|^2=\tr(\dd\rho(X)^*\dd\rho(X))/d_\rho$. Inner products are in the Wilson probability space. The formulas are written for real probes. Complexification uses real parts in quadratic estimates.
+
+\sub{Physical time}
+Write $T_1$ for the positive time shift and $T=T_1^b$. The integer $b$ is chosen so that $ab\to\ell>0$ in the ordered limits, where $a$ is the fine spacing. First let $b\to\infty$ at fixed physical period, then send the period to infinity. We allow $P/b$ to approach a fixed size $N$ at the first limit and take $N\to\infty$ afterwards. No exact divisibility is needed.
+
+All stated limits along a selected sequence require these geometric conditions on that sequence. On the periodic path space $T$ is unitary. Reflected correlations at separations $kb$ use the positive Wilson transfer, with periodic trace before taking limits. On a reconstructed physical state $\Phi$ with spectral measure $\mu_\Phi$, the time dependence becomes $\int e^{-k\ell E}\dd\mu_\Phi(E)$. We state explicitly when this passage is assumed.
+
+\sub{Auxiliary time}
+The variable $s$ measures artificial updates of spatial links throughout the torus. Their rate can be changed without modifying the underlying law. Pages 3--9 show how a bound on these updates would constrain the physical spectral measure. The wave parameter used in that argument is also auxiliary.
+
+\pagehead{CCCLXIV \quad / \quad 1}{Freeze the temporal links}
+Let $\mathcal T$ denote all temporal links. At fixed $\mathcal T$ the spatial density is positive and smooth on a compact product. For a spatial link $e$, define
+\[
+ L_e=\nabla_e^*\nabla_e,\qquad
+ P_e u=\E[u\mid\text{all links except }e],\qquad Q_e=I-P_e .
+\]
+The adjoint uses the Wilson density. For spatial links in slice $i$ put
+\[
+ B_i=\beta^{-1}\sum_{e\in i}L_e+\eta\sum_{e\in i}Q_e,\qquad
+ B=\sum_i B_i,\quad A=b^2B . \tag{1}
+\]
+Here $\eta\ge0$. A jump resamples one link from its full conditional law, leaving all others in place. Each summand is nonnegative and self-adjoint. At fixed cutoff the diffusion is elliptic on each fiber. The jumps are bounded, preserve smoothness, and annihilate constants. All energy identities below follow first for smooth data on these fibers and extend as specified.
+
+\sub{The exact kernel}
+The kernel consists of functions of $\mathcal T$, since the product of the spatial groups is connected. If $f$ is gauge invariant, then
+\[
+ \boxed{\E[(I-T)f\mid\mathcal T]=0.} \tag{2}
+\]
+Indeed shift one fine step and gauge transform at site $(x,i)$ by $g_{x,i}=U_0(x,i)$. The shifted temporal link becomes
+$U_0(x,i)U_0(x,i+1)U_0(x,i+1)^{-1}=U_0(x,i)$.
+For fixed temporal links the spatial map preserves product Haar and the Wilson action. Gauge invariance gives the same conditional mean for $T_1 f$ and $f$. Iterate.
+
+\status{Centering holds for probes using temporal connectors too. It removes the exact kernel at each cutoff. Positive eigenvalues approaching zero can still leave an atom at zero after a limit.}
+
+\pagehead{CCCLXIV \quad / \quad 2}{Only one link in the next slice interacts}
+For a smooth $u$ write $e_i=\langle u,B_i u\rangle=g_i^2+r_i^2$, where
+\[
+ g_i^2=\beta^{-1}\sum_{e\in i}\|\nabla_e u\|^2,\qquad
+ r_i^2=\eta\sum_{e\in i}\|Q_e u\|^2 .
+\]
+For nonadjacent distinct slices $\langle B_i u,B_j u\rangle\ge0$. At fixed remaining links the two conditional laws factor and the two operators act on separate factors. For neighbors we claim
+\[
+ \langle B_i u,B_j u\rangle\ge-\mu\sqrt{e_i e_j},\quad
+ \mu=\left\|\begin{pmatrix}1&\sqrt{\beta\eta}\\
+                       \sqrt{\beta\eta}&\eta\end{pmatrix}\right\|_{\rm op}. \tag{3}
+\]
+Each spatial link has exactly one partner in the next slice sharing a temporal plaquette. All unpaired contributions are nonnegative. For paired $e,f$, the gradient of that plaquette has norm at most one and its mixed Hessian has operator norm at most one by normalized trace Cauchy--Schwarz. Integrating by parts in the two coordinates gives
+\[
+ \langle L_e u,L_f u\rangle=\|\nabla_f\nabla_e u\|^2+
+ \beta\,\E\,{\rm Hess}_{ef}V(\nabla_e u,\nabla_f u).
+\]
+For a jump, differentiate its normalized conditional integral in a fixed left frame,
+\[
+ \nabla_e Q_f u=Q_f\nabla_e u+\beta\Cov_f(u,\nabla_e V).
+\]
+Only the shared plaquette depends on $f$ in this covariance. Its norm is at most $(P_f|Q_fu|^2)^{1/2}$. Thus $\langle L_e u,Q_f u\rangle\ge-\beta\|\nabla_e u\|\|Q_fu\|$. Finally $\langle Q_eu,Q_fu\rangle\ge-\|Q_eu\|\|Q_fu\|$. Sum over the matched pairs and use Cauchy--Schwarz. The losses are bounded by $g_i g_j+\sqrt{\beta\eta}(g_i r_j+r_i g_j)+\eta r_i r_j$, proving (3).
+
+\pagehead{CCCLXV \quad / \quad 1}{A bound independent of the initial gradients}
+Use fine cyclic time distance. For a probe $f$ supported in a time set $I$, let $u_t=e^{-tB}f$, $w_i=\theta\,{\rm dist}(i,I)$, $s_i=\sinh w_i$, $\theta>0$. Write
+\[
+ E(t)=\sum_i e_i(u_t),\qquad F(t)=\sum_i s_i^2 e_i(u_t).
+\]
+For smooth $f$, $F(0)=0$ since every updating layer outside $I$ annihilates the initial probe. Differentiating and completing a square gives the exact identity
+\[
+ F'=-2\left\|\sum_i s_i B_i u_t\right\|^2
+       -\sum_{i,j}(s_i-s_j)^2\langle B_i u_t,B_j u_t\rangle . \tag{4}
+\]
+The sum is ordered. Discard the nonpositive terms at nonadjacent pairs. For a neighboring pair,
+\[
+ (s_i-s_j)^2
+ \le 2(\cosh\theta-1)\cosh w_i\cosh w_j ,
+\]
+by the subtraction formula and $\cosh^2((x+y)/2)\le\cosh x\cosh y$. Each slice has two neighbors. Apply (3) and $2xy\le x^2+y^2$ to get
+\[
+ F'\le4\mu(\cosh\theta-1)(E+F).
+\]
+Put $J(t)=\int_0^t(E+F)\dd s$. Since $F(t)\le4\mu(\cosh\theta-1)J(t)$ and $\int_0^t E\le\|f\|^2/2$ by the scalar energy identity,
+\[
+ \boxed{J(t)\le\tfrac12 e^{4\mu(\cosh\theta-1)t}\|f\|^2.} \tag{5}
+\]
+Apply an integrating factor to $J'\le E+4\mu(\cosh\theta-1)J$. The initial derivative norm, which may diverge in the cutoff limit, has disappeared.
+
+
+\pagehead{CCCLXV \quad / \quad 2}{Resampling with vanishing propagation cost}
+Let $h$ be supported at time distance $R$ from $f$. Use the corresponding weights $w_i^h,w_i^f$ from the two supports. The triangle inequality gives
+\[
+ \cosh(w_i^h)\cosh(w_i^f)\ge\cosh^2(\theta R/2).
+\]
+Write $h_s=e^{-sB}h$ and $f_s=e^{-sB}f$. Splitting the semigroup in half gives the starting identity
+\[
+ \langle h,(I-e^{-tB})f\rangle
+ =2\int_0^{t/2}\sum_i\langle B_i^{1/2}h_s,B_i^{1/2}f_s\rangle\,\dd s .
+\]
+Cauchy--Schwarz with the two weights and (5) prove
+\[
+ \boxed{|\langle h,(I-e^{-tB})f\rangle|
+ \le \sech^2(\theta R/2)e^{2\mu(\cosh\theta-1)t}\|h\|\|f\|.} \tag{6}
+\]
+The proof extends to $L^2$ by smooth approximation using only the stated link sets. The two initial probes may already be correlated. Equation (6) controls the change in their correlation.
+
+\sub{Scaling}
+Take either pure diffusion $\eta=0$ or
+\[
+ \boxed{\eta=\frac{1}{b(1+\beta)}.} \tag{7}
+\]
+In both cases $\mu\to1$ as $b\to\infty$. In the second, if $\beta=O(\log b)$ the rate of resampling each spatial link in $A$ is $b/(1+\beta)\to\infty$. For $R/b\to r>0$ take $t=b^2s$, $\theta=z/b$ and optimize $-rz+sz^2$ in $z$. If the norm product has limsup at most $M$,
+\[
+ \limsup |\langle h,(I-e^{-sA})f\rangle|
+ \le 4M\exp[-r^2/(4s)],\qquad s>0 . \tag{8}
+\]
+
+\pagehead{CCCLXVI \quad / \quad 1}{Recover a wave identity from (8)}
+Along an ordered subsequence let $c=\lim\langle h,f\rangle$ and let $\nu$ be a vague limit on $[0,\infty)$ of $\langle h,\ind_{\dd\lambda}(A)f\rangle$. The total variation is at most $M$. Mass may escape to infinity. For $\sigma=c\delta_0-\nu$, (8) implies
+\[
+ |F(t)|=\left|\int e^{-t\lambda}\dd\sigma\right|
+ \le4M e^{-r^2/(4t)}.
+\]
+We claim for all $\gamma\ge0$ and $0\le u<r$ that
+\[
+ \boxed{c\cosh(u\sqrt\gamma)
+     =\int\cos(u\sqrt{\lambda-\gamma})\,\dd\nu(\lambda).} \tag{9}
+\]
+Read cosine of an imaginary argument as hyperbolic cosine. This identity concerns the limiting measure. Directly passing the oscillatory test through the cutoff limit would require more care.
+
+\sub{Proof}
+Let $G(u)=\int\cos(u\sqrt{\lambda-\gamma})\,\dd\sigma$. For $p>\sqrt\gamma$, absolute integrability and the elementary Laplace transform give
+\[
+ \int_0^\infty e^{-pu}G(u)\dd u
+ =p\int_0^\infty e^{-(p^2-\gamma)t}F(t)\dd t .
+\]
+For $0<\epsilon<1$ the modulus is bounded by
+\[
+ \frac{4Mp}{\epsilon(p^2-\gamma)}
+ \exp[-r\sqrt{(1-\epsilon)(p^2-\gamma)}].
+\]
+Indeed retain $\epsilon(p^2-\gamma)t$ for integration and use the arithmetic--geometric mean inequality on the rest. Push $e^{-p_0u}G(u)\dd u$, $p_0>\sqrt\gamma$, forward by $x=e^{-u}$. Taking $p=p_0+n$ and then $\epsilon\downarrow0$ gives an upper limit of $e^{-r}$ on the $n$th roots of the moduli of the signed moments.
+
+\pagehead{CCCLXVI \quad / \quad 2}{A single late measurement suffices}
+For a finite real signed measure $\xi$ on $[0,1]$ with this moment bound, its Cauchy transform has Laurent series $\sum_{n\ge0}m_n z^{-n-1}$ for $|z|>1$, extending to $|z|>e^{-r}$. It agrees with the integral in the upper half of that domain by the identity theorem. On real intervals above $e^{-r}$ the extension is real. Integrate the negative imaginary part at height $\delta$ against any smooth test there and divide by $\pi$. The limit is zero by continuation and equals the integral of the test against $\xi$ by the Poisson approximate identity. Treat real and imaginary parts separately. Hence $G$ vanishes on $[0,r)$ by continuity. This proves (9).
+
+\sub{From an auxiliary threshold to physical separation}
+If $\nu$ is supported on $[\gamma,\infty)$, (9) gives
+\[
+ |c|\le M\sech(r\sqrt\gamma). \tag{10}
+\]
+More generally add $|\nu|([0,\gamma))$ to this bound by splitting the integral. A condition implying the support for every bounded partner $h$ is
+\[
+ \limsup_{b\to\infty}\langle f,e^{-s_N A}f\rangle
+       \le C_f e^{-\gamma s_N},\qquad s_N\to\infty . \tag{11}
+\]
+Take $s_N$ fixed at the first limit and $C_f$ independent of $N$. For example, $s_N=\log N$ would ask for a bound of order $N^{-\gamma}$ on this one autocorrelation. The positive diagonal spectral mass through any $\lambda_*<\gamma$ has cutoff limsup at most $C_f e^{-(\gamma-\lambda_*)s_N}$. Cauchy--Schwarz on that interval controls the total variation of the cross measure there by the square root times $\|h\|$. This exhausts $[0,\gamma)$.
+
+\status{The rate comes from (9), which retains cancellations across the spectrum. Bounding a single heat correlation at a time proportional to separation would give a weaker exponent. The proof supplies no automatic estimate of (11).}
+
+\pagehead{CCCLXVI \quad / \quad 3}{Apply the test to the physical transfer}
+Let $F$ be a gauge-invariant word in a bounded physical time slab and $d=(I-T)F$. Reflect about its near face with the adjoint convention and move the reflection away by $k$ coarse steps. Denote that isometry on real probes by $\Theta_k$. For complex probes use the usual conjugation in the correlation. With the reflection plane and padding chosen consistently,
+\[
+ \langle\Theta_k d,d\rangle=C_k-2C_{k+1}+C_{k+2},\qquad
+ C_k=\langle\Theta_k F,F\rangle .
+\]
+Here the shifted copy lies farther from the reflection plane. This identity is by expansion and translation invariance. One can use a fixed additional margin on either side. The limiting distance of the supports in coarse units is at least $k-O_F(1)$ for large $k$.
+
+Suppose the reflected correlations converge in the stated order to $C_k=\int e^{-k\ell E}\dd\mu_F(E)$ for a positive spectral measure of finite mass. If $d$ and its reflected partner have bounded ordinary norms and (11) holds for $f=d$ with a common $\gamma>0$, then (10) gives
+\[
+ \int e^{-k\ell E}(1-e^{-\ell E})^2\dd\mu_F(E)
+ \le C'_F e^{-k\sqrt\gamma}.
+\]
+Positive mass on any compact subinterval of $(0,\sqrt\gamma/\ell)$ contradicts this for large $k$. For a countable total family and its time translates, spectral projections extend the exclusion to the covered space. If the measures are averages over phases, positivity and countability pass the exclusion to almost every phase, subject to totality there.
+\[
+ \boxed{\text{Conditional physical exclusion}\qquad
+         0<E<\sqrt\gamma/\ell.} \tag{12}
+\]
+The square of the difference removes a zero-energy contribution. It cannot establish uniqueness of the vacuum. The earlier reflected approximation criterion of CCCLVIII can also be used with a common rate.
+
+\pagehead{CCCLXVII \quad / \quad 1}{Which slow modes do the jumps remove?}
+Let $D$ be a set of spatial links no two of which share a plaquette. At fixed exterior the links in $D$ are independent. Thus $P_D=\prod_{e\in D}P_e$ predicts from the exterior of $D$, and $I-P_D\le\sum_{e\in D} Q_e$. Write $\Pi_\Lambda=\ind_{[0,\Lambda]}(A)$. By (1), for $\eta>0$,
+\[
+ \|(I-P_D)\Pi_\Lambda\|^2
+  \le \frac{\Lambda}{b^2\eta},\qquad
+ \boxed{\|\Pi_\Lambda f\|
+ \le\|P_D f\|+\sqrt{\frac{\Lambda}{b^2\eta}}\,\|f\|.} \tag{13}
+\]
+Take the adjoint for the second inequality. The constant is independent of the cardinality of $D$. With (7) and $\beta=O(\log b)$, a norm-bounded family with $\|P_D f\|\to0$ loses all its mass in each fixed bounded spectral interval. The same is true of a finite sum of such families on different $D$.
+
+\sub{A sequence of updates}
+For $m$ successive predictions $P_{D_j}$ put $f_0=f$, $f_j=P_{D_j}f_{j-1}$. Each discarded part lies in the kernel of its prediction. Orthogonality gives $\sum_j\|f_{j-1}-f_j\|^2=\|f\|^2-\|f_m\|^2$. Hence
+\[
+ \|\Pi_\Lambda(f-f_m)\|\le
+ \sqrt{\frac{m\Lambda}{b^2\eta}}\|f\| .
+\]
+This accounts for any $m=o(b/(1+\beta))$ rounds. A norm-bounded probe that is almost entirely erased in that many rounds has no limiting low spectral mass. There is no claim that all physical probes are erased.
+
+\status{If the removed part is supported in a slab, test the actual effect of erasing it against a separated partner. Each prediction preserves the pairing exactly as long as the partner is measurable in its exterior.}
+
+\pagehead{CCCLXVII \quad / \quad 2}{A local filter for large field norms}
+The previous argument requires ordinary norm bounds. Here is an alternative for a raw $d=(I-T)F$ whose norm may grow with the cutoff. Partition the spatial link layers by even and odd time. On an odd circle leave out one seam layer, common to both projections and far from both probes. Let $P_0,P_1$ predict given the exterior of each class. Set
+\[
+ X=P_0+P_1-I,\qquad Z=b^2(I-X).
+\]
+The spectrum of $X$ lies in $[-1,1]$ by the projection bounds. In either class the layers are independent given the exterior. Applying $P_i$ to a local observable can add at most one layer on either side, since untouched layers integrate to one and the conditional law uses only the two neighbors and temporal connectors. Moreover $\langle h,(X-I)d\rangle=0$ when the two supports have distance greater than one. To see this, factor each class projection by layer. Only layers touched by $d$ need be applied and the partner sees their exterior. Consequently
+\[
+ \langle h,p(X)d\rangle=\langle h,d\rangle
+ \quad\text{if }\ \deg p<{\rm dist}(h,d),\quad p(1)=1 . \tag{14}
+\]
+Indeed telescope consecutive powers. Time support here may always be enlarged to include the ends of every temporal link used.
+
+For fixed integer $m\ge1$ and $J\ge2$, use the polynomial
+\[
+ p(\cos t)=\left(\frac{\sin(Jt/2)}{J\sin(t/2)}\right)^{2m}.
+\]
+The geometric sum gives degree $m(J-1)$ and value one at $t=0$. At $\lambda=b^2(1-x)$,
+\[
+ |p(x)|\le \min\{1,(2b^2/(J^2\lambda))^m\}.
+\]
+Choose $J=\max(2,\lfloor\tau b\rfloor)$ for fixed $\tau>0$. This enlarges a probe by at most $m\tau+o(1)$ coarse layers on either side.
+
+
+\pagehead{CCCLXVII \quad / \quad 3}{A criterion directly on the raw words}
+For both $d$ and $h=\Theta_k d$ suppose the following norm is bounded in the ordered limits, with constants uniform for the large fixed $k$ used in the argument,
+\[
+ \|(1+Z)^{-m}d\|\le C_F . \tag{15}
+\]
+Then $p(X)d$ and $p(X)h$ have bounded ordinary norms by page 11. For sufficiently large $k$, (14) applied to $p^2$ preserves their original pairing exactly. Thus one may test (11) on $p(X)d$ directly. The two filtered probes need not be exact reflections of one another. Their mutual pairing is the required physical second difference.
+
+\sub{A separate route using only layer resampling}
+Assume instead of (11) that the spectral mass of the raw $d$ for $Z$ on every $[0,\lambda_*]$ with $\lambda_*<\gamma$ tends to zero in the ordered limits. Keep (15). This low-energy property passes to $p(X)d$ by commutation and $|p|\le1$. For $0<\delta<\gamma$ put $a_* =1-\delta/b^2$, and use the degree-$j$ polynomial
+\[
+ q(x)=\frac{\mathcal T_j((2x+1-a_*)/(1+a_*))}
+             {\mathcal T_j((3-a_*)/(1+a_*))}.
+\]
+It fixes one, is bounded by one on $[-1,1]$, and on $[-1,a_*]$ is bounded by the reciprocal denominator. Choose $j$ with $j/b\to k-C$ for a fixed $C$ covering the two filtering widths and all margins. Apply (14) to $p^2q$. The low-energy part vanishes by Cauchy--Schwarz. The other part costs at most a bounded norm product times
+\[
+ \sech((k-C)\sqrt{2\delta})
+\]
+in the limit, by expanding $\op{arcosh}((3-a_*)/(1+a_*))$. Letting $\delta\uparrow\gamma$ gives a conditional gap of $\sqrt{2\gamma}/\ell$ for this different generator. No uniform comparison of its threshold with that of (1) is assumed.
+
+\pagehead{CCCLXVIII \quad / \quad 1}{A volume-independent plaquette tail}
+We next test which auxiliary estimates could actually be true. Write $\phi_\beta=\int e^{-\beta v(g)}\dd g$. If $D$ is any collection of plaquettes crossing the same reflection plane through link midpoints, then
+\[
+ Z_{\rm full}\ge \phi_\beta^{|D|} Z_{\rm delete\ D},\qquad
+ \Prb(v(U_p)\ge a_p\ \forall p\in D)
+ \le \phi_\beta^{-|D|}e^{-\beta\sum_{p\in D}a_p}. \tag{16}
+\]
+The partition functions here use normalized Haar, and the deleted one omits the indicated action terms. A ball of radius $\beta^{-1/2}$ at the identity gives $\phi_\beta\ge c_G\beta^{-\dim G/2}$ for $\beta\ge1$, by the quadratic Taylor bound.
+
+\sub{Proof by reflection}
+Reflect in the chosen coordinate. For even period the opposite plane also cuts links. For odd period it fixes a layer of sites. Condition on the normal links cut by the bond planes and gauge them to identity by endpoint changes, possible because these links form a matching. For odd period also fix the tangential links within the fixed plane. Their internal weight is a nonnegative common factor.
+
+The two remaining halves have identical internal weight $F(X)F(Y)$ in reflected coordinates. Each crossing factor is $K(g,h)=\exp[-\beta v(gh^{-1})]$ for the corresponding tangential links. This is positive semidefinite by the exponential series in the normalized real matrix inner product. Its Haar row mean is $\phi_\beta$, so $K-\phi_\beta$ is positive semidefinite by centering the feature map. Expand each selected factor as $\phi_\beta+(K-\phi_\beta)$. Products of the resulting kernels are positive semidefinite by tensoring. Each integral against the identical two half weights is nonnegative. Retain just the constant choice throughout $D$. Integrating the fixed data proves the first inequality. Bounding the selected weights on the indicated event proves the second.
+
+\pagehead{CCCLXVIII \quad / \quad 2}{A trap in the fundamental Wilson action}
+Take fundamental $\mathrm{SU}(n)$, $n=128$, $z=e^{2\pi i/n}I$, $c=1-\cos(2\pi/n)$. For $nv(g)<2$ no eigenvalue equals $-1$. The sum of the principal angles is an integral multiple of $2\pi$. Choose a smooth cutoff $\chi(g)$ in $[0,1]$ supported in the sector of sum $2\pi$ with $nv<15/8$, equal to one there when $nv\le7/4$. Take it to depend within that sector only on $nv$. It extends smoothly by zero since the sector is locally constant away from the cut.
+
+At a spatial link $e$, orient the six incident plaquettes to traverse $e$ positively, and put
+\[
+ F_e=\prod_{p\ni e}\chi(U_p),\qquad f_e=F_e/\|F_e\| .
+\]
+The plaquettes cross a common bond plane perpendicular to $e$. On the sector in question $v(g)\ge c$. If any $|\theta_i|\ge\pi/2$ this follows from $nc<1$. Otherwise use Jensen for $1-\cos$ on $[-\pi/2,\pi/2]$. Equation (16) gives the upper bound below,
+\[
+ \|F_e\|^2=\exp[-6c\beta+o(\beta)]. \tag{17}
+\]
+For the lower bound take all six near identity, an event of probability tending to one by (16). Multiplying $U_e$ by $z$ takes this event into the plateau, changing the total action by at most $6c+\epsilon$ for any fixed $\epsilon>0$ on a small enough neighborhood. Haar is unchanged. Let $\epsilon\downarrow0$ after taking the exponential rate.
+
+\sub{The gradient estimate}
+Any nonzero derivative of $F_e$ requires some incident $v\ge7/(4n)$. Derivatives are bounded in the fixed group and the support uses finitely many links. Even including temporal links,
+\[
+ \sum_l\|\nabla_l f_e\|^2\le
+ \exp\{-\beta[7/(4n)-6c]+o(\beta)\}. \tag{18}
+\]
+The normalized family has unit norm and an unbounded supremum.
+
+\pagehead{CCCLXVIII \quad / \quad 3}{A single update erases the trap}
+For $|\theta|\le\pi$, $|\theta-\sin\theta|\le(\pi/2)(1-\cos\theta)$. On $[0,\pi]$ differentiate the difference of the two sides and use its single interior turning point and zero endpoints. On the support of $\chi$ this gives $\sum_i\sin\theta_i\ge17\pi/16$. Therefore
+\[
+ v(g)-v(z^{-1}g)\ge
+ \frac{\sin(2\pi/n)}{n}\left(\frac{17\pi}{16}-n\tan(\pi/n)\right)
+ =:\Delta>0 .
+\]
+All six terms improve simultaneously under $U_e\mapsto z^{-1}U_e$. In the conditional integral given all other links, move the support by this change of variable. Its conditional probability is at most $e^{-6\beta\Delta}$. Conditional Cauchy--Schwarz yields
+\[
+ \|P_e f_e\|^2\le e^{-6\beta\Delta}. \tag{19}
+\]
+Consequently $\|d\|^2\to2$ for $d=(I-T)f_e$, since $Tf_e$ is exterior to $e$ for large $b$. The probe pairs to zero in the limit against \emph{every} norm-bounded partner exterior to the chosen link.
+
+\sub{What logarithmic running implies here}
+Assume $\beta/\log b\to\lambda_F=11n^2/(12\pi^2)$. Then
+\[
+ \lambda_F(7/(4n)-6c)>9.80>2 .
+\]
+By (18), $\langle d,A d\rangle\to0$ for $\eta=0$. This holds even with all link derivatives. By (13) and (19), under (7) the same $d$ has vanishing spectral mass on every bounded interval. Apply (13) separately to $f_e$ and its translate. The two conclusions concern the same Wilson law and probe.
+
+\status{The norm is concentrated on rare configurations. This rules out an unrestricted $L^2$ estimate for the unswept diffusion. It leaves open the post-sweep estimate (18) of CCCLXIII and all physical field estimates.}
+
+\pagehead{CCCLXIX \quad / \quad 1}{Can the same thing happen to bounded probes?}
+Keep $n=128$ and use the faithful representation $\rho=F\oplus\Ad$ of $\mathrm{SU}(n)$, where $F$ is fundamental and $\Ad$ is on complex traceless matrices. Put $d_\rho=n^2+n-1$. With $t=\tr_F g$,
+\[
+ v(g)=\frac{n-\op{Re}t+n^2-|t|^2}{d_\rho},\qquad
+ c_\rho=v(z)=\frac{n c}{d_\rho}.
+\]
+We assume the logarithmic slopes below as explicit hypotheses, independently of any continuum construction. In the normalized trace convention the adjoint Casimir is $2n^2$ for $F$. Indeed for traceless diagonal $i\,{\rm diag}(x_j)$ the adjoint square trace with sign reversed is $\sum_{j,k}(x_j-x_k)^2=2n\sum_j x_j^2$. Conjugation covers every generator. The metric for $\rho$ is $n(1+2n)/d_\rho$ times the fundamental metric. The slope $11C_{\mathfrak g}/(24\pi^2)$ therefore gives
+\[
+ \frac{\beta}{\log b}\longrightarrow\lambda_\rho
+  =\lambda_F\frac{d_\rho}{n(1+2n)},\quad
+ \lambda_\rho\frac{n}{d_\rho}>5.92,\quad
+ 6\lambda_\rho c_\rho<0.043 . \tag{20}
+\]
+
+Take a smooth odd periodic function $a(\theta)$ equal to $\theta$ for $|\theta|\le5\pi/6$, and set $s(g)=\cos(\sum a(\theta_j)/2)$ on eigenangles. Smoothness follows by the rapidly converging Fourier series and trace. If all angles lie in this arc, $s$ is $\pm1$ and has zero derivative by determinant one. It is $+1$ near identity and $-1$ near $z$.
+
+If an eigenangle $\theta$ leaves the arc, then $v\ge n/d_\rho$. For $\op{Re}t\le0$ this follows from the first term. Otherwise
+$n^2-|t|^2=2\sum_{j<k}(1-\cos(\theta_j-\theta_k))\ge2(n-\op{Re}(e^{-i\theta}t))\ge n$
+since $\cos\theta<0$ and $|\sin\theta|\le1/2$.
+
+\pagehead{CCCLXIX \quad / \quad 2}{Many nearly fixed signs}
+Select $M\asymp b^3$ spatial links in a single slice in a cube of side at most $b$, at spacing at least four, with common direction. For each choose a spatial plaquette $p(e)$ through it oriented positively there. Set $D$ equal to the selected links and
+\[
+ f=\prod_{e\in D}s(U_{p(e)}),\qquad |f|\le1.
+\]
+The plaquette supports can be taken disjoint. By (16), the derivative bound on the fixed group and a union bound,
+\[
+ \Prb(|f|<1)+\sum_l\|\nabla_l f\|^2
+ \le C M\beta^{\dim G/2}e^{-\beta n/d_\rho}=o(b^{-2}). \tag{21}
+\]
+The dimension is fixed as $b$ grows. This is an asymptotic estimate only.
+
+\sub{Conditional cancellation}
+Condition on all unselected links and the selected links modulo the center. Their lifts are independent since no plaquette meets two. Call an orbit good if some lift has all six incident plaquettes close to identity. By (16) for a fixed neighborhood the expected fraction of bad orbits goes to zero, hence so does the fraction in probability.
+
+On a good orbit the near-identity lift and its $z$ multiple give opposite signs. Take the neighborhood small enough that each has total incident action less than $.05/\lambda_\rho$, possible by (20). Each conditional probability is at least $b^{-.05}/n$ eventually, since the sum of all $n$ unnormalized weights is at most $n$. When at least $M/2$ orbits are good, the absolute conditional mean of the product is at most
+\[
+ (1-2b^{-.05}/n)^{M/2}\to0.
+\]
+Boundedness and the tower property give $\|P_D f\|\to0$. Thus $\|(I-T)f\|^2\to2$, its rescaled gradient energy vanishes by (21), and the jumps remove its entire bounded-energy mass by (13). This example has no diverging sup norm.
+
+
+\pagehead{CCCLXIX \quad / \quad 3}{Why separated observations matter}
+Both examples satisfy a stronger conclusion. Write $f$ for the normalized six-plaquette probe or the bounded sign product. For every norm-bounded observable $h$ supported in a disjoint time slab,
+\[
+ |\langle h,f\rangle|
+ =|\langle h,P_D f\rangle|\le\|h\|\,\|P_D f\|\to0.
+\]
+Use $D=\{e\}$ for the first example. The conclusion applies to the corresponding shifted supports as well. In particular the entire separated reflected signal of $f$ vanishes even though its ordinary norm tends to one.
+
+\sub{A test of dependence on representatives}
+Take a norm-bounded word $G$ and place a copy of $f$ on a spare slice of an enlarged slab. Choose it so the selected links and their translates miss the supports of $G,TG$. This is possible with a fixed extra physical margin. Adding $f$ to $G$ changes no limiting reflected correlation at large fixed separation, by expanding and applying the preceding estimate.
+
+Let $d_F=(I-T)f$ and $d_G=(I-T)G$. For the gradient-only operator $A_0$ write $\Pi=\ind_{[0,\Lambda]}(A_0)$, for any fixed $\Lambda>0$. The energy bounds give $\|(I-\Pi)d_F\|\to0$. Exterior cancellation gives $\langle d_G,d_F\rangle\to0$. Consequently
+\[
+ \liminf\|\Pi(d_G+d_F)\|^2\ge 2.
+\]
+Indeed $\langle\Pi d_G,\Pi d_F\rangle=\langle d_G,d_F\rangle+o(1)$. With the jumps in (7), (13) instead gives $\|\Pi_\Lambda d_F\|\to0$.
+
+\status{A gradient-only test can fail after an addition invisible to the separated physical correlations. The single-link resampling removes this particular dependence. General independence under arbitrary changes of representative has not been proved.}
+
+\pagehead{CCCLXX \quad / \quad 1}{Revisit the SU(2) curvature probe}
+In the previous note a sufficiently rapid weak-coupling diagonal retained a slow, bounded signal. Test that same prescription on the logarithmic scale. Use fundamental $\mathrm{SU}(2)$ as the unit quaternions. Take $P/b$ sufficiently large, $\beta\ge1$ and $\beta=o(b^{1/4})$, including $\beta\asymp\log b$. On time slice zero define
+\[
+ \psi(x,y,z)=\sin^4(\pi x/b)\sin^4(\pi y/b)\sin^4(\pi z/b)
+ \quad\text{on }[0,b]^3,\qquad \eta=bD_2\psi .
+\]
+The pulse is zero outside and $D_2$ is the forward difference in $y$. Use $\eta$ on plaquettes of orientation $12$. From the origin take the coordinate path first along $x$, then $y$, then $z$ to each base. Let $R_p$ be the resulting adjoint rotation to the root. Put
+\[
+ X=\sum_p R_p a_p,\quad a_p=\sqrt\beta\,\eta_p\im U_p,\qquad
+ f=\min(1,|X|^2/\mathcal A).
+\]
+We prove $f\to1$ in $L^2$ for any $0<\mathcal A\le C b^2$.
+
+\sub{Check the previous normalization}
+In CCCLXI, $\mathcal A=\langle d^*\eta,\Delta^{-1}d^*\eta\rangle$ with the pulse extended by zero to the other time slices. The spatial source $w=d_{\rm sp}^*\eta$ has $\|w\|^2=O(b)$, $\|\eta\|^2=O(b^3)$ by the rescaled derivatives. For nonzero spatial Laplacian eigenvalue $\lambda$, the averaged temporal multiplier is at most $C/\sqrt\lambda$. Indeed bound the sum of $(\lambda+4\sin^2(\pi l/P))^{-1}/P$ by its central term and a decreasing integral, using $\sqrt\lambda\gtrsim1/P$. The zero spatial mode of $w$ vanishes. Fourier Cauchy--Schwarz and $|\widehat w|\le\sqrt\lambda|\widehat\eta|$ yield $\mathcal A\le C\|w\|\|\eta\|\le C'b^2$.
+
+\pagehead{CCCLXX \quad / \quad 2}{Condition on all but the vertical columns}
+Choose $\asymp b^2$ pairs $(x,y)$ at spacing at least four, where $|\eta|$ stays above a fixed positive constant throughout a $z$-interval of length $\asymp b$. Such rectangles exist by the continuum derivative of the pulse. Retain only the random vertical links in these columns between levels $0$ and $b-1$ and condition on everything else.
+
+No two retained links share a plaquette, including consecutive collinear links. They are conditionally independent. The $12$ plaquette data contain no vertical link, and the chosen tree uses a retained link only for its own column. Thus $X$ is a fixed vector plus independent column vectors of the form
+\[
+ R_0\sum_{j=1}^{b-1} L_1\cdots L_j a_j ,
+\]
+where $R_0$ is fixed and $L_j$ are the adjoint rotations of the retained links. Terms at height zero have zero pulse.
+
+\sub{Two elementary small-ball estimates}
+Every single-link conditional density relative to Haar is at most $C\beta^{3/2}$. Its log has Hessian bounded by $C\beta$ from six plaquettes. Integrate in a ball of radius $\beta^{-1/2}$ around a maximum. The same bound holds for the conditional distribution of a plaquette when one of its links is free, by left and right invariance of Haar.
+
+First, a Haar quaternion has $\Prb(|\im U|<r)\le Cr^3$ for $r\le1/2$. Among the large-weight plaquettes take a spaced subset of order $b^3$ and one horizontal pivot link per plaquette with none shared or plaquette-adjacent. Condition separately on all but these pivots. Each has probability at least $1/2$ of $|\im U_p|\ge c/\sqrt\beta$ for a sufficiently small fixed $c$. Conditional independence and the variance bound for a sum of indicators give
+\[
+ \sum_{\rm selected\ columns}\sum_j |a_j|^2\ge c_1 b^3
+ \quad\text{with probability tending to one.} \tag{22}
+\]
+This event is readable without any vertical link. The two conditionings need not be simultaneous.
+
+\pagehead{CCCLXX \quad / \quad 3}{Anti-concentration despite shared paths}
+Second, for unit vectors $u,v$ the scalar $u\cdot L_j v$ under Haar is uniform on $[-1,1]$ by rotation invariance. Its conditional density is bounded by $C\beta^{3/2}$. An interval about its mean of radius $c\beta^{-3/2}$ therefore carries at most half the mass. Its variance is at least $c'\beta^{-3}$, uniformly in the two directions.
+
+Fix any unit scalar projection at the root. In one column put $c_b=0$ and $c_j=a_j+(\E L_{j+1})c_{j+1}$ backwards, taking $c_{b-1}=a_{b-1}$. The expectations are conditional on the nonvertical data and unselected columns. Reveal $L_1,L_2,\ldots$ in order. The martingale differences of the projected column are the projections of
+\[
+ R_0L_1\cdots L_{j-1}(L_j-\E L_j)c_j .
+\]
+The second estimate bounds their total variance below by $c'\beta^{-3}\sum|c_j|^2$. The recurrence gives $\sum|a_j|^2\le4\sum|c_j|^2$. By (22) the sum of the independent projected columns has standard deviation $\sigma\ge c_2 b^{3/2}\beta^{-3/2}$ on the good event. Each column is bounded by $B=C b\sqrt\beta$.
+
+For independent $|Y_i|\le B$, any interval of radius $R$ has probability at most $C H/\sigma$ under their sum, with $H=\max(R,2B)$. Majorize its indicator by a translated multiple of $\op{sinc}^2(x/(2H))$, with $\op{sinc}(t)=\sin(t)/t$. Its Fourier transform is supported in $[-1/H,1/H]$ and bounded by $CH$. There $|\varphi_i(\xi)|^2=\E\cos(\xi(Y_i-Y_i'))\le e^{-c\xi^2\Var Y_i}$ by an independent copy. Integrate the product bound. Taking $R=\sqrt{\mathcal A}$ gives
+\[
+ \Prb(f<1)\le O(\beta^2/\sqrt b)+o(1)\longrightarrow0. \tag{23}
+\]
+Boundedness gives $L^2$ convergence. Other transport choices or normalizations require separate analysis.
+
+\pagehead{CCCLXXI \quad / \quad 1}{Where does the variance disappear?}
+The speed of relaxation is sufficient for (12) but can be a demanding diagnostic. A different criterion tests \emph{where} the two probes dissipate. At each finite cutoff let $A_i=b^2B_i$ and define
+\[
+ W_i(f)=2\int_0^\infty\|A_i^{1/2}e^{-sA}f\|^2\dd s .
+\]
+For $f=(I-T)F$ gauge invariant, (2) and the spectral theorem give $\sum_i W_i(f)=\|f\|^2$. Compute this integral before either limit. For $h$ the reflected and shifted difference we have the exact formula
+\[
+ \langle h,f\rangle
+ =2\sum_i\int_0^\infty
+ \langle A_i^{1/2}e^{-sA}h,A_i^{1/2}e^{-sA}f\rangle\,\dd s .
+\]
+It follows by differentiating $\langle e^{-sA}h,e^{-sA}f\rangle$ and passing to infinity. Cauchy--Schwarz gives
+\[
+ |\langle h,f\rangle|\le\sum_i\sqrt{W_i(h)W_i(f)}. \tag{24}
+\]
+This holds even for arbitrarily slow relaxation. A sufficient estimate on each probe is
+\[
+ \limsup_N\limsup_b\sum_i
+ e^{2\alpha\,{\rm dist}(i,I_f)/b}W_i(f)\le C_F ,
+ \qquad \alpha>0 . \tag{25}
+\]
+Use the same bound on $h$, uniform for fixed large separations, and the triangle inequality in (24). The resulting decay $O_F(e^{-\alpha k})$ gives the physical exclusion $(0,\alpha/\ell)$ by page 9. With a reflection-symmetric scheme it suffices to estimate just the forward profile, since the other is its reflected translate.
+
+\status{The overlap in (24) is an upper bound. Sign cancellation can make the actual correlation smaller. No converse is asserted.}
+
+\pagehead{CCCLXXI \quad / \quad 2}{Only the late part of the profile remains}
+For the spatial diffusion with (7), bound the overlap in (24) separately on $[0,s/2]$ and $[s/2,\infty)$ by splitting the \emph{integral} first. Write $W_i^>(f;s)$ for the second part of $W_i$. The proof of (6) used Cauchy--Schwarz on the positive integrands, so it also bounds the early overlap. In the ordered limits, for $r$ coarse units of separation and norm product bounded by $M$,
+\[
+ \limsup|\langle h,f\rangle|\le 4M e^{-r^2/(4s)}
+ +\limsup\sum_i\sqrt{W_i^>(h;s)W_i^>(f;s)} . \tag{26}
+\]
+For any target $\alpha>0$, take $s=r/(4\alpha)$ at each fixed $r$. Only the overlap after this time needs an $O_F(e^{-\alpha r})$ estimate. Slow signals that dissipate on opposite sides of the separation cost little in this expression.
+
+\sub{Why this really is a weaker demand on slow signals}
+As a control take independent time layers of symmetric signs, each sign refreshed at rate $\epsilon_b\to0$ in rescaled time. For a single sign minus its translate, the diagonal autocorrelation is $2e^{-\epsilon_b s}$. It fails (11) for every $\gamma>0$ in the stated order. Yet all its dissipation is confined to its two starting layers, and the overlap is exactly zero at disjoint separations. This control illustrates the distinction. It is not a Wilson example.
+
+\sub{The next calculation}
+For physically renormalized differences, establish norm control after a local operation such as page 11, and bound the late dissipation reaching the other side of a temporal cut. A sufficient one-sided tail for each probe is $O_F(e^{-2\alpha r})$ beyond distance $r/2$ at that time. Partition the layers by the nearer support and apply Cauchy--Schwarz separately to the two sums. This would give (26) at the desired rate. We have no such uniform bound on the interacting trajectory.
+
+
+\pagehead{SUPPLEMENT \quad / \quad 1}{Return to the original block comparison}
+We can also put the new dynamics back into the earlier sweep route. Let each axis have periodic integer centers with spacings $b$ or $b+1$, $b\ge2$, and at least five centers. A block $U_k$ contains links whose starts in every coordinate lie strictly between the preceding and following centers for the indicated center. Let $H=\sum_k(I-P_{U_k})$ for predictions from the block exteriors. For $B$ in (1),
+\[
+ \boxed{H\ \ge\ B(B+\kappa I)^{-1},\qquad
+    \kappa=10\mu\left(\frac{\pi}{2b-1}\right)^2.} \tag{27}
+\]
+The comparison holds in quadratic forms. All spatial link generators enter $B$. For the analogous sum over all four link directions replace 10 by 12. In particular the full gradient-only version has prefactor one and, in the original unscaled gradient units of CCCLXIII with trace metric, shift $12\beta(\pi/(2b-1))^2$.
+
+\sub{Build weights on the midpoint grid}
+In one coordinate interval $[c_i,c_{i+1}]$ let $t$ be zero up to $c_i+1/2$ and increase linearly to $\pi/2$ at $c_{i+1}$. Its Lipschitz constant on this interval is at most $\omega=\pi/(2b-1)$. Use a unit vector with two center entries $\cos^2 t,\sin^2 t$ and an extra entry $\sqrt2\sin t\cos t$ indexed by this interval. Unlisted entries are zero. The definition agrees at endpoints. Two points in one closed interval have inner product $\cos^2(t-t')$.
+
+Tensor four copies at the midpoint of link $e$ to get $a(e)$. The coordinates indexed entirely by centers, denoted $w_k(e)$, sum to one. Each is supported on the prescribed starts for $U_k$. In particular a start at a neighboring center is excluded even if its midpoint is half a step farther. The half-step plateau enforces this. The remaining coordinates will only be used for a sum of nonnegative squares.
+
+\pagehead{SUPPLEMENT \quad / \quad 2}{Recover the unit prefactor}
+Write $B_e=\beta^{-1}L_e+\eta Q_e$ and $M_k=\sum_e w_k(e)B_e$. Sum over the link directions in use. For smooth $u$, keeping all the extra coordinates gives
+\[
+ \sum_k\|M_k u\|^2
+ \le\|Bu\|^2-\sum_{e\ne f}(1-a(e)\cdot a(f))
+                  \langle B_eu,B_fu\rangle .
+\]
+Disjoint plaquette neighborhoods give commuting contributions with favorable sign whenever the two links share no plaquette. For a pair sharing a plaquette, the proof of (3) gives the lower bound $-\mu\sqrt{\langle u,B_eu\rangle\langle u,B_fu\rangle}$. Opposite edges have midpoint overlap at least $\cos^2\omega$, and adjacent edges at least $\cos^4(\omega/2)$. Each coordinate pair lies in a common closed center interval, since an integer interval of length one contains no interior center.
+
+The cost of an opposite edge is at most $\omega^2$ and of an adjacent one at most $\omega^2/2$. Each spatial link is in four spatial plaquettes costing $2\omega^2$ apiece. The two temporal plaquettes contribute just their opposite spatial edges at $\omega^2$ each. This gives $10\omega^2$ in total, or $12\omega^2$ when all directions are used. Sum the ordered pairs by $2xy\le x^2+y^2$. We obtain
+\[
+ \sum_k\|M_k u\|^2\le\|Bu\|^2+\kappa\langle u,Bu\rangle .
+\]
+Conditional integration by parts and the tower property imply $P_{U_k}M_k u=0$. Since $\sum_k M_k=B$, Cauchy--Schwarz bounds $|\langle f,Bu\rangle|^2$ by $\langle f,Hf\rangle$ times the last right-hand side. Take $u=(B+\kappa I)^{-1}f$ and cancel the nonnegative common factor, as in CCCLXIII. Smooth functions form a core by fiber ellipticity, smooth parameter dependence and bounded perturbation at each fixed cutoff. This proves (27).
+
+\pagehead{ASSESSMENT \quad / \quad STATUS}{What has changed}
+\sub{Which previous statements survive?}
+The rapid weak-coupling counterexample in CCCLIX--CCCLXII allowed the inverse coupling to grow as fast as necessary at each lattice size. Equation (23) shows that its specified clipping and axial tree produce a constant for logarithmic growth. These are consistent conclusions in different regimes. The result does not cover all possible choices of paths.
+
+The two center examples show how a small Dirichlet energy can occur in the actual Wilson law while the associated observable has negligible separated correlation. They concern an unswept, unrestricted gradient test. They do not contradict the earlier sufficient condition on a swept representative. For example, put a probe and its translate strictly inside a single block by centering their time locations near $-b/2$ and $b/2$ and using a small enough spatial cube. Prediction from that block exterior erases both up to vanishing error by the tower property.
+
+\sub{Which statement should be attacked?}
+Use a countable family of actual separated, renormalized words. For each word first check its surviving reflected signal and either an ordinary norm bound, a reflected approximation as in CCCLVIII, or the filtered cost (15). Then estimate (11) with (7), or estimate only the late overlap in (26). The latter permits arbitrarily slow fluctuations if their dissipation is localized. These are sufficient alternatives with different hypotheses.
+
+The norm estimate $\|P_D f\|\to0$ in the examples removes a family of unphysical modes at no loss of the limiting propagation rate. It supplies no decay theorem for the remaining modes. Applying the same argument to a probe already known to have a nonzero separated pairing would be circular unless one proved an independent decay estimate with the required separation dependence.
+
+\status{No uniform low-energy or overlap estimate has been established for a total family in the interacting limit. Nontrivial existence with the required axioms and a positive physical gap for every compact simple gauge group remain the joint standard for a resolution.}
+
+\pagehead{REFERENCES \quad / \quad VERIFICATION}{Sources and checks}
+{\small
+\textbf{Physical problem.} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, p.\ 6. The \href{https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf}{November 10 assessment of the OpenAI construction}, pp.\ 3--6 and 25, specifies the normalized trace, Wilson measure, separated insertions and the slope $11C_{\mathfrak g}/(24\pi^2)$. We use the stated normalization and a leading-slope hypothesis only. We do not assume an identification of our auxiliary probes with its field labels or infer a gap from its existence analysis.
+
+\textbf{Analytic comparisons.} T. Coulhon and A. Sikora, \href{https://arxiv.org/abs/math/0609429}{Gaussian heat kernel upper bounds via the Phragm\'en--Lindel\"of theorem}, Theorem 3.4, relates heat estimates to wave propagation. Here time-slab probes can be correlated at time zero. We apply the Laplace argument to the defect measure in (9), allowing escaped mass. H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, Theorem 4.2, derive functional inequalities under a strong-coupling hypothesis. The argument on pp.\ 4--6 uses no positive curvature bound. It does not yield their ergodicity conclusion at weak coupling.
+
+\textbf{Center configurations.} See \href{https://arxiv.org/abs/hep-lat/0209138}{Center Vortices at $N>4$ Colors}, including the discussion of C. Bachas and R. Dashen, Nucl.\ Phys.\ B 210 (1982), 583. Stability of center configurations has a history. The estimates here additionally compare barrier cost, occupancy, conditional prediction and time separation. No priority claim is made.
+
+\textbf{Internal dependencies.} The previous note, \emph{A local Wilson probe after repeated sweeps}, pp.\ 5--6, 13--15 and 19--21, supplies the optional reflected approximation criterion, the probe examined on pp.\ 19--21 here and the comparison sharpened in (27). The main finite proofs above are self-contained.
+
+\textbf{Checks.} Separate derivations checked the energy identity, time-fiber symmetry, Laplace inversion, jump term, reflection split and center costs. The accompanying Python script tests finite identities, scalings and controls. It does not simulate the physical continuum limit. The arguments have no formal proof certificate or external review.}
+\end{document}

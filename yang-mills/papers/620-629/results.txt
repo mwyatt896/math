@@ -1,0 +1,32 @@
+--- heat ---
+DCXXI exact checks passed: radial constants, 343 alias rows, 16 time splits, kernel orders 1 to 39.
+--- mellin ---
+Dyadic Gram bounds
+0.0075018497070990 < result < 0.0075018497070991
+3.3992701784981273 < result < 3.3992701784981274
+Infinite-past dyadic squared norm error
+0.2710788834220144 < result < 0.2710788834220146
+Norm error
+0.5206523633116576 < result < 0.5206523633116580
+Periodized Fourier transform and log integral agree to 1e-13
+--- edge ---
+Interpolation rounding and annulus checks passed
+Real p = 4 max sampled error 2.8593e-17 p*T*first energy 0.624271
+Real p = 8 max sampled error 3.3045e-27 p*T*first energy 1.010984
+Real p = 16 max sampled error 3.6603e-48 p*T*first energy 1.332032
+Real p = 24 max sampled error 1.3593e-69 p*T*first energy 1.468502
+Integer T = 7 max error 8.6694e-107 T^2*first energy 8.930281
+Integer T = 12 max error 2.9231e-104 T^2*first energy 15.22466
+Integer T = 21 max error 1.0216e-99 T^2*first energy 18.14284
+Integer T = 32 max error 3.6097e-95 T^2*first energy 22.20031
+--- bridge ---
+DCXXVIII two-state tests: 1023 thresholds, 1023 doubling bounds, 31 balanced equalities.
+--- crosschecks ---
+Reciprocal node sum, exact Hankel systems: 48
+Sampled log grid, L = 16 relative error / tolerance 8.58257e-5
+Sampled log grid, L = 32 relative error / tolerance 2.46366e-6
+Sampled log grid, L = 64 relative error / tolerance 8.61262e-8
+Bridge projections: 300 random real tests. Best constant: 20 product checks.
+Rare endpoints: 31 exact comparisons at p=10^-10.
+Strip procedure, uncharged transitions: 3723
+Point iterations and Taylor powers verified.

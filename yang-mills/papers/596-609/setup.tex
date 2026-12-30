@@ -1,0 +1,61 @@
+\pagehead{DXCVI \quad / \quad 1}{What the transfer measures}
+Use a compact connected group with simple Lie algebra of dimension $d$ and a faithful unitary representation $\rho$ of dimension $d_\rho$. The four-dimensional Wilson lattice has normalized Haar links with weight
+\[
+ \exp[-\beta\sum_p V(U_p)],\qquad
+ V(U)=1-\Re\tr \rho(U)/d_\rho,\qquad B=\sqrt\beta .
+\]
+Use the Hessian metric at identity. Take even spatial periods $L_i$, product $v$, then infinite time at fixed parameters. Let $\Lambda,\psi$ be the leading eigenpair of the physical one-step transfer $T$ with half spatial weights and gauge projection. In the stationary slice space with measure $\psi^2\dd U$, normalize
+\[
+ K f=T(\psi f)/(\Lambda\psi),\qquad P_b=\mathbf1_{\{0<-\log K\le x/b\}} .
+\]
+We use the positive self-adjoint contraction on gauge-invariant functions. All our spatially summed readings are real and odd about their slab midpoint. If $Z$ is a conditional mean on the final slice, the initial prediction is $-Z$. For two readings at a gap of $m$ fine steps between nearest endpoints the covariance equals $-\langle Z,K^m Z'\rangle$. This follows by conditioning and reversal, including for different slab widths. On the indicated band write $u=b(-\log K)$.
+
+\sub{Window for the main comparison}
+Let $t,b$ be positive integers with $b\to\infty$, $b=o(t)$, $B\ge t^{1.90}$, $L_{\min}\ge C_*t$. Constants in the local hypotheses are large and fixed. We can reduce the working radius to a small fixed multiple of $t$ to fit finitely many neighborhoods. Take $h$ dividing every spatial period with $h/b\to\theta>0$, or $h=1$ with $\theta=0$. For lists of positive ratios we use dyadic grids. There is no upper volume bound. Take $0<x<\infty$ fixed. This window need not include any time of fixed positive physical length.
+
+\pagehead{DXCVI \quad / \quad 2}{The two kinds of charge}
+Use the geometric cell charge $q$ of XXIV, DLXXX. Its matrix has blocks $l_v l_w$ times the average transport between vertices along shortest cube paths. The weights $l_v$ form a unit vector of products of sines and cosines interpolating between the corners. Near flat links, project onto the cluster near one to get $P$. Integrate $-\tr(P(\dd P)^4)/(8\pi^2)$ with the smooth invariant rough-cell cutoff of XXIV. On a cube of side $h$ the input links are straight products of $h$ original links.
+
+Define the density and normalized sum in one time slab by
+\[
+ D_h(y)=\frac{4\pi^2\beta}{d_\rho h^4}q(c_h(y)),\qquad
+ R_h=\frac{h^3}{\sqrt v}\sum_{y\in h\mathbb Z^3/L} D_h(y).
+\]
+The lower corner has spatial coordinate $y$. Write $Z_h$ for the prediction of $R_h$ on the final slice. Thus $Z_h$ agrees with XXIV, DXC.7. The letter $D_h$ on its own means a density here. For the spectral filter use
+\[
+ A_h(\lambda)=h^{-1}\sum_{j=0}^{h-1}\lambda^j,\qquad
+ \mathcal F_h=A_h(K)^{-1} Z_h .
+\]
+On compact bands $A_h(e^{-u/b})$ converges uniformly to $A_\theta(u)=(1-e^{-\theta u})/(\theta u)$ with value one at zero.
+
+The second family separates the two factors in the quadratic charge. Start with the four equally oriented parallel plaquettes of a given plane of the coarse cube. Take a smooth equivariant logarithm, odd under inversion, with cutoff away from its identity chart. Transport to the lower corner and average the four Lie vectors to make $F_{ij}(y)$. Any fixed paths within the cube are allowed. This use of $F$ is local to the measurement definition.
+
+\pagehead{DXCVI \quad / \quad 3}{Realize a relative displacement}
+For a nonnegative integer triple $m$, take a spatial path of coarse edges joining the lower corners at $y$ and $y+hm$, and use its transport $V_m$ back to $y$. For the three cyclic permutations of $(1,2,3)$ form
+\[
+ \frac{\beta}{h^4}\sum_{(i,j,k)}
+   \left\langle F_{i4}(y),\operatorname{Ad}_{V_m}F_{jk}(y+hm)\right\rangle .
+\]
+Apply the signed average over the sixteen coordinate reflections through the first cube center, using the determinant sign. Denote this density by $D_{h,m}$. This is a fixed gauge-invariant observable of straight coarse links in a single slab. It is odd in every axis. Write $Z_{h,m}$ for the corresponding terminal vector with the spatial weights on page 2. The support radius is $O_m(h)$. The center used for the parities need not be the center of the support.
+
+At quadratic order the transports disappear, since each logarithm vanishes at identity. The signs of the two planes multiply to the determinant sign. The result averages all eight spatial sign choices of $m$, with an unchanged positively oriented electric face and a displaced magnetic face. In particular $D_{h,0}$ and $D_h$ have the same quadratic symbol by DXCVII. Equality of the nonlinear densities is not assumed.
+
+For a real even-in-each-coordinate trigonometric polynomial
+\[
+ p(y)=\sum_{m\in\mathbb N_0^3} c_m\prod_i\cos(m_i y_i)
+\]
+write $Z_h[p]=\sum_m c_m Z_{h,m}$. The absolute coefficient sum $\sum_m|c_m|$ is its Fourier one-norm. The sign orbits of distinct indices do not intersect. It bounds amplification of separate norm errors of the same size in the individual vectors. It does not measure the number of links used, the difficulty of a spectral projection, or computational work.
+
+\pagehead{DXCVI \quad / \quad 4}{Which inputs are still conditional?}
+The new comparison uses the following earlier estimates. The source archive contains their working proofs for audit.
+
+\begin{itemize}
+\item The one-face tail and fixed moments in XV, the smooth deterministic test bound of XXI, DXLIX and its extension in XXII, DLVI.1, the common-frame estimates of XXII, DLV, and the shell moment comparison of XXI--XXIII.
+\item The finite integration by parts expansion and estimates for individual replacement, derivative and contraction rows in XXIII, DLXXII.8--12. We use the correction on XXIV, DLXXXVIII.3 when discussing constants. The covariance calculations center them out.
+\item The ordered product and larger-support estimates of XXIV, DXCI, DXCIII. DXCIX gives the adaptation to a fixed number of coarse paths. We do not assume a uniform mass gap or a Wilson density on the coarser links.
+\end{itemize}
+
+DXCVII is a deterministic calculation. DXCVIII and DXCIX are the local analytic steps. DC turns these into convergence of projected Gram matrices on the original cylinders. DCI evaluates the resulting integrals. The subsequent reconstruction tests are statements about these limits. Their application to Wilson theory inherits the stated dependencies.
+
+\sub{How to read a limit with many measurements}
+First fix the band, the finite list of scale ratios, paths, displacements and coefficients. Then take the cylinder limit. Only then increase the list or polynomial degrees, except where DCIII.9 explicitly gives a growing-list estimate. A claim about arbitrarily accurate approximation with this order of limits does not bound the required coupling as a function of accuracy. Every terminal-vector subtraction takes place inside a single cylinder before passing to a limit.

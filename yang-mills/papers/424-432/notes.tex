@@ -1,0 +1,70 @@
+\pagehead{PROOF INPUT \quad / \quad 1}{The rough-face estimate on the full ring}
+For completeness we recall why IX (G1) applies before taking any limits. Write $f_\beta=e^{-\beta V}$ and $\sigma=(1-t)/2$. Choose one axis as time and consider first a set of faces containing that axis. On these faces replace $f_\beta$ by
+\[
+                   f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta}).
+\]
+Convolution by $f_\beta$ is positive semidefinite by the power series of the exponential of a positive definite real character average. The second convolution is also positive semidefinite and is a contraction by mass one. They commute by centrality. Thus each new link convolution lies in quadratic order between zero and the old convolution.
+
+In one layer the electric operator is a tensor product of the link convolutions, commuting with vertex gauge averaging. Sandwiching with the unchanged spatial half weights preserves order. The new layers therefore obey $0\le T_i\le T$ even when their selected links differ. For time period $n$ the continuous kernels are Hilbert--Schmidt, and Schatten H\"older and eigenvalue monotonicity give
+\[
+ |\tr(T_1\cdots T_n)|\le\prod_i(\tr T_i^n)^{1/n}\le \tr T^n .
+\]
+No order of a product of noncommuting positive operators is used.
+
+By the matrix triangle inequality $V(h^{-1}g)\le2V(h)+2V(g)$. Substitution in the convolution with $f_\beta(h)$ in the first factor bounds the changed weight below by
+\[
+        \frac{Z_{(1+2\sigma)\beta}}{Z_{\sigma\beta}}
+                  f_{2\sigma\beta}(g)=C_t^{-1} f_{(1-t)\beta}(g).
+\]
+Comparison of partition functions now gives the moment bound with $t\beta$ and $C_t^{|S|}$ for this axis. For general $S$ take the four sublists of faces containing each axis. A face occurs twice. Apply H\"older with four equal exponents to the fourth roots of the four exponentials. This proves (G1), including its factor of one half.
+
+\pagehead{PROOF INPUT \quad / \quad 2}{Constants and independent checks}
+For a fixed compact Lie image, $V$ has a unique minimum on the image with positive quadratic Hessian there. In exponential coordinates the leading form is $\|X\|_{\rm HS}^2/(2d)$. Comparing with Euclidean balls near the identity and bounding the complementary integral exponentially gives $Z_s\asymp s^{-\dim(\operatorname{im}\rho)/2}$ at large $s$. Thus $C_t$ stays bounded at fixed $t$.
+
+For fundamental $\mathrm{SU}(2)$ the convolution eigenvalue at dimension $n$ is $2e^{-\beta}I_n(\beta)/\beta$. Call it $a_n(\beta)$. By the integral for the modified Bessel function and substitution $x=\beta(1-u)$,
+\[
+ \beta^{3/2} a_n(\beta)=
+ c_n\int_0^{2\beta}e^{-x}x^{n-1/2}(2-x/\beta)^{n-1/2}\,dx
+\]
+with $c_n>0$. This increases with $\beta$, so using $f_{(1-t)\beta}$ directly costs at most $(1-t)^{-3/2}$ per selected face in the one-axis comparison. The same four-axis argument gives $\E V_p\le3/(2\beta)$ by Jensen and $t\downarrow0$.
+
+\sub{What the checks establish}
+The source archive runs nine suites. They cover both smooth examples, conditional link sensitivity, irreducible multipliers, dependent network densities, spherical moments, communication bounds, the pinned telescope, boundary projections and two-state rates. The last suite uses exact rational kernels for 135 band calculations and 54 periodic shared-endpoint pairings. The growing-band numerical check at 4,096 fine steps per stride and 80 strides gives a ratio of about 0.991 to the exact control energy.
+
+The communication proof was checked separately by concentrating sums via the characteristic function of the conditional logarithms. The next page gives that calculation. Numerical checks exercise finite identities and are separate from the asymptotic arguments. No Lean verification of these new estimates is asserted.
+
+\pagehead{CROSS-CHECK \quad / \quad CDXXVIII}{A second proof of the message lower bound}
+Here is a route independent of the antichain step. Use the larger record $\mathcal F$ from CDXXVIII. Let $Z_i=-\log A_i$ and let $\phi_i(t)$ be its conditional characteristic function. Part 5 gives $\operatorname{Var}(A_i\mid\mathcal F)\ge c/\beta^4$. Call $i$ regular if
+\[
+             \Pr(Z_i>1\mid\mathcal F)\le c/(2\beta^4).
+\]
+For large $\beta$ the event $Z_i>1$ requires $\|m_i\|<3$. By part 4 and Markov's inequality the probability that fewer than half the sites are regular is at most $C\beta^4 e^{-c'\beta}$, uniformly in $L$. Indeed this bounds twice the expected fraction of irregular sites.
+
+At a regular site take two conditionally independent copies $Z_i,Z_i'$. For $|t|\le1$,
+\[
+ 1-|\phi_i(t)|^2=\E[1-\cos(t(Z_i-Z_i'))\mid\mathcal F]
+       \ge c t^2/(4\beta^4).
+\]
+On the event that both variables are at most one use $1-\cos y\ge y^2/4$ and $|Z_i-Z_i'|\ge|A_i-A_i'|$. The discarded squared amplitude difference costs at most $c/\beta^4$, out of at least $2c/\beta^4$. Hence on the typical records $|\prod_i\phi_i(t)|\le e^{-c''Lt^2/\beta^4}$ by conditional independence.
+
+For $w\ge1$, the triangular Fourier weight on $[-1,1]$ has transform $(\sin(y/2)/(y/2))^2$, at least $1/2$ on $|y|\le1$. Translation and scaling therefore bound the largest conditional probability of any interval of radius $w$ for $\sum_i Z_i$ by
+\[
+ 2w\int_{-1/w}^{1/w}\left|\prod_i\phi_i(t)\right|\,dt
+       \le C w\beta^2/\sqrt L .
+\]
+The shift to $X$ is deterministic. Apply the union bound of part 9 on typical records and add the single exceptional probability. For each fixed target risk below one and sufficiently large $\beta$ this gives the same alphabet lower bound.
+
+\pagehead{SOURCES AND SCOPE}{What the comparisons support}
+\sub{Internal sources}
+The current \emph{Mathematical Theory of Puzzles and Intelligence}, Draft 18, Library revision 11, has 374 PDF pages. Studies D.8--D.10, pp.~174--200, motivate the separation between a global report and local inspections. Appendix F.7, p.~314, treats a smooth observation map at fixed stride. Appendix I, pp.~335--341, supplies the comparison between a nested history and its endpoint loss. Its history-price lower bound remains a hypothesis. The 43-page Review Edition was checked for corresponding changes.
+
+Periodic Wilson Time VI, pp.~8--11, VII, p.~3 and VIII, pp.~8--12 state the approximation and reconstruction inputs used in CDXXXII. IX, \emph{Which Wilson boundaries matter?}, pp.~2--5, 33--37 and 47--50 supplies the signed comparison, rough-face bound and pinned split. All local costs and criteria here refer to the indicated choice of observable.
+
+\sub{External comparisons}
+B. Simon and L. G. Yaffe, \href{https://doi.org/10.1016/0370-2693(82)90815-2}{\emph{Rigorous perimeter law upper bound on Wilson loops}}, Phys. Lett. B 115 (1982), 145--147. Exponential perimeter suppression already has a classical transfer argument. Our use requires explicit conditional estimates and a test of the retained signal.
+
+G. Parisi, R. Petronzio and F. Rapuano, \href{https://doi.org/10.1016/0370-2693(83)90930-9}{Phys. Lett. B 128 (1983), 418--420}. See also the \href{https://arxiv.org/pdf/hep-lat/9804004}{explicit link integration formulas} and M. L\"uscher and P. Weisz on \href{https://arxiv.org/abs/hep-lat/0108014}{multilevel integration}. Conditional link averaging is established practice. No priority claim for the results in this note follows from this targeted comparison.
+
+The \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/main/README.md}{Wilson Yang--Mills comparators} describe the scope of the external existence and matching statements, explicitly excluding a mass-gap proof. We have not reverified that development or the full match to our reconstruction assumptions here. The target remains \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe and Witten's problem} for every compact simple group.
+
+\status{The outstanding step in this route is (R) for a physically total family in the same construction. Any use of external existence results also requires matching the fields, the order of limits and the selected vacuum sector.}

@@ -1,0 +1,171 @@
+\pagehead{CDL \quad / \quad 1}{Continue the prediction beyond the meeting point}
+Work on the actual Wilson ring. We will remove the choice of Fisher metric, derivative order and basis from the decay test. The price is a supremum over binary events that keep their answer across a physical stride.
+
+Use $k\ge2$, $P=Nb$ even and $P/2-kb>(W+1)b$. In the construction of CDXLII keep $R$ fixed at $P/2-kb$. Continue moving the near slice $X_i$ at time $-i$ past the opposite cut, through $(2k-1)b$. Define
+\[
+ h_i=\E[G\mid X_i,R]-H_R,\qquad H_R=\E[G\mid R],\qquad v_i=\|h_i\|^2.
+\]
+Let $G'=\Theta_{-kb}G$ be the linearly reflected reading. It lies entirely in the exterior at every step in this range. The fixed cut is also fixed by the reflection, so $\E[G'\mid R]=H_R$.
+
+Put $d=D_{2k}-\|H_R\|^2=v_{kb}$. For all $kb\le i\le(2k-1)b$,
+\[
+                \boxed{d^2/4\ \le\ v_i\ \le\ d .}\tag{B1}
+\]
+Indeed $h_i$ is the prediction of $G-H_R$ on the whole exterior of the enlarged interior. Therefore
+\[
+ \E[\overline{h_i}(G'-H_R)]
+  =\E[\overline{(G-H_R)}(G'-H_R)]=d .
+\]
+Cauchy--Schwarz and $\|G'-H_R\|\le\|G'\|\le2$ prove the lower bound. Nested projections prove the upper one. Projecting the other factor onto the same pair of slices gives the refinement $d^2\le v_i v_{2kb-i}$ by reflection.
+
+\sub{Why pass the meeting point?}
+Before it the variance can be much bigger than the reflected signal. After it, a prediction with significant variance forces a significant reflected pairing. Conversely a substantial reflected pairing must leave information throughout the later interval. This gives both directions of the next comparison without a pressure hypothesis.
+
+\pagehead{CDL \quad / \quad 2}{Ask one question at the start of a stride}
+For any of the $k-1$ consecutive strides $[a,z]=[mb,(m+1)b]$ with $k\le m\le 2k-2$, take a gauge-invariant binary observation $A=A(X_a,R)$. We identify events with their indicators. Write
+\[
+ \alpha(A)=\E\operatorname{Var}(A\mid R),\quad
+ p_i=\E[A\mid X_i,R],\quad
+ \psi(A)=\E\min(p_z,1-p_z).
+\]
+Here $\psi$ is the least probability of error in guessing $A$ from the end of the stride and $R$. The balance $\alpha$ discounts questions answered by $R$ alone. Equivalently $2\alpha$ is the disagreement probability for two independent copies of the start given $R$.
+
+For a fixed $0<\epsilon<1$ define
+\[
+ U_k=\sup_{[a,z],\,A:\,\psi(A)\le\epsilon\alpha(A)}
+                      |\E[A(G-H_R)]| .
+\]
+This is a finite-cutoff quantity. Include the zero event. Its definition uses the law, the original field difference and two possible answers. It requires no predicted field as input.
+
+\sub{Why the question persists between the cuts}
+The best guesses at all the intermediate fine slices are $A_i={\bf1}_{p_i\ge1/2}$. In the reverse order $z,z-1,\ldots,a$, $p_i$ is a martingale on growing exterior records ending at $A$. This follows from the same Markov property as for $h_i$. Then
+\[
+               \Pr\{\exists i:A_i\ne A\}\le2\psi(A).
+\]
+Condition first on the exterior at $z$. If $p_z\ge1/2$, an eventual answer zero costs at most $1-p_z$. For an eventual one to be misclassified there must be a first visit below $1/2$. At that stopping time an eventual one has conditional probability no larger than an eventual zero. This charges at most another $1-p_z$. The opposite initial guess is symmetric, with ties allowed. Average the bounds.
+
+\status{The definition permits a different question at each offset and cutoff. The same binary answer is tracked within a stride, including all its fine steps.}
+
+\pagehead{CDL \quad / \quad 3}{Extract a question from a small loss}
+Suppose $v_a>0$ and $v_a-v_z\le\delta v_a$. Use the real or imaginary component $f$ of $h_a$ with $\E f^2\ge v_a/2$. It has conditional mean zero given $R$ and $|f|\le B=4$. Take events $A=\{\pm f>t\}$, $0<t<B$, with both signs. In this proof $\int_* $ sums the two signs and integrates against $2t\,dt$.
+
+For $\phi(x)=x|x|$ the integrated absolute difference of the two threshold answers at $x,y$ is $|\phi(x)-\phi(y)|$. For independent conditional copies $f,f'$ given $R$ this gives
+\[
+ \int_*\alpha=\tfrac12\E|\phi(f)-\phi(f')|
+ \ge\tfrac14\E|f-f'|^2\ge v_a/4 .
+\]
+For the same experiment given $(X_z,R)$ instead, write $\Phi(A)=\E[p_z(1-p_z)]$. Since $\E[f\mid X_z,R]$ is the corresponding component of $h_z$, the conditional-copy difference has squared mean at most $2\delta v_a$. Thus
+\[
+ \int_*\Phi\le\tfrac12\E[(|f|+|f'|)|f-f'|]
+       \le\sqrt{2\delta}\,v_a,\qquad \psi\le2\Phi .
+\]
+Here independence is conditional only. The two experiments use different conditioning variables.
+
+Take $\delta=\epsilon^2/512$. Levels violating $\psi\le\epsilon\alpha$ have integrated balance at most $v_a/8$. Since the ordinary lengths for the two signs sum to $2B$, a good level exists with $t\alpha\ge v_a/(64B)$. The selected event is gauge invariant because the original field is invariant and the conditional kernel is equivariant. At this level
+\[
+  |\E[A(G-H_R)]|\ge|\E[Af]|\ge t\Pr(A)\ge t\alpha
+                                   \ge v_a/(64B).
+\]
+The argument is a threshold sweep with a physical source. It selects a question correlated with the actual time difference, which an unrestricted search for low conductance need not do.
+
+\pagehead{CDL \quad / \quad 4}{A binary criterion with both implications}
+For each stride either $v_z\le(1-\delta)v_a$ or $v_a\le64B U_k$, by part 3. Combining the $k-1$ alternatives with (B1), and using $B=4$, gives
+\[
+ \frac{d^2}{4}\le
+      \max\{(1-\delta)^{k-1}d,\ 256 U_k\}.
+\]
+For any test event in part 2, conditional centering and Cauchy--Schwarz give $|\E[A(G-H_R)]|\le\sqrt{\alpha v_a}\le\sqrt d/2$. Therefore
+\[
+ \boxed{U_k\le\tfrac12\sqrt d,\qquad
+  d\le\max\{4(1-\delta)^{k-1},\,32\sqrt{U_k}\}.}\tag{B2}
+\]
+No smoothness, regularization, estimate of the number of modes or control of the centered pressure difference enters (B2).
+
+\sub{Return to the field}
+For the same admissible class of events, replace the objective by $|\E[AG]|$ and denote the supremum by $\widetilde U_k$. The difference is at most $\|H_R\|_2$. XI (P5) removes this error at each fixed $k$ in the ordered limits. In particular if
+\[
+ D(k)=\limsup_* D_{2k},\qquad U(k)=\limsup_* \widetilde U_k ,
+\]
+then $U(k)\le\sqrt{D(k)}/2$ and the other bound in (B2) holds with $D(k),U(k)$. Thus exponential decay in the offset is equivalent for these two quantities. The constants in the exponents need not match.
+
+For example, $U(k)\le C_F e^{-\sigma k}$ gives a rate at least
+$\min\{-\log(1-\epsilon^2/512),\sigma/2\}$ for $D(k)$. To use the field argument in CDXLII this minimum must be positive uniformly across the required readings and approximation accuracies. The prefactor may depend on the fixed reading.
+
+\status{This is an equivalence of decay tests for a bounded reading. No such uniform estimate on the binary tests has been supplied for four-dimensional Wilson fields.}
+
+\pagehead{CDL \quad / \quad 5}{Bound the degree of a Wilson question}
+The unrestricted supremum in part 2 can now be narrowed in three ways. Use only signs of polynomials, require a record at \emph{every} fine slice, and count the probability of any change anywhere in the stride. We can also use the original field difference directly, without subtracting its conditional mean.
+
+Let $n$ be the number of spatial links in one slice and take
+\[
+ L=\left\lceil 2(e-1)\beta+\log(2n(b+1))\right\rceil,\quad
+ r_b=4/(b+1).
+\]
+For each $i$ in the second half, the conditional prediction $\widehat H_i$ has an approximation $g_i$ satisfying
+\[
+       |g_i|\le M=2,\qquad \|\widehat H_i-g_i\|_\infty\le r_b .
+\]
+It is a ratio of two gauge-invariant polynomials on $(X_i,R)$, with a strictly positive real denominator. Each polynomial has degree at most $L$ in the real and imaginary matrix entries of each individual link.
+
+\sub{Proof from the original Wilson weight}
+The reading is strictly inside the slab. With the two boundary slices fixed, exterior factors and purely boundary faces cancel from the ratio. Only the $2n$ incident temporal plaquettes on the inner side depend on the two slices. In each such weight use
+\[
+ e^{-\beta V_p}=e^{-2\beta}e^{u_p},\qquad
+ u_p=\beta(1+\Re\tr\rho(U_p)/d_\rho)\in[0,2\beta].
+\]
+Truncate the exponential through degree $L$. Its relative loss is a Poisson upper tail bounded by $\exp[u_p(e-1)-L-1]$ by exponential Markov. The joint relative loss is at most $1/(b+1)$ by summation. The resulting probability law is the normalized retained part of the old one. A bounded expectation changes by at most $2M/(b+1)$.
+
+Each incident plaquette contains just one endpoint link, appearing linearly over real coordinates. Integrating the other variables gives the asserted polynomials, also for a bounded measurable $F$. Gauge invariance follows by changing the integrated links. A sign test on the ratio clears its denominator.
+
+\pagehead{CDL \quad / \quad 6}{One bit that lasts through the whole stride}
+Fix $0<\epsilon\le1/2$. A record is a sequence of events $A_i=A_i(X_i,R)$ on one of the strides in part 2. Each event is the strict positive set of a real gauge-invariant polynomial of the per-link degrees in part 5. Require
+\[
+ \Pr\{\text{some } A_i\ne A_a\}\le\epsilon\,\alpha(A_a).
+\]
+Let $W_k$ be the supremum over such records and strides of
+$\min_{a\le i\le z}|\E[G A_i]|$, with zero always permitted. The stronger test below is valid also if $\alpha(A_a)$ in this definition is replaced by ordinary $\operatorname{Var}(A_a)$, which can only enlarge the class.
+
+Set $\delta_*=(\epsilon/1024)^2$. Suppose $v=v_a>0$, $v_z\ge(1-\delta_*)v$ and
+\[
+                    v\ge\max\{\|H_R\|^2,\,128 M r_b/\epsilon\}.
+\]
+Select the real or imaginary component $f_i$ of $\widehat H_i$ with conditional variance at the start averaging at least $v/2$. Take the same component $\tilde f_i$ of $g_i$ throughout. Use both signs of one threshold, $A_i=\{\pm\tilde f_i>t\}$.
+
+\sub{Account for every intermediate slice without a factor of $b$}
+The unperturbed $f_i$ are a martingale in reverse order on the exterior records. Doob's $L^2$ bound applied to $f_i$ and $f_i-f_z$ gives
+\[
+ \|\max_i|f_i|\|_2\le2\sqrt{v+\|H_R\|^2},\qquad
+ \|\max_i|f_i-f_z|\|_2\le2\sqrt{\delta_*v}.
+\]
+For the unperturbed bits the integrated probability of any change is the expected range of $\phi(f_i)$, with $\phi(x)=x|x|$ and the integral of part 3. This range is at most $4\max_i|f_i|\,\max_i|f_i-f_z|$. The perturbation adds at most $4Mr_b$ to the range, independently of the number of steps. Thus the integrated change probability is at most $16\sqrt{2\delta_*}\,v+4Mr_b$.
+
+\pagehead{CDL \quad / \quad 7}{The physical binary test}
+For the perturbed bits the integrated balance is at least $v/4-2Mr_b$, by the conditional-copy proof of part 3 and the Lipschitz constant $2M$ of $\phi$ on $[-M,M]$. Removing all levels whose change probability exceeds $\epsilon\alpha$ leaves integrated balance at least
+\[
+ v/4-2Mr_b-\epsilon^{-1}(16\sqrt{2\delta_*}\,v+4Mr_b)
+                     \ \ge\ v/8.
+\]
+Choose a retained sign and level with $t\alpha\ge v/(64M)$. Then $r_b\le t/4$. Each event has probability at least $(1-\epsilon)\alpha$ by the common change bound. On that event $\pm f_i\ge t-r_b$, so
+\[
+                  |\E[G A_i]|\ge(t-r_b)(1-\epsilon)\alpha
+                     \ge v/(256 M)
+\]
+at every slice, using the same choice of component and sign.
+
+\sub{The two directions}
+If these hypotheses fail, the stride contracts or starts below the displayed floor of part 6. If they hold, its starting variance is at most $256 M W_k$. Also $\|\widehat H_i\|^2\le D_{2k}$ on the second half. Ordinary centering of $A_i$ is allowed since $\E G=0$. Therefore
+\[
+ \boxed{\begin{aligned}
+ W_k&\le\tfrac12\sqrt{D_{2k}},\\
+ d^2/4&\le\max\big\{(1-\delta_*)^{k-1}d,\ \|H_R\|^2,\
+                           128Mr_b/\epsilon,\ 256M W_k\big\}.
+ \end{aligned}}\tag{B3}
+\]
+At fixed $k$ the two error terms vanish in the ordered limits by (P5) and refinement. With $W(k)=\limsup_*W_k$, we obtain
+\[
+ W(k)\le\tfrac12\sqrt{D(k)},\qquad
+ D(k)\le\max\{4(1-\delta_*)^{k-1},\,2\sqrt{512 W(k)}\}.
+\]
+Hence the two rates are simultaneously positive or simultaneously nonpositive, where a sequence eventually zero has infinite rate.
+
+\status{Only the signs are binary. The polynomial coefficients can encode difficult integrals. No polynomial bound on the number of coefficients or the work needed to discover a question follows from the per-link degree.}

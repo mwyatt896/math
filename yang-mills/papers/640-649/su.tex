@@ -1,0 +1,196 @@
+\pagehead{DCXLVIII \quad / \quad 1}{Use the group spectrum at each segment}
+The obstruction in DCXLIII.7 is specific to the estimate for a free segment. We replace its diameter bound before taking products of contractions. For the fundamental representation of $SU(2)$ the normalized trace metric is the round unit metric on $S^3$, so $D_G=\pi$ and $\ell=\pi^2\sigma/2$. Use the ordinary cubic Wilson theory of DCXL.1 and the same definitions of $a,\delta,m$.
+
+\sub{Bounds in the physical sector}
+The rows below hold for all sufficiently small $a$ independently of spatial volume, and for the continuous-time stationary theory on the infinite spatial lattice. For the latter the spatial spacing is still one. The parameter $T$ refers to a raw bridge at stride $n=\lceil T/\delta\rceil$ before the limits.
+\[
+\begin{array}{ccccc}
+\toprule
+ g\ell\le m & h & \text{Upper budget }Q & T & E_{\min}\text{ at least}\\
+\midrule
+  1/12 &1/2 & .99&16&1/(2\ell)\\
+  1/16 &3/2 & .88&5&3/(2\ell)\\
+  1/24 &12/5& .80&4&12/(5\ell)\\
+  1/64 &1   & .16&6&1/\ell\\
+\bottomrule
+\end{array}                                                       \tag{S1}
+\]
+For each row the raw two-site bridge correlation at the indicated stride is below $.1$ on every finite torus. The last row prioritizes the spatial comparison budget over the energy and will be used in DCXLIX. The preceding row gives a stronger energy there.
+
+\sub{What changes}
+The value $m=1/12$ exceeds three times the $.026$ cutoff proved for the diameter estimate. The comparison machinery remains the same. The only change is the upper bound on a conditional row difference. The new estimate accounts for how the free link distribution approaches Haar, including its representation multiplicities.
+
+\pagehead{DCXLVIII \quad / \quad 2}{An estimate uniform over all characters}
+Write $\beta=\sigma/a$ and $w(u)\propto e^{\beta\cos\theta}$, with $\cos\theta=\Re\tr(u)/2$. In the irreducible representation with dimension $k+1$, $k\ge0$, the multiplier of convolution by $w$ is
+\[
+             \frac{I_{k+1}(\beta)}{I_1(\beta)} .
+\]
+Indeed Haar class measure is $(2/\pi)\sin^2\theta\,\dd\theta$. Insert the character $\sin((k+1)\theta)/\sin\theta$ divided by $k+1$. Before normalization the integral is $(I_k-I_{k+2})/(k+1)=2I_{k+1}/\beta$, by the cosine integral and recurrence for the modified Bessel functions.
+
+For $j\ge1$ set $r_j=I_{j+1}/I_j$. The integral of $e^{\beta u}(1-u^2)^{j-1/2}$ on $[-1,1]$ is proportional to $\beta^{-j}I_j$. Taking the logarithmic derivative identifies $r_j$ with the mean of $u$. Thus its derivative is a positive variance. Differentiating the ratio by the Bessel recurrence now gives
+\[
+       0<r'_j=1-r_j^2-\frac{2j+1}{\beta}r_j,\qquad
+       r_j<\exp\big(-\arsinh(3/(2\beta))\big).
+\]
+The multipliers are positive and bounded above by the $k$th power of this last bound. Since $\arsinh(3/(2\beta))/\delta\to3\pi^2/4>7.4$, the $b$-step multipliers are at most $z^k$ for $z=e^{-7.4t}$, $t=b\delta$, simultaneously for all $b\ge1$ when $a$ is small.
+
+\sub{Absolute convergence}
+Each character has magnitude at most its dimension. Fourier inversion, justified by the geometric bound, yields
+\[
+ \|w^{*b}-1\|_\infty\le R(t):=\sum_{k\ge1}(k+1)^2z^k
+                           =\frac{1+z}{(1-z)^3}-1.                \tag{S2}
+\]
+
+\pagehead{DCXLVIII \quad / \quad 3}{Restore the magnetic interaction}
+When $R(t)<1$, the oscillation of the free log kernel is at most $\log((1+R)/(1-R))$. Any prescribed neighboring paths on a segment introduce a log weight of oscillation at most $8(b-1)\beta_s$. This bounds the log oscillation of the additional integrated factor because every normalized free bridge averages between the same extrema. Terms depending only on arrival, including future weights, cancel from a row ratio up to a constant. Thus the comparison of DCXLIII works with
+\[
+ p(t)=
+ \begin{cases}
+  1,& R(t)\ge1\ \text{or }t=0,\\
+  \tanh(\artanh R(t)+4mt),&R(t)<1 .
+ \end{cases}                                                       \tag{S3}
+\]
+This function is continuous. The trivial price one can always be used at short times.
+
+Form $A_j$ by minimizing the product of these bounds over integer segment partitions as before. Put $s=h\delta$ and $q_h=12m\delta\sum_{j\in\mathbb Z} A_j e^{sj}$. We use the following variant of (W3),
+\[
+\begin{aligned}
+ B(t)&=\min_{1\le k\le6}p(t/k)^k,\qquad \xi=B(2),\\
+ \limsup_{\delta\downarrow0}q_h
+ &\le12m\int_0^2 B(t)
+ \left(\frac{e^{ht}}{1-\xi e^{2h}}+
+       \frac{e^{-ht}}{1-\xi e^{-2h}}\right)\dd t < Q .
+\end{aligned}                                                       \tag{S4}
+\]
+The arithmetic on page 4 includes $\xi e^{2h}<1$. To pass to the integral take $b=\lfloor2/\delta\rfloor$ and split each $j$ into whole blocks of $b$ and one remainder. On each use $k$ almost equal subintervals, omitting empty parts. As in (W3), continuity gives a uniform upper error tending to zero on the first block. The geometric sums for further blocks converge uniformly for sufficiently small $\delta$.
+
+\pagehead{DCXLVIII \quad / \quad 4}{An explicit bound after time refinement}
+For (S4) divide $[0,2]$ into $1{,}024$ equal cells. In each choose one legal $k$. Bound $R(t/k)$ at the left endpoint and $4mt/k$ at the right. For the argument of $\tanh$ in (S3) use the rational expression $(A-1)/(A+1)$ for its hyperbolic tangent, with $A=e^{8mt/k}(1+R)/(1-R)$. Bound the two exponential numerators at opposite ends and use an upper bound for $\xi$. Taylor bounds through order 90 with directed rounding as in DCXLIII give upper sums below $.987670,.873434,.794212,.151038$ in row order. The script checks the stated budgets with rational inequalities. Floating point chooses only among allowed partitions.
+
+\sub{Recheck the prefactor}
+The derivative bound on DCXLIII.4 was specific to its choice of $p$. Here $A_b e^{sb}<1$ for the whole block $b=\lfloor2/\delta\rfloor$ and small $\delta$. Consequently $A_j\le e^{2h}e^{-sj}$ for every $j\ge0$ by bounding the last remainder by one. The influence matrix applied to $e^{-si}$ is bounded above by $q_h e^{-si}$. Its positive inverse series gives a response at time $j$ per changed initial link of at most
+\[
+                     L_j=\frac{e^{2h-sj}}{1-Q}.                   \tag{S5}
+\]
+At $j=\lceil T/\delta\rceil$ this is below $.1$ in every row. The conditional pair argument of DCXLIII.6 applies. Taking roots over arbitrarily long times yields energy at least $h/\ell$.
+
+The passage in XXVIII, DCXXXVII.3--9, uses only a time-uniform spatial bound $q_0<1$, a time response decaying exponentially in physical units, the fixed-torus transfer limit and the unchanged single-link conditional density bound. These hold by (S4), (S5) and the original free diameter estimate for the density. We spell out the dependencies in the closing pages.
+
+\status{The higher rate here comes from the exact spectrum of the free link. No diagonalization of the interacting transfer was assumed.}
+
+\pagehead{DCXLVIII \quad / \quad 5}{Could exact influence constants suffice?}
+There is a stronger obstruction than the ceiling for the diameter formula. It uses the actual fundamental $SU(2)$ Wilson conditional law on the ordinary cubic lattice.
+
+Fix $\beta_s,\beta_t>0$. On a raw time interval of $N$ steps take common identity boundary slices. A column is the full interior path of one spatial link. Define the nonnegative matrix $C_N$ on link-time indices. For $e\ne l$ its entry at row $(e,i)$ and column $(l,j)$ is the supremum, over exterior histories differing only at $(l,j)$, of the total variation distance of the two time-$i$ marginal laws after resampling the entire $e$ column. Use zero for $e=l$. Positivity and continuity imply that using essential suprema in these coordinates gives the same value.
+
+Put $r(b)=I_2(b)/I_1(b)$ and $r_t=r(\beta_t)$. Let $F(u)=\Re\tr(u)/2$ on unit quaternions and set
+\[
+           d_s=\frac{\int|\sinh(\beta_s F)|\,\dd u}
+                        {\int\cosh(\beta_s F)\,\dd u}
+                 \ \ge\ r(\beta_s).
+\]
+The inequality follows by inserting $F$ in place of the sign of $F$. Write $\operatorname{spr}$ for spectral radius. We claim
+\[
+ \boxed{\displaystyle
+  \liminf_{N\to\infty}\operatorname{spr} C_N
+      \ \ge\ 12\, d_s\,\frac{1+r_t}{1-r_t} .}                   \tag{S6}
+\]
+The estimate is uniform over cubic tori of periods at least four.
+
+\sub{Scope}
+Any matrix of separate worst-case mismatch costs for such single-column comparisons must dominate $C_N$ entrywise. A nonnegative matrix with spectral radius greater than one cannot contract in any positively weighted maximum or sum norm. Different entries can have different maximizing environments. This leaves open a comparison that keeps those environments together.
+
+\pagehead{DCXLVIII \quad / \quad 6}{Cancel the four surrounding plaquettes}
+At fixed time the part of the magnetic log density involving the target link $U$ is, up to constants,
+\[
+                 \beta_s\,U\cdot(v_1+v_2+v_3+v_4).
+\]
+Each $v_k$ is the oriented product of the other three links around a touching face, with inversion if needed. These paths are mutually edge-disjoint on the stipulated torus. Each of the four unit quaternions can be chosen separately. In a given path any one of its three links can vary the entire product through the group while the other two stay fixed.
+
+At times other than $j$ make the four vectors cancel in opposite pairs. At $j$ make the three paths avoiding $l$ sum to zero, by taking three unit vectors at angles of $120$ degrees in a plane. In the remaining path change $l$ alone to make its product $+1$ or $-1$. Other factors independent of the target column cancel in its conditional normalization. In particular exterior temporal weights impose no constraint on this comparison.
+
+The two laws are exactly the free pinned link walk tilted only at $j$ by $e^{\pm\beta_s F(U_j)}$. Deep in the interval, on any fixed finite window, the free pinned walk tends to the stationary free walk with Haar marginal. Indeed each far convolution tends uniformly to one by the geometric multiplier bound on page 2, using $\arsinh(3/(2\beta_t))>0$ at fixed parameters. The bounded tilts preserve this convergence.
+
+\sub{A first response bound}
+In the limiting laws at $j$ the means of $F$ are $\pm r(\beta_s)$ by differentiation of the Haar integral. Its free multiplier is $r_t$. Reversibility gives means $\pm r(\beta_s) r_t^{|i-j|}$ at $i$ on either side. Half the difference is a lower bound for total variation since $|F|\le1$. This construction works for every neighbor and displacement with the same fixed exterior end slices. A sign reading improves the constant simultaneously at all displacements.
+
+\pagehead{DCXLVIII \quad / \quad 7}{A sharper response at every displacement}
+Reflect the scalar quaternion coordinate $F$ to $-F$, leaving the other three coordinates fixed. Call this map $R$. The free transition has density $p(x,y)$ proportional to $\exp(\beta_t x\cdot y)$. On the hemisphere $F>0$ its restriction to odd functions is the symmetric operator with kernel
+\[
+             L(x,y)=p(x,y)-p(x,Ry)\ge0
+\]
+against restricted Haar measure. Simultaneous reflection leaves the transition invariant. Since $LF=r_tF$, the kernel
+\[
+         Q(x,\dd y)=L(x,y)\frac{F(y)}{r_t F(x)}\,\dd y
+\]
+is Markov and reversible for the finite measure $\mu(\dd x)=2F(x)^2\dd x$ on this hemisphere.
+
+Put $A=1/F$, $B=\sinh(\beta_s F)/F$. Both are in $L^2(\mu)$, and $A$ decreases while $B$ increases as a function of $F$. For any integer $k\ge0$,
+\[
+ \langle A,(I-Q^k)B\rangle_\mu
+   =\tfrac12\int(A(x)-A(y))(B(x)-B(y))\,\mu(\dd x)Q^k(x,\dd y)
+   \le0 .
+\]
+Let $Z_s=\int\cosh(\beta_s F)\dd u$. The half difference of the tilted densities on page 6 is $\sinh(\beta_s F)/Z_s$. Propagating by $k$ steps and testing against $\operatorname{sign}F$ gives
+\[
+   \frac{r_t^k}{Z_s}\langle A,Q^k B\rangle_\mu
+         \ \ge\ \frac{r_t^k}{Z_s}\langle A,B\rangle_\mu
+         \ =\ r_t^k d_s .
+\]
+Indeed the propagated odd numerator is $r_t^k F Q^k B$ on the positive hemisphere. This also verifies the sign. The expression is a lower bound on total variation, with the factor of two already paid by taking the half difference.
+
+\pagehead{DCXLVIII \quad / \quad 8}{The obstruction survives reweighting}
+On a centered time window of length $k$ retain all spatial links. By page 7 the entries of this principal submatrix have limiting lower bounds given by the spatial link adjacency matrix times the temporal matrix
+\[
+        d_s\left[r_t^{|i-j|}\right]_{i,j=1}^k
+\]
+in tensor product. For fixed $k$ use entrywise monotonicity and continuity of spectral radius on finite nonnegative matrices. The spatial adjacency has constant degree twelve. The Rayleigh quotient of the constant temporal vector is $d_s[1+2\sum_{j=1}^{k-1}(1-j/k)r_t^j]$. Letting $k$ grow proves (S6). Positive diagonal similarities cannot change this spectral radius.
+
+\sub{Time refinement}
+The Haar density of $F$ is $(2/\pi)\sqrt{1-F^2}$. Thus $d_s=4\beta_s/(3\pi)+O(\beta_s^3)$. As $a\downarrow0$, $1-r_t\sim3a/(2\sigma)$ by the free increment covariance in XXVIII, DCXXXVII.3. Consequently
+\[
+ \liminf_{a\downarrow0}\liminf_{N\to\infty}\operatorname{spr} C_N
+       \ \ge\ \frac{64g\sigma}{3\pi}=\frac{128g\ell}{3\pi^3}.     \tag{S7}
+\]
+Thus for $g\ell>3\pi^3/128$ separate worst-case influence estimates fail even with exact marginal costs. The order of limits is part of the statement. The region between the sufficient range in (S1) and this obstruction has not been classified.
+
+Along an isotropic trajectory $\beta_t=\beta_s\to\infty$, already $r(\beta_s)\to1$ and the same-time spatial row is enough to obstruct contraction. More generally, if $\beta_t\to\infty$ and $\beta_s\beta_t\to\infty$, the lower bound in (S6) diverges by $d_s\ge r(\beta_s)$ and $r(b)\sim b/4$ at zero.
+
+\status{This is an obstruction to a proof method in the raw law. It is compatible with a positive physical mass gap. The configurations used to maximize different influences need not occur together.}
+
+
+\pagehead{DCXLVIII \quad / \quad 9}{Make all twelve responses occur together}
+A concern about (S6) is that its twelve worst environments may be incompatible. The following construction answers that concern for (S7). Let each spatial period be divisible by four. Choose a unit imaginary quaternion $J$ and give every positively oriented link at every interior time the value
+\[
+                   U_i(x)=J^{\sum_{a<i}x_a},\qquad i=1,2,3 .
+\]
+The assignment is periodic. All these elements commute, and the positively oriented plaquette in each plane $i<k$ has product $J$, by substitution. In the two parallel faces of a fixed plane incident on one link, the orientation that traverses the target link positively gives opposite fluxes $J$ and $J^{-1}=-J$. Thus the corresponding two staple vectors are negatives. The four staples of every link sum to zero.
+
+At one interior time $j$ negate just one link $l$. Each of the twelve neighboring links $e$ belongs to exactly one face containing $l$. Its sum of staples changes from zero to twice a unit vector, with a sign absorbed in the vector. For resampling any such column $e$, its two conditional laws are therefore the free bridge and a bridge tilted at $j$ by $\exp(2\beta_s\,U_j\cdot v_e)$ with $|v_e|=1$. This holds concurrently for every neighbor, from the same pair of configurations.
+
+In a central window take the long-interval limit as before. The sign test along $v_e$ has free mean zero. The odd part of the tilted density is the one on page 7 with $2\beta_s$ in place of $\beta_s$ after rotation. The even part remains even under propagation. Half the difference of sign means gives the simultaneous lower bound
+\[
+                         \tfrac12 d(2\beta_s)\, r_t^{|i-j|},
+ \qquad d(b)=\frac{\int|\sinh(b F)|}{\int\cosh(b F)} .             \tag{S8}
+\]
+Here the factor one half is needed since only one configuration is tilted. The linear term in $\beta_s$ is unchanged. The choice of the identity time boundaries poses no compatibility restriction, since only the interior slice plaquettes contribute to the conditional site tilts.
+
+\pagehead{DCXLVIII \quad / \quad 10}{A statement about the update itself}
+Consider the single-step Markov kernel which selects one spatial link $e$ with fixed probability $p_e>0$ and refreshes its whole interior time column from its exact conditional law. On the raw pinned paths use any Hamming cost
+\[
+               d_w(X,Y)=\sum_{e,i}w_{ei}\mathbf1_{X_{ei}\ne Y_{ei}},
+                          \qquad w_{ei}>0 .
+\]
+If
+\[
+       6\,d(2\beta_s)\frac{1+r_t}{1-r_t}>1,                     \tag{S9}
+\]
+then on all sufficiently long time intervals this kernel fails to contract $d_w$ in expected distance for at least one pair of starting configurations. This holds for every choice of the weights and scan probabilities, even with unrestricted couplings of the two moves.
+
+\sub{Proof}
+Take the pair on page 9 for source $(l,j)$. At that coordinate the two output marginals have total variation $1-p_l$ because refreshing $l$ uses identical exterior data. At any other link $e$, the no-update term is identical on both sides, so the marginal distance at time $i$ is $p_e$ times the conditional distance. Every coupling pays at least the sum of all weighted marginal distances.
+
+Restrict the sources and targets to a fixed central window and write $B$ for the matrix of these conditional distances from page 9, zero off spatial neighbors. If strict contraction held for all these pairs, the vector $v_{ei}=p_e w_{ei}>0$ would satisfy $B^\top v<v$ componentwise. This forces spectral radius below one by diagonal scaling. But by (S8) and the constant-vector calculation on page 8, one can fix a window large enough and then the end margins large enough to force spectral radius strictly above one under (S9).
+
+Since $d(2\beta_s)/2$ has the same first-order coefficient as $d_s$, this rules out one-step contraction for $g\ell>3\pi^3/128$ at small temporal spacing, followed by sufficiently long intervals. For $\beta_s=\beta_t=1$ the obstruction already holds, since $6d(2)\ge6r(1)>1$ by the series for $I_2/I_1$ and monotonicity. It persists at larger equal couplings. The conclusion concerns the auxiliary update. Multi-step comparisons, other distances and physical transfer gaps are different questions.
+

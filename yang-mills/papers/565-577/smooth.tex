@@ -1,0 +1,139 @@
+\pagehead{DLXIX \quad / \quad 1}{Every fixed polynomial spatial volume}
+Take the physical Wilson cylinder of XXII, DLII. Fix $0<\zeta\le1$, a finite exponent $M_0$, and let
+\[
+ \beta\ge r^{4+\zeta},\qquad L_{\min}\ge C_*r^{1+\zeta},\qquad
+ v\le r^{M_0},\qquad b\to\infty,\qquad b=o(r).
+\]
+For $bq\to p$ the joint limit of XXII (G1) on the 21 probes holds at every such coupling on every band $0<a<x$:
+\[
+ \boxed{b^5\ip{g_{S,q}}{(\Pi_{x/b}-\Pi_{a/b})g_{T,q}}
+      \longrightarrow\int_a^x H_{(p,iE)}(S,T)\,\dd E.}          \tag{Z1}
+\]
+Here $H$ uses the terminal sign of XXII, DLX.3. See DLXXVII.4 for the extension through zero on all 21 probes when $p\ne0$. For positive bands (Z1) includes the scalar $S=T=I$ at exactly zero spatial momentum. For that scalar the result extends to $a=0$ in coupling mean over $[\beta_0,2\beta_0]$, $\beta_0\ge r^{4+\zeta}$, and on sets of relative measure tending to one there. The latter assertion uses XXI (P1)--(P4). The extension from zero momentum to every grid momentum is in DLXXVII.1--2.
+
+\sub{An exterior estimate}
+Put $R=\lfloor r^{1+\zeta/8}\rfloor$, $B=\sqrt\beta$, and let $\Delta_h$ denote forward difference by $h$ in time. For every fixed $N$ there are fixed integers $m,C_N$ such that
+\[
+ \boxed{\sup_{1\le h\le r}|\E[Y\Delta_h^m W_S(0,0)]|
+                                  \lesssim_{N,S,\zeta} r^{-N}.}  \tag{Z2}
+\]
+Here $W_S$ is the local cell probe of XXII, DLX.1, and $Y$ is any unit second-norm test outside the spacetime box of radius $C_N R$ about the origin. Any larger fixed difference order works as well for large $r$. This estimate uses the fixed face moments and local variation identities. Its proof requires no pressure comparison.
+
+\pagehead{DLXIX \quad / \quad 2}{Translate a common root in time}
+Work in an unwrapped box of radius $C R$, with $C$ a fixed constant chosen after the finite expansion below. For a cell translated by $\tau$ in time, put the tree root at $(0,\tau)$ and use time first, followed by the three spatial axes. Let $X_i$ be the scaled log of face $i$ in this tree. All products below are contracted by tensors invariant under simultaneous adjoint rotations. Open color indices before contraction use an orthonormal basis. Two useful facts hold.
+\begin{itemize}
+\item All paths translate exactly if all labels and the root translate together. If the face labels instead stay fixed, changing the root along its time line rotates all those $X_i$ by one common conjugation. Indeed the extra time segments telescope before the first spatial step.
+\item By XIX, DXXIV.3 each transformed link in this box is a product of $O_C(R)$ signed face words in this same tree. The list translates with the link and root. All face labels on it stay inside the coordinate box spanned by the endpoints and the root, up to one step.
+\end{itemize}
+
+For a face $i$ set $g_i=\chi_{R,i}G_0\delta_i$ with a translated smooth cutoff equal to one through radius $3R$, zero past $5R$. Write
+\[
+ a_i=d^*g_i,\quad z_i=dg_i,\quad e_i=\delta_i-\Delta g_i .
+\]
+The lattice Green difference bounds of XVII, DV.3 give
+\[
+ \|a_i\|_1+\|z_i\|_1\lesssim R,\qquad
+ |a_i(x)|\lesssim(1+|x-i|)^{-3},\qquad
+ \|\Delta_h^l e_i\|_1\lesssim_l (h/R)^l .
+\]
+In the last norm one may shift either the source or the output. Indeed the cutoff commutator lives on the annulus, with $l$ further unit differences bounded by $C_lR^{-4-l}$, then telescope. The norm bound includes $l=0$. These coefficients are translation covariant.
+
+\pagehead{DLXIX \quad / \quad 3}{An integration rule on one log}
+For basis color $u$ use the common-tree field $D_i^u$ inserting $a_i(x)u/B$ at each link tail in the moving frame. Its Haar divergence is zero as in XX, Setup. If the tree path to that tail uses the varied link backwards, the insertion is equally a right insertion in the other endpoint frame. Denote the Wilson exponent by $M$. For exterior $Y$ and a product $P$ of further logs, integration by parts gives
+\[
+ \E[Y X_i^u P]=\E\big[Y\big((\langle e_i,X^u\rangle+F_i^u)P+D_i^uP\big)\big],
+ \quad F_i^u=X_i^u-\langle e_i,X^u\rangle-D_i^u M .
+\]
+One may first use smooth cylinder tests and then second-norm density. The insertion is supported away from $Y$.
+
+Fix a Taylor degree parameter $K$. In every fixed moment norm we have the following polynomial replacements, with constants depending on $C,K$ and the order. Coefficient size means the sum of absolute values over all labels, monomials and color indices, holding the input indices fixed.
+\[
+ \begin{array}{c|c|c}
+ \text{expression}&\text{coefficient size at order }1\le l<K
+                              &\text{remainder norm}\\ \hline
+ F_i^u & O(R(R/B)^l)&O(R(R/B)^K)\\
+ D_i^uX_j-(da_i)_j u & O((R/B)^l)&O((R/B)^K)
+ \end{array}                                                       \tag{Z3}
+\]
+The log degrees at order $l$ are at most $l+1$ and $l$, respectively. All new labels are within $5R+O(1)$ of an old label or on its associated strips. All coefficients translate when the input labels and root translate together. Contraction against an invariant tensor followed by summation over the insertion color again gives an invariant tensor. This follows from equivariance and invariance of the color metric, also for each Taylor coefficient. The leading derivative $(da_i)_j u$ has uniformly bounded size.
+
+\pagehead{DLXIX \quad / \quad 4}{Why the coefficient bounds suffice}
+For the first line of (Z3), summation by parts gives
+\[
+ F_i^u=\langle da_i,X^u\rangle-D_i^uM+\langle z_i,dX^u\rangle .
+\]
+In each action incidence the gradient is a scaled face log to first order, rotated by a bounded number of transformed links. More precisely $B\nabla V(\exp(X/B))$ is linear in $X$ with smooth coefficient depending on $X/B$, equal to identity at zero. For a cube use the ordered product of six signed faces transported to one corner, equal to identity. Take its local logarithm as in XIX, DXXIV.8. Factoring out one scaled log in its Taylor formula leaves smooth coefficients of the face increments and a bounded number of transformed links. At zero these give the signed incidence sum. Thus after subtraction or moving this sum across the equality, every error is a scaled face times a smooth coefficient vanishing at zero.
+
+In the derivative line the four direct insertions at identity give $(da_i)_j u$. The other direct terms use smooth coefficients vanishing at identity, with bounded weights. The path derivative contributes exactly
+\[
+ B^{-1}\Big[\sum_{x\in P_j}\pm a_i(x)u,X_j\Big],
+\]
+since tree edges are identity in the tree frame. The absolute path sum is bounded by the point decay along four segments.
+
+Replace each required link by its strip and each face word by $\exp(\pm X/B)$. Taylor expand by scaling all increments together. Order $l$ has at most $C_{C,K}R^l$ choices of factors with bounded coefficients before $B^{-l}$. Unitary products between differentiated factors have norm one, so the remainder is bounded in fixed moments by $C_{C,K}(R/B)^K$ using H\"older and the face moments. Use smooth local extensions of the coefficients. The cost on bad charts is smaller than this order by higher moments, since the sum of the strip distances is $O_m(R/B)$ and the original terms grow at most polynomially in $B,R$. Summing the action and cube arrays costs the additional $R$. This proves (Z3).
+
+\pagehead{DLXIX \quad / \quad 5}{Which indices must still be integrated?}
+Expand the uncentered cell probe in common-frame logs to fixed high degree, with error $O_m(r^{-N})$. For every vertex gauge-transform both loops together using the one tree rooted at the lower cell origin. Each transformed edge is a bounded strip here. Expand these entire words, retaining the path factors for both loops even when their lower corners differ. The potential starts at degree two and its prefactor is $B^2$. Thus degree $l\ge2$ costs $O_l(B^{2-l})$ and the constant from centering disappears under differencing.
+
+Mark each log active. At every stage integrate one active slot by page 3, in a fixed slot order independent of all locations. The other slots include those already marked inactive. Use these rules.
+\begin{itemize}
+\item The term $\langle e_i,X^u\rangle$ replaces the active slot by one inactive slot, with its own summed face label. The leading derivative on a second slot removes both slots.
+\item Every term in (Z3) of positive order costs at most $C_{C,K} R^2/B$ in absolute coefficient sum. The term replaces the integrated slot, and also the differentiated slot if there is one, by its polynomial. Mark all newly created logs active. The differentiated slot can have been inactive. Untouched slots keep their marks.
+\end{itemize}
+Stop a branch at no active slots or after $P_*$ positive-order steps. Since $R^2/B\lesssim r^{-\zeta/4}$, take $P_*\zeta/4>N$ and choose $K$ so $R(R/B)^K=O(r^{-N})$. The degree is bounded by the initial degree plus $K P_*$. Between positive-order steps the active count strictly decreases. Thus depth and the necessary box factor $C$ are fixed before taking $r$ large. All boxes fit since $R=o(L_{\min})$. Each step has bounded total coefficient size for fixed input, including the sum over the slot hit by a derivative. Iterating these row bounds and using fixed moments with $\|Y\|_2\le1$ bounds all discarded branches and remainders together by $O(r^{-N})$. No remainder is differentiated.
+
+\pagehead{DLXIX \quad / \quad 6}{Differentiate only the final smooth weights}
+At a retained terminal branch every remaining slot was created by an $e_i$ replacement and has never since been touched. In particular its label occurs in the coefficient only in its own factor $e_i(j)$. This assertion uses position-independent slot selection and keeps repeated face indices as separate slots. When an inactive slot is differentiated, its old label instead becomes an internal summation label. No smoothness in that internal label is needed.
+
+Reindex all internal labels relative to the translated root. All coefficients involving only these labels are independent of the translation $\tau$. This includes the old defect weights of slots that were later hit. Keep only the terminal labels $j_1,\ldots,j_k$ at fixed absolute positions. The resulting terms have the form
+\[
+ \sum_\gamma c_\gamma\sum_{j_1,\ldots,j_k}
+     \prod_{a=1}^k e_{i_a(\gamma)+\tau e_4}(j_a)\,
+       \E[Y\,\mathcal I_\gamma(X_{j_1},\ldots,X_{j_k})] .
+\]
+Here $\gamma$ records internal choices, and $\mathcal I_\gamma$ is a bounded invariant contraction. Keep contracted color tensors together, absorbing their norms into the coefficients. The absolute internal coefficient sum is bounded by the finite row bounds on page 5, omitting the terminal weights. By the common time connector on page 2 the contraction at fixed terminal labels is exactly independent of $\tau$. No translation is made in $Y$ or in the underlying law.
+
+The discrete product rule and the last estimate on page 2 bound an order $m$ difference of the displayed expectation by $C_m(h/R)^m$ after all summations. Terms with no remaining slots are constant. All root shifts fit the same box for fixed $m$ since $mr=o(R)$. Taking $m\zeta/8>N$ proves (Z2), including the finite differences of the discarded terms by the triangle inequality.
+
+\status{An inactive log is still part of the differentiated product. Ignoring a later derivative on that log would invalidate the translation argument.}
+
+\pagehead{DLXIX \quad / \quad 7}{Positive bands at prescribed coupling}
+Take $N>M_0+6$ and fix $m$ from (Z2). With $h=\lfloor b\rfloor$ apply $(-\Delta_h)^m$ to the lag covariance at $n/b\to u>0$ between $W_S$ and $W_{JTJ}$ as in XXII, DLX.2. The spatial Fourier sum outside radius $(C_N+10)R$ costs $O(vr^{-N})$ by (Z2) on the second reading with the first as exterior test, using its bounded second norm. Spatial separation suffices whatever the lag. After multiplication by $b^5$ this tends to zero.
+
+Inside that spatial radius each of the finitely many lags is handled separately. The local estimates of XXII, DLVII and DLX apply at every fixed multiple of $R$, since $B/R^{1.90}\to\infty$ and $L_{\min}/R\to\infty$. At displacement $(y,n+jh)$ the covariance is bounded by $C(1+|y|+n+jh)^{-8}$ by two collar projections. On compact rescaled spatial sets the joint Wick limit applies as $b=o(R)$. The dominated spatial sum therefore has the individual limits with factors $e^{-(u+j)E}$. Taking the signed combination gives
+\[
+ b^5\ip{g_{S,q}}{K^{n-1}(1-K^h)^m g_{T,q}}
+   \longrightarrow
+ \int_0^\infty e^{-uE}(1-e^{-E})^m H_{(p,iE)}(S,T)\,\dd E .
+\]
+For $S=T$ this is a positive measure argument. Push the transfer measure weighted by $b^5\lambda^h(1-\lambda^h)^m$ to $w=\lambda^h\in[0,1]$. Taking $n=1+(l+1)h$ gives all moments $l\ge0$ and hence weak convergence by polynomial approximation. On the fixed positive band the weight apart from $b^5$ stays bounded below and the limit has no endpoint atoms. Since $h/b\to1$, removal of the weight and polarization prove (Z1). The zero endpoint needs a separate argument.
+
+\pagehead{DLXIX \quad / \quad 8}{A residual at high temporal frequencies}
+At $q=0$ take the scalar cell $D$ and the residual $W$ of XX (U1) at radius $R$. These are the fields used in XXI (P1). The scale requirements there hold with slack $\zeta/8$ since $(1+\zeta/8)(4+\zeta/8)<4+\zeta$ and $(1+\zeta/8)^2<1+\zeta$. Use
+\[
+ F=S_{WW}(\omega,0),\quad S=S_{DD}(\omega,0),\quad A=S-F.
+\]
+The residual has second norm $O(R^{-4})$ per cell. Its covariance equals the scalar covariance outside the spacetime box of radius $20R+O(1)$. We claim
+\[
+ \int_{|\omega|\ge 2\pi/r} F(\omega)\,\frac{\dd\omega}{2\pi}
+                                                       \lesssim R^{-5}.   \tag{Z4}
+\]
+For $1\le h\le r$ the integral against $|1-e^{ih\omega}|^{2m}$ is the variance of the $m$th difference of the normalized uniform sum of $W$. Inside spatial radius $(C_N+30)R$ each term costs $O_m(R^{-8})$ by Cauchy--Schwarz, hence the subtotal is $O_m(R^{-5})$. Beyond that radius all covariances may be replaced exactly by those of $D$. Keep the $m$ differences in the second slot, expand those of the first, and apply (Z2) to bound the rest by $O(vr^{-N})$. This is $O(R^{-5})$ since $N>M_0+6$ and $5(1+\zeta/8)<6$.
+
+Average in $h$. For $2\pi/r\le|\omega|\le\pi$ the mean of $e^{ih\omega}$ has modulus at most $\pi/(r|\omega|)\le1/2$. Jensen then bounds the averaged multiplier below by a positive constant, proving (Z4). This applies for every coupling in the stated range.
+
+\pagehead{DLXIX \quad / \quad 9}{The zero endpoint for the scalar}
+By XXI (P1), $F(0)=\chi-c_*+O(R^{-4})$, $c_*=3d/2$. The lag coefficients of $A$ are bounded by $C(1+|n|)^{-5}$. Indeed the difference is supported in the spacetime box of radius $20R+O(1)$. Inside this box sum the separated covariance bound on page 7 over space, using fixed face moments at bounded distances. The residual adds $O(R^{-5})$.
+
+Apply the interpolation argument of XXII, DLIV.4 with $a=2\pi/r$. In $z=2(1-\cos\omega)$ the third divided differences of $S$ are nonpositive by temporal transfer. Interpolate at $0,\omega_1,5a$ with $2a\le\omega_1\le3a$. For $|\omega|\le a$ the last coefficient is nonpositive and all coefficients are bounded. The interpolation error of $A$ costs $O(a^4)$. Truncation at $|n|\le1/a$ costs $O(a^4)$ in tail, and the retained cosines have Chebyshev third derivative bound $O(n^6)$. Thus
+\[
+ F(\omega)\lesssim F(0)+F(\omega_1)+r^{-4}.
+\]
+Average in $\omega_1$ and integrate, using (Z4) to obtain
+\[
+ \Var\Big(v^{-1/2}\sum_y W(y,0)\Big)
+                   \lesssim r^{-5}+r^{-1}|\chi-c_*| .
+\]
+By XXI (P4) the coupling mean is $O(r^{-5})$. The absolute covariance of the normalized residual is bounded by this variance at every lag. Thus its coupling mean after scaling by $b^5$ vanishes, and the same conclusion holds uniformly on sets of relative measure tending to one by Markov's inequality. Restore the near cube as on page 7 at cost $O(R^{-5})$ per lag. The undifferenced positive moment argument now gives the scalar band law through zero, also for the averaged measures. At prescribed coupling the sufficient extra condition is $b^5|\chi-c_*|=o(r)$.
+
+\status{This argument fixes $M_0$ before choosing the difference order. Growing orders require control of both the expansion constants and the transfer weights.}

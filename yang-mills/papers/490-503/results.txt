@@ -1,0 +1,28 @@
+--- flags.py ---
+Two-sided marks: 912 conditional products, 12 variance forms, 48 directed spectral comparisons, 336 deterministic questions.
+--- defect.py ---
+Defect comparisons: 192 joint label kernels: 116 path bounds: 16
+--- coarse.py ---
+Rectangular coarse patch: 52 edges, 29 chord currents
+Fourier divergence and covariance checks: 4096 frequencies
+Green line sum 0.25273101, tested 7 collinear segments
+--- gauss.py ---
+Maxwell alias checks: 54 transverse smoothing cases: 56
+Angular subdivisions: 50 tensor comparisons: 150
+--- edge.py ---
+Trace filters: 96 Ritz pairs, 160 squared-minor tests, 256 leakage bounds.
+Chebyshev converse: 48 exact rational matches, 23 positive Markov pairs.
+--- path.py ---
+Conditional canonical correlations: 60 Gaussian blocks.
+Relative localization: 12 periodic laws, 65536 configurations each.
+Stationary window gap comparisons: 24 reversible transfers.
+--- censor.py ---
+First-return operators: 48 deficit brackets: 76 biased paths: 17
+--- tilt.py ---
+DI reflected exponential norms: 24 cyclic inequalities: 72 rare exits: 320
+DI adaptive comparisons: 25
+--- digits.py ---
+Nested letters: [258, 258, 258, 258, 258] 35 deletion comparisons, 140 power tests, 5 single-copy failures
+--- strong.py ---
+Transcript norm tests: 84 finite-ring first-return comparisons: 252
+All ten suites passed.

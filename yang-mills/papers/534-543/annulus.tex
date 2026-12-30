@@ -1,0 +1,102 @@
+\pagehead{DXXXVII \quad / \quad 1}{A second use of the residual at separated sites}
+At distinct sites the local derivative term in (U1) disappears. This permits a more precise calculation than the box norm comparison. Let $n$ be a separation scale tending to infinity with $n\le C r$. Take a fixed list of $k\ge2$ elementary faces $p_i$ whose mutual base distances in one embedded chart lie between $c n$ and $C n$, for fixed positive constants. Write
+\[
+                    \varepsilon=\min(1,\zeta)/40.
+\]
+Use $Y_i$ for a centered jointly Gaussian family of $d$-vectors with covariance $P_{p_ip_j}I_d$. The claim is
+\[
+ \left|\E\prod_{i=1}^k E_{p_i}^\circ-
+      \E\prod_{i=1}^k\left(\tfrac12|Y_i|^2\right)^\circ\right|
+           \lesssim_k n^{-4k-2\varepsilon}.                      \tag{A1}
+\]
+All constants here may depend on the fixed separation ratios. In particular
+\[
+ \boxed{\Cov(E_p,E_q)=\tfrac d2\,|P_{pq}|^2+
+                    O(n^{-8-2\varepsilon}).}                    \tag{A2}
+\]
+The error in (A2) is absolute, also for an entry whose principal term is zero. A comparison for individual separated faces needs accuracy at scale $n^{-8}$, much finer than (T1).
+
+\sub{Scale convention}
+Use the local construction (U1) anew at $t=\lfloor cn/100\rfloor$ with nonintersecting boxes of radius $6t$. All local powers can also be used on scale $R=\lceil n^{1+2\varepsilon}\rceil$ and its fixed multiples, with exponent $4\varepsilon$ in place of $\zeta$ in the hypotheses of XIX, DXXIV. Indeed
+\[
+ (1+2\varepsilon)(4+4\varepsilon)<4+\zeta,\qquad
+ (1+2\varepsilon)(1+4\varepsilon)<1+\zeta .
+\]
+Fixed factors in front of lengths are absorbed for sufficiently large $n$. This extra room will be used to compute moments of the annular observations.
+
+\pagehead{DXXXVII \quad / \quad 2}{Move each reading to its own shell}
+For $f_i=\delta_{p_i}$ set $g_i=\chi_{t,i}G_0 f_i$ with the usual cutoff, equal to one within $3t$ of the face and zero beyond $5t$. Set
+\[
+           e_i=f_i-\Delta g_i,\qquad T_i=\langle e_i,X\rangle .
+\]
+The $d$ components of $T_i$ initially use the coordinate frame at $p_i$. The shell test obeys $\|e_i\|_\infty\lesssim n^{-4}$, $\|e_i\|_1\lesssim1$ and $\|T_i\|_m\lesssim_m n^{-2}$ for each fixed moment order, by XIX (B3).
+
+Use subsets of the factors in the product one at a time. Every factor other than the one being replaced is measurable in its exterior. Each $R_{p_i}$ from (U1) therefore has zero pairing against the product of the remaining factors. Thus
+\[
+              \E\prod_i E_{p_i}^\circ=\E\prod_i W_{p_i}.
+\]
+For this smaller cutoff the calculation of (T5) gives
+\[
+ W_{p_i}=\tfrac12(|T_i|^2)^\circ+O_{L^m}(n^{-4-2\varepsilon}).
+                                                                    \tag{A3}
+\]
+In detail, the difference of the root residual $\tau$ from its shell component costs $O_m(\log(2n)/\sqrt\beta+n^2\log(2n)/\beta)$ by (T2) at the root. Both variables are $O_{L^{2m}}(n^{-2})$. The deterministic terms in the first derivative and Hessian cancel under centering. Their random parts and the chart error cost $O_m(1/\beta)$ at this root. These estimates give (A3). Products of the replacements have total error $O(n^{-4k-2\varepsilon})$ by H\"older.
+
+\sub{The issue with a common frame}
+The surviving variables are norms, so the entire group rotation of a single shell costs nothing. Transporting every constituent face along a different path may still change the sum. We check this cost before evaluating moments jointly.
+
+\pagehead{DXXXVII \quad / \quad 3}{Align the shells without losing their scale}
+Choose a common root in the $O(n)$ region, use a fixed coordinate order, and connect each local root to it by a coordinate path. Conjugate $T_i$ by the corresponding connector. For each summand, comparing its path with the common coordinate path gives a closed word with a bounded number of straight segments of total length $O(n)$. Express the word in the common frame.
+
+The change-of-frame calculation of XIX, DXXIV.8--9, at $\alpha=3/2$ gives
+\[
+ \left\|\operatorname{Ad}_{\rm connector} T_i
+             -\langle e_i,X^{\rm common}\rangle\right\|_m
+ \lesssim_m \frac1{\sqrt\beta}+\frac{n^2\log(2n)}{\beta}
+ \lesssim_m n^{-2-2\varepsilon}.                                \tag{A4}
+\]
+Here are the details relevant to this use of the calculation. The path logarithm to first order is $\beta^{-1/2}$ times a signed sum of $O(n^2)$ faces of bounded multiplicity in that row. The multiplicity claim follows because distinct steps in a straight segment sweep strips with distinct step coordinates. The dyadic product estimate in XIX controls the logarithm error by $O_m(n^2\log(2n)/\beta)$ and the squared path distance by the same bound. The linear rotation is a Lie bracket with the original face in the common frame. After summation its matrix has $O(n^4)$ rows with coefficients bounded by $Cn^{-4}$ and $O(n^2)$ columns per row. Only different colors pair. Equation (B8) of XIX at $\alpha=3/2$ costs $O_m(1)$ before the factor $\beta^{-1/2}$. The quadratic remainder is summed with $\|e_i\|_1\lesssim1$.
+
+The squared norm is rotation invariant. Using H\"older again, (A3) now holds with all $T_i$ in a single frame. The change is estimated for the whole sum in a shell. An absolute bound on each separate rotation would lose the gain needed at separation $n$.
+
+\pagehead{DXXXVII \quad / \quad 4}{Evaluate the annular moments}
+Work in the common frame. Put $f=n^2e_i$ in any one color, and $Y_f=\langle f,X\rangle$. For the finite family of tests the moment norms are bounded by (B3). Take
+\[
+  g=\chi_R G_0 f,\quad a=d^*g,\quad z=dg,\qquad
+  h=f-\Delta g .
+\]
+Here the cutoff is centered at the common root. On its outer shell $\|h\|_\infty\lesssim n^2/R^4$, so $\|\langle h,X\rangle\|_m\lesssim_m n^2/R^2$ by (B3). In the inner ball of radius $C n$, $|a|+|z|\lesssim n^{-1}$ by summing the kernel of order $-3$ against $|f|\lesssim n^{-2}$. On larger dyadic shells of radius $s$ the bound is $C n^2/s^3$, also on the cutoff shell by the product rule. Apply (B10) at $\alpha=3/2$, with both length parameters comparable to $s$ and $J=Cn^2$, starting at $s\asymp n$. Since $\Delta g=da+d^*z$, this gives
+\[
+ \|Y_f-D_a(\beta S)\|_m\lesssim_m
+ n^2/R^2+n^2\log(2R)/\sqrt\beta+n^2R^2\log(2R)/\beta
+ \lesssim_m n^{-2\varepsilon}.                                  \tag{A5}
+\]
+For another test $f'$ from the list, $da=Pf$ on its support. The derivative of each transported log differs from the linear insertion by at most $C_m n\|a\|_\infty/\sqrt\beta$ in moment norm. Indeed the transport differentiates along at most $Cn$ links, multiplying a scaled log, and the local derivative error is bounded by the transformed link distances and the log chart error. Thus
+\[
+ \|D_aY_{f'}-\langle f',Pf\rangle\|_m
+           \lesssim_m n^2/\sqrt\beta\lesssim_m n^{-2\varepsilon}.
+\]
+The projection acts separately in each color. The estimate allows different colors in the derivative and the test.
+
+\pagehead{DXXXVII \quad / \quad 5}{The cross terms are unchanged}
+Using (A5) and the product rule, for any fixed length list, repetitions allowed,
+\[
+ \E Y_{f_1}\cdots Y_{f_l}
+ =\sum_{j=2}^l\langle f_j,P f_1\rangle
+                \E\!\prod_{i\ne 1,j}Y_{f_i}+O_l(n^{-2\varepsilon}).
+\]
+H\"older controls each replacement. Since $\|f_i\|_2\lesssim1$, induction compares all these moments with the centered Gaussian moments with covariance $\langle f_j,Pf_i\rangle$ at the stated accuracy. This includes products centered using the actual second moments, by expanding the centerings.
+
+For the unscaled scalar shell tests, if $i\ne j$,
+\[
+ \boxed{\langle e_i,P e_j\rangle=P_{p_i p_j}.}                    \tag{A6}
+\]
+Indeed $P\Delta=\Delta P=dd^*$ has finite range. In expanding $e_i=\delta_{p_i}-\Delta g_i$ and $e_j=\delta_{p_j}-\Delta g_j$ every term containing a $g$ vanishes by the separation of the supports, including after one more application of $\Delta$. This uses the two disjoint cutoffs on page 2, independently of the larger cutoff on page 4.
+
+In a product of centered Gaussian squares each pairing that joins the two legs of a single square is removed by its centering. Thus only (A6) enters the answer. Rescaling by $n^{-4k}$, then using (A3)--(A4), proves (A1). For $k=2$ the two pairings give (A2). For $k=3$ the result is
+\[
+ \E E_{p_1}^\circ E_{p_2}^\circ E_{p_3}^\circ
+     =dP_{p_1p_2}P_{p_2p_3}P_{p_3p_1}+O(n^{-12-2\varepsilon}).
+\]
+\status{There is no estimate here with a uniform constant as two centers merge relative to the other separations. The box result (T1) addresses a different summation problem.}
+

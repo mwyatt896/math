@@ -1,0 +1,15 @@
+Upstream c1bb5a5566b2bad9d593980d470439f815895317
+SOURCES.sha256 SHA-256 c15ffe5e8ca808f5748170c2f3910a6000cf4a01c0757ece91bd5b5bf65e60f9
+Checked upstream source entries 37673
+Pinned plausible e12c1910fe855cbfc38803cd4e55543906d5fa62
+Pinned LeanSearchClient c5d5b8fe6e5158def25cd28eb94e4141ad97c843
+Pinned importGraph 7e9612bf0b9ee66db3cb5b9988a35afc706f5a12
+Pinned proofwidgets 6e311e2a844da9b2cc3971187df2fe0066947b93
+Pinned aesop a7dbf0c63b694e47f425f3dcddbc0e178bb432d3
+Pinned Qq 38d591e778f100aec9762bb582f9c7f55f50e9dc
+Pinned batteries 023ce7d62a0531e22a5331e20b587817a80d49ff
+Pinned Cli 88679d088c9720c27ebdf2ba4dafe17341747f94
+Pinned mathlib 81a5d257c8e410db227a6665ed08f64fea08e997
+Project modules in Existence.Solution source closure 9997
+Lines in these project modules 1021995
+Checked toolchain leanprover/lean4:v4.32.0

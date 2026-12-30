@@ -1,0 +1,184 @@
+\pagehead{DLXX \quad / \quad 1}{An inverse moment from the fourth reflection}
+Take the three odd probes of XXII, DLVIII, under the hypotheses of DLX.1. Write $e=-\log\lambda$ for lattice energy, $\mu_q$ for the matrix spectral measure of the terminal vectors $g_{i,q}$ on $0<e<\infty$, and
+\[
+ A_n(q)=\big(\ip{g_{i,q}}{K^n g_{j,q}}\big)_{ij},\qquad n\ge0.
+\]
+The vacuum does not contribute. An eigenvalue zero may be omitted from positive powers. We first prove, uniformly in spatial momentum, for $1\le r\le t$,
+\[
+ \boxed{\displaystyle
+   \sum_{n\ge 20r}\tr A_n(q)\lesssim r^{-4},\qquad
+   \sum_{n\ge0}\tr A_n(q)\lesssim1.}                           \tag{H1}
+\]
+Neither assertion follows from convergence of bounded energy bands alone.
+
+At radius $r$, take the spatial Fourier sum $H$ of a single exterior prediction as on DLVIII.4. By (O3), $\E|H|^2\lesssim r^{-5}$. For a temporal separation $m>20r$ the covariance $c_m$ of this sum equals that of the original readings by two conditionings. Indeed the collars are separated in time at every spatial displacement. By odd time reflection it equals $-(A_{m-1})_{ii}\le0$.
+
+For any $N$, positivity of the variance of $N^{-1/2}\sum_{j=0}^{N-1}H(j)$ gives
+\[
+ 2\sum_{20r<m<N}(1-m/N)(A_{m-1})_{ii}
+          \le (40r+1)\E|H|^2 .
+\]
+Send $N$ to infinity by monotone convergence. For the entire sum repeat this argument on the original reading, whose covariance has that sign at every $m\ge1$ by DLVIII.6. Its spatial Fourier variance is bounded by the three spatial reflection estimates of DLVIII.4 at width one and the fixed face moments. This also handles bounded $r$. Summing over $i$ proves (H1).
+
+\pagehead{DLXX \quad / \quad 2}{An estimate down to arbitrarily small energy}
+Let $b\ge1$ and $\nu_{b,q}(I)=b^5\mu_q(I/b)$. For every $X>0$,
+\[
+ \boxed{\displaystyle
+   \int_{(0,X]}\frac{\tr\dd\nu_{b,q}(E)}{E}
+                  \lesssim (X+b/t)^4 .}                          \tag{H2}
+\]
+Indeed the left side is $b^4\int_{(0,X/b]}e^{-1}\tr\dd\mu_q(e)$, where $e^{-1}$ is reciprocal energy. If $X\le b$, set $r=\min(t,\lfloor b/X\rfloor)$. On this interval,
+\[
+ \sum_{n\ge20r}\exp(-ne)=\frac{\exp(-20re)}{1-\exp(-e)}
+                   \ge \exp(-20)/e.
+\]
+Use (H1). For $X>b$ use the second bound in (H1) and the full geometric series.
+
+Now let $b\to\infty$, $b=o(t)$. For every fixed $x>0$, with the matrix density $\mathcal D$ of XXII (O5),
+\[
+ \sup_q\left\|\int_{(0,x]}\frac{\dd\nu_{b,q}(E)}{E}
+           -\int_0^x\frac{\mathcal D(E,bq)}{E}\,\dd E\right\|\to0.  \tag{H3}
+\]
+In fact $0\preceq\mathcal D(E,p)\preceq CE^4 I$ uniformly, including the jump at the cone. On $(0,\delta]$ both contributions have limiting upper bound $C\delta^4$ by (H2). On $(\delta,x]$ approximate $1/E$ by steps and use (O5). At zero momentum (H3) gives $d x^4 C_0/(768\pi^2)$ in the notation of DLIX.1.
+
+The same argument permits any bounded continuous multiplier on a bounded interval. Exponential decay permits an unbounded interval by (H2) on successive unit intervals. For example the total probe $Q=\sum_i Q_i$ at rest satisfies, for each $u>0$,
+\[
+ b^4\sum_{n\ge\lceil bu\rceil}\ip{g_{Q,0}}{K^n g_{Q,0}}
+       \longrightarrow \frac{3d}{32\pi^2u^4}.
+\]
+Indeed multiply $\dd\nu/E$ by $\exp(-\lceil bu\rceil E/b)(E/b)/(1-\exp(-E/b))$, which converges locally uniformly to $\exp(-uE)$.
+
+\pagehead{DLXX \quad / \quad 3}{Control of the entire positive-time operator}
+Fix $u_0>0$. On $L^2([u_0,\infty);\mathbb C^3)$ consider the Hankel operators with kernels
+\[
+ \begin{aligned}
+ \mathcal H_{b,q}(u,v)&=b^5 A_{\lfloor bu\rfloor+\lfloor bv\rfloor}(q),\\
+ \mathcal H_p(u,v)&=\int_0^\infty \exp(-(u+v)E)\mathcal D(E,p)\,\dd E .
+ \end{aligned}
+\]
+For large $b$ the lattice kernel uses only strictly positive powers. Both are positive trace class. Uniformly over allowed momenta,
+\[
+       \boxed{\displaystyle\sup_q
+       \|\mathcal H_{b,q}-\mathcal H_{bq}\|_{1}\to0,}             \tag{H4}
+\]
+where $\|\cdot\|_1$ denotes trace norm. The comparison covers arbitrary temporal profiles in the unit ball on this whole half-line.
+
+Write $f_E(u)=\exp(-uE)$ and $f_{b,E}(u)=\exp(-\lfloor bu\rfloor E/b)$. The lattice operator is the integral of $|f_{b,E}\rangle\langle f_{b,E}|\otimes\dd\nu_{b,q}(E)$. The limit uses $f_E$ and $\mathcal D\,\dd E$. For $b\ge 2/u_0$ both squared norms are bounded by $\exp(-u_0E)/E$. Thus the trace costs at the two ends can be made arbitrarily small in the limit by (H2) and the density bound. This also proves trace class.
+
+On a compact energy interval away from zero, the vectors converge in $L^2$ uniformly in $E$, since $1\le f_{b,E}/f_E\le\exp(E/b)$. The corresponding rank-one operators converge uniformly in trace norm by the two-term product difference. Approximate the continuous limiting rank-one function by steps in that norm and use (O5) for each matrix coefficient. Positivity bounds the step errors by the uniform error times the total trace mass there. This proves (H4).
+
+\status{The direct sum over spatial momenta converges in operator norm difference by the supremum. A trace norm over that entire sum would introduce the number of spatial modes.}
+
+\pagehead{DLXX \quad / \quad 4}{At the endpoint of the controlled range}
+Set $b=t$ and take any sequence of momenta $q$ with $tq$ bounded. Put $\dd\sigma_t(E)=\dd\nu_{t,q}(E)/E$. Equation (H2) bounds its trace mass on every compact interval. Along a subsequence it converges vaguely on $[0,\infty)$ to a positive matrix measure $\sigma$ with polynomial growth. An atom at zero is allowed. For every $u>0$,
+\[
+ \begin{aligned}
+ t^4\sum_{n\ge\lceil tu\rceil}A_n(q)&\longrightarrow
+                \int_{[0,\infty)}\exp(-uE)\,\dd\sigma(E),\\
+ t^5 A_{\lceil tu\rceil}(q)&\longrightarrow
+                \int_{[0,\infty)}E\exp(-uE)\,\dd\sigma(E).
+ \end{aligned}
+\]
+Use the multipliers on page 2 and the uniform exponential tail bound. A zero atom appears only in the first limit. The second limit is nonzero and has a universal short-time coefficient. More precisely,
+\[
+ \boxed{\displaystyle
+     X^{-4}\sigma([0,X])\longrightarrow
+                  \frac{d}{768\pi^2}C_0\qquad (X\to\infty).}     \tag{H5}
+\]
+For any sequence of continuity points $X_j\to\infty$, select indices $t_j$ far enough along the subsequence that $t_j\ge jX_j$ and the masses through $X_j$ differ from their limits by at most one in norm. Take $b_j=t_j/X_j$. The rescaled masses $X_j^{-4}\sigma_{t_j}([0,X_j])$ are exactly the left integral of (H3) with $x=1$. Since $b_jq\to0$, (H3) proves (H5) there. Squeezing between adjacent continuity points of relative distance tending to zero proves the full assertion.
+
+In particular the second limit above, multiplied by $u^5$, tends to $d C_0/(8\pi^2)$ as $u\downarrow0$. Indeed the measure $I\mapsto u^4\sigma(I/u)$ converges on compact sets to $(d C_0/192\pi^2) E^3\,\dd E$ by (H5), and (H2) controls the exponential tail. This fixes the high-energy growth without fixing the bottom of the support.
+
+\pagehead{DLXX \quad / \quad 5}{A local measurement in proposed physical units}
+Let $\alpha\downarrow0$ denote a proposed lattice spacing. Suppose $\alpha t\to\infty$, so that $b=1/\alpha=o(t)$ and $L_{\min}/b\to\infty$. Take $h\in C_c^\infty(\R^3)$ with $\widehat h(0)\ne0$. Use the total odd probe and the terminal vector $F_b$ of
+\[
+ b\sum_y h(y/b) Q(y,0).
+\]
+This is the spatial Riemann sum for the normalization $\alpha^{-4}Q$. For $u>0$,
+\[
+ \lim\ip{F_b}{K^{\lfloor bu\rfloor}F_b}
+  =\int_0^\infty \exp(-uE)\rho_h(E)\,\dd E,\qquad
+ \rho_h(E)=\frac{d}{64\pi^2}\int_{\R^3}
+      |\widehat h(p)|^2(E^2-|p|^2)_+^2\frac{\dd^3p}{(2\pi)^3}.       \tag{H6}
+\]
+Indeed the weights $b^{-3/2}h(y/b)$ have bounded squared sum, and $F_b$ has the additional factor $b^{5/2}$. Use (O5) on bounded bands and (H2) for exponential tails. Distinct momenta are orthogonal. On compact $p=bq$ sets, the unitary grid coefficients of the weights are $b^{3/2}(\widehat h(p)+o(1))/\sqrt v$, uniformly by Riemann summation. Here $\widehat h(p)=\int h(y)e^{-ip\cdot y}\dd^3 y$. On each bounded band the limiting integrand vanishes for $|p|$ above the upper endpoint. The grid volume $(2\pi b)^3/v$ gives (H6) by the row sums of (O5).
+
+Changing variables $p=Ew$ gives
+\[
+ \rho_h(E)\sim \frac{d|\widehat h(0)|^2}{1680\pi^4}\,E^7
+             \quad(E\downarrow0)
+\]
+since $\int_0^1 r^2(1-r^2)^2\dd r=8/105$. For a test in all four coordinates, replace $F_b$ by $\int f(s) K^{\lfloor bs\rfloor}F_b\,\dd s$ with $f$ smooth of compact support in $(0,\infty)$ and integral one. The spectral density gains the squared absolute Laplace transform of $f$ by the same argument. This gives finite norm in the limit and leaves the leading term at zero unchanged. The resulting limiting correlation is asymptotic to $3d|\widehat h(0)|^2/(\pi^4 u^8)$ at long time.
+
+Any extra multiplicative factor yielding a finite nonzero limit at one such separation must have squared modulus tending to a positive constant. Contact terms have disjoint supports here. Thus a continuum reconstruction retaining this centered channel with such normalization cannot have a positive gap. The scaling $\alpha t\to\infty$ and survival of this channel in physical Yang--Mills theory remain unproved.
+
+\pagehead{DLXX \quad / \quad 6}{What a change of units can conceal}
+If $\alpha t\to0$, (H2) at $b=1/\alpha$ instead gives $C(X+1/(\alpha t))^4$. The following transfer examples show why the preceding estimates cannot on their own decide a physical gap in this regime.
+
+Take $\alpha L_{\min}\to\infty$ as well, and at each lattice momentum use the matrix measure
+\[
+ \dd\mu_q(e)=\mathbf1_{\{\sqrt{|q|^2+r_t^2}<e\le1\}}
+                          \mathcal D(e,q)\,\dd e .
+\]
+For any prescribed $m>0$ take $r_t=m\alpha$. For the gapless example take $r_t=\alpha^2$. Round energies up to a mesh $\delta_t=o(\alpha)$, retaining the full matrix weights. Each atom is a positive Gram matrix. Realize it by three terminal vectors projected to the corresponding eigenspace, using an orthogonal sum over atoms and momenta and adjoining a simple vacuum. This gives finite positive self-adjoint transfers. They need not arise from Wilson links.
+
+The estimate $\mathcal D(e,q)\preceq C e^4 I$ gives (H1) by summing a geometric series, and rounding up can only reduce those sums. For $b=o(t)$ the unrounded scaled density is
+\[
+ \mathbf1_{\{\sqrt{|bq|^2+(br_t)^2}<E\le b\}}
+                     \mathcal D(E,bq).
+\]
+Here $br_t\to0$. On any bounded band the missing interval above the cone has length at most $br_t$ and rounding affects endpoints by at most $b\delta_t$. Thus (O5) holds uniformly, as do (H2)--(H4). At $b=1/\alpha$ the same calculation gives the cutoff $E>\sqrt{|p|^2+m^2}$ or $E>|p|$, respectively. At rest the first excitation energies divided by $\alpha$ tend to $m$ and zero.
+
+\sub{A separate test of the inverse moment}
+To either example add a rest atom at $a_t=o(1/t)$, $a_t>0$, with matrix weight $a_t t^{-4}I$. It costs $O(t^{-4})$ in (H1) by geometric summation and $o(1)$ in (O5). It adds $I$ at zero to the limit of $\sigma_t$ on page 4. Its contribution to $\int E^{-2}\dd\nu_{t,0}(E)$ is $I/(ta_t)$, which diverges. Thus the first inverse estimate admits a zero atom after weighting and does not imply a second inverse estimate.
+
+\status{Both examples obey the stated spectral estimates. Distinguishing their low energies in Wilson theory requires information at physical time separations. The examples make no claim about Wilson locality, the full field algebra or continuum existence.}
+
+\pagehead{DLXX \quad / \quad 7}{A rate for the trace norm}
+Here is a quantitative addendum using the positive-lag estimate (U4) proved in DLXXI below. Put $R=t/b$, $\delta=.019$ and
+\[
+ \varepsilon_b=b^{-\delta}+R^{-4}\log(2R).
+\]
+In the regime of (H4) we obtain
+\[
+ \boxed{\sup_q\|\mathcal H_{b,q}-\mathcal H_{bq}\|_1
+       \lesssim_{u_0}\varepsilon_b\log^2(2/\varepsilon_b).}       \tag{H7}
+\]
+First replace the sampled exponentials on page 3 by exact ones. The trace cost is $O_{u_0}(1/b)$ since their pointwise difference is bounded by $(E/b)\exp(-(u-1/b)E)$, and (H2) bounds the integral of $\exp(-u_0E)$ against the trace mass.
+
+Write $k(s)$ for one entry of the continuous kernel difference, evaluated at $u+v=s$. Define
+\[
+ M_0(s)=\sup_{s/2\le w\le 3s/2}|k(w)|,\qquad s\ge 2u_0 .
+\]
+On $s\le 40R$, (U4) for the odd probes gives
+\[
+ M_0(s)\lesssim_{u_0} b^{-\delta}s^{-5-\delta}
+                       +R^{-4}s^{-1}+R^{-5}.
+\]
+Indeed sandwich the lattice Laplace matrix at $w$ between its two neighboring grid values by positivity. The limiting matrix changes by $O(s^{-6}/b)$ between those values by the density bound. This is absorbed by the first term.
+
+Above $40R$, bound both kernels by their positive traces at $s/2$. The integral there costs $O(R^{-4})$. For the lattice this follows from (H1), since $b^4\int \exp(-20te)\tr\dd\mu_q(e)/e\lesssim (b/t)^4$, and the continuum trace decays as $O(s^{-5})$. Consequently $\int_{2u_0}^\infty M_0(s)\dd s\lesssim_{u_0}\varepsilon_b$.
+
+\pagehead{DLXX \quad / \quad 8}{Two derivatives suffice on a half-line}
+For $s\ge2u_0$ the periodic function
+\[
+       F_s(z)= k\big(s(1+\tfrac12\cos z)\big)
+\]
+is analytic on a neighborhood of $|\Im z|\le1$. On this strip it is bounded by $M_1(s)$, the sum of the two positive trace transforms at $(1-\frac12\cosh 1)s$. This function has bounded integral by (H2). On the real line the bound is $M_0(s)$. For $0<h<1$ the bound at heights $|\Im z|\le h$ is $M_0(s)^{1-h} M_1(s)^h$. Indeed in the upper half of the strip multiply by $\exp(iz\log(M_1/M_0))$ and use the maximum principle with periodic modulus. Reverse the sign in the lower half. Vanishing bounds follow by continuity.
+
+Since $F_s''(\pi/2)=s^2 k''(s)/4$, Cauchy's inequality on a circle of radius $h$ and H\"older's inequality give
+\[
+ \int_{2u_0}^\infty s^2|k''(s)|\,\dd s
+        \lesssim_{u_0} h^{-2}\varepsilon_b^{1-h}.
+\]
+Take $h=1/\log(2/\varepsilon_b)$ for all sufficiently large indices.
+
+To see why this controls the trace norm, use
+\[
+ k(u+v)=\int_{2u_0}^\infty (s-u-v)_+\, k''(s)\,\dd s .
+\]
+The boundary terms vanish by the Laplace representation, since $k(s)$ and $s k'(s)$ tend to zero by dominated convergence. For each $s$, the triangular kernel has the factorization
+\[
+ (s-u-v)_+=\int_0^s \mathbf1_{u<r}\,\mathbf1_{v<s-r}\,\dd r .
+\]
+It is therefore an integral of rank-one operators of total trace norm at most $\int_0^s\sqrt{r(s-r)}\,\dd r\lesssim s^2$. Integrating and summing the nine matrix entries proves (H7). The small loss comes from differentiating a Laplace transform whose difference is small on the positive real axis.

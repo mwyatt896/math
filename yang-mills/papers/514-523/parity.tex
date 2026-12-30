@@ -1,0 +1,80 @@
+\pagehead{DXV \quad / \quad 1}{Reflection determines the worst frequency}
+Assume $F$ has parity $\sigma_i=\pm1$ under reflection through the middle of its patch along each active axis. A real function of the real trace of a square has all signs positive. Work one axis at a time. Write $n$ for its number of sites, $D$ for its pitch, $w<D$ for the patch width and $G$ for the normalized Fourier sum on the transverse subgrid. For $1\le j<n$ the equal-time correlations have the form
+\[
+             \langle G,\tau_{j}G\rangle=\sigma_i a_j,\qquad
+ a_j=\int_0^1\frac{x^{j-1}+x^{n-j-1}}{1+x^{n-2}}\,\dd\nu(x),
+                                                                    \tag{3}
+\]
+with $\nu$ positive of mass $a_1$. At exponent zero take $0^0=1$.
+
+\sub{Derivation using the actual spatial transfer}
+Close time into a finite ring. In the direction under consideration let $P$ denote the full Wilson transfer, with eigenvalues $\lambda_u\ge0$ in a real basis. Let $A$ be the spatial insertion over $w$ steps for $G$, including half weights at both ends. Reflection reverses the slab, interchanges its end slices and inverts reversed links, so $A^{\mathsf T}=\sigma_i A$. Reflection leaves transverse phases unchanged. With $Z=\tr P^{nD}$, the trace with the conjugate insertion gives
+\[
+       a_j=Z^{-1}\sum_{u,v}|A_{uv}|^2
+          \lambda_v^{jD-w}\lambda_u^{(n-j)D-w}.
+\]
+This is XVII, DXI.2 with the parity imposed. The two positive spacings remove zero eigenvalues. Pair $(u,v)$ with $(v,u)$, set $x=(\min(\lambda_u,\lambda_v)/\max(\lambda_u,\lambda_v))^D$, and weight by the pair's contribution at $j=1$. This proves (3), including equal levels. At fixed grid the mass stays bounded by the transverse squared norm. Take a weak subsequential limit on $[0,1]$ as the time ring grows. All functions in (3) are continuous. No limiting eigenbasis is needed.
+
+\pagehead{DXV \quad / \quad 2}{The recursion on the spatial axes}
+Let $d_i$ be the average of $M(q)$ over the current frequency $q_i$, keeping the transverse frequencies fixed. It is the squared norm of the corresponding sum of exterior predictions on just the transverse subgrid. By (1),
+\[
+  M(q)=d_i+\sigma_i\sum_{j=1}^{n-1}a_j\cos(jq_i).
+\]
+For $\sigma_i=-1$, positivity at $q_i=0$ gives $\sum a_j\le d_i$ and hence $M(q)\le2d_i$. For $\sigma_i=+1$, $M$ is maximal at zero and decreases as the absolute signed frequency increases. Indeed for $0<x<1$ the sum of $(x^j+x^{n-j})\cos(jq_i)$ for $1\le j<n$ is
+\[
+ \frac{(1-x^n)(1-x^2)}{1-2x\cos q_i+x^2}-(1+x^n)
+\]
+at grid frequencies. Divide by $x(1+x^{n-2})$ and take limits to get the assertion for (3). Thus, writing $m_i=\min(n_i,N_i-n_i)$ with residues $0\le n_i<N_i$, we obtain
+\[
+ M(q)\le\delta\prod_{i=1}^{l}
+ \begin{cases}
+     2 &\sigma_i=-1,\\
+     N_i/\min(N_i,1+2m_i)&\sigma_i=+1.
+ \end{cases}                                                      \tag{4}
+\]
+For the even step, count the frequencies closer to zero or tied. Each averaging operation deletes one axis. The remaining correlations are those of the subgrid, since the local exterior prediction uses only its own boundary. Iteration ends at $\delta$.
+
+\sub{No missing plane for the even test if zero is controlled}
+For $\|F\|_2=1$, $\delta<1$ and all signs positive,
+\[
+ \sup_q \frac{\Chat_{2a}(q)}{\Chat_0(q)}
+      \le 1-\frac{1-\delta}{\Chat_0(0)} .
+\]
+This follows from (1) by monotonicity of $M/(1-\delta+M)$. Translation invariance diagonalizes both forms. The same bound holds for any linear combination of translates. For this family, an upper bound on just one static variance would suffice for fixed fractional loss.
+
+\pagehead{DXV \quad / \quad 3}{A sector with no volume restriction}
+If all signs are negative then $M(q)\le2^l\delta$ everywhere. Thus the lag covariance of any normalized coefficient sum of a bounded unit reading in this sector is $O_k(h^{-2})$, independently of the array size. This includes $q=0$.
+
+For an explicit example in three axes take a $2h$ by $2h$ by $h$ box. Subdivide its top and bottom into $h$-squares indexed by signs $u,v$ of the two halves and $w$ of the face. Take
+\[
+                   F=\operatorname{sgn}\sum_{u,v,w=\pm1}
+                              uvw\, V(W_{uvw}).
+\]
+Reflection in any axis negates the sum. Face inversion preserves $V$. The sum is analytic and nonzero as a function, since changing a single exterior edge from identity can affect just one face. Its zero set has Haar measure zero on the connected link manifold, hence also Wilson measure zero. Consequently $F$ has mean zero and variance one. It cancels common scalar changes by construction.
+
+\sub{Different local readings at different sites}
+For bounded readings $G_j$ of the same template, each odd in all active axes, let $A=\sum_j\tau_j G_j$ and $\delta(G)=\|\E[G\mid\OO]\|^2$ at the template root. Then
+\[
+ \langle A,K^{2a}A\rangle\le 2^l\sum_j\delta(G_j),\qquad
+ \|A\|^2\ge \sum_j(\|G_j\|^2-\delta(G_j)).
+\]
+Indeed put $G(q)=N^{-1/2}\sum_j e^{iq\cdot j}G_j$. The normalized Fourier translates of $G(q)$ at momentum $q$ sum to $A$ and are mutually orthogonal, also in the form of $K^{2a}$. Apply (4) separately and use Parseval for the template prediction operator. The lower bound follows by conditional independence. This allows nonlinear operations inside the box and arbitrary spatial weights. Joint nonlinear functions of multiple boxes require another argument.
+
+\pagehead{DXV \quad / \quad 4}{An estimate for a general reading}
+A patch need not have definite parity. Reflect its rectangular bounding box in each active axis, using the reflected interval mesh when necessary. All reflected readings depend on links inside the same interior. Write $F=\sum_{\sigma}F_\sigma$ for the sign projections of the reflection group, computed by averaging the reflected readings with the corresponding signs. Linearity of exterior projection and Parseval on this finite group give
+\[
+ \sum_\sigma\delta(F_\sigma)=2^{-l}\sum_{\mathcal R}\delta(\mathcal R F)
+ \le C_k\|F\|_\infty^2 h^{-2}.
+\]
+Although a projected reading can involve a union of meshes, (3) uses only its support and reflection parity. Each individual reflected mesh satisfies XVII (11). The common exterior may stay fixed since it surrounds the bounding box, and its local kernel does not depend on the mesh.
+
+By the triangle inequality followed by Cauchy--Schwarz on (4),
+\[
+ \Chat_{2a}(q)\le M(q)\le
+ C_k\|F\|_\infty^2 h^{-2}\prod_{i=1}^l
+       \left(2+\frac{N_i}{\min(N_i,1+2m_i)}\right).                \tag{5}
+\]
+For $|1-e^{iq_i}|\ge\kappa>0$ on every axis this costs $O_k(h^{-2}\kappa^{-l})$ for uniformly bounded readings. In three dimensions XVII (18) with difference order six gave $O_k(h^{-1}\kappa^{-18})$. Formula (5) also records the price of a zero component rather than dividing by zero.
+
+\sub{What remains after the recursion}
+In a parity component, average out every odd axis at cost two each. For each remaining even axis set its frequency to zero to maximize the answer. Thus the remaining tests are uniform sums on subgrids using only the even axes of each component. Discarding all coordinate planes by counting their frequencies would leave precisely those tests unresolved.

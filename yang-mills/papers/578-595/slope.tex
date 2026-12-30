@@ -1,0 +1,75 @@
+\pagehead{DXCIV \quad / \quad 1}{Invert the three spatial axes together}
+We can go beyond (C12). The flux on a time boundary is a function of spatial links alone. Its quadratic part on a constant spatial two-form vanishes. Indeed simultaneous inversion of the three spatial axes preserves every component of that two-form. The face orientation changes sign.
+
+For detail, realize the constant field to first order by straight edges in the linear gauge of DLXXX.3, taking coordinates about the face center. Inversion preserves the resulting linear connection. At the flat configuration the flux and its differential vanish. Its quadratic on these directions must be its own negative by the transformation rule on DLXXX.5. In the common tree the linearized face logs are exactly the prescribed constant values. This proves the cancellation for the sum of the quadratic coefficients in the fine letters, at every $s$. It need not hold separately for a pair of letters.
+
+\sub{Evaluate the variation across the face}
+In the leading term of (C8) let $T_i$ be the radius-$b$ smooth defect at letter $i$, in the common tree. Choose a reference position $o$ per orientation. The deterministic coefficients of $T_i-T_o$ have sup norm $O(sb^{-5})$ and lie in a box of radius $O(b)$. Indeed the defect is the translate of $\delta_0-\Delta(\chi_b G_0\delta_0)$ with the indicated orientation. Its first difference is $O(b^{-5})$ by the smooth cutoff and Green difference estimates on the shell. Telescope through $O(s)$ positions.
+
+Apply XXI (C1) in the form of XXII, DLVI.1 to these deterministic coefficients in that same tree. This gives
+\[
+      \|T_i-T_o\|_4\lesssim (s/b)b^{-2},
+             \qquad \|T_i\|_4+\|T_o\|_4\lesssim b^{-2}.
+\]
+Replacing both factors by their reference readings costs $O((s/b)b^{-4})$ in second norm for each pair. The sum of the reference products is zero by the constant-field identity. No separate rotations of the two factors were made.
+
+\pagehead{DXCIV \quad / \quad 2}{The boundary flux is smaller than first order}
+Keep the cylinder hypotheses of DXCIII, and use $\eta=.04$. We obtain the improved version of (C10) for the centered exterior prediction
+\[
+ \boxed{\|\E[b(F)\mid\mathrm{exterior}]\|_2
+          \lesssim \frac{s^4}{\beta b^4}\left(\frac{s}{b}+b^{-\eta}\right).}
+                                                                    \tag{C13}
+\]
+Here $b(F)$ denotes the flux, $b$ the observation scale. To check the spare power, move the split of the two proofs to $s=b^{.70}$. The quadratic error on DXC.4 saves $.05$. Below the split $s^2/B\le b^{-.50}$, so the cubic estimate of DXC.5 saves $.50-.44=.06$ and the remainder saves more.
+
+Above this split, DXCIII.4 still saves $s^2\ge b^{1.40}$ on initial labels instead of the required $b^{.89}$. The other steps are unchanged. For $d'=2$ and $3\le k\le6$ the left side of the exponent inequality on DXCIII.6 is at least $4.45$ against at most $4.40$. For $k\ge7$ its slack is at least $.225(5)-.44-.10(5)=.185$. For $d'\ge3$ the slack is larger. The ratio of the Taylor error to $s^4 B^{-2}b^{-4}$ is at most $s^8b^4 B^{-10}\le b^{-7}$.
+
+Let $\mathcal F_h=(4\pi^2\beta/d_\rho)\widetilde g_h$, so $\mathcal F_1=Z_1$. On $P_b=\Pi_{x/b}$ the sum of fluxes now gives
+\[
+ \boxed{b^{5/2}\|P_b(\mathcal F_h-Z_1)\|_2
+               \lesssim_x (h/b)(b^{-\eta}+h/b).}                  \tag{C14}
+\]
+Indeed each summand on DXC.6 costs $C_x(s/b)(b^{-\eta}+s/b)$. Sum dyadically. The rescaled rough error is $O(b^{5/2}h^{21/2} B^{-10})=O((h/b)b^{-6})$ by the modified rectangle estimate. Comparing directly with $Z_1$ avoids the fixed error in (C9).
+
+\pagehead{DXCIV \quad / \quad 3}{The first variation is the transfer generator}
+Take $2\le h=o(b)$ dyadic and compatible, including a fixed $h$, and let $b=o(t)$ as above. On the projected band write $U=b(-\log K)$, so $0<U\le x$. Define
+\[
+       w_h=b^{5/2}P_b Z_h,\qquad \delta_h=(h-1)/b.
+\]
+By the exact multiplier on DXC.2 we have
+\[
+ Z_h=A_h(K)\mathcal F_h,\qquad A_h(K)=\frac1h\sum_{j=0}^{h-1}K^j.
+\]
+On the band, $A_h=I-\delta_h U/2+O_x((h/b)^2)$ in operator norm by Taylor's inequality for $e^{-jU/b}$. The norm of $w_1$ is bounded by (C11). Since $h/(h-1)\le2$, (C14) proves
+\[
+ \boxed{\left\|\frac{w_h-w_1}{\delta_h}+\frac12 U w_1\right\|
+                  \lesssim_x b^{-\eta}+h/b .}                     \tag{C15}
+\]
+This is a difference quotient in each cylinder's own Hilbert space. No identification of those spaces across couplings is assumed.
+
+\sub{A first correction in band weight}
+By (C11) at $h=1$ the spectral measures of $w_1$ in $U$ converge weakly on $[0,x]$ to $d u^4\,\dd u/(64\pi^2)$, with $d$ the Lie dimension. Thus
+\[
+ \boxed{\lim\frac{b^5}{\delta_h}
+   \left(\|P_b Z_h\|^2-\|P_b Z_1\|^2\right)
+                   =-\frac{d x^6}{384\pi^2}.}                    \tag{C16}
+\]
+Indeed the cross term in (C15) gives minus the first moment and the square of the change costs $O_x(\delta_h^2)$ before division. The subtraction at $h=1$ matters. Weak convergence alone gives no such rate of approach to the limiting weight.
+
+\pagehead{DXCIV \quad / \quad 4}{Separate a rotation from a change of size}
+Let $\gamma_h$ be the absolute normalized inner product of $w_h$ and $w_1$. Both norms have the same strictly positive limit by (C11). A second consequence of (C15) is
+\[
+        \boxed{\lim\frac{1-\gamma_h^2}{\delta_h^2}
+                                      =\frac{5x^2}{1008}.}        \tag{C17}
+\]
+Project (C15) orthogonally off $w_1$ and square the norm. After division by $\|w_h\|^2$ the limit is one quarter of the variance of $u$ under the probability density $5u^4/x^5$ on $[0,x]$. Its mean is $5x/6$ and its second moment $5x^2/7$. This argument requires only a first-order vector estimate. A first-order scalar estimate on norms alone would not determine (C17).
+
+\sub{Remove the effect of where the slab ends}
+To leading order the loss arises from averaging different distances to the terminal slice. Evolve the fine probe forward by half the extra width using the spectral calculus. On the band,
+\[
+   b^{5/2}\|P_b(Z_h-K^{(h-1)/2}Z_1)\|_2
+            \lesssim_x (h/b)(b^{-\eta}+h/b).
+\]
+This follows from (C14) because the exponential at the mean of $0,\ldots,h-1$ agrees with their averaged exponentials to first order. Fractional powers here are a spectral comparison. There is no assertion of a half-step Wilson action.
+
+\status{The measured change has a sign and a first-order coefficient even for $h=2$. Its leading contribution is fixed by time averaging. Isolating the interaction at fixed $h/b$ requires information beyond that coefficient.}

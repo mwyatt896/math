@@ -1,0 +1,193 @@
+\pagehead{DLI \quad / \quad 1}{A sharper pressure comparison}
+Return to the original $r,\zeta$ of XX with $B=\sqrt\beta\ge r^{2+\zeta/2}$. Use the actual XX (U1) decomposition. The following estimate concerns the compact part of the spectrum, normalized as in XX with sums over all displacements. The subscript $0$ here means all four frequencies zero.
+\[
+ \boxed{
+ \sup_\theta|S_{RW}(\theta)|\lesssim r^{-4},\qquad
+ (S_{DD}-S_{WW})(0)=c_*+O(r^{-4}),\quad c_*=3d/2.}              \tag{P1}
+\]
+The second assertion follows from the first and XX (U2), since $S_{DD}-S_{WW}=S_{RD}+S_{WR}$. This controls the difference even if both full spectra contain a large common peak.
+
+Fix an elementary face $p$. For the moment let $D_i$ denote the radius $r$ variation at face $i$ in its own frame and one fixed color. Over $i$ within $Cr$ of $p$ set
+\[
+ d_1(F)=\left(\sum_i\|D_i F\|_m^2\right)^{1/2},
+ \qquad d_2(F)=\sum_i\|D_i^2F\|_m
+\]
+at any fixed moment order $m$. XX (T4) gives
+\[
+ \E[R_i F]=\tfrac12\sum_u \E[2\tau_i^u D_i^u F+(D_i^u)^2 F].
+\]
+As $\|\tau_i^u\|_2\lesssim r^{-2}$, the sum of absolute pairings over these $i$ costs $C(d_1(F)+d_2(F))$ by Cauchy--Schwarz. For $F=W_p$ all other pairings vanish for large enough fixed $C$ by (U1). We prove the required derivative bound below. Passing from faces to cells costs only a constant.
+
+\pagehead{DLI \quad / \quad 2}{Take derivatives in the original roots}
+In the test use a common tree rooted at $p$. As on DXLVIII.2, let $O_{ix}$ rotate the original direction of $D_i$ into that tree, now with no initial rotation of the color. With $k(z)=(1+|z|)^{-3}$ and $l(z)=(1+|z|)^{-4}$, the neighboring estimate from XIX (B2) gives
+\[
+ \|O_{ix}-O_{iy}\|_m\lesssim |x-y|\sqrt r/B,\qquad
+ |a_i(x)|\lesssim k(i-x),\quad |J_{ji}|\lesssim l(i-j).
+\]
+$J_{ji}=(da_i)_j$ has bounded two-norm as an operator. Subtract the restricted curl projection. The difference is confined to distances between $cr$ and $Cr$ with bounded absolute row and column sums.
+
+For a fixed local stencil at $j$ within $Cs$ of $p$, $1\le s\le Cr$, take $\Phi_{ij}$ as on DXLVIII.4. Then
+\[
+ \sum_i\Phi_{ij}^2\lesssim s,\qquad
+ \sum_i k(i-j)\Phi_{ij}\lesssim1
+\]
+by convolution and straight segments. Each insertion direction is frozen under its own flow by the same-color identity. Differentiating the paths gives first and second derivative bounds $C\Phi_{ij}/B$ and $C\Phi_{ij}^2/B^2$ for each transformed stencil link. For the scaled log,
+\[
+ \begin{split}
+ D_i X_j&=J_{ji}O_{ij}u+O_m(\sqrt r\, k(i-j)/B)+[H_{ij},X_j],\\
+ H_{ij}&=B^{-1}\sum_{x\in P_j}\pm a_i(x)O_{ix}u,\qquad
+ d_2(X_j)\lesssim B^{-1}+s/B^2 .
+ \end{split}
+\]
+The second derivative bound sums the direct term $Ck^2/B$, the mixed term $Ck\Phi/B$ and the two transport terms of order $\Phi^2/B^2$ in moment norm.
+
+\pagehead{DLI \quad / \quad 3}{A bounded linear test on the original scale}
+For deterministic coefficients in the $Cr$ box,
+\[
+ \|\langle b,X\rangle\|_m+d_1(\langle b,X\rangle)\lesssim_m\|b\|_2.
+                                                                    \tag{P2}
+\]
+Indeed let $M_m$ be the best constant for just the first term. In the derivative of a unit test replace $O_{ij}$ by $O_{ii}$ in the leading expression. The cost is $O(h\log(2r))$, $h=r^{3/2}/B$, by absolute convolution. The common rotation then permits the operator bound on $J$. The other direct error costs $O(h)$. Grouping the path terms as on DXLVIII.3 costs $O(h M_m)$. Rotate the colors of $D_i$ to the common root for integration by parts, with divergence $O(1/B)$ as on DXLVIII.1. At the original radius the point error is $O_m(r^{-2})$. The moment inequality now gives $M_m\lesssim_m 1+\sqrt{1+hM_m}$, proving (P2) for even $m$, then all fixed orders.
+
+\sub{Differentiate the local coefficient test}
+For $F_j$ as in (R2), and coefficients on the $Cs$ box with $\|b\|_2\lesssim1/s$ and $\|b\|_1\lesssim s$, set $Z=\sum_j b_j\langle F_j,X_j\rangle$. We claim
+\[
+ d_1(Z)\lesssim\log(2r)/B,\qquad d_2(Z)\lesssim s(s+\sqrt r)/B^2.   \tag{P3}
+\]
+For the first derivative on $X_j$, the three terms on page 2 cost together
+\[
+ C\frac{\sqrt s}{B}\left(\frac{\log(2r)}s+
+                   \frac{\sqrt r}B+\frac{s^{3/2}}B\right).
+\]
+Use $\|F_j\|_m\lesssim\sqrt s/B$ and the Hilbert--Schmidt bound $Cs^{5/2}$ for $\Phi$. The $k$ convolution from the smaller box costs $Cs$ by Young nearby and the squared tail $O(s^{-2})$ per column outside a larger box.
+
+\pagehead{DLI \quad / \quad 4}{The skew cancellation in the second derivative}
+Linearize $D_i F_j$ as on DXLVIII.5. Its error costs $C_m\sqrt s\,\Phi_{ij}/B^2$, contributing $Cs^2/B^2$ to $d_1(Z)$. In the principal term replace $O_{ix}$ by $O_{ii}$. After replacement apply (P2) at fixed $i$ in each color, since the common rotation has bounded entries. This costs $C\sqrt{s}\|b\|_2/B$ by the column sums of $\Phi^2$. For the difference group by path edge, use (P2) for the deterministic subsets and the rotation bound $Ch$ at doubled moment order. The cost $Chs^{3/2}\|b\|_2/B$ is $O(1/B)$. This proves the first estimate.
+
+In $d_2(Z)$ the two unmixed terms cost $C(s+\sqrt s)/B^2$ per $j$ before weighting, by page 2 and bounded first two derivatives of $F_j$. In the mixed term the path and direct errors from $D_iX_j$ cost $C(s+\sqrt r)/B^2$ by the two sums on page 2. The linearization remainder of $D_iF_j$ paired with the leading term costs $C\sqrt s/B^2$.
+
+For one principal pair, skew-adjointness gives
+\[
+ \langle L_j O_{ix}u,O_{ij}u\rangle
+       =\langle L_j(O_{ix}-O_{ij})u,O_{ij}u\rangle .
+\]
+Its total cost over $i$ and each path is bounded by
+\[
+ \frac{C\sqrt r}{B^2}\sum_{x\in\mathcal P(j)}
+   (1+|x-j|)(l*k)(x-j)\lesssim \sqrt r/B^2.
+\]
+Indeed $l*k$ is bounded by $C k(z)\log(2+|z|)$ by dyadic splitting. The weighted kernel is summable on each straight piece. Multiplying by $\|b\|_1$ proves (P3).
+
+\pagehead{DLI \quad / \quad 5}{Recover the missing two powers}
+In the decomposition of $\tau_p$ on DXLIX.3 with $t=r$, the shell reading $T$ has $d_1(T)\lesssim r^{-2}$ by (P2) and $d_2(T)\lesssim B^{-1}$ by page 2. For the other terms differentiate the exact local expansions underlying (R4). On dyadic radius $s$ the array one- and two-norms cost $Cs$ and $C/s$. Prefix rotations minus identity give tests (P3). For cube brackets keep both short transports. Pairing with a fixed color writes each as one scaled log times a smooth coefficient containing the other unscaled log and rotations. Its identity differentials are skew brackets.
+
+All remainders are $B$ times smooth functions vanishing through degree two in the face words, with bounded smooth local multipliers. For the action use $\operatorname{grad}V-\ell$, and for the cube use the smooth log of the ordered identity product minus the linear and pair terms. Thus values, first and second stencil derivatives cost $O_m(B^{-2}), O_m(B^{-1}), O_m(1)$ by face moments. The link derivative bounds give costs $Cs^{3/2}/B^2,Cs^2/B^2$ after the shell weights. Summing with (P3),
+\[
+ \begin{split}
+ d_1(\tau_p)&\lesssim r^{-2}+\log^2(2r)/B+r^{3/2}/B^2,\\
+ d_2(\tau_p)&\lesssim B^{-1}+r^2/B^2 .
+ \end{split}
+\]
+Both are $O(r^{-2})$ using the original slack. For $L$ of DXLIX.4 the quartic potential remainder has first and second link derivatives $O_m(B^{-1}),O_m(1)$ at the root. For the remaining terms the first differential vanishes at identity. Each face costs $Cs k(p-j)^2/B^2$ in both derivative sums by page 2 and (B2), including the root term at $s=1$. The dyadic sum converges. Thus $d_1(L)+d_2(L)\lesssim r^{-4}$. Since $W_p=(L+\sum_u\tau_u^2/2)^\circ$, the product rule and XX's $\|\tau_p\|_m\lesssim r^{-2}$ prove (P1).
+
+\pagehead{DLI \quad / \quad 6}{Coupling selection before infinite volume}
+Let $p(\beta)=v^{-1}\log\Lambda$ for the physical top level and $\chi=\beta^2 p''=S_{DD}(0)$. Write $\mathcal A$ for the uniform mean over $[\beta_0,(1+\delta)\beta_0]$ with $\beta_0\ge r^{4+\zeta}$, $0<\delta\le1$. From (P1) and $\chi-c_*=S_{WW}(0)+O(r^{-4})$,
+\[
+ \boxed{\mathcal A\left(|\chi-c_*|+S_{WW}(0)\right)
+                                  \lesssim r^{-4}/\delta .}        \tag{P4}
+\]
+Indeed by XIX (P1), $-\beta p'=c_*+O(r^{-4})$. Integrating $\beta^2p''$ once gives the difference of $\beta^2p'$ at the endpoints divided by $\delta\beta_0$, minus $2\mathcal A(\beta p')$. Thus $\mathcal A\chi=c_*+O(r^{-4}/\delta)$. Use nonnegativity of $S_{WW}(0)$. This improves the local error from XX (L2). It gives no pointwise upper bound at a prescribed coupling.
+
+\sub{Select one fixed-spacing limit}
+Fix $\delta=1$ and $r$. Along any sequence of cylinders with all spatial sides tending to infinity, Fatou gives a coupling in this interval with $\liminf|\chi-c_*|\le C r^{-4}$. Pass to a subsequence attaining that liminf and extract a weak limit of local link configurations as in XX, DXLII.3. Translation invariance and all fixed local identities pass. The limits at different $r$ may use different couplings and subsequences.
+
+The axial argument of XX (U6) gives $S_{DD}\le\chi$ before taking the limit. Consequently the infinite-lattice cell spectrum has a density $S\le c_*+Cr^{-4}$ by testing finite coefficient arrays. Set $A=S_{DD}-S_{WW}$ in the limit. This is a trigonometric polynomial by locality. Thus $F=S-A$ is the residual density, nonnegative almost everywhere, with integral $O(r^{-8})$ in normalized frequency measure. We know $A(0)=c_*+O(r^{-4})$.
+
+\pagehead{DLI \quad / \quad 7}{An additional reflection test}
+For the rest of DLI assume that the limiting two-point kernel of $D$ is reflection positive across each plane $x_i=x_j$ exchanging two spacetime axes. Precisely, for the reflection $\Theta$ and all finitely supported complex arrays $a$ in layers $x_i-x_j\ge1$, require
+\[
+          \sum_{x,y}\overline{a_x}a_y\,\Cov(D(\Theta x),D(y))\ge0 .
+                                                                    \tag{P5}
+\]
+The cell centers are shifted equally in every axis. These are extra inequalities. Ordinary axial reflection positivity has already been used and does not supply this step.
+
+\sub{Why the hypothesis is physically meaningful}
+For one pair, take instead tori with periods generated by $L(e_i-e_j)$, $L(e_i+e_j)$ and large ordinary periods on other axes. The two cuts at difference $0$ and $L$ separate. Fix links lying in the cuts. Each plaquette crossing a cut connects opposite on-plane vertices by two length-two paths $U,V$ exchanged by reflection. Its factor, apart from a positive constant, is
+\[
+    \exp\!\left[(\beta/d_\rho)\Re\tr\rho(U)\rho(V)^*\right].
+\]
+This is a positive kernel in the two half paths by the exponential series of the real inner product. Products of these kernels and the two mirrored half weights give a nonnegative reflected integral. A cell in layer one may touch the cut but remains in the closed half. This proves (P5) for the corresponding tilted limits.
+
+For our selected state it would suffice to prove agreement of the scalar pair functions with those limits for each pair of axes. Equality of the laws is unnecessary. An ordinary periodic torus need not have two separating diagonal cuts. We have no proof of that pair-function comparison.
+
+\pagehead{DLI \quad / \quad 8}{A bound along one frequency line}
+Write $k$ for the four angles, $d_{ij}=e_i-e_j$ and $M_{ij}$ for averaging over $k+u d_{ij}$ with uniform circle measure. Under (P5), almost everywhere,
+\[
+ \boxed{F(k)\le C\left(r+
+            \frac{1}{|\sin((k_i-k_j)/2)|}\right)M_{ij} F(k).}      \tag{P6}
+\]
+To see this, set $k_i=\alpha+u,k_j=\alpha-u$, fixing $2\alpha$ modulo $2\pi$ and the other angles. Denote the line Fourier coefficients of $S$ by $a_n$. Then $[a_{m+n+2}]_{m,n\ge0}$ is positive semidefinite almost everywhere. Indeed write a point in layer $n$ as $(l+n,l)$ in these two axes. Its phase is $(2l+n)\alpha+nu$. Reflection keeps $2l+n$ and reverses $n$. Taking finite tangential sums with the phase offset $n\alpha$, normalized on increasing boxes, gives these matrices by Fej\'er convergence at Lebesgue points. Equivalently one may test arbitrary tangential trigonometric polynomials in each layer and then localize. A change $\alpha\mapsto\alpha+\pi$ conjugates by alternating signs.
+
+The coefficients are bounded on the chosen line. The positive Hankel sequence therefore has representation $a_{n+2}=\int_{[-1,1]} x^n\,\dd\sigma(x)$. Indeed moment positivity constructs a polynomial inner product. For each polynomial $p$, the seminorms of $x^j p$ are bounded and log-convex by Cauchy--Schwarz, hence nonincreasing. Multiplication by $x$ descends to a self-adjoint contraction and the spectral measure of the constant polynomial gives $\sigma$.
+
+\pagehead{DLI \quad / \quad 9}{Accumulate three directions}
+Take even $N>40r$ with $N=O(r)$. Above this index the Fourier coefficients of $F$ and $S$ on the line agree since $A$ has spatial and temporal range at most $20r$. The positive-frequency tail at Abel radius $0<\rho<1$ equals
+\[
+    \int\frac{(\rho e^{iu})^N x^{N-2}}{1-\rho x e^{iu}}\,\dd\sigma(x)
+\]
+up to conjugation. The denominator has modulus at least $|\sin u|$. The mass of the numerator without its phase is at most $a_N\le M_{ij}F$ by evenness of $N$ and $F\ge0$. Each low coefficient has modulus at most $M_{ij}F$ as well. Taking both tails and the Lebesgue limit proves (P6).
+
+Write $k=(\omega,q)$ with temporal angle first. For almost every $q$ with $|q_i|\le1/(100r)$ we get
+\[
+ \int_{|\omega|\ge1/r}F(\omega,q)\frac{\dd\omega}{2\pi}
+                     \lesssim r^3\int F\lesssim r^{-5}.            \tag{P7}
+\]
+Start with the time axis. In turn add each spatial axis via (P6), pairing it with the largest absolute circular angle already reached. The added angle has size $\le1/(100r)$. The pair sum is preserved, so after averaging one of the two angles has size at least half the former maximum minus $1/(100r)$. At all three steps the difference before averaging is bounded below by $c/r$. Each step costs $Cr$.
+
+There are at most six possible trees of choices. Expand by the choices made, then drop the indicators against the nonnegative integrand. For any one tree the three edge differences together with the time unit vector form an integer basis of determinant $\pm1$ by eliminating leaves. Thus integrating the three line variables and the starting time angle gives the whole Haar integral. All replacements hold almost everywhere by Fubini and translation invariance.
+
+\pagehead{DLI \quad / \quad 10}{Keep the lowest temporal frequencies}
+Average $F,S,A$ over a symmetric spatial probability density supported on $|q_i|\le1/(100r)$, then let these densities concentrate at zero with $r$ fixed. Write bars for these averages. They are even in time by simultaneous inversion. For $z=2(1-\cos\omega)$, $\bar S(z)$ has nonpositive third divided differences on positive nodes. Indeed the spatial density is the squared Fourier modulus of a unit $\ell^2$ array. Approximate by finite arrays in $\ell^2$. XX (L4)--(L5) or the bounded density and the positive transfer moments give
+\[
+ \bar S(z)=C_0+\int\frac{2(1-\lambda)-z}
+                    {(1-\lambda)^2+\lambda z}\,\dd\mu(\lambda).
+\]
+More explicitly the moments pass by bounded covariance and polynomial approximation. Fej\'er testing at zero bounds $\sum_{n\ge1}C_n$ by positivity of the lags, so the series is absolutely convergent. The sign follows from DXLVI.4. Continuity gives a version up to zero.
+
+The coefficients of $A$ at distance $m\le20r$ cost $C(1+m)^{-8}+Cr^{-8}$ by XX (A2) and (U1). Thus $\|\bar A'''(z)\|_\infty\lesssim r^2$ since the sixth absolute temporal moment sums to $O(r^2)$ in four dimensions and $\cos(n\omega)$ has third derivative in $z$ bounded by $C n^6$ by the polynomial Markov inequality.
+
+Interpolate $\bar S$ at $0,z_1,z_2$ with $\omega_1\in[2/r,3/r]$, $\omega_2=5/r$. For $|\omega|\le 1/r$ the third-difference sign puts $\bar S$ below its quadratic interpolant. Subtracting $\bar A$ costs $O(r^2r^{-6})$. The last Lagrange coefficient is negative and the others bounded. Consequently
+\[
+          \bar F(z)\le C\bar F(0)+C\bar F(z_1)+Cr^{-4}.
+\]
+
+\pagehead{DLI \quad / \quad 11}{A conditional result in a different limit}
+Average the last inequality over $\omega_1$. By (P7) the corresponding mean of $\bar F(z_1)$ is $O(r^{-4})$. By the uniform upper bound for $\bar S$ and continuity of $A$, $\limsup\bar F(0)\le Cr^{-4}$ as the spatial densities concentrate. The low interval has length $2/r$. Combining the two parts gives
+\[
+ \boxed{\limsup_{q\ {\rm packets}\to0}
+    \int_{-\pi}^{\pi}\bar F(\omega)\frac{\dd\omega}{2\pi}
+                      \lesssim r^{-5}.}                           \tag{P8}
+\]
+Here the limit uses the packets on page 10. There is no evaluation at a measure-zero point of a general density.
+
+At each $r$ extract any weak accumulation measure of the cell transfer measures for these packets. They have bounded mass by the density bound. For fixed lag the compact part passes to the value of its spatial polynomial at zero. Every lag of the residual costs $O(r^{-5})$ by (P8). XX (A2), summed on the compact cube as in XX (M4), now gives the same Laplace limit as DL.4 for $p=0$, $b\to\infty$ and $b=o(r)$. Therefore each such sequence of packet limits has rescaled band mass $d x^5/(320\pi^2)$ in the limit.
+
+\sub{The unresolved comparison}
+This argument selects couplings, takes volume to infinity, then concentrates spatial packets, then takes the large-scale limit. It also assumes (P5). Even if (P5) is proved for the selected state, the isolated uniform mode on each finite cylinder could carry extra weight invisible in this order of limits. This result does not remove the size restriction of DL for arbitrary prescribed cylinders.
+
+\status{The next question for this route is whether the crossing-plaquette reflection estimate gives a bound uniform in the change of periods. Agreement of full Gibbs states would be much stronger than the scalar comparison used here.}
+
+\pagehead{DLI \quad / \quad 12}{Review record and next estimate}
+\sub{Where to challenge the proof}
+The scale change depends on (R2), especially grouping path derivatives before taking absolute values. The small margin in (C5) also depends on removing the constant parts of the inner polynomials under conditional testing. The third possible loss is replacing the first of two separated cells against a raw second cell. DL.1 uses its exterior prediction first. Neither the pressure refinement nor diagonal reflection is used to establish (M7).
+
+The next test on the original cylinder is the signed sum on DXLV.7 at lag $n/b\to u>0$. Under the original scale hypotheses it must be $o(b^{-5})$ for the lag proof. DXLVI.8--9 offer another sufficient test removing the local cube exactly. DXLVII.4--5 show why matching the pressure and the two contact identities leaves room for error. Improving the cutoff power alone cannot cover arbitrary volume.
+
+\sub{Checks and sources}
+The companion includes the earlier TeX inputs XVI--XX. The numerical and exact diagnostics cover the finite-record identities, shell counts, spatial filters, transfer moments, a counterexample, the powers in the proof and the diagonal changes of variables. They test parts of the argument. They do not verify bounds on the Wilson law. No independent external review or formal proof has been obtained.
+
+For the transfer setup see M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}. For the perturbative scalar coefficient see H.~B.~Meyer,
+\href{https://arxiv.org/abs/0806.3914}{Energy-momentum tensor correlators and spectral functions}, equations (2.27)--(2.32), and the normalization comparison in XX, p.~67. No novelty claim is made.
+
+\status{The target of Jaffe and Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, p.~6, requires nontrivial continuum existence on $\mathbb R^4$ and a positive physical mass gap for every compact simple gauge group. Neither follows from these lattice measurements.}

@@ -1,0 +1,126 @@
+\pagehead{CDXX \quad / \quad 1}{Remove the local partition denominator}
+Take $B,U,s$ as in VIII (10), with $U,s$ polynomial in real matrix entries on a finite window. Include all plaquettes meeting $B$ and write $W$ for their Wilson exponent, with density proportional to $e^W$. Take a compact connected matrix group and Haar product measure. Index the invariant derivatives on links in $B$ by $i$. For local polynomials $a_i$ set
+\[
+ Z=\sum_i \mathcal D_i a_i,\qquad
+ \mathcal D_i a=D_i a+(D_iW)a,\qquad
+ P_Z=|U-Z|^2-z(2\Re(\overline U s)-|s|^2).
+\]
+Integration of $D_i(e^W a_i)$ gives $\E[Z\mid B^c]=0$ at every exterior. Consequently, with $U_B=\E[U\mid B^c]$,
+\[
+ \boxed{\E P_Z=\E L_B+\|U-U_B-Z\|_2^2.}                         \tag{M1}
+\]
+This is a polynomial upper bound even when $U_B$ involves a ratio of nonpolynomial integrals. The cost is precisely the residual of a divergence equation.
+
+\sub{Completeness on a fixed box}
+The continuous function $e^W(U-U_B)$ has zero Haar mean in $B$. Approximate it uniformly by a polynomial and subtract the Haar mean of that polynomial. On the resulting finite degree space solve
+\[
+                    \sum_i D_i^2 g=\text{centered polynomial}.
+\]
+Indeed the derivatives preserve bounded degree. Their sum of squares is self-adjoint in Haar measure and its kernel consists of the functions independent of $B$, by integration by parts and connectedness. This argument also works coefficient by coefficient in the exterior variables.
+
+Taking $a_i=e^{-W}D_i g$ would reproduce the centered polynomial times $e^{-W}$. Replace the exponential by Taylor polynomials converging with their first derivatives. Thus $Z$ approaches $U-U_B$ uniformly for this fixed box. The degree and coefficients can deteriorate with the box and coupling.
+
+\pagehead{CDXX \quad / \quad 2}{Bound the signed polynomial by local moments}
+For $\mathrm{SU}(2)$ use unit quaternion coordinates on each link. Fix $Z,s$ and a window containing $P_Z$. Introduce a real linear functional $\Lambda$ on monomials through degree $2d$, extended complex linearly. Maximize $\Lambda(P_Z)$ subject to
+\[
+ \Lambda(1)=1,\quad
+ \Lambda(|p|^2)\ge0,\quad
+ \Lambda((|x_e|^2-1)p)=0,\quad
+ \Lambda(\mathcal D_i p)=0 .
+\]
+Use the full moment matrix through degree $d$ and all displayed identities fitting the truncation. For each derivative include every incident plaquette. Use only links with that whole neighborhood present. One may add translation identities and positive reflection forms whenever their tests fit both the window and the original ring geometry.
+
+Every physical marginal is feasible. A certified upper bound from this finite semidefinite program applies to (M1). For instance a dual certificate writes a constant minus $P_Z$ as a sum of squares plus terms with zero mean and optional positive reflection forms. It can be checked by coefficient comparison and positive matrix tests. Floating point optimizer output alone is insufficient.
+
+\sub{What increasing degree recovers}
+On a fixed full ring the optima converge to the true expectation for fixed $P_Z$. The sphere identities bound each even monomial moment by one by dropping squared factors, and Cauchy--Schwarz bounds all entries. Any diagonal limit defines a positive functional. On the polynomial space modulo null vectors, coordinate multiplication gives commuting self-adjoint contractions after completion since $\Lambda(x_{e,j}^2|p|^2)\le\Lambda(|p|^2)$. Their joint spectral measure at the constant vector represents the moments on the product of spheres.
+
+Call this measure $\nu$ and now use the full exponent $W$. Testing the limiting identities with Taylor approximants to $e^{-W}p$ gives $\int D_i p\,e^{-W}\dd\nu=0$. Translates of $p$ are polynomials, so the weighted measure is invariant along every link flow. It is proportional to product Haar. On a proper window the unfixed exterior can leave many extensions. This convergence proof gives no uniform degree bound.
+
+\pagehead{CDXX \quad / \quad 3}{A two-link test in four dimensions}
+Take the unprojected isotropic Wilson ring on a four-dimensional torus of fine periods at least five. Use a normalized real trace of modulus at most one, a positive transfer and stride $b\ge1$. Let $f$ be a unit-bounded class reading of the holonomy around a simple spatial loop, with zero Haar mean on the group. At $r=0$ write
+\[
+       F=f(X_0),\qquad A=f(X_1),\quad A'=f(X_2),\quad U=A-A',\quad s=A.
+\]
+Choose one loop link at each of the two positive times, in distinct spatial positions so that no plaquette contains both. Let $B$ consist of these two links only. The remote pin and slice zero are disjoint from $B$. At fixed exterior the links are independent, and each reading integrates to zero in its own link against Haar, by invariance under multiplication and inversion.
+
+\sub{What can be predicted from the remaining links?}
+One conditional link has Haar density $p=e^H/\int e^H$ with $|H|\le k=6\beta$. In $L^2(p)$ the reading is perpendicular to $1/p$. Project the constant one off that vector. Cauchy--Schwarz gives
+\[
+ |\E_p A|^2\le q(H)\E_p|A|^2,\qquad
+ q(H)=1-\frac1{(\int e^H)(\int e^{-H})}\le\tanh^2 k,
+\]
+where the integrals use normalized Haar. The arithmetic mean of the two integrals is at most $\cosh k$.
+
+Write $v=\E|A|^2$ and $c=\Re\E[\overline A A']$. The latter is nonnegative since it is the normalized trace of $M_f^* K M_f K^{N-1}$ with $M_f$ multiplication and $K$ the positive stride transfer. Conditional independence preserves this cross term in the squared predictor. For any upper bound $q$ valid at both links, stationarity gives
+\[
+    \boxed{\E L_B\le(2q-z)v-2(1-z)c .}                          \tag{M2}
+\]
+The comparison also holds for any slice reading with the same two single-link Haar cancellations. The bound concerns the first stride comparison only.
+
+\pagehead{CDXX \quad / \quad 4}{The same test fails at some boundaries}
+For fundamental $\mathrm{SU}(2)$ a conditional link is a unit quaternion $x$ with $H(x)=h\cdot x$, $|h|\le k$. Indeed each of the six incident normalized plaquette traces is a unit linear functional on $\R^4$. For a uniform point on the sphere let $t$ be its first coordinate. Its even moments are $(2j)!/(4^j j!(j+1)!)$ by integration against $2\sqrt{1-t^2}/\pi$. Hence
+\[
+ Z_0(k)=\int e^{kt}=\sum_{j\ge0}\frac{(k^2/4)^j}{j!(j+1)!},
+ \qquad q(H)\le 1-Z_0(k)^{-2}.
+\]
+At $\beta=6/25$, $k=36/25$ and $z=9/11$ this upper bound is less than $.39211$. Therefore (M2) gives $\E L_B\le-.033v$ for every such loop reading, all allowed volumes and all strides. This holds also at smaller nonnegative $\beta$.
+
+\sub{An open set with the opposite sign}
+Take a $2$ by $2$ spatial rectangle, $f$ its normalized fundamental trace. Use stride $b\ge3$ on a sufficiently large ring. Assign identity to every exterior link except one edge of the second rectangle opposite its updated link. Assign that edge $-I$. Choose the two updated links on different sides of their respective copies. The exceptional edge lies in no plaquette incident to either updated link.
+
+Both conditional densities are now proportional to $e^{kt}$. The readings are $t$ and $-t'$ for independent coordinates. With $m=Z_0'/Z_0$ and $v_*=Z_0''/Z_0$ evaluated at $k=36/25$,
+\[
+       \E[L_B\mid B^c]=(4-2z)m^2-zv_* > .009 .
+\]
+The inequality persists in an open neighborhood of positive Wilson probability. This defeats a pointwise demand at this particular two-link exterior. The signed average keeps the physical cross term and passes. Enlarging the region before requiring a uniform sign is a different test.
+
+\pagehead{CDXX \quad / \quad 5}{Thirty-two polynomial corrections suffice}
+We can retain the margin of (M2) using a finite $Z$ in (M1) for polynomial readings. At one free quaternion link let $P$ subtract Haar mean and let $\Delta$ be the nonpositive round Laplacian. On centered polynomials set
+\[
+ R=\nabla\Delta^{-1},\qquad Qg=P(\nabla H\cdot Rg),\qquad
+ J_n=\sum_{j=0}^{n-1} R(-Q)^j A .
+\]
+Use invariant orthonormal components. These are polynomial operations, with exterior links as parameters. The Haar $L^2$ norm of $R$ is at most $1/\sqrt3$ since the spherical harmonic of degree $l$ has eigenvalue $-l(l+2)$, by the radial formula for the Euclidean Laplacian on harmonic homogeneous polynomials. Thus $\|Q\|\le k/\sqrt3$.
+
+Take $Z_A=\operatorname{div}J_n+\nabla H\cdot J_n$. Then $P(A-Z_A)=(-Q)^n A$ by telescoping. Since $\E_p Z_A=0$,
+\[
+ \begin{split}
+ \E_p|A-\E_p A-Z_A|^2
+   &\le (\sup p)\|P(A-Z_A)\|_{\rm Haar}^2\\
+   &\le e^{2k}(k^2/3)^n\E_p|A|^2.
+ \end{split}
+\]
+The first line tests the Haar mean as a trial constant in the conditional variance. For the second use $\sup p/\inf p\le e^{2k}$.
+
+Take $Z=Z_A-Z_{A'}$ with the same construction on the other link. The two errors are conditionally independent and centered. At $n=32$ and $\beta\le6/25$, (M1) gives
+\[
+       \E P_Z\le[2q-z+2e^{2k}(k^2/3)^{32}]v\le-.033v.
+\]
+\texttt{local.py} checks the margins and the radial polynomial recursion with rationals. The bound uses the link law and reflection positivity directly. No semidefinite solver precision or degree of convergence in part 2 is asserted. For related use of loop equations and positivity see V.~Kazakov and Z.~Zheng, \href{https://arxiv.org/abs/2404.16925}{\emph{Bootstrap for finite $N$ lattice Yang--Mills theory}}. The contraction here concerns a single Haar inverse and deteriorates as $\beta$ grows.
+
+\pagehead{CDXX \quad / \quad 6}{A constructive bound for larger couplings}
+There is a second iteration even when $\|Q\|$ exceeds one. On any finite block $B$ of quaternion links, take $P,R$ as before for the whole Haar product. Its positive Laplace eigenvalues start at three by tensor products. Write $D\ge\sup|\nabla W|$, $C\ge e^{\sup W-\inf W}$ uniformly over boundaries, $d=D/\sqrt3$, $M=1+dC$ and $L=1+d$. One may take $D=6\beta\sqrt{|B|}$ and $C=e^{12\beta |B|}$.
+
+For $0\le t\le1$ on the centered Haar space put
+\[
+ A_t=I+tQ,\qquad Qg=P(\nabla W\cdot Rg).
+\]
+Take $u=\Delta^{-1}g$, $p_t\propto e^{tW}$ and $r=A_t g$. The weighted Laplacian of $u$ is $r-\E_{p_t}r$. Integration by parts, followed by bounding each weighted variance by $\sup p_t$ times its Haar variance, gives
+\[
+ (\inf p_t)\|\nabla u\|_2^2
+ \le(\sup p_t)\|u\|_2\|r\|_2
+ \le(\sup p_t)\|\nabla u\|_2\|r\|_2/\sqrt3 .
+\]
+All unmarked norms here are Haar. Hence $\|g\|_2\le M\|A_tg\|_2$, first on polynomials then by density. Starting from $A_0=I$, increments with $|\delta|Md<1$ preserve invertibility by the geometric series for $I+\delta A_t^{-1}Q$. Thus $\|A_1^{-1}\|\le M$.
+
+Set $A=A_1$, $g_0=0$ and iterate
+\[
+ g_{j+1}=g_j+L^{-2}A^*(PU-Ag_j),\qquad
+ Z_j=\operatorname{div}(Rg_j)+\nabla W\cdot Rg_j .
+\]
+These operations preserve polynomiality since $Q^*h=-\Delta^{-1}\operatorname{div}(h\nabla W)$ on centered polynomials. The Haar residual contracts by $1-(LM)^{-2}$ since $M^{-2}I\le AA^*\le L^2I$. As in part 5 this bounds the squared error in (M1) by
+\[
+             C[1-(LM)^{-2}]^{2j}\E|U|^2 .
+\]
+This bound can be exponentially expensive in the action oscillation. It controls approximation of the conditional integral and leaves its signed comparison open.

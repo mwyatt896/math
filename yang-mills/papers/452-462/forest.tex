@@ -1,0 +1,97 @@
+\pagehead{CDLIII \quad / \quad 1}{A cost forced by the gauge copies}
+Use the four-dimensional Wilson ring. As in XII, CDLI, write $Z=(Y,R)$ for the two observed spatial slices, $U$ for all other links, $Q$ for their marginal and $L_u(z)\,dz$ for the conditional law of $Z$ relative to probability Haar. Take the two slices at least two steps apart on both arcs. Write $v$ for the number of vertices in one slice and $n=3v$ for its spatial links.
+
+Choose a spanning tree on each observed slice, with $f=2(v-1)$ edges in all. For each tree edge $e$ use the positive time neighbor transported back by the two time links. Denote this product by $B_e(U)$. Its temporal face has action $V(z_e^{-1}B_e(U))$.
+
+\sub{Two independent draws disagree on the trees}
+Under $Q$ the $B_e$ are jointly product Haar. Indeed the marginal is invariant under the independent vertex gauges at the observed slices. The products transform as links between the same vertices. Gauges fixed to identity at each tree root act transitively and freely on the two sets of tree values. Haar averaging these gauges gives product Haar on tree edges by recursion away from the roots.
+
+For independent $U,U'$ with law $Q$, put
+\[
+ S(u,z)=\sum_{e} V(z_e^{-1}B_e(u)),\qquad
+ S_0(u,u')=\sum_{e} V(B_e(u)^{-1} B_e(u')) .
+\]
+The sums run over tree edges. Since $2d_\rho V(g)=\|\rho(g)-I\|_{\rm HS}^2$,
+\[
+ S_0(u,u')\le 2(S(u,z)+S(u',z)).
+\]
+With $Z_s=\int e^{-sV(g)}\,dg$ we therefore have two useful facts. For fixed $u$ the average of $e^{-sS_0(u,U')}$ is $Z_s^f$. At a single output $z$ the two face costs cannot both be small unless the transported tree values agree to the corresponding tolerance.
+
+\pagehead{CDLIII \quad / \quad 2}{How little an independent round can match}
+Let $M_T$ be the amount matched in $T$ rounds of the minimum recursion of XII, CDLI, part 6. The two initial weights are $L_u(z)A(u,z)$ and $L_u(z)(1-A(u,z))$. Every later weight is smaller, so the accepted density at a round is bounded above by $\sqrt{L_u(z)L_{u'}(z)}$. Write $\mathcal A$ for the integral of this square root under $Q(du)Q(du')\,dz$.
+
+Take $0<t<1$, $a=t\beta/2$. The preceding triangle inequality gives
+\[
+ \sqrt{L_u L_{u'}}\le e^{-aS_0/4}
+      \sqrt{L_u e^{aS(u,z)}L_{u'} e^{aS(u',z)}} .
+\]
+Cauchy--Schwarz with weight $e^{-aS_0/4}$ bounds the integral by the same expression with the radical replaced by $L_u e^{aS(u,z)}$, by symmetry. Integrate in $u'$ first. The remaining expectation is under the original Wilson law. The rough-face estimate (G1) of XII, p.~55 gives
+\[
+ \mathcal A\le Z_{t\beta/8}^{f}\E e^{t\beta S(U,Z)/2}
+ \le (\sqrt{C_t}\,Z_{t\beta/8})^f,\qquad
+ C_t=Z_{(1-t)\beta/2}/Z_{(2-t)\beta}.
+\]
+For a fixed faithful action let $D$ be the group dimension. The unique minimum of $V$ has positive definite Hessian, so $Z_s\asymp(1+s)^{-D/2}$. In particular for some fixed $C$ independent of the volume and of the bit,
+\[
+ \boxed{M_T\le T\mathcal A\le T\,[C(1+\beta)^{-D/2}]^f .}\tag{G2}
+\]
+To certify even a fixed positive mass in this way requires at least that mass times $[(1+\beta)^{D/2}/C]^f$ rounds. Allowing an accepted density bounded instead by $K_i\sqrt{L_u L_{u'}}$ relative to the same product reference in round $i$ simply replaces $T$ by $\sum_i K_i$.
+
+\status{The loss is real on the Wilson lattice. It comes from the independent hidden proposals. Equation (G2) gives no upper bound on the optimal error of predicting a bit.}
+
+\pagehead{CDLIII \quad / \quad 3}{Discard the gauge copies before matching}
+Root both trees. Write $g$ for the two collections of vertex gauges with identity at the roots. Represent the output by $w$, the $m=2n-f=4v+2$ remaining links after making every tree link identity. Let $\iota(w)$ insert the identity links. Every output can be written uniquely as $g\cdot\iota(w)$, and probability Haar becomes $dg\,dw$. The tree recursion first generates product Haar on tree links. Conditional on these, the other links are independently left and right translated Haar variables.
+
+Use the reduced channel
+\[
+             \bar L_u(w)=\int L_u(g\cdot\iota(w))\,dg .
+\]
+The starting bit $A(X,R)$ is gauge invariant. Because the two endpoint slices have disjoint vertices, transforming $R$ alone does not change $A$ at fixed $X$. Hence the label is available from $u,w$. Moreover the two joint densities of label and raw output, after integration in $u$, are separately constant on the rooted gauge orbits by invariance of the full law. Their ratio defining the posterior is unchanged on passing to $w$. This preserves $\psi$, and likewise preserves $\alpha$ on reducing $R$ alone. The contrast with $G$ is unchanged. The first matched amount cannot decrease, by concavity of the minimum under averaging in $g$.
+
+\sub{A smaller density bound}
+For fixed $u,g$ maximize the conditional density in $w$. Move each remaining link from its maximizing value along a shortest geodesic of speed $\ell_e$. Unitarity and trace Cauchy--Schwarz give an upper action second derivative $24\lambda\sum_e\ell_e^2$ by counting four links per face and six faces per link. Thus the fall in log density is at most $12\beta\lambda\sum_e\ell_e^2$. Integrate the lower estimate about the maximum to bound the normalized density. Mixture over the conditional law of $g$ given $u$ yields
+\[
+ \bar L_u(w)\le
+ \left[\int e^{-12\beta\lambda\,{\rm dist}(1,h)^2}\,dh\right]^{-m}
+ \le[C(1+\beta)^{D/2}]^m .
+\]
+The argument removes the tree coordinates from the density cost. There are still many physical loop coordinates.
+
+\pagehead{CDLIII \quad / \quad 4}{Use elementary plaquettes as coordinates}
+We can replace all but six remaining coordinates by actual spatial plaquettes. On each rectangular spatial torus name the axes $x,y,z$ in this paragraph. Choose the tree consisting of all nonwrapping $x$ links, the nonwrapping $y$ links at $x=0$ and the nonwrapping $z$ links at $x=y=0$. These $v-1$ links connect the torus to the origin. Retain as three free coordinates the wrapping links on the three axes through the origin.
+
+Starting from these known links, complete a face at a time. In every step only the edge being recovered is missing. Record the oriented plaquette product as its coordinate.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item In the plane $x=0$, propagate all $z$ links from $y=0$ along nonwrapping $y$ steps using $yz$ faces. This includes the wrapping $z$ links.
+\item In the same plane propagate the wrapping $y$ link from $z=0$ along nonwrapping $z$ steps using the remaining required $yz$ faces.
+\item Propagate all $y$ and $z$ links out of that plane along nonwrapping $x$ steps, using $xy$ and $xz$ faces respectively.
+\item Propagate the wrapping $x$ link first along $y$ at $z=0$, then along $z$ at each $y$. Use $xy$ and $xz$ faces across the $x$ seam.
+\end{enumerate}
+Each recovery is left and right multiplication and possibly inversion of the new face variable by known factors. Previously completed faces cannot be reused since all their links are known. Thus this triangular substitution preserves product Haar in both directions. On each slice it uses $2v-2$ distinct faces and three free links.
+
+\sub{A reference measure on the quotient}
+Let $\mathcal P$ collect the $m-6$ selected faces on the two slices. Put $B(w)=\sum_{p\in\mathcal P}V_p(w)$. For any fixed $s>0$ the measure
+\[
+             d\omega(w)=Z_{s\beta}^{-(m-6)}e^{-s\beta B(w)}\,dw
+\]
+has mass one by the substitution. Every cost in $B$ is the original gauge-invariant face cost, so its full-law moments obey (G1).
+
+\pagehead{CDLIII \quad / \quad 5}{Only six links pay the full power of coupling}
+Use the reduced channel and write $\bar M_T$ for its matched mass. Replacing $dw$ by $d\omega$ divides all initial densities by the same positive factor at each $w$. Every local minimum, subtraction and average over hidden configurations is homogeneous in these densities. Thus every integrated matched amount is unchanged.
+
+Fix $0<t<1$. Let $C_*=\sup_{\beta>0} C_t<\infty$ and $K=t^{-1}\log C_*$. By (G1), outside a set of true output probability at most $e^{-t u_0/2}$ we have $\beta B(w)\le K(m-6)+u_0$ for any prescribed $u_0>0$. On that good set the conditional density relative to $\omega$ satisfies
+\[
+ \begin{aligned}
+ \bar L_u(w) Z_{s\beta}^{m-6} e^{s\beta B(w)}
+ &\le [C(1+\beta)^{D/2}]^m
+       [C_s(1+\beta)^{-D/2}]^{m-6}e^{s(Km+u_0)}\\
+ &\le e^{C' m+s u_0}(1+\beta)^{3D}=:H_* .
+ \end{aligned}
+\]
+All constants may depend on the fixed action, metric, $s$ and $t$. At each good output let $d_i$ be the smaller residual mass after $i$ rounds, measured relative to $\omega$. Integrating the minimum of the residual weights over the two independent proposals removes at least $d_i^2/H_*$ because both weights are at most $H_*$. Hence $d_T\le H_* /(T+1)$ by reciprocation, including the zero case. On the discarded outputs spend at most their original probability. This proves
+\[
+ \boxed{0\le\psi(A)-\bar M_T
+         \le e^{-t u_0/2}+\frac{e^{C'm+s u_0}(1+\beta)^{3D}}{T+1}.}\tag{G3}
+\]
+\status{The power of $1+\beta$ is independent of the size of the slice. The exponential in the number of observed links remains. The estimate controls approximation to a target that could itself be small.}

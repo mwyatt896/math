@@ -1,0 +1,113 @@
+\pagehead{CDXXVIII \quad / \quad 1}{What does it cost to restore a loop?}
+Take the periodic isotropic four-dimensional Wilson law in fundamental $\mathrm{SU}(2)$ with periods at least four and $\beta\ge1$. Take $L\ge1$ distinct consecutive links along a straight side of a square. The estimates below apply to any such straight segment. Constants are independent of length and volume.
+
+Write the links as unit quaternions. At link $i$ the six incident face actions have the form $1-u_i\cdot v_{ij}$, with $v_{ij}$ the unit quaternion completing face $j$ to identity. Write
+\[
+ m_i=\sum_{j=1}^6v_{ij},\qquad
+ S_i=6-u_i\cdot m_i,\qquad
+ A_i=A(\beta\|m_i\|),\qquad D=\prod_{i=1}^L A_i.
+\]
+Here $A(s)$ is the mean of $X=n\cdot W$ for a unit vector $n$ and a unit quaternion $W$ with density proportional to $e^{sX}$ against Haar. Set $r_*=A(6\beta)$. No plaquette contains two segment links. Given all other links, each mean is $A_i m_i/\|m_i\|$ and the segment law factors. The conditional trace of a loop traversing each of these links once thus has amplitude $D$ times the trace using the unit directions. A vanishing staple sum gives mean zero.
+
+\sub{Three scales}
+The deterministic upper envelope $r_*^L$ decays on scale $\beta$. Below we show that its relative error becomes significant on scale $\beta^2$. On revealing everything except the six parallel segments immediately adjacent to it, optimal calibration of $D$ in squared error has a further transition at $\beta^4$. We also determine which moments survive exact division by $D$.
+
+\status{All statements concern the scalar amplitude in this specified conditional integral. A calibrated amplitude still leaves the directions, their correlations and the continuum field normalization to be analyzed.}
+
+\pagehead{CDXXVIII \quad / \quad 2}{Two successive sets of conditional variables}
+The spherical marginal of $X$ has density proportional to $e^{sx}\sqrt{1-x^2}$ on $(-1,1)$. Thus $A(0)=0$, $A'(s)$ is the strictly positive variance of $X$, and $A(s)=I_2(s)/I_1(s)$ for $s>0$ by the spherical integral. For $s>0$ the law of $s(1-X)$ is gamma of shape $3/2$ and rate one tilted by $(1-y/(2s))_+^{1/2}$. The tilt decreases moments of positive order. Since its difference from one is at most $y/(2s)$, the first two moments differ from the gamma moments by $O(1/s)$ at large $s$. Consequently
+\[
+ 1-A(s)\le 3/(2s),\quad 1-r_*=\frac1{4\beta}+O(\beta^{-2}),
+ \qquad s^2 A'(s)\longrightarrow 3/2 .
+\]
+Continuity now gives $A(s)\ge c\min(s,1)$ and $c/(1+s)^2\le A'(s)\le C/(1+s)^2$ for all $s\ge0$, with positive absolute constants.
+
+\sub{Reveal a different exterior}
+The six parallel links opposite link $i$ on its faces are its companions. Let $\mathcal F$ record everything except the $6L$ companions. In particular the original segment is recorded. Distinct transverse offsets among the six signed unit vectors are never nearest neighbors with these periods. Collinear links do not share a face either. Thus all companions are conditionally independent. Each $v_{ij}$ is one companion up to fixed isometries of the sphere given $\mathcal F$. It has a spherical tilt with parameter at most $6\beta$. Its conditional density is at most $C\beta^{3/2}$, by integrating over an angular cap of radius $\beta^{-1/2}$ around a maximizer.
+
+These two conditionings serve different purposes. The first produces $D$. The second studies its law under the original distribution.
+
+\pagehead{CDXXVIII \quad / \quad 3}{An exact threshold for inverse moments}
+For each finite $\beta\ge1$ and positive length,
+\[
+                    \E D^{-p}<\infty\quad\Longleftrightarrow\quad p<4
+                    \qquad(p>0).
+\]
+Indeed, given $\mathcal F$ the law of $m_i$ is dominated by $C\beta^9$ times the convolution of six uniform sphere measures in $\R^4$. It also dominates a positive multiple of this convolution at fixed $\beta$, since all six densities have strictly positive uniform lower bounds at that cutoff.
+
+The sum of two independent uniform unit quaternions has radial density $r^2\sqrt{4-r^2}/\pi$ on $(0,2)$ by changing variables from their inner product. Its density in $\R^4$ is therefore proportional to $\sqrt{4-r^2}/r$ there and belongs to $L^2$. The threefold convolution has an even $L^2$ density $f_3$ by averaging translates. Then $f_3*f_3$ is bounded and continuous by Cauchy--Schwarz and continuity of translations in $L^2$. Its value at zero is $\|f_3\|_2^2>0$.
+
+Since $A(s)$ is comparable to $s$ near zero, integration in four dimensions proves the threshold for one link. For $p<4$ the lower bound on $A$ gives
+\[
+              \E[A_i^{-p}\mid\mathcal F]\le C_p\beta^9 .
+\]
+Conditional independence proves finiteness for the product. Divergence for one link suffices since $D\le A_i$.
+
+\sub{Another small-ball estimate}
+Fix all companions but one at site $i$. The intersection of the unit sphere with any ball of radius $\rho/\sqrt\beta$ has surface probability at most $C\rho^3\beta^{-3/2}$ for $0<\rho<1/2$. The one-companion density bound thus gives
+\[
+ \Pr(\|m_i\|\le\rho/\sqrt\beta\mid\mathcal F)\le C\rho^3 .
+\]
+Choosing $\rho$ small gives $\E[A_i\mid\mathcal F]\ge c_0>0$ uniformly.
+
+\pagehead{CDXXVIII \quad / \quad 4}{How close is the deterministic envelope?}
+For each fixed $0<p<4$, and all sufficiently large $\beta$,
+\[
+ e^{c_p L/\beta^2}\le \E (r_*^L/D)^p\le e^{C_p L/\beta^2},
+ \qquad
+ e^{-C L/\beta^2}\le \E(D/r_*^L)\le e^{-c L/\beta^2}.
+\]
+For the upper inverse bound set $\lambda=t\beta/2$ with $0<t<1$ fixed. On $\|m_i\|\ge3$, the derivative bounds give $\log(r_*/A_i)\le C S_i/\beta$. On the complementary event $B_i$ we have $S_i>3$. Expand the upper bound
+\[
+ (r_*^L/D)^p
+ \le \exp\left(\frac{Cp}{\beta}\sum_i S_i\right)
+ \sum_{I\subseteq\{1,\ldots,L\}}
+ {\bf1}_{\cap_{i\in I}B_i}\prod_{i\in I} A_i^{-p}.
+\]
+Choose $h>1$ with $ph<4$ and $a=2h/(h-1)$. Apply H\"older with exponents $a,a,h$ to the exponential, indicator and product. In IX (G1) the $6L$ faces are distinct. Jensen applied with the power $aCp/(\beta\lambda)\le1$ gives the first factor at most $\exp(C_p L/\beta^2)$. By the same (G1) the second is at most $(C_t^3 e^{-3\lambda})^{|I|/a}$. The third is at most $(C_{ph}\beta^9)^{|I|/h}$ by conditional independence. The subset sum adds a factor $(1+O_p(\beta^{9/h}e^{-3\lambda/a}))^L$. This proves the upper inverse bound and hence the lower direct bound by Jensen.
+
+For the reverse direction,
+$36-\|m_i\|^2=\sum_{j<k}\|v_{ij}-v_{ik}\|^2$.
+The conditional means have length at most $r_*$. Thus
+$\E[6-\|m_i\|\mid\mathcal F]\ge30(1-r_*^2)/12$.
+The derivative lower bound gives $r_*-A_i\ge c(6-\|m_i\|)/\beta$. Conditional independence yields the upper direct bound, and Jensen gives the lower inverse bound.
+
+\pagehead{CDXXVIII \quad / \quad 5}{A sharp scale for exterior calibration}
+Let $h$ range over scalar $\mathcal F$-measurable functions. Then for large $\beta$,
+\[
+ 1-e^{-cL/\beta^4}
+ \ \le\ \inf_h\E|hD-1|^2
+ \ \le\ 1-e^{-CL/\beta^4}.
+\]
+Write $a_i=\E[A_i\mid\mathcal F]$, $b_i=\E[A_i^2\mid\mathcal F]$, $q_i=a_i^2/b_i$. Completing the conditional square shows that $h=\prod_i a_i/b_i$ is optimal with risk $1-\E\prod_i q_i$.
+
+\sub{An unavoidable fluctuation}
+At site $i$ write $\mu_j,\Sigma_j$ for the conditional mean and covariance of $v_{ij}$. The three transverse eigenvalues of $\Sigma_j$ under tilt $s$ equal $A(s)/s$, with value $1/4$ at zero. Indeed integration of the derivative of $e^{sx}(1-x^2)^{3/2}$ gives $s\E_s(1-X^2)=3A(s)$. Each transverse eigenvalue is at least $c/\beta$. Two transverse spaces intersect in dimension at least two. Thus $\tr(\Sigma_j\Sigma_k)\ge c/\beta^2$ by positive matrix order.
+
+Expand $\|m_i\|^2$ using $v_{ij}=\mu_j+(v_{ij}-\mu_j)$ in its cross terms. Distinct centered pairs are conditionally orthogonal to one another and to the linear part. Hence
+\[
+ \operatorname{Var}(\|m_i\|^2\mid\mathcal F)
+ \ge4\sum_{j<k}\tr(\Sigma_j\Sigma_k)\ge c/\beta^2 .
+\]
+The function $x\mapsto A(\beta\sqrt{x})$ has derivative at least $c/\beta$ for $0<x\le36$. The two-copy variance identity gives $1-q_i\ge\operatorname{Var}(A_i\mid\mathcal F)\ge c/\beta^4$. This proves the lower risk bound.
+
+Conversely $q_i\ge c_0^2$ by part 3. Comparing the one-site risk to multiplier $1/r_*$ gives $\E(1-q_i)\le\E(1-A_i/r_*)^2=O(\beta^{-4})$ by part 4's good-site estimate, $\E S_i^2=O(\beta^{-2})$ from (G1), and the exponential bound on $B_i$. Hence $\E[-\log q_i]\le C/\beta^4$. Jensen proves the upper risk bound.
+
+\pagehead{CDXXVIII \quad / \quad 6}{Which rough faces does attenuation select?}
+A concrete field-dependent choice arises by decomposing $1-D$ at the first loss. Use the fixed order of the segment and set
+\[
+ w_i=\frac{(1-A_i)\prod_{j<i}A_j}{1-D}.
+\]
+These weights sum to one. They are measurable outside the original segment, so weighting a conditionally centered segment control by them preserves its centering. Choose one deterministic incident plaquette per site. Let $K_i$ denote the size of its rough component in the full ring, zero for a good face. For fixed $0<u\le2$, $0<t<1$, $\gamma\ge0$, put $q=\sqrt{C_t}e^{-\lambda u}$ and $R_v=qe^v/(1-80qe^v)$. For all sufficiently large $\beta$,
+\[
+ \E\sum_i w_i {\bf1}_{K_i>0}e^{\gamma K_i}
+ \le \frac{R_\gamma/(2\beta)
+       +(C_t^3e^{-3\lambda})^{3/4} R_{4\gamma}^{1/4}}{1-r_*}
+ = O(q).
+\]
+Indeed replace the prefix by $r_*^{i-1}$ and the denominator by its lower bound $1-r_*^L$. The random factor $1-A_i$ is at most $1/(2\beta)$ off $B_i$. Use IX (G2) for the rooted moment and H\"older on $B_i$ with the probability bound from part 4. Sum the geometric series. The second term divided by $q$ is bounded since $9/4-3u/4>0$.
+
+\sub{Limits of this comparison}
+The estimate needs no relation between volume, length and coupling. It controls the rough charge with these particular weights. The distribution of directions in a physical correlation is a separate issue. The preceding risk bound uses an observer who cannot inspect the companions. If they are revealed, the exact multiplier $1/D$ is available almost surely and part 3 prices its moments.
+
+\status{The thresholds for amplitude loss and calibration are properties of this Wilson conditional integral. No estimate here supplies an interacting continuum field with positive spectral weight.}

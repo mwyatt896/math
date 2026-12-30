@@ -1,0 +1,270 @@
+\input{style}
+\def\numtag{CCCXL}
+\hypersetup{pdftitle={From local Wilson windows to the physical spectrum}}
+\begintext
+\pagehead{01 \quad RESEARCH SYNTHESIS}{From local windows to the physical spectrum}
+The strongest positive result of this round is a conditional finite-window test. The strongest negative result is in the companion note CCCXXXIX. They change which estimates are worth pursuing. Fix the physical scaling trajectory before requiring a uniform gap.
+
+\sub{Results and limits}
+\renewcommand{\arraystretch}{1.23}
+{\small\sffamily
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}Xp{.25\linewidth}@{}}
+\toprule
+\textbf{Scope} & \textbf{Result} & \textbf{Status} \\
+\midrule
+Finite lattice & The eight-color proof can use one time slab and two coordinates for the heat-bath comparison. & Derived, p. 2 \\
+Finite lattice & Local conditional block gaps above a computable threshold imply a volume-independent physical gap at the chosen scale. & Conditional, pp. 3--5, 12 \\
+Fixed spatial lattice & The neutral transfer gap collapses at weak coupling. & Candidate theorem, CCCXXXIX \\
+Growing lattice & An explicit winding observable rules out a broad class of uniform estimates. & Derived, p. 6 \\
+Nonlinear prediction & Independent products preserve a lower bound. A gap alone gives no universal lower bound for nonlinear bridge loss. & Derived, p. 7 \\
+Continuum & Three reflected correlations identify a conditional gap test. Temporal compactness is available for bounded insertions. & Conditional, pp. 8--9 \\
+\bottomrule
+\end{tabularx}}
+\sub{Conventions}
+Use the standard isotropic periodic Wilson measure with compact connected simple group, faithful finite-dimensional unitary representation and plaquette cost $v$ as in CCCXXXIX. Positive links are indexed by start and direction. Conditional expectations are orthogonal projections in $L^2$ of that measure. The heat bath runs in auxiliary time. Physical energies come from the vacuum-normalized positive transfer $S$, with nonzero eigenvalues $e^{-E}$ in lattice units. Write $\Delta$ for the lowest nonvacuum energy and $a$ for the lattice spacing. Take the time period to infinity first at fixed spatial lattice whenever invoking stationary correlations.
+\status{No lower bound on the required weak-coupling trajectory is proved here. The finite-window test and the continuum correlation test are alternative routes.}
+\pagehead{02 \quad ONE TEMPORAL SLAB}{Two coordinates suffice for the comparison}
+Let $H=\sum_e Q_e$ with $Q_e=I-\E[\,\cdot\mid\text{all links except }e]$. The rate is one per link. Take time period $>2b+2$, $b\ge1$ integral, spatial periods at least four. For link midpoint time $t_e$ and periodic distance $|t_e|$ from zero set
+\[
+ \theta_e=\frac{\pi}{2b}\min(|t_e|,b),\quad w_e=(\cos\theta_e,\sin\theta_e),
+ \qquad s_b=12(1-\cos(\pi/(4b)))\le \frac{3\pi^2}{8b^2}.
+\]
+Let $\Pi$ condition on the exterior $|t_e|\ge b$ and $D_{\rm slab}(f)=\|(I-\Pi)f\|^2$ for slice functions $f=f(X_0)$. With $A_i=\sum_e w_{e,i}Q_e$,
+\[
+ \sum_i A_i^2-H^2=-\sum_{e<j}(1-w_e\cdot w_j)\{Q_e,Q_j\}.
+\]
+Here $\{A,B\}=AB+BA$. Nonneighbors commute by the conditional density, so their terms are nonpositive. For neighbors, $-\{Q_e,Q_j\}\le Q_e+Q_j$ by squaring their sum. Temporal links have twelve neighbors at time displacement $1/2$ and six at zero. Spatial links have four at $1/2$, two at one and the rest at zero. The inequality $1-\cos(2x)\le4(1-\cos x)$ gives $\sum_i A_i^2\le H^2+s_b H$.
+
+Because $A_1 f=Hf$ and $A_1\Pi=0$, Cauchy--Schwarz with $g=(H+s_b I)^{-1}f$ yields
+\[
+ |\ip{f}{Hg}|^2\le D_{\rm slab}(f)\ip{g}{H(H+s_b I)g},
+ \qquad
+ \boxed{D_{\rm slab}(f)\ge\ip{f}{H(H+s_b I)^{-1}f}}.
+\]
+This removes the spatial partition for the single-link test. It does not assert a comparison of the sizes of the two different losses in every direction.
+
+\sub{Physical upper bound}
+Both endpoints $X_{\pm b}$ remain visible. In the stationary limit put $B=S^b$ in the vacuum probability representation. Predict by $g(X_{-b})+g(X_b)$. The minimum error over additive predictors occurs at $g=(I+B^2)^{-1}B f$, by symmetry and completing the square. Therefore
+\[
+ D_{\rm slab}(f)\le\ip{f}{(I-B^2)(I+B^2)^{-1}f}
+     =\int\tanh(bE)\,d\nu_f(E).
+\]
+Here $\nu_f$ is the transfer spectral measure. Finite-period lower bounds pass by testing the explicit endpoint predictor before taking the vacuum limit. No infinite-volume heat-bath generator is needed.
+\pagehead{03 \quad A FINITE-WINDOW TEST}{From one patch to every compatible torus}
+Place centers $bk$ on the full four-dimensional torus with $b\ge2$. Let $Q_k$ be identity minus conditional expectation given links outside the block of starts of coordinate radius $b-1$ about $bk$. Put $H_B=\sum Q_k$. The numbers of centers around each direction are even and at least $m+2$. Distinct blocks commute as updates if their centers differ by at least two steps in some direction. There are at most 80 potentially noncommuting neighbors. The common kernel is constant by coverage and equivalence to product Haar measure.
+
+Take all translates $W_i$ of an $m^4$ grid of centers, $M=m^4$, $R_i$ the defect projection for the union of blocks in $W_i$. Assume
+\[
+ \tag{1} g\sum_i\|R_i u\|^2\le M\ip{u}{H_Bu} \quad\text{for every }u.
+\]
+A sufficient local input is conditional gap $\ge g$ for $\sum_{k\in W_i}Q_k$ given the union's exterior for almost every exterior configuration. Indeed summing the local bounds counts each block $M$ times. Page 5 weakens this input.
+
+\sub{Weighted squares}
+Choose any real unit vector $w$ on the window, extended by zero, with $s=\sum w$. Set $A_i=\sum_k w(k-i)Q_k$. Let $A$ be path adjacency on $m$ sites, $L=81I-(I+A)^{\otimes4}$. Applying page 2 with the unit vector of all translated weights at each center gives
+\[
+ \sum_i A_i^2\le H_B^2+(w^\mathsf{T}Lw)H_B .
+\]
+In fact the sum of the 81 overlap inner products, including the center, is $w^\mathsf{T}(I+A)^{\otimes4}w$. The two extra periodic sites prevent spurious wraparound terms. Since $R_i A_i=A_i$, Cauchy--Schwarz gives
+\[
+ s^2\ip{u}{H_Bu}^2
+ =\left|\sum_i\ip{R_i u}{A_i u}\right|^2
+ \le \frac{M}{g}\ip{u}{H_Bu}\sum_i\|A_i u\|^2.
+\]
+After cancellation, with the zero-energy case automatic,
+\[
+ H_B^2\ge\Gamma H_B,\qquad
+ \boxed{\Gamma=g\,s^2/M-w^\mathsf{T}Lw.}
+\]
+Thus $\Gamma>0$ supplies a gap for the full block dynamics. All sums use each whole block at rate one. The gap of an average of updates has a different normalization.
+\pagehead{04 \quad A SIGNED TRANSFER TEST}{Converting the patch estimate to energy}
+The best threshold within the preceding scalar certificate is
+\[
+ g>g_*(m)=\frac{m^4}{\mathbf1^\mathsf{T}L^{-1}\mathbf1}.
+\]
+Indeed $L$ is positive definite since $\|I+A\|=1+2\cos(\pi/(m+1))<3$. Cauchy--Schwarz in its quadratic form gives the threshold, attained in the quotient by $w\propto L^{-1}\mathbf1$. For product sine weights, $w=\bigotimes_{j=1}^4 u$ with $u_i=\sqrt{2/(m+1)}\sin(\pi i/(m+1))$, the penalty is $81-(1+2\cos(\pi/(m+1)))^4$.
+
+\begin{center}\sffamily\small
+\begin{tabular}{rrr}
+\toprule
+Centers per axis & Product sine threshold & Optimized threshold\\
+\midrule
+32 & 2.006361 & 1.660765\\
+64 & 0.549398 & 0.454013\\
+128 & 0.143842 & 0.118817\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are required thresholds computed from the window geometry. They are \emph{not} measured Wilson gaps. A fixed window in center coordinates still contains a growing number of links as $b$ increases.
+
+\sub{Use alternating slice observations}
+Let $J=\sum_k(-1)^{k_0}Q_k$, where $k_0$ is the temporal center index. Only the 54 neighbors in adjacent temporal layers have opposite signs. The weighted-square proof gives $J^2\le H_B^2+108H_B$. For a centered physical slice observation define $h=\sum_{j=0}^{N-1}f(X_{jb})$ and $d=\sum_{j=0}^{N-1}(-1)^j f(X_{jb})$. Only the $j$th layer acts on $f(X_{jb})$, hence $Jd=H_Bh$. The same Cauchy--Schwarz proof as on page 2 now yields
+\[
+ \|d\|^2\ \ge\ \ip{h}{H_B(H_B+108I)^{-1}h}
+ \ \ge\ \frac{\Gamma}{\Gamma+108}\|h\|^2 .
+\]
+Center $f$ under each torus law. For an eigenmode take periods $>2Nb$ to infinity with fixed $N$ and uniform $\Gamma>0$, then $N\to\infty$. Its covariances at the sampled times are $r^{|i-j|}$, $r=e^{-bE}$. The variances per term tend to $(1-r)/(1+r)$ for $d$ and its reciprocal for $h$. Consequently
+\[
+ \boxed{\Delta\ge \frac{2}{b}\arsinh\sqrt{\Gamma/108}.}
+\]
+Uniform $\Gamma>0$ and bounded $ab$ give a physical lattice gap. Page 12 gives an exact conditional bound. Input (1) remains open.
+\pagehead{05 \quad LOCALIZATION OF BAD BOUNDARIES}{When a worst-case patch gap is too strong}
+Assume a conditional patch gap $\ge g$ on good exteriors. For each translated window $W$ (now denoting its union of links), cover the other exteriors by a finite family of events $E_j$ measurable outside $W$. Fix a neighboring resampling block $B_j$ per event, translating the choices with the window. Write $Q_{B_j}$ for its update defect. Suppose
+\begin{itemize}\setlength\itemsep{3pt}
+\item a $B_j$ update lands in $E_j$ with conditional probability at most $p_j$ for almost every exterior of $B_j$,
+\item for two independent interiors given the same exterior of $W$ in $E_j$, the $B_j$ updates admit a measurable coupling with probability at least $q_j>0$ of identical new exteriors of $W$, conditionally on the old pair.
+\end{itemize}
+These conditions require bounds on a particular reset operation. Small equilibrium probability alone does not imply them.
+
+\sub{Proof of an averaged test}
+Write $R=R_W$ and $B_j(u)=\E[\mathbf1_{E_j}|Ru|^2]$. Draw $X,X'$ as above with the shared exterior distributed by the original measure. Call the updated copies $Y,Y'$. The squared old difference integrated over $E_j$ equals $2B_j(u)$. With the coupling-success indicator included this is at least $2q_jB_j(u)$.
+
+On success expand $u(X)-u(X')$ into two update differences and $Ru(Y)-Ru(Y')$, since the new exterior predictions agree. Each update difference has unrestricted squared norm $2\|Q_{B_j}u\|^2$. By reversibility, $\E[\mathbf1_{E_j}(X)|Ru(Y)|^2]\le p_j\|Ru\|^2$, and likewise for the other copy. The triangle inequality in $L^2$ gives
+\[
+ \sqrt{B_j(u)}\le 2\|Q_{B_j}u\|/\sqrt{q_j}+\sqrt{2p_j/q_j}\|Ru\|.
+\]
+Take the Euclidean norm over the good term and all bad terms. The good squared contribution is at most $g^{-1}\sum_{k\in W}\|Q_ku\|^2$, using center membership here. Move the multiple of $\|Ru\|$ to the left and sum squares over translates. Each designated update occurs once per event type per center. Equation (1) holds with
+\[
+ g_{\rm eff}=\frac{(1-\sqrt{2\sum_j p_j/q_j})^2}
+ {g^{-1}+4m^{-4}\sum_j q_j^{-1}},\qquad 2\sum_j p_j/q_j<1.
+\]
+\status{The decisive local test is whether this quantity can exceed $g_*(m)$ on a physical trajectory. Bounds on $g,p_j,q_j$ at that scale are still missing.}
+\pagehead{06 \quad A WILSON COUNTEREXAMPLE}{Winding information can survive erasure}
+Use the fundamental representation of $SU(2)$ on a periodic lattice with spatial winding length $L$ even. Let $W_t$ be half the trace of a straight loop around that direction on slice $t$. Let $\bar v$ be the largest mean plaquette cost over orientations. Multiplying the links crossing a cut by $-I$ preserves the measure and reverses $W_t$, so its mean is zero.
+
+\textbf{A variance floor.} Cut at the two opposite planes perpendicular to the winding direction. Given their tangential links, the halves are independent reflections. The two transports from the first plane to the opposite one are identically distributed conditionally. Writing the winding as $AB^{-1}$ gives $\E\chi_{\rm ad}(AB^{-1})\ge0$ by the squared Hilbert--Schmidt norm of the conditional mean adjoint matrix. Since $4W_t^2=1+\chi_{\rm ad}$, $\|W_t\|^2\ge1/4$.
+
+\textbf{A strip bound.} Write $F(h)$ for the mean normalized trace of the rectangle of spatial length $h$ and time height one, including $h=L$. Given the same planes, let $M_j$ be the conditional mean transport from a point on the first plane out $j$ links, up one time step, and back $j$ links. For $0\le j,k\le L/2$, reflection gives $F(j+k)=\E\operatorname{Re}\tr M_j M_k^*/2$. Thus $F(2j)+F(2j+4)\ge2F(2j+2)$. Two plaquette moves and the squared triangle inequality give $1-F(2)\le4\bar v$. Convexity gives $1-F(L)\le2L\bar v$.
+
+Comparing the two winding matrices after temporal transport and using the trace bound yields $\|W_1-W_0\|^2\le2(1-F(L))$. For $f=W_0/\|W_0\|$, stationary transfer positivity implies
+\[
+ \ip{f}{Sf}\ge1-8L\bar v,\qquad
+ D_{\rm slab}(f)\le\|f(X_b)-f(X_0)\|^2\le16 b L\bar v,
+\]
+using $1-r^b\le b(1-r)$ on $[0,1]$. Each of the eight exterior losses satisfies the same upper bound.
+
+\textbf{An explicit bad sequence.} For the normalized Haar partition function $Z$, $\beta\E\sum_p v_p\le-\log Z$ by concavity of $-\log Z$. Restrict all links to balls of radius $\beta^{-1/2}$ about identity. Each costs $O(\log\beta)$ in negative log Haar mass and each plaquette costs $O(1/\beta)$. Translation invariance gives $\bar v=O(\log\beta/\beta)$ uniformly in volume. Thus $bL\log\beta/\beta\to0$ defeats unrestricted uniformity. This particular observable is charged. CCCXXXIX treats neutral states separately.
+\pagehead{07 \quad NONLINEAR OBSERVATIONS}{What tensor products preserve}
+\sub{Independent components}
+For each color $c$ let $A_{ci}$ be the conditional prediction map from the slice of component $i$ to its exterior, and $K_{ci}=A_{ci}^* A_{ci}$. These are positive contractions fixing constants. On an independent product the operator for squared retained prediction is $K_c=\bigotimes_i K_{ci}$. Decompose the product space into sectors specified by the set of centered factors. On a nonempty sector choose one such factor $i$. Then
+\[
+ \sum_c(I-K_c)\ \ge\ \sum_c (I-K_{ci})\otimes I.
+\]
+The best lower bound on centered functions equals the minimum of the individual bounds by testing one component. This includes every nonlinear function in the product space.
+
+For Wilson fields, freezing separating planes of links can make the remaining regions conditionally independent. If conditional bounds $d$ hold on all the component slice functions, revealing these planes $Z$ to each predictor gives the unconditional lower estimate $D_8(f)\ge d\,\E\operatorname{Var}(f\mid Z)$. This uses the conditional slice space with the boundary fixed. For two choices of planes, if their centered subspaces have maximal correlation $\rho<1$, the sum of their two projection operators is bounded by $(1+\rho)I$ on centered functions, by the norm of the addition map. Averaging gives $D_8(f)\ge d(1-\rho)\operatorname{Var}(f)/2$. The conditional and correlation bounds have to be supplied.
+
+\sub{A finite obstruction to reversing the argument}
+For prime $q$, use the $N=q^2+q+1$ points of the projective plane over $\mathbb F_q$. Put $A_{xy}=1$ if $x\cdot y=0$, allowing loops. Each point has $d=q+1$ neighbors. Any distinct two have exactly one common neighbor, hence $A^2=qI+\mathbf1\mathbf1^\mathsf T$. The symmetric Markov matrix
+\[
+ S=(A+2\sqrt q\, I)/(d+2\sqrt q)
+\]
+has strictly positive spectrum and centered norm $\le3\sqrt q/(d+2\sqrt q)\to0$.
+Yet at distance one the two endpoints recover the midpoint whenever both transitions use $A/d$ and the endpoints differ. Failure has probability at most $4\sqrt q/(d+2\sqrt q)+1/d$. Use the common neighbor as estimator when distinct and zero otherwise. For any uniformly bounded centered unit signal, the squared error is at most four times its squared supremum times this failure probability. Balanced labels give such signals. Thus the nonlinear loss can vanish while the additive loss tends to one. This example changes the alphabet and is not a Wilson model.
+\pagehead{08 \quad AN ALTERNATIVE CONTINUUM TEST}{Three correlations and the spectral edge}
+Assume a vacuum reconstruction with physical Hamiltonian $H_{\rm phys}\ge0$ and a countable family of unit vectors $v_j$ total in $\Omega^\perp$. Assume the centered unit lattice representatives $v_{j,a}$ have converging transfer correlations at all fixed positive physical times, allowing integer rounding. Write $m$ for the infimum of the spectrum on $\Omega^\perp$. A vacuum degeneracy in that space would make $m=0$.
+
+With $J_a\to\infty$ and $w_j=2^{-j}$, define
+\[
+ C_a(k)=\sum_{j\le J_a} w_j\ip{v_{j,a}}{S_a^k v_{j,a}},\qquad
+ C(t)=\sum_j w_j\ip{v_j}{e^{-tH_{\rm phys}} v_j}.
+\]
+For $ab\to\ell>0$, $an\to T>0$, consider the relative error of predicting each $S_a^n v_{j,a}$ by its two endpoint copies at $\pm b$ with one common optimal coefficient. Expanding a quadratic and minimizing gives
+\[
+ A_a(n)=1-\frac{2 C_a(2n+b)^2}
+ {C_a(2n)[C_a(2n)+C_a(2n+2b)]}.
+\]
+At fixed $T$ the expression converges by dominated tails. The mixed continuum spectral measure has support edge $m$ by totality and strictly positive weights. Its tilt by $e^{-2TE}$ concentrates at $m$ as $T\to\infty$ because each band $[m,m+\epsilon/2)$ has positive mass and the tail above $m+\epsilon$ is suppressed relative to it. Both ratios $C(2T+k\ell)/C(2T)$ therefore tend to $e^{-k\ell m}$ for $k=1,2$. Hence
+\[
+ \boxed{\lim_{T\to\infty}\lim_{a\to0} A_a(\lfloor T/a\rfloor)=\tanh(\ell m).}
+\]
+
+\textbf{Using the comparison.} The weighted nonlinear loss $\sum_{j\le J_a} w_j D_{\rm slab}(S_a^n v_{j,a})/C_a(2n)$ is at most $A_a(n)$ because every additive predictor is admissible. An iterated upper limit at least $d>0$ therefore implies $m\ge\artanh(d)/\ell$. The same is true of the smaller resolvent test of page 2 where defined by finite-period approximation.
+
+The boxed identity alone repackages the spectral edge. An arbitrary simultaneous limit can fail. Adding mass $e^{-T_a m}$ at energy $T_a^{-2}$ to a unit atom at $m>0$, then normalizing, preserves fixed-time convergence but makes the extra mass dominate at time $2T_a\to\infty$.
+\pagehead{09 \quad EXISTENCE AND THE SCALE TEST}{Keep one physical correlation alive}
+\sub{An independent constraint on block size}
+Suppose a centered lattice state of norm at most one satisfies
+$\ip{v_a}{S_a^{\tau_a/a} v_a}\ge c$ for $0<c<1$ and $\tau_a\to\tau>0$. Here $\tau_a/a$ is integral. The physical lattice gap $m_a=\Delta_a/a$ is at most $\log(1/c)/\tau_a$. At least $c/(2-c)$ of the spectral mass lies below or at $\log(2/c)/\tau_a$, by separating the contributions on the two sides of that energy. If the single-slab bound on every centered unit slice state is $d_0>0$, page 2 gives
+\[
+ \frac{\artanh(d_0)}{ab}\ \le\ m_a\ \le\ \frac{\log(1/c)}{\tau_a}.
+\]
+Thus $ab$ must stay away from zero. For the original eight-color test replace $d_0$ by $d_0/8$. For fields of growing norm, bounds $C_a(\tau_a)\ge c$ and $C_a(\tau_a/2)\le M$ on the same unnormalized correlation allow the normalized time-buffered state $S_a^{\tau_a/(4a)}v_a/\sqrt{M}$ at separation $\tau_a/2$ with lower bound $c/M$, using spectral interpolation.
+
+\sub{What compactness follows without a gap}
+For countably many bounded slice multipliers $B_{i,a}$ with norm at most one, take vacuum correlations of ordered products with intervening factors $S_a^{t_i/a}$. At strictly positive separations their mixed derivatives have bounds
+\[
+ \prod_{i:k_i>0}\left(\frac{k_i}{e t_i}\right)^{k_i},
+\]
+by maximizing $E^{k_i}e^{-t_i E}$ on the physical spectrum. Zero transfer eigenvalues contribute zero at positive times. Diagonal compactness gives a common smooth subsequential limit away from time coincidences for every finite word. Positive reflected Gram inequalities for these words pass to the limit.
+
+These facts do not furnish a nonzero witness, spatial regularity, a renormalized local field algebra, Euclidean covariance, control of coincident times or the required ultraviolet behavior. A continuum proof must construct a nontrivial Yang--Mills theory with the required axioms for each compact simple group. The transfer tests address the gap conditional on that construction or sufficient joint convergence.
+\pagehead{10 \quad RESEARCH DECISIONS}{What to try next}
+\textbf{First fix the scaling problem.} Choose a group, a prescription for the physical scale and local observables with positive-time normalization. Take the vacuum limit in time at fixed spatial volume, then arrange $a\to0$, spatial physical periods tending to infinity and $ab\to\ell>0$. None of these choices automatically constructs the limit.
+
+\textbf{Test the window first.} Use overlapping blocks. For a fixed $m$ the next substantive input is a lower bound on the conditional gap of an $m^4$ window above the threshold on page 4, or a successful boundary repair on page 5. For example $m=64$ and $g_{\rm eff}\ge0.46$ suffice. Page 12 proves the resulting margin by integer arithmetic. The window still grows with $b$ in fine links, and failure of this test would leave the underlying physical question open.
+
+\textbf{Keep the local-observable route independent.} The tests on page 8 avoid a demand on all global lattice states, including winding sectors. An estimate using a total local family must prove it detects the bottom of the reconstructed spectrum. The nonlinear comparison cannot be inverted solely from transfer positivity. If a calculation merely recovers the three-correlation expression, it has not yet controlled the answer.
+
+\sub{Where the sixteen questions landed}
+{\small\sffamily
+\begin{tabularx}{\linewidth}{@{}p{.19\linewidth}X@{}}
+\toprule
+Branch & Outcome\\
+\midrule
+1, 2 & Temporal weights and exact nonlinear tensorization on products, pp. 2, 7.\\
+3, 6 & A center-charged obstruction and a neutral candidate theorem. Scaling control remains open, p. 6 and CCCXXXIX.\\
+4, 5 & Local window criterion and conditional repair of boundary defects, pp. 3--5.\\
+7, 15 & Adversarial models and rederivation of the earlier comparison. No formal or external verification is claimed.\\
+8, 12, 14 & Additive endpoint prediction and passage to a continuum spectral edge conditional on reconstruction, p. 8.\\
+9, 10, 11 & Bounded separated-time compactness and necessary nontriviality test, p. 9. Ultraviolet construction remains open.\\
+13, 16 & Faithful compact-group transfer and context in CCCXXXIX. The window proof uses no special matrix dimension.\\
+\bottomrule
+\end{tabularx}}
+\pagehead{11 \quad PROVENANCE AND CHECKS}{How to audit this round}
+The starting point is Appendix I of \emph{A Mathematical Theory of Puzzles and Intelligence}, Draft 15, with the separate note CCCXXXVIII, \emph{Eight colors and one relaxation scale}. The proofs here are working derivations. The paper comparisons below establish context only. No mathematical priority or solution of a Millennium problem is claimed.
+\sub{Literature}
+\small
+\textbf{The physical problem.} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, section 4, states the required existence, local structure and gap. M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Commun. Math. Phys. 54 (1977)}, supplies the positive Wilson transfer framework. The companion note gives finite-volume precedents.
+
+\textbf{Weighted local squares.} M. Lemm and D. Xiang, \href{https://arxiv.org/abs/2112.07756}{Quantitatively improved finite-size criteria for spectral gaps}, develop tensor-product weighting for frustration-free systems. A. Anshu, I. Arad and T. Vidick, \href{https://arxiv.org/abs/1602.01210}{A simple proof of the detectability lemma and spectral gap amplification}, Lemma 2, is used in the earlier route. The signed estimate on page 4 instead follows by expanding a square.
+
+\textbf{Block dynamics.} P. Caputo and D. Parisi, \href{https://arxiv.org/abs/2004.10574}{Block factorization of the relative entropy via spatial mixing}, equation (1.4), give a variance framework. J. Leake and A. Li, \href{https://arxiv.org/abs/2611.05228}{Beyond the Bochner Method}, discuss projection-based block estimates. Neither supplies the hypothesis on page 3 for this Wilson scaling problem.
+
+\textbf{Strong coupling.} H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, Corollary 1.6, gives decay under its stated strong-coupling assumptions. This differs from the scaling bound sought here.
+\sub{Reproducible checks}
+Run \texttt{python3 verify.py} with NumPy. The script checks scalar Gaussian eigenvalues, several twisted curl symbols, the projection algebra on a small model, temporal row costs, the finite-window sine sums, alternating packet variances and the projective-plane example. It computes $g_*$ by diagonalizing $I+A$ in the discrete sine basis. With $j$ odd, the squared overlap of the constant vector with mode $j$ is $2\cot^2(\pi j/(2(m+1)))/(m+1)$, and it vanishes for even $j$.
+
+\status{The tests check formulas and sample cases. They do not evaluate an interacting weak-coupling window gap. Neither research note has been externally refereed.}
+\pagehead{12 \quad AN EXACT CERTIFICATE}{A numerical target with a rigorous margin}
+Take $m=64$, $M=m^4$ and use the notation of pages 3--4. If (1) holds with $g\ge23/50$ uniformly in time extent, then
+\[
+ \boxed{\quad\Gamma>1/300,\qquad
+ \frac{\Delta}{a}\ \ge\ \frac{2}{ab}\arsinh(1/180)>\frac{1}{91ab}.\quad}
+\]
+The statement about $\Gamma$ uses a specific choice of weights below. The last inequality follows from $\arsinh(x)\ge x/\sqrt{1+x^2}$ for $x\ge0$. This is a conditional implication. Its premise is a Wilson estimate that remains open.
+
+\sub{Shift the geometric comparison}
+Write $P=I+A$, $D=P^{\otimes4}$ and $S(\eta)=\mathbf1^\mathsf{T}(L+\eta I)^{-1}\mathbf1$. For the normalized weight proportional to $(L+\eta I)^{-1}\mathbf1$, page 3 gives
+\[
+ \Gamma-\eta=(w^\mathsf{T}(L+\eta I)w)\left(\frac{g S(\eta)}{M}-1\right).
+\]
+Thus the margin follows if $M/S(1/300)<23/50$. It can be checked with integers, without constructing any four-dimensional matrix.
+
+\sub{A finite check}
+Let $x_0=\mathbf1$ in dimension 64, $x_{t+1}=P x_t$ and $c_t=\mathbf1^\mathsf{T}x_t$.
+Since $\|D\|=(1+2\cos(\pi/65))^4\le (3-4/65^2)^4<80.9$ by the sine chord bound, the Neumann series converges. For even $K$ and $\eta\ge0$,
+\[
+ 0\ \le\ S(\eta)-\sum_{t=0}^{K-1}\frac{c_t^4}{(81+\eta)^{t+1}}
+ \ \le\ \frac{10c_K^4}{(81+\eta)^K}.
+\]
+Indeed the omitted quadratic form has vector $D^{K/2}\mathbf1$ with squared norm $c_K^4$, and the inverse has norm at most ten.
+
+For $\eta=u/v$ let $p=81v+u$. Start $A_0=0$ and use $A_{t+1}=pA_t+v^{t+1}c_t^4$. The partial sum is $A_K/p^K$. The accompanying \texttt{certificate.py} checks by exact cross multiplication
+\[
+ \begin{array}{rl}
+ \eta=0,\ K=6400:&0.45401255 < M/S(0)<0.45401257,\\
+ \eta=1/300,\ K=2048:&50 M p^K < 23 A_K.
+ \end{array}
+\]
+The second line uses only the lower sum. The first encloses the threshold independently of the sine-basis evaluation on page 4.
+\end{document}

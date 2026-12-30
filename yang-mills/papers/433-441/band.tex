@@ -1,0 +1,81 @@
+\pagehead{CDXXXIV \quad / \quad 1}{What can the inner boundary reconstruct?}
+Use the full Wilson ring and slabs of X, CDXXXII. Write $H_j$ for the prediction of $G=F-TF$ on the two slices at margin $j$, and $V_j=\|H_j\|_2^2$. Denote that pair by $X$ and the pairs at margins $j+1,j-s$ by $Y,Z$, with $1\le s\le j$. Take for $A_j$ both open strips from $Y$ to $Z$, including the temporal links between their endpoints. Thus $A_j$ includes $X$ and excludes $Y,Z$. Write $Q_A=I-\E[\,\cdot\mid A^c]$.
+
+Put $W=H_j(X)$. By cancellation of exterior Wilson factors and nested projection,
+\[
+ u_j=\|Q_{A_j}W\|_2^2=\E\operatorname{Var}(W\mid Y,Z),
+ \qquad V_j-V_{j+1}=\E\operatorname{Var}(W\mid Y).
+\]
+For complex readings use squared modulus. The distribution of the endpoints includes the full return.
+
+\sub{Test the overlap for the reading}
+Given $Y=y$, let $\nu_y$ be the law of $W$. Write $r_w(z)$ for the density of $Z$ given $y,w$ against product Haar, and $p(z)=\int r_w(z)\,d\nu_y(w)$, suppressing $y$. These densities exist by positivity and the continuous conditional kernel of $Z$ given $X,Y$. Draw $w,w'$ independently from $\nu_y$. Define
+\[
+ C_y(w,w')=\int\frac{r_w r_{w'}}{p}\,dz
+       \ \ge\ \left(\int\sqrt{r_w r_{w'}}\,dz\right)^2 .
+\]
+Bayes' rule and the two-copy formula for variance give
+\[
+       \boxed{\quad u_j=\tfrac12\E_{y,w,w'} |w-w'|^2 C_y(w,w') .\quad}
+\]
+The inequality is Cauchy--Schwarz. Omitting $C_y$ gives the full decrement. Only pairs separated by the prediction matter. The underlying link configurations need not be recoverable for a band test to lose its power.
+
+\pagehead{CDXXXIV \quad / \quad 2}{A gap invisible to bands up to one stride}
+For every $\mu>0$ there exist strictly positive, symmetric, positive-definite stochastic matrices $P_b$ with step length $1/b$ and a sign reading $F$, whose first positive energies tend to $\mu$. Use a periodic ring of $nb$ steps and $G=F_0-F_b$, with $F_i$ observed at fine time $i$. For fixed integer $k\ge1$, as $b\to\infty$ then $n\to\infty$,
+\[
+ \E[(F_0-F_{-b})(F_{2kb}-F_{(2k+1)b})]
+       \longrightarrow (1-e^{-\mu})^2e^{-2k\mu}>0 .
+\]
+Yet $\sum_{j=1}^{kb-1}u_j\to0$ for \emph{every} choice of widths $s_j\le\min(j,b)$ in the same sequence. Even charging the full band errors in X (R) gives rate zero.
+
+VI, CCCXCII already used short reduced paths for fixed windows and chosen periods. Here a norm estimate controls the entire remaining spectrum, permits refinement first at fixed sufficiently large physical period, and handles accumulating errors from a growing number of bands of up to $b$ fine steps. The state space grows. This is a transfer example, with no assertion that it arises from a Wilson action.
+
+\sub{A visible sign with a fast extra coordinate}
+For large integer $b$ put
+\[
+ d=b^{16},\qquad N=(2d)^{4(b+1)},\qquad \gamma=b^{-4}.
+\]
+A state is $(v,\sigma)$, with $v$ one of $N$ vertices and $\sigma=\pm1$. Choose $d$ independent uniform permutations $\pi_i$ of the vertices and fixed labels $\eta_i=\pm1$, of which $\lfloor\mu d/(2b)\rfloor$ are negative. Let $M$ take a uniform step among the $2d$ moves $(v,\sigma)\mapsto(\pi_i^{\pm1}v,\eta_i\sigma)$. With $\Pi$ uniform refresh, set
+\[
+ P_b=(1-2\gamma)M+\gamma I+\gamma\Pi .
+\]
+The eigenfunctions $1,F=\sigma$ have eigenvalues $1$ and
+$\lambda=(1-2\gamma)d^{-1}\sum_i\eta_i+\gamma=1-\mu/b+O(b^{-4})$.
+
+\pagehead{CDXXXIV \quad / \quad 3}{A short record of the path}
+We choose permutations giving both of the following properties.
+
+\sub{Fast spectrum}
+On the orthogonal complement of $1,F$, the norm of $M$ is at most $\gamma/2$. Indeed in the sign-even and sign-odd sectors the restriction is the average of $d$ independent self-adjoint mean-zero contractions on mean-zero vertex functions. They are the symmetrized permutation matrices, multiplied by $\eta_i$ in the odd sector.
+
+Write $l=\lceil\log N\rceil$. In the trace expansion of the $2l$-th power, any word with a singleton index has expectation zero by conditioning on the others. There are at most $l d^l l^{2l}$ words left, since at most $l$ indices occur. Bounding each trace by the dimension gives failure probability at most
+\[
+             2Nl\left(\frac{4l^2}{d\gamma^2}\right)^l=o(1) .
+\]
+This uses the even trace to bound the norm power. The remaining eigenvalues of $P_b$ consequently lie between $\gamma/2$ and $2\gamma$. Thus $-b\log\lambda\to\mu$ is indeed the first excitation energy.
+
+\sub{Distinct short paths}
+From all but a fraction $b^{-4}$ of the vertices, distinct reduced words of length at most $b+1$ have different endpoints. A reduced word has no consecutive move and its formal inverse. From any fixed vertex reveal the permutations breadth first, skipping the inverse of the arriving move. Until a collision, each new query is unrevealed and uniform among at least $N-R$ choices, where $R=2(2d)^{b+1}$ bounds the size of the explored tree. For an inverse query the same assertion holds by swapping domain and image. The chance of a collision is at most $R^2/(N-R)$. This bounds the expected fraction of bad starting vertices. Markov's inequality gives failure probability $o(1)$.
+
+Both properties hold simultaneously for some deterministic choices, which we now fix. The original process has strictly positive density even though the permutation part by itself has many forbidden transitions.
+
+\pagehead{CDXXXIV \quad / \quad 4}{What a narrow update misses}
+Consider a path of length $s+1\le b+1$ from a uniform stationary start. From its two endpoint states one can estimate the first step by reading the unique reduced word of that length when available. The starting sign and first label also give the next sign. The failure probability is at most
+\[
+       b^{-4}+2\gamma(b+1)+b/(2d)=O(b^{-3}),
+\]
+allowing for a bad starting vertex, an identity or refresh choice, or immediate reversal. This bounds error regardless of the search cost of decoding.
+
+The periodic law multiplies the stationary path density by
+$2N P_b^{nb-s-1}(v',v)/\tr(P_b^{nb})$, with $v',v$ now full states. For fixed $n\ge\max(22,4k+6)$ this is at most three for large $b$. Indeed $2N|P_b^m(v',v)|\le 2+2N(2\gamma)^m$ by the two slow eigenfunctions and the fast norm bound, and $2N(2\gamma)^{20b}=o(1)$. The trace is at least one. Reversal gives the same bound on the other side.
+
+Thus $Y,Z$ suffice to estimate both entries of $X$ with error probability $O(b^{-3})$. Evaluate $H_j$ on the estimates. Since $|H_j|\le2$, its mean squared error is $O(b^{-3})$, uniformly in $j$. The optimal conditional error $u_j$ is no larger.
+
+\sub{The surviving signal}
+Multiplication by $F$ swaps the two slow eigenfunctions and preserves the fast subspace. The ring trace for a pair at separation $qb$ therefore gives
+\[
+ \E[F_0 F_{qb}]=
+ \frac{\lambda^{qb}+\lambda^{(n-q)b}+O(2N(2\gamma)^{nb})}
+ {1+\lambda^{nb}+O(2N(2\gamma)^{nb})},\qquad 0\le q\le n .
+\]
+Taking the second difference proves the claimed limit. The two-slab substitution in X bounds this reflected signal above by $V_{kb}$. At fixed $k$, $V_{kb}$ thus stays positive in the ordered limits. Every partition in (R) charges at most $\sum_j u_j/V_{kb}\to0$. A Wilson argument using such bands must exploit further structure, or use a different certificate.

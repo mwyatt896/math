@@ -1,0 +1,115 @@
+\pagehead{CDXVII \quad / \quad 1}{Reflect the actual boundary condition}
+Take the signed local mean $h=\E[L_B\mid\Xi]$ from VIII, p.~53. Here $h$ denotes a function. Choose a periodic direction in which its support, including all boundary links it uses, fits a closed slab of $d$ steps. Fix the same local rule for computing $h$ on any longer ring. The direction may be spatial. The quantity being bounded is always the mean under the original Wilson law.
+
+Write $A$ for the unnormalized symmetric transfer in that direction, $Z_n=\tr A^n$ and $\lambda_0=\|A\|$. Assume $A\ge0$ as an operator with strictly positive kernel, and $Z_2<\infty$. The transfer uses half the in-slice action on each side. Nonnegative Wilson couplings constant for each coordinate pair allow anisotropy. Indeed the crossing factors before gauge averaging are positive definite by the power series of the exponential of a real trace. The gauge projection commutes with the product convolution, and the two half weights act by congruence.
+
+For a bounded insertion $w$ in the slab let $M_w$ be its path kernel, so $M_1=A^d$. Its adjoint inserts the reflected conjugate, including reversal of oriented links and exchange of the two faces. For even $q\ge2$ and any $n\ge qd$,
+\[
+ |\E_n w|\le
+ \frac{\big[\tr (M_w M_w^*)^{q/2}\big]^{1/q}}{Z_n^{d/n}}
+ \le\frac{\big[\tr (M_w M_w^*)^{q/2}\big]^{1/q}}{\lambda_0^d}.
+                                                               \tag{C1}
+\]
+Apply Schatten H\"older to $\tr(M_w A^{n-d})/Z_n$. The conjugate exponent $q'$ satisfies $(n-d)q'\ge n$, so monotonicity of the sequence norms gives $\|A^{n-d}\|_{q'}\le Z_n^{(n-d)/n}$.
+
+For $w=\one_{\{h>\epsilon\}}$ the trace is the partition function with $q$ alternating reflected constraints, sharing the links on common faces. For $n=qd$ this is the one-direction chessboard estimate. For signed $w$ the trace includes the signs. One may insert $w=h+a$ and subtract $a$ after (C1).
+
+\pagehead{CDXVII \quad / \quad 2}{Pay only for variation across the faces}
+There is a useful centered refinement for two copies. Put $P=A^d$, write $x,y$ for its two boundary slices, and set
+\[
+     g(x,y)=M_h(x,y)/P(x,y),\qquad
+     \mu(\dd x\,\dd y)=P(x,y)^2\,\dd x\,\dd y/Z_{2d}.
+\]
+Here and below the base measures on the slices are product Haar. Integrating over the interior at fixed $x,y$ gives $g$ for every period. The return changes the density of the two slices relative to $\mu$ by
+\[
+ W_n(x,y)=\frac{Z_{2d}}{Z_n}\frac{A^{n-d}(y,x)}{P(y,x)} .
+\]
+The square cancels the entire denominator in its second moment. Thus
+\[
+ \E_\mu(W_n-1)^2
+   =\frac{Z_{2d}Z_{2(n-d)}}{Z_n^2}-1
+   \le\frac{Z_{2d}}{\lambda_0^{2d}}-1=:\eta,\qquad n\ge2d.
+\]
+Indeed $Z_{2(n-d)}\le\lambda_0^{n-2d} Z_n$ by positivity of the spectrum. Cauchy--Schwarz now gives
+\[
+ \boxed{\ \E_n h\le \E_{2d}h+\sqrt{\eta\,\Var_\mu(g)}\ .\ }    \tag{C2}
+\]
+A lower Rayleigh bound on $\lambda_0$ suffices. The variance uses the prediction of $h$ from the two faces. Its second moment is exactly $\tr(M_h M_h^*)/Z_{2d}$. Thus the signed test uses two short replicated integrals with no limiting eigenvector as input.
+
+\sub{An event version}
+For an event $E$ in the slab of probability $p$ on the $2d$ ring, the same argument with its conditional probability gives
+\[
+           \Pr_n(E)\le p+\sqrt{\eta\,p(1-p)}.
+\]
+In (C2) favorable boundaries can pay for the unfavorable ones even when their total probability stays positive.
+
+\pagehead{CDXVII \quad / \quad 3}{One test for every retained direction}
+Suppose the conditional cost is $g_f(x,y)=f^\top H(x,y)f$ on a finite real family, with symmetric $H$ and coefficients $f$. Remove any directions annihilated by every $H$. Form
+\[
+ D=-\E_\mu H,\qquad
+ B=\E_\mu\tr\left[(D^{-1}(H+D))^2\right].
+\]
+Assume $D$ is positive definite on the remaining directions. Then
+\[
+ \boxed{\ \E_n h_f\le -(1-\sqrt{\eta B})\, f^\top Df,\quad n\ge2d.\ }  \tag{C3}
+\]
+Indeed the matrix in the square is similar to the symmetric matrix $D^{-1/2}(H+D)D^{-1/2}$. Its squared Frobenius norm bounds the square of the quadratic form on any unit vector. Use $D^{1/2}f/\sqrt{f^\top D f}$, integrate, and apply (C2). The same conclusion holds for a complex reading split into real and imaginary parts with the same real trial rule. If a null direction of $D$ has a nonzero conditional cost, simply dropping it would invalidate this argument.
+
+\sub{The transverse volume problem}
+In independent products, $1+\eta$ multiplies across factors. This cost may grow exponentially in the transverse size even for a reading of one factor. For a fixed family there is an exact alternative. Replace $W_n-1$ by its orthogonal projection onto the span of the centered entries of $H$, and $\eta$ by any upper bound on the squared norm of this projection. Every pairing used in (C3) is unchanged.
+
+For a product with $H$ depending on one factor alone, integrating out every other return density gives one. The bound for that factor therefore suffices in arbitrary products. For an interacting action, computing the projection from the unknown long-period means of $H$ would reintroduce the target. An independent bound is essential.
+
+\status{Alternatively (C1) at an exact tiling $qd=n$ has no excess trace factor from unused independent coordinates. Its constrained integral then extends through the whole period.}
+
+\pagehead{CDXVII \quad / \quad 4}{A 22-step test on two Wilson squares}
+Use the four states $++,+-,-+,--$ from VIII, p.~16, with $t=49/50$, $m=22/25$ and transfer
+\[
+ L_{ij}=m^{\#\{\text{negative entries of }j\}}
+  \left[1+t^4(i_1j_1+i_2j_2)+t^6 i_1i_2 j_1j_2\right].
+\]
+Each state is indexed by its two signs. Write $R$ for the diagonal matrix of the four powers of $m$ in this formula. The symmetric transfer is $A=R^{1/2}LR^{-1/2}$. It is positive definite by the four positive character coefficients. All bridge ratios may be computed using $L$ itself.
+
+Choose $r=0$, $z=9/11$ and $d=22$. Resample the interior of this slab in VIII (10). Use $U=f(X_1)-f(X_2)$ and the following rational trial at slice one,
+\[
+ v=L^{40}\one,\quad Q_{ij}=\frac{L_{ij}v_j}{(Lv)_i},\qquad
+                   s=(I-Q)f .
+\]
+The trial is local in the slice coordinates on this strip. Its construction uses a fixed transfer power. Subtract the value of $f$ at $--$ so that three real coefficients remain. At fixed slab endpoints $i,j$ compute
+\[
+ w_{kl}=\frac{L_{ik}L_{kl}(L^{d-2})_{lj}}{(L^d)_{ij}},\qquad
+ a_{kl}=f(k)-f(l).
+\]
+The conditional mean of VIII (10) is exactly
+\[
+ f^\top H_{ij}f=\left(\sum_{kl} w_{kl}a_{kl}\right)^2
+       -z\sum_{kl}w_{kl}\left(2a_{kl}s(k)-s(k)^2\right).
+\]
+This is also $g_f$ of (C3). Indeed only the two exterior slices enter the conditional integral after the exact gauge reduction. The squared first term would change if we squared before taking the conditional mean.
+
+\pagehead{CDXVII \quad / \quad 5}{A positive boundary cost survives}
+Use $\mu_{ij}=(L^d)_{ij}(L^d)_{ji}/\tr L^{2d}$. The vector $R^{1/2}v$ gives the Rayleigh lower bound
+\[
+             \lambda_0\ge l=\frac{v^\top RL v}{v^\top Rv}.
+\]
+Direct rational evaluation in \texttt{chess.py} gives three positive elimination pivots for $D$ and
+\[
+             \frac{\tr L^{44}}{l^{44}}-1<.0036,\qquad
+             150<B<151,\qquad \eta B<.74^2 .
+\]
+Consequently every ring of at least 44 strides obeys
+\[
+                  \E_n L_B\le -.26\,f^\top D f .
+\]
+Here the subscript of $L_B$ denotes the resampled interior in VIII (10). This certificate applies to all nonconstant slice readings at offset zero.
+
+\sub{Why signs matter}
+Take the reading $\one_{\{++\}}$. With both slab boundaries equal to $--$, the conditional cost exceeds $.0019$. The positive-cost event has probability about $.124594$ on the 44-step ring. All boundary pairs retain positive probability in the infinite-ring limit by strict positivity of the Perron vectors. A requirement of vanishing probability for every positive excess would therefore fail at this fixed window. The signed comparison succeeds.
+
+For a separate check on this same strip, take the infinite-ring limit at fixed geometry. In its stationary stochastic normalization $K$, projecting $U$ onto slice zero gives $K(I-K)f$, and the best predictor at slice one gives $(I-K)f$. The left side below is bounded above by the limiting trial cost, so
+\[
+     \|K(I-K)f\|^2-z\|(I-K)f\|^2\le -.26\, f^\top D f.
+\]
+This recovers the strict stationary contraction without assuming a mixing rate to test the boundaries. VIII gives a sharper numerical spectral bound on this strip.
+
+\status{For the general chessboard principle see Fr\"ohlich, Israel, Lieb and Simon, \href{https://www.math.caltech.edu/SimonPapers/93.pdf}{Commun.\ Math.\ Phys.\ 62 (1978), Theorem 4.1}. No uniform interacting continuum control of the trace cost in (C2) is obtained here.}

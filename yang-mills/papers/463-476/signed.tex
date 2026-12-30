@@ -1,0 +1,168 @@
+\pagehead{CDLXVII \quad / \quad 1}{A relative test for the signed changes}
+In XIII, CDLVI, the question is repeated with unchanged coefficients at translated slices. The earlier test asks for an exponential upper bound on signed contrasts. We now compare two ways of charging for the same binary question. A fixed \emph{fractional} loss on average will suffice. In the time-only version it is also necessary for a positive rate of the given reading.
+
+Use the full Wilson ring and the time convention of XIII, CDLVI. One unit is a physical stride of $b$ fine steps. Let $G=F-TF$ for a gauge-invariant $|F|\le1$ supported in $[0,W]$, with $T$ shifting time forward one unit. Let $S_i$ shift one spatial stride in direction $i$. Use either $U=T$ alone, or the following list counted with multiplicity, with positive integer $q_i$,
+\[
+ \mathcal U=\{T,S_1^{q_1},S_1^{-q_1},S_2^{q_2},S_2^{-q_2},
+                     S_3^{q_3},S_3^{-q_3}\}.
+\]
+Take weights $w_T=1$ in the first case. In the second take $w_T=1/4$ and $1/8$ on each spatial shift. Put
+\[
+ L=\tfrac34 I+\tfrac14\sum_U w_U U,\qquad Y_j=T L^j G,\qquad j\ge0.
+\]
+This extra weight on the identity will prevent a sparse sequence of very large losses from dominating the rate.
+
+Use the history $[-h,0]$, including its two endpoint slices, with $h$ ranging over the integers in $[N/4,N/3]$ for $N$ strides on the time ring. Each horizon $j$ is fixed before taking the limits, so all the insertions fit. The event $A$ may use the two endpoint spatial slices. Its contrast is exactly a signed change,
+\[
+             \E[A Y_j]=\E[(A-T^{-1}A)\,T L^j F]. \tag{F7}
+\]
+This identity follows by translation invariance. Neither side conditions on prescribed endpoint values.
+
+\pagehead{CDLXVII \quad / \quad 2}{Charge once if either observation says yes}
+For a binary event write
+\[
+ c_0(A)=\Pr(A),\qquad c_1(A)=\sum_U w_U\Pr(A\cup UA)
+       =c_0(A)+\tfrac12\sum_U w_U\Pr(A\triangle UA).
+\]
+Use the same class for both costs, namely strict positive sets of real gauge-invariant polynomials in the Wilson matrix entries and their real and imaginary parts on the two slices. For the isotropic action it suffices to take degree per link at most
+\[
+ D_b=\left\lceil2(e-1)\beta+\log(2n(b+1))\right\rceil
+\]
+with $n$ links per slice, as in XIII, CDLVI. Include the empty event. One may also use all invariant events, with the same conclusions. For $a=0,1$ and $Y=Y_j$ define
+\[
+ R_a(Y,h)=
+ 2\sum_{Z=\Re Y,\Im Y}\ \sum_{\tau=\pm1}
+       \int_0^2 \sup_A\{\tau\,\E[A Z]-t c_a(A)\}\,dt .\tag{F8}
+\]
+The sums count both components even when they agree. Supremum values are Lipschitz functions of $t$, so one can equally take uniform Riemann sums. All inputs use ordinary joint probabilities and signed flips in the original ensemble.
+
+\sub{The unrestricted score}
+Let $P_h$ condition on the history, $f=P_hY$, $V=\|f\|_2^2$. Locality makes $f$ a function of the two endpoint slices alone. For $c_0$, optimizing over arbitrary invariant events selects $\{\tau P_h Z>t\}$. Integrating gives $R_0=V$ by $2\int_0^\infty (x-t)_+dt=(x_+)^2$. For the restricted class $R_0=V+o(1)$, as shown below. The two scores satisfy
+\[
+                       R_0/2\le R_1\le R_0 ,
+\]
+since $c_0\le c_1\le 2c_0$, and replacing $t$ by $2t$ halves the integral.
+
+\pagehead{CDLXVII \quad / \quad 3}{A two-sided comparison with translation loss}
+Write $\mathcal E(f)=\sum_U w_U\|f-Uf\|_2^2$. For either class of events,
+\[
+ \boxed{\tfrac18\mathcal E(f)\le V-R_1(Y,h)
+             \le \sqrt{V\mathcal E(f)}+O(1/(b+1)).}\tag{F9}
+\]
+The error is absent for arbitrary invariant events.
+
+\sub{From arbitrary questions to one real function}
+First take one real component $z=P_h Z$. Choose any piecewise constant family of events $A_{\tau,t}$ and put $g_\tau=\int_0^2{\bf1}_{A_{\tau,t}}dt$, $g=g_+-g_-$. All claims persist for scores approaching the supremum, since on a fine partition we can optimize at each midpoint up to arbitrarily small error.
+
+Pointwise, the integral of $2t$ over a subset of $[0,2]$ of length $l$ is at least $l^2$. Hence the ordinary mass term is at least $\E(g_+^2+g_-^2)\ge\|g\|^2$. For a given shift, the union term is at least
+\[
+ \sum_\tau \E\max(g_\tau,Ug_\tau)^2
+ \ \ge\ \tfrac12\sum_\tau\E[g_\tau^2+(Ug_\tau)^2+
+                                    (g_\tau-Ug_\tau)^2].
+\]
+Here $\max(x,y)^2\ge(x^2+y^2+(x-y)^2)/2$ for $x,y\ge0$. The union term thus pays at least $\|g\|^2+\mathcal E(g)/4$. The signed gain integrates to $2\E[zg]$. The difference from $\|z\|^2$ is at least
+\[
+ \|z-g\|^2+\mathcal E(g)/4\ \ge\ \mathcal E(z)/8 ,
+\]
+using $\sqrt{\mathcal E(z)}\le2\|z-g\|+\sqrt{\mathcal E(g)}$. Sum over the two real components. No nesting of the optimizing events was assumed.
+
+\pagehead{CDLXVII \quad / \quad 4}{From the prediction back to questions}
+For the reverse comparison use $A_{\tau,t}=\{\tau z>t\}$. The ordinary score attains $\|z\|^2$. Its additional charge for the union is
+\[
+ \tfrac12\sum_U w_U\,\E|\phi(z)-\phi(Uz)|,\qquad
+                      \phi(x)=x|x|.
+\]
+Indeed the integral of $2t$ over disagreement of the signed levels equals the absolute difference of $\phi$. This is bounded by $(|z|+|Uz|)|z-Uz|$. Thus the charge is at most $\|z\|\sqrt{\mathcal E(z)}$ by Cauchy--Schwarz. Summing both components gives (F9).
+
+\sub{Uniform cost of enforcing the polynomial restriction}
+For the restricted test, the conditional expectation is a ratio of path integrals. Only $2n$ temporal faces at the history endpoints involve the observed links, after common factors cancel. The source at times $1$ through $j+W+2$ is strictly inside the complementary arc. In each such face write $e^{-\beta V_p}=e^{-2\beta}e^u$ with $0\le u\le2\beta$ as in XIII. Truncate the last exponential at $D_b$. The relative loss per face is at most $\exp(2(e-1)\beta-D_b-1)$ by exponential Markov on the Poisson tail. The total relative loss is at most $1/(b+1)$.
+
+The retained normalized expectation $\tilde z$ has $|\tilde z|\le2$ and $|\tilde z-z|\le r_b=4/(b+1)$. Its threshold clears a positive denominator and is admissible. The ordinary score for these thresholds is $2\E[z\tilde z]-\|\tilde z\|^2$, short by at most $r_b^2$ per component. The additional charge changes by at most $4r_b$ per component since $\phi$ is $4$-Lipschitz on the range. This proves (F9) and $0\le V-R_0\le 2r_b^2$. These errors are independent of the history and of the lattice size after the degree is chosen.
+
+\pagehead{CDLXVII \quad / \quad 5}{How the relative losses accumulate}
+Average over $h$ and take the ordered limits, first refining at fixed physical sizes and then increasing volume. Use a common diagonal extraction for all stride lists on which all the indicated bounded quantities converge for fixed $j$. Denote the limits of the average $V$, $\mathcal E(f)$ and $R_1$ by $v_j,e_j,p_j$. Thus $v_j$ is also the limiting averaged $R_0$. When $v_j>0$, put
+\[
+ \delta_j=1-p_j/v_j,\qquad z_j=e_j/v_j .
+\]
+These are ratios \emph{after} averaging the scores. By (F9) and Cauchy--Schwarz,
+\[
+             0\le\delta_j\le1/2,\qquad
+             \delta_j^2\le z_j\le8\delta_j .
+\]
+
+\sub{A lower and an upper bound on the next prediction}
+For $f=P_h Y_j$, $f^+=P_{h+1}Y_j$, the shifted longer history contains the original one, so $P_h T Y_j=P_h T f^+$. Spatial shifts commute with $P_h$. Hence $P_h Y_{j+1}$ differs from $P_h Lf$ by at most $\|f^+-f\|/4$ in norm. The average of $\|f^+-f\|^2$ over histories tends to zero by telescoping. By expanding the squared norm of the convex combination $Lf$ and retaining only comparisons with the identity,
+\[
+     \|P_hLf\|^2\le\|Lf\|^2\le V-3\mathcal E(f)/16 .
+\]
+In the other direction $\Re\langle f,P_hLf\rangle=V-\mathcal E(f)/8$. Average and apply Cauchy--Schwarz before taking limits. Thus
+\[
+ \boxed{(1-z_j/8)^2\le v_{j+1}/v_j\le1-3z_j/16 .}\tag{F10}
+\]
+Since $z_j\le4$, a positive $v_0$ keeps every denominator positive. There are no arbitrary losses at isolated steps.
+
+\pagehead{CDLXVII \quad / \quad 6}{Measure the spectral edge by fractional loss}
+Use the limiting positive joint transfer and momentum measure $\nu$ for $G$ of XIII, CDLVI, part 5. Time translation acts in reflected moments by $x\in[0,1]$, and a spatial stride acts by its momentum phase. Let
+\[
+ l(x,p)=\begin{cases}
+  (3+x)/4 &\text{time alone},\\
+  (12+x+\sum_i\cos(q_i p_i))/16 &\text{all four directions}.
+ \end{cases}
+\]
+In either case $1/2\le l\le1$. The history contains $\Theta_0G$. At the other extreme, enlarging the history to the whole negative half ring turns the prediction norm squared into the reflected pairing of $Y_j$ with itself. Taking limits gives
+\[
+ \tfrac14\left(\int x l^j\,d\nu\right)^2\le v_j
+                   \le\int x^2 l^{2j}\,d\nu .
+\]
+For the upper bound both reflected time shifts add, and spatial phases are conjugated on one side, giving the displayed square. If $v_0=0$ there is no mass at $x>0$ and every separated difference pairing vanishes. Otherwise let $l_*$ be the essential supremum on $x>0$. Positive moments give $\lim v_J^{1/(2J)}=l_*$. Write $\Gamma=-\log l_*$.
+
+Set $\bar\delta_J=J^{-1}\sum_{j<J}\delta_j$. A two-sided conclusion follows:
+\[
+ \boxed{\tfrac3{32}(\limsup_J\bar\delta_J)^2\le
+       \Gamma\le2\log(2)\liminf_J\bar\delta_J .}\tag{F11}
+\]
+Indeed $-\tfrac12\log(v_{j+1}/v_j)$ lies between $3z_j/32$ and $-\log(1-z_j/8)\le(\log2)z_j/4$, by the chord on $[0,4]$. Use part 5, telescope and apply Jensen. The same proof works over $J\le j<2J$ since the endpoint logarithms have limits after division by $J$.
+
+\pagehead{CDLXVII \quad / \quad 7}{The resulting Wilson test}
+Assume $v_0>0$. Let $r$ be the essential supremum of $x$ on $x>0$ for the given reading along the extraction. For time alone, (F11) gives an exact equivalence,
+\[
+ \begin{aligned}
+ r<1 &\iff \limsup_J\bar\delta_J>0,\\
+ \limsup_J\bar\delta_J\ge d>0
+      &\implies r\le 4e^{-3d^2/32}-3 .
+ \end{aligned}\tag{F12}
+\]
+Here $l_*=(3+r)/4$. The ratio compares two optimized signed contrasts with and without the extra cost of recording the union. No exponentially small upper bound is requested of either score separately.
+
+\sub{Including spatial translations}
+For the second choice of $L$, with $\Gamma_{\mathbf q}$ defined by part 6, one has
+\[
+                  \inf_{\mathbf q}\Gamma_{\mathbf q}
+                        =-\log((15+r)/16).
+\]
+Indeed at each $p$, integer multiples $q_i p_i$ can be taken arbitrarily close to zero modulo $2\pi$, by the pigeonhole principle. The essential supremum of a countable supremum is the supremum of the essential suprema. Thus a common $d$ for every triple implies $r\le16e^{-3d^2/32}-15$. Conversely a bound $r<1$ supplies a common positive deficit by (F11). The triple is fixed before taking the limits. For bounded spatial supports, positivity of the deficit at $\mathbf q=\mathbf1$ alone suffices by the argument of XIII, CDLVI, parts 6--8. In fact $\Gamma_{\mathbf1}>0$ excludes a momentum cube near zero for high enough $x$ by the formula for $l$. The spatial continuation argument then excludes all momenta there at a possibly smaller rate.
+
+\status{A common bound across all relevant readings, accuracies and extractions is needed for a physical exclusion of energies. In time alone the excluded interval is $(0,-\log r_0/\ell)$ for a common upper bound $0<r_0<1$ and stride duration $\ell$, subject to the field and reconstruction hypotheses.}
+
+\pagehead{CDLXVII \quad / \quad 8}{A slow spectator and a weak second signal}
+Consider independent stationary symmetric two-state chains $B,D$ with values $\pm1$ and nonconstant transition eigenvalues $0<\lambda,\kappa<1$. Use time alone, $F=B_0$, and all events on the two observed slices. The example also follows by taking the long-period limit of the two positive transfer matrices on a ring. In that limit the future of $B$ depends on the observed pair only through $B_0$. The prediction is
+\[
+ f_j=c_j B_0,\qquad c_j=\lambda(1-\lambda)((3+\lambda)/4)^j .
+\]
+For the positive component one can restrict an event to $B_0=1$, increasing its gain and decreasing its union cost. Then
+\[
+ \Pr(A\cap TA)\le\Pr(A,B_1=1)
+            =\tfrac{1+\lambda}{2}\Pr(A).
+\]
+Equality holds for the full positive half. This half or the empty set therefore optimizes the score at every threshold. The negative half works symmetrically. Integration gives
+\[
+       v_j=c_j^2,\qquad
+       p_j=\frac{2c_j^2}{3-\lambda},\qquad
+       \delta_j=\frac{1-\lambda}{3-\lambda}.
+\]
+The second chain can have arbitrarily slow decay without changing the test. A uniform bound on general mixing is unnecessary.
+
+\sub{Why testing a few horizons would be insufficient}
+For $0<\epsilon\le1$ use $F=(1-\epsilon)B_0+\epsilon D_0$ with $\kappa>\lambda$. For every fixed list of horizons the scores converge to the previous ones as $\epsilon\downarrow0$, since changing a bounded source by $\eta$ in supremum norm changes each threshold objective by at most $\eta$. Yet for each such $\epsilon$ the spectral edge is $\kappa$. At late horizons the second amplitude dominates. After division by its amplitude the predictions converge uniformly to $D_0$, so the fractional loss tends to $(1-\kappa)/(3-\kappa)$ by homogeneity of the integrated score.
+
+\status{This example separates a source-specific estimate from arbitrary mixing and explains the need to control late horizons. Establishing a common relative deficit for the Wilson scaling sequence remains open.}

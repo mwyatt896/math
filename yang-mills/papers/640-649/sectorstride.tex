@@ -1,0 +1,32 @@
+\pagehead{DCXLV \quad / \quad 7}{Changing the time stride on the same graphs}
+There is a common sequence on which (G1) holds for every fixed integer stride $n\ge1$. Here $\lambda$ is fixed and $\beta>0$ is sufficiently small depending on $\lambda$. This extension gives no explicit cutoff in $\beta$. It matters because a failure at one stride could otherwise be repaired by taking a longer stride independent of volume.
+
+\sub{Separate one angular channel}
+Work on one path pair with reference $\nu$ as on page 2. All endpoint pairs used for the balanced configuration are diagonal. The insertion $Q$ is symmetric in the two paths. Thus we can restrict to functions invariant under their interchange. The projection commutes with the transfer and with $Q$, and evaluation at a diagonal point is unchanged by the projection. The restricted electric kernel, symmetrized in one argument, has expansion
+\[
+   k_c(U,V)=1+c\,S(U)\cdot S(V)/2+O(c^2),\qquad S(U)=u_1+u_2 .
+\]
+Powers with respect to $\nu$ include the magnetic weights at each intermediate time. The error is uniform by page 4. The normalized positive top vector $\psi_c$ and eigenvalue $\Lambda_c$ obey $\psi_c=1+O(c^2)$ uniformly and $\Lambda_c=1+O(c^2)$, since $\E_\nu S=0$. Indeed $\Lambda_c\ge1-O(c^2)$ by the constant trial. Projecting the eigenvalue equation off constants gives a centered part of norm at most $O(c)$ times itself plus $O(c^2)$. Normalization and substitution give both expansions.
+
+Let $\Pi_c$ project onto $\psi_c$ in $L^2(\nu)$ and put $R_c=(k_c/\Lambda_c-\Pi_c)/c$. Its kernel tends uniformly to $aP_0$, where
+\[
+ a=(1+m)/4,\qquad P_0(U,V)=2S(U)\cdot S(V)/(1+m).
+\]
+Here $P_0$ projects onto the four coordinates of $S$, since $\E_\nu SS^\top=(1+m)I/2$. The min--max principle gives four eigenvalues of $R_c$ within $O(c)$ of $a$ and all others of magnitude $O(c)$.
+
+\pagehead{DCXLV \quad / \quad 8}{One sequence defeats every fixed stride}
+Projection by $P_0$ maps the four-dimensional spectral space isomorphically to its range. Indeed $(I-P_0)R_c$ has norm $O(c)$, and the restriction of $R_c$ to the spectral space has bounded inverse. This map intertwines simultaneous orthogonal transformations. Hence the four eigenvalues coincide, since a matrix commuting with every signed permutation is scalar. Write their common value as $a_c$, put $s=c a_c$ and let $J=R_c/a_c$.
+
+The projection onto this spectral space differs from $P_0$ by $O(c)$ in operator norm, by subtracting the remaining spectrum from $J$. Hence $J^n=P_0+O(c)$ in operator norm uniformly for $n\ge1$. This also holds in kernel supremum norm. For $n=1$ use the initial expansion, for $n=2$ integrate two rows, and for $n\ge3$ sandwich $J^{n-2}$ between those rows. Divide the normalized kernel by the two top vector values. The stride-$n$ density on symmetric tests relative to $\psi_c^2\nu$ is
+\[
+                         1+s^n(P_0+O(c)).
+\]
+Apply the three-deviation argument on page 3 to these transitions. Terms omitting a factor are still independent of $t$ by symmetry. With the centered trace inserted, the leading triple product has coefficient
+\[
+ \frac{32}{(1+m)^3}\,
+ x^\top\E_\nu[(Q-m)SS^\top]\,\E_\nu[SS^\top] z
+       =\frac{8v}{(1+m)^2}\,t .
+\]
+Consequently $f_n(t)=f_{0,n}+s^{3n}(8vt/(1+m)^2+O(c))$ uniformly in $n,t$, since $s^n=O(c)$ and $f_{0,n}=m+O(c)$. At fixed small $c$ the signal remains nonzero for every $n$.
+
+For stage $j$ choose $M$ large enough on page 5 for all $1\le n\le j$ with $\eta=1/j$. All corresponding neighborhoods have positive one-stride probability. Choose $L$ so that each missed-hit probability is below $1/j$. This proves the assertion for every fixed stride. Strides growing arbitrarily fast with the graph size are outside the claim.

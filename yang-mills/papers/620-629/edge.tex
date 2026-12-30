@@ -1,0 +1,153 @@
+\pagehead{DCXXIV \quad / \quad 1}{How far can a time window see?}
+Let $C(t)=\int_0^\infty e^{-tE}\,\dd\mu(E)$ for a positive measure, finite after weighting by $e^{-TE/2}$. On the cylinder take the spectral measure of the centered fine prediction $Z_1$ for $E=-\log K$. Positive real powers vanish on the kernel of $K$. For this normalization $A=3d/(8\pi^2)$ by XXVI (G1). We need only the following input with any $A>0$.
+\[
+ \left|\frac{t^5 C(t)}{A}-1\right|\le\varepsilon,\qquad
+ t\in[T/2,T]\cap\mathbb Z,\qquad T\in\mathbb N .                 \tag{J1}
+\]
+Define $N=\min\{T,\log(1/\varepsilon)\}$ with the usual convention at $\varepsilon=0$, and $n=\lfloor N/32\rfloor$. Take $N$ sufficiently large. Then
+\[
+ \boxed{\left|\frac{s^5 C(s)}A-1\right|
+      \le e^{-24n}+6144 e^{-nT/(4s)},\quad T\le s\le nT/64 .}     \tag{J2}
+\]
+In particular the relative error tends to zero uniformly up to any $o(TN)$ upper time in this range. A logarithmic gain in time is possible without extending the estimate for the microscopic action.
+
+\sub{What this resolves about the spectral edge}
+For $2T\le \tau\le nT/128$ we obtain
+\[
+ \mu([1/\tau,12/\tau])\asymp A\tau^{-5},\qquad
+ \mu([0,12/\tau])\asymp A\tau^{-5}.                              \tag{J3}
+\]
+The greatest possible lower spectral edge compatible with (J1) has order $1/(TN)$. Here and below greatest possible means a supremum. The examples establishing sharpness are positive spectral measures. The construction imposes no Yang--Mills dynamics.
+
+\status{A final half-window suffices for the inference. Even matching every integer time from one through $T$ admits the examples with this order of gap. The estimate is sensitive to how many times are observed. Dyadic times alone do not supply (J1).}
+
+\pagehead{DCXXIV \quad / \quad 2}{Use positivity to control analytic continuation}
+Set $a_0=\lceil T/2\rceil$, $R(y)=y^5 C(y)/A$ and $H_s=\sup_{a_0\le y\le s}R(y)$. Positivity makes $C$ decreasing and bounds $|C(z)|$ by $C(\Re z)$. At nonintegral $y$ between $\lceil T/2\rceil$ and $T$, comparison to $\lfloor y\rfloor$ gives $R(y)\le(1+\varepsilon)(1+2/T)^5$. The choice of $a_0$ avoids the missing initial half step for odd $T$.
+
+For $s\ge T$ use the closed disk of center $s$, radius $s-a_0$. It lies in $\Re z\ge a_0$, and $|z|^2\le2s\Re z$. Put
+\[
+               F_s(z)=\frac{z^{10}}{A s^5}\big(C(z)-A z^{-5}\big).
+\]
+This function is analytic inside and continuous on the disk by the tilted integrability. Since $R(y)\le32 H_s$ up to $2s$ for $y\ge a_0$ by monotonicity of $C$, we have
+\[
+                    |F_s|\le1024(1+H_s).
+\]
+The bound uses the unknown $H_s$. Page 3 absorbs it. Without the factor $z^{10}$ there would be a loss near the left edge of the disk.
+
+\sub{Choose the interpolation nodes}
+Use $n$ equally spaced integers beginning at $\lceil3T/4\rceil+1$ with step $\lfloor T/(8n)\rfloor$. Their locations $t_i$, $1\le i\le n$, are at most $7T/8$, spaced by at least $T/(16n)$, with $t_i-a_0\ge T/4$. At these points $|F_s(t_i)|\le\varepsilon$. In unit disk coordinates $w=(z-s)/(s-a_0)$ let $w_i$ correspond to $t_i$ and use
+\[
+                       b_i(w)=\frac{w-w_i}{1-w_i w}.
+\]
+These factors have modulus one on the boundary. Moreover $|w_i|\le1-T/(4s)$.
+
+\pagehead{DCXXIV \quad / \quad 3}{Close the bound at the unknown time}
+For different nodes,
+\[
+ |b_j(w_i)|=\frac{|t_i-t_j|}{(s-a_0)(1-w_i w_j)}
+         \ge\frac{|i-j|}{16n}.
+\]
+Indeed the denominator is at most $(t_i-a_0)+(t_j-a_0)\le T$. Multiplying these lower bounds over $j\ne i$ gives at least
+\[
+ \frac{(i-1)!(n-i)!}{(16n)^{n-1}}
+   \ge \frac{(n-1)!}{(32n)^{n-1}}\ge 256^{-(n-1)}.
+\]
+Interpolate with the analytic function
+\[
+                 P(w)=\sum_i F_s(t_i)
+                        \prod_{j\ne i}\frac{b_j(w)}{b_j(w_i)}.
+\]
+Its supremum is at most $n256^{n-1}\varepsilon\le e^{-24n}$. Divide the difference of the disk function and $P$ by $\prod_i b_i(w)$. The zeros are removable, and the quotient is bounded by the boundary supremum. At the center this proves
+\[
+ |R(s)-1|\le e^{-24n}+2048(1+H_s)\exp(-nT/(4s)).
+\]
+For $s\le nT/64$ the coefficient of $1+H_s$ is at most $2048 e^{-16}<1/1000$. Apply the inequality at every time from $T$ through $s$, bounding each intermediate supremum by $H_s$. On $[a_0,T]$ the elementary bound on page 2 is at most $3/2$ for large $N$. Taking the supremum now gives $H_s\le2$, and substitution proves (J2).
+
+\sub{If all real times are known}
+With data on the whole interval use $a_0=T/2$, nodes equally spaced in $[3T/4,7T/8]$ and $N=\log(1/\varepsilon)$. There is then no sampling limit at $T$ on the interpolation degree. For positive $\varepsilon$ the proof is otherwise identical. Exact agreement on a real interval determines the Laplace transform by analyticity.
+
+\pagehead{DCXXIV \quad / \quad 4}{Force spectral weight near the edge}
+Throughout the range of (J2), $3/4\le R(s)\le5/4$. At $\tau$ as in (J3) the contribution to $C(\tau)$ from $E<1/\tau$ is at most $e C(2\tau)$. The contribution above $12/\tau$ is at most $e^{-6}C(\tau/2)$. Removing both leaves at least
+\[
+          A\tau^{-5}\left(\frac34-\frac{5e}{128}-40e^{-6}\right)
+                         > \frac12 A\tau^{-5}.
+\]
+This is a lower bound on the unweighted mass in the annulus. Conversely $\mu([0,12/\tau])\le e^{12}C(\tau)$. This proves (J3). Taking $\tau=nT/128$ forces a point of support in
+\[
+                        [128/(nT),1536/(nT)] .                    \tag{J4}
+\]
+On a finite spatial torus the positive transfer eigenvalues away from zero are discrete. A finite-energy interval bounded away from the vacuum with positive mass therefore contains an excited eigenstate seen by the fine charge.
+
+\sub{What to insert from the previous volume}
+Under XXVI (G) take the observation endpoint $T=\lfloor b q^{.002}\rfloor$, distinct from the larger localization radius there. In DCXVI.2 the near contribution was $O(q^{-.038})$ and the distant contribution $O(q^{-.020})$ in the scaled Laplace pairing. Retaining these powers before weakening to (WM), the relative error on this final half-window is $O(q^{-.020}(T/b)^5)=O(q^{-.010})$. Thus conditionally on those estimates the charge sees energy of order
+\[
+                         \frac{1}{b q^{.002}\log q}.
+\]
+One may instead use any $0<\nu<.002$ with $T=\lfloor bq^\nu\rfloor$ and the displayed weaker comparison. Either inference is an upper bound on the first excited energy. The base scale may admit a larger choice on the same lattice. This is a statement about the reach of a specified observation window.
+
+\status{A spectral point in (J4) does not preclude another point closer to zero. No lower bound on the physical gap follows.}
+
+\pagehead{DCXXIV \quad / \quad 5}{Construct a spectrum with a missing interval}
+The comparison law is $\dd\mu_0=(A/24)E^4\dd E$. Let $p=\lceil2\log(1/\varepsilon)\rceil$, $D=p/8$ for $\varepsilon>0$. In $x=TE$ replace $x^4\dd x$ on $[0,D]$ by its $p$-node Gaussian quadrature. Keep the rest unchanged and restore the factor $A/(24T^5)$.
+
+\sub{Why the nodes are positive and avoid zero}
+For a positive density on a bounded interval the orthogonal polynomial of degree $p$ has $p$ simple interior roots. Otherwise the product of its sign-changing factors would have degree less than $p$ and a nonzero pairing with it. Use the roots as nodes and integrate their Lagrange cardinal polynomials for weights. Dividing the integrand by the orthogonal polynomial proves exactness through degree $2p-1$. Applying exactness to squared cardinal polynomials gives strictly positive weights.
+
+On the unit interval with density $y^4$ the orthogonal polynomial is proportional to
+\[
+ Q(y)=y^{-4}\left(\frac{\dd}{\dd y}\right)^p[y^{p+4}(1-y)^p]
+\]
+by integration by parts. Its first two coefficients give
+\[
+       \sum_{j=1}^p\frac1{y_j}=-\frac{Q'(0)}{Q(0)}
+            =\frac{p(p+5)}5,\qquad E_{\rm first}\ge\frac{5D}{Tp(p+5)}.
+\]
+The last bound follows from $x_j=D y_j$.
+
+\sub{What the measurements see}
+For every real $0<t\le T$, the Taylor remainder for $e^{-(t/T)x}$ through degree $2p-1$ is bounded by $D^{2p}/(2p)!$. Using the total mass once for each rule gives
+\[
+ \left|\frac{t^5C(t)}A-1\right|
+  \le\frac{D^5}{60}\left(\frac{eD}{2p}\right)^{2p}<\varepsilon/2
+\]
+for large $p$. On $[1,T]$ the remaining tail can be cut off and then discretized by positive sums within the other half of the tolerance. Uniformity follows from integrability against $e^{-E}$ for fixed $T$ and continuity on compact sets.
+
+\pagehead{DCXXIV \quad / \quad 6}{Match even an exact integer record}
+When $\log(1/\varepsilon)\ge T$, including zero error, use $y=1-e^{-E}$. The law tilted by $e^{-E}$ becomes $(A/24)w(y)\,\dd y$ with $w(y)=(-\log(1-y))^4$. The test for time $t$ becomes $(1-y)^{t-1}$. Apply $p=\lceil T/2\rceil$ Gaussian nodes on each of $[0,1/2]$, $[1/2,1]$. Undo the tilt by dividing each weight by $1-y_j$. Every integer time from one to $T$ is now exact.
+
+On the first half, the smallest node is
+\[
+ \min_{\deg P<p,\;P\ne0}
+   \frac{\int_0^{1/2} y P(y)^2 w(y)\,\dd y}
+        {\int_0^{1/2} P(y)^2 w(y)\,\dd y}.
+\]
+Both integrals are exact under the rule. Each quotient is a convex average of nodes and the first cardinal polynomial attains the minimum. Since $y^4\le w(y)\le16 y^4$, page 5 rescaled to the half interval gives a lower bound $5/(32p(p+5))$. This bounds the first energy too since $E\ge y$.
+
+\sub{The sharp order for positive observations}
+Together with (J4), both constructions prove
+\[
+  \boxed{\sup_{\mu\ {\rm satisfying}\ {\rm (J1)}}\inf\operatorname{supp}\mu
+                \asymp \frac1{T\min(T,\log(1/\varepsilon))}.}       \tag{J5}
+\]
+The same order holds when all integer observations from one to $T$ are imposed. For real intervals with positive error omit the minimum with $T$. Each finite construction is realized by a diagonal contraction with entries $e^{-E_j}$ and a vector of square-root weights. Add an orthogonal vacuum of eigenvalue one.
+
+For these examples let $\tau=nT/128$. Beyond it, $C(t)\le C(\tau)\exp(-c(t-\tau)/(TN))$ by the support bound. By (J2) this makes $t^5C(t)/A\to0$ whenever $t/(TN)\to\infty$. Positivity alone cannot propagate the comparison arbitrarily far.
+
+\pagehead{DCXXIV \quad / \quad 7}{Can a family of readings detect the deletion?}
+Consider the comparison matrix (M) of XXVI in lattice energies $E=u/b$, with the factor $b^{-5}$ restored. Use one ideal grid of width $h=\theta b$, allowing the original and centered readings. Include the fine target. Below $2\pi/h$ only total momentum zero is possible. With $\omega$ uniform on the unit sphere, $v=hE\omega/2$, this part has density
+\[
+ \frac{A}{24} E^4\,\E_\omega[\phi_i(E,\omega)\phi_j(E,\omega)] .
+\]
+The fine multiplier is one. From XXVI (M) and (C3), a coarse multiplier with displacement $m$ in grid units and additional lag $\ell\ge0$ is
+\[
+ \phi=e^{-\ell E}\frac{1-e^{-hE}}{hE}
+          \prod_{k=1}^3\operatorname{sinc}(\lambda v_k)\cos(m_kv_k),
+\]
+where $\lambda=1$ on the original grid and $1/2$ on the centered grid. Origin phases equal one in this sector.
+
+\sub{One positive replacement works simultaneously}
+Let $p=\lceil2\log(1/\varepsilon)\rceil$ and assume $hp\le BT$ and $\ell+h(1+\|m\|_1)\le BT$ for all readings, with $B$ fixed. On $0\le x=TE\le D=c_B p$ use the same quadrature as on page 5, now leaving the angular Gram matrix at each node intact. Choose $c_B>0$ small enough that $D/T<2\pi/h$. Keep higher energies unchanged.
+
+For $0<t\le T$ each integrand $e^{-tE}\phi_i\phi_j$ is an average of $e^{-\zeta x}$ with $\Re\zeta\ge0$ and $|\zeta|\le 1+8B$. Indeed the temporal factor averages over a unit interval, and sinc and cosine average imaginary phases over an interval and its endpoints. The integral Taylor remainder is at most $((1+8B)D)^{2p}/(2p)!$. Taking $c_B\le1/(8(1+8B))$ proves entrywise errors at most $\varepsilon A t^{-5}$ and a common missing interval of length $\gtrsim_B 1/(Tp)$.
+
+\status{The replacement preserves spectral positivity and costs at most $\varepsilon A t^{-5}\|a\|_1^2$ on a quadratic test with coefficients $a$. Small cancelling tests can require finer accuracy. The replacement has no demonstrated Wilson realization.}

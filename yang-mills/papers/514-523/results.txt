@@ -1,0 +1,18 @@
+parity.py
+Signed transfer identities: 330 nonzero frequency checks per parity: 165
+Grid modes across parity patterns: 13556
+stress.py
+Local spin rows: 120 lag checks. Shared signals: 180 lag and 180 symmetric-source checks.
+Replica determinants and normalized source losses: 576 checks.
+scalar.py
+DXX: 816 exact Gaussian recursion coefficients, 952 filter cancellations, 16 first uncancelled terms and 16 positive variances.
+verify.py
+Reflected lines through degree two: 2530
+Higher derivative power tests: 196
+Spatial inverse moments and ordered spectra: 322
+Two-slice bridge and threshold laws: 192
+SU(2) prefix rotations and same-color triples: 128 384
+Product posterior reweighting tests: 90
+common.py
+Gaussian response: exact determinant/tail pairs 220 invertible response matrices 5
+Gaussian response: finite generalized eigenvalue checks 135

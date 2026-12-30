@@ -1,0 +1,33 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XXVIII}{What the second Wilson boundary reveals}
+An observation at the second end of a slab can reveal a great deal about its middle, even when the first end alone predicts very little. Volume XXVII used a comparison of these two errors as a sufficient test for a mass gap. We ask how much information is specific to the two ends together and what one can still prove if that test fails.
+
+\sub{Three changes of viewpoint}
+First, propagate only the part of the conditional expectation that cannot be written as a sum of separate boundary predictions. An exact segment formula shows where a quadratic loss can enter. The Gaussian calculation and a reversible spin example give quite different mechanisms for information to survive across a slab.
+
+Second, work directly with the interacting Wilson law. A coupling of the full time trajectory of each spatial link controls the prediction error uniformly in volume when magnetic interactions are sufficiently small. We pass to a stationary theory on the infinite spatial lattice with continuous time and exhibit a nonconstant physical observable there.
+
+Third, change the quantity being bounded. A weighted resampling inequality on a finite slab would give a gap for the original transfer. An explicit recursion lets neighboring slices reduce the cost of exceptional boundary pairs. This route need not establish the earlier variance test.
+
+\status{Private research draft for review. The infinite spatial lattice still has a fixed nonzero spacing. The construction neither sends that spacing to zero nor establishes existence or a physical mass gap for Yang--Mills on four-dimensional Euclidean space.}
+
+\pagehead{DCXXX \quad / \quad 1}{The operator and the test}
+Take a compact connected group with simple Lie algebra and faithful unitary representation $\rho$ of dimension $d_\rho$. Use the inner product $-\tr(AB)/d_\rho$ in this representation. On a finite cubic spatial torus the Wilson potential of a plaquette with holonomy $U$ is $V(U)=1-\Re\tr\rho(U)/d_\rho$. Time is infinite except in the explicitly periodic tests. In temporal gauge the raw transfer has electric convolutions between consecutive spatial slices with spatial half weights on each side. See DCXXXVI for its exact kernel and couplings.
+
+The physical transfer $\mathcal T$ restricts to functions invariant under spatial vertex gauge transformations. With top eigenpair $(\Lambda,\psi)$, $\|\psi\|_2=1$, the stationary transition and measure are
+\[
+       Kf=\mathcal T(\psi f)/(\Lambda\psi),\qquad
+       \pi(\dd x)=\psi^2(x)\dd x .
+\]
+Here $\dd x$ is product probability Haar or its orbit pushforward. Character expansion gives nonnegative spectrum. The strictly positive continuous kernel gives a simple positive top eigenfunction, invariant by uniqueness. The normalized physical transition is compact and self-adjoint.
+
+For a stationary triple $X,Y,Z$ at stride $n$ put $S=K^n$ and
+\[
+ \begin{aligned}
+ d_n(f)&=\E\,\Var(f(Y)\mid X,Z),\\
+ v_n(f)&=\E\,\Var(f(Y)\mid X)=\ip f{(I-S^2)f},\\
+ c_n&=\inf_{f\ {\rm nonconstant}} d_n(f)/v_n(f).
+ \end{aligned}
+\]
+For a centered unit eigenfunction $Sf=s f$, the trial $s(f(X)+f(Z))/(1+s^2)$ has squared error $(1-s^2)/(1+s^2)$. Hence $c_n\le1/(1+s^2)$. A bound $c_n\ge c>1/2$ would imply $\norm S_{\mathbf1^\perp}\le\sqrt{(1-c)/c}$. The extra predictive information in both ends can make this test fail even when the transfer has a gap.
+
+\status{All bounds on a regulator gap use the negative logarithm of the normalized transfer eigenvalue. A physical energy requires division by the elapsed time in the chosen units.}

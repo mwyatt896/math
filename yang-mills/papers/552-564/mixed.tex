@@ -1,0 +1,323 @@
+\pagehead{DLV \quad / \quad 1}{Differentiate the product of shell errors}
+Return to the Wilson cylinder of XXI. We will give an extension of the scalar band estimate (M7) to the hypotheses
+\[
+ B=\sqrt\beta\ge t^{1.90},\qquad L_{\min}\ge C_* t,\qquad
+ b\to\infty,\quad b=o(t),\quad b^5J_t(q)=o(t^8),\quad bq\to p .
+\]
+Here $t$ is a growing integer, $C_*$ is a sufficiently large fixed constant and $J_t(q)=\prod_i\min\{L_i,t+|1-e^{iq_i}|^{-1}\}$. In particular $J_t(0)=v$. The proof uses the earlier local estimates, with the older power restrictions imposed only on smaller boxes.
+
+The difficulty in weakening the condition on $\beta$ is that a squared error of order $B^{-2}$ can now be as large as $t^{-3.80}$. To get past $t^{-4}$ in an exterior pairing we integrate the larger shell in each product first. Its derivative on the smaller shell has a deterministic linear part. A second integration removes the constant in the resulting quadratic term. The sizes of the two shells may differ arbitrarily.
+
+\sub{Conventions and inputs}
+Use the trace metric, common coordinate paths $P_x$ from a root $o$, scaled smooth face logs $X_j$ in this frame and point fields of XXI, DXLVIII. The action in derivatives is $M=\beta\sum_p V(U_p)$. Use the bounded fixed moments of the scaled faces from XVII. Write $O_m(a)$ for a bound $C_m a$ in $L^m$ of the unconditioned Wilson law for every fixed finite $m$. We may increase orders inside H\"older estimates. Work on embedded boxes, with even time rings as long as necessary before taking infinite time at fixed spatial periods. All geometric enlargements are by fixed factors. The constants may depend on the group and representation.
+
+Write $d$ for the Lie algebra dimension, also using $d$ for the discrete exterior derivative on forms. Use $\Delta=dd^*+d^*d$, $G_0=\Delta^{-1}$ on $\mathbb Z^4$ and $P=dd^*G_0$. The scalar reading is $E_p=\beta V(U_p)$, and the circle superscript subtracts the mean. Use $g_q$ and $\Pi$ as in XXI for the terminal prediction of the normalized spatial Fourier sum of the isotropic cell action and the spectral projections of the normalized physical transfer. The $q$ are allowed torus momenta near zero.
+
+\pagehead{DLV \quad / \quad 2}{The small integration radius}
+At box scale $s\le Ct$, $B\gtrsim s^{1.90}$. Put
+\[
+ R_s=\lfloor s^{.94}\rfloor,\quad \Lambda_s=s^{.53},\quad
+ h_s=s\Lambda_s/B,\quad k(z)=(1+|z|)^{-3}.
+\]
+The point estimate of XIX, DXXVII.1, and the link bound (B2) apply at $R_s$ with slack $.01$ for large $s$ since $.94(4+.01)<3.80$ and $.94(1+.01)<1$. Constants cover bounded scales. A transformed link in any common coordinate tree in the box is $O_m(\Lambda_s/B)$ from identity. Indeed splitting the swept rectangle into pieces of length at most $R_s$ costs $O_m((1+s/R_s)\sqrt{R_s}/B)$ by XXI, DXLVIII.2.
+
+For a face $i$ and basis color $u$, use a separate tree rooted at $i$, with point array $a_i=d^*(\chi_{R_s}G_0\delta_i)$ as in XXI. Write $D_i^v$ for the variation inserting $v/B$ in that tree with weights $a_i$. Rotate its basis to the reading frame,
+\[
+ V_i^u=\sum_v\langle v,\ad(P_i)^{-1}u\rangle D_i^v,\qquad
+ \E[X_i^u H]=\E[e_i^u H+V_i^uH],\quad
+ e_i^u=X_i^u-V_i^u M+\operatorname{div} V_i^u .
+\]
+Here the divergence uses product Haar measure and $H$ is smooth. The point error is $O_m(s^{-1.88})$, including divergence. The latter costs $O(B^{-1})$ because $|a_i(x)|\lesssim k(i-x)$ sums to a constant along $P_i$. For the standard smoothly scaled cutoff, $J_{ji}=(da_i)_j$ satisfies $|J_{ji}|\lesssim(1+|i-j|)^{-4}$, including at the cutoff. Choose a fixed profile on the sup box equal to one through $3R_s$ and zero beyond $5R_s$. In particular the insertions are zero outside $5R_s+O(1)$.
+
+These constants hold also if we take the larger integration radius $R_t$ inside smaller reading boxes. In that case the point error is $O_m(t^{-1.88})$.
+
+\pagehead{DLV \quad / \quad 3}{Keep the two radii separate}
+On a common-frame edge at $x$ the insertion is $a_i(x)O_{ix}u/B$ in the fixed frame at the evaluation point. With $P_x^i$ the path from $i$,
+\[
+ Q_{ix}=P_x(P_x^i)^{-1}P_i^{-1},\quad O_{ix}=\ad(Q_{ix}),\qquad
+ O_{ix}-I=O_m((1+|i-x|)\Lambda_s/B)=O_m(h_s).
+\]
+This uses the open path from $i$ to $x$ in the common frame. For adjacent $x,y$, $Q_{iy}=(A^o_{xy})^{-1}Q_{ix}P_i A^i_{xy} P_i^{-1}$, with transformed links $A^o,A^i$ in the two trees. Hence $O_{iy}-O_{ix}=O_m(\Lambda_s/B)$. These statements use only the paths in the $Cs$ box even when the integration cutoff is larger.
+
+For $i,j$ there, direct face differentiation plus the derivative on $P_j$ gives
+\[
+ V_i^u X_j=J_{ji}O_{ij}u+O_m(\Lambda_s k(i-j)/B)
+     +\left[B^{-1}\sum_{x\in P_j}\!\!\pm a_i(x)O_{ix}u,X_j\right].
+\]
+Indeed the four insertions in the face log have the oriented sum as differential at identity. Neighboring rotations may be replaced by the one at $j$ within the stated error. The transformed tree edges equal identity.
+
+The error term absorbs the direct Taylor error in the log differential on the four transformed links. Inverse steps introduce the opposite sign at identity, and their additional adjoint rotations have the same link error. If the $i$-tree cutoff is larger than the reading scale, these derivatives still see only the reading edges and the parts of their coordinate paths inside the box.
+
+For a deterministic real test $Y=\sum_j b_jX_j$ in the box let $m_s$ be the best bound on $\|Y\|_m$ for $\|b\|_2=1$ at fixed $m$. We measure arrays of random variables by the counting two-norm of their individual $L^m$ norms, denoted $\ell^2 L^m$. Group the path derivatives by $x$. The squared two-norms of the weights of the subsets traversing $x$ sum to $O(s)$ by path length. Since $k$ has truncated one-norm $O(s)$, Young's inequality gives a path cost $C m_s s^{3/2}/B$ in $\ell^2 L^m$.
+
+\pagehead{DLV \quad / \quad 4}{The linear and frame bounds}
+The direct terms on page 3 cost $C_m(\log(2s)+s\Lambda_s/B)$. Integrate one factor of each scalar component of $Y$ using the radius $R_s$ fields on page 2, taking even $m$. By $\|b\|_1\lesssim s^2$, Cauchy--Schwarz and H\"older as in XXI, DXLVIII.4,
+\[
+ m_s\lesssim_m s^{.12}+
+           \sqrt{\log(2s)+s\Lambda_s/B+s^{3/2}m_s/B}.
+\]
+The supremum is finite at each size. Solving and then increasing moment orders gives
+\[
+ \boxed{\left\|\sum_j b_j X_j\right\|_m\lesssim_m s^{.12}\|b\|_2.}
+                                                                    \tag{Y1}
+\]
+In particular the derivative bound on a unit test costs $O(\log(2s))$.
+
+Transport a second tree to the common root by one coordinate connector, writing its logs $X'_j=\Omega_j X_j$. For a component of the difference use $F_j=(I-\Omega_j^*)u$. It costs $O_m(h_s)$ by path length. In $V_j^v F_j$ the pairing with $v$ costs $O_m(h_s/B)$ since at identity every insertion brackets with $v$ and the scalar contraction vanishes. Prefix rotations and directions differ from identity by $O_m(h_s)$ and path sums of $|a_j|$ are bounded. The derivative of the full unit test difference costs $O(\log(2s))$ as above, grouping the connector and second tree separately. Each tree edge has a shared prefix and the common connector preserves subset vector norms.
+
+Apply the identity on page 2 to one log in this difference with coefficient $b_jF_j$. The moment inequality of XXI, DXLVIII.7 now gives
+\[
+ \left\|\sum_j b_j(X_j-X'_j)\right\|_m
+ \lesssim_m s^{.12}h_s+\sqrt{h_s\log(2s)}
+ \lesssim_m s^{-.17},\qquad \|b\|_2=1 .                           \tag{Y2}
+\]
+
+\pagehead{DLV \quad / \quad 5}{Linearize a derivative of a nonlinear test}
+For $1\le w\le s\le Ct$, consider
+\[
+ Z_w=\sum_j b_j\langle F_j,X_j\rangle,\quad
+ \|b\|_1\lesssim w,\quad\|b\|_2\lesssim w^{-1}.
+\]
+The support lies within $Cw$ of the common root. Each $F_j$ is a smooth Lie-vector function of a fixed bounded stencil of transformed links at $j$, with bounded first two derivatives, zero at identity and each single-link differential there skew-adjoint. Use $i$ in the $Cs$ box with either cutoff $R_s$ or $R_t$.
+
+The strip formula of XIX, DXXIV.3, gives
+\[
+ F_j=B^{-1}\sum_k A_{jk}X_k+O_m(w^2/B^2),\qquad
+ \|F_j\|_m\lesssim_m \Lambda_w/B .
+\]
+Here $A$ is deterministic, the columns used are within $C'w$ and each row has one-norm $O(w)$ and two-norm $O(\sqrt w)$. Indeed each link is a signed product of $O(w)$ face factors along a bounded number of strips, with bounded multiplicities. The first-order product error costs the square of the sum of factor distances, using the fixed face moments. Smoothness and compactness handle chart complements.
+
+\sub{Derivative claim}
+Suppressing color indices, for a deterministic matrix $C_{ik}$ supported in columns within $C'w$,
+\[
+ \boxed{\begin{aligned}
+ V_i^u Z_w&=B^{-1}\sum_k C_{ik}X_k+G_i,\\
+ \|C\|_{\rm HS}&\lesssim w^{-1/2}\log(2s),\qquad
+ \|G\|_{\ell^2 L^m}\lesssim_m s^{2.15}/B^2 .
+ \end{aligned}}                                                    \tag{Y3}
+\]
+The exponent $2.15$ will be used only after multiplying by the outer test. The indices $i$ may be farther from the root than the whole inner stencil.
+
+\pagehead{DLV \quad / \quad 6}{Proof of the derivative claim}
+For each $j$, let $\Phi_{ij}$ sum $k(i-x)$ over its stencil, paths to the endpoints, and the path to $j$. Then $\sum_i\Phi_{ij}^2\lesssim w$ by $k*k\lesssim(1+|\cdot|)^{-2}$ and straight segments. The total squared sum is $O(w^5)$. For the convolution bound, split the two balls of half the separation from the remaining points. Each ball costs the kernel value times a truncated one-norm. On the remainder sum dyadic annuli starting at half the separation. On a segment of length $l$ the resulting two-point sum is $O(l)$ by summability in one dimension. Cauchy--Schwarz handles the bounded number of segments.
+
+When the derivative hits $X_j$, retain $J_{ji}u$ and the linear part of $F_j$. The coefficient matrix after removing $1/B$ has Hilbert--Schmidt norm at most
+\[
+ C\log(2s)\|\operatorname{diag}(b) A\|_{\rm HS}
+                \lesssim w^{-1/2}\log(2s).
+\]
+This uses absolute convolution for $J$. The error from replacing $F_j$ costs $C_m w\log(2s)/B^2$. The rotation, direct error and path derivative on $X_j$ cost together at most
+\[
+ C_m\frac{\Lambda_w}{wB}
+       \left(h_s\log(2s)+s\Lambda_s/B+w^{5/2}/B\right)
+             \lesssim_m s^{2.15}/B^2 .
+\]
+For the path use the Hilbert--Schmidt bound on $\Phi$.
+
+When the derivative hits $F_j$, the transformed-link formula of XXI, DXLVIII.5 gives a bounded number of terms
+\[
+ B^{-1}\sum_{x\in\mathcal P(j)}\pm a_i(x)L_j O_{ix}u+
+              O_m(\Lambda_w\Phi_{ij}/B^2).
+\]
+Here $\mathcal P(j)$ is a path or a singleton and $L_j$ is one identity differential. The error paired with $X_j$ costs $C_m\Lambda_w w^{3/2}/B^2$ after summation. Replacing $O_{ix}$ by $I$ gives the second part of $C$ with squared Hilbert--Schmidt norm $\lesssim\sum_j b_j^2\sum_i\Phi_{ij}^2\lesssim w^{-1}$.
+
+\pagehead{DLV \quad / \quad 7}{Group the remaining rotations}
+For $O_{ix}-I$ sum first over $j$ whose indicated path uses $x$. Apply (Y1) to the subset with deterministic coefficients $\pm b_j L_j^*$, splitting colors and increasing the moment order. The sum of squared subset weight norms over $x$ is at most $C w\|b\|_2^2$. Thus by Young's inequality this part of $G$ costs at most
+\[
+ C_m B^{-1}h_s\,w\,w^{.12}\sqrt w\,\|b\|_2
+             \lesssim_m s^{2.15}/B^2 .                          \tag{Y4a}
+\]
+Here we used the sharper convolution norm $Cw$ in place of $Cs$ from the $C'w$ ball to the $Cs$ ball. Indeed inside a fixed enlargement Young costs $Cw$, and outside the squared Hilbert--Schmidt norm is at most $C w^4\sum_{|x|>w} k(x)^2\lesssim w^2$. The resulting exponent is $1.53+.12+.5=2.15$. This proves (Y3).
+
+\sub{The same index on both factors}
+At $i=j$, skew-adjointness cancels the identity rotation in $\langle u,V_i^u F_i\rangle$. The bound on $O_{ix}-I$ from page 3 and the summability of $(1+|i-x|)k(i-x)$ on straight paths give
+\[
+               \|\langle u,V_i^u F_i\rangle\|_m
+                          \lesssim_m\Lambda_s/B^2.               \tag{Y4b}
+\]
+This uses only the reading scale $s$, even when the integration cutoff is larger. Equations (Y3) and (Y4b) control different terms of the product rule. In (Y3) the direction is fixed first and the whole test is differentiated.
+
+\pagehead{DLV \quad / \quad 8}{Bound the shell error itself}
+Take $w=s$ in (Y3) with the $R_s$ cutoff. Equation (Y1) gives
+\[
+ \|(V_i^u Z_s)_i\|_{\ell^2 L^m}
+      \lesssim_m s^{-.38}\log(2s)/B+s^{2.15}/B^2
+      \lesssim_m s^{.25}/B .
+\]
+Insert one log of $Z_s$ into the moment of even order $m$, using page 2. By (Y4b) and H\"older the terms from the point error and the coefficient derivative cost
+\[
+ C_m s\Lambda_s(s^{-1.88}/B+B^{-2})\|Z_s\|_m^{m-1}.
+\]
+The derivative on $Z_s^{m-1}$ costs $C_m s^{-.47+.25}B^{-2}\|Z_s\|_m^{m-2}$ by the two-norm of $b$ and the derivative estimate. Solving gives
+\[
+                     \boxed{\|Z_s\|_m\lesssim_m s^{-.11}/B.}   \tag{Y5}
+\]
+
+The action and cube errors of XXI (R4), on a box of radius $Cs$ for arrays of sup norm $J/s^3$, are bounded sums of tests $J Z_s$ plus $O_m(Js/B^2)$. For the action use a prefix rotation minus identity and the cubic remainder of the potential gradient. For a cube keep the short transports in the pair brackets of the face cancellation formula. Pairing a fixed color with the transported bracket divided by $B$ keeps one scaled face and puts the other unscaled log and the rotations into $F_j$. Its single-link differentials at identity are skew brackets. The sum of transported logs also gives rotations minus identity. The cubic remainder costs $O_m(B^{-2})$ per incidence. Thus (Y5) yields
+\[
+ \|D_a M-\langle da,X\rangle\|_m+
+ \|\langle z,dX\rangle\|_m\lesssim_m J s^{-.11}/B.               \tag{Y6}
+\]
+
+
+\pagehead{DLVI \quad / \quad 1}{The shell and its conditional test}
+We use the smooth-test bound of XXI (C1) with the current hypotheses. Here are the changes needed in its proof. In a $Cs$ box split the sup-$s^{-4}$ coefficients by orientation and into $O(A^4)$ cubes of side $\lfloor s/A\rfloor$ for large fixed $A$. Move the root of each piece to its lower corner with a spatial in-plane axis last. By (Y2) the total cost is $O_{m,A}(s^{-2-.17})$. Apply the two-half inequality of XVIII, DXIX.1 and odd extension in that axis. The zero-mass cutoff defect of XXI, DXLIX.2 still costs at most $C/A$ times the same smooth-test supremum. In the moment inequality the action and cube errors now cost $O_{m,A}(s^{-.11}/B)=O_{m,A}(s^{-2.01})$ by (Y6). The derivative in the same color has no path term, and costs $O_m(s^{-4}+s^{-3}\Lambda_s/B)=O_m(s^{-4})$. Absorb as before. In particular the bound $O_m(s^{-2})$ holds at all scales up to fixed multiples of $t$.
+
+Fix a central face $p$ and its own common tree, and let $D_p^u$ here denote the original variation with cutoff at $t$, equal to one through $3t$ and zero past $5t$. Write
+\[
+ T_u=\langle\delta_p-\Delta(\chi_tG_0\delta_p),X^u\rangle,
+ \qquad \tau_u=X_p^u-D_p^u M .
+\]
+Then $\|T_u\|_m\lesssim_m t^{-2}$ and by the preceding shell decomposition
+\[
+        \tau_u=T_u+\sum_{s,\alpha} Z_{s,\alpha}+O_m(t/B^2).        \tag{Y7}
+\]
+Use dyadic radii $1\le s\le Ct$ about $p$ and a bounded number of stencil choices $\alpha$ per shell. The sum has norm $O_m(B^{-1})$ by (Y5). The supports of its readings and paths are inside radius $5t+O(1)$.
+
+\pagehead{DLVI \quad / \quad 2}{A second integration against the exterior}
+Let $Y$ be a centered exterior cylinder test beyond radius $11t/2$ with $\|Y\|_2\le1$. In all further mixed-root integrations take the larger cutoff $R_t=\lfloor t^{.94}\rfloor$. For indices inside radius $5t+O(1)$, the variations have support within the omitted region for all large $t$. Thus $V_i^u Y=0$. One may first use smooth cylinder functions and extend by density. For components $X_j^u,X_k^v$ in that box, the identity on DLV.2 and the derivative on DLV.3 give
+\[
+ \left|\E[Y X_j^u X_k^v]\right|
+  \lesssim t^{-1.88} + (\Lambda_t/B) k(j-k).                     \tag{Y8}
+\]
+Indeed the deterministic derivative $J_{kj}\langle v,u\rangle$ multiplies $\E Y=0$. Its rotation error uses $(1+|j-k|)|J_{kj}|\lesssim k(j-k)$. The path sum times a single face costs $O_m(1/B)$ by summing along a bounded number of straight segments. No approximation of $J$ by an infinite projection is needed.
+
+\sub{A fixed number of factors}
+For up to four components anywhere in this interior box we also have $|\E[Y\prod X_{p_j}^{u_j}]|\lesssim t^{-1.88}+\Lambda_t/B$. Integrate one component and repeat on the lower-degree products arising from the deterministic contractions. Every error is bounded by H\"older and fixed moments. The constant contraction vanishes under the centered test.
+
+For all remaining estimates suppress the stencil and component indices. The role of (Y8) is to center a quadratic form with an explicitly controlled coefficient matrix. Applying the worst entrywise error of (Y8) to all its coefficients would lose the required power.
+
+\pagehead{DLVI \quad / \quad 3}{Integrate the larger shell first}
+For $s\ge w$ we claim
+\[
+                     |\E[Y Z_s Z_w]|\lesssim t^{-4.02}.           \tag{Y9}
+\]
+Expand $Z_s=\sum_i b_i\langle F_i,X_i\rangle$ and integrate $X_i$ using the separate roots. The residual and diagonal derivative (Y4b) against $Y Z_w$ cost
+\[
+ C s^{1.53}(t^{-1.88}/B+B^{-2})/B\lesssim t^{-4.15}
+\]
+by (Y5). The remaining terms pair $b_i F_i$ with $V_i^u Z_w$ in each color. The error part of (Y3) costs at most
+\[
+       C \|b\|_2(\Lambda_s/B)(s^{2.15}/B^2)
+                   \lesssim s^{1.68}/B^3\lesssim t^{-4.02}.
+\]
+In the principal term use the strip linearization of $F_i$ from DLV.5. Its remainder costs
+\[
+ C s^{-1}(s^2/B^2) w^{.12}\|C\|_{\rm HS}/B
+                 \lesssim s\log(2s)/B^3
+\]
+by (Y1). In this formula $C$ inside the norm denotes the deterministic matrix of (Y3).
+
+The only term left, up to fixed color sums, is
+\[
+       B^{-2}\sum_{j,k} N_{jk}\E[Y X_j X_k],
+       \qquad N_{jk}=\sum_i b_i A_{ij}C_{ik}.
+\]
+Here $A$ comes from the larger shell, and $C$ from differentiating the smaller one. All strip supports stay inside radius $5t+O(1)$ since they are taken in the rooted coordinate tree. The next calculation explains the ordering $w\le s$.
+
+\pagehead{DLVI \quad / \quad 4}{Two sums for two errors}
+With $k_0(z)=(1+|z|)^{-3}$ to distinguish the kernel from the column index, the row bounds on $A$ and support of $C$ give
+\[
+ \begin{aligned}
+ \sum_{j,k}|N_{jk}|
+ &\lesssim \|b\|_2\,s\,w^2\|C\|_{\rm HS}
+       \lesssim w^{3/2}\log(2s),\\
+ \sum_{j,k}|N_{jk}|\,k_0(j-k)
+ &\lesssim \|b\|_2\,s\,\|C\|_{\rm HS}
+       \lesssim w^{-1/2}\log(2s).
+ \end{aligned}
+\]
+For the first, $C$ has $O(w^4)$ columns. For the second, sum each row against the translate of the square-summable kernel, then sum the absolute $A$ row and use Cauchy--Schwarz in $i$. Thus (Y8) bounds the principal term by
+\[
+       C B^{-2}\log(2s)
+        \left(t^{-1.88}w^{3/2}+\Lambda_t w^{-1/2}/B\right)
+        \lesssim t^{-4.02}.
+\]
+This proves (Y9).
+
+\sub{Cross with the outer shell reading}
+Apply the same first integration to $\E[Y Z_s T_u]$. The residual and diagonal derivative cost $Cs^{1.53}(t^{-1.88}/B+B^{-2})t^{-2}$. For the path derivative of $T_u$, whose coefficient two-norm is $O(t^{-2})$, DLV.3 and (Y1) give an $\ell^2 L^m$ cost $Ct^{-.38}/B$. The direct derivative costs $Ct^{-2}\log(2t)$ and vanishes for $s\le c t$ with small fixed $c$, since its faces are at distance at least $3t-O(1)$ and the point cutoff is $o(t)$. Multiply by $C s^{-.47}/B$ for the product coefficient $b_iF_i$. Each cost is $O(t^{-4.02})$, uniformly in $s$.
+
+
+\pagehead{DLVI \quad / \quad 5}{The Hessian correction on every shell}
+For the double integration at the root take
+\[
+ L=E_p-\tfrac12|X_p|^2+
+      \tfrac12\sum_u[2D_p^u X_p^u-(D_p^u)^2M].
+\]
+By the same-color identities of XXI, DXLIX.4, the correction from $D_p^u X_p^u$ has zero first differential in the transformed links. The log differential contributes a bracket orthogonal to $u$. Along its own flow the inserted color is fixed. In the action Hessian each first-order term inside the real trace has two copies of the same skew-Hermitian color and one skew-Hermitian increment. Its real part is zero by cyclicity.
+
+On the dyadic shell of size $s$, the two array factors give $O(s^{-6})$ for all derivatives through order three in a local stencil, with $O(s^4)$ stencils. Replace the link increments in the quadratic correction by their linearized strips from DLV.5. Each strip has coefficient one-norm $O(s)$ after factoring out $1/B$. The Taylor and replacement errors per stencil before the array factors cost $O_m(s^3/B^3)$ by fixed moments, also on chart complements. Hence the quadratic coefficient one-norm per shell after removing $B^{-2}$ is $O(1)$ and the remainder costs $O_m(s/B^3)$.
+
+Including the root term from the even potential gives
+\[
+ L=c+B^{-2}(Q_2(X)+Q_4(X_p))+O_m(t/B^3+B^{-4})
+\]
+for a deterministic $c$, a quadratic form of coefficient one-norm $O(\log(2t))$ and a quartic with bounded coefficients. Both use only the original box, including its strips. By (Y8) and its root extension,
+\[
+ |\E[Y L]|\lesssim B^{-2}\log(2t)(t^{-1.88}+\Lambda_t/B)
+                      +t/B^3+B^{-4}\lesssim t^{-4.7}.
+\]
+
+\pagehead{DLVI \quad / \quad 6}{The conditional estimate}
+The twice-integrated identity of XX (T4) against a centered exterior $Y$ is
+\[
+ \E[Y E_p^\circ]=\E\left[Y\left(L+\tfrac12\sum_u\tau_u^2\right)\right].
+\]
+Indeed $D_p^u$ is divergence free and leaves $Y$ fixed, so that $\E[Y D_p^u X_p^u]=\E[Y X_p^uD_p^u M]$ and $\E[Y(D_p^u)^2 M]=\E[Y(D_p^u M)^2]$.
+
+By (Y7) and H\"older the cost of dropping the remainder before squaring is
+\[
+ C(t/B^2)(t^{-2}+B^{-1}+t/B^2)\lesssim t^{-4.7}.
+\]
+The terms with two nonlinear tests and those with one such test and one shell reading each cost $O(t^{-4.02})$ by pages 3--4. The total count is $O(\log^2(2t))$. The Hessian estimate thus gives, by duality and the fourth moment of $T$,
+\[
+ \boxed{\begin{aligned}
+ \|\E[E_p^\circ-\tfrac12(|T|^2)^\circ\mid\mathcal O_t]\|_2
+     &\lesssim t^{-4-.01},\\
+ \|\E[E_p^\circ\mid\mathcal O_t]\|_2 &\lesssim t^{-4}.
+ \end{aligned}}                                                   \tag{Y10}
+\]
+Here $\mathcal O_t$ is the exterior used on page 2. This is a bound on what that exterior can predict. The difference inside the first expectation can have a much larger full second norm.
+
+\sub{A local polarization}
+For a fixed bounded number of faces within bounded distance of the root and bounded real coefficients $f$, use one common frame. Define $X_f$ and $T_f$ by replacing $\delta_p$ by $f$ in both readings. Then
+\[
+ \|\E[(|X_f|^2-|T_f|^2)^\circ\mid\mathcal O_t]\|_2
+                        \lesssim t^{-4-.01}.                       \tag{Y10a}
+\]
+Use the sum of the arrays in the same color in (Y7). Its bounds and the shell count are unchanged. The double integration has correction $2D X_f^u-D^2M$ in each color. The preceding same-color argument applies to this entire sum, with no potential term. The same bound holds for an added $B^{-2}$ times a bounded local quartic after centering, by page 2.
+
+\sub{Where the power restriction enters}
+The closest estimates are the product error $t^{1.68}/B^3$ on page 3 and the smooth-test integration cost $s^{-.11}/B$ on page 1. Both use the $s^{2.15}/B^2$ derivative remainder of (Y3). The second integration was applied only to its deterministic linear principal part.
+
+
+\pagehead{DLVII \quad / \quad 1}{Two separated readings}
+Take elementary faces $i,j$ at distance $n\to\infty$, $n=o(t)$ and use (Y10) with radius $k=\lfloor n/100\rfloor$. Put $A_i=(|T_i|^2)^\circ/2$ and likewise for $j$. As in XXI, DL.1, condition $E_j^\circ$ on its exterior when paired with $E_i^\circ-A_i$. Its collar version is supported in the exterior of $i$ and costs $O(k^{-4})$ in second norm by (Y10). Next pair $E_j^\circ-A_j$ directly with $A_i$. Hence
+\[
+   \Cov(E_i,E_j)=\E[A_i A_j]+O(n^{-8-.01}).
+\]
+Rotate the vectors $n^2 T_i,n^2 T_j$ to a common tree using (Y2). The error is $O_m(n^{-.17})$ since their coefficient two-norms are bounded, and their fixed moments are bounded by the smooth-test estimate of DLVI.1.
+
+For either normalized coefficient array $f=n^2 e_i$ or $n^2 e_j$, with $e$ the defect in $T$, use $R_*=\lfloor\sqrt{nt}\rfloor$, $g=\chi_{R_*} G_0f$, $a=d^*g$, $z=dg$. The arrays $a,z$ are $O(1/n)$ in radius $Cn$ and $O(n^2/s^3)$ on the dyadic shells $s$ beyond it. The cutoff defect is $O(n^2/R_*^4)$ on its outer shell. Summing (Y6) and applying DLVI.1 gives
+\[
+        \|\langle f,X\rangle-D_a M\|_m
+            \lesssim_m n^{1.89}/B+n^2/R_*^2=o(1).
+\]
+For the derivative on the test $f'$ the direct error costs $O_m(n^{1.53}/B)$ since $\|f'\|_1\lesssim n^2$. The transport derivative costs $O_m(1/B)$ by DLVI.1, using deterministic coefficients of sup norm $O(n^{-2}/B)$ since each tree path has length $O(n)$ with insertions $O(1/(nB))$.
+
+\pagehead{DLVII \quad / \quad 2}{The transfer measure}
+The leading derivative is $\langle f',P f\rangle$ times the color pairing since the cutoff equals one near both supports. Integrating one factor at a time through order four gives Gaussian pairings up to $o(1)$ by the preceding estimates and fixed moments. Also $\langle e_i,P e_j\rangle=P_{ij}$ since $P\Delta=dd^*$ has finite range and the inner cutoffs are disjoint. The identity also annihilates the term containing both cutoff corrections, since $\Delta P\Delta$ still has finite range. In the sum of products of centered squared lengths the within-box contractions cancel. Each of the $d$ colors contributes two cross contractions with prefactor $1/4$. Thus
+\[
+          \Cov(E_i,E_j)=\tfrac d2 P_{ij}^2+o(n^{-8}).
+\]
+For all separations $n\le20t+O(1)$ the two collar predictions at radius $k$ give the bound $C(1+n)^{-8}$, using fixed face moments for bounded $n$.
+
+At radius $t$ the collar predictions cost $O(t^{-4})$ by (Y10). Beyond $20t$ the covariance equals that of the predictions by two conditionings. Thus XXI, DL.3--5 applies. The spatial Fourier sum of their covariance costs $O(t^{-8}J_t(q))$ at every lag by XX (S3), and restoring the cube costs $O(t^{-5})$. Both are $o(b^{-5})$. Dominated spatial summation and the positive transfer moment argument there give, under DLV.1 and $0\le a<x$,
+\[
+ \boxed{b^5\|(\Pi_{x/b}-\Pi_{a/b})g_q\|^2
+       \longrightarrow \frac{d}{64\pi^2}
+          \int_a^x(z^2-|p|^2)_+^2\,\dd z.}                       \tag{Y11}
+\]
+For $\beta=t^{3.80}$, even spatial periods asymptotic to $Ct$ with $C>C_*$, $q=0$ and $b=t/\log t$, the price $b^5v/t^8$ vanishes. XXI (M7) required an auxiliary radius $r\le\beta^{1/3.99}=t^{20/21}$, which cannot satisfy $b=o(r)$ here. This extends one scalar spectral measurement. The volume condition, the passage to physical time and the exclusion of lower states remain separate issues.
+

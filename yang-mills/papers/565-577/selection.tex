@@ -1,0 +1,67 @@
+\pagehead{DLXXIII \quad / \quad 1}{Select a state before removing the perturbation}
+This chapter specifies how to use the diagonal construction. The order of limits matters. At fixed $\beta>0$ take ordinary periodic hypercubes of even side $L$ with the tube prior and corner interaction of DLXVII. First take a local weak limit at fixed $\epsilon>0$, then take $\epsilon\downarrow0$ at fixed $\beta$. All subsequences used below can depend on $\beta$. Use the full lattice symmetry of every cube. The perturbation is removed before taking $\beta$ to infinity.
+
+Write $p_{\epsilon,L}$ for the log partition function divided by $L^4$ with normalized priors. Use $p$ for the infinite pressure of the original Wilson model, and $p_\epsilon$ for its perturbed analogue. The limits exist. Indeed deleting crossing interactions in a tiling of side $l$ changes log partition functions per site by $O_\beta(1/l+l/L)$ by boundedness and finite range. This also proves that iterating the time and space limits for the original pressure gives the same result. At fixed $\beta$ the compact tube priors project to Haar by equivariance of nearest point. The plaquette change costs $O(\epsilon)$ and each corner term $O(\kappa\epsilon^2)$. Thus
+\[
+ |p_{\epsilon,L}-p_{0,L}|\le C(\beta\epsilon+\kappa\epsilon^2).
+\]
+The convergence of pressures used here is uniform on compact coupling intervals by the uniform derivative bound.
+
+Every subsequential limit in the indicated order satisfies the Wilson finite-region Gibbs equations. For a finite change, nearest-point projection of the priors is independent Haar and the finite density ratio relative to the projected specification tends uniformly to one. Apply the equations first to continuous local tests and then extend by measure uniqueness.
+
+\status{The limiting state comes from a specified approximation. No identification with the ordinary finite spatial cylinder at fixed coupling is used.}
+
+\pagehead{DLXXIII \quad / \quad 2}{Moment bounds survive the order of limits}
+Let $D_\epsilon^+$ be one quarter of the sum of the 24 uncentered $\beta V_\epsilon$ on a unit four-cube. Its translates sum to the entire plaquette action. On any axial decomposition the slab kernel $T$ is real symmetric. Indeed opposite outgoing directions never form a corner pair. Every interaction belongs to one slab or one slice and the slice terms can be divided equally. Reversal preserves the real trace, reference measure and corner terms. At fixed parameters these kernels are Hilbert--Schmidt. We do not require that $T$ have nonnegative spectrum.
+
+For $0<\tau<1$ put $f=\exp(\tau D_\epsilon^+)$. Inserting $f$ gives a symmetric slab kernel $J$. For even $L$, Schatten H\"older yields
+\[
+ \frac{\tr(JT^{L-1})}{\tr T^L}
+          \le \left(\frac{\tr J^L}{\tr T^L}\right)^{1/L}.
+\]
+After dissemination along one direction the row product is still even under reversal in any remaining direction. Repeat along the other three. The resulting bound is
+\[
+ \E_{\epsilon,L} f
+ \le \exp\{p_{\epsilon,L}((1-\tau)\beta)-p_{\epsilon,L}(\beta)\}.
+\]
+Only the plaquette coefficient changes. Take both limits in order. For the original pressure the right side is bounded uniformly for large $\beta$. In fact XV (G1) on the ordinary Wilson tori bounds the mean of each $\beta V$ by a constant, hence integrating the finite-volume derivative gives $C\log(1/(1-\tau))$ for the difference before passage.
+
+Each limiting Wilson face is nonnegative and included with weight $1/4$. Thus all required fixed moments of $\beta V$ and of the scaled smooth face log are bounded uniformly in the resulting states. This proof allows the tube potential itself to have a small negative part.
+
+\pagehead{DLXXIII \quad / \quad 3}{A density bound despite signed transfer levels}
+Let $S_{\epsilon,L}$ denote the discrete Fourier sum of the covariance of $D_\epsilon^+$. It is nonnegative. We claim
+\[
+ S_{\epsilon,L}(\theta)\le S_{\epsilon,L}(0)
+                 =\beta^2 p_{\epsilon,L}''(\beta).
+\]
+For each axis take the transverse unit Fourier sum of the centered cell. Its slab insertion $A$ is symmetric under transpose, also for complex weights. In an orthonormal real eigenbasis of the axial $T$, the coefficient at lag $1\le n<L$ has terms
+\[
+ \frac{|A_{ab}|^2}{\tr T^L}\lambda_a^{L-1-n}\lambda_b^{n-1}.
+\]
+For the pair of orders $a,b$ and $b,a$ the sum at frequency $\omega$ is real. Factor out the larger absolute level to power $L-2$, which is even. With $z$ the signed ratio of the smaller to the larger, the only angle dependence up to positive factors is
+\[
+ \sum_{n=1}^{L-1}z^{n-1}\cos(n\omega),\qquad -1\le z\le1.
+\]
+For $|z|<1$ its continuous expression on the grid has derivative in $c=\cos\omega$ equal to
+\[
+            \frac{(1-z^L)(1-z^2)}{(1-2zc+z^2)^2}\ge0.
+\]
+This follows by summing the finite geometric progression with $e^{iL\omega}=1$. Extend to exceptional ratios by continuity of the finite sum. Both levels zero contribute zero for $L>2$. The contact term is constant in the angle. Repeating along all axes proves the inequality. Differentiation gives the equality since the corner coefficient is independent of $\beta$.
+
+This monotonicity is retained in limits with bounded density. It uses a symmetric slab, with no assumption on the signs of individual eigenvalues.
+
+\pagehead{DLXXIII \quad / \quad 4}{The pressure cost of selecting the coupling}
+Fix $\zeta>0$ and $r$ large. Suppose $\beta_0\ge r^{4+\zeta}$. Use a nonnegative smooth weight $w$ supported inside $(\beta_0,2\beta_0)$ of integral one, rescaled from a fixed profile. Along fixed sequences $\epsilon_j\downarrow0$ and even $L\to\infty$ put
+\[
+ h(\beta)=\liminf_j\liminf_L\beta^2 p_{\epsilon_j,L}''(\beta).
+\]
+The integrands are nonnegative. Fatou twice and integration by parts give
+\[
+ \int w h\le \int (w\beta^2)''p\le c_*+C r^{-4},
+                 \qquad c_*=3d/2 .
+\]
+For the last estimate use the original Wilson cylinder pressure $p_v$ and XIX (P1), $-\beta p_v'=c_*+O(r^{-4})$ uniformly for sufficiently large spatial sides. Integrate $-(w\beta^2)'p_v'$ and then pass to $p$. The integral of $|(w\beta^2)'|/\beta$ is bounded independently of $\beta_0$. This argument takes no derivative of an asymptotic error.
+
+Choose a coupling with $h\le c_*+C' r^{-4}$ and subsequences realizing both lower limits. All local limits along these subsequences have scalar spectral measure dominated by $(c_*+C'r^{-4})$ times normalized Haar measure on the four-torus. Indeed test the bound on page 3 on a fixed finite array, let both sizes pass in order and use density of trigonometric polynomials. Equivalently the covariance form is bounded on $\ell^2$.
+
+\status{We have selected a Wilson state and a coupling at each $r$. At a prescribed coupling the same selection of states by compactness still gives the moment bounds and reflection conclusions. The small bound on $h-c_*$ need not hold there.}

@@ -1,0 +1,186 @@
+\pagehead{DCII \quad / \quad 1}{Separate two changes of the time convention}
+Work in the massless two-particle comparison, taking the limit at fixed $\theta=h/b$ before expanding near zero. Put $u=bE$, $0<u\le x$, and assume $\theta x<2\pi$. At coarse rest a nonzero reciprocal spatial vector has length at least $2\pi/\theta$. The two energies must sum to at least that length. Only opposite momenta $k,-k$ occur here, with
+\[
+ k=(u/2)n,\quad n\in S^2,\qquad a=\theta u/2,\qquad z=a^2 .
+\]
+Write $\operatorname{sinc}(s)=\sin(s)/s$ and $\operatorname{sinhc}(s)=\sinh(s)/s$, with value one at zero. Define
+\[
+ S(z,n)=\prod_{j=1}^3\operatorname{sinc}(\sqrt z\, n_j),\qquad
+ A_\theta(u)=e^{-a}\operatorname{sinhc}(a).
+\]
+For a complementary product take each square average and then the equal average over its parallel faces. In each spatial coordinate one factor integrates the plane wave and the other averages the two endpoints. Together they give $\operatorname{sinc}(\theta k_j/2)\cos(\theta k_j/2)=\operatorname{sinc}(\theta k_j)$. Center phases cancel. The two time factors give $e^{-a}\operatorname{sinhc}(a/2)\cosh(a/2)=A_\theta(u)$, including the distance to the terminal slice.
+
+Thus relative to the point amplitude the slab $Z_h$ gives $A_\theta S$. Dividing by the whole time average gives $S$ for $\mathcal F_h$. Removing just the terminal displacement gives $\operatorname{sinhc}(a)S$.
+
+\status{The following computations are exact for this comparison. To use them for Wilson vectors requires the corresponding limiting joint inner products. In particular an identity for the total charge does not identify its three components separately.}
+
+\pagehead{DCII \quad / \quad 2}{A strict sign before the first threshold}
+Put $T_j(n)=\sum_i n_i^j$ for even $j$. For $0<a<\pi$,
+\[
+  0<S(z,n)<\operatorname{sinhc}(a) S(z,n)<1.
+\]
+Both shape factors decrease strictly with $a$. Indeed the Euler products for sine and hyperbolic sine give factors
+\[
+           (1+y)\prod_i(1-y n_i^2),\qquad y=a^2/(\pi l)^2,
+                   \quad l=1,2,\ldots
+\]
+for the second expression. The logarithmic derivative of each in $y$ is $1/(1+y)-\sum_i n_i^2/(1-yn_i^2)<0$. For $S$ omit the first term. Convergence on compact subintervals follows by summing $l^{-2}$.
+
+\sub{A cancellation at second order}
+Uniformly in direction as $z\downarrow0$,
+\[
+ \begin{aligned}
+ \log S&=-z/6-T_4 z^2/180-T_6 z^3/2835+O(z^4),\\
+ \log(\operatorname{sinhc}(a)S)
+     &=-(1+T_4)z^2/180+(1-T_6)z^3/2835+O(z^4).
+ \end{aligned}                                                     \tag{SC1}
+\]
+These expansions follow by Taylor at zero and $T_2=1$. Thus the centered slab agrees with the point amplitude through order $\theta^3$. The fully time-corrected reading instead has a negative second variation. Both assertions use the same raw measurement.
+
+Write $\langle\cdot\rangle$ for the uniform spherical mean. For the total odd product the angular weight is uniform by rotational symmetry, also checked on page 5. Using $\langle T_4\rangle=3/5$ gives
+\[
+ \langle S\rangle=1-z/6+19z^2/1800+O(z^3),\qquad
+ \langle S^2\rangle=1-z/3+11z^2/225+O(z^3).
+\]
+
+\pagehead{DCII \quad / \quad 3}{Size and direction inside a fixed band}
+For the total odd measurement use the rest density $d u^4/(64\pi^2)$, giving unperturbed weight $d x^5/(320\pi^2)$ in $(0,x]$. Normalize by this weight. Write $y=\theta x$ and $\mathbb E_x$ for the spherical mean followed by averaging $u$ with density $5u^4/x^5$ on this interval. The relative band weight after dividing out the time average is
+\[
+ \boxed{\mathbb E_x S^2
+       =1-\frac{5y^2}{84}+\frac{11 y^4}{6480}
+                           -\frac{211y^6}{6985440}+O(y^8).}       \tag{SC2}
+\]
+Indeed the cubic coefficient of $\langle S^2\rangle$ in $z$ from (SC1) is $-422/99225$ using $\langle T_6\rangle=3/7$. Each $z^j$ integrates to $5(y/2)^{2j}/(5+2j)$. For the raw slab the relative weight is
+\[
+ \mathbb E_x (A_\theta S)^2=1-5y/6+5y^2/14+O(y^3).
+\]
+The first-order change agrees with XXIV (C16). The factor remaining after removing the raw exponential in the squared amplitude has mean $1-4z^2/225+O(z^3)$ by (SC1).
+
+\sub{Loss after a single scalar fit}
+Let $\Gamma$ be the normalized overlap of the time-corrected and point vectors. Since their amplitude ratio is $S$,
+\[
+ \boxed{1-\Gamma^2
+     =\frac{\operatorname{Var}_x S}{\mathbb E_x S^2}
+     =\frac{5y^4}{63504}+O(y^6).}                                \tag{SC3}
+\]
+Here $S=1-\theta^2u^2/24+O(y^4)$ and the variance of $u^2$ is $20x^4/441$. At this order the lost direction comes entirely from variation with energy.
+
+\sub{The projected second variation}
+Whenever the total-charge comparison of DC--DCI holds, the same expansion gives, with $U=b(-\log K)$ on $P_b$,
+\[
+ \lim_{\theta\downarrow0}\lim_{h/b\to\theta}
+ b^5\left\|P_b\left(\frac{\mathcal F_h-Z_1}{\theta^2}
+                         +\frac{U^2}{24} Z_1\right)\right\|^2=0 .
+\]
+Indeed the inner limit uses the joint pairings with bounded functions of $u$. Its integrand in point units is $O_x(\theta^4)$ uniformly. This order of limits does not give a second variation when $h$ is fixed.
+
+\pagehead{DCII \quad / \quad 4}{What survives an arbitrary energy filter}
+At each energy the best multiple of the point amplitude approximating the corrected one is $\langle S\rangle$. The relative squared residual in units of the point density is
+\[
+       \langle S^2\rangle-\langle S\rangle^2
+                     =\frac{z^4}{1063125}+O(z^5).                \tag{SC4}
+\]
+Indeed
+\[
+ S-\langle S\rangle=-\frac{z^2}{180}(T_4-3/5)+O(z^3),\qquad
+ \langle T_4^2\rangle=\frac{41}{105},\quad
+ \operatorname{Var}(T_4)=\frac{16}{525}.
+\]
+The spherical moment rule used here is
+\[
+ \left\langle\prod_i n_i^{2j_i}\right\rangle
+           =\frac{\prod_i(2j_i-1)!!}{(2\sum_i j_i+1)!!}
+\]
+with $(-1)!!=1$. It follows by factoring a three-dimensional standard normal into its radius and independent uniform direction.
+
+Over the full band the mean squared residual, normalized by the point weight, is therefore
+\[
+      \inf_f\mathbb E_x|S-f(u)|^2
+                            =\frac{y^8}{707616000}+O(y^{10}).
+\]
+For the reverse fit the conditional error is $1-\langle S\rangle^2/\langle S^2\rangle$, with the same leading coefficient after integration. Both errors are strictly positive for every $0<y<2\pi$. In fact $\log\operatorname{sinc}(a\sqrt t)$ is strictly concave in $t\in[0,1]$ by the product on page 2. Thus $S$ differs between an axis and a body diagonal at every positive energy.
+
+\status{An energy multiplier can match the measured band density exactly by a positive rescaling. Even that choice leaves a directional error in the vector.}
+
+\pagehead{DCII \quad / \quad 5}{Resolve the three complementary products}
+The next calculation is for the separate Maxwell components. At opposite momenta let $D=I-nn^\top$, $H v=n\times v$, and let $E_i$ project onto coordinate $i$. For transverse polarizations $v,w$ the symmetric product amplitude is $v^\top U_i w$ with
+\[
+     U_i=-\tfrac12(E_iH+HE_i).
+\]
+Indeed the two assignments of the magnetic factor use opposite directions, and $H^\top=-H$. The sum of the $U_i$ is $-H$, whose squared transverse norm is two. In units of the total point density the angular matrix is
+\[
+ C_{ij}(n)=\tfrac12\tr(U_i^\top D U_j D)
+                 =\tfrac14(D_{ij}^2+H_{ij}^2).
+\]
+Expanding the four terms uses $DH=HD=H$ and $H^\top H=D$. The sum of all entries is one, and $\tr C=(1+T_4)/4$.
+
+Let $P$ be projection onto the all-ones vector. For a scalar weight $f(n)$ invariant under the signed permutations of the axes,
+\[
+ \boxed{\langle f C\rangle=\frac{\langle f\rangle}{3}P+
+           \frac{\langle f R\rangle}{30}(I-P),\qquad
+                 R=(15T_4-5)/4.}                                \tag{SC5}
+\]
+Indeed permutation symmetry leaves just these two subspaces. The sum of entries fixes the first coefficient and the trace fixes the other. Here $R\ge0$ and $\langle R\rangle=1$. At $f=1$ this is precisely the point matrix of XXII (O5) after division by the density of the sum.
+
+In particular the total equals the singlet measurement up to normalization. The two remaining orthogonal contrasts carry the angular probability weight $R$. Each has nonzero point norm.
+
+\pagehead{DCII \quad / \quad 6}{The two contrasts lose more weight}
+The relative corrected densities, normalized separately by the point values in each subspace, are
+\[
+ \begin{aligned}
+ \text{singlet}\quad &\langle S^2\rangle=1-z/3+11z^2/225+O(z^3),\\
+ \text{contrast}\quad &\langle R S^2\rangle=1-z/3+z^2/21+O(z^3).
+ \end{aligned}
+\]
+Indeed $\langle R T_4\rangle=5/7$ by page 4. The difference is $2z^2/1575+O(z^3)$. One scalar multiplier common to the three components cannot correct both densities.
+
+\sub{Strict ordering over the entire interval}
+The contrast response is strictly smaller whenever $0<a<\pi$. Put $g(t)=\log\operatorname{sinc}(a\sqrt t)$ and $t_i=n_i^2$. The restriction of $\sum_i n_i^4-3|n|^4/5$ to the unit sphere has spherical Laplacian $-20(T_4-3/5)$ because the homogeneous polynomial is harmonic of degree four. Integration by parts on the sphere gives
+\[
+ 20\langle(T_4-3/5)S^2\rangle
+          =\langle \nabla_{S^2} T_4\cdot\nabla_{S^2}S^2\rangle .
+\]
+Projecting the Euclidean gradients onto the tangent plane yields the pointwise integrand
+\[
+ 16 S^2\left(\sum_i t_i^2 g'(t_i)
+           -\sum_i t_i^2\sum_j t_j g'(t_j)\right).
+\]
+The parenthesis is the covariance of $t_i$ with $g'(t_i)$ under weights $t_i$. It is strictly negative almost everywhere since $g'$ decreases strictly. As $R-1=(15/4)(T_4-3/5)$ this proves the assertion. Multiplying both densities by the same positive time factor preserves the ordering.
+
+\pagehead{DCII \quad / \quad 7}{A prediction for differently oriented grids}
+For the total product in the continuum comparison, rotate the spatial cube by $O\in SO(3)$ and write
+\[
+     S_O=S(z,O^\top n),\qquad
+     H_O=\sum_i((O^\top n)_i)^4-3/5.
+\]
+The total point amplitude is unchanged under this proper rotation. For two orientations $O_1,O_2$, let $V=O_1^\top O_2$. The correlation of their leading directional errors is
+\[
+  \rho(V)=\frac{\langle H_{O_1}H_{O_2}\rangle}{16/525}
+                   =\frac{5\sum_{ij} V_{ij}^4-9}{6}.              \tag{SC6}
+\]
+To check the formula, take unit vectors $v,w$ with $v\cdot w=c$. Expanding along $v$ and one perpendicular axis gives
+\[
+     \langle (v\cdot n)^4(w\cdot n)^4\rangle
+                    =\frac{9+72c^2+24c^4}{945}
+\]
+by page 4. Sum over the two sets of axes and use $\sum_{ij}V_{ij}^2=3$. In particular
+\[
+ \langle |S_{O_1}-S_{O_2}|^2\rangle=
+       \frac{2(1-\rho(V))}{1063125}z^4+O(z^5).
+\]
+The symmetries of a cubic lattice give no saving, since signed coordinate permutations keep the full product $S$ unchanged. A half-turn about a body diagonal has diagonal entries $-1/3$ and off-diagonal entries of modulus $2/3$. It gives $\rho=-13/27$.
+
+\status{The other orientations are continuum tests. A straight diagonal is not a coordinate link of the Wilson grid. Transporting this comparison to paths approximating such segments would require separate control of their measurements.}
+
+\pagehead{DCII \quad / \quad 8}{A finite cancellation and its limit}
+Use the original orientation with weight $13/40$ and each of the four body-diagonal half-turns with weight $27/160$. Average the amplitudes with these coefficients. The weighted sum of the $H_O$ vanishes identically. Indeed the four rotated harmonics average to a cubic invariant harmonic of degree four. This space has dimension one since the invariant quartics are spanned by $\sum n_i^4$ and $|n|^4$, and harmonicity imposes one relation. Equation (SC6) gives coefficient $-13/27$ in that space, canceled by the original orientation.
+
+The first remaining directional term is order $z^3$. In fact let $\overline T_6$ be the same weighted sum of $\sum_i((O^\top n)_i)^6$, and $\overline S$ the combined amplitude. Exponentiating (SC1) gives
+\[
+ \overline S-\langle\overline S\rangle
+             =-z^3(\overline T_6-3/7)/2835+O(z^4).
+\]
+At $n=e_1$ one has $\overline T_6=4/9$, while its mean is $3/7$. Hence the squared directional loss now starts at order $z^6$ with strictly positive coefficient. This cancellation concerns vectors combined before squaring.
+
+\sub{No fixed finite average is exactly radial}
+Even signed weights summing to one cannot give an angularly constant amplitude throughout an open energy interval. Otherwise analyticity in $a$ gives that identity for all real $a$. Group the axes of the finitely many grids as unoriented lines. The sums of incident grid weights over the lines total three. Choose a line of nonzero incident weight $c$. Along it the combined amplitude is $c\sin(a)/a+O(a^{-2})$, since every other grid has at least two nonzero coordinates there. In a generic direction the amplitude is $O(a^{-3})$. Taking $a=\pi/2+2\pi l$ contradicts equality. Only the analytic factors are continued here, without continuing the spectral claim beyond the first reciprocal threshold.

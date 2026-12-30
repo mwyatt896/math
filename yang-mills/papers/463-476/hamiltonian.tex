@@ -1,0 +1,207 @@
+\pagehead{CDLXVI \quad / \quad 1}{Keep entire spatial cells in the Hamiltonian}
+The whole-path estimate (W7) of XIII charged every incident magnetic face by its full oscillation. We now include many such faces in the unperturbed ground state. This gives a volume-independent bound even when their coefficients grow without limit. The hypotheses are spatially inhomogeneous.
+
+On a finite cubic spatial torus, use a compact connected group of simple Lie algebra, a bi-invariant metric and a faithful unitary representation. With the normalization of XIII, CDLVII, put
+\[
+ \mathcal H=\frac{1}{2\sigma\lambda} H,\qquad
+ H=\sum_e\mathcal L_e+\sum_p u_p V_p,\qquad
+ u_p=2\sigma\lambda g_p\ge0.
+\]
+Here $\mathcal L_e$ is the positive link Laplacian, $\lambda|B|^2=-\tr(d\rho(B)^2)/d_\rho$, $\sigma>0$ and $V_p=1-\Re\tr\rho(U_p)/d_\rho$. Write $\kappa_*$ for the first positive link eigenvalue.
+
+\sub{Three regimes}
+\begin{itemize}
+\item For any fixed cube side $L\ge2$ in vertices, one may give \emph{all} faces inside each cube an arbitrary common coefficient, with a different value in each cube. The weak faces between cubes must obey a bound depending on $L$.
+\item At sufficiently large internal coefficient depending on $L$, the bound for the gap of $H$ becomes independent of $L$ under an explicit restriction on the interfaces. The internal fraction is $(1-1/L)^2$.
+\item For fundamental $\mathrm{SU}(2)$ a different partition gives fully explicit constants for all internal coefficients, including zero and arbitrarily large values.
+\end{itemize}
+The conclusions hold on the full and physical spaces. We first prove the perturbative step with constants independent of the Hilbert dimensions of the cells.
+
+\pagehead{CDLXVI \quad / \quad 2}{A product perturbation with unbounded cell spectra}
+On a finite product of Hilbert spaces take $H_0=\sum_i h_i$ with nonnegative self-adjoint local terms of compact resolvent, simple unit ground vectors $\Omega_i$ of energy zero and gaps at least $\Delta>0$. Each bounded self-adjoint $v_X$ acts on a nonempty set of at most four cells. Allow repeated sets. Put $V=\sum_X v_X$ and $J=\max_i\sum_{X\ni i}\|v_X\|$. We claim
+\[
+ \boxed{J\le\Delta/128\quad\Longrightarrow\quad
+ H_0+V\text{ has a simple ground state and gap }\ge7\Delta/8.}\tag{H1}
+\]
+We give an explicit version of a Kirkwood--Thomas expansion. Related general stability results include \href{https://arxiv.org/abs/math-ph/0412040}{Yarotsky, Theorem 1}. For a related creation-operator argument on qubits see \href{https://arxiv.org/abs/0707.1894}{Bravyi, DiVincenzo and Loss}.
+
+\sub{The transformed vacuum equation}
+Let $\Omega=\bigotimes_i\Omega_i$ and $P_I$ project onto the sector with exactly the cells in $I$ excited, each in $\Omega_i^\perp$. For $a_I$ in this sector, $I\ne\varnothing$, let $C_I(a_I)$ send the vacuum on $I$ to $a_I$ on those cells and annihilate its orthogonal complement, acting identically elsewhere. Two such operators commute, with product zero on intersecting supports. Put
+\[
+ S=\sum_{I\ne\varnothing} C_I(a_I),\qquad
+ \|a\|_*=\max_i\sum_{I\ni i}|I|\|a_I\|.
+\]
+Write $H_I$ for $H_0$ restricted to sector $I$. It is at least $|I|\Delta$ there. The equations are
+\[
+   a_I=\mathcal F_I(a):=-H_I^{-1}P_I e^{-S}V e^S\Omega
+           \qquad(I\ne\varnothing).
+\]
+The exponential is a finite polynomial. A fixed point automatically has $a_I\in\operatorname{Dom}(H_I)$, which will justify conjugation of $H_0$.
+
+\pagehead{CDLXVI \quad / \quad 3}{The contraction charges each support once}
+In $e^{-S}v_Xe^S$ only creation operators meeting $X$ need be included. Those disjoint from $X$ commute through and cancel. In a term of order $k$, the sum of absolute exponential coefficients for an ordered list of $k$ supports is at most $2^k/k!$, by summation over the split between left and right factors.
+
+Act on the vacuum. Outside $X$ each touched cell is excited, since creations there either act once or give zero. Inside $X$ at most $2^4$ sectors occur. Thus by Cauchy--Schwarz the sum of the norms of the output sectors is at most $4\|v_X\|\prod_l\|a_{I_l}\|$. The coefficient $|I|$ in the output norm cancels the inverse bound $1/(|I|\Delta)$ up to $1/\Delta$.
+
+For a fixed output cell $i$ charge a term either to $i\in X$ or to an occurrence $i\in I_l$. In the first case $\sum_{X\ni i}\|v_X\|\le J$ and each free support choice costs at most $4R$ when $\|a\|_*\le R$. In the second, for that distinguished occurrence,
+\[
+ \sum_{I_l\ni i}\|a_{I_l}\|
+     \sum_{X\cap I_l\ne\varnothing}\|v_X\|\le JR .
+\]
+There are $k$ choices of the occurrence. Summation gives
+\[
+ \|\mathcal F(a)\|_*\le M(R):=
+         \frac{4J}{\Delta}e^{8R}(1+2R).
+\]
+The Lipschitz bound is $M'(R)$, by putting the difference into each of the $k$ slots successively. This includes the distinguished slot if present. At $R=1/16$, $e^{1/2}<5/3$ and $J\le\Delta/128$ give $M(R)<R$, $M'(R)<1$. The contraction theorem yields a fixed point.
+
+\pagehead{CDLXVI \quad / \quad 4}{Why the eigenvector is the ground vector}
+At the fixed point each creation preserves the domain of $H_0$ and $[H_0,C_I(a_I)]=C_I(H_I a_I)$. This follows on finite spectral sums and then on the domain by closure, since the commutator on the right is bounded. Hence
+\[
+ H'=e^{-S}(H_0+V)e^S=H_0+\sum_I C_I(H_Ia_I)+e^{-S}Ve^S,
+           \qquad H'\Omega=E\Omega .
+\]
+This is a bounded invertible similarity at fixed volume. The spectrum is real and discrete. The remaining estimates do not charge its condition number.
+
+Apply $H'-E$ to a vector $b_I$ in nonempty sector $I$ and in the domain, writing $b_I=C_I(b_I)\Omega$. Subtracting the vacuum equation gives
+\[
+ (H'-E)b_I=H_Ib_I+\sum_{X\cap I\ne\varnothing}
+               e^{-S}[v_X,C_I(b_I)]e^S\Omega .
+\]
+For either ordering inside the commutator, all creations disjoint from $X$ cancel as before. Outside $X$ the excited set is fixed in each nonzero term, including $I\setminus X$. The sector sum of norms of the correction is thus at most
+\[
+                   8 e^{8R} J |I|\|b_I\|.
+\]
+If $H'v=(E+t)v$ with a nonzero projection off the vacuum and $t<7\Delta/8$, project onto all nonempty sectors and sum norms. The diagonal terms give at least
+$(\Delta-\max(0,t))\sum_{I\ne\varnothing}|I|\|P_Iv\|$. The correction costs at most $8e^{8R}J$ times that sum, strictly less. This contradiction excludes all lower eigenvalues and degeneracy at $E$. It proves (H1).
+
+
+\pagehead{CDLXVI \quad / \quad 5}{Separate the orbit directions of a finite cell}
+Let the cell be a cube of $L^3$ vertices with its internal edges and elementary square faces, or a single square. Give each face the same coefficient $u$. Its operator is
+\[
+ B(u)=\sum_{e\ {\rm internal}}\mathcal L_e+u\sum_{p\ {\rm internal}} V_p.
+\]
+Compactness, ellipticity and positivity improvement give a smooth positive ground vector $h$ with a simple lowest eigenvalue $E$. The independent vertex gauges preserve $h$ by uniqueness. For a test $f$ the ground state identity gives
+\[
+     \langle hf,(B(u)-E)hf\rangle
+                =\int h^2\sum_e |\nabla_e f|^2 .
+\]
+Integrals on configuration space use product Haar. The identity follows by integration by parts and the equation for $h$.
+
+Fix one root vertex and average over all other vertex rotations. Let $P$ be this orthogonal projection. At fixed configuration, apply the product-group Poincar\'e inequality to the function of the rotations. Its gap is $\kappa_*$ by tensor products. The squared differential norm of the group action is at most $2d_{\max}$, since on an edge the two endpoint velocities contribute at most twice their summed squared norms. Here $d_{\max}$ is the largest vertex degree in the cell. Integrate using invariance of $h^2$. This gives
+\[
+ \langle hf,(B(u)-E)hf\rangle
+          \ge\frac{\kappa_*}{2d_{\max}}\|(I-P)hf\|^2 . \tag{H2}
+\]
+The projection commutes with $B(u)$. The bound on its orthogonal complement therefore costs nothing that grows with $u$. One can also average over \emph{all} vertices with the same proof. We retain the root for a smooth quotient in the next step.
+
+\pagehead{CDLXVI \quad / \quad 6}{One isolated well on the smooth quotient}
+Set all spanning tree edges to identity by the rotations fixing the root. Configurations now have global smooth coordinates consisting of the rooted rotations and the remaining $r$ group elements on the non-tree edges. These follow by successively multiplying along tree paths and transforming the other edges. Product Haar becomes product Haar by that same order.
+
+On the rooted invariant subspace, the electric quadratic form is a smooth uniformly elliptic divergence form on $G^r$ with Haar density. Indeed differentiating an original non-tree link gives exactly one isometric velocity on its retained coordinate, so the lower metric bound is one. All derivatives of the quotient map are bounded on the fixed compact cell. The restriction commutes with the operator and accounts for the entire projected subspace.
+
+Let $W=\sum V_p$ in these coordinates. Faithfulness makes a zero of $W$ a configuration of flat elementary squares. Every closed lattice walk in this cube has identity product then. One can sort the walk by coordinate axes, exchanging consecutive perpendicular moves through their square. Such exchanges stay in the rectangular box. Then cancel backtracking moves. With all tree edges fixed, every non-tree edge is therefore identity.
+
+\sub{Why the Hessian is positive}
+At identity the Hessian form is $\lambda\sum_p|(dA)_p|^2$ for edge velocities $A$ vanishing on the tree, with $dA$ the oriented sum around each square. If this vanishes, apply the same walk argument additively. Every closed sum vanishes, so the tree condition forces each remaining velocity to vanish.
+
+Thus $W$ has a unique nondegenerate minimum. This uses the geometry of a filled cell. For a periodic box, flat holonomies around the periods would prevent this argument.
+
+\pagehead{CDLXVI \quad / \quad 7}{The internal coefficient can grow arbitrarily}
+Write the electric form on the quotient in a chart at its minimum as $\int \nabla f^* A(x)\nabla f\,w(x)\,dx$, with $A(0)>0$ and $w(0)>0$. For $j=0,1$ let $\mu_j(u)$ be the first two eigenvalues there. With $Q=W''(0)>0$ and $d=r\dim G$,
+\[
+ \lim_{u\to\infty}\frac{\mu_j(u)}{\sqrt u}=
+ E_j\!\left(-\nabla\cdot A(0)\nabla+\tfrac12 y^T Q y
+                           \text{ on }\R^d\right). \tag{H3}
+\]
+Here is the compactness proof of this harmonic approximation.
+
+Set $h_0=u^{-1/4}$, $x=h_0 y$. Smooth compactly supported oscillator trial vectors scaled to the chart give the upper bounds by min--max and approximation of its first two eigenvectors. For the lower bounds take the first two normalized eigenvectors $f$ along a sequence of increasing $u$. Their potential energies give $\int W|f|^2\le C h_0^2$ with the true volume density understood. As $W\ge c|x|^2$ near zero and is positive away from the chart, the mass beyond $|x|\le M h_0$ is at most $C/M^2$ for each fixed $M$ and sufficiently large $u$.
+
+On bounded $y$ sets the functions $h_0^{d/2}\sqrt{w(0)} f(h_0 y)$ have bounded $H^1$ norm by ellipticity. Local compactness, diagonal extraction and the tail estimate give two orthonormal limits. Lower semicontinuity on each bounded set for every fixed combination, then exhaustion and min--max, give the lower bounds. This proves (H3).
+
+The oscillator has a simple ground state and a strict gap by linear diagonalization. The quotient gap thus diverges. On compact $u$ intervals it is continuous by bounded perturbation and strictly positive by simplicity. Together with (H2), the full cell has a gap bounded below uniformly over $0\le u<\infty$ at each fixed cell size.
+
+\pagehead{CDLXVI \quad / \quad 8}{An increasingly dense family of strong faces}
+Take spatial periods divisible by $L\ge2$ and at least $2L$. Partition vertices into aligned $L$ by $L$ by $L$ cubes. Treat each cube's internal links as one cell and each inter-cube link as a separate cell. Each cube may choose its own common coefficient $u_B\ge0$ on its internal faces. All remaining faces are interfaces with coefficients at most $w$.
+
+For fixed $L$, let $\Delta_L$ be the lesser of $\kappa_*/12$ and the infimum of the quotient gap over $u\ge0$. Part 7 gives $\Delta_L>0$. Subtract each cell ground energy. The singleton gaps are $\kappa_*$. After subtracting an irrelevant constant each interface has norm at most $w$ since $|V_p-1|\le1$. A singleton meets four faces. A cube meets $12L(L-1)$ interface faces that touch its internal edges. In each spatial orientation there are two choices of crossing axis, two sides, $L-1$ internal positions in the other axis and $L$ transverse positions. A square crossing both axes contains only singleton edges.
+
+Thus (H1) gives
+\[
+ \boxed{w\le\frac{\Delta_L}{1536L(L-1)}
+   \quad\Longrightarrow\quad \operatorname{gap}(H)\ge 7\Delta_L/8.}\tag{H4}
+\]
+The positive simple ground state is gauge invariant, so restriction to the physical space preserves the bound.
+
+\sub{A bound independent of the cell size}
+For each $L$ there is a finite threshold $U_L$ such that if every $u_B\ge U_L$, the same proof permits $\Delta_L$ in (H4) to be replaced by $\kappa_*/12$. There is no claim of uniformity of $U_L$. The internal fraction of all faces is $(1-1/L)^2$. We may let it approach one with $w>0$ of order $L^{-2}$, obtaining $\operatorname{gap}(H)\ge7\kappa_*/96$ on these inhomogeneous lattices.
+
+
+\pagehead{CDLXVI \quad / \quad 9}{One square for fundamental SU(2)}
+Use the round unit three-sphere metric, so $\lambda=1$, $\kappa_*=3$. We prove a full square gap of at least $3/2$ uniformly in $u\ge0$. Average over all four vertices in part 5. In functions of the four gauges the simultaneous central element $(-1,-1,-1,-1)$ acts trivially. With single-site eigenvalues $j(j+2)$ and parity $(-1)^j$ by spherical harmonics, a nonconstant mode has either two odd degrees or an even degree at least two. Its energy is at least six. Thus in (H2) the factor improves to $6/(2\cdot2)=3/2$.
+
+On the fully invariant space only the conjugacy angle $\theta$ of the plaquette remains. Every edge variation acts isometrically on the holonomy. Haar gives the density proportional to $\sin^2\theta$. Multiplying by $\sin\theta$ transports the radial operator to
+\[
+        4(-\partial_\theta^2-1)+u(1-\cos\theta),\qquad 0<\theta<\pi
+\]
+with Dirichlet boundaries, as also seen on the sine basis before the bounded perturbation.
+
+\sub{An increasing potential preserves a lower gap}
+Divide by four and drop the scalar shift. For the potential $V=(u/4)(1-\cos\theta)$ write $w=y_0'/y_0$ for the positive ground solution. Then $w'=V-E_0-w^2$ and $(y_0^2w')'=y_0^2V'\ge0$. At $\pi$ the product $y_0^2w'$ tends to $-y_0'(\pi)^2<0$, so $w'<0$ everywhere. For the next eigenvector set $z=y_1'-w y_1$, nonzero and vanishing quadratically at both ends by the Dirichlet equation. Differentiation gives
+\[
+          -z''+(w^2-w')z=(E_1-E_0)z .
+\]
+Integration and the Dirichlet Poincar\'e inequality give a gap at least one, hence at least four in the original radial operator. The smaller complement bound $3/2$ controls the full square.
+
+\pagehead{CDLXVI \quad / \quad 10}{A completely explicit spatial pattern}
+Take all spatial periods even and at least four. Select elementary squares by the parity of their base coordinates, writing each orientation with positive axes:
+\[
+ \begin{array}{c|c}
+ \text{orientation}&\text{selection}\\ \hline
+ xy&x,y\text{ both even}\\
+ xz&x\text{ odd},\ z\text{ even}\\
+ yz&y,z\text{ both odd}.
+ \end{array}
+\]
+Every $x$ link with even $x$ lies on one selected $xy$ square, and every odd one on a selected $xz$ square. The $y$ links divide between $xy$ and $yz$ by parity of $y$. The $z$ links divide between $xz$ and $yz$ by parity of $z$. Thus the squares divide all spatial edges into disjoint four-edge cells and account for one quarter of the faces.
+
+Each selected coefficient is arbitrary and nonnegative. Each square meets at most twelve other faces since each of its edges has three remaining incidences. With $\Delta=3/2$ and $J\le12\max_{\rm other}u_p$, (H1) gives
+\[
+ \boxed{\max_{\rm other}\sigma g_p\le 1/2048
+      \quad\Longrightarrow\quad
+     \operatorname{gap}(\mathcal H)\ge 21/(32\sigma).}\tag{H5}
+\]
+This includes strictly positive weights on every face. One may send all selected $\sigma g_p$ to infinity without changing the estimate. These are large local values of the parameter $\sigma g_p\lambda D_G^2$ in XIII. The bound on the other faces is more restrictive than XIII's homogeneous small-coefficient test.
+
+\status{The disjointness used in the product argument is disjointness of links. Cells may meet at vertices. We estimate on the full Hilbert space before imposing the physical vertex constraints.}
+
+\pagehead{CDLXVI \quad / \quad 11}{The exact second variation of the interface energy}
+In the cube partition, the incidence cost in (H4) is proportional to area. Test whether the corresponding linear charge is realized by the vacuum. Set all interface coefficients to zero and shift the resulting operator $H_0$ to ground energy zero. Denote its product ground vector by $\Omega$. Let $S_p$ be the set of singleton edges on interface face $p$, of size two or four. Write $A_p=V_p-\int_G V(g)\,dg$, where $V(g)=1-\Re\tr\rho(g)/d_\rho$.
+
+The vector $A_p\Omega$ is excited on \emph{exactly} $S_p$ among the singleton cells. Indeed integration over any one of those edges gives zero by Haar invariance. No two interface faces have the same set, because two opposite links specify their elementary square uniquely on these tori. These excitation sectors are preserved by $H_0$. Put $R=H_0^{-1}$ on $\Omega^\perp$ and zero on $\Omega$.
+
+For $H(t)=H_0+t\sum_p b_p A_p$ with real coefficients, differentiating its simple ground equation gives $E'(0)=0$ and the normalized vector derivative in orthogonal gauge is $-R\sum_p b_p A_p\Omega$. Thus
+\[
+ \boxed{-\tfrac12 E''(0)=
+    \sum_p b_p^2\langle A_p\Omega,R A_p\Omega\rangle
+    \le\frac{\operatorname{Var}_{G}(V)}{\kappa_*}
+                    \sum_p \frac{b_p^2}{|S_p|}.}\tag{H6}
+\]
+The resolvent costs at most $1/(|S_p|\kappa_*)$ on each sector. The squared vector norm is the Haar variance by one integration. Differentiability at fixed volume follows by a resolvent series on a circle about zero and the associated rank-one spectral projection.
+
+The vacuum response at second order therefore adds in squares, even for arbitrarily large internal coefficients. The estimate alone gives no bound on the response of an excited band or on higher orders.
+
+\pagehead{CDLXVI \quad / \quad 12}{What is controlled under refinement?}
+The Hamiltonian in part 1 uses continuous time at fixed spatial spacing. For each fixed finite torus and fixed finite coefficients take $\beta_t=\sigma/a$ and $\beta_{s,p}=a g_p$. The Haar-normalized Wilson transfer $K_a$ of XIII now has spatial half weight $\exp(-a\sum_p g_pV_p/2)$. Its top two eigenvalues obey
+\[
+       \lim_{a\downarrow0}-a^{-1}\log\frac{\lambda_1(K_a)}{\lambda_0(K_a)}
+                   =\operatorname{gap}(\mathcal H).
+\]
+This converse use of XIII's transfer argument needs compactness for two eigenvectors. The same proof works because the spatial potential is bounded and nonnegative at each fixed lattice.
+
+Indeed $(I-K_a)/a$ converges on the matrix-coefficient core and the first two energies have min--max upper bounds. For each of its first two normalized eigenvectors, apply the high-representation estimate of XIII, CDLVII, part 6. The limsup of the squared tail beyond total Casimir $M$ is at most $C/M$ by the same bounded energy estimate. Extract a common subsequence. Both limits satisfy the limiting eigenvalue equation by testing the core, and orthogonality persists. Min--max now gives the lower bounds for both eigenvalues. Taking logarithms gives the formula. This applies on both spaces. No volume-uniform approximation rate in $a$ is used.
+
+\sub{Why a dense pattern still leaves a gap in the argument}
+Every homogeneous face coefficient, however small, contributes at every interface. At large $L$ our allowed interface coefficient decreases and the threshold $U_L$ has no controlled growth. A vanishing fraction of interfaces can remain important for arbitrarily extended observables. No estimate compares these systems to the homogeneous large-coefficient Hamiltonian with a small uniform error. Neither (H4) nor (H5) establishes a four-dimensional continuum limit. The next quantity to measure is the interaction of an interface with the \emph{low cell modes}, where the full operator norm used in (H1) could be wasteful.
+

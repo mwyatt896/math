@@ -1,0 +1,58 @@
+--- band.py ---
+12 exact three-state band, overlap and full-loss checks passed.
+66 signed-lift trace checks passed.
+Six large-parameter checks of the trace, return and path estimates passed.
+--- scores.py ---
+36 conditional two-link tests, 72 directional identities passed.
+Cyclic direction counterexample passed.
+Full 4D boundary incidence checks passed for periods 4,5,6,7.
+Six finite Fourier inverse insertion checks passed.
+--- physical.py ---
+36 group switches and 9 tilted central-walk variance checks passed exactly.
+18 SU(2) periodic cylinder band tests at each of two quadrature sizes passed.
+16 fixed and growing band asymptotic coefficient checks passed.
+--- swap.py ---
+216 nonabelian switches, 120 paired conditional exchange tests passed.
+--- counter.py ---
+12 torus band quadratures and 5 heat-loss derivative checks passed.
+7 nuisance-angle generator comparisons passed.
+--- coarse.py ---
+Six periodic width geometries checked, including adjacent links.
+12 Abelian endpoint density comparisons checked.
+Five aligned SU(2) normalizations and 30 character checks passed.
+At beta 512, all six product multipliers approach heat time 1/12 within 0.2%.
+--- dual.py ---
+160 complex dual identities, 1280 iterative error bounds passed.
+76 finite Gram propagation bounds passed.
+Nine finite periodic three-state band checks passed.
+--- curvature.py ---
+84 finite SU(2), SU(3), SU(4) lattice identities and curvature bounds passed.
+48 temporal transport comparisons passed for gauge-invariant initial gradients.
+--- lift.py ---
+M1: 4 periodic quadratures of the moving test passed.
+M2: 40 backward solves agree with dense minimization on unequal-probability trees.
+M3: 204 pinned profiles checked.
+M3: 100 noncommuting temporal comparisons passed.
+P1: 18 circle channels and their coarsenings, including the optimized divergence inequality.
+character 1   symmetric 3   aligned 3
+character 2   symmetric 8   aligned 8
+character 3   symmetric 11   aligned 15
+character 4   symmetric 18   aligned 24
+character 5   symmetric 23   aligned 35
+character 6   symmetric 32   aligned 48
+character 7   symmetric 39   aligned 63
+character 8   symmetric 50   aligned 80
+character 9   symmetric 59   aligned 99
+P2-P3: 34 fusion minima, 9 high-beta comparisons.
+P4-P5: 160 asymmetric complex readings on positive finite transfers passed.
+P6: 160 synthetic recurrences passed. No four-dimensional rate asserted.
+N = 120 third character slopes / 0.2: [11.03431  6.00779]
+N = 160 third character slopes / 0.2: [11.03431 13.34645]
+N = 200 third character slopes / 0.2: [11.03431 15.0463 ]
+N = 240 third character slopes / 0.2: [11.03431 15.04635]
+N = 320 third character slopes / 0.2: [11.03431 15.04635]
+N = 480 third character slopes / 0.2: [11.03431 15.04635]
+Two-cut test at beta 160, p=3. Symmetric and opposite-cut slopes divided by 0.2: [11.03431 15.04635]
+10 periodic character comparisons, two quadrature sizes, matched the reflected trace.
+P8: 288 fusion-envelope checks passed, including finite aspect-ratio thresholds.
+All nine suites passed.

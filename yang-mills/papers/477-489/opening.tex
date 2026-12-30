@@ -1,0 +1,82 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XV}{An exact sparse representation of Wilson time}
+How much of a lattice time slice must we keep to preserve the full transfer spectrum? Note XIV showed what disappears after conditioning on walls. The marginal law on the walls still carried unknown interactions. Here we change the record and calculate what its transition preserves.
+
+\sub{The result to review first}
+Fix a compact connected Lie group of positive dimension with a faithful unitary representation. On a finite spatial torus the proposed construction gives a random record $Z$ in a slab of $d$ time steps. Use a stride $b>d$. On the stationary cylinder, the transition $C$ between these records satisfies
+\[
+          \boxed{\operatorname{spec}_{\ne0}(C)
+                   =\operatorname{spec}_{\ne0}(K^b)}
+\]
+with algebraic multiplicity, where $K$ is the vacuum-normalized Wilson transfer. We include an open-slab construction requiring no prior knowledge of the vacuum.
+
+At large inverse coupling $\beta$, set $h=\lfloor\beta^\alpha\rfloor$ with any fixed $0<\alpha<1/14$. For spatial periods at least $20h$ one may take $d=\lceil C_\alpha h^{5/2}\log h\rceil$. The expected number of group elements retained, divided by the number $v$ of spatial sites, is $O(h^{-3/2}\log h)$. The discrete label entropy is $o(v)$. The record can be larger on exceptional realizations.
+
+\sub{What this buys}
+In CDLXXXIX we impose a deterministic budget. For any fixed $p>0$, tuning the constants gives an absolute error at most $2h^{-p}$ for every normalized powered level, uniformly in the volume. Two kernels on the fitting records suffice. A positive uniform exit probability for their persistent questions remains to be established.
+
+\status{Working proofs for independent review. The construction uses real-valued group coordinates and conditional integrals. It does not establish efficient evaluation, a nontrivial continuum theory or a positive physical mass gap.}
+
+\pagehead{CDLXXVII \quad / \quad 1}{Reading guide and dependencies}
+{\renewcommand{\arraystretch}{1.22}\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{5--16} & CDLXXVIII. Approximate the original wall density by local factors and bound the conditional error near a chosen set.\\
+\textbf{17--28} & CDLXXIX. Choose anchor paths, freeze exceptional neighborhoods, and bound changes of the integrated cap likelihood.\\
+\textbf{29--43} & CDLXXX. Bound the size of a space of invariant questions and show the cost of universality.\\
+\textbf{44--53} & CDLXXXI. Follow the same question on translated walls in ordered periodic limits.\\
+\textbf{54--65} & CDLXXXII. Find which time scales are still visible in one sheet of a wall.\\
+\textbf{66--73} & CDLXXXIII. Separate rare exterior events from rare walls and construct a counterexample in $\mathrm{SO}(6)$.\\
+\textbf{74--76} & CDLXXXIV. Use anchors in four dimensions and estimate residual conditional information.\\
+\textbf{77--84} & CDLXXXV. Bound the price of the retained information, including selection and global windings.\\
+\textbf{85--90} & CDLXXXVI. Relate information to the normalized trace, state count and spectral edge.\\
+\textbf{91--94} & CDLXXXVII. Add sparse random marks for exact conditional independence.\\
+\textbf{95--102} & CDLXXXVIII. Recover the nonzero spectrum, finite rings and physical insertions.\\
+\textbf{103--110} & CDLXXXIX. Bound the discarded operator and estimate every powered level on a fixed budget.\\
+\textbf{111--114} & Checks, comparisons and limits of the conclusions.
+\end{tabularx}}
+
+\sub{Shortest path to the main claim}
+Read the setup on pages 3--4, the conditional estimate on pages 17--27, its four-dimensional extension on pages 74--76, then pages 91--110. This route does not require the original wall approximation, the dictionary, the sheet limit or the trace bounds.
+
+
+\pagehead{CDLXXVII \quad / \quad 2}{The physical operator and its two conventions}
+Take rectangular periodic lattices in four dimensions, with each period at least four unless a stronger restriction is stated. Let $G$ be a compact connected Lie group of dimension $D>0$, with faithful unitary representation $\rho$ of degree $d_\rho$. The link reference is product probability Haar. For each unoriented plaquette once, take its ordered product $U_p$. The isotropic Wilson law is
+\[
+ V(g)=1-\Re\tr\rho(g)/d_\rho,\qquad
+ dP=Z^{-1}\exp\left(-\beta\sum_p V(U_p)\right)\prod_e dU_e .
+\]
+Here $\beta>0$ and $d_\rho(g,h)^2=2V(gh^{-1})$ denotes squared normalized chordal distance when two arguments are given. No sector is removed.
+
+On the slice with $v$ spatial sites let $H$ be the product of electric convolutions with $e^{-\beta V}$, let $R$ multiply by $e^{-\beta\sum_{p\,{\rm spatial}}V(U_p)/2}$ and let $\mathcal P$ average over vertex gauges. Integrating temporal links gives the Haar transfer $T=RHR\mathcal P$. Both $R,H$ commute with $\mathcal P$. The character expansion gives $H\ge0$. The kernel of $T$ is continuous and strictly positive pointwise, so $T$ is compact with simple largest eigenvalue $\lambda_0(T)$ and strictly positive invariant unit vector $h_0$.
+
+We use $K=T/\lambda_0(T)$ on Haar space and its unitarily equivalent Markov realization $Kf=T(h_0f)/(\lambda_0(T)h_0)$ on $L^2(h_0^2\,dx)$. The latter describes the infinite temporal cylinder at fixed spatial volume. The unused powers converge to the ground projection in trace norm by the Hilbert--Schmidt bound and spectral separation at fixed parameters.
+
+\status{Equation labels from earlier notes, particularly (S1)--(S13) and the (P) series, refer to Periodic Wilson Time XIV, CDLXIII--CDLXXVI, unless stated otherwise. The rough-face input used on the direct route is reproduced next.}
+
+\pagehead{CDLXXVII \quad / \quad 3}{The rough-face estimate on the full ring}
+For any fixed set $S$ of distinct faces on the four-dimensional ring and $0<t<1$, the estimate from IX and X is
+\[
+ \E\exp\left(\tfrac{t\beta}{2}\sum_{p\in S}V_p\right)\le C_t^{|S|/2},
+ \quad C_t=\frac{Z_{(1-t)\beta/2}}{Z_{(2-t)\beta}},\quad Z_s=\int e^{-sV(g)}\,dg .
+ \tag{G1}
+\]
+ Write $f_\beta=e^{-\beta V}$ and $\sigma=(1-t)/2$. Choose one axis as time and consider first a set of faces containing that axis. On these faces replace $f_\beta$ by
+\[
+                   f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta}).
+\]
+Convolution by $f_\beta$ is positive semidefinite by the power series of the exponential of a positive definite real character average. The second convolution is also positive semidefinite and is a contraction by mass one. They commute by centrality. Thus each new link convolution lies in quadratic order between zero and the old convolution.
+
+In one layer the electric operator is a tensor product of the link convolutions, commuting with vertex gauge averaging. Sandwiching with the unchanged spatial half weights preserves order. The new layers therefore obey $0\le T_i\le T$ even when their selected links differ. For time period $n$ the continuous kernels are Hilbert--Schmidt, and Schatten H\"older and eigenvalue monotonicity give
+\[
+ |\tr(T_1\cdots T_n)|\le\prod_i(\tr T_i^n)^{1/n}\le \tr T^n .
+\]
+No order of a product of noncommuting positive operators is used.
+
+By the matrix triangle inequality $V(h^{-1}g)\le2V(h)+2V(g)$. Substitution in the convolution with $f_\beta(h)$ in the first factor bounds the changed weight below by
+\[
+        \frac{Z_{(1+2\sigma)\beta}}{Z_{\sigma\beta}}
+                  f_{2\sigma\beta}(g)=C_t^{-1} f_{(1-t)\beta}(g).
+\]
+Comparison of partition functions now gives the moment bound with $t\beta$ and $C_t^{|S|}$ for this axis. For general $S$ take the four sublists of faces containing each axis. A face occurs twice. Apply H\"older with four equal exponents to the fourth roots of the four exponentials. This proves (G1), including its factor of one half.
+
+For fixed $t$ this constant is bounded uniformly as $\beta$ grows. Faithfulness gives a unique minimum with positive definite Hessian, so $Z_s\asymp s^{-\dim G/2}$ as $s\to\infty$.
+
+

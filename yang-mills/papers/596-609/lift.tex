@@ -1,0 +1,115 @@
+\pagehead{DXCIX \quad / \quad 1}{Predict a coarse reading from its quadratic part}
+Use the physical Wilson cylinder and local inputs of XXIV, DXC and DXCIII. Put $B=\sqrt\beta\ge t^{1.90}$ and $L_{\min}\ge C_*t$. Take integers $b\to\infty$, $b\le r\le t$, $1\le h\le C b$. Constants may depend on $C$ and a fixed finite patch of the coarse lattice. Choose $C_*$ sufficiently large throughout. In particular $h/b$ may tend to any fixed positive value. Each coarse link is the straight product of $h$ original links.
+
+For the cell charge write $J_h=(4\pi^2/d_\rho)B^2 q(c)$ with the fixed cutoff of XXIV (T1). More generally put $J_h=B^2\mathcal G(V)$ for a bounded gauge-invariant reading of coarse links $V$ in the patch. Assume that $\mathcal G$ is real analytic near identity and has zero constant and linear terms there. Write $\Phi(a)$ for its homogeneous quadratic in $V_e=\exp a_e$. The normalization $4\pi^2/d_\rho$ belongs to $\Phi$ for the charge.
+
+Use a common coordinate tree on the fine lattice rooted at a lower corner of the enclosing coarse box. Write $X_i$ for the scaled fine face logs in this frame and $T_i=\langle e_{i,r},X\rangle$ for their smooth defect readings as on page 2. Write $a_e(Y)$ for the signed sum of fine letters $Y_i$ in the word of transformed coarse edge $e$. Let $\mathcal O$ retain links outside radius $C_0 r$ about the patch center for a sufficiently large fixed $C_0$. Then for $Y=X$ and $Y=T$,
+\[
+ \boxed{\left\|\E\left[(J_h-\Phi(a(Y)))^\circ\mid\mathcal O\right]\right\|_2
+                   \lesssim h^4 r^{-4-.04}.}                     \tag{L1}
+\]
+Moreover
+\[
+ \boxed{\|\Phi(a(T))^\circ\|_2+
+             \|\E[J_h^\circ\mid\mathcal O]\|_2\lesssim h^4 r^{-4}.} \tag{L2}
+\]
+These assertions are local. No divisor or nesting condition on $h$ is needed.
+
+\pagehead{DXCIX \quad / \quad 2}{The four-dimensional edge words}
+Gauge-transform the entire patch by the fine tree. Take axes in the chosen path order. A positive unit step in direction $i$ is a tree edge when all later coordinates vanish. Restore those coordinates in increasing order one step at a time. In a swept $ij$ square, $j>i$, both $j$ edges are tree edges because the coordinates later than $j$ are still zero. The new $i$ link is therefore the previous one multiplied by a signed face word in this same frame. This is the exact telescoping of XIX, DXXIV.3. Reverse an edge by inverting its word.
+
+For a straight coarse edge concatenate the words of the $h$ unit steps. For a given $j>i$ only coordinates $i,j$ vary in this list. All coordinates later than $j$ vanish, and the intermediate coordinates are fixed. Distinct $i$ steps have distinct lower $i$ coordinates. Thus the letters lie on a bounded number of coordinate sheets, have bounded multiplicities and number $O(h^2)$. These statements allow the direction $4$ anywhere in the order. If $\mathcal W_e$ denotes this ordered signed list, then
+\[
+             a_e(Y)=\sum_{(i,\sigma)\in\mathcal W_e}\sigma Y_i .
+\]
+
+For each sheet, paths to its letters are also contained in a bounded union of planes and lines. Before the first varying coordinate the path is fixed. Up to the second varying coordinate there is at most one earlier variable, so each path segment sweeps at most a plane. There is no nonzero later run. Path edges can have large multiplicity. This last point matters for (R3) of XXIV.
+
+Use the common frame also on the enlarged box. For a translated cutoff equal to one through $3r$ and zero beyond $5r$ put
+\[
+ e_{i,r}=\delta_i-\Delta(\chi_{i,r}G_0\delta_i).
+\]
+Here $G_0$ is the inverse lattice Laplacian on two-forms on $\mathbb Z^4$. The coefficients have sup norm $O(r^{-4})$, so $\|T_i\|_4\lesssim r^{-2}$ by XXII, DLVI.1, on a fixed enlargement. Summing the $O(h^2)$ letters per edge proves the first bound in (L2).
+
+\pagehead{DXCIX \quad / \quad 3}{The ordered remainder on the patch}
+For any sublist of $N$ letters, XXIV (R3) gives fixed moment bounds $O(\sqrt N)$ for bounded linear coefficients and $O(N)$ for bounded quadratic coefficients. We spell out why the extension of DXCIII.2 applies. Use point cutoff $\lfloor\min(\sqrt B,r)\rfloor$ in (R2). The residual is $O_p(B^{-1}+r^{-2})$ by XXII (Y7), and $\sqrt N\lesssim h\lesssim r$. Here $O_p$ denotes a fixed moment bound. Both the face set and the set of distinct path edges have bounded sums of $(1+|x-i|)^{-3}$ by page 2. Repeated path insertions are grouped by edge before estimation. Their common prefix gives the same rotation on each subset. In the quadratic estimate this restricts rows or columns of the original coefficient array. The two moment inequalities of DXCI.3--4 therefore close unchanged. Bounded repetitions of a face only change the constants.
+
+Substitute $\exp(z\sigma X_i/B)$ for the signed letters. For any dyadic interval the linear and quadratic coefficients of the product have moment norms $O_p(\sqrt N/B)$ and $O_p(N/B^2)$, including the repeated-letter square. Pad the finitely many lists by identities to common dyadic length $N'\asymp h^2$. With $\gamma=2/5$, let $Z$ be the maximum of the first coefficient norm plus the square root of the second, divided by $(N/N')^\gamma$. The dyadic moment sum of DXCI.5 gives $\|Z\|_p\lesssim_p h/B$.
+
+The complex product on the full list stays close to identity for $|z|Z\le c$ by DXCIII.2. Indeed the cubic error induction uses $2^{1-3\gamma}<1$. The analytic germ of $\mathcal G$ thus gives a Cauchy bound $C(Z/c)^k$ on each coefficient at degree $k$. Truncation before degree twelve at $z=1$ costs $O_p((h/B)^{12})$. On $Z>c/2$ use boundedness of the real reading and the coefficient bounds. Incorrect log charts on any letter cost $O_p(h^{C_p}e^{-c_p\beta})$ by the face exponential moment. After multiplying by $B^2$ the remainder fits (L1), since $h^8 r^4/B^{10}\lesssim r^{-7}$.
+
+\pagehead{DXCIX \quad / \quad 4}{Keep the locations of both letters}
+The linear term of a transformed edge is $a_e(X)/B$. Since $\mathcal G$ has no first differential, its degree-two contribution after normalization is $\Phi(a(X))$. Terms at degree $k$ are bounded sums over ordered $k$-tuples of letter positions, with uniformly bounded invariant color tensors times $B^{2-k}$. Choose the contraction order independently of color and label values. This allows equal letters and retains simultaneous adjoint invariance.
+
+For each quadratic pair the first line of XXIV (C8), with the large support extension of DXCIII.3, allows replacing both letters by their own $T_i$ in a centered exterior pairing. The error is $O(r^{-4-.05})$ per pair by DXC.4. In fact its proof uses radius $r$ on the two original slots and $r^{.85}$ on new slots. Initial positions need only be within $O(r)$ of the common root. The only nonconstant term with no positive order is the two original defects. All strips stay in the prescribed enlargement, and all insertions leave the exterior test fixed. Summing the pair errors costs $O(h^4 r^{-4-.05})$. When $h$ is comparable to $r$, replacing $T_i$ by one reading per orientation need not be accurate.
+
+\sub{Higher terms on smaller cells}
+For $3\le k<12$ the absolute sum of coefficients is at most
+\[
+                    C_k h^4(h^2/B)^{k-2}.
+\]
+For $h\le r^{.70}$, apply the second line of (C8) to each tuple against a centered exterior test of unit second norm. Its cost is $O_k(r^{-3.56})$. Indeed each surviving smooth slot at radius $r^{.89}$ costs $r^{-1.78}$. A one-slot invariant tensor vanishes by simplicity and a constant vanishes by centering. Thus these degrees together cost $O(h^4 r^{-4-.06})$ since $h^2/B\le r^{-.50}$. This is the split used in XXIV, DXCIV.2.
+
+\pagehead{DXCIX \quad / \quad 5}{Higher degrees on the largest cells}
+For $r^{.70}<h\le C r$ the tuple sum can lose $r^{.10(k-2)}$ beyond $h^4$. Use the contraction count of XXIV, DXCIII.4--6 with $r$ in place of $b$. The integration radius on every active slot is $r^{.89}$. Stop at a thousand positive steps or the first Taylor remainder of order twenty. The discarded cost is $O(r^{-10})$ relative to the tuple bound. Each positive step costs at most $C r^{-.01}$ by the row estimates of XXIII, DLXXII.9.
+
+For clarity let $d'$ count surviving slots and $g$ the number of paid zero-order pairings. Assign each such kernel to its later birth label. An initial index recovers $h^2\ge r^{1.40}$ by summability of the order-four kernel on the sheets. For a defect the sup bound recovers $r^{3.56}$ up to a logarithm. A first-order strip creation saves at least $r^{.89}$ by summing first its strip label and then its incidence label. Reverse birth order makes these estimates simultaneous. These are exactly the summations of DXCIII.5.
+
+Write $A$ for the sum of $l/2+1$ over all positive derivative hits and all positive replacements other than first-order strip creations, with $l$ the order of that step. Ignoring kernels assigned to their children gives $g\ge(k-d')/2-A$ by degree counting. Their coefficients save at least $.45 A$ powers in total. Thus the saving $\sigma$ besides $1.78d'$ is at least $.89g+.45A\ge .225(k-d')$. For $d'=2$ it is also at least $.89$: either a paid pairing occurs or one of the exceptional steps occurs, each saving at least $.89$ by its actual row bound.
+
+For $d'=2$ and $k\le6$ the exponent $1.78d'+\sigma$ is at least $4.45$ against the required $4.04+.10(k-2)\le4.44$. For $k\ge7$ use $.225(k-2)$, and for $d'\ge3$ the same comparison is stronger. The zero- and one-slot terms vanish as on page 4. Exterior duality and the remainder on page 3 now prove (L1), and hence (L2).
+
+\pagehead{DXCIX \quad / \quad 6}{Reflection and two transported plaquettes}
+The charge of XXIV (T1) satisfies the hypotheses by the projection contour near the flat field and vanishing curvature there. Its parity is exact, including the cutoff. On the exterior of a box symmetric about the cell center, conditional expectation commutes with each coordinate reflection by invariance of the Wilson law. Consequently $J_h$ and its exterior prediction are centered and odd under each axis reflection.
+
+If the same parity is desired for a comparison polynomial $P$, take
+\[
+        P_{\rm odd}=2^{-4}\sum_{\varepsilon\in\{0,1\}^4}
+           (-1)^{|\varepsilon|}\Theta_\varepsilon P ,
+\]
+where $\Theta_\varepsilon$ acts on the entire reading, including its paths. Applying this contraction to (L1) preserves the error and centers the polynomial. No parity is assumed for an individual tree word.
+
+\sub{A fixed coarse connector}
+For coarse plaquettes $F,G$ in a fixed patch, let $V_\gamma$ transport from the base of $G$ to that of $F$ along any fixed path of coarse edges. The reading
+\[
+ B^2\big\langle \ell(V_{\partial F}),
+                  \ad(V_\gamma)\ell(V_{\partial G})\big\rangle
+\]
+satisfies (L1)--(L2) with centering. Here $\ell$ is the smooth bounded conjugation-equivariant log, exact near identity. Its unscaled function is analytic there, and both logs vanish at identity. The edge quadratic is
+\[
+                     \langle (d a)_F,(d a)_G\rangle
+\]
+with $d$ the oriented coarse curl. The connector has no contribution at this order. The same proof applies to a fixed finite average with bounded coefficients, including averages over corners and paths. Displacements $m h$ with any fixed integer $m$ only alter the box constants. These comparisons hold both at $r=b$ and at $r=t$, using the cutoff and exterior of the respective scale.
+
+\pagehead{DXCIX \quad / \quad 7}{From edge words to square sheets}
+Write $F_P(Y)$ for the signed sum of the fine letters in the actual square of a coarse plaquette $P$, with $Y$ a Lie-valued two-form. The following deterministic identity suffices when the two-form is closed:
+\[
+                    d a(Y)=F(Y)\qquad (dY=0).                    \tag{L3}
+\]
+Indeed on the fine box write $Y=d\lambda$. For a direct construction set the first component of $\lambda$ to zero. Construct the other components on the lower first-coordinate slice inductively in dimension, then extend them by $\lambda_j(x+e_1)-\lambda_j(x)=Y_{1j}(x)$. Closedness on the cubes propagates the other components of $d\lambda=Y$. The linearization of the tree transform of $\exp(\varepsilon\lambda)$ subtracts a vertex gradient, and its coarse edge sums are exactly $a(Y)$ by the word formula. Taking a coarse curl and summing the fine curl proves (L3).
+
+The invariant edge quadratic factors as $\Phi(a)=\Psi(da)$. Indeed a coarse vertex gauge change at first order adds an arbitrary gradient, leaving $\Phi$ unchanged because the constant and linear terms of the expansion vanish. A curl-free edge form on the box is a gradient by path telescoping around squares. One extension of $\Psi$ to arbitrary face data is obtained by forming the coarse tree edge words linearly from those data and applying $\Phi$.
+
+Thus in a pairing whose argument is closed, the edge expression is precisely $\Psi(F(Y))$. For the transported pair the natural extension is the inner product of the two square sums. In particular (L3) may be used separately in each slot of a polarization when each argument is closed. The random Wilson logs do not satisfy linear closedness exactly. The next page gives a separate justification when the actual square sum is wanted already inside the exterior prediction.
+
+\pagehead{DXCIX \quad / \quad 8}{A direct square expansion for Wilson logs}
+On the coarse vertices the fine tree restricts to the coarse tree. Each transformed coarse link is therefore a fixed word in the coarse face matrices $V_{\partial P}$ by the same strip identity. Express $\mathcal G$ in their increments $D_P=V_{\partial P}-I$ using this word. For local analytic coordinates off the group one may use the matrix log projected onto the represented Lie algebra and then exponentiate. The quadratic on Lie increments is the extension $\Psi$ just described. For a transported pair one may keep its two plaquette logs directly, expanding only the connector by the tree words. This gives the natural extension on page 7.
+
+Each $D_P$ has every fixed moment norm $O(h/B)$ by the ordered product argument on page 3. Expand the outer analytic function through degree eleven. The error is $O_p((h/B)^{12})$, using boundedness and higher moments outside its chart. To expand each increment itself, exchange the two monotone boundary routes across $P$ one square at a time, moving one horizontal step across the full vertical run before moving the next. Every intermediate route has a bounded number of turns. Subtract consecutive products and multiply by the inverse of the final boundary route. In the fine tree this yields
+\[
+        D_P=\sum_{j\in P} A_j\big(V_j^{\sigma_j}-I\big)B_j ,
+\]
+where $V_j$ is the fine face word, $\sigma_j$ its orientation sign, and $A_j,B_j$ are products on bounded-turn paths. Indeed the two interchanged steps differ by the based unit plaquette multiplied by the second two-step route. Each square occurs once. At fixed $j$, page 2 applies to all the straight parts of both paths.
+
+For these paths the complex expansion of page 3 applies conditionally on the \emph{label} $j$, with no conditioning of the law. Including the middle factor, the degree-$k$ term costs $O_p(B^{-1}(h/B)^{k-1})$ per $j$. The same bound at $k=24$ holds for the remainder after degrees below 24. To see the extra $B^{-1}$, include $|X_j|/B$ in $Z$, factor the middle increment by $zX_j/B$, and use the bounded analytic quotient on the small disk. At real argument one its norm still costs $O(|X_j|/B)$ on the log chart. As before bad charts have exponentially small cost.
+
+\pagehead{DXCIX \quad / \quad 9}{Sum the nested sheet labels in reverse}
+The degree-one part of $D_P$ is therefore $F_P(X)/B$. Every degree $k$ term after summing $j$ has moment cost $O_p(h(h/B)^k)$, with the same bound at the remainder order 24. Substitution into the outer polynomial of degree at most eleven and omission of total degrees at least 24 thus cost at most $C h^{11}(h/B)^{24}$ before the $B^2$ prefactor. For instance, expand each factor as a sum of its degree pieces and one remainder, then use H\"older on the bounded number of factors. Since
+\[
+                  h^{31}r^{4.04}/B^{22}\lesssim r^{-6.76},
+\]
+this fits the required precision.
+
+In a retained monomial involving $D_P$, order its middle label $j$ before all other labels from that increment. At least one copy of the middle letter occurs. For fixed $j$ the other choices lie on the bounded unions of sheets just proved, including possible repeated copies of $j$. In counting absolute coefficients give each slot $O(h^2)$ choices. With an assigned contraction the cost of a slot is $O(1)$ for fixed earlier labels and fixed partner by summability, including when the slot is a forced repetition. Remove later labels first. After they are summed the middle index has the same two bounds on the fixed square $P$. The argument of page 5 therefore still applies, now for all $3\le k<24$. Even the discarded $r^{-10}$ relative cost absorbs $r^{.10(k-2)}$ throughout. At degree two use page 4 with the actual square labels. This gives the optional version of (L1) with $\Psi(F(Y))$ in place of $\Phi(a(Y))$, for both $Y=X$ and $Y=T$.
+
+\status{The primary comparison on pages 1--6 uses only the edge words. Neither comparison bounds the unconditioned difference of the original Wilson probe and its quadratic in second norm.}

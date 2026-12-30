@@ -1,0 +1,263 @@
+\pagehead{DCXVII \quad / \quad 1}{A one-slab alternative at the same face width}
+The seven-time obstruction of XXV applies to a particular spatial measurement. Here we change the available measurements, retaining the Wilson transfer, slab duration $h$ and square side $h$. Take $h$ the nearest even integer to $\theta b$, with periods divisible by $h$, and put
+\[
+        v=\theta k,\qquad r=|v|,\qquad a=\theta x/2 .
+\]
+In this section $v$ denotes momentum in grid units. Write $V$ for the number of spatial sites. The target is still $P_b Z_1$.
+
+\sub{What the observer can measure}
+Choose an origin class $w\in\mathbb F_2^3$ and a relative class $q\in\mathbb F_2^3$, using binary representatives. At every center $Y\in h(\mathbb Z^3+w/2)$ take an electric $i4$ square centered spatially at $Y$, extending spatially by $\pm h/2$ along $i$ and spanning the time slab. For cyclic $(i,j,l)$ take magnetic $jl$ squares centered at $Y+h m$ on the two time boundaries, where
+\[
+                   m\in\mathbb Z^3+q/2 .
+\]
+Pair their smooth plaquette logs with the electric log by coordinate transports, average the two magnetic times and sum over $i$. Use the normalization $\beta/h^4$ and signed average of sixteen reflections through the first center and the slab midpoint, as in XXV, DXCVI.3. Sum with weight $h^3/\sqrt V$ and predict on the final slice.
+
+The decoder uses real coefficients on these probes. A class pair $(w,q)$ groups all its relative displacements. The price $M$ sums absolute coefficients, and $D$ bounds $|m|$ in grid units. The spatial stencils are denoted by
+\[
+     P_w(v)=\sum_q P_{wq}(v), \qquad
+     P_{wq}(v)=\sum_{m\ge0} c_{wm}\prod_i\cos(m_i v_i)
+\]
+with the indicated relative class in each sum. Each sign orbit has a single nonnegative representative.
+
+\pagehead{DCXVII \quad / \quad 2}{What the extra spatial information buys}
+For strict bands the following are the least numbers of distinct classes for arbitrarily accurate recovery in the limiting comparison. Both minima are attained simultaneously with a bounded coefficient price and one slab.
+\[
+\begin{array}{c|cc|c}
+ a/\pi & \text{Origins} & \text{Relative classes}&
+             \text{Minimum pairs}\\ \hline
+ (0,1)&1&1&1\\
+ (1,\sqrt2)&2&2&4\\
+ (\sqrt2,\sqrt3)&4&4&16\\
+ (\sqrt3,2)&8&8&48
+\end{array}                                                        \tag{C1}
+\]
+DCXVII.B reduces the full 64 pairs to 48 on the last row and proves necessity. DCXVII.C addresses the thresholds. Each pair can require many displacements. The counts concern the centered family on page 1.
+
+For fixed band in any row, the optimal limiting relative error at support radius $D$ and a sufficiently large fixed price bound satisfies
+\[
+                   e(D)\asymp D^{-7/2}.                            \tag{C2}
+\]
+The lower bound allows any fixed polynomial growth of the price in $D$. Page 9 gives the simultaneous Wilson version under the separated estimates.
+
+\sub{What the counts exclude}
+The two squares have colocalized spatial centers at $m=0$. In a single ordinary $h$ grid their centers in complementary orientations would differ by half a step in each coordinate, modulo $h$. Translating that whole grid preserves the difference. The construction needs access to the indicated staggered squares and connecting transports. Straight spatial segments of length $h/2$ suffice, with vertical edges of length $h$. Reflections and paths are included in each probe. Counting class pairs does not count individual gauge links, spatial sites or costs of conditioning and projection.
+
+\status{In the first band above the obstruction of XXV, the two origins in the construction are zero and the body-center shift. The same two classes are used independently for the relative displacements. Both freedoms matter.}
+
+\pagehead{DCXVII \quad / \quad 3}{The comparison for centered readings}
+For a fixed list, use (L) and (WM), viewing the square boundaries on the auxiliary mesh $h/2$. A face boundary is a fixed word of mesh links, including two sublinks along each side. The reading is a smooth invariant near identity with no constant or linear term. The quadratic pairs the actual square sums, since the connector enters only at higher order. Reflection retains axis oddness. In XXV (G2) the sum is over spacing $h$ with the relative shift of the centers. For (G3) each individual probe is odd about its own center. Its translates by $h$ have the same transverse grid, giving the same remote sum bound before applying Cauchy--Schwarz across probes. Thus the fixed-list proof of (S3) applies with the new face symbols.
+
+Write
+\[
+ f(r)=\frac{1-e^{-r}}r,\quad g(r)=\frac{1+e^{-r}}2,\quad
+ S_i(v)=\operatorname{sinc}(v_i/2),\quad S(v)=\prod_i S_i(v)
+\]
+with continuous values. In (S1) the centered electric and magnetic factors are now
+\[
+               E_i(v)=f(r)S_i(v),\qquad
+               M_i(v)=g(r)\prod_{j\ne i} S_j(v).
+\]
+These follow by area averaging and the two magnetic times. The spatial cosines for the other parallel placements are absent. At total momentum $2\pi n$ in grid units write $z=2\pi n-v$ and
+\[
+ C_n(v)=\sum_w(-1)^{w\cdot n}P_w(v).
+\]
+The phase is that of the shifted spatial center. The signed reflections shift the magnetic leg by every coordinate sign choice, giving its cosine polynomial at \emph{that leg}. For transverse vectors $\alpha,\zeta$ the symmetrized amplitude is
+\[
+ \frac12\sum_i\left[
+    E_i(v) M_i(z)\alpha_i(H_z\zeta)_i C_n(z)
+    + E_i(z) M_i(v)\zeta_i(H_v\alpha)_i C_n(v)\right],              \tag{C3}
+\]
+where $H_v=[v]_\times/|v|$. The positive weights are those of (S3) using the sum of squared transverse amplitudes.
+
+\pagehead{DCXVII \quad / \quad 4}{Suppress unwanted total momenta}
+When $n=0$, $z=-v$ and (C3) is the fine amplitude times $L_c(v)C_0(v)$, where
+\[
+                   L_c(v)=f(r)g(r)S(v).
+\]
+In particular the zero-total-momentum contribution to squared relative error is
+\[
+ \frac{5}{4\pi a^5}\int_{|v|\le a}
+             |1-L_c(v)C_0(v)|^2 |v|^2\,\dd^3v .                  \tag{C4}
+\]
+The multiplier $L_c$ stays positive throughout $|v|<2\pi$.
+
+Number the rows of (C1) by $j=0,1,2,3$. Use the subgroup $H\subseteq\mathbb F_2^3$ given respectively by the zero subgroup, the span of $(1,1,1)$, the vectors of even coordinate sum, or the full group. Set
+\[
+  \Lambda=\mathbb Z^3+H/2,\qquad
+  \Lambda^*=2\pi\{n\in\mathbb Z^3: n\bmod 2\in H^\perp\}.
+\]
+Use the same displacement polynomial $P$ with frequencies in $\Lambda$ at each $w\in H$, taking $P_w=P/|H|$ and zero elsewhere. Averaging over origins annihilates (C3) unless $2\pi n\in\Lambda^*$. Its shortest nonzero length is $2\pi\sqrt{j+1}$. Since $|v|+|z|\le2a$, only $n=0$ remains in this band. This uses the finite character sum on $H$.
+
+Choose a smooth radial cutoff equal to one on a slightly larger ball than $|v|\le a$, supported strictly inside $|v|<\pi\sqrt{j+1}$. Multiply $1/L_c$ by it and periodize over $\Lambda^*$. There is no overlap of the translates of the support, and the resulting function $F$ is even in each coordinate. Its Fourier frequencies lie in $\Lambda$. Page 7 proves that its coefficients are summable. Truncating with bounded even weights then gives the asserted budget and recovery.
+
+\pagehead{DCXVII \quad / \quad 5}{When both mixed coefficients must vanish}
+We prove the count lower bounds even for unbounded prices in the limiting comparison. Suppose errors tend to zero. Pass to a subsequence with a fixed set of allowed class pairs and almost everywhere convergence of the residual amplitudes to zero, by summability of a subsequence of the squared errors. This uses (C3) with positive weights away from zero legs. All conclusions involving a finite list of translated or reflected arguments hold simultaneously off a null set.
+
+Take $n$ with entries $0,\pm1$, having one or two nonzero entries. On a mixed row set
+\[
+ D_0=\operatorname{diag}\{S_i(v)/S_i(z)\},\qquad
+ J_0=\operatorname{diag}\{2\mathbf1_{\{n_i\ne0\}}-1\}.
+\]
+Off null planes the diagonal entries of $D_0$ are $z_i/v_i$ where $n_i\ne0$, and $1$ elsewhere. Thus $D_0^{-1} z=J_0v$. Strip nonzero scalar factors from the two polarization forms in (C3). Their matrices become
+\[
+       D_0[z]_\times,\qquad -[v]_\times\det(D_0)D_0^{-1}.
+\]
+The first equals $\det(D_0)[J_0v]_\times D_0^{-1}$ by the cross product transformation law. After the change $\zeta'=D_0^{-1}\zeta$, the two test vectors vary in $v^\perp$ and $(D_0z)^\perp$.
+
+These planes are distinct at generic $v$. The coordinate ratios $(D_0z)_i/v_i$ are positive on the active coordinates and negative elsewhere. Cross products between two distinct planes through zero span three-space. Indeed take a basis consisting of a vector on their intersection and one further vector in each plane. All three pairwise cross products are available up to sign. Since $J_0v$ and $v$ are independent, so are the two forms. At each such fixed pair, vanishing of the mixed amplitude therefore forces
+\[
+                        C_n(v),\ C_n(z)\ \longrightarrow\ 0 .
+\]
+No uniform inversion constant at a degeneracy is required.
+
+\pagehead{DCXVII \quad / \quad 6}{Necessary classes at a folding intersection}
+For $j\ge1$ let $I$ consist of the first $j$ coordinates. On a small ball about $\pi\mathbf1_I$ all $v_l=v-2\pi l$ with $l\in\{0,1\}^I$ satisfy $|v_l|<a$. Write $F_l=1/L_c(v_l)$. Equation (C4) gives $C_0(v_l)\to F_l$. For distinct $l,l'$ the momenta $v_l,-v_{l'}$ give a mixed row with $n=l'-l$.
+
+If $j\le2$, page 5 kills all the nontrivial characters on $I$ at each $v_l$. Inverting the binary character sum gives
+$\sum_{w|_I=e}P_w(v_l)\to 2^{-j}F_l$ for every binary $e$ on $I$.
+Since $P_{wq}(v_l)=(-1)^{l\cdot q}P_{wq}(v)$, a second inversion gives for every $e,d$ on $I$
+\[
+       \sum_{w|_I=e,\ q|_I=d}P_{wq}(v)
+                 \longrightarrow 2^{-2j}\sum_l(-1)^{l\cdot d}F_l .
+\]
+Every right side is nonzero almost everywhere. Indeed it is real analytic with active coordinates in $(0,2\pi)$ and others near zero. As all active coordinates approach zero together with the others fixed at zero, the all-ones term has pole order $j$, higher than every other term. This proves the pair bound. The same argument on $C_0$ alone gives the relative-class bound for $j=3$ as well.
+
+For $j=3$ suppose one origin is missing. Page 5 kills all characters except zero and $n=(1,1,1)$. Inversion at the missing origin forces $C_n(v)\to\pm1/L_c(v)$ with the same sign at $z=2\pi n-v$. These limiting values contradict (C3) on an open set. Indeed at $v=c n$ near $\pi n$ with $c\ne\pi$, the two skew forms cancel only if
+\[
+ f(\sqrt3 c)\operatorname{sinc}(c/2)
+       = f(\sqrt3(2\pi-c))\operatorname{sinc}((2\pi-c)/2).
+\]
+Both factors decrease strictly on the relevant interval. The residual therefore persists by continuity in a neighborhood. This proves the class counts in (C1).
+
+\pagehead{DCXVII \quad / \quad 7}{The support cost of the radial cusp}
+Write $F$ as on page 4 and $c_m$ for its complex Fourier coefficients, $m\in\Lambda$. Near zero its only nonsmooth contribution is $|v|/S(v)$ since
+\[
+              \frac1{f(r)g(r)}=r\coth r+r .
+\]
+The coefficients and their first differences satisfy
+\[
+ |c_m|\lesssim(1+|m|)^{-4},\qquad
+ |c_{m+e_i}-c_m|\lesssim(1+|m|)^{-5},                            \tag{C5}
+\]
+where $e_i$ is a coordinate unit vector. For the first estimate cut off the singular term near zero and split into smooth dyadic annuli of radii $\lambda\le1$. On rescaling to a fixed annulus the smooth profile and each fixed derivative cost $O(\lambda)$. Thus its integral against the Fourier phase costs at most $C_N\lambda^4(1+\lambda |m|)^{-N}$ by integration by parts. For the difference insert $e^{-iv_i}-1$ to gain another $\lambda$. Sum with $N>5$, treating the smooth remainder by integration by parts. This proves (C5).
+
+Use coefficients $c_m\chi(m/D)$ with smooth radial $\chi$ equal to one through radius $1/2$ and zero past one. The price stays bounded by (C5), since grouping sign orbits as cosines preserves the absolute sum. For the omitted series $R_D$, its coefficients have first differences $O((1+|m|)^{-5})$ vanishing for $|m|<D/2-1$, by the product rule. On the support ball in (C4),
+$|v|^2\lesssim_a\sum_i |e^{iv_i}-1|^2$ since $a<2\pi$. The ball injects into the period torus of page 4, so Parseval gives
+\[
+ \int_{|v|\le a}|v|^2 |R_D(v)|^2\,\dd^3v
+   \lesssim_a\sum_i\|(e^{iv_i}-1)R_D\|_2^2
+   \lesssim \sum_{|m|\ge D/2-1}(1+|m|)^{-10}\lesssim D^{-7}.
+\]
+All unwanted total momenta are canceled before this estimate. It remains valid throughout a fixed slightly enlarged band.
+
+\pagehead{DCXVII \quad / \quad 8}{A test that sees only the missing frequencies}
+Take any allowed centered stencils with $|m|\le D$ and $M\lesssim D^A$ for a fixed $A$. Restrict (C4) to a small fixed ball $U$ about zero inside the band. Choose a real radial Schwartz function $\varphi$ whose Fourier transform in angular frequency is smooth, nonnegative, nonzero and supported in $2<|\xi|<3$. Then
+\[
+ \int_{\mathbb R^3} C_0(v)\varphi(Dv)\,\dd^3v=0,\qquad
+                 \int_{\mathbb R^3}|y|\varphi(y)\,\dd^3 y\ne0 .
+\]
+The first identity is the frequency support test. For the second, $\Delta^2|y|=-8\pi\delta_0$ as distributions in dimension three. Indeed $\Delta|y|=2/|y|$ with no point term by excision, and the flux of $\nabla(1/|y|)$ through a sphere is $-4\pi$. Thus away from zero the transform of $|y|$ is $-8\pi|\xi|^{-4}$.
+
+The contribution of $C_0$ outside $U$ in the first integral is smaller than any power of $D^{-1}$ by the price bound. On $U$, $1/L_c(v)=1+|v|+O(|v|^2)$. The constant is invisible to the test up to rapidly decaying tails. Hence
+\[
+ \left|\int_U (1/L_c-C_0)(v)\varphi(Dv)\,\dd^3v\right|
+      \gtrsim D^{-4}.
+\]
+Cauchy--Schwarz bounds this quantity above by
+\[
+ C\left(\int_U |1-L_c C_0|^2 |v|^2\,\dd^3v\right)^{1/2}
+       \left(\int_U |\varphi(Dv)|^2 |v|^{-2}\,\dd^3v\right)^{1/2}.
+\]
+The last factor is $O(D^{-1/2})$. This proves the lower bound of (C2) using only the zero-total-momentum part. In particular additional origins within the family cannot remove this one-slab cost.
+
+\pagehead{DCXVII \quad / \quad 9}{Transfer the support rate before the limit}
+For a growing list use the separated comparison on DCXV.1 with the centered symbols (C3). Here are the changes for the centered measurements. The common box containing all reflected paths still has radius $O((1+D)h)$ and the same time interval. In DCXIII each of the two squares still has $h^2$ unit faces and the connector length is $O((1+D)h)$. The reflected copies are finite averages. The two-box calculation uses the new actual face locations with the same coefficient bounds. DCXIV uses the same square expansion with these locations. Their temporal separation is unchanged. Rounding $h$ to an even integer changes macroscopic positions by $O((1+D)/b)$, including half steps. The parity and grid count on page 3 apply for each shifted origin. The tilted mass bound on DCXV.2 follows from (C3) by $|f|,|g|,|S_i|\le1$.
+
+Choose a fixed buffer $\sigma>0$ keeping $x\pm\sigma$ inside the same row of (C1). For fixed bounded price, (F3) has remainder $O(b^{-\kappa})$ with any
+\[
+          0<\kappa<\min(.001 c_\sigma,\ .01-.002\log 3).
+\]
+Use $D=\lfloor b^\eta\rfloor$ with $0<\eta<\min(.001,\kappa/7)$ when the lower gap is constant. For the alternate lower gap proportional to $1+D$, use any growing $D=o(\log b)$. The remainder is $o(D^{-7})$ in both cases.
+
+The upper bound of page 7 on the enlarged band and lower bound of page 8 on the reduced band now give relative norm error of order $D^{-7/2}$ for the optimal bounded-price centered stencil, with sufficiently large fixed budget. The fine scaled norm has positive limit by (F3). The class lower bounds also persist by applying (F3) on the reduced band to any proposed successful sequence with bounded price.
+
+\status{This quantitative statement inherits the corresponding Wilson inputs. The price bound is on linear coefficients. The spatial list grows, and its physical access requirements differ from those of XXV.}
+\pagehead{DCXVII.B \quad / \quad 1}{The eighth character costs fewer pairs}
+Assume $\sqrt3\,\pi<a<2\pi$ in the centered family of DCXVII. The minimum number of origin and relative class pairs is
+\[
+                            \boxed{48.}                            \tag{C6}
+\]
+The upper construction keeps (C2) and bounded coefficient price. The lower bound concerns arbitrarily accurate limiting recovery even with unrestricted prices.
+
+Work on the torus of period $4\pi$ in each coordinate. Put $\mathbf b=(1,1,1)$ and $\tau v=v+2\pi\mathbf b$ modulo that torus. Write
+\[
+      h_*(r)=r f(r)/g(r)=2\tanh(r/2),\qquad U(v)=C_{\mathbf b}(v).
+\]
+Only parity of the reciprocal index affects $C_n$. A mixed row with three odd components has $n_i=\pm1$ since $|v|+|z|<2a<4\pi$, where $z=2\pi n-v$. Take $r=|v|$, $s=|z|$. Off null sets, (C3) on this row vanishes exactly when
+\[
+                     \frac{U(v)}{h_*(r)}=\frac{U(z)}{h_*(s)} .     \tag{C7}
+\]
+In fact $D_0$ of DCXVII.5 has entries $z_i/v_i$ and $D_0^{-1}z=v$. Thus $D_0[z]_\times=\det(D_0)[v]_\times D_0^{-1}$ and $S(z)\det(D_0)=S(v)$. The common matrix $S(v)[v]_\times D_0^{-1}/2$ has scalar coefficient
+\[
+                f(r)g(s)U(z)/s-f(s)g(r)U(v)/r .
+\]
+Its transverse restriction is nonzero generically. The cross products of vectors in $v^\perp$ and $(D_0z)^\perp$ span three-space when these planes differ, and the ordinary skew form for $v$ is nonzero when they agree. The same argument recovers convergence of the difference in (C7) from vanishing residuals at a fixed regular point.
+
+\pagehead{DCXVII.B \quad / \quad 2}{A construction that uses forty-eight pairs}
+Use principal representatives with coordinates in $[-2\pi,2\pi]$. Choose a smooth radial cutoff $\chi$ equal to one through $a$ and slightly beyond, supported strictly inside radius $2\pi$. Put $F=\chi/L_c$ on the support, zero elsewhere. In arguments of $h_*$ on the torus use the principal radius. Define
+\[
+\begin{aligned}
+ D(v)&=F(v)-(1-\chi(v))F(\tau v),\\
+ U(v)&=\frac{h_*(|v|)}{h_*(|v|)+h_*(|\tau v|)}
+                   \big[\chi(\tau v)F(v)+\chi(v)F(\tau v)\big],\\
+ 8P_w(v)&=D(v)+(-1)^{\mathbf b\cdot w}U(v).
+\end{aligned}
+\]
+These functions are even in each coordinate. They give $C_0=D$, $C_{\mathbf b}=U$ and zero for every other character. Thus the zero-momentum condition holds. Since
+\[
+                U(v)+U(\tau v)=D(v)+D(\tau v),
+\]
+each odd origin $w$ has $P_w(v)+P_w(\tau v)=0$. Translation by $\tau$ acts on the frequencies of relative class $q$ by $(-1)^{\mathbf b\cdot q}$. This removes all sixteen pairs with $w$ odd and $q$ even.
+
+\sub{Check the nonprincipal lifts}
+Whenever either $U$ is nonzero on a three-odd row, the two principal representatives have lengths below $2\pi$. If one actual momentum were nonprincipal the other would be principal by the energy cutoff. Let the latter have absolute coordinates $a_i$ in units of $\pi$. The partner's principal absolute coordinates are $2-a_i$. A nonprincipal partner has some absolute component $2+a_i$. Thus
+\[
+ \frac{|v|+|z|}{\pi}
+ \ \ge\ 2+a_i+2\sqrt2-\sqrt{4a_i-a_i^2}\ \ge\ 4 .
+\]
+Indeed the transverse length of the principal partner is at most $\sqrt{4a_i-a_i^2}$, and the final inequality follows by Cauchy--Schwarz on the radius-two circle. This contradiction proves both are principal. Then $U(z)=U(\tau v)$ and (C7) holds directly.
+
+
+\pagehead{DCXVII.B \quad / \quad 3}{Finite stencils and necessary equations}
+The function $U$ is smooth. Its support stays away from zero, $\tau 0$ and the boundaries of either principal cube. The only nonsmooth contributions to $D$ are those of $F$ near zero and its translated negative near $\tau 0$. Hence (C5) holds for $D$ with $m\in\frac12\mathbb Z^3$. The additional phase from translation is unchanged by $m\mapsto m+e_i$.
+
+Use the same smooth truncation as DCXVII.7 for every $P_w$. This preserves the absent classes. The only nonzero mixed character uses $U$, whose truncation error is smaller than any inverse power uniformly. All mixed weights are integrable on the bounded band. The zero character has the same $O(D_{\rm rad}^{-7/2})$ norm error by (C5) and Parseval, writing $D_{\rm rad}$ for the support radius here. This proves sufficiency at bounded price, also on a slightly enlarged band.
+
+\sub{What an absent class pair forces}
+Take the eight-fold intersection near $\pi\mathbf b$ from DCXVII.6. For $l\in\{0,1\}^3$ write $v_l=v-2\pi l$, $r_l=|v_l|$, $\bar l=\mathbf b-l$, $F_l=1/L_c(v_l)$ and $h_l=h_*(r_l)$. Assume convergence to zero error along a subsequence with a fixed set of omitted pairs. At almost every point the zero character tends to $F_l$, the six intermediate characters vanish and $G_l=C_{\mathbf b}(v_l)$ obeys $G_l/h_l-G_{\bar l}/h_{\bar l}\to0$. This uses (C7) with $z=-v_{\bar l}$.
+
+For binary characters write $\widehat F_q=\sum_l(-1)^{l\cdot q}F_l$ and similarly for $G$. Inverting both character sums gives
+\[
+          64P_{wq}(v)=\widehat F_q+(-1)^{\mathbf b\cdot w}
+                                        \widehat G_q+o(1).
+\]
+By DCXVII.6 each $\widehat F_q$ is generically nonzero. At fixed $q$ at most four pairs can be missing, all of one origin parity. More than sixteen omissions would imply $\widehat G_q\to\varepsilon_q\widehat F_q$ for five distinct $q$ and fixed signs $\varepsilon_q$.
+
+\pagehead{DCXVII.B \quad / \quad 4}{Five equations cannot be met}
+Restrict to those five $q$. Write $c_l=((-1)^{q\cdot l})_q$ and $E=\operatorname{diag}(\varepsilon_q)$. The preceding limits require
+\[
+ E\sum_l c_l F_l\ \in\
+ \operatorname{span}\{h_l c_l+h_{\bar l}c_{\bar l}
+                                   :\{l,\bar l\}\text{ a pair}\}.   \tag{C8}
+\]
+Indeed replace each $G_{\bar l}$ by $h_{\bar l}G_l/h_l$ at vanishing error. The span is closed pointwise even if the coefficients diverge.
+
+Take the maximum rank of the four columns on the open intersection. Every augmented minor one size larger vanishes almost everywhere by (C8), hence identically by analyticity. Restrict to a generic line through a point of maximum rank. Write $S(v_l)=\sigma_l\prod_i\sin(v_i/2)$ with $\sigma_l=\prod_i 2(-1)^{l_i}/(v_i-2\pi l_i)$ rational. Multiply the left column by the common sine product, replacing $F_l$ by
+\[
+          \frac{r_l}{\sigma_l}
+                    \left(\frac1{h_l}+1+\frac{h_l}{4}\right).
+\]
+By XXV, DCVII.1, the $e^{-r_l}$ are algebraically independent over the field generated by the line coordinate and the radii. Indeed distinct monomials are the distinct exponent vectors of that lemma. The same holds for their separate invertible fractional linear transforms $h_l$. Thus the rank and vanishing minors give (C8) over the rational function field in eight independent $h_l$, with the indicated replacement.
+
+Scale both $h$ variables in one complementary pair by a common indeterminate. The span does not change. The coefficients of the first and inverse first powers on the left must each lie in the span, by passing to the quotient. They are two combinations of $E c_l,E c_{\bar l}$ with nonsingular coefficient matrix since $h_l^2\ne h_{\bar l}^2$ in the field. Repeating for all four pairs puts every $E c_l$ in the span. These columns have rank five by character orthogonality, contradicting the four generators. This proves (C6).
+

@@ -1,0 +1,73 @@
+\pagehead{SYNTHESIS \quad / \quad 1}{Which limits are justified?}
+Here are the precise inputs for the infinite spatial lattice in (W1) and (S1). These details also specify which version of the infinite-volume Hamiltonian is being bounded.
+
+\sub{First take a fixed torus}
+In the time limit the raw Hamiltonian before shifting the ground energy is
+\[
+              H_0=(2\sigma)^{-1}\sum_e\mathcal L_e+g S_s ,
+\]
+where $\mathcal L_e$ is the nonnegative metric Laplacian. The free increment has covariance $a I/\sigma+o(a)$ in exponential coordinates since $V(e^X)=|X|^2/2+O(|X|^4)$ and faithfulness gives a unique minimum. Inversion symmetry kills the first moment. The third absolute moment is $O(a^{3/2})$ by rescaling in an identity neighborhood and exponential suppression outside it. Taylor expansion and telescoping along the smooth heat evolution give convergence on smooth functions and then all continuous functions by contraction.
+
+Section DCXLIX.5 gives uniform kernel convergence at each positive time on this fixed torus. Hence the top eigenvalue and positive unit eigenfunction at time one converge by compact self-adjoint perturbation and simplicity, the latter uniformly by its integral equation. The one-step top vector is the same as the top vector of the time-one power rounded to whole steps. The normalized continuous-time transitions are thus
+\[
+                P_t f=e^{tE_0}\psi^{-1}e^{-tH_0}(\psi f).
+\]
+Here $E_0$ is the bottom of $H_0$. Positivity gives a strictly positive minimum for $\psi$ on this torus. The passage uses no minimum uniform in volume. The invariant probability is $\psi^2$ times product Haar, and all gauge-invariant readings define a reducing subspace.
+
+\sub{Two bounds that do survive volume}
+The comparison supplies a spatial row bound $Q<1$ and a time response bounded by $C e^{-hja/\ell}$ per changed end link, with constants independent of the torus and of sufficiently small $a$. For (W1) use DCXLIII.4. For (S1) use (S5).
+
+\pagehead{SYNTHESIS \quad / \quad 2}{The stationary infinite lattice}
+Take increasing tori with a common patch around a continuous local reading $f$. Let $o_e(f)$ be its oscillation in link $e$. In the raw path comparison keep both link and time indices, with entries $m_{el}\tanh(\beta_s)A_{i-j}$ for distinct links sharing $m_{el}$ faces. Each row sums to at most $Q$. The weighted column argument of XXVIII, DCXXXVII.5, uses the positive transposed inverse on the target weights $o_e(f)$ at a single time. A discrepancy entering from outside graph distance $R$ requires at least $R$ spatial moves. The resulting error in the expectation from that source is bounded by
+\[
+                     \sum_e o_e(f)\,\frac{Q^R}{1-Q}.
+\]
+The two end sources are bounded separately by the time responses on the previous page, multiplied by $\sum_e o_e(f)$, and disappear for remote ends. For agreeing initial configurations only the far end is sent away.
+
+Thus the normalized transitions and stationary integrals converge on cylinder tests, uniformly over initial configurations for the transitions. Uniform approximation by continuous cylinders gives the semigroup law and reversibility in the limit. Strong continuity follows by first fixing a large torus, since the spatial error is time independent. A comparison of two arbitrary starts gives convergence of each local expectation to the stationary one as $t\to\infty$, proving uniqueness of the stationary probability for this semigroup.
+
+For continuous local $f$, the bound in each row passes as
+\[
+ \|P_t f-\pi_\infty f\|_2^2
+ =\langle f,P_{2t}f\rangle-|\pi_\infty f|^2
+ \le e^{-2ht/\ell}\Var_{\pi_\infty}f .
+\]
+Density and spectral calculus give the energy estimate for the self-adjoint generator and its invariant sector. To pass the stationary prediction inequality, test against each fixed continuous local predictor first. Take the infimum by density only in the limiting law. These are precisely the arguments of XXVIII, DCXXXVII.6--7, with the revised constants.
+
+\pagehead{SYNTHESIS \quad / \quad 3}{A fluctuation and a stopping rule}
+Fix a spatial plaquette $p$ and use $F=V(U_p)$. In its stationary law on the infinite lattice, for any fixed $x>0$,
+\[
+            \Var F\ \ge\ e^{-2/x-16g x\ell}\Var_{\rm Haar}V>0 .
+\]
+Indeed condition on all trajectories except one link of $p$ and fix the ends of that link at $\pm b$ with $b=\lfloor x\ell/a\rfloor$. The free midpoint law has log oscillation at most $2\ell/(ba)$. Four incident faces per time add at most $8ga(2b-1)$. Normalizing gives a Haar minorant. Conditional variance as an infimum over constants and the two limits give the result. On each continuous-time torus the Dirichlet form of $F$ is bounded by $2/\sigma$ by integration by parts in the ground state, since each of four gradients has norm at most one. Pass the semigroup difference quotients for fixed $t$ and then let $t$ decrease to zero. This gives a nonzero finite-energy physical fluctuation.
+
+\sub{When to change the representation}
+The scalar boundary recursion fails even for some products with a fixed gap. The labeled test repairs the loss in those products. On cubic Wilson links, exact individual influences still encounter (S6), and the simultaneous example (S9) excludes the chosen single-update contraction even if the twelve neighboring responses are estimated together.
+
+Furthermore a uniform $Q<1$ as spatial spacing shrinks makes separated connected correlations vanish for local tests of polynomially growing total oscillation, by XXVIII, (I7). This is why extending a small-coupling range and proving the continuum theory are distinct goals.
+
+\status{The next concrete target is (O5) on the interacting Wilson law with spatial neighborhoods allowed to grow. One must control both the conditional correlation terms and the projection cost of concentrating on exceptional configurations. The simultaneous example on page 54 is a stress test. Neither a uniform estimate there nor the required nontrivial continuum theory has been obtained.}
+
+\pagehead{REVIEW \quad / \quad 1}{What was checked}
+\sub{Analytical checks}
+The product obstruction uses a variational upper bound valid for every depth. The positive examples use separate lower certificates. The full-slice test (L2) keeps the original projections. In contrast, the local update test (O6) uses the parity sweep to return to the physical transfer. The sweep counts ordered distant costs once and uses the absolute neighbor count only in its last step.
+
+The raw bridge comparison, passage to a physical energy by restriction, and the additional gauge cost for fixed-orbit conditioning were reviewed separately. The proof of (S7) can also be checked without reflection. The half difference of the two tilted densities is $\beta_s F+O(\beta_s^3)$ in Haar second norm with centered error. The free transition contracts the error at lag $j$ by $r_t^j$. Testing against the sign of $F$ gives exactly the first-order coefficient in (S7).
+
+\sub{Reproducible checks}
+The archive runs eleven programs. Among their checks are 684 exact binary bridge identities, 195 tests of the conditional square-root cut, a depth-four certificate and its restricted-class obstruction, 84 direct matrix tests of the labeled inequalities, 72 finite-subgroup stride calculations, and 3,888 local matrices for the spatial example. The flux construction was checked at periods four and eight, testing 20,736 ordered neighbor responses. The analytic response bound uses the continuous group. Angular quadrature and finite-subgroup calculations serve only as numerical cross-checks.
+
+The upper sums in (W1) and (S1), gauge budgets in (O1), and the example at unit coupling in (S9) use rational bounds. No computation of a continuum spectrum is claimed.
+
+\status{These are research arguments with internal mathematical review and finite checks. They have not been formally verified or externally refereed. A failure of the stated sufficient tests does not prove a failure of Yang--Mills theory.}
+
+\pagehead{REVIEW \quad / \quad 2}{Literature and scope}
+\sub{Which estimates have precedent?}
+D. Griffeath, \href{https://doi.org/10.1007/BF00539434}{A maximal coupling for Markov chains} (1975), motivates (W2). We gave the finite-time construction including the common future for the inhomogeneous kernels. M. Dyer, L. A. Goldberg and M. Jerrum, \href{https://www.cs.ox.ac.uk/people/leslieann.goldberg/papers/dobrushinJournalRevision.pdf}{Dobrushin conditions and systematic scan}, distinguish separate influence bounds from total influence in a common configuration. That distinction is essential between (S6) and (S9).
+
+R. Peyre, \href{https://arxiv.org/abs/1004.1602}{Tensorizing maximal correlations}, treats the conditional correlation viewpoint. A.-S. Boudou, P. Caputo, P. Dai Pra and G. Posta, \href{https://arxiv.org/abs/math/0505533}{Spectral gap estimates for interacting particle systems via a Bochner-type identity}, give context for expanding the square of a resampling generator. The projection methods also draw on \href{https://arxiv.org/abs/1512.00088}{Gosset and Mozgunov} and \href{https://arxiv.org/abs/1602.01210}{Anshu, Arad and Vidick}. The modified Bessel identities used in DCXLVIII.2 are recorded in the NIST DLMF, \href{https://dlmf.nist.gov/10.29}{10.29} and \href{https://dlmf.nist.gov/10.32}{10.32}.
+
+\sub{Lattice and continuum}
+H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, obtain infinite-volume lattice correlation estimates. D. Yarotsky's \href{https://arxiv.org/abs/math-ph/0412040}{perturbation results} give relevant gap stability near product ground states. The explicit anisotropic estimates here use a different normalization and limiting procedure. This comparison makes no priority claim.
+
+A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory}, section 4, require nontrivial existence on $\R^4$ and a positive physical gap for every compact simple gauge group. The arguments here retain a fixed spatial spacing. They do not establish continuum field reconstruction, rotation invariance or the claimed gap in that continuum theory.

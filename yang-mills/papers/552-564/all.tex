@@ -1,0 +1,26 @@
+\pagehead{DLX \quad / \quad 1}{All twenty-one local products}
+Use $B\ge t^{1.90}$, $L_{\min}\ge C_*t$, $b\to\infty$, $b=o(t)$. The three-component result carries over at this power. Replace (O2) by (Y10a), the frame change by (Y2) and the joint Gaussian pairing by DLVII.1--2. A bounded local quartic pairs with a centered exterior test by the induction of DLVI.2, allowing the four nearby faces to differ. Each deterministic contraction is bounded and the final constant is killed. Thus its cost after division by $B^2$ is $O(B^{-2}(t^{-1.88}+\Lambda_t/B))$. All subsequent parity estimates are unchanged.
+
+Index the six oriented planes by $i4$ and cyclic $jk$ as in (O4). For $\alpha\ne\gamma$ form $W_{\alpha\gamma}$ by the definition of $Q_i$ with the two new planes and their four direction signs counted with multiplicities. Center the result. It is symmetric in the planes by trace cyclicity and inversion. For $W_{\alpha\alpha}$ take the vertex average of the centered face action on that plane. For complex symmetric $S$ set
+\[
+ W_S=\sum_{\alpha\le\gamma} S_{\alpha\gamma} W_{\alpha\gamma}.
+\]
+Its principal part at each vertex before averaging is the centered form $\tfrac12\sum_{\alpha,\gamma} S_{\alpha\gamma}\ip{X_\alpha}{X_\gamma}$. In particular $W_I=D$ exactly. The common-root proof holds also for planes sharing one axis. Under any coordinate reflection, a pair has sign $(-1)^m$ with $m$ the number of its occurrences of that axis.
+
+For a selected pair multiply factors $t$ on odd spatial axes and $\min(L_l,t+|1-e^{iq_l}|^{-1})$ on even ones. Denote the product by $J^{\alpha\gamma}$. Iterating DLVIII.4 on odd axes and XX (S3) on even ones gives collar variance $O(t^{-8}J^{\alpha\gamma})$. In each step the previous transverse Fourier weights leave the parity in the next direction unchanged.
+
+\pagehead{DLX \quad / \quad 2}{The matrix measured by the transfer}
+Suppose $bq\to p$ and $b^5 J^{\alpha\gamma}=o(t^8)$ for each pair in use. The common condition $b^5J_t(q)=o(t^8)$ suffices for all pairs. Subtract both exterior projections as in DLVIII.6. Cauchy--Schwarz bounds their mixed covariance by the geometric mean of the two variance bounds. The local remainder is handled entry by entry by DLVII and Wick contraction. In the notation $z=(y,u)$, $R=|z|$, $O=\bigwedge^2(I-2zz^\top/R^2)$, the resulting bilinear kernel is
+\[
+   \frac{d}{2\pi^4 R^8}\tr(S\,O\,T\,O^\top).
+\]
+Indeed each connected pairing contracts the two symmetric coefficient arrays, and the two contractions agree. The factor is $2d/4$.
+
+Let $B_k(S,T)$ denote its spatial Fourier and inverse Laplace density with $k=(p,iE)$. Each entry of $R^2 O$ is quadratic since the exterior square of a rank-one correction has no quadratic correction in that rank-one matrix. Apply the resulting quartic numerator as derivatives to the density of $R^{-12}$ in DLIX.2. With $\ell=(p,-iE)$ the replacements are $z\mapsto-i\partial_\ell$. In particular $u$ acts as $+\partial_E$.
+
+Let $j$ reflect the time axis and $J=\bigwedge^2 j=\operatorname{diag}(-I,I)$. Initial prediction of $W_{JTJ}$ equals terminal prediction of $W_T$ as a function on slices. For the terminal vectors $g_{S,q}$ the same moment argument now yields
+\[
+ b^5\ip{g_{S,q}}{(\Pi_{x/b}-\Pi_{a/b})g_{T,q}}
+ \longrightarrow \int_a^x B_k(\overline S,JTJ)\,\dd E.              \tag{G1}
+\]
+This fixes both complex conjugation and time reversal. We use $\rho(j)T=JTJ$ for the induced action in this calculation only.

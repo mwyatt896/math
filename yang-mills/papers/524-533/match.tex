@@ -1,0 +1,195 @@
+\pagehead{DXXVII \quad / \quad 1}{How much response is already local?}
+Use only the isotropic Wilson action. Keep $r,\beta,L_{\min}$ as in DXXIV with fixed $\zeta>0$. Set $v=\prod_i L_i$, $p(\beta)=v^{-1}\log\lambda_0(T_\beta)$ with the unnormalized Haar transfer. Define
+\[
+  \chi(\beta)=\beta^2p''(\beta),\qquad
+  c_*=\frac{3d}{2},\qquad M=r.
+\]
+Neither thermodynamic differentiability nor a uniform gap is assumed. Our first claim is
+\[
+             -\beta p'(\beta)=c_*+O(r^{-4}).                    \tag{P1}
+\]
+The exponent controls how small an interval we may average over.
+
+\sub{Repeat DXXIV with a single face at the root}
+For the point source $f=\delta_p$ in one color, choose the corner as root and take the interior cutoff at $r$. Write $D_p=D_{d^*(\chi_rG_0 f)}$, with $\chi_r$ the spatial and temporal cutoff, and $\tau_p=X_p-D_p(\beta S)$ in this color. We have $\|\tau_p\|_j\lesssim_j r^{-2}$. Indeed the defect has sup norm $O(r^{-4})$ and uses (B3) at exponent two. On each dyadic shell at distance $t$ from this root apply (B10) with $\alpha=3/2$, $s=t$, $J=O(1)$. Summing gives at most
+\[
+ C_j\big(\log(2r)/\sqrt\beta+r^2\log(2r)/\beta\big)\lesssim_j r^{-2}.
+\]
+The small root distance on every inner shell is important.
+
+The variation of $X_p$ in its own color equals $q_1+O_{L^2}(1/\beta)$ by the commutator cancellation of DXXVI.4, now at the root. The action Hessian equals $q_1+O_{L^2}(r^{-4}+1/\beta)$ by DXXIV.11 since $\sum_x(1+|x|)|a_p(x)|^2\lesssim1$ by point decay. Here $q_1$ is the diagonal of $\Sigma$ at this face.
+\pagehead{DXXVII \quad / \quad 2}{The sign of the missing susceptibility}
+The projection $dd^*G_0$ at each nonzero momentum has rank three on six two-form components. Coordinate permutations give identical integrated diagonal entries, so $q_1=1/2$. The twice-integrated identity on DXXVI.3 gives $\E X_p^2=1/2+O(r^{-4})$ for each color. The fourth-order potential estimate and the face moments give $\E E_p=d/4+O(r^{-4})$. Add six orientations per site and differentiate the ring pressure to obtain (P1). At fixed size the simple top level permits two derivatives to pass to infinite time. For example separate its analytic projection in a small complex neighborhood, use a resolvent circle around the remaining spectrum of strictly smaller radius, and reserve two factors in Hilbert--Schmidt norm to control traces.
+
+\sub{Take off the part that finite boxes must see}
+Write $D(x)$ for the sum of centered $E_p$ on the 24 faces of a spacetime unit cube with weight $1/4$ each. Write
+\[
+ A(t)=v^{-1/2}\sum_y D(y,t),\quad C_n=\E A(0) A(n),\quad
+ g(X_1)=\E[A(0)\mid X_1].
+\]
+Here $X_1$ in a conditioning expression is the full spatial slice. Reflection symmetry of the slab $[0,1]$ gives $C_n=\langle g,K^{n-1}g\rangle\ge0$ for $n\ge1$. The variance per unit time of its sum is
+\[
+                      \chi=C_0+2\sum_{n\ge1} C_n .
+\]
+For a verification, the sum of $D$ on the ring counts each centered action exactly once. In the ring trace separate two centered width-one insertions by powers $n-1$ and $T-n-1$ of the normalized transfer at time period $T$. The ground-ground term vanishes with infinite-time centering. After extracting the ground state from the longer arc, the remainder is exponentially small in $T/2$ uniformly for $1\le n\le T/2$, at these fixed parameters. The two insertion kernels are Hilbert--Schmidt. Ring centering changes the normalized variance by a vanishing amount. Summing and taking the time limit proves the identity.
+\pagehead{DXXVII \quad / \quad 3}{A variance bound for a whole box}
+For deterministic real weights $w_p$ of two-norm one on elementary faces in a spacetime cube of side $r$, set $F=\sum_p w_p E_p^\circ$ and $P=dd^*G_0$ on uncolored two-forms. Then
+\[
+ \boxed{\left|\Var F-\frac d2\sum_{p,q} w_p w_q |P_{pq}|^2\right|
+                    \le C r^{-2}.}                              \tag{P2}
+\]
+The constant is independent of all the weights. A uniform entrywise error summed in absolute value would cost up to $O(r^4)$ times that error.
+
+\sub{Root the variation at the first face}
+For each $p$ use its own corner as on DXXVII.1, with fields at the other faces expressed in this frame. $F$ is invariant under this choice. Write $Z$ for the chosen color of $X_p$, $D=D_p$, $\tau=\tau_p$. Twice integrating by parts, keeping the derivatives of $F$, gives
+\[
+ \E Z^2 F=\E\big[(\tau^2+2DZ-D^2(\beta S))F+
+                                      2\tau DF+D^2F\big].
+\]
+Indeed $\E ZU=\E(\tau U+DU)$ for any smooth insertion $U$. Use $U=ZF$ and then $U=\tau F,DF$.
+
+The first term costs $C r^{-4}\|F\|_2$ because its deterministic part pairs with a centered $F$. Put $s=1+|p-q|_\infty$ in face coordinates. The four coefficients of $a_p$ at $q$ are $O(s^{-3})$, and $(da_p)_q=P_{qp}$ since the cutoff is one there. The same-color Hessian, with the transformed distance at $q$ of order $\sqrt{s/\beta}$ by (B2), gives
+\[
+                  D_p^2 E_q=|P_{qp}|^2+O_{L^1}(s^{-5}/\beta).
+\]
+The absolute row and column sums of these error bounds are $O(1/\beta)$. Only the quadratic term of the Hessian remains because the real trace of a product $u^2v$ vanishes for skew-Hermitian $u,v$.
+
+\pagehead{DXXVII \quad / \quad 4}{Sum the first derivatives before estimating them}
+For a fixed color the linear term in $D_p F$ is $\sum_q w_q P_{qp} X_q$ in that color, in the frame at $p$. Per incident coefficient the variation error is a transformed link distance times a scaled face, plus $O_{L^2}(\beta^{-1/2})$. Thus by (B5) at scale $r$ and exponent $3/2$,
+\[
+ \|D_pF\|_2\lesssim
+ \left(\sum_q |w_q|^2|P_{qp}|^2\right)^{1/2}
+ +r^{-3/2}\sum_q |w_q|s^{-4}
+ +\beta^{-1/2}\sum_q |w_q|s^{-5/2}.
+\]
+The first term has bounded two-norm in $p$ by the projection identity. The other two have bounded two-norm by convolution, since $r^{-3/2}\log(2r)+r^{3/2}/\sqrt\beta$ is bounded. All arrays have unwrapped support of diameter $O(r)$. We need no common frame across the different values of $p$.
+
+It follows that the mixed term, summed with $w_p$, costs
+\[
+ C r^{-2}\sum_p |w_p|\|D_pF\|_2\lesssim r^{-2}.
+\]
+Also $\|w\|_1\lesssim r^2$. Replacing $E_p$ by $\tfrac12|X_p|^2$ costs at most $C r^2\|F\|_2/\beta$ in the entire pairing. Summing the preceding identity over colors and first faces now bounds the error in (P2) by $C r^{-2}(1+\|F\|_2)$. The principal form is bounded because $\sum_q |P_{pq}|^2=P_{pp}=1/2$. Solving the quadratic inequality first bounds $\|F\|_2$ uniformly and then proves (P2).
+
+\sub{Return to the unit cells}
+Let $G(x)$ be the covariance between cells at $0,x$ calculated with the principal form in (P2). Then
+\[
+ G(x)\ge0,\quad G(x)\lesssim(1+|x|)^{-8},\qquad \sum_xG(x)=c_* .
+\]
+Indeed $P$ consists of second Green differences. Summing over the second cell counts each face once. The first cell has total weight six. Passing from cell weights to face weights has bounded two-norm by finite incidence.
+
+\pagehead{DXXVII \quad / \quad 5}{An extensive test with a local lower bound}
+On $1\le j\le M$ set $u_j=\sqrt{2/(M+1)}\sin(\pi j/(M+1))$ and extend by zero. Its autocorrelation $\kappa(n)=\sum_j u_j u_{j+n}$ obeys
+\[
+ 0\le\kappa(n)\le1,\qquad
+ 1-\kappa(n)=\tfrac12\|\tau_n u-u\|^2\le C n^2/M^2.
+\]
+Use the one-step difference and triangle inequality. Test $D$ in a spacetime box with coefficients $w=u^{\otimes4}$, of Euclidean norm one. By (P2) its variance is
+\[
+ \sum_x G(x)\prod_{\mu=1}^4\kappa(x_\mu)+O(r^{-2})
+                   \ge c_*-C r^{-2}.                           \tag{P3}
+\]
+The face weights induced by $w$ have bounded two-norm. The loss in the main sum is $O(M^{-2})$ by the finite second moment of $G$.
+
+\sub{Now increase only the three spatial supports}
+Keeping the time weights $u$ fixed, the variance cannot decrease on replacing the spatial weights by the uniform unit vector. To see this, diagonalize spatial translations on an even time ring. For each chosen spatial direction put all the time weights and transverse phases into one width-one slab insertion. The cell weights are even about its midpoint. Correlations of distinct parallel slabs at identical transverse pattern are nonnegative. In a transfer eigenbasis the trace has terms
+\[
+ |J_{ij}|^2\lambda_i^{n-1}\lambda_j^{L-n-1}/\tr T^L
+\]
+with insertion $J$, transfer levels $\lambda_i,\lambda_j\ge0$ and axial separation $1\le n<L$. An exponent zero means identity, including at a zero level. Centering uses the same symmetric slab for the subtracted constant. The Fourier sum is therefore maximal at axial frequency zero. Apply on each axis and pass to infinite time. This argument requires no sign for a general covariance at a prescribed four-dimensional displacement.
+
+The resulting variance is $C_0+2\sum_{n\ge1}\kappa(n)C_n$. All omitted terms are nonnegative. Since $\kappa(n)=0$ for $n\ge M$, we have proved
+\[
+ \boxed{\chi(\beta)\ \ge\ c_*-C r^{-2}+2\sum_{n\ge M}C_n .}      \tag{P4}
+\]
+
+\pagehead{DXXVII \quad / \quad 6}{A bound on the late part of the action}
+For $\beta_0\ge r^{4+\zeta}$ and $0<\delta\le1$ write $\mathcal A$ for the uniform mean over $[\beta_0,(1+\delta)\beta_0]$ at fixed spatial size. Integration by parts gives
+\[
+ \mathcal A\chi=\frac{[\beta^2 p'(\beta)]_{\beta_0}^{(1+\delta)\beta_0}}
+                         {\delta\beta_0}
+                -2\mathcal A(\beta p'(\beta))
+              =c_*+O(r^{-4}/\delta).
+\]
+Here the first term is $-c_*+O(r^{-4}/\delta)$ by (P1). We did not differentiate its error term. Combine with (P4), which also controls the negative part of $\chi-c_*$. We obtain
+\[
+ \boxed{\mathcal A\!\left(|\chi-c_*|+\sum_{n\ge M} C_n\right)
+                \le C(r^{-2}+r^{-4}/\delta).}                  \tag{P5}
+\]
+In particular almost all the response, in this averaged sense, already occurs before lag $M$. Taking $\delta=r^{-2}$ preserves the $O(r^{-2})$ rate.
+
+\sub{The physical transfer}
+For $b\ge M$ and $M$ large, each of the $\lfloor b\rfloor$ terms starting at $M$ is at least $e^{-2}\|\Pi_{1/b}g\|^2$. Hence
+\[
+ \boxed{\mathcal A\, b\|\Pi_{1/b}g\|^2
+                  \le C(r^{-2}+r^{-4}/\delta).}                \tag{P6}
+\]
+The same holds with the supremum over $b\ge M$ inside the average. For the variance of $A(0)$ repeat (P3) with a single time instead of the sine. The principal sum is at least $G(0)>0$ and the error is $O(r^{-2})$. The same spatial argument therefore gives a positive lower bound for $\Var A(0)$.
+
+\status{This conclusion is for the uniform sum of the six elementary actions, using its full slab variance as denominator. It is uniform in the spatial size. The coupling average cannot be dropped, and the endpoint vector $g$ has not been normalized by its own norm.}
+\pagehead{DXXVII \quad / \quad 7}{Recovering a band of spatial frequencies}
+We can recover more than the single uniform pattern. For spatial momentum $q$ in fine lattice units let $C_n(q)$ be the temporal covariance of the unit Fourier sum of $D$. It is real and nonnegative by slab reflection and positivity. Put
+\[
+ f(q)=C_0(q)+2\sum_{n\ge1}\kappa(n) C_n(q),\qquad
+ S(q)=C_0(q)+2\sum_{n\ge1} C_n(q).
+\]
+All sums converge at fixed spatial size. Time boxes tending to a constant give $S(q)\le S(0)=\chi$ by the spatial argument of DXXVII.5. In particular $0\le f(q)\le\chi$. Let $\mathcal K_j$ average frequency along axis $j$ with the probability weights $|\widehat u|^2/L_j$, using the unnormalized Fourier transform of the zero-padded sine on this axis.
+
+\sub{An inequality for removing a frequency average}
+Each axial Fourier coefficient of $f$ at fixed transverse frequencies is nonnegative by DXXVII.5. The same holds after any subset of the other frequency averages. Thus if $F$ is one of these functions with only the argument $x=q_j$ displayed,
+\[
+ \begin{aligned}
+ |F(x)-(\mathcal K_j F)(x)|
+    &\le F(0)-(\mathcal K_jF)(0),\\
+ \chi-F(x)&\le
+  (\chi-(\mathcal K_jF)(x))+(\chi-(\mathcal K_jF)(0)).
+ \end{aligned}
+\]
+Indeed the difference has Fourier coefficients multiplied by $1-\kappa(n)\ge0$, with circular autocorrelation on this spatial axis, and $F(0)\le\chi$. In the second line retain the same transverse momenta at both evaluations.
+
+Start with the deficit $\chi-f(q)$. Apply this inequality successively on three axes to bound it by eight deficits of $\mathcal K_1\mathcal K_2\mathcal K_3 f$ at frequencies obtained by resetting any subset of $q$ to zero. All eight are variances subtracted from the same $\chi$. Each variance now comes from a local test. This removes the need to assume a sign for the individual covariances between different spacetime cells.
+
+\pagehead{DXXVII \quad / \quad 8}{A uniform estimate for smooth spatial weights}
+The fully averaged variance at $q'$ is (P3) with a spatial modulation $e^{iq'\cdot x_{\rm sp}}$. To see this, expand the modulated box in the spatial Fourier basis. Apply (P2) to its real and imaginary parts. The principal variance differs from its value at zero by at most $C\omega(q')$, where
+\[
+ \omega(q)=\sum_{j=1}^3 |1-e^{iq_j}|^2 .
+\]
+Indeed $1-\cos(q'\cdot x_{\rm sp})\le C|x_{\rm sp}|^2\omega(q')$ by telescoping unit steps and $G$ has finite second moment. Since every reset decreases $\omega$, the eight deficits give
+\[
+  2\sum_{n\ge r}C_n(q)\le S(q)-f(q)
+       \le C\big(|\chi-c_*|+r^{-2}+\omega(q)\big).              \tag{P7}
+\]
+
+For any spatial weights $w$ write $g_w=\E[\sum_y w_yD(y,0)\mid X_1]$ and let $\nabla$ denote the forward spatial differences. Summing (P7) with the squared Fourier coefficients and using the same spectral lower bound as in (P6) gives, simultaneously for all $w$ and $b\ge r$,
+\[
+ \boxed{\ b\|\Pi_{1/b}g_w\|^2
+ \le C\left((|\chi-c_*|+r^{-2})\|w\|_2^2+\|\nabla w\|_2^2\right).} \tag{P8}
+\]
+This is a pointwise inequality with one unknown scalar. Its coupling mean is controlled by (P5). In particular, if $\delta\ge r^{-2}$, the coupling mean of the supremum of $b\|\Pi_{1/b}g_w\|^2$ over $b\ge r$ and unit $w$ with $\|\nabla w\|_2\le r^{-1}$ is $O(r^{-2})$, independent of spatial size. All suprema here are measurable in finite spatial volume, by right or left limits at energy thresholds and finite-dimensional compactness in $w$.
+
+\status{The gradient term charges spatial variation of the measurement. Its presence permits large response at high lattice momentum. The unknown scalar can still have a narrow peak in the coupling.}
+\pagehead{DXXVII \quad / \quad 9}{An inverse moment across time scales}
+The time weights retain more than the tail after $r$. For $1\le n<r$ take $k=\lceil r/n\rceil$. Then
+\[
+ \sqrt2=\|u-\tau_{kn}u\|_2\le k\|u-\tau_nu\|_2,
+ \qquad 1-\kappa(n)\ge c\min(n^2/r^2,1),
+\]
+where the latter inequality also holds for $n\ge r$. Use zero extension in time. Keep all the terms of $S-f$ in (P7) and multiply by $r^2$.
+
+Write $\mu_w$ for the spectral measure of $K$ in the centered endpoint prediction $g_w$, with transfer eigenvalue denoted by $\lambda$. For $0\le\lambda<1$,
+\[
+ \sum_{n\ge1}\min(n^2,r^2)\lambda^{n-1}
+  \asymp \frac{\min((1-\lambda)^{-2},r^2)}{1-\lambda}.
+\]
+Indeed the upper bounds follow by the geometric sum and its derivatives. For $\lambda\ge1/2$ retain integers between $1/(1-\lambda)$ and $2/(1-\lambda)$, on which the weights $\lambda^{n-1}$ are bounded below. For the remaining interval retain $n=1$. Thus when $\delta\ge r^{-2}$,
+\[
+ \boxed{\mathcal A\sup_{\|w\|_2=1,\,\|\nabla w\|_2\le1/r}
+ \int\frac{\min((1-\lambda)^{-2},r^2)}{1-\lambda}\,
+                   d\mu_w(\lambda)\le C.}                        \tag{P9}
+\]
+In particular the same average of the supremum, also over all $b\ge1$, of
+\[
+                  b\min(b^2,r^2)\,\|\Pi_{1/b}g_w\|^2
+\]
+is bounded. Indeed $1-\lambda\le 1/b$ throughout the band. The estimate gives squared weight $O(b^{-3})$ for $1\le b\le r$ and $O(1/(br^2))$ above $r$, in the specified mean.
+
+\status{The inverse moment is truncated at the scale of the box. Even an untruncated finite third inverse moment can hold for a measure with support down to zero energy. A spectral gap would require an interval carrying exactly zero weight for a sufficiently rich family of states.}

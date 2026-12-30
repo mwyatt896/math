@@ -1,0 +1,27 @@
+\pagehead{DLXXX \quad / \quad 1}{A geometric charge on each Wilson cell}
+We need three features simultaneously. The reading must be odd under every coordinate reflection. The total must be stationary under small variations on smooth patches. And its change under blocking must be computable from shared faces. Here is a specific choice. Use the faithful representation of dimension $d_\rho$ and the normalization of DLXXVIII. Write $U_{vw}$ for transport from $w$ to $v$, taking the adjoint on reversal.
+
+On a closed unit cell with coordinate $z$, take real functions $l_v(z)$ on vertices $v\in\{0,1\}^4$ given by products of $\cos\theta(z_i)$ for $v_i=0$ and $\sin\theta(z_i)$ for $v_i=1$. Here $\theta$ is a smooth increasing transition from zero to $\pi/2$, flat at both ends, with $\theta(1-x)=\pi/2-\theta(x)$. Then $\sum l_v^2=1$. For each pair let $A_{vw}$ be the arithmetic mean of the unitary transports over all shortest paths between them in this cube. Form the Hermitian matrix
+\[
+                  M_{vw}(z)=l_v(z)l_w(z) A_{vw}.
+\]
+When every plaquette is within a small fixed chordal distance of identity, use the spectral projection $P$ onto its cluster near one. In tree gauge all links differ from identity by at most a fixed multiple of the maximum plaquette distance. This follows by commuting steps around elementary squares. Thus $M$ is close to the rank-$d_\rho$ projection $l l^\top\otimes I$, uniformly in $z$. One may define $P$ by the resolvent contour $|w-1|=1/3$.
+
+On faces of the cell the matrix restricts to the construction for that face extended by zeros. This also holds for $P$. The flat ends permit smooth gluing using one ambient summand per vertex on the torus. Local changes of frame act by a constant block diagonal unitary on each cell. Signed coordinate permutations act by pullback and permutation of the summands.
+
+\pagehead{DLXXX \quad / \quad 2}{What a change of links can affect}
+With $d_z$ differentiation in the cell coordinates, set
+\[
+ \omega(P)=-\frac{1}{8\pi^2}\tr\big(P(d_zP)^4\big),\qquad
+ q(c)=\xi_c\int_c\omega(P).                                      \tag{T1}
+\]
+Products of forms use the wedge product. Choose the smooth cutoff $\xi_c$ as a product of identical functions of squared plaquette distance, one through $\delta$ in distance and zero by $2\delta$. Take $2\delta$ well inside the projection region, extending by zero. This fixes a smooth bounded gauge-invariant reading on all link configurations. It changes sign under a reflection in any one coordinate. The same rule is used on every scale, with the same cutoff.
+
+Without the cutoff the form is closed on any parameter space where $P$ is defined. Indeed $dP$ is off diagonal relative to $P$, so $\tr(dP)^5=0$. It is the degree-four Chern character form of the connection $P d$ on the image bundle, by its curvature $P(dP)^2P$. On a fully admissible four-torus (every plaquette within $\delta$) the total $\mathcal Q=\sum_c q(c)$ is an integer by Chern--Weil theory. In fact the character is $\tfrac12 c_1^2-c_2$ and the square of an integral two-class on this torus is even. No integrality is claimed on a rough field.
+
+\sub{A local derivative}
+Vary a single link. If all cells containing the link have plaquettes strictly below $\delta$, then the derivative of $\mathcal Q$ is zero, irrespective of the rest of the lattice. Apply Stokes on the union of those cells times a short parameter interval. Interior faces cancel and on each outside face the projection is independent of the varied link. In general the derivative is bounded by a constant times the indicator of a bad plaquette in that fixed neighborhood. XV (G1) and the union bound therefore give
+\[
+       \|\partial_e\mathcal Q\|_{p}\le C_p e^{-c_p\beta}         \tag{T2}
+\]
+for any unit edge variation, at every fixed finite moment order, uniformly in the periods.

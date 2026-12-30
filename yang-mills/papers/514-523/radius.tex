@@ -1,0 +1,185 @@
+\pagehead{DXIX \quad / \quad 1}{Keep the square and move the exterior}
+Use the stationary Wilson cylinder of XVII, DIV, and one spatial square of side $h$, with holonomy $W$ based at its lower corner. Take large integers $h\le r$ and put
+\[
+ H=h^{3/2},\qquad M=\lceil r^{5/3}\rceil,\qquad
+ \beta\ge r^7,\qquad L_{\min}\ge C_* M .
+\]
+Here $L_{\min}$ is the shortest even spatial period and $C_*$ a sufficiently large fixed geometric constant. Keep in $\mathcal O_r$ the links with tails outside sup radius $11r/2$ of the root, in spacetime. For
+\[
+ B=\exp[-(\beta/h)V(W)],\qquad
+ F=(B-\mathbb E B)/\sqrt{\operatorname{Var} B}
+\]
+we obtain
+\[
+ \boxed{\quad\operatorname{Var} B\ge c>0,\qquad
+ \|\mathbb E[F\mid\mathcal O_r]\|_2\le C H^2/r^4.\quad}             \tag{R1}
+\]
+This uses ordinary stationary averages. There is no supremum over exterior configurations. Only the square and its variation at radius $r$ enter the conditional argument. Tests extending out to $O(M)$ will estimate unconditional moments.
+
+\sub{Reflection at a fixed moment order}
+Work first on a long even time ring. For a real reading $Z$ in one closed spatial half, condition on the tangential links in the two separating planes. By plaquette locality and reflection invariance, $Z$ and its reflected reading $\theta Z$ are conditionally independent copies. Write $m$ for their conditional mean. Jensen's inequality gives
+\[
+ \|m\|_p\le\tfrac12\|Z+\theta Z\|_p,\qquad
+ \|Z+m\|_p\le\|Z+\theta Z\|_p,\qquad
+ \|Z\|_p\le\tfrac32\|Z+\theta Z\|_p .
+\]
+Here and below $1\le p<\infty$ is fixed. This permits a second use of the reflection construction of XVII, DV, after improving its link estimate. Pass ring estimates for local moments to the cylinder at fixed spatial volume and coupling. The subsequent conditional integrations use only interior variations and the local Wilson density.
+
+\pagehead{DXIX \quad / \quad 2}{A third cancellation on the reflected strip}
+Use the coordinate paths $P_x$, transformed links $A_e=P_xU_eP_y^{-1}$ and scaled faces $X_p$ of XVII, DV.2. The face label $p$ is distinct from a moment order. For a face test at scale $s_0$ in one orientation, take a spatial in-plane axis $j$. Split the positive half as in DV.5. For a face centered a distance $b$ along $j$, set $t=b/s_0$ and write its mass as
+\[
+ f_1=(1+t)^2\delta_x-t(1+t)\delta_{x+s_0e_j},\qquad f_2=\delta_x-f_1 .
+\]
+The first piece has first moment zero about plane $0$, the second about plane $-s_0$. Reverse directions on the negative half. Put the root on the relevant plane and $j$ last in the path. Reflection reverses the face, and its conjugating edge is the extra final path step. Thus adding the reflected reading makes an odd extension of the coefficients.
+
+For each original mass separately, this extension lies on a single line. Oddness gives zero mass and zero second moment about the plane. The first moment vanishes by construction. All transverse coordinates are constant on the line, so every monomial through total degree two cancels. The finite splitting preserves the sup and one-norm bounds up to fixed factors.
+
+\sub{Green estimates}
+Let $f$ be such an extension of radius $O(s_0)$, with $\|f\|_1\le J$. For $\rho_x=1+|x|_\infty\ge C s_0$ and $i=0,1$,
+\[
+ |\nabla^i G_0 f(x)|\le C J s_0^3\rho_x^{-5-i}.
+\]
+Indeed the dyadic Fourier argument of XVII, DV.3, with seven integrations by parts gives Green differences through order four bounded by $C_j\rho_x^{-2-j}$. Expand each translate through order two by lattice telescoping. Iterating the unit-step difference identity three times leaves at most $C s_0^3$ third differences per translate, besides a degree-two polynomial in the signed offsets.
+
+For $g=\chi_{M'}G_0 f$, use a smooth cutoff equal to one within $M'$ and zero beyond $2M'$, where $M'\gg s_0$. Put $a=d^*g,\ z=dg,\ \epsilon=f-\Delta g$. The symbol $d$ acting on forms denotes the lattice differential. The cutoff commutator gives $\|\epsilon\|_1\le C J s_0^3/(M')^3$.
+
+\pagehead{DXIX \quad / \quad 3}{A thin strip controls one transported link}
+The sum of $|a|+|z|$ within $C s_0$ is at most $CJ s_0$ by summing first Green differences around each source. A dyadic shell of radius $t>C s_0$ costs at most $CJ s_0^3/t^2$, including the cutoff derivative. In particular $\sum_x\rho_x(|a_x|+|z_x|)\le CJ s_0^2$.
+
+Consider a transformed edge with integer scale $s_0=\rho_x\le CM$. Sliding the unit step past the later coordinate segments fills its loop with $O(s_0)$ faces of bounded multiplicity. Apply the preceding splitting to this signed strip, orientation by orientation. Each extension has $J\le Cs_0$, bounded sup norm and $\|a\|_\infty\le Cs_0$. Use $M'=C'M$ throughout, with $C'$ large enough for every displaced strip. Take $C_*$ larger still so the supports and cuts fit.
+
+For $Z=\langle f,X\rangle$, apply XVII (3)--(4) with the original rough link bound $\|d(A_e,1)\|_p\le C_p\rho_x/\sqrt\beta$. Its face moment input is XVII (2). This gives
+\[
+ \|Z-D_a(\beta S)\|_p\le C_p(s_0^3/\sqrt\beta+s_0^4/M^3),\qquad
+ \|D_a Z\|_p\le C_p(s_0+s_0^3/\sqrt\beta).
+\]
+Indeed $\langle f,da\rangle\le\|f\|_2^2$ by the projection $dd^*G_0$, since the cutoff is constant near the sources. Zero Haar divergence of $D_a$ gives
+\[
+ \mathbb E Z^{2n}=\mathbb E[(Z-D_a(\beta S))Z^{2n-1}]
+             +(2n-1)\mathbb E[(D_a Z)Z^{2n-2}].
+\]
+H\"older bounds $\|Z\|_{2n}$ by $\|Z-D_a(\beta S)\|_{2n}+\sqrt{(2n-1)\|D_aZ\|_n}$. Use the reflection inequality on page DXIX.1 and return to the old frame as in XVII, DV.6. Changing paths takes $O(s_0^2)$ face interchanges per source, costing $O_{L^p}(s_0^3/\sqrt\beta)$ in total. Apply reflection in each fixed color before taking the vector norm. A common random rotation preserves this norm. Thus the original scaled strip sum has $p$-norm at most
+\[
+ C_p\left(\sqrt{s_0}+s_0^3/\sqrt\beta+s_0^4/M^3\right).
+\]
+
+\pagehead{DXIX \quad / \quad 4}{Two scales for the transported field}
+In the old coordinate frame all tree links are identity. The linear terms of the strip and the transformed edge agree by the signed boundary. The discrepancy between their logarithms is at most a constant times the sum of squared link distances on the strip, by second-order Taylor expansion on each face and compactness away from the chart. In unscaled units its $p$-norm is $O_p(s_0^3/\beta)$. Off the exact log chart the distance is itself bounded by a constant times its square. Consequently, for $s_0\asymp \rho_x\le CM$,
+\[
+ \|d(A_e,1)\|_p\le
+ \frac{C_p}{\sqrt\beta}\left(\sqrt{s_0}+\frac{s_0^3}{\sqrt\beta}
+                                            +\frac{s_0^4}{M^3}\right).
+                                                               \tag{R2}
+\]
+
+\sub{A smooth face test at radius $r$}
+Take any deterministic $f$ of support radius $C_0r$ and sup norm $\le C_0H/r^4$ for fixed $C_0$. Apply the reflected splitting at $s_0=r$ and the Green construction at $M'=M$. For each extension $J\le CH$, $\|\epsilon\|_1\le CH/r^2$. Revisit XVII (3). At each edge or cube the transport error uses a link distance times a scaled face field. The face-only quadratic remainder has $p$-norm $O_p(1/\sqrt\beta)$. Use (R2) and H\"older. The inner region costs the bound (R2) at $s_0=Cr$ times $CHr$. The outer shells cost (R2) at $s_0=t$ times $CHr^3/t^2$ per dyadic shell. The total transport and quadratic cost is bounded by
+\[
+ C_p H\left(\frac{r^{3/2}}{\sqrt\beta}
+ +\frac{r^3M}{\beta}+\frac{r^5/M^3+r^3/M}{\sqrt\beta}\right)
+ \le C_p H/r^2 .
+\]
+Thus $\|Z-D_a(\beta S)\|_p\le C_p H/r^2$ for the extension. Summing first Green differences against the sup bound gives $\|a\|_\infty\le CH/r^3$. The original derivative estimate XVII (4) now costs
+\[
+ \|D_a Z\|_p\le C_p(H^2/r^4+H^2/(r^2\sqrt\beta))\le C_pH^2/r^4.
+\]
+
+\pagehead{DXIX \quad / \quad 5}{The distant variation and the original square}
+Apply the moment recursion and reflection inequality again. To return to the old frame, write the connector followed by each displaced path in the old coordinate gauge. The old path is identity. The new word has $O(r)$ links within $O(r)$ of the old root. By (R2) the $p$-norm of the frame error on the face sum is at most
+\[
+ C_p H\left(r^{3/2}/\sqrt\beta+r^4/\beta+r^5/(M^3\sqrt\beta)\right)
+ \le C_p H/r^2 .
+\]
+As before, the common connector rotation preserves length. This proves, without any moment restrictions on the original smooth test,
+\[
+ \|\langle f,X\rangle\|_p\le C_pH/r^2.                           \tag{R3}
+\]
+
+\sub{Use only an interior variation from here on}
+Let $f_0$ fill the actual square with coefficients $\pm h^{-1/2}$, $J_0=d^*f_0$, $q_h=\langle J_0,G_0J_0\rangle$. By XVII, DVI.1, $c\le q_h\le C$. Use $g=\chi G_0 f_0$ with a cutoff equal to one within $3r$ and zero beyond $5r$. Put $a=d^*g$, $z=dg$, $e^0=f_0-\Delta g$. By first Green differences and separation of the transition shell from the source,
+\[
+ \|a\|_\infty\le C/\sqrt h,\qquad
+ \|a\|_1+\|z\|_1\le CHr,\qquad
+ \|e^0\|_\infty+\sup_{\operatorname{supp}e^0}|da|\le CH/r^4.
+\]
+For the sup bound on $a$, sum $G_0 J_0$ along four straight segments and add $O(H/r^3)$ for the cutoff derivative. In particular $T^0=\langle e^0,X\rangle$ has $p$-norm at most $C_p H/r^2$ by (R3).
+
+For any unit color $u$, write $D=D_{a\otimes u}$ and
+\[
+ Y=\sqrt{\beta/h}\,\ell(W),\qquad
+ \tau=u\cdot e=u\cdot Y-D(\beta S),\qquad
+ L_u=u^\top Lu=D(u\cdot Y)-q_h .
+\]
+The varied links and paths defining their directions lie strictly inside the retained exterior's complement.
+
+\pagehead{DXIX \quad / \quad 6}{The first variation in one color}
+Apply the refined transport estimate to $a,z$ on this inner region. From (R2), links within $O(r)$ have distance of $p$-norm at most $C_p\sqrt r/\sqrt\beta$, and those within $O(h)$ at most $C_p\sqrt h/\sqrt\beta$. Thus the error in XVII (3) costs $C_pHr^{3/2}/\sqrt\beta$. In the square word the sum of transformed-link distances has $p$-norm $O_p(h^{3/2}/\sqrt\beta)$. The quadratic word error after scaling by $\sqrt{\beta/h}$ costs $O_p(h^{5/2}/\sqrt\beta)$. The scaled face remainders cost the same by summing over $h^2$ faces with coefficients $h^{-1/2}$. The linear terms agree by $d^*f_0=J_0$. Therefore
+\[
+ \|\tau\|_p\le C_p(H/r^2+Hr^{3/2}/\sqrt\beta+h^{5/2}/\sqrt\beta)
+       \le C_p H/r^2.                                             \tag{R4}
+\]
+
+\sub{Pair the variation with its own direction}
+In the square word each insertion contributes $\pm a_e/\sqrt h$ times the differential of the logarithm applied to $u$ transported by the prefix, including an extra link for inverse orientation. Pair with $u$. At identity the resulting scalar is one. The first derivative vanishes since $\langle u,[v,u]\rangle=0$ for every color $v$, both for the prefix and for the first log correction $\pm[v,u]/2$. The error is bounded by a constant times the squared sum of word distances. Indeed the group product and the log differential have bounded second derivatives in the two arguments consisting of prefix and total holonomy near identity. Away from that neighborhood the cutoff gives a uniform bound.
+
+The leading sum equals $\langle J_0,a\rangle=q_h$, and the absolute coefficients sum to at most $C$. Thus
+\[
+                        \|L_u\|_p\le C_p h^3/\beta.               \tag{R5}
+\]
+Only the derivative paired with the same color has been estimated here. This is enough for the scalar Fourier calculation below.
+
+\pagehead{DXIX \quad / \quad 7}{The action Hessian in the same direction}
+Every coordinate prefix is itself a tree path. Therefore $(DP_x)P_x^{-1}$ is $u/\sqrt\beta$ times the signed sum of $a_e$ on the path. This also holds for a reversed tree link, since its transformed product is identity. Hence the generator $P_x^{-1}uP_x$ has zero derivative along its own variation. The second variation may use fixed frames at the evaluation point. Each forward link in these frames acquires the factor $\exp(t a_e u/\sqrt\beta)$ on the left, with inverse sign and reversed order for a reversed link.
+
+On a face $p'$ the value of $D^2(\beta V)$ at identity links is $|(da)_{p'}|^2$ in the trace metric. Its linear variation vanishes. By cyclicity each linear term has a real trace proportional to $\Re\operatorname{Tr}(u^2v)=0$ for a skew-Hermitian variation $v$ in the chosen representation. Taylor expansion and compactness bound the error by
+\[
+ C\left(\sum_{e\in p'}|a_e|^2\right)
+  \left(\sum_{e\in p'}d(A_e,1)\right)^2 .
+\]
+Use even the original rough distance estimate in XVII, DV.2. Bounded face multiplicity and $\|a\|_2^2\le\|a\|_\infty\|a\|_1\le Chr$ then yield
+\[
+ \|D^2(\beta S)-\|da\|_2^2\|_p\le C_p h r^3/\beta .
+\]
+Here $\|da\|_2$ is the ordinary spatial and temporal lattice norm. Since $d(da)=0$,
+\[
+ \|da\|_2^2=\langle da,\Delta g\rangle
+     =q_h-\langle da,e^0\rangle=q_h+O(H^2/r^4)
+\]
+by the transition shell bounds on page DXIX.5. Subtract the action derivative from the loop derivative in (R5). This gives
+\[
+ \boxed{\displaystyle
+ \|D\tau\|_p\le C_p(H^2/r^4+h^3/\beta+hr^3/\beta)
+       \le C_p H^2/r^4.}                                         \tag{R6}
+\]
+Using a crude linear error in the Hessian would lose the enlarged range of radii.
+
+\pagehead{DXIX \quad / \quad 8}{A real Fourier test removes the first term}
+For $\lambda\ge0$, $0\le t\le1$, and an insertion $P$ define
+\[
+ \Phi_P(t)=\mathbb E\left[P
+ e^{it\lambda u\cdot Y-(1-t^2)q_h\lambda^2/2}\mid\mathcal O_r\right].
+\]
+Zero Haar divergence of $D$ and the fixed exterior give the exact identity
+\[
+ \Phi_P'(t)=i\lambda\Phi_{\tau P+DP}(t)-t\lambda^2\Phi_{L_u P}(t).
+\]
+Indeed the derivative on the inserted exponential contributes $it\lambda(q_h+L_u)$ under integration by parts. The $q_h$ term cancels the derivative of the Gaussian factor. Use first $P=1$, then $P=\tau$. The contribution $i\lambda\Phi_\tau(0)$ is purely imaginary. By conditional Jensen, H\"older and (R4)--(R6),
+\[
+ \begin{split}
+ \|\Re\Phi_1(1)-e^{-q_h\lambda^2/2}\|_2
+ &\le \lambda^2\big(\|L_u\|_2+\|\tau^2+D\tau\|_2\big)
+                  +\lambda^3\|L_u\tau\|_2\\
+ &\le C(\lambda^2+\lambda^3)H^2/r^4 .
+ \end{split}
+\]
+Average the frequency $\lambda u$ with law $N(0,jI_d)$, $d=\dim G$, for $j=1,2$. Gaussian Fourier inversion and the triangle inequality give
+\[
+ \left\|\mathbb E[e^{-j|Y|^2/2}\mid\mathcal O_r]-
+              (1+j q_h)^{-d/2}\right\|_2\le C H^2/r^4 .
+\]
+On the exact chart $V(\exp v)=|v|^2/2+O(|v|^4)$ by inversion symmetry. The difference between $B^j$ and $e^{-j|Y|^2/2}$ is bounded there by $C(h/\beta)|Y|^4e^{-c|Y|^2}$. Outside a fixed small chart the word-distance estimate on DXIX.6 and the fourth moment bound give $L^2$ error at most $Ch^3/\beta$. Both errors fit $CH^2/r^4$. Consequently
+\[
+ \operatorname{Var}B=(1+2q_h)^{-d/2}-(1+q_h)^{-d}
+                         +O(H^2/r^4).
+\]
+The leading difference is uniformly positive for $c\le q_h\le C$. Subtract the mean from the $j=1$ estimate and normalize to obtain (R1).

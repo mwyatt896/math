@@ -1,0 +1,69 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XIV}{Which Wilson modes survive a growing scale?}
+A slow prediction can come from the question we ask or from the dynamics itself. This note follows a gauge-invariant question through the Wilson transfer, then returns to the real trace of one elementary plaquette. The main estimates are for the ordinary isotropic Wilson law.
+
+\sub{The main result to review first}
+Let $\beta$ be the inverse coupling and $v$ the spatial volume in sites. On sufficiently large even spatial tori, a growing spatial and temporal observation gives the following upper bound for the full nonvacuum gauge-invariant gap in lattice units.
+\[
+                         m_{\rm lat}\le C\beta^{-1/7}.
+\]
+In fact at least $c v\beta^{-3/7}$ excitations, counted with multiplicities, occur in a band of this order. Separately, for the original real plaquette in periodic infinite-volume limits, the axial inverse correlation length is at most $C\beta^{-1/64}$. The two arguments use different observations and different limiting procedures.
+
+\sub{Reading guide}
+{\renewcommand{\arraystretch}{1.18}\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{2--4} & Physical setting, proof dependencies and limits.\\
+\textbf{5--24} & Independent proposals and what a sparse set of walls retains.\\
+\textbf{25--36} & Interacting cell Hamiltonians at fixed spatial spacing.\\
+\textbf{37--56} & Comparing questions, noisy observations and powered loops.\\
+\textbf{57--65} & The elementary plaquette and individual momentum sectors.\\
+\textbf{66--82} & Reflection, the growing test and spectral counting.\\
+\textbf{83--91} & Shrinking energy windows and the entropy of many probes.\\
+\textbf{92--95} & A quantitative rate for the undifferenced real plaquette.\\
+\textbf{96 onward} & Energy estimate, checks, literature and outstanding questions.
+\end{tabularx}}
+
+\status{Working proofs for independent review. The estimates do not establish nontrivial continuum existence or a positive physical mass gap.}
+
+\pagehead{CDLXIII \quad / \quad 1}{The Wilson operator used in this note}
+Take a rectangular periodic lattice in four dimensions with periods at least four. Let $G$ be a positive-dimensional compact connected Lie group, $\rho$ a faithful unitary representation and $d_\rho$ its dimension. With probability Haar on each positive link, take
+\[
+    V(g)=1-\Re\tr\rho(g)/d_\rho,\quad
+    S=\sum_p V(U_p),\qquad d\mathbb P=Z^{-1}e^{-\beta S}\prod_e dU_e .
+\]
+$U_p$ denotes the ordered plaquette product, once per unoriented face. We use the full periodic law with no sector restriction. A distance with two arguments, $d_\rho(g,h)$, denotes the normalized chordal distance. CDLXVI treats different temporal and spatial couplings explicitly.
+
+\sub{Time transfer}
+On a spatial slice with product Haar let $H$ be the tensor product of convolutions with $e^{-\beta V}$ on the links, $R$ multiplication by the spatial half weight, and $\mathcal P$ vertex gauge averaging. Up to a scalar the transfer is
+\[
+                         T=R H R\,\mathcal P .
+\]
+The half weight is $e^{-\beta\sum_{p\,{\rm spatial}}V_p/2}$. The factors commute with $\mathcal P$. Integrating the temporal links gives this projection. Centrality and the character expansion give positive semidefiniteness of $H$. Strictly positive continuous kernels give compact transfer and a simple positive invariant unit ground vector $h$, of eigenvalue $\lambda_0$.
+
+In $L^2(h^2\,dU)$ the normalized transfer acts as $K f=h^{-1}T(h f)/\lambda_0$. It is reversible and preserves constants. We work on the invariant subspace. An infinite temporal cylinder at fixed spatial volume is obtained by sending the time period to infinity. Indeed the unused transfer powers divided by the corresponding powers of $\lambda_0$ converge in trace norm to the ground projection, since the transfer is Hilbert--Schmidt. Given the slices, the temporal links in separate layers are sampled independently with their normalized Wilson weights.
+
+\pagehead{CDLXIII \quad / \quad 2}{Which steps depend on which estimates?}
+The main route through the note uses the elementary exponential moment bound (G1), reproduced at the back. The earlier investigations of matching and link dynamics place restrictions on candidate proofs. They are not hypotheses of the upper bound.
+
+\sub{From one rectangle to a slow excitation}
+Reflection controls the mean squared error around a narrow strip, giving (P1). This makes the cost of a common color frame proportional to the square root of a length. Integration by parts with moving frames gives (P7), including the terms from changing the transport paths. A filtered inverse of the deterministic Laplacian then gives (P8). Gaussian averaging produces a bounded invariant observation on each of two time slabs. Its covariance is both positive at growing separation and a moment of the physical transfer. This yields (P14).
+
+\sub{Three different continuations}
+The momentum argument (T10) and (P15) locate many levels in a shrinking band in (P16). A separate estimate (P17) retains the exact Gaussian lattice covariance for all temporal separations, leading to the moving-window asymptotic (P19). A third argument, (P20)--(P23), tests how much information a whole spatial array transmits and obtains a lower bound on the thermal trace. It does not need the momentum estimates.
+
+\sub{Return to the original loop}
+For the direct rate (P26) use only (G1), the local frame and variation estimates (P1)--(P6), the moment representation in CDLXIX and the point-source proof in CDLXXVI. The full convergence argument (P4) and the power law in (T4) can also be checked using the quantitative point calculation. Thus neither a gap assumption nor a uniform clustering assumption is used to obtain the rates.
+
+\status{Symbols are local to sections. In particular $T$ may denote translation in the prediction sections, and $S$ denotes the normalized transfer in the spectral sections. The suffix on an equation in an earlier note is always read within that note.}
+
+\pagehead{CDLXIII \quad / \quad 3}{Three scales that must stay separate}
+Let $a_{\rm lat}$ denote the lattice spacing. An energy $E_{\rm lat}$ corresponds to $E_{\rm lat}/a_{\rm lat}$ in physical units. If a Wilson family had a positive physical gap $m$, an expected scaling would be $m_{\rm lat}\sim a_{\rm lat}m$. An upper bound on $m_{\rm lat}$ tending slowly to zero can coexist with this scaling. It can also coexist with much smaller energies.
+
+\sub{What improved over note XIII}
+The independence obstruction there held for each fixed number of intervening slices. CDLXIV allows the number to grow. CDLXV conditions on wall records and controls what crosses the complement. The wall law itself can still carry a slow signal. The small fraction of links retained within each collar need not amount to a reduction relative to a single slice.
+
+CDLXVI treats strong interactions in cells with weak interfaces. CDLXVII prices the loss of one reading under translation and distinguishes it from a slow unrelated variable. CDLXVIII uses observation noise and rules out certain collective readings under explicit frequency hypotheses. None of these arguments presumes the mixing of the marginal wall law.
+
+\sub{What would close the physical argument?}
+A positive gap after reconstruction requires excluding nonvacuum spectrum on a common interval in physical energy. It is insufficient to exhibit many excited states or to show that one family of changing probes assigns little weight to slow modes. One needs estimates for a sufficiently rich family of observables surviving the limit and a valid construction and identification of that limit.
+
+\status{The isotropic spectral estimates use Wilson link variables throughout. The Gaussian fields enter as comparison laws with specified errors. They are not proposed as the interacting four-dimensional theory.}
+

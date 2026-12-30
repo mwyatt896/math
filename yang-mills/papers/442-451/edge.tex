@@ -1,0 +1,92 @@
+\pagehead{CDXLIX \quad / \quad 1}{Find the spectrum of the joint signal}
+The example in CDXLVIII has a stronger property. For that difference reading on the finite groups, at each fixed $k$ let $\mathcal D_{2k}$ denote the limit, first in $b$, then in $N$. We will prove
+\[
+                        \boxed{\mathcal D_{2k}\sim C k^{-7/2},\qquad C>0.}\tag{T1}
+\]
+The time unit here is the stride of the example. This is a power law in a sequence of positive transfers for which observing either individual cut tells us nothing about the time difference. The example uses finite groups with a growing number of states.
+
+\sub{The root measure}
+Retain $M,Q,a,S_a,\rho=\sqrt3/2$ from CDXLVIII. Let $\mu$ denote the spectral measure of $M$ at the root on the four-regular tree. For normalized adjacency,
+\[
+ d\mu(x)=\frac2\pi\frac{\sqrt{\rho^2-x^2}}{1-x^2}
+               {\bf1}_{|x|<\rho}\,dx .
+\]
+For completeness, remove the incoming edge of one branch and let $g(z)$ be the diagonal of its resolvent $(z-M)^{-1}$. Schur complementation on child subtrees gives $g=(z-3g/16)^{-1}$. At the root the diagonal is $(z-g/4)^{-1}$. Choose $g\sim1/z$ at infinity. Taking the negative imaginary part of the root value at $x+i0$, divided by $\pi$, gives the displayed density. There are no poles outside the interval or atoms at its endpoints. This is the classical regular-tree law.
+
+Put $r=e^{\rho-1}$ and $c_*=\lim c_N>0$. The latter is the tree entry of $e^{M-I}$ at distance one by the same convergent series as before. For $L=N-2k-4$, the trace ratio $\tr Q^L/\tr Q^N$ tends to $r^{-2k-4}$. Indeed the reciprocal is $\omega_L(Q^{2k+4})$ and the tilted spectral measures of $M$ concentrate at $\rho$. Uniform polynomial approximation on $[-1,1]$ justifies this last assertion from the convergence of fixed moments.
+
+\pagehead{CDXLIX \quad / \quad 2}{Conjugating a shell of reduced words}
+Write $\omega$ for the limiting state on fixed words, and define a probability measure $\nu$ by
+\[
+ \int f(x)\,d\nu(x)=\omega(S_a^* f(M) S_a).
+\]
+This exists by taking polynomials first and using the uniform operator bound. Let $p_l(M)$ be the average of the shifts of all reduced words of length $l$. For $l\ge1$ their number is $m_l=4\cdot3^{l-1}$. Multiplication by one letter gives
+\[
+ p_0=1,\qquad p_1=x,\qquad 3p_{l+1}=4xp_l-p_{l-1}.
+\]
+In particular $p_l(\rho)=\phi_l=(1+l/2)3^{-l/2}$. The vectors obtained by applying the averages to the root are uniform on disjoint shells. Thus $\int p_l p_j\,d\mu={\bf1}_{l=j}/m_l$ with $m_0=1$.
+
+For a uniform reduced word $w$ of length $l\ge1$, compute the length of $a^{-1}wa$. Each end cancels with probability $1/4$. Both cancel with probability
+\[
+ b_l=\tfrac1{16}\left(1-\frac{2+(-1)^l}{3^{l-1}}\right).
+\]
+Indeed the letter transition is uniform except for the inverse of the previous letter. It acts on centered letter functions as minus the inverse permutation divided by three. Raise to power $l-1$ and use the entry from $a$ to $a^{-1}$ times $1/4$. In particular $b_1=b_2=0$.
+
+The three possible lengths now give, for $l\ge1$,
+\[
+ \begin{aligned}
+ \int p_l\,d\nu
+ &=\tfrac12(\phi_l+\phi_{l+2})+
+       b_l(\phi_{l-2}-2\phi_l+\phi_{l+2})\\
+ &=\tfrac34\phi_l+
+ \frac{(2-l)(2+(-1)^l)}8\,3^{-3l/2}.
+ \end{aligned}
+\]
+Omit the term with negative index at $l=1$. Conjugation changes the state even though each single slice is uniform.
+
+\pagehead{CDXLIX \quad / \quad 3}{The continuous part reaches the edge}
+Orthogonality and the preceding moments determine the entire measure,
+\[
+ \boxed{\begin{aligned}
+ \nu&=\tfrac34\,\delta_\rho+w(x)\mu,\\
+ w(x)&=\tfrac14+
+   \sum_{l\ge1}\frac{(2-l)(2+(-1)^l)}6\,3^{-l/2}p_l(x).
+ \end{aligned}}\tag{T2}
+\]
+Each $p_l(M)$ is an average of unitaries, so $|p_l(x)|\le1$ on the support of $\mu$. Thus the series converges uniformly there. The resulting finite signed measure has exactly the required moments including total mass, and polynomial density on $[-1,1]$ proves equality.
+
+For an independent expression use the generating function
+\[
+ P(z)=\sum_{l\ge0}p_l(x)z^l=\frac{1-xz/3}{1-4xz/3+z^2/3}.
+\]
+At $z=\pm1/\sqrt3$ insert $2(P(z)-1)-zP'(z)$ with weights $1/3,1/6$ and add $1/4$. Simplification gives
+\[
+ w(x)=\frac{(1-x^2)(x^2+5\sqrt3\,x/9+25/12)}
+                   {2(x^2-25/12)^2}.
+\]
+In particular $w(\rho)=33/128$. The denominator is bounded away from zero on the spectral interval and the quadratic in the numerator has negative discriminant. The continuous part is strictly positive throughout the interior and has one quarter of the total mass.
+
+\sub{The time difference}
+In the limiting state $Q$ acts by $r$ on either outer side of an expectation. For example $|\omega(D(Q-r))|^2\le\omega(DD^*)\omega((Q-r)^2)=0$. This does not permit moving $Q$ through $S_a$. The commutator in the transfer trace removes the atom in (T2) and retains the continuous part right up to the edge.
+
+\pagehead{CDXLIX \quad / \quad 4}{The signal decays by a power law}
+Using $B=c_N(S_aQ-QS_a)$ in the trace of CDXLVIII, approximate every exponential by a polynomial before taking the ordered limits. The outer factors contribute $r$, so
+\[
+ \mathcal D_{2k}=\frac{c_*^2}{r^2}
+       \int_{-\rho}^\rho e^{-2k(\rho-x)}
+           (1-e^{-(\rho-x)})^2 w(x)\,d\mu(x).
+\]
+Set $y=\rho-x$. The root density contributes
+$8\sqrt{2\rho}\,y^{1/2}/\pi$ to leading order. The squared time difference contributes $y^2$, and $w$ contributes $33/128$. Substitute $z=2ky$ and apply dominated convergence. Indeed after extracting $y^{5/2}$ the remaining factor extends continuously to the closed interval. This gives
+\[
+ \boxed{\lim_{k\to\infty}(2k)^{7/2}\mathcal D_{2k}
+  =\frac{c_*^2}{r^2}\,\frac{8\sqrt{2\rho}}{\pi}\,
+                  \frac{33}{128}\,\Gamma(7/2)>0.}\tag{T3}
+\]
+
+\sub{What this rules out}
+The law has positive kernels, a positive self-adjoint transfer, bounded observations and a sublinear centered pressure difference. Any proposal inferring exponential decay from these properties and the vanishing of each single-slice prediction fails on this example. A joint observable of the two cuts can still distinguish states even when their individual marginals coincide for the two alternatives.
+
+The sequence varies the finite group with the period. It supplies neither the spatial locality nor the representation content of the four-dimensional Wilson model. The next test keeps the joint record and asks whether it supports a binary observation that remains predictive of the field while changing very little along the path.
+
+\status{The limiting statement concerns a specific periodic observable in the indicated ordered limits. It is stronger than a strictly positive lower bound at fixed separation. It does not identify the first eigenvalue of each finite quotient.}

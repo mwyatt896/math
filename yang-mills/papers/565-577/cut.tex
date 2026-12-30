@@ -1,0 +1,112 @@
+\pagehead{DLXXV \quad / \quad 1}{A signed error on a genuine pair of cuts}
+The sufficient condition in XXII, DLXIV.2 uses variation on every diagonal line, even at angles much smaller than $1/r$. Here that condition fails on a local Gaussian system with the actual cut projections. It passes the scalar axial sign tests, local leading coefficient and compact subtraction tests below. It is anisotropic between the chosen plane and its complement, symmetric under exchanging the two tested axes. This does not refute a Wilson estimate.
+
+Use coordinates $(t,x,y,z)$, spatial lengths $L,M,M$ rounded to multiples of four, $L\sim r^{11/10}$ and $M\sim r^5$. Take time length $T$ divisible by both and then infinite time at fixed $r$. Write $q_j=2-2\cos k_j$, $a=q_t+q_x$, $c=q_y+q_z$, $Q=a+c$, $\mu=1/L$. Give a real Gaussian field $Z$ the precision
+\[
+              \mu^2+a+M^4 c .
+\]
+All couplings are finite and nearest neighbor. The transverse uniform reading $\Phi(t,x)=M^{-1}\sum_{y,z}Z(t,x,y,z)$ has precision $\mu^2+a$. Using positive Laplacians, put
+\[
+       W'=\epsilon(\Delta_t+\Delta_x)Z,\qquad
+       D'=W'+\sqrt\kappa\sum_{e\ni v}\eta_e
+\]
+at vertex $v$, with independent standard Gaussian marks on unoriented edges, independent of $Z$. Take $0<\epsilon^2<\kappa$ bounded above and away from zero. Each cut reveals the field on that layer. The independent marks need no conditioning, or one can reveal tangential marks. The two strips are independent given their boundaries. Exchanging $x,t$ fixes the near boundary and translates the far one as in DLIII.3.
+
+\pagehead{DLXXV \quad / \quad 2}{An exact lower bound at the first stage}
+Use transverse frequency zero. The lag-$k$ covariance on the diagonal line for $\Phi$ is
+\[
+ A_L(s,k)=\frac1L\sum_{u\in 2\pi\mathbb Z/L\bmod 2\pi}
+ \frac{e^{-iku}}{\mu^2+4-2\cos(s-u)-2\cos u}.
+\]
+Write $h'_n=\Re(e^{ins}a'_{2n})-J'_n$ as in (H1). At $40r\le n<L/4$, the exact line coefficients and single-layer projection give
+\[
+ a'_{2n}=\epsilon^2\mu^4 A_L(s,2n),\qquad
+ J'_n\ge\epsilon^2\mu^4|A_L(s,n)|^2/A_L(s,0).
+\]
+Indeed $a^2/(\mu^2+a)=a-\mu^2+\mu^4/(\mu^2+a)$. Contact terms vanish at these lags. The cross coefficient of the reading with the field at either near cut has modulus $\epsilon\mu^2|A_L(s,n)|$ by the first power identity. Projection onto this one linear reading proves the inequality.
+
+Uniformly for bounded $\sigma$, if $k/L\to w$ then
+\[
+ L^{-1} A_L(\sigma/L,k)\to
+ G(\sigma,w)=\sum_{j\in\mathbb Z}
+ \frac{e^{-2\pi i wj}}{1+(\sigma-2\pi j)^2+(2\pi j)^2}.
+\]
+Centered indices admit majorant $(1+16j^2)^{-1}$. At $\sigma=2\pi$, $G(\sigma,1/2)=0$ by $j\mapsto1-j$. In $G(\sigma,1/4)$ the terms $j=0,1$ have combined modulus $\sqrt2/(1+4\pi^2)$. The remaining absolute sum is at most $1/(4\pi^2)$ by telescoping $\sum_{j\ge1}1/[j(j+1)]$.
+
+Thus at $n=L/4-1$, $h'_n\le-c_1L^{-3}$ on $|Ls-2\pi|<c_2$ for fixed positive constants. The grid mean of $|h'_n|$ is at least $c_3 L^{-4}$ for all sufficiently long rings.
+
+\pagehead{DLXXV \quad / \quad 3}{Which positivity tests survive?}
+At every momentum
+\[
+ S_{D'D'}=\kappa(16-Q)+\epsilon^2\frac{a^2}{\mu^2+a+M^4c}.
+\]
+Along $t$ or $x$, put $m=\mu^2+M^4 c$. The rational term divided by $\epsilon^2$ equals $a-m+m^2/(a+m)$. Its negative lag-one contact is absorbed by the mark term since $\kappa>\epsilon^2$. Along $y,z$ the rational term is already a positive reciprocal of an affine function of the axial Laplacian times a nonnegative number. Thus in every axis the separated scalar coefficients are positive exponential mixtures plus a nonnegative lag-one term. On rings use both cyclic images. This is a covariance statement. The actual second difference has width two.
+
+The centered marks have zero prediction from any sufficiently remote exterior. The part $W'$ obeys
+\[
+ S_{W'W'}(0)=0,\quad S_{(D'-W')W'}=0,\quad
+              \E |W'|^2\lesssim M^{-2}.
+\]
+The zero transverse mode contributes at most $8\epsilon^2/M^2$ to the local variance. Every other mode has $M^4c\gtrsim M^2$. In particular the added long-range covariance is $o(r^{-8})$ locally. Yet at spatial momentum zero the time covariance for $n\ge2$ is
+\[
+ \frac{\epsilon^2\mu^4 e^{-n\omega}}{2\sinh\omega},
+              \qquad \cosh\omega=1+\mu^2/2.
+\]
+The corresponding positive lag measure has mass of order $L^{-3}$. For $b=r^{4/5}$ this term alone diverges after multiplication by $b^5$ on a band starting at zero. Its rescaled energy tends to zero.
+
+\status{The lower bound on the signed cost came from $s\asymp1/L$, below $1/r$. It does not exclude an estimate that keeps the angular restrictions.}
+
+\pagehead{DLXXV \quad / \quad 4}{Restore the separated scalar coefficient}
+Add $2d$ independent real scalar fields $\phi$ of precision $\mu^2+Q$ to the product law. For each field take half the centered square of every forward edge difference. In a cell sum the 32 edge readings with weight $1/8$. Write $D^0$ for the sum over fields. The cell is even under each axial reversal and symmetric under $x,t$ exchange. A Gaussian slice transfer is positive by convolution and positive half weights. The insertion is symmetric and has width one.
+
+Let $\chi^0$ be its infinite-time susceptibility. Summing over all cells counts every edge once. Wick's formula gives
+\[
+ \chi^0=d\int(Q/(\mu^2+Q))^2\le d
+\]
+with the uniform spatial and temporal Fourier average. Take $\kappa=(3d/2-\chi^0)/16$ and $\epsilon^2=d/64$. Hence the total $D=D^0+D'$ has susceptibility $3d/2$ and positive axial lag measures. This matches a number, without claiming a Wilson pressure identity for this reading.
+
+At separation $1\ll n=o(L)$ the leading gradient covariance in four dimensions at displacement $z$ is
+\[
+ \frac{I-4zz^\top/|z|^2}{2\pi^2 |z|^4}.
+\]
+Indeed the scaled differentiated Green multiplier tends to $k_i k_j/|k|^2$, giving the negative Hessian of $1/(4\pi^2 |z|^2)$. The squared numerator has trace $12$. Wick's formula supplies a factor $1/2$ for each of the $2d$ fields. Thus the scalar covariance has leading coefficient $3d/(\pi^4 |z|^8)$, with the offsets of the cell edges negligible. Uniformly through $20r$ it is bounded by $C(1+n)^{-8}$, also after adding $D'$. We justify the Green bounds and estimate the contribution to the cut error next.
+
+\pagehead{DLXXV \quad / \quad 5}{Control of the background subtraction}
+For the scalar massive lattice Green kernel $G_\mu$ on infinite space, any fixed $j,N$ give
+\[
+ |\nabla^j G_\mu(z)|\lesssim_{j,N}
+   (1+|z|)^{-2-j}(1+\mu|z|)^{-N}.
+\]
+Indeed a smooth dyadic frequency piece of size $h$ down to $\mu$, including a final ball, costs $C h^{2+j}(1+h|z|)^{-N-3-j}$ by rescaling and integration by parts. Sum these estimates. They justify inversion in the preceding scaling limit by truncating the rescaled frequencies to fixed annuli first. Periodic images of second derivatives cost $O(L^{-4})$ locally since $\mu L=1$.
+
+At radius $R=r$ or $R=\lfloor L/500\rfloor$ let $f$ be the endpoint difference of a unit edge. Put $A=\mu^2+\Delta$ for the four-dimensional scalar precision and
+\[
+ g=\chi_R G_\mu f,\qquad e=f-Ag,\qquad T_e=\ip{e}{\phi}
+\]
+with smooth cutoff one through $3R$ and zero beyond $5R$. Use a local lift for $g$. The Gaussian reading $\ip{Ag}{\phi}$ is independent of the exterior beyond $6R$ since its covariance there is zero. Its correlation with $T_e$ only gives a constant in the prediction of the square. Thus replacing all edge differences by $T_e$ in centered squares gives a local residual $W^0_R$ with the same exterior prediction.
+
+The coefficient $e$ is a cutoff commutator of sup norm $O(R^{-5})$, with each difference gaining $R^{-1}$ by the Green bound. At low frequencies $|\widehat e|\le C(|k|+(\mu^2+Q)R)$ since $\|g\|_1\lesssim R$. At higher frequencies sum differences of the commutator. Consequently
+\[
+ \frac{|\widehat e|^2}{\mu^2+Q}\lesssim_N (1+R|k|)^{-N}
+\]
+for any fixed $N$, using $\mu R\le1$.
+
+\pagehead{DLXXV \quad / \quad 6}{Why genuine projections do not save the test}
+Convolving the preceding envelopes by Wick's formula and summing the fixed cell offsets gives
+\[
+ S_{W^0_R W^0_R}(k)\lesssim_N
+                   R^{-4}(1+R|k|)^{-N}.
+\]
+Use circular frequency distances. All mesh spacings are $O(1/R)$, and at least one factor has distance at least $|k|/2$. The absolute mixed spectrum with $D^0$ is $O(R^{-4})$ by the same convolution, since unfiltered gradient multipliers divided by $\sqrt{\mu^2+Q}$ are bounded. Together with page 3 this proves for $W=W^0_r+W'$ the estimates
+\[
+ \|W\|_2\lesssim r^{-4},\qquad
+ \sup |S_{(D-W)W}|+S_{WW}(0)\lesssim r^{-4}.
+\]
+The difference of the two autocovariances vanishes outside the $20r$ cube by two exterior conditionings. These bounds hold independently of any coupling label.
+
+At $n=L/4-1$, all the cuts used for $J_n$ and the other reading for $a_{2n}$ are farther than $20R$ away for $R=\lfloor L/500\rfloor$. Replace the background by $W^0_R$ in those quantities. Its line norm squared, averaged over $s$ at transverse frequency zero, is at most $C R^{-6}$ by summing the envelope over the two angles of the plane. Hence the mean of $|h_n^0|$ is $O(L^{-6})$ by projection contraction and Cauchy--Schwarz. The product law with all field values on the cuts gives $h_n=h_n^0+h'_n$ exactly. The signed variation in DLXIV.2 dominates $|h_n|$ by telescoping. Thus on every sufficiently long ring
+\[
+ V_1\gtrsim L^{-4},\qquad
+         r^6 V_1\gtrsim r^6/L^4\longrightarrow\infty.
+\]
+\status{This rules out the unrestricted variation bound from the listed scalar and first-cut tests alone. Other axes of exchange, a different order of cuts, smaller angular sets and the Wilson action remain distinct questions.}

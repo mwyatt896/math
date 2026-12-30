@@ -1,0 +1,134 @@
+\pagehead{DXCVIII \quad / \quad 1}{Keep all four positions in the covariance}
+Take the stationary Wilson cylinder of XXIV with $B=\sqrt\beta\ge t^{1.90}$ and even spatial periods $L_i\ge C_*t$. Fix $A,D<\infty$ and $c>0$. For $1\ll r\le A t$, take two axis boxes in a common lattice lift of joint diameter at most $Dr$ and mutual distance at least $cr$, in sup norm. Choose $C_*$ sufficiently large for the fixed enlargements below. For each box use its own coordinate tree, with root inside and fixed axis order. Each pair uses one common frame throughout its box.
+
+Write $X_i$ for a scaled face log in that frame as in XXIV, DLXXVIII. Choose faces $i,j$ in the first box and $k,l$ in the second. Repetitions within a box are allowed. With deterministic adjoint-invariant bilinear forms $S,T$ of norm at most one, set
+\[
+        U=S(X_i,X_j)^\circ,\qquad V=T(X_k,X_l)^\circ .
+\]
+Here the circle subtracts the Wilson mean. Use a real orthonormal color basis and allow complex coefficients. Let $P_{ij}$ denote the infinite-lattice kernel of $P=dd^*G_0$ with the indicated orientations and positions. With $[S,T]=\sum_{u,v}\overline{S_{uv}}T_{uv}$, we obtain
+\[
+ \boxed{\begin{aligned}
+  \E[\overline U V]
+    &=[S,T]P_{ik}P_{jl}+[S,T^\top]P_{il}P_{jk}\\
+    &\quad+O\big(r^{-8-.019}+r^{-4}t^{-4}\big).
+ \end{aligned}}                                                    \tag{W1}
+\]
+For two color inner products both coefficients are $d$, the Lie algebra dimension. These are ordinary spacetime covariances. If a transfer pairing uses the reflection of one reading, its orientation and time reversal must be included in that reading.
+
+\status{At $r\asymp b=o(t)$ the error is $o(b^{-8})$ uniformly. The four face positions can move independently within their boxes. Replacing a whole box by its center would generally change the leading term.}
+
+\pagehead{DXCVIII \quad / \quad 2}{Localize each of the two factors}
+Put $s=\lfloor\epsilon r\rfloor$ with fixed $\epsilon>0$ small enough that $s\le t$ and the two boxes enlarged by $20s$ on all sides remain separated by at least $cr/2$. Let $\mathcal O_1,\mathcal O_2$ be the link exteriors of these enlarged boxes. We may enlarge the omitted boxes further if their boundary collars remain mutually separated. All constants may depend on this fixed geometry.
+
+Extend each coordinate tree in its own lift with the same root and order. Use translates of one smooth cutoff $\chi_s$ equal to one through $3s$ and zero past $5s$ about each label $i$. Set
+\[
+ g_i=\chi_s G_0\delta_i,\quad e_i=\delta_i-\Delta g_i,\quad
+ T_i=\langle e_i,X\rangle,\quad
+ U'=S(T_i,T_j)^\circ ,
+\]
+and define $V'$ likewise in the other tree. The array $e_i$ has sup norm $O(s^{-4})$ on its transition shell and vanishes elsewhere. The smooth-test estimate of XXI (C1) in the form XXII, DLVI.1 therefore gives $\|T_i\|_m\lesssim_m s^{-2}$ at each fixed finite moment order. Indeed that estimate ranges over arbitrary deterministic coefficients of this size in a fixed multiple of the $s$ box, with the root in that larger box. The multiple here may depend on $D/\epsilon$.
+
+We use the quadratic case of XXIV (C8), retaining the two distinct defect stencils:
+\[
+ \boxed{\begin{aligned}
+      \|U'\|_2+\|\E[U\mid\mathcal O_1]\|_2&\lesssim r^{-4},\\
+      \|\E[U-U'\mid\mathcal O_1]\|_2&\lesssim r^{-4-.05}.
+ \end{aligned}}                                                   \tag{W2}
+\]
+The same bounds hold in box two. We give the support and error details because the face separation here can be of order $r$, larger than the initial range in the statement of (C8).
+
+\pagehead{DXCVIII \quad / \quad 3}{Why the expansion fits each box}
+Pair the first product with a centered unit second-norm exterior test. Use the integration rule of XXIII, DLXXII.8--12 with the original two slots at radius $s$, and all newly active slots at $R=\lfloor s^{.85}\rfloor$. The finite stopping rule discards at 300 positive orders on new slots or the first Taylor remainder of order 20. Each original slot can be selected only once. Each such step enlarges the current coordinate box by at most $5s+O(1)$, and all other steps together by $O(R)=o(s)$ since the number of steps is fixed. The paths and strips stay between the root and those enlarged coordinates. No derivative reaches the test.
+
+Each strip has length $O(s)$ with a geometry-dependent constant. The absolute sums for a positive order $n$ are at most $C_n\rho(s/B)^n$ on a replacement of one slot at radius $\rho$, and $C_n(s/B)^n$ on a derivative hit. Thus the two original costs together are at worst $O(s^{.20})$, and each new positive step saves $.05$ in the exponent. The discarded terms cost $O(s^{-10})$ by the fixed moment estimates. Untouched terminal defects can be summed before taking norms. Each costs $O(R^{-2})$ or better in every required moment. For a radius-$R$ defect far from the root, use (Y2) of XXII at scale $O(s)$ with coefficient two-norm $O(R^{-2})$ to move to a nearby tree, then apply DLVI.1 there. The common connector preserves the vector norm.
+
+Constant terms vanish against the centered test. A surviving single slot vanishes by invariance and simplicity. One may first average the exterior test over simultaneous global color rotations, since the input is invariant. With no positive steps the only nonconstant terminal is the pair of radius-$s$ readings. Three or more surviving slots cost $O(s^{.20}R^{-6})$. It remains to check two survivors when a positive step occurred.
+
+\pagehead{DXCVIII \quad / \quad 4}{The first contraction and the second collar}
+A positive derivative hit or a first-order replacement without a strip saves at least $.90$ against the crude bound $s^{.20}R^{-4}$. A replacement of order at least two costs $O(s^{-.80})$ on an original in place of $O(s^{.10})$, or $O(s^{-.95})$ on a new slot. All these bounds suffice.
+
+Otherwise each positive step is a first-order strip replacement and increases degree by one. To end with two slots requires a zero-order contraction. At its first occurrence at least one of the contracted slots was generated, as a contraction of both original slots before any positive step would terminate. Its kernel is bounded by $C(1+|x-y|)^{-4}$. Sum the later generated label with that kernel as on XXIII, DLXXII.12, after taking uniform row bounds on subsequent operations. A strip sum costs $O(1)$ instead of $O(s)$. An incidence sum costs $O(1)$ instead of $O(\rho)$ by square summability of the two kernels. A defect costs $O(R^{-4}\log(2s))$ instead of $O(1)$. In a sibling pair sum the strip last in birth order, hence first in elimination. This saves at least a factor $R$ throughout, giving $O(s^{.20}R^{-5})=O(s^{-4-.05})$. This proves (W2) by duality and the product norm bound.
+
+Write $V_{\rm out}=\E[V\mid\mathcal O_2]$. By the Wilson conditional integral it has a version supported on the second boundary collar, hence measurable in $\mathcal O_1$. Also $U-U'$ and $U'$ are measurable in $\mathcal O_2$. Consequently
+\[
+ \begin{aligned}
+ \E[\overline U V]-\E[\overline{U'}V']
+   &=\E[\overline{\E[U-U'\mid\mathcal O_1]}\,V_{\rm out}]\\
+   &\quad+\E[\overline{U'}\,\E[V-V'\mid\mathcal O_2]]\\
+   &=O(r^{-8-.05}).
+ \end{aligned}
+\]
+Both factors now contribute four inverse powers. There is no independence assumption between the collars.
+
+\pagehead{DXCVIII \quad / \quad 5}{Rotate each pair together}
+For $r\ge c_0t$ with fixed $c_0>0$, page 4 gives the required $O(r^{-8})$ bound and each cross kernel is $O(r^{-4})$. This proves (W1) there since $(r/t)^4\ge c_0^4$. Now take $r<c_0t$, with $c_0$ small enough that the combined support lies within the $t$ box about a common root.
+
+Use $f_i=r^2 e_i$ and similarly for the three other labels. These arrays have sup, two- and one-norms $O(r^{-2}),O(1),O(r^2)$ respectively. First carry both readings of one pair to the common root by the same coordinate connector. This leaves their invariant bilinear form exactly unchanged, even though the connector is random. Apply XXII (Y2) to each normalized reading to replace the transported tree by the common coordinate tree, at cost $O_m(r^{-.17})$. All tree paths and connectors fit the $O(r)$ box. The normalized readings before and after the replacement have bounded fixed moments by page 2. Thus the centered product covariance in these units changes by $O(r^{-.17})$ by H\"older. We never rotate the two readings independently inside a bilinear form.
+
+\sub{Use the far cutoff for all four readings}
+For a single-color normalized reading $L_f=\langle f,X\rangle$ in this tree put
+\[
+ G_f=\chi_t G_0 f,\quad a_f=d^*G_f,\quad
+ R_f=\langle f-\Delta G_f,X\rangle,\quad
+ \eta=r^{1.89}/B,\quad \theta=r/t .
+\]
+Here $\chi_t$ is about the common root. Let $D_f$ be the divergence-free common-tree variation with array $a_f$ in the indicated color. The estimates of XXIII (U2) apply with these displaced tests. We record the required bounds on the next page.
+
+\pagehead{DXCVIII \quad / \quad 6}{Evaluate the smooth moments}
+For the Wilson exponent $M$ and at each fixed moment order,
+\[
+ \begin{aligned}
+ \|R_f\|_m&\lesssim_m\theta^2,\qquad
+ \|L_f-D_f M-R_f\|_m\lesssim_m\eta,\\
+ \|D_f L_{f'}-\langle f',P f\rangle\|_m&\lesssim_m\eta,\qquad
+ \|D_f R_{f'}\|_m\lesssim_m\theta^4+\eta .
+ \end{aligned}                                                     \tag{W3}
+\]
+The pairing includes the color inner product. Indeed the far defect has sup norm $O(r^2/t^4)$. The arrays $a_f,dG_f$ cost $O(1/r)$ on the inner $O(r)$ box and $O(r^2/l^3)$ on dyadic shells $l$ outside it. Thus XXII (Y6) sums to $O(r^{1.89}/B)$. The local derivative has $da_f=Pf$ on the reading supports and errors $O_m((r^{1.53}+1)/B)$ from direct insertions and path rotation. On the far shell $da_f=O(r^2/t^4)$, giving $O(\theta^4)$ against the far defect. The direct error costs $O_m(\theta^4 t^{1.53}/B)$. The path generator there is a deterministic signed sum in the chosen color bounded by $Ct/(rB)$. Multiplying the defect coefficients and using DLVI.1 costs $O_m(\theta/B)$, as in XXIII, DLXXI.3.
+
+For a product $Y$ of one or three normalized readings,
+\[
+                    |\E[R_f Y]|\lesssim\theta^4+\eta.
+\]
+Indeed replace one factor by $D_{f'}M+R_{f'}$ plus its error. The two defects cost $O(\theta^4)$. Integrate $D_{f'}$ onto the other factors. A hit on the far defect uses (W3), and a hit on a reading gives a bounded deterministic contraction times the same expression with two fewer factors, plus $O(\eta)$. This proves the estimate by induction. Integrating one ordinary reading now gives the second and fourth Gaussian moment formulas with error $O(\theta^4+\eta)$. Since $\eta\le r^{-.01}\theta^{1.90}$, weighted arithmetic-geometric mean gives $\eta\lesssim r^{-.019}+\theta^4$.
+
+\pagehead{DXCVIII \quad / \quad 7}{The continuum kernel at the individual faces}
+The two within-box contractions cancel on centering, using the second-moment estimate at the same accuracy. For labels in different boxes,
+\[
+ \langle f_i,Pf_k\rangle=r^4 P_{ik}.
+\]
+Indeed expand $e_i=\delta_i-\Delta g_i$ and $e_k=\delta_k-\Delta g_k$ on the infinite lattice. Every correction vanishes by support separation since $P\Delta=\Delta P=dd^*$ and $\Delta P\Delta$ have finite range. This requires no separation of $i$ from $j$ or of $k$ from $l$. The two cross contractions give exactly the two color coefficients on page 1. Undoing the normalization multiplies the error by $r^{-8}$. This proves (W1).
+
+Let $x_i$ be the base of face $i$ in the lift and $\alpha_i$ its signed two-form basis vector. For $z\ne0$ put
+\[
+  \mathcal P(z)=\frac{\bigwedge^2(I-2zz^\top/|z|^2)}{\pi^2|z|^4},
+ \qquad p_{ik}=\alpha_i^\top\mathcal P(x_i-x_k)\alpha_k .
+\]
+By XXIII, DLXXI.5, $P_{ik}=p_{ik}+O(r^{-5})$ uniformly, including bounded changes to face centers. Thus (W1) holds with these continuum entries and the same accuracy. In particular, for $r=b=o(t)$ and $x_i/b\to z_i$ for each of the four labels,
+\[
+ \begin{aligned}
+ b^8\E[\overline U V]&=[S,T]p^*_{ik}p^*_{jl}
+                +[S,T^\top]p^*_{il}p^*_{jk}+o(1),\\
+ p^*_{ik}&=\alpha_i^\top\mathcal P(z_i-z_k)\alpha_k .
+ \end{aligned}                                                      \tag{W4}
+\]
+Here the star labels the rescaled positions. Equivalently one can use the current positions $z_i=x_i/b$ in this formula with uniform error $O(b^{-.019}+(b/t)^4)$. The absence of a cross collision keeps the kernel continuous.
+
+\pagehead{DXCVIII \quad / \quad 8}{Sums of letters and local errors}
+For each box take a finite sum $A_1$ or $A_2$ of the corresponding centered products. Include any deterministic complex coefficients in their tensors and let $M_j$ bound the sum of the tensor norms in box $j$. The number of terms may grow. The two cross products on page 1, summed over all pairs of terms using the continuum entries on page 7, define $\mathcal W(A_1,A_2)$.
+
+One may include additional centered local errors $D_j$ in the original boxes provided that, for the same exteriors used on page 2,
+\[
+             \|\E[D_j\mid\mathcal O_j]\|_2
+                       \le C M_j r^{-4-\kappa},\qquad \kappa>0 .
+\]
+Under these hypotheses, with $\delta=\min(.019,\kappa)$,
+\[
+ \boxed{\begin{aligned}
+ &\left|\E[\overline{(A_1+D_1)}(A_2+D_2)]-\mathcal W(A_1,A_2)\right|\\
+ &\hspace{14mm}\lesssim M_1 M_2\big(r^{-8-\delta}+r^{-4}t^{-4}\big).
+ \end{aligned}}                                                   \tag{W5}
+\]
+Indeed sum the uniform bound (W1) by the triangle inequality. Each term involving a $D_j$ can be paired after conditioning each factor on its own exterior, by the two collar steps on page 4. The other projected factor costs at most $C M_{3-j}r^{-4}$ by (W2) and the hypothesis. This also explains why the size of the error in the full process norm need not be small.
+
+\status{The local error estimate must hold for separated conditioning regions. If it is known only beyond a larger distance, the boxes must allow that extra room. No bound on the sum over all displacements follows from a single pair of boxes.}

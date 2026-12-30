@@ -1,0 +1,69 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XVIII}{Moments of Wilson arrays}
+Can a slow excitation be recovered by pooling many individually weak readings of a spatial Wilson loop? The uniform average was left open in XVII. Here we separate three versions of the question.
+
+\sub{An ordinary energy measurement}
+Take squares of side $h$ at $N$ separated sites and measure $B=\exp[-\beta V(W)/h]$ on each. Center and normalize to get $F$. Under the finite-cylinder hypotheses on the next page our argument gives
+\[
+ \boxed{\begin{aligned}
+ \big|\widehat C_0(q)-1\big|&\le C(h^{-2}+Nh^{-10}),\\
+ 0\le\widehat C_{20h^2}(q)&\le C Nh^{-10}.
+ \end{aligned}}
+\]
+Here $\widehat C_t$ is the covariance at time lag $t$ of the normalized spatial Fourier sum. The bounds hold at every momentum, including zero. They give vanishing slow overlap for $N=o(h^{10})$ and $h^2=o(b)$, with $b$ the number of steps in a physical stride. The proof enlarges the region used for prediction while keeping the observed loop fixed. See DXVIII--DXIX.
+
+\sub{What the next cancellation reveals}
+For $N=o(h^{20})$ and $h^2=O(b)$, the slow projections of smooth, rapidly decreasing energy readings are approximated at each momentum by multiples of one reference vector. Equation (15) on page 37 specifies the multiple and bounds the error. The reference vector may itself be small.
+
+\sub{Two ways of changing the observation}
+A fixed signed combination of energy cutoffs, chosen for any prescribed polynomial volume range, cancels a finite list of Gaussian moments (DXX). A different construction allows arbitrary nonlinear use of sufficiently high powers of the loop classes, even on exponentially large grids (DXXI). Neither result transfers to the original cutoff by dropping the transformation.
+
+\status{Working proof for review. These are finite-lattice estimates with inputs from XVII. Arbitrary volume at fixed probe, unrestricted collective recovery, the physical gap and nontrivial continuum existence remain open.}
+
+\pagehead{DXIV \quad / \quad 1}{The physical experiment}
+Use even periodic spatial sides $L_i$ and infinite discrete time. Fix a compact connected Lie group of positive dimension $d$ with simple Lie algebra and a faithful unitary representation $\rho$. Write
+\[
+ V(U)=1-\Re\tr\rho(U)/d_\rho,\qquad S=\sum_p V(U_p).
+\]
+On a finite ring the law is proportional to $\exp(-\beta S)$ times product Haar. Take the infinite-time limit at fixed spatial size and $\beta$. On full spatial slices the positive Wilson transfer $T$ includes half spatial weights, temporal convolution and gauge projection. With unit positive ground state $\psi$ set
+\[
+ Ku=\psi^{-1}T(\psi u)/\|T\|,\qquad \pi=\psi^2\,\dd U.
+\]
+This reversible Markov operator has spectrum in $[0,1]$. We use $K$ for physical time throughout, and $\Pi_E$ for the spectral projection on $0<-\log K\le E$. The exponent $E=1/b$ is in fine lattice units. These are the conventions of XVII, DIV.
+
+\sub{The array}
+Let $h$ be a large integer, $k$ fixed, $R=kh$,
+\[
+ \beta\ge h^{14},\qquad L_{\min}\ge100\max(h^{7/2},R^2).
+\]
+Translate a single spatial patch on a periodic rectangular grid $\Lambda$ in $l\le3$ axes, $N=|\Lambda|=\prod N_i$, $L_i=N_iD_i$, $N_i\ge2$, $D_i>12R$ on active axes. Use at most $k$ intervals per axis of lengths in $[h,2h]$. For a bounded centered, gauge-invariant function $F$ of its edge products set
+\[
+ H_q=N^{-1/2}\sum_j e^{-iq\cdot j}\tau_j F,\qquad
+ \Chat_t(q)=\langle H_q,K^tH_q\rangle,\qquad q_i=2\pi n_i/N_i.
+\]
+Inner products conjugate the first argument. For the normalized energy reading on page 1 use $k=1$. Constants can depend on the fixed group, representation, patch size and stated moment orders.
+
+\pagehead{DXIV \quad / \quad 2}{Subtract the unpredictable part first}
+Let $\OO$ be the common exterior of the disjoint link interiors of radius $11R/2$ about the patch roots, as in XVII, DVI. Define
+\[
+ m_j=\E[\tau_j F\mid\OO],\quad \delta=\E|m_0|^2,\quad
+ M(q)=\left\|N^{-1/2}\sum_j e^{-iq\cdot j}m_j\right\|_2^2 .
+\]
+We use XVII (11) under the stationary law. Its squared Hellinger bound against a common patch law gives $\delta\le C_k\|F\|_\infty^2/h^2$ by subtracting the reference mean and then centering. Each conditional kernel is the same as for the exterior of that patch alone. No plaquette meets two interiors, so given $\OO$ the patches are independent. It follows exactly that
+\[
+ \boxed{\Chat_0(q)=\|F\|_2^2-\delta+M(q),\qquad
+              N^{-1}\sum_q M(q)=\delta.}                         \tag{1}
+\]
+All distinct-site covariances of $F$ are covariances of the $m_j$. This is the information behind XVII (19) that its lower bound alone would lose.
+
+\sub{Return to physical time}
+For any integer $a>11R/2$ the full slice $X_a$ is in $\OO$. Nested projections and time reversal give
+\[
+ \Chat_{2a}(q)=\|\E[H_q(X_0)\mid X_a]\|_2^2\le M(q).
+\]
+Use the two slices $X_{\pm a}$ together. Predict by $g(X_{-a})+g(X_a)$. Its squared norm is $2\langle g,(I+K^{2a})g\rangle$, and its pairing with $H_q$ is $2\langle g,K^aH_q\rangle$. Completing the square gives
+\[
+ \left\langle H_q,\frac{2K^{2a}}{I+K^{2a}}H_q\right\rangle\le M(q),
+ \qquad
+ \|\Pi_E H_q\|^2\le\frac{1+e^{2aE}}{2}M(q).                      \tag{2}
+\]
+The single-patch bound was proved with distant auxiliary time boundaries. The two prediction slices here need only lie outside the interiors. This is the spectral version of Appendix I.6.

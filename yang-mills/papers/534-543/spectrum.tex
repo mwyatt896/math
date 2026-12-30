@@ -1,0 +1,222 @@
+\pagehead{DXXXVIII \quad / \quad 1}{Localize the projection before taking momentum}
+There is a fixed-coupling alternative to differentiating the pressure. Use the stationary Wilson cylinder of XIX, with fixed $\zeta>0$, $\beta\ge r^{4+\zeta}$, $L_{\min}\ge C_*r^{1+\zeta}$. For an elementary face $p$ let $E_p=\beta V(U_p)$, and let $D(x)$ be the centered six-orientation cell observation of XIX, DXXVII. A superscript circle means centering.
+
+Assign the six positive faces based at a spatial site $x$ and time zero to the slab $[0,1]$. For spatial weights $w_{xp}$ on these orientations use
+\[
+ U_w=\sum_{x,p}w_{xp} E_{xp}^{\circ},\qquad
+ g_w(X_1)=\E[U_w\mid X_1].
+\]
+For a unit Fourier pattern on the spatial torus tensored with a unit vector of six coefficients write $g_{q}$, suppressing that vector. Set $t=\min(\lfloor b\rfloor,r)$ with $b\ge1$ and $r$ integral. We obtain
+\[
+ \boxed{\|\Pi_{1/b}g_{q}\|^2\le
+  C t^{-5}\prod_{i=1}^3
+   \min\left\{\frac{L_i}{t},\,1+\frac{1}{t|1-e^{iq_i}|}\right\}.}  \tag{S1}
+\]
+A vanishing denominator contributes $L_i/t$. This holds also for the unit Fourier pattern of $D(x)$ itself, including its faces at time one. The estimate is absolute. For the six-face template we will show $\Var U_w\ge c\|w\|_2^2$, so its fractional version follows as well. Different boundary conventions can introduce exact null patterns.
+
+\sub{How the estimate is used}
+Whenever every spatial frequency is separated from zero by at least $1/t$, the squared weight is $O(t^{-5})$ uniformly in volume. For $b\le r$, the frequency range expands toward zero with increasing $b$. The theorem permits a growing peak on the coordinate planes, particularly at the uniform pattern. We will bound its total weight as well.
+
+\pagehead{DXXXVIII \quad / \quad 2}{A local forecast of the elementary action}
+Let $\mathcal O_t$ denote the exterior of a ball of sup radius $11t/2$ around the face corner, as in XIX. Then
+\[
+             \|\E[E_p^\circ\mid\mathcal O_t]\|_2\le C t^{-4}.
+                                                                    \tag{S2}
+\]
+Use the estimates of XIX, DXXVII.1 at radius $t$, whose scale hypotheses hold throughout $1\le t\le r$. For bounded small $t$ use only the rough moments. For large $t$ take as root the face corner and use one color of its scaled log $Z$, the point variation $D_p$ with cutoff through $5t$, and $\tau=Z-D_p(\beta S)$. That calculation gives
+\[
+ \|\tau\|_4\lesssim t^{-2},\qquad
+ \|D_p Z-q_1\|_2+\|D_p^2(\beta S)-q_1\|_2
+                   \lesssim t^{-4}+\beta^{-1},
+ \qquad q_1=1/2 .
+\]
+The variation leaves the exterior fixed. By twice integrating by parts,
+\[
+ \E[Z^2\mid\mathcal O_t]
+   =\E[\tau^2+2D_p Z-D_p^2(\beta S)\mid\mathcal O_t].
+\]
+Subtract the mean, sum over colors and use the $O_{L^2}(\beta^{-1})$ error of the quadratic potential approximation. This proves (S2).
+
+\sub{Why the forecast has finite support}
+The conditional integral defining the forecast involves only the Wilson factors touching the deleted region. The other factors cancel from its ratio. Hence it has a version measurable on a boundary layer of fixed thickness, with width $O(t)$ in every axis. This holds first on long even time rings and passes to the cylinder by testing against exterior cylinder functions. Gauge invariance follows by changing the integrated link variables. Each face may use a separate exterior.
+
+Sum these individual forecasts with the same coefficients as the reading. The full slice at time $1+10t$ is contained in every one of these exteriors, including for the shifted faces of a cell. By nested conditional expectation this sum predicts the same function on that slice as the original reading. Its squared norm therefore dominates $\|K^{10t}g_w\|^2$ by the Markov property.
+
+\pagehead{DXXXVIII \quad / \quad 3}{The signed geometric tail on one axis}
+Consider any bounded gauge-invariant slab reading $Y$ of spatial width $w\ge1$ in one axis, with arbitrary transverse and temporal support of finite extent. On this axis use period $L=ND$, pitch $D$ and $q=2\pi m/N$. Let $Y_q$ denote its unit Fourier sum. We claim
+\[
+ \|Y_q\|_2^2\lesssim \|Y\|_2^2\,
+       \min\{N,1+w/D+|1-e^{iq}|^{-1}\}.                            \tag{S3}
+\]
+In particular $w$ may exceed the pitch and no parity of $Y$ is required.
+
+The trivial bound is $N\|Y\|_2^2$. Expand the norm as a Fourier sum of the correlations at displacements $jD$. The terms with circular distance at most $w$ each cost $\|Y\|_2^2$, and there are at most $1+2w/D$ such terms. If the remaining interval is nonempty, work first on a long even time ring and use XVII, DXI.2. For $w<jD<L-w$ the correlations have the form
+\[
+ Z^{-1}\sum_{a,b} \overline{A_{ab}} A_{ba}
+       \lambda_b^{jD-w}\lambda_a^{L-jD-w},
+ \qquad Z=\tr P^L,
+\]
+in a real eigenbasis of the positive spatial transfer $P$, where $A$ is the insertion through width $w$. With weight $\lambda_a^{L-2w}/Z$ the sum of the absolute coefficients is at most $\E_{\rm ring}|Y|^2$. Indeed Cauchy--Schwarz gives the geometric mean of the two traces obtained by pairing $A$ with its adjoint in both orders, divided by $Z$. Each is bounded by the ring second moment by reflection and Cauchy--Schwarz. The same holds with $\lambda_b^{L-2w}$.
+
+Extract the weight with the larger eigenvalue on each pair. The remaining factors on this interval are monotone in $j$ in $[0,1]$, increasing or decreasing according to the ordering. Zero products can be omitted. Abel summation against the phase costs at most $2/|1-e^{iq}|$ for $q\ne0$. Adding the two orderings and passing to infinite time proves (S3).
+
+\pagehead{DXXXVIII \quad / \quad 4}{The time scale and the spatial aperture}
+Apply (S3) successively on the three spatial axes to the one-site forecast of (S2). A normalized Fourier sum in the other axes becomes part of the transverse insertion. It does not enlarge the width in the new axis. At fixed parameters the readings are bounded and their time supports stay finite, so the spatial transfer argument applies at each step. The six orientations cost a fixed factor by Cauchy--Schwarz. The same applies to the 24 translated faces of the cell. The future-slice observation on page DXXXVIII.2 now gives (S1) since on the slow band
+\[
+             \|\Pi_{1/b}g_q\|^2\le e^{20t/b}\|K^{10t}g_q\|^2.
+\]
+
+\sub{Local spatial weights}
+If the unit spatial weights are supported on at most $J$ spatial sites, summing the forecast norms directly gives
+\[
+                 \|\Pi_{1/b}g_w\|^2\le C J t^{-8}.                \tag{S4}
+\]
+In particular every unit pattern in a spatial box of side $Ct$ costs $O(t^{-5})$, including the constant pattern in that box. These statements use no coupling average.
+
+\sub{The unchanged large square}
+The same calculation applies to the variance-one centered square of XIX, DXXIV, of side $h\le t$. Let $H_q$ be its unit sum on a rectangular array with $N_i$ sites and pitch $D_i$ on each active axis. Applying (S3) to its exterior forecast of norm $O(h^3/t^4)$ yields
+\[
+ \boxed{\langle H_q,K^{20t} H_q\rangle
+ \le C h^6 t^{-8}\prod_i
+       \min\{N_i,1+t/D_i+|1-e^{iq_i}|^{-1}\}.}                    \tag{S5}
+\]
+Use the slice at $10t$ for this time-zero reading. For three active pitches at least $12h$, the bound is $O(h^3/t^5)$ if $|1-e^{iq_i}|\ge h/t$ in every axis. At higher momenta the summation by parts estimate of XIX, DXXXI can be sharper. The new calculation gains near the transition to small momenta and uses the geometric series only outside the forecast width.
+
+\pagehead{DXXXVIII \quad / \quad 5}{Removing small sets of momenta}
+Let $\mathcal M_b(q)$ be the positive $6\times6$ Gram matrix of the projected endpoint predictions of the six positive face orientations. For $t=\min(\lfloor b\rfloor,r)$, Parseval on the six spatial forecast arrays gives
+\[
+        \frac1v\sum_q\tr\mathcal M_b(q)\lesssim t^{-8},
+                    \qquad v=L_1 L_2 L_3 .                       \tag{S6}
+\]
+Indeed spatially transforming each forecast preserves the sum of its squared norms, and (S2) holds at every site. The estimate on the future slice costs at most $e^{20}$ in squared norm. Thus the fraction where even the largest eigenvalue exceeds $t^{-5}$ is $O(t^{-3})$. The scalar cell version follows by the same proof. This exceptional-set estimate is independent of the aspect ratio.
+
+\sub{Several scales at once}
+Let $2\le B\le r$ and $\theta>0$. For any $0\le \alpha<8$, outside a single set of at most $C_\alpha\theta^{-1} B^{\alpha-8}v$ momenta one has
+\[
+          \|\mathcal M_b(q)\|_{\rm op}\le
+          \theta\min(b,r)^{-\alpha}\qquad\text{for every }b\ge B .
+\]
+To see this, apply (S6) at dyadic integers from $2^{\lfloor\log_2 B\rfloor}$ through $2^{\lfloor\log_2 r\rfloor}$, with threshold $2^{-\alpha}\theta t^{-\alpha}$. Sum the exceptional fractions geometrically. The projected Gram matrices decrease in positive order as $b$ increases. Rounding $\min(b,r)$ down to a dyadic scale therefore covers the entire range, including $b>r$.
+
+\sub{A limitation of the trace}
+This argument controls typical frequencies for the exact coupling. It permits the uniform frequency to concentrate the trace. The uniform Fourier mode by itself has the estimate $O(vt^{-8})$ from (S4). For example, at $b=r$ it has the order $O(r^{-3})$ when $v\lesssim r^5$, which allows cylinders with $\zeta<2/3$ and appropriately limited spatial growth. No unrestricted statement at that frequency follows.
+
+\pagehead{DXXXVIII \quad / \quad 6}{A two-link test of the denominator}
+For arbitrary finitely supported complex coefficients on distinct positively oriented elementary faces, the following estimate holds on the same cylinder:
+\[
+          \Var\!\left(\sum_p w_p E_p\right)
+                     \ge c\sum_p|w_p|^2 .                        \tag{S7}
+\]
+Variance for complex arguments uses squared modulus. We give a local argument to avoid any possibility of an almost null spatial pattern when converting (S1) or (S4) to a fraction of the observed variance. The statement concerns the underlying face coefficients after combining repetitions.
+
+\sub{Select independent pairs}
+Choose two opposite edges for each face. Use a bounded coloring in which no selected pairs of one color share an edge or have edges in a common plaquette. Such a coloring exists by bounded degree of this conflict graph on the finite support. Take the color with largest squared coefficient mass. Condition on all links except its chosen pairs. Different pairs now have independent conditional laws, and every observation term depends on at most one pair. Only the selected face at each pair uses both of its links. The other terms for that pair are functions of one link at a time.
+
+Consider the conditional law on a pair of links. Its normalizing integral, counting only incident plaquettes in the energy, is at most $C\beta^{-d}$, $d$ the group dimension. Keep one incident plaquette private to each of the two links and drop all others for an upper bound. Each integral is $\int e^{-\beta V(U)}\,dU\lesssim\beta^{-d/2}$ by the unique nondegenerate minimum at identity. We assume periods larger than four so there are no local wrapping coincidences.
+
+By the Wilson face moments, with probability at least $1/2$ under the original law all faces incident on the pair have chordal distance at most $A/\sqrt\beta$ to identity, for one fixed $A$. This event is required separately for each pair. For any realization having this property, move each chosen link by left multiplication by $\exp(\xi/\sqrt\beta)$ and $\exp(\eta/\sqrt\beta)$ with $\xi,\eta$ in the unit Lie algebra ball. All incident action terms stay bounded by a constant depending on $A$.
+
+\pagehead{DXXXVIII \quad / \quad 7}{The mixed derivative survives all one-link terms}
+By the integral upper bound and Haar volume in the two charts, the conditional law dominates a constant times the independent uniform laws of $\xi,\eta$ in their unit balls. The charts can be centered at the actual pair when bounding its conditional variance. The inequality is applied for every good realization and then averaged, so no simultaneous choice of good centers is needed.
+
+Write $\beta^{-1/2}s$ for the original log of the selected face in this realization. Its norm is at most $C A/\sqrt\beta$ for sufficiently large $\beta$. The two inserted rotations in the face word can be moved to the front by the fixed unperturbed prefixes. A reversed occurrence changes sign and the prefix convention. Thus for orthogonal maps $R_1,R_2$ in the trace metric the selected face action has the uniform expansion
+\[
+     \tfrac12|s+R_1\xi+R_2\eta|^2+O_A(\beta^{-1/2}).
+\]
+Indeed the linear log of the product is the displayed sum divided by $\sqrt\beta$ up to $O_A(\beta^{-1})$, and the potential has quadratic part half the squared norm. The maps are signed adjoint transformations.
+
+In the product law apply the orthogonal projection that removes the mean in each variable separately. It annihilates all one-link terms and constants. The remaining principal term is $w_p\langle R_1\xi,R_2\eta\rangle$. Its squared norm is $|w_p|^2 d/(d+2)^2$, since the covariance of a uniform unit-ball vector is $I/(d+2)$. The projected remainder has norm at most $C_A |w_p|\beta^{-1/2}$. The reference variance is therefore bounded below by $c|w_p|^2$, and domination transfers this bound to the conditional law by minimizing the squared distance to constants.
+
+Sum conditional variances over the chosen pairs, average, and use the largest color's mass. This proves (S7).
+
+\status{The single-face orientations therefore admit fractional estimates with the original observed variance in the denominator. The norm of the endpoint prediction can itself be small. No lower bound on that norm, or exclusion of an energy interval, has been used.}
+
+\pagehead{DXXXVIII \quad / \quad 8}{The exact single-site low band}
+The powers in the pointwise estimate can be checked against the physical Wilson spectrum. Take a sequence satisfying the assumptions on page DXXXVIII.1 with
+\[
+                         b\to\infty,\qquad b^2/r\to0 .
+\]
+Write $g_i$ for the endpoint prediction of the centered action based at one fixed site in orientation $i$. Unlike (S1), use a single spatial site here. For the six such vectors we obtain, for each fixed $x>0$,
+\[
+ \boxed{\lim b^8\langle g_i,\Pi_{x/b}g_j\rangle
+       =\frac{d\,x^8}{2\pi^4\,8!}\,\mathbf1_{\{i=j\}} .}          \tag{S8}
+\]
+No integration in the coupling appears. The constant uses the trace normalization of XIX, and $d$ is the group dimension.
+
+\sub{Resolve a distant pair before summing a box}
+For faces $p,q$ at base separation $s=1+|p-q|_\infty\le r$ put $P=dd^*G_0$ on uncolored lattice two-forms. With the root at $p$ and the point variation of (S2) at radius $r$, the identity of XIX, DXXVII.3 applied to $F=E_q^\circ$ gives
+\[
+ \E Z^2F=\E[(\tau^2+2D_pZ-D_p^2(\beta S))F
+                         +2\tau D_p F+D_p^2 F].
+\]
+The first summand costs $O(r^{-4})$ by centering and the bounds on page DXXXVIII.2. By XIX, DXXVII.3--4 at this single face,
+\[
+ \|D_p F\|_2\lesssim s^{-4}+\beta^{-1/2}s^{-5/2},
+ \qquad \E D_p^2 F=|P_{qp}|^2+O(s^{-5}/\beta).
+\]
+Indeed $|a_p|\lesssim s^{-3}$ at the four links of $q$ and their transformed distances cost $O_{L^j}(\sqrt{s/\beta})$. The leading first insertion is $P_{qp}X_q$ in one color. Sum over colors and use the potential replacement as in (S2). Since $\beta\ge r^4$,
+\[
+ \Cov(E_p,E_q)=\frac d2 |P_{qp}|^2+
+                         O(r^{-4}+r^{-2}s^{-4}).                 \tag{S9}
+\]
+This entrywise estimate serves a different purpose from the box estimate (P2).
+
+\pagehead{DXXXVIII \quad / \quad 9}{The temporal Fourier integral}
+Take time as direction 4. For a lag $n\ge1$ and spatial separation $z$, the scalar lattice Green function is
+\[
+ G_0(z,n)=\int_{[-\pi,\pi]^3}e^{ik\cdot z}
+       \frac{e^{-n\omega}}{2\sinh\omega}\,\frac{\dd^3k}{(2\pi)^3},
+ \quad \omega=2\arsinh(|u|/2),\quad u_i=e^{ik_i}-1 .
+\]
+This follows by solving the one-dimensional difference equation at fixed spatial momentum. The symbol of $P$ on a diagonal spatial face $(i,j)$ thus inserts $|u_i|^2+|u_j|^2$. For a diagonal temporal face, the multiplier at positive lag is the negative of the complementary spatial pair. Indeed their sum before temporal integration is the identity. Distinct orientations with no common index have zero kernel. For those sharing an index the entry has a product of differences in the two nonshared directions, up to sign and bounded shifts, by expanding $dd^*$.
+
+At $z=0$ the rescaling $k=y/n$ therefore gives
+\[
+ \lim_{n\to\infty} n^4 P_{ij}(0,n)
+    =\begin{cases}
+       \pi^{-2} & i=j\text{ spatial},\\
+       -\pi^{-2}& i=j\text{ temporal},\\
+       0 & i\ne j ,
+      \end{cases}
+\]
+where $i,j$ now index orientations. For a spatial diagonal entry the integral is
+\[
+ \int_{\R^3}\frac{y_1^2+y_2^2}{2|y|}\,e^{-|y|}
+           \frac{\dd^3 y}{(2\pi)^3}=\pi^{-2}.
+\]
+A temporal difference introduces $e^{\pm\omega}-1$. For distinct orientations at least one spatial coordinate occurs to odd first order and integrates to zero. All rescaled integrands are bounded by $C|y| e^{-c|y|}$, including bounded shifts for large $n$, because $\omega\asymp|k|$. This also proves continuity of the limiting kernel in $z/n$ and uniform convergence on compact sets of that ratio.
+
+\pagehead{DXXXVIII \quad / \quad 10}{Recover the band from positive moments}
+Time reflection and the Markov property identify $\langle g_i,K^m g_j\rangle$ with the correlation of the first reading in $[0,1]$ and the time reversal of the second in $[m+1,m+2]$. Inversion preserves the elementary potential, so each lag between face bases differs from $m$ by at most two. Equations (S9) and the temporal integral show, for every fixed $t>0$,
+\[
+          b^8\langle g_i,K^{\lfloor bt\rfloor}g_j\rangle
+               \longrightarrow c\,t^{-8}\mathbf1_{\{i=j\}},
+                     \qquad c=\frac d{2\pi^4}.
+\]
+Indeed $b^8 r^{-4}$ and $b^4 r^{-2}$ both tend to zero. The same holds with any integer lags asymptotic to $bt$.
+
+For a unit combination $g$ take its spectral measure $\mu$ in the transfer level $\lambda$ and set $B=\lfloor b\rfloor$. Push $b^8\lambda^B\,d\mu(\lambda)$ to $z=\lambda^B$ in $[0,1]$. Its moments of order $k\ge0$ converge to $c(k+1)^{-8}$. These are exactly the moments of the image of
+\[
+                \frac c{7!} u^7 e^{-u}\,du,\qquad u\ge0,
+                   \qquad z=e^{-u}.
+\]
+Polynomial approximation gives weak convergence on the compact interval, including convergence of the total masses. Integrate $1/z$ on $[e^{-Bx/b},1]$. The endpoints carry no limiting mass, the integrand stays bounded on these intervals, and the constant mode is absent by centering. This gives $c x^8/8!$ for the limit of $b^8\|\Pi_{x/b}g\|^2$. Polarization proves (S8).
+
+\sub{Interpretation}
+At a fixed site there is resolved physical weight at all six orientations at this scale. For example the band between $x/(2b)$ and $x/b$ retains the factor $1-2^{-8}$ of the leading coefficient. This is a joint large-coupling, growing-volume and growing-lag statement in fine lattice units. It cannot be converted into a result on the support of a continuum spectral measure at a fixed physical energy without a separate scale comparison.
+
+\pagehead{DXXXVIII \quad / \quad 11}{Sharpness for a spatial packet}
+For the same regime $b^2/r\to0$, place equal positive weights of Euclidean norm one on a spatial cube of side $\lfloor b\rfloor$ in one spatial orientation. Denote the endpoint prediction by $g^{(b)}$. Then
+\[
+                \boxed{\|\Pi_{1/b}g^{(b)}\|^2\asymp b^{-5}.}    \tag{S10}
+\]
+The upper bound follows from (S4). To see the lower bound, fix a sufficiently large numerical $A$ and set $m=\lfloor Ab\rfloor$. For any pair in the cube the ratio of spatial separation to lag is $O(1/A)$. By the spatial diagonal value and continuity on page DXXXVIII.9, the projection kernel is bounded below by $c_0 m^{-4}$ and above by $C_0m^{-4}$ for the required lags, uniformly in these pairs. The same holds at lag $\lfloor m/2\rfloor$, enlarging the numerical constants. The constants may be taken independent of $A$ above its fixed threshold, with the required lower bound on $b$ depending on $A$.
+
+Equation (S9) has error $o(m^{-8})$ for fixed $A$. Hence, writing $C_j^{(b)}=\langle g^{(b)},K^j g^{(b)}\rangle$ and summing all pairs with the stated normalization, we get
+\[
+ C_m^{(b)}\ge c_1 b^3 m^{-8},\qquad
+ C_{\lfloor m/2\rfloor}^{(b)}\le C_1 b^3 m^{-8}.
+\]
+The contribution above the band to the first correlation is at most $e^{-(m-\lfloor m/2\rfloor)/b}$ times the second. Choose $A$ so large that $C_1 e^{-A/3}<c_1/2$. The remaining correlation is bounded by the low spectral weight, proving (S10). The variance of the original packet is bounded above by (P2) and below by (S7).
+
+\status{The exponents in (S4) are therefore attained for a single face and for a packet of size $b^3$. These estimates depend on $b$ through a local box. A uniform sum over an arbitrarily large torus and lags exceeding the allowed radius still require different information.}

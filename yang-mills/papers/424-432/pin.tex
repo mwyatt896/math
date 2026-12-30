@@ -1,0 +1,72 @@
+\pagehead{CDXXIX \quad / \quad 1}{What survives a change of reading?}
+Use the original periodic Wilson law and the pin of IX, p.~2. Write $X_i$ for the slice at stride $i$ and put $C=X_{-h}, X=X_0, Y=X_1$ on a ring of $N$ strides. Fix $h\ge1$, $r\ge0$, $h+r+2<N$ and $0<z<1$. Write $F_i=F(X_i)$ for a possibly complex reading of a single spatial slice, $|F|\le1$, and use the same convention for $H$, with $|H|\le1$. Let $A,P,M$ denote conditional expectation given $(C,X)$, $(C,Y)$ and $C$, respectively. For $U_F=F_{r+1}-F_{r+2}$ write
+\[
+ f_F=(A-M)U_F,\qquad g_F=(P-M)U_F,\qquad
+ e(F)=\|f_F\|^2-z\|g_F\|^2 .
+\]
+All norms are in the unconditioned ring $L^2$, including the true distribution of $C$. Put $R=F-H$. Choose fixed spatial links $L_i$ translated with slice $i$. With $\mathcal E_i$ the full exterior of $L_i$, set $d_i=\E[R_i\mid\mathcal E_i]$ and $\epsilon=\|d_i\|$. This conditional average can use links on both sides of the slice. Only $F,H$ have to be slice readings.
+
+\sub{The correction at the first offset}
+Let $\chi=\mathbf 1_{\{r=0\}}$. Then
+\[
+ \boxed{\big|e(F)-e(H)+z\chi(\|F_0\|^2-\|H_0\|^2)\big|
+           \le (8+10z)\epsilon.}
+\]
+Indeed $f_R=(A-M)(d_{r+1}-d_{r+2})$ has norm at most $2\epsilon$. For $r\ge1$ the same holds for $g_R$ with $P$ in place of $A$. Each squared norm therefore changes by at most $8\epsilon$ since the original predictors have norm at most two.
+
+At $r=0$ compare $g_F$ with $V=(I-M)(F_1-PH_2)$. Both norms are at most two and $\|g_F-V\|=\|(P-M)d_2\|\le\epsilon$. Expanding gives
+\begin{align*}
+ \|V\|^2-\|g_H\|^2
+ &=\|F_0\|^2-\|H_0\|^2-2\Re\langle R_1,H_2\rangle\\
+ &\quad-\|M(F_1-H_2)\|^2+\|M(H_1-H_2)\|^2 .
+\end{align*}
+Here $H_2$ and $C$ avoid $L_1$, so the cross term costs at most $2\epsilon$, and the change of the last square costs at most $4\epsilon$. Adding $4\epsilon$ for the initial comparison gives $10\epsilon$.
+
+\pagehead{CDXXIX \quad / \quad 2}{Iterate on the original ring}
+Let $F^{(0)},\ldots,F^{(m)}$ be slice readings bounded by one. For step $j$ use $F=F^{(j)}$, $H=F^{(j+1)}$ and possibly a different set of links. Write $E_*=\sum_{j=0}^{m-1}\epsilon_j$. The previous inequality telescopes between the first and last readings with error $(8+10z)E_*$. No nesting of the link sets is required.
+
+\sub{Admissible controls for IX (4)}
+For one step put $D_i=R_i-d_i$. Since $R_1$ is measurable on $Y$, at $r=0$ we have
+\[
+ g_R-D_1=(I-M)d_1-(P-M)d_2 .
+\]
+In particular $\|g_R-\chi D_1\|\le2\epsilon$ at every offset. Set $D=\sum_j D_1^{(j)}$ and $\delta=\sqrt z$. If $a_1,a_2$ are admissible controls for the final reading in the split of IX, p.~47, use
+\[
+ \widetilde a_1=a_1,\qquad \widetilde a_2=a_2+\delta\chi D
+\]
+for the initial one. Every $D_1^{(j)}$ is centered conditional on all links through $X$ and the pin, since that information lies in its exterior. This proves admissibility even when the $D_1^{(j)}$ share links.
+
+Put $\sqrt\eta=\|f+\delta g-a_1-a_2\|$ and $\Delta=-\Re\langle a_1,a_2\rangle-\delta(\|a_1\|^2+\|a_2\|^2)/2$ for the final reading, with tildes for the initial one. By the triangle inequality and expansion,
+\begin{align*}
+ \sqrt{\widetilde\eta}&\le\sqrt\eta+2(1+\delta)E_* ,\\
+ \widetilde\Delta&=\Delta-\tfrac12\delta^3\chi\|D\|^2
+              -\delta\chi\Re\langle a_1+\delta a_2,D\rangle .
+\end{align*}
+The last term vanishes if both final controls are measurable in every relevant exterior. In general it has to be retained.
+
+\status{For a constant final reading take $a_1=a_2=0$. Then $\widetilde\Delta\le0$ and $\widetilde\eta\le4(1+\delta)^2 E_*^2$. This gives an explicit certificate for IX (5) when the conditional errors vanish.}
+
+\pagehead{CDXXIX \quad / \quad 3}{A limit to erasing the signal}
+The telescope gives a test for what an iteration can erase. Let $Q$ be conditional expectation given every link except the spatial links of slice zero. For $B=F^{(0)}-F^{(m)}$, the tower property gives
+\[
+    \|QB_0\|\le E_* .
+\]
+In fact this is the exact minimum cumulative error for these fixed endpoints when every choice of link set is allowed. Taking all spatial links of slice zero in one step attains equality. The resulting conditional integral can be expensive. Smaller steps have a role when their estimates are accessible.
+
+\sub{A test with just two neighbors}
+Write $K$ for the physical stride kernel relative to its reference measure $\pi$. The ring law gives
+\[
+ \E[B_0\mid X_{-1}=x,X_1=y]
+   =\frac{\int K(x,v) B(v) K(v,y)\,\pi(\mathrm dv)}{K^2(x,y)} .
+\]
+Indeed the return factor $K^{N-2}(y,x)$ cancels from the conditional law. It remains in the law of $(x,y)$, whose density is $K^2(x,y)K^{N-2}(y,x)/\operatorname{Tr}K^N$. The norm of the displayed ratio under this law is a lower bound on $E_*$, since the two neighbors are available to $Q$.
+
+More generally, for $Z$ measurable away from the spatial links of slice zero,
+\[
+       |\E[\overline Z B_0]|\le \|Z\| E_* .
+\]
+In particular, for real $B$, writing $C_j=\E[B_0 B_j]$, test against $Z=B_{-1}+B_1$. This gives $E_*^2\ge 2C_1^2/(C_0+C_2)$ when the denominator is positive.
+
+If the final reading is constant and $E_*\to0$, take $Z$ to be the centered initial reading on any other slice. Every such connected correlation tends to zero. The same conclusion holds when a conditional averaging bound depends on the cutoff, provided the cumulative error still vanishes.
+
+\status{A successful elimination to a constant certifies decay for a reading whose separated signal disappears at this normalization. To study a surviving field, retain a nonconstant final reading and estimate its signed excess. Any subsequent rescaling must also be charged to the error.}

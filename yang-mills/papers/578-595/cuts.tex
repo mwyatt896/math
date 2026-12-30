@@ -1,0 +1,155 @@
+\pagehead{DLXXXVI \quad / \quad 1}{Measure a change of shape at a time cut}
+How much must the Wilson signal change between the scales in XXIII and a positive physical mass? We use four compactly supported tests on the same time cut. Their ratio cancels a common multiplicative factor, even one that varies with the scale. The lattice calculation and the conditional continuum implication will be kept separate.
+
+\sub{Actual predictions}
+Take $Q=Q_1+Q_2+Q_3$ of XXII and let $g_y$ be the prediction of its cell at spatial site $y$ onto its terminal slice. Choose nonzero nonnegative real $f\in C_c^\infty(\R^3)$ and $\eta\in C_c^\infty((0,\infty))$. Set $s_*=\inf\operatorname{supp}\eta>0$, $f_i=\partial_i f$. For real $b>0$ use
+\[
+ U_b[h]=\sum_{\ell\ge0,y}
+  \eta((\ell+1/2)/b)\,h((y+\mathbf1/2)/b)\,K^\ell g_y .
+\]
+Sum over integer $y$, copying $g_y$ periodically. These are the conditional expectations on slice zero of readings from cells ending at times $-\ell$. The Markov property of the physical Wilson transfer gives the formula. Put
+\[
+ D_b=\frac{\sum_{i=1}^3\|U_b[f_i]\|^2}{\|U_b[f]\|^2},\qquad
+ V_b[h]=b\partial_b U_b[h].
+\]
+The derivatives $f_i$ act on the fixed test before scaling. To form $V_b$, use the same sum with the product $\eta(s)h(x)$ replaced by
+$-(s\partial_s+x\cdot\nabla_x)(\eta(s)h(x))$. No action derivative is taken.
+
+In the regime below the denominator is positive for all sufficiently large $b$. Indeed XXIII (U4) at $q=0$ and lag $\lfloor\sqrt t\rfloor$ gives nonzero positive-level weight for the total probe when $t$ is large. The zero spatial mode of the sampled $f$ is positive, and the time polynomial is positive at every positive transfer level.
+
+\pagehead{DLXXXVI \quad / \quad 2}{A signed quantity on the original cylinder}
+For fixed lattice parameters set
+\[
+ \mathcal C_b=
+ \frac{2\Re\big(\sum_i\ip{U_b[f_i]}{V_b[f_i]}
+                  -D_b\ip{U_b[f]}{V_b[f]}\big)}{\|U_b[f]\|^2}.
+\]
+This is unchanged on replacing every $V_b[h]$ by $V_b[h]+c_b U_b[h]$. Direct differentiation and local finiteness of the sums give
+\[
+             D_B-D_b=\int_b^B\mathcal C_l\,\frac{\dd l}{l}.       \tag{SC1}
+\]
+In particular the calculation retains the cancellation between the two dilation responses before taking absolute values.
+
+\sub{A quantitative bound on the initial scales}
+Use the hypotheses of XXIII (U4) with $t\to\infty$, $\delta=.019$. Use the probability $\pi(\dd k)$ proportional to $|\widehat f(k)|^2\dd^3k$. Write $X=|k|^2$ and
+\[
+ L(z)=\int \eta(s)e^{-sz}\dd s,\qquad
+ \Phi(X)=\int_{\sqrt X}^\infty L(E)^2(E^2-X)^2\dd E.
+\]
+Put $D_\infty=\E_\pi X$, $D_*=\E_\pi[X\Phi(X)]/\E_\pi\Phi(X)$. Then $D_*<D_\infty$, by strict decrease of $\Phi$ and nonzero variance of $X$. The subscript $\infty$ designates a reference number. A limit at large scales is not assumed.
+
+For $b$ large and $b/t$ sufficiently small,
+\[
+ \boxed{|D_b-D_*|+|\mathcal C_b|
+       \lesssim b^{-\delta}+(b/t)^4+b/L_{\min}.}                 \tag{SC2}
+\]
+Consequently the total absolute change on $b_0\le b\le B$ is bounded by
+$C(b_0^{-\delta}+(B/t)^4+B/L_{\min})$. This tends to zero for $b_0\to\infty$, $b_0\le B=o(t)$. The bound is uniform in the upper volume.
+
+\pagehead{DLXXXVI \quad / \quad 3}{Why the dilation derivative is small}
+Consider the squared norm with $h=f$ or $f_i$, and its logarithmic-scale derivative. For either, the leading form on a product test $\varphi(s,x)$ is respectively $\mathcal N(\varphi)$ or its derivative under dilation, where
+\[
+ \mathcal N(\varphi)=\frac{d}{64\pi^2}
+  \int_{\R^3}\int_{|k|}^\infty (E^2-|k|^2)^2
+    \left|\int e^{-Es}\widehat\varphi(s,k)\dd s\right|^2
+                                      \dd E\,\frac{\dd^3 k}{(2\pi)^3}.
+\]
+The Fourier transform is spatial. Here the derivative means varying $\varphi$ to $\varphi(s/a,x/a)$ at $a=1$. It vanishes by changing both frequency variables, since the squared transform gains $a^8$ and the measure with the polynomial loses $a^8$.
+
+Indeed $U_b$ uses spatial arrays $b^{-3/2}h((y+\mathbf1/2)/b)$ of bounded two-norm, time weights $b^{-1}\eta((\ell+1/2)/b)$ of bounded one-norm, and a prefactor $b^{5/2}$. Apply XXIII (U4) at each momentum and $\ell+\ell'\asymp b$ with the total odd density of XXIII (H6). The error on each pairing costs $O(b^{-\delta}+(b/t)^4)$ by Parseval. Time quadrature costs $O(1/b)$ by exponential decay in $E$. The same bounds apply to the finite sum of product tests for the derivative, by polarization.
+
+At $k=bq$ in the principal box the unitary spatial coefficients are $b^{3/2}/\sqrt v$ times $\widehat h(k)$ up to a common phase and an $O_A(b^{-A})$ error for every fixed $A$, by Poisson summation. This error is summable with the exponential weight. The grid mesh in each variable is at most $2\pi b/L_{\min}$. The integral error is $O(b/L_{\min})$ by summable first derivative bounds on unit cubes. Thus the indicated terms of the ratio have the errors in (SC2), and its limiting denominator is positive.
+
+\pagehead{DLXXXVI \quad / \quad 4}{What a surviving continuum channel would imply}
+Let $\alpha\downarrow0$ be proposed lattice spacings with $\alpha L_{\min}\to\infty$. The following is an additional hypothesis. For $b=u/\alpha$ and each fixed $u>0$, assume the four squared norms, up to a common positive factor, converge to the nonzero reflected two-point form of a centered relativistic spin-zero channel with positive mass measure $\rho$ of polynomial growth. The pseudoscalar uses the reflection sign already included in the norm. We need only this explicit K\"all\'en--Lehmann form for the tests in use.
+\[
+ \frac{u^6}{2}\int_{[0,\infty)}\int_{\R^3}
+ |\widehat h(k)|^2
+ \frac{L(\sqrt{(uM)^2+|k|^2})^2}{\sqrt{(uM)^2+|k|^2}}
+                \frac{\dd^3k}{(2\pi)^3}\,\dd\rho(M).              \tag{SC3}
+\]
+Here $\rho$ is written in mass rather than squared mass. This follows for such a channel by inserting energy $\sqrt{M^2+|p|^2}$, the factor $1/(2\sqrt{M^2+|p|^2})$ and $k=up$. The time supports are separated, so contact terms drop out. See \href{https://doi.org/10.1007/BF02783624}{Lehmann (1954)} for the spectral representation. Neither convergence at individual momenta nor a pole at the threshold is assumed.
+
+Write $m=\inf\operatorname{supp}\rho$ and $D(u)=\lim_{\alpha\to0} D_{u/\alpha}$. Define
+\[
+ H(z)=L(z)^2/z,\qquad Z(a)=\E_\pi H(\sqrt{a^2+X}),\qquad
+ G(a)=\frac{\E_\pi[X H(\sqrt{a^2+X})]}{Z(a)}.
+\]
+At $a=0$ the singularity is integrable in three spatial dimensions. Equation (SC3) gives $D(u)$ as the average of $G(uM)$ with weights $Z(uM)\dd\rho(M)$ normalized to mass one.
+
+\pagehead{DLXXXVI \quad / \quad 5}{Calibrate on a single mass}
+For every $a\ge0$, $G(a)<D_\infty$ by strict decrease of $H$. The function $G$ is continuous and strictly increasing. To see the latter, write
+\[
+ \ell(z)=-L'(z)/L(z),\quad R=\sqrt{a^2+X},\qquad
+ \partial_a\log H(R)=-a\left(2\ell(R)/R+1/R^2\right).
+\]
+Here $\ell$ is the mean time under the exponentially tilted packet. Its derivative is minus the time variance, and $\ell(z)\downarrow s_*$ by concentration at the lower support edge. The displayed derivative increases strictly in $X$ for $a>0$. Differentiating $G$ therefore gives a strictly positive covariance under the reweighted $\pi$. Continuity at zero follows by domination by $H(\sqrt X)$.
+
+\sub{The first correction at large mass}
+As $a\to\infty$,
+\[
+ \boxed{ a(D_\infty-G(a))\longrightarrow
+                  c_f=s_*\Var_\pi(X)>0 .}                         \tag{SC4}
+\]
+In fact $R-a=X/(R+a)$, so
+\[
+ a\left(1-\frac{H(R)}{H(a)}\right)\longrightarrow s_* X .
+\]
+The logarithm of the reciprocal ratio is the integral of $2\ell(z)+1/z$ from $a$ to $R$. For $a\ge1$ this gives the majorant $CX$ after multiplication by $a$, using $1-e^{-x}\le x$. Multiply by $X$ as well and apply dominated convergence in the two integrals defining $G$. Subtracting the ratio proves (SC4).
+
+Thus a mixture at masses $\ge m$ satisfies
+\[
+          G(um)\le D(u)<D_\infty,\qquad
+          m\le u^{-1}G^{-1}(D(u)).
+\]
+This is a finite-separation upper bound on the first mass visible to the measurement. It is attained by a single mass.
+
+\pagehead{DLXXXVI \quad / \quad 6}{The threshold without a lowest pole}
+Under (SC3) one has the exact limits
+\[
+ \boxed{\begin{aligned}
+ u(D_\infty-D(u))&\longrightarrow c_f/m,\\
+ u^{-1}G^{-1}(D(u))&\longrightarrow m
+ \end{aligned}\qquad (u\to\infty),}                             \tag{SC5}
+\]
+where the first limit is $+\infty$ for $m=0$.
+
+Indeed the probability proportional to $Z(uM)\dd\rho(M)$ concentrates at $m$. For $a\ge1$ one has
+\[
+ c_\epsilon(1+a)^{-1}e^{-2(s_*+\epsilon)a}
+       \le Z(a)\le C e^{-2s_* a}.
+\]
+For the lower bound restrict to $X\le1$ and times below $s_*+\epsilon$, each of positive weight. The upper bound may be extended to $a=0$ by changing $C$, and likewise the lower bound. To exclude $M\ge m+\delta$, the upper bound and polynomial growth give a numerator at most $C_\delta e^{-2s_*u(m+\delta)}$ for $u\ge1$. The lower bound on $[m,m+\delta/2]$ controls the denominator with $\epsilon$ small enough.
+
+By monotonicity of $G$, for every $\delta>0$,
+\[
+ \big(1-o(1)\big)(D_\infty-G(u(m+\delta)))
+       \le D_\infty-D(u)\le D_\infty-G(um).
+\]
+Use (SC4) and let $\delta$ decrease to zero. This proves the first limit even for $m=0$. For $m>0$ the second follows by (SC4) again. For $m=0$, a subsequence with $G^{-1}(D(u))\ge cu$ for some $c>0$ contradicts the infinite first limit.
+
+\status{The continuum limit is taken at fixed $u$ first. The theorem does not pass large separations through a lattice limit. A positive visible threshold need not exclude states orthogonal to this probe.}
+
+\pagehead{DLXXXVI \quad / \quad 7}{How much change a positive gap requires}
+Suppose $\alpha t\to0$, $t\to\infty$ and (SC3) holds. Put $B=t/\log t$. By (SC1)--(SC2), at any fixed $u>0$,
+\[
+ \lim_{\alpha\to0}\int_B^{u/\alpha}\mathcal C_b\,\frac{\dd b}{b}
+                          =D(u)-D_* .
+\]
+If $m>0$, the right side is at least $G(um)-D_*$ and equals
+\[
+            D_\infty-D_*-\frac{c_f}{mu}+o(1/u)
+                                       \qquad (u\to\infty).
+\]
+In particular an upper bound on the cumulative increase strictly below $D_\infty-D_*$, uniform in these ordered limits, would exclude a positive physical gap in a theory retaining this channel. Partitioning the integral into doublings and one last interval gives the same test on finite differences of measured ratios. More sharply,
+\[
+ \boxed{\lim_{u\to\infty}u\lim_{\alpha\to0}
+           \int_{u/\alpha}^{2u/\alpha}\mathcal C_b\,\frac{\dd b}{b}
+                       =\frac{c_f}{2m}\qquad(m>0).}               \tag{SC6}
+\]
+The initial scale bound (SC2) has no control on these last intervals.
+
+\sub{Two false shortcuts}
+The change need not be monotone. At fixed $m>0$ take the measure $\delta_m+e^{3s_*M}\delta_M$ and let $M$ grow. The estimates on page 6 give $D(1)\to D_\infty$ and $D(2)\to G(2m)<D_\infty$.
+
+Even $D(u)\to D_\infty$ alone permits $m=0$. For density $e^{-1/M^2}$ on $0<M<1$, the normalized weight of $uM\le A$ tends to zero for every fixed $A$. Its numerator is $O_A(e^{-u^2/A^2})$, while $u^{-1/3}\le M\le2u^{-1/3}$ contributes at least $e^{-C u^{2/3}}$ for large $u$. Now use (SC4). These are spectral examples, with no Wilson realization asserted.

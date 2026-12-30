@@ -1,0 +1,220 @@
+\pagehead{DCIII \quad / \quad 1}{How far can several grids recover the fine reading?}
+Use the rest comparison of DCII for the total charge, with $0<u\le x$, $0<\theta x<2\pi$, and normalized area measure on $S^2$. The fine vector is represented by $1$. Removing the temporal average on the grid of ratio $\theta_j=\theta/2^j$ gives
+\[
+ S(zr_j,n)=\prod_{\ell=1}^3\operatorname{sinc}(\sqrt{zr_j}\,n_\ell),
+ \qquad z=(\theta u/2)^2,\qquad r_j=p^j,\quad p=1/4 .
+\]
+A squared error at fixed $u$ is the angular mean square. Integrate it against $d u^4\dd u/(64\pi^2)$ for the squared band error, where $d$ is the Lie dimension. Use the undisplaced charge only, with one scalar coefficient per grid at each energy. On the lattice these correspond to transfer filters. There is no claim about unrestricted functions of all coarse links.
+
+\sub{Two different limits}
+Any fixed finite list of distinct positive ratios leaves positive least squared error by DXCVII. Here $m$ is the number of grids. Below we show that for $\theta\downarrow0$ for fixed relative widths the optimal squared error has exact order $\theta^{4m+4}$ on any fixed band of positive length.
+
+For the first $m\ge2$ consecutive grids we also give explicit weights. Their total absolute size is below $1.70$ uniformly, and their pointwise error is bounded by
+\[
+ \frac{4^{-m(m-1)/2}(3z)^{m+1}}
+             {(H_m-z/6)(2m+2)!},\qquad H_m=\sum_{j=0}^{m-1}r_j^{-1}.
+                                                                    \tag{EX1}
+\]
+Thus at fixed $\theta$ the approximation error can decrease faster than exponentially in $m$. This limit introduces finer and finer ratios. We prove on page 6 that every successful approximation with bounded total coefficient size must put asymptotically zero weight on each fixed grid.
+
+\pagehead{DCIII \quad / \quad 2}{An extra cancellation in extrapolation}
+Let $X$ have three independent coordinates uniform on $[-1,1]$. Write
+\[
+ G_k(n)=\frac{\E(n\cdot X)^{2k}}{(2k)!},\quad
+ S(z,n)=\E\cos(\sqrt z\,n\cdot X)=\sum_{k=0}^\infty(-z)^kG_k(n).
+\]
+In particular $G_0=1$ and $G_1=1/6$ are constant. Use the interpolation weights at zero on $r_0,\ldots,r_{m-1}$,
+\[
+ c_j=\prod_{i\ne j}\frac{r_i}{r_i-r_j},\qquad
+ \boxed{\displaystyle w_j(z)=\frac{c_j}{r_j(H_m-z/6)} .}           \tag{EX2}
+\]
+Since $\sum c_j r_j^k=\mathbf1_{\{k=0\}}$ for $0\le k<m$, the polynomial
+\[
+ B_m(y)=\sum_j c_j y^j=\prod_{l=1}^{m-1}\frac{y-p^l}{1-p^l}
+\]
+has $B_m(p^{-1})=H_m$. Thus $\sum w_j(1-zr_j/6)=1$ and $\sum w_j r_j^k=0$ for $2\le k\le m$. This uses the common angular direction of the first two terms. Ordinary extrapolation using $c_j$ cancels only through degree $m-1$.
+
+\sub{The exact cost of the weights}
+The alternating coefficients of $B_m$ give
+\[
+ \sum_j |w_j(z)|=
+ \frac{|B_m(-p^{-1})|}{H_m-z/6}
+ =\frac{1}{1-z/(6H_m)}
+        \prod_{l=2}^{m}\frac{1+p^l}{1-p^l}.
+\]
+For $m=2$ this is at most $(17/15)/(1-\pi^2/30)<1.70$. For $m\ge3$ the product is at most $\exp(2\sum_{l\ge2}p^l/(1-p^2))=\exp(8/45)$ and $H_m\ge21$. Each magnitude increases with $z$, so the same bound applies to the sum of the individual suprema over the band.
+
+\pagehead{DCIII \quad / \quad 3}{A remainder valid through the whole band}
+Put $T(y,n)=(S(y,n)-1)/y$ with $T(0,n)=-1/6$. At $z>0$ the interpolation error in (EX2) satisfies
+\[
+ 1-\sum_j w_j(z)S(zr_j,n)
+       =\frac{z}{H_m-z/6}\left(T(0,n)-\sum_j c_j T(zr_j,n)\right).
+\]
+For each fixed $n$ the parenthesis equals
+$(-z)^m(\prod_j r_j)T^{(m)}(\xi,n)/m!$ for some $0<\xi<z$ by the real interpolation remainder.
+
+\sub{Derivative estimate}
+For $k\ge1$ let $Y$ have density proportional to $(1-y^2)^{k-1}$ on $[-1,1]$. For real $a$ and $y\ge0$,
+\[
+ \partial_y^k\cos(a\sqrt y)
+  =\frac{(-1)^k k!a^{2k}}{(2k)!}\E\cos(aY\sqrt y).
+\]
+Indeed the Taylor coefficients agree by the even moments, whose successive ratios are $(2l+1)/(2l+2k+1)$ going from order $2l$ to $2l+2$. Therefore $|\partial_y^k S|\le k!G_k$. Integrating $\partial_y S$ along the segment from zero gives $|T^{(m)}|\le m!G_{m+1}$.
+
+This proves (EX1) since $|n\cdot X|\le\sqrt3$. More precisely the signed error equals
+\[
+ -\frac{z^{m+1}(\prod_j r_j)G_{m+1}(n)}{H_m-z/6}
+       (1+\varepsilon),\qquad
+ |\varepsilon|\le\frac{3(m+1)z}{(2m+4)(2m+3)}.                 \tag{EX3}
+\]
+Indeed $T^{(m)}(0,n)=(-1)^{m+1}m!G_{m+1}(n)$. Use the bound on the next derivative and $G_{m+2}\le3G_{m+1}/((2m+4)(2m+3))$. The relative estimate improves both at fixed $m$ as $z\downarrow0$ and at fixed $z$ as $m$ increases.
+
+\pagehead{DCIII \quad / \quad 4}{Each new angular coefficient adds a direction}
+For every $M\ge2$, the restrictions of $G_0,G_2,\ldots,G_M$ to $S^2$ are linearly independent. This statement is stronger than counting distinct formal powers of $z$. For instance $G_1$ would fail the test.
+
+Let $P_k(w)=(2k)!G_k(w)$ be the homogeneous polynomial of degree $2k$, now in three complex variables without conjugation. A relation ending at degree $2k$ on the sphere would, after homogenizing with $w\cdot w$, hold as a polynomial identity on real and then complex space. Thus $P_k$ would vanish on $w\cdot w=0$. We exclude this for every $k\ge2$.
+
+With $A=X_1+iX_2$, two elementary integrations give
+\[
+              \E A^{2k}=
+      \frac{\Im(1+i)^{2k+2}}{(2k+1)(2k+2)} .
+\]
+For even $k$ this is nonzero, settling the question at $(1,i,0)$. For odd $k$ take the curve $(1,i\sqrt{1+h},\sqrt h)$ in the same cone. Its polynomial value has no odd powers of $\sqrt h$ by symmetry. The derivative at zero is
+\[
+  k\,\E[iX_2 A^{2k-1}]+\frac{k(2k-1)}{3}\E A^{2k-2}.
+\]
+By integration by parts in $X_2$, the first term is
+$\tfrac12(\E_{X_1}(X_1+i)^{2k}-\E A^{2k})$. The first expectation here is $\Re(1+i)^{2k+1}/(2k+1)$. Substituting gives
+\[
+           (-1)^{(k-1)/2}2^k\left(\frac16-\frac{1}{2(2k+1)}\right),
+\]
+which is nonzero for odd $k\ge3$. This proves the claim. Since the functions are continuous the same independence holds in angular second norm.
+
+For the next page the squared distances of $G_2$ and $G_3$ to their respective preceding spans are $1/1063125$ and $32/619485191325$. These follow by rational Gram elimination with spherical moments $\E\prod_i n_i^{2a_i}=\prod_i(2a_i-1)!!/(2\sum_i a_i+1)!!$ from Gaussian polar coordinates. The script \texttt{extrap.py} checks both.
+
+\pagehead{DCIII \quad / \quad 5}{Optimal error at fixed grid count}
+Now allow arbitrary fixed distinct $r_j>0$, with ratios $\theta\sqrt{r_j}$ tending to zero together. Use $c_j,w_j,H_m$ as in (EX2) and page 1. The identity $\sum c_j/r_j=H_m$ follows by interpolating $1/y$ at the nodes. Indeed if $p_0$ is its interpolant then $1-yp_0(y)=\prod_j(1-y/r_j)$. Thus (EX3) holds with the maximum node multiplying the bound on $|\varepsilon|$. All statements here concern $z$ small enough that $H_m-z/6>0$.
+
+Let $P_*$ project onto the angular span of $G_0,G_2,\ldots,G_m$, using only $G_0$ when $m=1$. Put
+\[
+ \gamma_m=\|(I-P_*)G_{m+1}\|_2>0,\qquad
+ C_m=\left(\frac{\prod_j r_j}{H_m}\right)^2\gamma_m^2 .
+\]
+Then the squared distance of $1$ to the span of $S(zr_j,\cdot)$ is
+\[
+                \boxed{C_m z^{2m+2}(1+O(z)).}                   \tag{EX4}
+\]
+Indeed the coefficient matrix with columns indexed by $j$ and rows
+$1-zr_j/6,r_j^2,\ldots,r_j^m$ has a bounded inverse near zero. At zero a row relation would give a polynomial with those $m$ positive roots but no linear term, impossible by the product formula. Invert the matrix to isolate each row, then divide the isolated vectors by their corresponding powers of $-z$. The resulting basis is within $O(z)$ of the independent list on page 4. Its Gram inverse is bounded, and the span projection is $P_*+O(z)$ in operator norm. Apply its orthogonal complement to the residual (EX3). This proves (EX4).
+
+The optimal coefficients stay bounded for fixed $m$. Projecting the residual costs $O(z^{m+1})$ in the new basis and at most $O(z)$ back in the original coefficients. These constants need not be uniform in $m$.
+
+\pagehead{DCIII \quad / \quad 6}{A stable limit that uses ever finer grids}
+Return to $r_j=4^{-j}$ and fix $z>0$. There are no absolutely summable coefficients $\alpha_j$ such that
+\[
+                     1=\sum_{j\ge0}\alpha_j S(zr_j,n)
+                      \quad\text{in angular second norm}.         \tag{EX5}
+\]
+In fact any such combination equal to any constant has zero coefficients. Uniform convergence makes equality pointwise. Restrict to $n=(\cos w,\sin w,0)$. The series is entire in $w$ by locally uniform convergence, since $\operatorname{sinc} v=\int_0^1\cos(tv)\dd t$. Continue to $w=iy$.
+
+Let $j_0$ be the first nonzero coefficient and $a=\sqrt{zr_{j_0}}$. Its term, apart from that coefficient, is
+\[
+ \operatorname{sinc}(a\cosh y)\,
+                  \frac{\sinh(a\sinh y)}{a\sinh y}.
+\]
+Take $y\to+\infty$ along $a\cosh y=\pi/2+2\pi l$. The magnitude is then at least $c_a\exp(a\sinh y-2y)$. The remaining terms together cost at most $\|\alpha\|_1\exp((a/2)\sinh y)$. This contradicts constancy.
+
+\sub{Where the weight must go}
+Suppose a sequence of combinations converges to $1$ in angular second norm with uniformly bounded absolute coefficient sums. Extract a subsequence with limits $\alpha_j$ of each coefficient and $A$ of their signed sums. Then $\sum|\alpha_j|<\infty$. Since $S(zr_j,\cdot)-1\to0$ uniformly, subtract the constant first and pass to the limit to obtain
+\[
+                  1=A+\sum_j\alpha_j(S(zr_j,\cdot)-1).
+\]
+By the preceding argument all $\alpha_j=0$ and $A=1$. This applies to every converging subsequence. Each fixed grid loses its coefficient and the signed sums tend to one. In particular (EX1) uses a sequence of finite filters, with no single absolutely summable limiting filter on positive ratios.
+
+\pagehead{DCIII \quad / \quad 7}{Why direct Gram inversion is costly}
+At fixed $z>0$ let $A_m$ map a Euclidean coefficient vector to its angular combination on the first $m$ dyadic grids. Although the weights in (EX2) are bounded, the smallest singular value obeys
+\[
+ \boxed{s_{\min}(A_m)\le
+ 4^{-(m-1)(m-2)/2}\frac{(3z)^{m-1}}{(2m-2)!}.}                  \tag{EX6}
+\]
+Indeed take $\beta_j=1/\prod_{i\ne j}(r_j-r_i)$. The combination is the divided difference of order $m-1$ in $r$ of $S(zr,n)$. By page 3 it is bounded by $(3z)^{m-1}/(2m-2)!$. On the other hand
+\[
+          \|\beta\|_2\ge|\beta_{m-1}|
+                   \ge 1/\prod_{i=0}^{m-2}r_i .
+\]
+Normalize this vector to prove (EX6). The largest singular value is bounded below for all large $m$ since the final column tends to $1$. The Gram eigenvalues are the squares of the singular values.
+
+\sub{What the filter tolerance measures}
+Use the same Hilbert space for all the observations, and let $u$ denote a common self-adjoint energy operator on the band. Perturb the filtered vectors by errors $e_j$ with $\|e_j\|\le\varepsilon$. The resulting perturbation in the extrapolated vector has norm at most
+\[
+               \sum_j\|w_j((\theta u/2)^2)\|\,\varepsilon
+                              \le 1.70\,\varepsilon .
+\]
+This bound concerns errors in the vectors with the filters held fixed. It does not assert stability of fitting all coefficients from noisy inner products. On the raw slab readings the cost must include the temporal inverse. In the comparison it is bounded by $2\pi/(1-e^{-2\pi})$ below the first threshold, using monotonicity of $A_\theta^{-1}(u)$.
+
+\pagehead{DCIII \quad / \quad 8}{Use the same transfer at all widths}
+Take the parameters of DXCVI, a dyadic divisor $h$ of all spatial periods and $h/b\to\theta>0$ with $\theta x<2\pi$. Use $h_j=h/2^j$ for $0\le j<m$, and $z_b=(hu/(2b))^2$ with $u=b(-\log K)$ on the band. For fixed $m\ge2$, $h_{m-1}$ is eventually integral. On this one cylinder take
+\[
+                 R_{m,b}=\sum_j w_j(z_b)P_b\mathcal F_{h_j}.
+\]
+Under the joint spectral comparison of this volume,
+\[
+ \lim b^5\|P_b Z_1-R_{m,b}\|^2=
+    \frac{d}{64\pi^2}\int_0^x u^4
+        \left\|1-\sum_j w_j(z)S(zr_j,\cdot)\right\|_2^2\dd u .  \tag{EX7}
+\]
+Indeed expand the square. Each pair of widths has the required joint limit, and the filters converge uniformly on the compact band. No identification of the cylinder Hilbert spaces is needed.
+
+Among fixed continuous limiting energy filters the least limiting error on $a<u\le x$ is, as $\theta\downarrow0$,
+\[
+ \frac{d C_m}{64\pi^2}
+  \left(\frac{\theta}{2}\right)^{4m+4}
+  \frac{x^{4m+9}-a^{4m+9}}{4m+9}\big(1+O(\theta^2)\big).
+\]
+Here the error is squared and multiplied by $b^5$ as in (EX7). This follows by integrating (EX4). At each $u>0$ the least-squares weights are continuous by Gram invertibility. The last paragraph of page 5 gives their continuous extension to $u=0$. This minimization does not authorize lattice filters that resolve individual eigenvalues as $b$ changes.
+
+\status{The first limit in (EX7) holds at fixed grid count. Increasing that count afterwards gives the rapid bound of page 1. An estimate on growing lists needs a separate uniform argument.}
+
+\pagehead{DCIII \quad / \quad 9}{A uniform bound when the list grows}
+For the dyadic list on page 8 allow any $m=m(b)\ge2$ with $h_{\min}=h/2^{m-1}$ integral. The preceding uniform tolerance has a direct use on the Wilson cylinder. With $\tau=h_{\min}/b$, the estimate from XXIV (C14) gives
+\[
+ \boxed{ b^{5/2}\|P_b Z_1-R_{m,b}\|
+                       \lesssim_{x,\theta} \tau(b^{-.04}+\tau).} \tag{EX8}
+\]
+This bound uses the assumptions of XXIV (C14) at the scales in question. It requires no joint limiting Gram law for growing lists.
+
+In detail, enlarge the comparison scale $b$ in (C14) to $Cb$ for a fixed integer $C>\theta+1$, and the upper band parameter to $Cx$. This retains the exact projection and ensures $h_j\le Cb$ for every $j$. We obtain
+\[
+ b^{5/2}\|P_b(\mathcal F_{h_j}-Z_1)\|
+                 \lesssim_{x,\theta}(h_j/b)(b^{-.04}+h_j/b).
+\]
+The formula also holds at $h_j=1$ by equality of the readings.
+
+Write $a_j=\sup_{0\le u\le x}|w_j(z_b)|$. We have $\sum a_j\le1.70$ and
+\[
+ \sum a_j r_j\lesssim 1/H_m\le 4^{-(m-1)},\qquad
+ \sum a_j\sqrt{r_j}\lesssim 2^{-(m-1)} .
+\]
+Indeed $\sum |c_j|=|B_m(-1)|$ is bounded by the convergent product of $(1+p^l)/(1-p^l)$ for $l\ge1$. Use (EX2), then Cauchy--Schwarz. Also $\|\sum_j w_j(z_b)-1\|=O_{x,\theta}(\tau^2)$ by page 2. Multiply the preceding estimates by $a_j$ and sum, using the boundedness of $b^{5/2}\|P_b Z_1\|$ from XXIV (C11). This proves (EX8).
+
+\status{At growing $m$ the estimate guarantees consistency, with the same order as using the finest filtered grid alone. It gives no uniform factorial improvement on the lattice. All comparisons here use $b=o(t)$.}
+
+\pagehead{DCIII \quad / \quad 10}{Even finite spatial displacements leave an error}
+The impossibility for finitely many widths extends to a larger measurement family. At one fixed $u>0$ consider any finite number $J$ of positive ratios with arbitrary spatial orientations. On the zero total momentum part of the comparison allow terms
+\[
+ p_j(n)\prod_{i=1}^3\operatorname{sinc}(a_j v_{ji}\cdot n),
+ \qquad a_j>0 ,
+\]
+where the $v_{ji}$ are the three axes of the chosen grid and each $p_j$ is a finite linear combination of $\exp(i\xi\cdot n)$ with real frequencies. This includes finite relative displacement stencils on the total product, with an arbitrary coefficient at this energy. No such sum equals $1$ in angular second norm.
+
+\sub{Proof}
+Equality would hold everywhere on the sphere by continuity. Multiply by the product $P(n)$ of all $3J$ linear forms $v_{ji}\cdot n$, keeping repeated factors. Expand every sine into two exponentials and collect equal frequencies. The resulting identity on the sphere is
+\[
+             P(n)=\sum_\xi P_\xi(n)e^{i\xi\cdot n},
+                         \qquad \deg P_\xi\le 3J-3 .
+\]
+Choose a real unit vector $B$ not orthogonal to any grid axis, nonzero frequency or difference of distinct frequencies. Choose any perpendicular real unit vector $A$. Continue from $n=A\cos w+B\sin w$ to $w=iy$. The polynomial factors are Laurent polynomials in $e^y$. The exponential magnitudes are $\exp(-(\xi\cdot B)\sinh y)$.
+
+Among nonzero Laurent coefficients with $\xi\cdot B<0$ the fastest growing term would dominate all others as $y\to+\infty$, since the rates are distinct. There can be no such term. Let $y\to-\infty$ to exclude positive rates. The zero-frequency term has highest power at most $3J-3$. Yet the coefficient of $e^{3Jy}$ in $P$ is nonzero since every $v_{ji}\cdot(A+iB)$ is nonzero. This is a contradiction.
+
+This result concerns a fixed finite list. It is compatible with recovery in the closure of increasingly large displacement stencils. Rotated grids here are tests of the continuum expression only.

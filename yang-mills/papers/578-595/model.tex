@@ -1,0 +1,124 @@
+\pagehead{DLXXXV \quad / \quad 1}{A local test with two physical thresholds}
+The examples in XXIII, DLXXVII.5 prescribed the energy measures directly. Here two local actions give the same short-distance test, even after repeated blocking of the measured field. In physical units the lower endpoints for that field are $2M$ and zero, for any fixed $M>0$.
+
+Use integers $t\to\infty$, spacing $\alpha=2^{-t}$, spatial periods $L=2^{3t}$ and infinite time. Use $d$ independent copies of a real link one-form $A$ with Gaussian action
+\[
+       \tfrac12(\|\mathrm d A\|^2+m^2\|A\|^2),\qquad
+          m=M\alpha\quad\text{or}\quad m=\alpha^2 .
+\]
+These are lattice Proca fields. The mass term breaks gauge invariance. The spacing can be calibrated by the same independent scalar in both theories, with precision $\Delta+4\sinh^2(\alpha/2)$. Its zero-momentum one-particle energy is exactly $\alpha$ by the elementary time resolvent below. None of the measurements uses this scalar.
+
+Use the six oriented components of $X=\mathrm d A$, with colors in $\R^d$. At each vertex of a unit four-cube take the positively oriented face in each plane containing that vertex. Average the centered form
+\[
+       \tfrac12\sum_{a,c}S_{ac}\ip{X_a}{X_c}
+\]
+over all sixteen vertices, for a symmetric coefficient matrix $S$. Denote this cell by $W_S$. This gives the twenty-one quadratic measurements of XXII at the level of their leading polynomials. For cyclic $(i,j,k)$ let $Q_i$ be the complementary product $\ip{X_{i4}}{X_{jk}}$ with this averaging. It is odd under every coordinate reversal.
+
+\status{We compare estimates to a given accuracy. Exact measurements at arbitrary precision can distinguish these theories. No change is made to the Wilson action in any other chapter.}
+
+\pagehead{DLXXXV \quad / \quad 2}{Reflection and the exterior test}
+The range-one action has the full signed coordinate symmetry on the infinite lattice. For the axial transfer let $U,U'$ be transverse links and integrate over advancing links $a$. Between the two positive half weights the kernel is the convolution
+\[
+  \int \exp[-(\|U'-U-\mathrm d_{\perp}a\|^2+m^2\|a\|^2)/2]\,\dd a.
+\]
+Its Fourier multiplier is nonnegative by Gaussian integration. On a finite spatial torus the half weights give a Hilbert--Schmidt transfer with strictly positive kernel. Normalize at the top as in XXIII. The scalar calibration has the same sign property.
+
+At a diagonal site cut on infinite space, reflection positivity follows as in XXII, DLXIII.2. Use tilted periods along $e_i\pm e_j$ and ordinary transverse periods. The two cuts separate the halves. Fix tangential links on the cuts. A crossing plaquette has factor $\exp(-|u-v|^2/2)$ on reflected path sums, a positive kernel by Fourier transformation. Everything else splits or lies on the cuts. Send the periods to infinity at fixed $m>0$. The massive Fourier covariance is continuous, giving the same infinite-lattice limit by polynomial approximation. This does not use diagonal positivity on the finite spatial cylinder.
+
+\sub{Exact conditional cancellation}
+For a unit face source $f$, take $G_m=(\Delta+m^2)^{-1}$ on infinite space and $g=\chi_R G_m f$ with a smooth cutoff one through $3R$ and zero beyond $5R$. Put $e=f-(\Delta+m^2)g$. In a local lift, $\ip{f-e}{X}$ has covariance $\mathrm d^*g$ with the links, since
+\[
+ (\mathrm d^*\mathrm d+m^2)\mathrm d^*g=\mathrm d^*(\Delta+m^2)g .
+\]
+It is independent of the exterior beyond $6R$. Consequently replacing each face by $\ip{e}{X}$ in any centered quadratic leaves its exterior prediction \emph{exactly} unchanged. Internal cross terms give only constants after conditioning, removed by centering.
+
+\pagehead{DLXXXV \quad / \quad 3}{A uniform comparison of all the lags}
+The covariance of $X$ in one color is $P_m=\mathrm d\mathrm d^*G_m$, with operator norm at most one. Use $z$ for a spacetime displacement and $r=1+|z|$. On the infinite lattice, for fixed $j,N$,
+\[
+ |\nabla^jG_m(z)|\lesssim_{j,N}r^{-2-j}(1+mr)^{-N},\qquad
+ |P_m(z)-P_0(z)|\lesssim\min(r^{-4},m^2r^{-2}).
+\]
+Indeed smooth dyadic frequencies $h$ down to $m$, including a final ball, cost $C h^{2+j}(1+hr)^{-N-3-j}$ by rescaling and integration by parts. For the difference of the projections use annuli all the way down to zero. Its symbol and any $l$ derivatives are bounded by $C_l h^{-l}\min(1,m^2/h^2)$ on each annulus. Summing gives the second bound.
+
+In particular the cutoff commutator $e$ on page 2 costs $O(R^{-4})$ per entry on $O(R^4)$ sites. Thus the replaced linear reading costs $O(R^{-2})$ in every fixed moment norm. The prediction of the centered product costs $O(R^{-4})$ in second norm, for all $1\le R\le t$. The identity with $P_m$ holds also on the cylinder using its own Green kernel there.
+
+For a spatial nearest representative and lag $n+1$, $n\ge0$, all other images of $P_m$ together cost at most
+\[
+                C_N (n+L)^{-4}(mL)^{-N},\qquad N>3 .
+\]
+Indeed the distance to image $a\in\mathbb Z^3\setminus\{0\}$ is bounded below by a constant times $n+L|a|$, also for the bounded face offsets. Sum using the first estimate. Here $mL\to\infty$ in both theories.
+
+\pagehead{DLXXXV \quad / \quad 4}{The same error budget as the Wilson test}
+Write $A_n^{(m)}(q)$ for the $21$ by $21$ matrix of terminal prediction moments at power $n$. Its Fourier kernel is the cell covariance at lag $n+1$ with the second measurement time-reflected. Let $H(E,q)$ be the matrix density of XXIII, DLXXI. For $n\ge1$,
+\[
+ \boxed{\displaystyle
+ \sup_q\left\| A_n^{(m)}(q)-\int_0^\infty e^{-nE} H(E,q)\,\dd E\right\|
+       \lesssim n^{-6}+\min(n^{-5},m^2 n^{-3})+(n+L)^{-5}.}       \tag{Z1}
+\]
+To see this, Wick's formula gives two cross pairings with one common color. Replacing the two propagators by $P_0$ on the chosen lifts costs $C\min(r^{-8},m^2 r^{-6})$, apart from the images. Sum over space. The image terms cost at most
+\[
+ C_N (mL)^{-N}(n+L)^{-4}(1+n)^{-1}\lesssim (n+L)^{-5},
+\]
+using $L=\alpha^{-3}$ and $N\ge4$. The omitted infinite spatial tail costs $O((n+L)^{-5})$. By XXIII, DLXXI.5--6 the infinite massless projection has the two-form reflection as principal term with error $O(r^{-5})$. Thus the product error costs $O(n^{-6})$ after summation. The same pages give the spatial sampling error $O(n^{-11})$ and a time shift cost $O(n^{-6})$. This proves (Z1).
+
+For $n\le t$, $m^2n^3$ is bounded, and for $n>t$ use $n^{-5}\le n^{-1}t^{-4}$. Thus (Z1) implies (U4) after rescaling, for all entries and momenta. In fact the two models differ by at most $C\alpha^2(1+n)^{-3}$, including $n=0$, by comparing directly to the same infinite massless lattice covariance before continuum sampling. Both satisfy $\sup_q\|A_n^{(m)}(q)\|\lesssim(1+n)^{-5}$, hence (H1).
+
+\pagehead{DLXXXV \quad / \quad 5}{The threshold is visible to a local product}
+Fix one cyclic pair $(i4,jk)$. For spatial momentum $p$ put
+\[
+ \widehat p_a=2\sin(p_a/2),\quad h(p)=\widehat p_j^2+\widehat p_k^2,
+ \qquad
+ \omega_p=2\arsinh\big(\sqrt{m^2+|\widehat p|^2}/2\big).
+\]
+The $Q_i$ diagonal entry $a_n^{(m)}$ has the exact formula, with $l=q-p$ and $v=L^3$,
+\[
+ \begin{split}
+ a_n^{(m)}(q)&=\frac d v\sum_p e^{-(n+1)(\omega_p+\omega_l)} W(p,l),\\
+ W(p,l)&=\frac{(m^2+h(p))h(l)}{4\sinh\omega_p\sinh\omega_l}
+  \cos^2(p_j/2)\cos^2(p_k/2)\cos^2(l_i/2)\cosh^2(\omega_l/2).
+ \end{split}                                                       \tag{Z2}
+\]
+Indeed complementary faces have zero linear cross covariance by the disjoint indices in $\mathrm d\mathrm d^*$. The vertex average factors into an average of the first face along $j,k$ and of the second along $i,4$. For temporal frequency $u$ the first face multiplier before averaging is
+\[
+       1-\frac{m^2+h(p)}{2\cosh\omega_p-2\cos u},
+\]
+and the second is $h(l)/(2\cosh\omega_l-2\cos u)$. The reciprocal has lag $s$ coefficient $e^{-|s|\omega}/(2\sinh\omega)$ by geometric summation. At $s\ge1$ the contact disappears and the second temporal average contributes $\cosh^2(\omega_l/2)$, even at $s=1$. Reflection removes the minus sign on the first coefficient.
+
+At rest the first measured level is $2\omega_{(2\pi/L)e_j}$. Although $h(0)=0$, the first transverse momentum has positive weight and no lower pair contributes. Dividing by $\alpha$ gives $2M$ or zero. We still need to check that nonzero weight survives the limit.
+
+\pagehead{DLXXXV \quad / \quad 6}{Positive weight in physical units}
+Let $m/\alpha\to m_*$ in $\{0,M\}$ and $q/\alpha\to P$. Put $w(p)=\sqrt{m_*^2+|p|^2}$, $p_\perp=(p_j,p_k)$ and $l=P-p$ now in physical coordinates. For $u>0$, (Z2) gives
+\[
+ \begin{split}
+ \lim \alpha^{-5}a^{(m)}_{\lfloor u/\alpha\rfloor}(q)
+ &=\int_0^\infty e^{-uE}\,\dd\nu_{m_*,P}(E),\\
+ \dd\nu_{m_*,P}
+ &=d\int_{\R^3}\frac{(m_*^2+|p_\perp|^2)|l_\perp|^2}
+                          {4w(p)w(l)}
+   \,\delta_{w(p)+w(l)}\,\frac{\dd^3p}{(2\pi)^3}.
+ \end{split}                                                       \tag{Z3}
+\]
+At a vanishing denominator extend the weight by zero. Indeed $W(p,l)\lesssim\omega_p\omega_l$ on the lattice. The rescaled integrands converge on bounded sets, with the same bound using the rescaled frequencies. Away from those sets, $\omega_p\gtrsim |p|$ in lattice coordinates gives an integrable polynomial times an exponential after rescaling. The mesh $2\pi/(\alpha L)$ tends to zero, so Riemann summation proves (Z3).
+
+The lower endpoint at $P=0$ is exactly $2m_*$. Every open interval strictly above this threshold receives positive mass from an open set of transverse momenta. On arbitrary momenta the energy is at least $2m_*$. As in XXIII, DLXX.5, a spatial test $f\in C_c^\infty(\R^3)$ with $\widehat f(0)\ne0$ integrates (Z3) against $|\widehat f(P)|^2\dd^3 P/(2\pi)^3$. Indeed convergence is uniform on compact momentum sets by the sequential argument, and the rescaled lags are bounded uniformly by page 4. The Fourier weights of the samples have uniformly small tails by summation by parts. This preserves the endpoint. A positive time translation on both sides gives finite norm without changing the support.
+
+\pagehead{DLXXXV \quad / \quad 7}{An exact family of scale maps}
+For a block side $b$ dividing $L$, let $\mathcal B_b$ sum the local cell reading on every $b^4$ block with lower corner $bx$. This is the integral convention for a field of dimension four. The pushforwards of the full observation laws satisfy $\mathcal B_c\mathcal B_b=\mathcal B_{bc}$ by subdivision. No approximation to the blocked action is used.
+
+Let $g$ predict the normalized rest sum of $Q_i$ at its terminal slice. For the coarse rest sum, conditioning on the terminal slice of the entire block gives
+\[
+ g^{[b]}=b^{3/2}\sum_{j=0}^{b-1}K^j g,\qquad K^{[b]}=K^b.
+\]
+The factor is the square root of the ratio of spatial site counts. The prediction identity follows by propagating each unit slab to the final slice. The displayed maps compose exactly by the finite geometric sum. Here $K^b$ propagates the original boundary data. No Markov property for the observations alone is asserted.
+
+For $s\ge1$ integral put $C_b^{(m)}(s)=\ip{g^{[b]}}{K^{bs}g^{[b]}}$. Page 4 gives
+\[
+ \left| C_b^{(M\alpha)}(s)-C_b^{(\alpha^2)}(s)\right|
+       \le C(\alpha b)^2 s^{-3}
+\]
+by summing the $b^2$ differences of powers $bs+i+j$ and multiplying by $b^3$. This is exponentially small uniformly over $b\le t$. Yet at $b=1/\alpha$, (Z3) and Riemann summation give
+\[
+     C_b^{(m)}(s)\longrightarrow\int e^{-sE}
+             \left(\frac{1-e^{-E}}{E}\right)^2\dd\nu_{m_*,0}(E).
+\]
+The multiplier preserves the support, so the two limits differ for all sufficiently large fixed $s$. Locality, the stated symmetries, exact composition and the short-time accuracy coexist with either outcome. This tests the inference from those properties to a gap, without identifying either theory with Yang--Mills.

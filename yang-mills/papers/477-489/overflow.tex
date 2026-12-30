@@ -1,0 +1,181 @@
+\pagehead{CDLXXXIX \quad / \quad 1}{Can rare records defeat a fixed budget?}
+A small expected record does not justify throwing out long records. A chain with a nearly absorbing state of very small mass illustrates the problem. We now bound the transfer carried through the over-budget records in operator norm. This is a property of the physical Wilson weights.
+
+\sub{Uniform statement}
+Fix any power $p>0$. For sufficiently large integral $h$, choose constants in the following order, depending only on $p,G,\rho$:
+\[
+ \epsilon_* =K_0 h^2\sqrt{\log h/\beta},\qquad
+ \beta\ge C_1 h^{14}\log h,\qquad
+ d=\lceil C_2 h^{5/2}\log h\rceil,\qquad
+ L=\lceil v d/h^4\rceil .
+\]
+First take $K_0$ large, next $C_1$ large enough for the small chart in CDLXXXVII, part 4, then $C_2$ large. Assume spatial periods at least $20h$. Use that part's exact separator. There is a measurable set $F$ of records, called fitting records below, with a deterministic description using
+\[
+            O(L)\text{ group values and } O(L\log h)\text{ bits}.
+\]
+Both counts are $o(v)$ as $h$ grows. They exclude the precision of the group values. Write $B=F^c$ and use indicators also for multiplication operators. For the two prediction maps in (E1),
+\[
+       P_B=U\mathbf1_B V^*,\qquad
+       \boxed{\eta:=\|P_B\|_{2\to2}\le h^{-p}.}\tag{F1}
+\]
+The constants are independent of the volume and of the stride $b>d$. This is a bound in the slice space, passing through the exceptional records once.
+
+\status{Three consequences will be useful. We can restrict the conductance test to fitting events, approximate every normalized powered level with fitting kernels alone, or eliminate the other records exactly by a convergent series above a threshold.}
+
+\pagehead{CDLXXXIX \quad / \quad 2}{A deterministic description of the fitting records}
+Store the coarse links of the four-dimensional grid. Let $N_f$ be the number of additional links frozen in the exceptional neighborhoods, counting each link once. The new mark at center $i$ and radius $j$ in CDLXXXVII has indicator $M_{ij}$. Define
+\[
+        N_a=\sum_{i,j}(1+j)^3 M_{ij},\qquad
+        F=\{N_f\le L,\ N_a\le L\}.
+\]
+Each active ball contains at most $C(1+j)^3$ first-cap links. The coarse contribution is at most $CL$ by (B1). Thus $F$ satisfies the continuous-coordinate budget even if the active balls overlap. Retain each value in a canonical order. Coordinates added to a record can be stored in their group form.
+
+\sub{Counting the discrete choices}
+All face masks are determined by the coarse links. Each marked nonforest link is frozen, so at most $L$ such locations among $O(vd)$ are needed. Listing them as a subset costs $O(L\log h)$ bits by the binomial bound, since $vd/L\le h^4$. Their neighborhoods determine the frozen locations together with the face masks.
+
+For the auxiliary marks, at most $L$ centers among $O(v)$ participate. Their subset has the same bit bound. In center order list the active radii in increasing order at each center. Unary codes with a stop flag at each center cost $O(L)$ more bits because $\sum_{\rm active}(1+j)\le N_a$. Thus even a very long spatial direction introduces no additional factor of $\log v$.
+
+\sub{A point about measurability}
+The budgets count the data in the completed record, so $F$ is an event in that record. It is gauge invariant. For the operator estimate we must bound the joint occurrence of $B$ on many slabs. The random seeds are fresh on each slab. The original link configurations, including neighboring shared caps, are correlated.
+
+
+\pagehead{CDLXXXIX \quad / \quad 3}{A joint tail bound without independent walls}
+Tile a periodic time circle by $2k$ slabs of length $d$. Allow either orientation on each slab. Fix a large exponent $M>2p+16$. A face is rough if
+\[
+                   V_p\ge c\,\epsilon_*^2/h^4.
+\]
+For any $s$ distinct prescribed faces the full-ring probability that all are rough is at most $h^{-Ms}$ by (G1), taking $K_0$ sufficiently large. Every mark causing a freeze has such a witness by the filling estimate. All frozen links using the same witness lie within $Ch$ in four dimensions of that face. Thus $N_f\le Ch^4$ times the number of distinct rough faces in that slab.
+
+If $\ell\ge1$ specified slabs have $N_f>L$, at least
+\[
+ r=\lfloor L/(Ch^4)\rfloor+1
+ \quad\text{per slab},\qquad s=\lceil r\ell/2\rceil
+ \quad\text{distinct faces overall}
+\]
+are rough, since a shared cap face occurs at most twice. There are $N\le C\ell vd$ candidates, with $N/s\le C h^8$ even if $r=1$. For $s\le N$ the union bound gives
+\[
+          \binom Ns h^{-Ms}\le(Ch^{8-M})^{s}
+                         \le h^{-(p+2)\ell}.
+\]
+For $s>N$ the event is empty.
+
+Independently of the link data the envelope in (D2) can be taken as $h^{-M}e^{-c j/\xi}$ with $\xi=h^{5/2}$, by increasing $C_2$ after $K_0$. Conditional on the entire field,
+\[
+ \Pr(N_a>L\mid\text{field})\le C v h^{-M}\xi^4/L
+                    \le Ch^{14-M}/d\le h^{-p-2}.
+\]
+Use conditional independence of the seeds first, then the joint frozen bound on the other slabs. Summing the two possible causes on each slab shows that the probability of $B$ on all $2k$ slabs is at most $(2h^{-p-2})^{2k}$.
+
+\pagehead{CDLXXXIX \quad / \quad 4}{Alternating orientations give an operator norm}
+In stationary coordinates let $q_d(x,y)$ be the transition density of $K^d$ against $\pi$. From conditional independence of the caps in (E1), the kernel of $P_B$ relative to $\pi$ is
+\[
+             q_d(x,y)\,\Pr(B\mid L_{\rm cap}=x,R_{\rm cap}=y).
+\]
+The conditional probability uses the Wilson bridge with its private seeds. The endpoint ground factors cancel on conditioning. Reflecting the whole rule in time gives the transpose kernel $P_B^*$, because the bridge reverses and $q_d$ is symmetric.
+
+On the ring in part 3 alternate this rule and its reflection. Use no intervening steps. Adjacent slabs share one entire cap, but the cap is integrated only once against $\pi$. The two ground factors in the denominator of the adjoining densities cancel against that measure. The spatial half weights combine to one full spatial weight. Thus
+\[
+      \Pr_{\rm ring}(\text{all }2k\text{ over budget})
+           =\frac{\tr[(P_B P_B^*)^k]}{\tr K^{2kd}} .\tag{F2}
+\]
+This identity is obtained by multiplying ordinary kernels. It requires neither a density for the cap laws conditional on a record nor a Markov assertion for abutting records.
+
+The event kernel is dominated pointwise by the bounded kernel $q_d$ on each fixed lattice. Hence it is Hilbert--Schmidt. Take $2k$-th roots. The numerator gives the largest singular value in the limit. The denominator tends to one at each fixed spatial lattice and coupling. By part 3 this proves (F1), in fact with $2h^{-p-2}$ on its right side.
+
+\status{The use of the long ring is confined to extracting an operator norm. The bound before taking roots is uniform in the number of slabs. We never use a uniform relaxation rate, which would risk assuming the conclusion sought.}
+
+
+\pagehead{CDLXXXIX \quad / \quad 5}{Remove the storage tail even for rare questions}
+Return to the stationary record chain with $m=b-d\ge1$. Equation (E2) gives
+\[
+          C\mathbf1_B C=V^*K^m P_B K^m U,\qquad
+          \|C\mathbf1_B C\|\le\eta .
+\]
+Take any record event $A$ with mass $a\in(0,1/2]$. Let $e$ be its one-step exit probability conditional on starting in it. Among three consecutive records,
+\[
+ \Pr(A_0,B_1,A_2)=\langle \mathbf1_A,C\mathbf1_B C\mathbf1_A\rangle
+                      \le a\eta .
+\]
+Here $A_i$ means $Z_i\in A$. Stationarity gives $\Pr(A_0^c,A_1)=\Pr(A_1,A_2^c)=ae$. In particular
+\[
+            \boxed{\omega(A\cap B)\le a(\eta+2e).}\tag{F3}
+\]
+The bound scales with $a$ however small that mass is. A test supported only in the storage tail therefore has $e\ge (1-\eta)/2$.
+
+Set $A'=A\cap F$. An exit from $A'$ either exits $A$ or enters $A\cap B$. In the second case, if $A_2$ holds use the three-record bound, and otherwise charge the exit from $A$ at step two. Consequently, when $\eta+2e<1$,
+\[
+           e(A')\le\frac{\eta+2e}{1-\eta-2e}. \tag{F4}
+\]
+Let $\Phi_F$ be the same infimum as (E6) restricted to $A\subset F$, using the original flow, counting any transition to $B$ as an exit. Then
+\[
+       \Phi\le\Phi_F,\qquad
+       \Phi\ge \tfrac12\left(\frac{\Phi_F}{1+\Phi_F}-\eta\right).
+\]
+Indeed rearrange (F4), with the excluded case automatic. With $h\to\infty$ the two positive-liminf criteria are equivalent. This also works for invariant questions. The argument says nothing against rare, persistent events entirely inside $F$.
+
+\pagehead{CDLXXXIX \quad / \quad 6}{A uniform approximation of all powered levels}
+Let $\Pi=\mathbf1_F$. Use the centered-in-time operator on the whole slice space
+\[
+               S=K^{m/2}U\Pi V^*K^{m/2}.
+\]
+Half powers are defined by the nonnegative spectral calculus, also for odd $m$. Their use does not require positive pointwise kernels. The removed part of $K^b$ is $K^{m/2}P_BK^{m/2}$. By (F1) and the variational characterization of singular values,
+\[
+               |s_i(S)-\lambda_i(K)^b|\le\eta
+                          \qquad(i\ge0). \tag{F5}
+\]
+Indeed a rank-$i$ approximation to either operator approximates the other with at most $\eta$ added to the error. We start the indexing at zero and pad a finite list by zeros. This avoids treating the directed truncation as self-adjoint.
+
+\sub{Kernels on fitting records alone}
+Use the open-slab maps $L_0,R_0$ and measure $\mu$ of CDLXXXVIII, part 7. On $L^2(F,\mu)$ define two positive semidefinite operators
+\[
+   D_L=(\Pi L_0 T^m L_0^*\Pi)|_F,\qquad
+   D_R=(\Pi R_0 T^m R_0^*\Pi)|_F .
+\]
+The projection is the identical record test under the open and stationary laws. The two kernels connect the same ends of two independently drawn open slabs, left to left or right to right. No vacuum input occurs. In particular the left kernel is $\iint T^m(x,x')\,dl_z(x)\,dl_{z'}(x')$ for $z,z'\in F$.
+
+\status{Do not renormalize the probability of fitting in each row. The definitions integrate against the restricted finite measure, with the original conditional laws at each fitting record. Evaluating these kernels still involves the underlying Wilson integrals.}
+
+
+\pagehead{CDLXXXIX \quad / \quad 7}{Take a ratio to remove the vacuum}
+Let $\nu_i$ be the nonnegative eigenvalues of $D_LD_R$ in nonincreasing order, with algebraic multiplicity at nonzero levels. For $\eta<1$,
+\[
+    \boxed{\sup_i\left|\sqrt{\nu_i/\nu_0}
+                         -\lambda_i(K)^b\right|\le 2\eta .}\tag{F6}
+\]
+To verify this, write $Jf=h_0 f$ and $\lambda=\lambda_0(T)$. Passing from the stationary slab to the open slab cancels the cap ground factors, as can be checked in the quadratic pairing of the two caps with the event $F$. Thus
+\[
+             J U\Pi V^*J^{-1}=\lambda^{-d}L_0^*\Pi R_0.
+\]
+Set $A=\Pi L_0 T^{m/2}$ and $D=\Pi R_0 T^{m/2}$ with ranges restricted to $F$. Then $JSJ^{-1}=\lambda^{-b}A^*D$. The nonzero eigenvalues of $AA^*DD^*$ are those of $A^*DD^*A$, by cycling one compact factor. This proves nonnegativity and gives $\nu_i=\lambda^{2b}s_i(S)^2$. Since $1-\eta\le s_0(S)\le1$, normalizing the singular values changes each by at most $\eta$. Equation (F5) proves (F6).
+
+\sub{Consequence for a chosen physical stride}
+Suppose $h\to\infty$ subject to part 1 and $b\,a_{\rm lat}\to\ell\in(0,\infty)$, with $b>d$. Then on this finite-volume family
+\[
+    \liminf m_{\rm lat}/a_{\rm lat}>0
+       \quad\Longleftrightarrow\quad
+    \limsup\sqrt{\nu_1/\nu_0}<1.
+\]
+Here $d/b\to0$ is unnecessary. This follows by taking the exponential of $-b m_{\rm lat}$ and using the absolute error in (F6). Tiny levels can have large relative error. No bound away from one on the right has been proved.
+
+\pagehead{CDLXXXIX \quad / \quad 8}{An exact alternative above the error scale}
+The finite-budget ratio in (F6) is approximate. If exactness matters more, split the stationary chain into blocks on $F$ and $B$. Denote the lower right block by $D_B=\mathbf1_B C\mathbf1_B$ restricted to $B$. Successive visits have a small price:
+\[
+       D_B^j=\mathbf1_B V^*K^m(P_B K^m)^{j-1}U\mathbf1_B,
+       \qquad \|D_B^j\|\le\eta^{j-1},\quad j\ge1 .
+\]
+Consequently the spectral radius on $B$ is at most $\eta$. For $|z|>\eta$ the following equation on fitting records is equivalent to the eigenvalue equation for $C$:
+\[
+ \left[C_{FF}+\sum_{j\ge1}z^{-j}
+                  C_{FB}D_B^{j-1} C_{BF}\right]f=z f,\qquad f\ne0 .
+ \tag{F7}
+\]
+Indeed the missing component is $(z-D_B)^{-1}C_{BF}f$. If the $F$ component vanished the full eigenvector would vanish. Substitution proves both directions, since the resolvent series converges in norm. By (E2), these eigenvalues are precisely the powered Wilson levels in this range.
+
+For $j$ consecutive visits to $B$ the coefficient before $z^{-j}$ is the restriction of
+\[
+                     \Pi V^* K^m(P_B K^m)^j U\Pi .
+\]
+Its norm is at most $\eta^j$. Omitting all terms with $j>n$ therefore costs at most $(\eta/|z|)^{n+1}/(1-\eta/|z|)$ in operator norm at that $z$.
+
+\status{This elimination is exact but still integrates over the long records. A small perturbation of the resulting equation need not locate its roots uniformly. The singular-value route (F6) supplies the direct error guarantee for spectral estimates.}
+

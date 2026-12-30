@@ -1,0 +1,299 @@
+\pagehead{CDXLI \quad / \quad 1}{Project away all avoidable score variance}
+The preceding test lets later slices follow a boundary motion. Apply conditional prediction to that test itself. Write $X=S_j$, $Y=S_{j+1}$ and $Z=S_{j-s}$ for the moving pair and its two pin pairs. In this section $Z$ denotes the inner pin. Let $\nu$ be the marginal law of $X$, and let $p(y,z\mid x)$ denote the conditional density relative to product Haar. All densities are strictly positive and smooth at fixed cutoff.
+
+For any smooth vector field $v(X)$ set
+\[
+ \delta_\nu v=-\operatorname{div}v-v\cdot\nabla\log\nu,\qquad
+ \xi=\nabla_x\log p(Y,Z\mid X).
+\]
+The divergence is with respect to Haar and $\delta_\nu$ is the gradient adjoint in $L^2(\nu)$. Project $Z_0(v)=-\operatorname{div}v+\beta\nabla_0 S\cdot v$ onto $X,A^c$. The result is
+\[
+                 Z_*(v)=\delta_\nu v-v\cdot\xi.
+\]
+Indeed differentiating the marginal integrates out all other band links, including the time connectors. Everything off the band enters the derivative only through the pins. Equivalently this is the negative divergence plus the negative log-density derivative for $X$ given the pins.
+
+The projected test is centered conditional on $A^c$. Every later score of CDXL has zero projection onto $X,A^c$ by integration in its own slice. Therefore for $v=\nabla h$ this projection of the whole test is unchanged under every admissible extension. It has the least squared norm among all corrections with that projection.
+\[
+ \E[H_j Z_*(v)]=\langle H_j,\delta_\nu v\rangle_\nu,\qquad
+ \E Z_*^2=\|\delta_\nu v\|_\nu^2+\E_\nu[v^*\mathcal I_s v],
+ \quad \mathcal I_s=\E[\xi\xi^*\mid X].
+\]
+The cross term vanishes since $\E[\xi\mid X]=0$. The cost is no larger than (M1) for the same initial gradient, even after the latter is minimized.
+
+\pagehead{CDXLI \quad / \quad 2}{The information in the two pins}
+Conditioning on both spatial slices in $X$ separates the inward region and the periodic return. The two pins are conditionally independent. Their scores have zero conditional mean, so
+\[
+    \mathcal I_s(x)=\mathcal I_{\rm out}(x)+\mathcal I_{{\rm in},s}(x).
+\]
+The outer term includes the actual return. Discarding the return can change this metric.
+
+For $s+1\le j$ the next inner pin is generated from the current one by a conditional kernel independent of $X$. This is Wilson locality on the remaining interior. Differentiation shows that the next inward score is the conditional expectation of the old one given $X$ and the new pin. Thus
+\[
+       \mathcal I_s-\mathcal I_{s+1}
+       =\E[\operatorname{Cov}(\xi_{\rm in,s}\mid X,S_{j-s-1})\mid X]\succeq0.
+\]
+Widening the band reduces exactly the part of the directional score variance that the new pin cannot predict.
+
+\sub{Retain gauge directions safely}
+For $\varepsilon>0$ define the positive elliptic operator on $L^2(\nu)$
+\[
+ J_s=\mathcal I_s+\varepsilon I,\qquad
+ K_s=\delta_\nu J_s^{-1}\nabla .
+\]
+Use the closed quadratic form on the compact product group. At fixed cutoff the coefficients are smooth and uniformly elliptic for each fixed positive regularizer. The gradient and divergence are in the original product metric. Gauge rotations of $X$ preserve the conditional pin law, since the connectors have been integrated. Their infinitesimal directions are null for $\mathcal I_s$. The regularizer avoids inverting these directions at zero.
+
+The quadratic forms $K_s$ increase with $s$ at fixed $\varepsilon$. Hence $I-(I+K_s)^{-1}$ increases as well by the variational characterization of the inverse. This does not require commutation, and it gives no monotonicity assertion for individual spectral projectors.
+
+\status{The next formula is an application of an optimized Bayesian information bound. Its Wilson content comes from the actual pins and the surviving field.}
+
+\pagehead{CDXLI \quad / \quad 3}{An optimized bound with two proofs}
+For $H=H_j$, the following inequalities hold for every $\varepsilon>0$,
+\[
+ \boxed{
+ u_{j,s}\ge
+ \sup_v\frac{|\langle H,\delta_\nu v\rangle_\nu|^2}
+ {\|\delta_\nu v\|_\nu^2+\langle v,J_s v\rangle_\nu}
+ =\langle H,K_s(I+K_s)^{-1}H\rangle_\nu.}\tag{P1}
+\]
+The supremum runs over smooth vector fields and zero earns zero. The first inequality uses the projected test and adds a nonnegative penalty. For the equality take $f=(I+K_s)^{-1}H$, smooth by elliptic regularity for smooth $H$. The choice $v_*=J_s^{-1}\nabla f$ has $\delta_\nu v_*=H-f$. For any $v$,
+\[
+ \langle H,\delta_\nu v\rangle_\nu
+  =\langle\delta_\nu v_*,\delta_\nu v\rangle_\nu+\langle J_s v_*,v\rangle_\nu.
+\]
+Cauchy--Schwarz gives equality at $v_*$ when the functional is nonzero. Its squared norm is $\langle H,H-f\rangle_\nu$.
+
+\sub{Independent check using the pin channel}
+Let $Tf=\E[f(Y,Z)\mid X]$ in this paragraph. Then $\nabla Tf=\E[(f-Tf)\xi\mid X]$. Directional Cauchy--Schwarz implies
+\[
+ |J_s^{-1/2}\nabla Tf|^2\le\operatorname{Var}(f\mid X).
+\]
+After integration, $\|(I+K_s)^{1/2}Tf\|\le\|f\|$. Thus $TT^*\le(I+K_s)^{-1}$. Since $T^* H=\E[H\mid Y,Z]$, the exact loss equals $\langle H,(I-TT^*)H\rangle$. This proves the bound also for $L^2$ readings by density.
+
+\status{The vector-field optimization is in the Gill--Levit family studied by Tsang. The resolvent compares this test with the actual two-pin loss. The two need not agree.}
+
+\pagehead{CDXLI \quad / \quad 4}{Can the explicit motion achieve the whole rate?}
+Use the two-dimensional $\mathrm{SU}(2)$ cylinder of CDXXXVI. Here $d$ again counts spatial links, the representation dimension is two and $\lambda=1$. Choose the boundary function $h=f_L-f_R$, $f=\chi_1/2$, on the two holonomies. There are no spatial faces. Set $c_j=(1-q^b)q^j$.
+
+With $Jb\le j\le kb$, $J$ large and $N\ge4k+6$, CDXXXVI gives $H_j=c_jh+O_{C^1}(q^{2j})$ on group holonomies. The full link density of $X$ relative to product Haar is $1+O(q^{2j})$. Indeed independent gauge rotations on the two disjoint slices leave the marginal invariant, and the only orbit variables on each circle are the holonomy classes.
+
+Under Haar, $\|h\|^2=1/2$ and $-\Delta h=3d h$. Each of the $d$ link derivatives acts on its circle holonomy through an isometry, and the fundamental coordinate on the round three-sphere has eigenvalue three. Integration by parts and integrated Bochner in Haar, then the density comparison, give
+\[
+ A_h=\tfrac{3d}{2}(1+O(q^{2j})),\qquad
+ B_h=\tfrac{(3d)^2}{2}(1+O(q^{2j})).
+\]
+The Bochner integrand is nonnegative. The product gradient of the remainder is $O(\sqrt d\,q^{2j})$, so $C=c_j(3d/2)(1+O(q^j))$ and $V_j=(c_j^2/2)(1+O(q^j))$.
+
+For the linear motion of (M3), $L_j=C^2/\mathcal D(a)$ therefore satisfies
+\[
+ \boxed{\frac{L_j}{V_j}=
+  \frac{3d}{\beta(1+1/s)+3d}\big(1+O_\tau(q^j)\big).}\tag{P2}
+\]
+Since $bd/\beta\to\tau$, the slope in units of $1/b$ is $3\tau s/(s+1)$ up to the stated errors. Using $V_{j+1}\le V_j$ in the log gives this lower rate. The exact band upper rate (C2) matches it, including $s\to\infty$ with $s/b\to0$.
+
+\pagehead{CDXLI \quad / \quad 5}{A further check with every character}
+The fundamental field has a special feature. The rates of the reflected signal and the full prediction agree. This can fail even on the very same cylinder.
+
+Take a fixed integer $p\ge1$, $f=\chi_p/(p+1)$ and $G=f(X_0)-f(X_b)$ in the time notation of CDXXXVI. Write $\kappa_r=r(r+2)$. Form
+\[
+ \Gamma_p=\min\{\kappa_r+\kappa_t:\ 0\le r<t,\quad
+ |r-t|\le p\le r+t,\quad p+r+t\ {\rm even}\}.
+\]
+The unique minimizing pair $(r,t)$ consists of the closest distinct integers summing to $p$. Indeed the sum must be at least $p$ with the same parity. At fixed sum, the cost increases with squared difference. Thus
+\[
+ (r,t)=
+ \begin{cases}
+ ((p-1)/2,(p+1)/2), &p\text{ odd},\\
+ (p/2-1,p/2+1), &p\text{ even}.
+ \end{cases}
+\]
+Use the single fixed test
+$h=\chi_t(x)\chi_r(y)-\chi_r(x)\chi_t(y)$ on the holonomy pair.
+For either its linear motion bound or the exact band, the rate of (R) is
+\[
+             \boxed{\tau\,\Gamma_p\,\omega,\qquad
+     \omega=\frac{s}{s+1}\ \text{or}\ 1\ \text{as in (C2)}.}\tag{P3}
+\]
+By comparison the actual reflected moment in the ordered limits is
+\[
+ \frac{(1-e^{-\tau\kappa_p/2})^2}{(p+1)^2}\,e^{-k\tau\kappa_p}.
+\]
+For $p=3$ the two-boundary prediction uses modes $1$ and $2$ with sum $3+8=11$. The reflected field uses mode $3$ with eigenvalue $15$ in Casimir units. Even a growing band and perfect recovery of prediction loss give only $11/15$ of this reading's decay rate through (R).
+
+\status{This loss occurs when the reflected pairing is bounded by prediction norms. Improving the test within that bound cannot restore the missing exponent.}
+
+\pagehead{CDXLI \quad / \quad 6}{Proof of the character calculation}
+Multiply the sine characters to obtain $\chi_l\chi_p=\sum_{i=0}^{\min(l,p)}\chi_{l+p-2i}$. Hence the numerator of the prediction in CDXXXVI has expansion
+\[
+ \frac1{p+1}\sum_{l,m}
+ (\lambda_l\lambda_m)^j(\lambda_m^b-\lambda_l^b)
+                      \chi_l(x)\chi_m(y),
+\]
+over the indicated triangle and parity conditions. The diagonal vanishes. For fixed $l$, $\lambda_l^b\to e^{-\tau\kappa_l/2}$ by the fixed-order Bessel asymptotic $I_{l+1}(\beta)/I_1(\beta)=1-\kappa_l/(2\beta)+O_l(\beta^{-2})$.
+
+Write $z=\lambda_r\lambda_t$ for the leading pair. Uniformly on the range in part 4, for sufficiently fine meshes and some $c>0$,
+\[
+ H_j=z^j\big[\gamma_b h+O_{C^1}(e^{-cj/b})\big],\qquad
+ \gamma_b=\frac{\lambda_r^b-\lambda_t^b}{p+1}\longrightarrow\gamma>0 .
+\]
+For any fixed finite set of remaining modes, the positive limiting separation of the exponents gives the relative error. For the tail use $\lambda_l\le q^l$. Since $q^b$ stays below one and $z^b$ stays above zero, for large $l+m$ the ratio $(q^{l+m}/z)^j$ is at most $\exp[-c'(l+m)j/b]$. The character and derivative factors grow only polynomially. The denominator $K^{2j+b}=1+O_{C^1}(q^{2j})$ preserves the expansion.
+
+Thus $V_j\asymp z^{2j}$. Since $-\Delta h=d\Gamma_p h$, repeat part 4 with $3$ replaced by $\Gamma_p$. This yields the lower rate in (P3) after discarding the first $Jb$ layers and sending $J$ to infinity last. The reflected moment follows directly from stationarity and $Kf=\lambda_p f$ as in CDXXXVI.
+
+\status{All character estimates here are for fixed $p$. The constants controlling the early layers may depend on $p$ and $\tau$.}
+
+\pagehead{CDXLI \quad / \quad 7}{An upper rate independent of the test}
+For growing $s$ use the full telescoping loss. The preceding expansion gives
+\[
+        \log(V_{Jb}/V_{kb})=2(k-J)b\log(1/z)+O_{p,\tau}(1).
+\]
+The earlier part is bounded by $\log(4/V_{Jb})=O_{p,\tau}(1+J)$. This proves the upper bound when $\omega=1$.
+
+For fixed $s$ use the interpolation of CDXXXIX with the particular weights $1/(s+1)$ and $s/(s+1)$ on $H_{j-s}$ and $H_{j+1}$. Orthogonality of nested increments gives
+\[
+ u_{j,s}\le\frac{s^2\Delta_j+\sum_{i=1}^s\Delta_{j-i}}{(s+1)^2}.
+\]
+On the late range $\Delta_j/V_{j+1}=O(1/b)$. To see this, use $H_j$ on the outer pair as a candidate predictor from that pair. Its squared change is bounded by $O(z^{2j})$ times the sum of the squared one-step holonomy distances, measured in the central walk representation. Those distances have expectation $O(1-q)$ by the fundamental character and comparability of chord and arc. The density comparison of CDXXXVI, part 4, is bounded. Dividing by $V_{j+1}\asymp z^{2j+2}$ gives the claim.
+
+Start the late sum at $Jb+s$. Over $s$ steps ratios of the $V$'s are $1+O_s(1/b)$. In the upper bound use $\log(1+x)\le x$, replace each denominator by the one local to its decrement, and sum. Each decrement receives coefficient at most $(s^2+s)/(s+1)^2$. Returning to full log losses costs $O_{p,\tau,s}(k/b)$ in total. The finite early cost disappears after division by $k$ and the ordered limits. This proves (P3).
+
+\status{The minimum of $\Gamma_p$ over nonconstant characters is three. Characters span the class functions on the spatial circle. This is a check against the known cylinder spectrum, with no analogous spanning estimate for four-dimensional fields.}
+
+\pagehead{CDXLI \quad / \quad 8}{Repair the loss by moving just one cut}
+The loss at $p=3$ suggests changing where we condition. The following identity is exact in four dimensions at finite cutoff.
+
+Use an even fine time period $P=Nb$, large enough that the right endpoint $R_*=P/2-kb$ lies strictly past the reading $G$ supported on $[0,(W+1)b]$. Keep the spatial slice $R$ there fixed throughout this calculation. At step $1\le j\le kb$ take the other slice $X_j$ at $-j$. Define
+\[
+ \widehat H_j=\E[G\mid X_j,R],\qquad
+ \widehat V_j=\|\widehat H_j\|^2.
+\]
+By locality this is again exterior prediction from a nested sequence of interiors. At the terminal step the two cuts are exactly opposite. Then
+\[
+                  \boxed{\widehat V_{kb}=D_{2k}.}\tag{P4}
+\]
+Indeed apply reflection through zero to the original pairing. It becomes $\E[\overline G\,\Theta_{-kb}G]$, with $\Theta_{-kb}$ the linear reflection fixing $X_{kb}$ and $R$. Conditional on these slices the two half rings are independent reflections with identical conditional predictions. Their product integrates to the claimed squared norm.
+
+\sub{Why the offset matters}
+The opposite cut depends on $k$. Recompute the two cuts at each desired separation. In particular (P4) never correlates a previously folded prediction with a shifted copy. The obstruction to that operation in CCCLXXVI still applies. The earlier two-plane reflection argument in the branch is used here to choose a separate nested history for each offset.
+
+Now resample one open strip around $X_j$ between $X_{j+1}$ and $X_{j-s}$ with its time connectors. The decrement still dominates this band loss. Parts 1--3 apply at each fixed $R$, with the gradient only in the near slice. Given $X_j,R$ the two open sides are independent. The return is part of the law.
+
+\status{The terminal comparison has become an equality. The motion test can never differentiate a function of $R$ alone. We next bound exactly this blind component.}
+
+\pagehead{CDXLI \quad / \quad 9}{How much can the far cut retain?}
+Let $K$ be the positive self-adjoint one-step Wilson transfer, $\mathcal Z=\tr K^P$, $w=Wb$, and $A$ the insertion kernel of $F$ over $w$ steps. Use multiplication if $w=0$. For any slice at $R_*$ with gaps $r=R_*-w-b>0$, $l=P-R_*>0$, assume $P>2w$. Put $m(t)=\max_{0\le x\le1}x^t(1-x^b)$. Then
+\[
+ \boxed{\|\E[G\mid R]\|_2
+ \le[m(r)+m(l)]\,\|F-\E F\|_2
+ \le\frac b e\left(\frac1r+\frac1l\right)\|F-\E F\|_2.}\tag{P5}
+\]
+No bound on a spectral gap enters.
+
+\sub{Proof by two spectral triangles}
+Center $F$ and keep the same notation. Test against any bounded $f(R)$. The pairing is
+\[
+ \mathcal Z^{-1}\tr\big[M_{\bar f}(K^l A K^{r+b}-K^{l+b} A K^r)\big].
+\]
+For eigenvalues $\lambda_i\ge\lambda_j>0$ the weight in absolute value is $\lambda_i^{P-w}x^r(1-x^b)$ where $x=\lambda_j/\lambda_i$. Zero eigenvalues give zero. Cauchy--Schwarz bounds the sum of absolute entries after removing $m(r)$ by
+\[
+ \sum_{i,j}|(M_{\bar f})_{ji} A_{ij}|\lambda_i^{P-w}
+ \le \big[\tr(K^P M_{|f|^2})\tr(K^{P-2w}AA^*)\big]^{1/2}
+ \le\mathcal Z\|f\|_2\|F\|_2 .
+\]
+The second trace divided by $\mathcal Z$ is the pairing of two reflected copies sharing one endpoint, bounded by ordinary Cauchy--Schwarz on the ring. The other triangle uses $A^*A$ and $m(l)$. These estimates justify absolute summation. Take $f=\E[G\mid R]$ and use $1-x^b\le b\log(1/x)$. Truncation extends the result to square-integrable readings.
+
+\status{For the opposite cut of part 8 this is $O(1/N)$ in norm at fixed $k$, uniformly in the spatial volume and the coupling. The time difference is essential.}
+
+\pagehead{CDXLI \quad / \quad 10}{Test the repair on the entire circle spectrum}
+Return to the cylinder and any fixed character $f=\chi_p/(p+1)$, $p\ge1$. Write $x,y$ for near and far holonomies. The bridge prediction has kernel ratio
+\[
+ \widehat H_j=
+ \frac{(K^j M_f K^{R_*}-K^{j+b} M_f K^{R_*-b})(x,y)}
+      {K^{j+R_*}(x,y)} .
+\]
+For fixed $k$ and $1\le j\le kb$, in the large-period limit it becomes
+\[
+             (1-\lambda_p^b)\lambda_p^j f(x).
+\]
+Convergence in the near group derivative is uniform in fine meshes once sufficiently refined. Indeed expand the two long kernels in characters. Each far mode $m$ meets at most $p+1$ near modes by fusion. Their derivatives grow polynomially in $m$ and $q^{R_*-b}$ decays exponentially in $N/2-k-1$. The denominator and the near/far density obey the same estimate with constant leading term. All relative errors for the fixed character are uniform at fixed $k$, since $\lambda_p^{kb}$ has a positive limit there.
+
+Use the one-sided test $h=f(x)$. Its Haar Laplacian eigenvalue is $d\kappa_p$. Repeating part 4 gives the single-layer ratio
+\[
+ \frac{\widehat L_j}{\widehat V_j}
+ =\frac{d\kappa_p}{\beta(1+1/s_j)+d\kappa_p}\,(1+o_*(1)),
+ \quad s_j=\min(s,j).
+\]
+The error tends uniformly to zero in the ordered limits at fixed $k$. Since $s=o(b)$, the early $j<s$ terms do not affect the slope. Using $\widehat V_{j+1}\le\widehat V_j$ gives a lower rate $\tau\kappa_p\omega$. For growing bands the full log loss and (P4) give the matching upper rate.
+
+\sub{Where the missing modes went}
+A symmetric pair can support a lower sum of two nonzero energies than a single high character. With the opposite cut, the long propagation on the far side selects the constant mode on the cylinder. In four dimensions (P5) eliminates the far-only projection, which is a weaker statement than selecting that mode in every joint prediction.
+
+\status{The third character now recovers all 15 Casimir units. This comparison applies to each fixed character of the two-dimensional cylinder.}
+
+\pagehead{CDXLI \quad / \quad 11}{Only the slow near-slice components remain}
+Use the opposite cut. Write $H_R=\E[G\mid R]$, $h_j=\widehat H_j-H_R$ and $v_j=\|h_j\|^2$. A time step loses exactly $v_j-v_{j+1}$. For any chosen widths $s_j$ and regularizers use part 3 at each fixed $R$, with the law of $X_j$ conditional on $R$. Denote its operator $K_{s_j}$ by $\mathcal K_j$ acting fiberwise. Its null space consists of functions of $R$ since the near slice is connected. It kills $H_R$.
+
+For $c>0$ define
+\[
+ E_j={\bf1}_{(0,c/b)}(\mathcal K_j),\qquad
+ e_j=\|E_j h_j\|^2,\qquad \theta=\frac b{b+c}.
+\]
+These spectral projections are in the conditional near-slice Hilbert spaces, integrated against the far marginal. The coefficients are smooth at fixed cutoff and positive regularizer. Measurability also follows from a countable smooth dense trial basis for the resolvents and bounded spectral approximation.
+
+By (P1) the decrement is at least $(1-\theta)(v_j-e_j)$, since $x/(1+x)\ge c/(b+c)$ for $x\ge c/b$. Iteration and (P4) give the finite physical estimate
+\[
+ \boxed{
+ D_{2k}\le\|H_R\|^2+4\theta^{kb-1}
+ +(1-\theta)\sum_{j=1}^{kb-1}\theta^{kb-1-j}e_j.}\tag{P6}
+\]
+Thus vanishing of the last term in the ordered limits at each fixed $k$ suffices for $D_{2k}\le4e^{-ck}$ there, by (P5). The lattice estimate itself allows a nonzero last term, for example one decaying exponentially in $k$ after the ordered limits.
+
+\sub{An alternative relative test}
+If $e_j\le(1-\eta)v_j$ on at least $\alpha kb$ layers with $0<\eta,\alpha\le1$, then $v_{kb}\le4(1-\eta c/(b+c))^{\alpha kb}$. For a common bound through the required limits and fields this gives excluded energies $(0,\alpha\eta c/(2\ell))$ under the hypotheses of CDXXXIII.
+
+\pagehead{CDXLI \quad / \quad 12}{A test on the original reading}
+The spectral remainder in (P6) has a useful expression. Let $\mathcal U_j$ denote the space of functions of $X_j,R$ with fiberwise spectrum in $(0,c/b)$ for $\mathcal K_j$. Then
+\[
+ \boxed{
+ e_j=\sup_{f\in\mathcal U_j,\ \|f\|_2\le1}
+       |\E[\overline{f(X_j,R)}(F-TF)]|^2.}\tag{P7}
+\]
+Indeed conditioning $G$ inside the pairing gives $\widehat H_j$, and all tests in the space are orthogonal to $H_R$. This identity uses both endpoints and the true return. It does not require explicitly constructing the prediction.
+
+A larger class of tests has the simpler necessary conditions
+\[
+ \E[f\mid R]=0,\qquad
+ \E\big[\nabla_X f^* J_{s_j}^{-1}\nabla_X f\big]
+ \le (c/b)\|f\|^2 .
+\]
+The spectral theorem proves this inclusion. Replacing $\mathcal U_j$ by the larger class gives an upper bound only. A small Dirichlet quotient can still allow a high-frequency component. It is safer to retain the spectral cutoff when trying to prove vanishing.
+
+\sub{What to test next}
+A concrete next calculation is to control the weighted sum in (P6) for a nonzero bounded replacement of a spatially extended, gauge-invariant field. First check its separated norm. Then bound its time-difference pairing with slow pin functions, retaining the physical return and the same extraction. The conditional width result in CDXXXVIII rules out some tempting choices of fields before that calculation begins.
+
+This asks less than a lower bound on every nonconstant eigenvalue of every conditional operator. It still asks for real information about the Wilson law. The definition of $\mathcal K_j$ involves the conditional pin information, and (P7) by itself supplies no small overlap. In particular a nearly constant near-slice function can be easy to predict without being orthogonal to the field difference at the required scale.
+
+\status{No estimate of the required strength for the physical four-dimensional family has been established. The continuum matching, nontriviality and reconstruction requirements remain in force.}
+
+\pagehead{CDXLI \quad / \quad 13}{Why a finite-period check first missed 15}
+Keep the cylinder character $p$, refine at each fixed $N,k$, then take $k\to\infty$ with $N/k\to\sigma>2$. This deliberately changes the large-volume prescription. Put $\gamma=\sigma/2-1$. In this joint limit the exact reflected rate is
+\[
+ \boxed{\lim_{k\to\infty}-\frac1{k\tau}
+       \log\!\left(\lim_{\rm refinement}D_{2k}\right)
+   =\min_{\substack{m+n=p\\m,n\ge0,\ m\ne n}}(\kappa_m+\gamma\kappa_n).}
+ \tag{P8}
+\]
+Indeed, in the refined transfer trace let $z_m=e^{-\tau\kappa_m/2}$. With the fusion rule of part 6, the numerator of the trace is
+\[
+    \sum_{m,n\ {\rm allowed}}z_m^{2k}z_n^{N-2k-2}
+                         (z_n-z_m)^2/(p+1)^2 .
+\]
+The denominator $\sum_n z_n^N$ tends to one. The character bound of CDXXXVI justifies refinement at fixed periods with positive gaps. The diagonal vanishes, and every off-diagonal coefficient in the allowed set is positive. The least exponent gives the rate by bounding the tail with a summable Gaussian, using $(N-2k-2)/(2k)\to\gamma>0$. If $m+n>p$, reduce both indices by one until equality. The triangle and parity conditions allow this and the cost strictly decreases.
+
+For $p=3$ the competitors are $15,8+3\gamma,3+8\gamma,15\gamma$. The exponent is 15 exactly when $\sigma\ge20/3$. More generally for $p\ge3$ the necessary and sufficient threshold is $\sigma\ge(4p+8)/3$, since
+\[
+ \max_{1\le n\le p,\ 2n\ne p}\frac{\kappa_p-\kappa_{p-n}}{\kappa_n}
+ =\max_{1\le n\le p,\ 2n\ne p}\frac{2p+2-n}{n+2}=\frac{2p+1}{3}.
+\]
+Thus no fixed finite aspect ratio recovers every character rate. Part 10 takes large volume first, as required in (R).
+
+\status{At finite mesh the two-point slope between $k=18$ and $26$ is a different statistic from (P8). Its sensitivity to the period prompted this calculation. The check record gives both the initial discrepancy and the longer-period control.}

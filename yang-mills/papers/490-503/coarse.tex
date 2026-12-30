@@ -1,0 +1,205 @@
+\pagehead{CDXCIV \quad / \quad 1}{Every question on a growing coarse box}
+We consider the actual straight products $W_c$ of XV, CDLXXXIV, before adding any marks. Choose a rectangular patch of their four-dimensional grid, with at most $k$ intervals on each axis, each of length in $[h,2h]$. Include all edges of the patch, of either spatial or temporal direction. Put the lower corner at zero. Assume
+\[
+     1\le k\le h^{1/24},\qquad R=kh,\qquad \beta\ge h^{14}.
+\]
+Use even periods at least $100h^{7/2}$, or take the temporal limit first at such spatial periods. Let $W$ be this patch of straight products and $\mathcal O$ all fine links outside the cube of sup radius $12R$ about zero. Constants can depend on the fixed compact connected group and faithful Wilson representation.
+
+\sub{A comparison law with no exterior input}
+Choose the rooted tree given by coordinate paths in one fixed order. Denote its transports by $P_x$. Given the tree products, the remaining coordinates are $C_e=P_x W_e P_y^{-1}$ for chords $e=(x,y)$. Let $A$ have one row per chord giving the signed coarse edges in this based loop. Write $\mathcal G$ for the scalar Green function of the positive nearest-neighbor lattice Laplacian in four dimensions. Generate the comparison law $\nu$ as follows.
+\begin{itemize}
+\item Draw independent Lie Gaussian vectors $Z_e$ on \emph{all} coarse edges, of covariance $(m_e/h)\gamma I_D$, where $m_e$ is the fine length and $\gamma=\sum_{j\in\mathbb Z}\mathcal G(j e_1)$.
+\item Give the tree edges independent Haar values, independent of the Gaussians. Set each $C_e=\exp(\sqrt{h/\beta}\,(AZ)_e)$ and undo the tree rotations.
+\end{itemize}
+Then
+\[
+ \boxed{d_{\rm TV}\big(\mathcal L(W,\mathcal O),
+             \nu\otimes\mathcal L(\mathcal O)\big)
+       \le C k^6 h^{-1/4}\log h.} \tag{P1}
+\]
+Here $h$ is sufficiently large. This controls all bounded questions on the patch simultaneously. The error vanishes for $k\le h^\theta$ with any fixed $0\le\theta<1/24$.
+
+\pagehead{CDXCIV \quad / \quad 2}{Tree coordinates and a current covariance}
+The true tree variables are independent product Haar, jointly independent of $(C,\mathcal O)$. Indeed, gauge rotations at the patch vertices other than the root act transitively on the tree variables and leave both $C$ and the exterior fixed. Averaging over those rotations gives the assertion. Use the truncated smooth equivariant logarithm of XIV, CDLXX, equal to the logarithm near identity. Write
+\[
+             Y_e=\sqrt{\beta/h}\,\ell(C_e).
+\]
+Use individual orthonormal Lie coordinates indexed by $i$, their total number $n\le Ck^4$. The case of no chords follows already by the tree argument.
+
+In fine coordinates fill each loop by at most $CR^2$ oriented elementary faces. Indeed the two monotone paths from the root to the head differ by at most this many adjacent interchanges. Write $f_i$ for the signed filling with unit color and coefficient $h^{-1/2}$. Use the convention $d^* f_i=J_i$, the oriented fine loop current divided by $\sqrt h$, with $d$ the forward exterior difference. Thus $\|f_i\|_1\le C H$, $H=R^2/\sqrt h$. For the Gaussian comparison define
+\[
+      Q_{ij}=\langle J_i,\Delta^{-1}J_j\rangle
+         =\langle f_i,dd^*\Delta^{-1}f_j\rangle ,
+\]
+using the infinite lattice componentwise. All pairings have finite support on one side. The second operator is the orthogonal curl projection by Fourier transformation.
+
+In the coarse edge basis the covariance before taking loop currents is
+\[
+    H_{ee'}=h^{-1}\mathbf1_{\operatorname{dir}(e)=\operatorname{dir}(e')}
+             \sum_{x\in e,\,y\in e'}\mathcal G(x-y),
+\]
+where $x,y$ are the fine step tails. Thus $Q=(A H_{\rm edge} A^\top)\otimes I_D$. The scalar multiplier of $\Delta$ is at most 16. The normalized edge currents have disjoint supports and squared norm at least one. Since the chord columns of $A$ form an identity matrix, $Q\ge I/16$.
+
+\pagehead{CDXCIV \quad / \quad 3}{Compare genuine loops with face sums}
+Use coordinate paths in the same order to every fine tail $x$ in the embedded box, including points with negative coordinates. In this frame write $A_l=P_x U_l P_y^{-1}$ on fine links and $X_p=\sqrt\beta\,\ell(P_x U_p P_x^{-1})$ for faces. We use (G1) of XV and the frame estimates in XIV, CDLXX, parts 1--2, 5--6. In particular $\|d_\rho(A_l,1)\|_2\le C\sqrt{(1+|x|)/\beta}$, and $\|\sqrt\beta\,d_\rho(U_p,1)\|_q\le C_q$. Here $d_\rho$ is normalized chordal distance.
+
+The loop word in this frame is the same based loop as before. The smooth map from the list of its $O(R)$ link factors to the truncated logarithm has bounded second derivatives in any two slots, uniformly in the length, by unitarity. Therefore the error from summing the signed logarithms of these links is at most $C(\sum_l d_\rho(A_l,1))^2$. This follows by Taylor expansion on short geodesics when the sum is small and by the triangle bound otherwise. The analogous error on a single face costs $C\sum_{l\in p}d_\rho(A_l,1)^2$. The linear terms cancel by $d^* f_i=J_i$. Hence
+\[
+          \E|Y_i-\langle f_i,X\rangle|
+                      \le C R^3/\sqrt{\beta h}. \tag{P2}
+\]
+
+\sub{A variation supported near the patch}
+Take a fixed smooth cutoff $\chi$ equal to one on the unit cube and zero outside twice that cube. Suppress the index $i$ and put, for $s\ge4R$,
+\[
+    g_s=\chi(\cdot/s)\Delta^{-1}f,\quad
+    a_s=d^*g_s,\quad z_s=dg_s,\quad \epsilon_s=f-\Delta g_s .
+\]
+From XIV, CDLXXVI, part 1, the order-$j$ Green differences are bounded by $C(1+|x|)^{-2-j}$ for $0\le j\le2$. Thus
+\[
+ \|a_s\|_\infty\le CH,\quad B(a_s)+B(z_s)\le CHs^{3/2},
+ \quad |\epsilon_s|\le CHs^{-4}
+\]
+with residual only on the cutoff annulus. Here $B$ sums absolute coefficients with weight $\sqrt{1+|x|}$. The middle bound follows by summing first differences in shells about each source point.
+
+\pagehead{CDXCIV \quad / \quad 4}{The far cutoff controls the near residual}
+Set $N=4R$, $M=\lceil h^{7/2}\rceil$. We need a first moment for $\langle\epsilon_N,X\rangle$ even though the coefficient sum can grow. At the larger cutoff we have
+\[
+ \E|\langle\epsilon_M,X\rangle|
+     \le C H\big(M^{-1/2}+M^{3/2}/\sqrt\beta\big)
+     \le C k^2 h^{-1/4}.
+\]
+To prove this, rotate each face orientation into a coordinate convention with one of its in-plane axes last. The change between two conventions is a bounded number of interchanges of entire segments of length $O(M)$. Split each such rectangle into $O(M)$ strips. By the width-one estimate (P1) of XIV and the triangle inequality, its distance has $L^2$ norm at most $CM^{3/2}/\sqrt\beta$. Cauchy--Schwarz against the scaled face costs the second term above, summing the absolute weights.
+
+In the new frame compare faces on a line along the last axis. Their color inner products have nonpositive expectation by the two reflection arguments of XIV, CDLXX, part 3. The transport between bases in this frame runs straight along the line. Split scalar weights by sign, bounding the norm of a color component by the full vector norm. Each line costs at most $C\sqrt M\,H M^{-4}$ in $L^2$. Sum over $O(M^3)$ lines.
+
+\sub{Bring this gain back to the patch}
+Let $T=\langle\epsilon_N,X\rangle$. Use the inverse $g_M-g_N$ in the integration by parts of XIV, (P7), for this residual test. Its remaining error is $\epsilon_M$, and the curl pairing is $\|\Pi_{\rm curl}\epsilon_N\|^2\le CH^2 N^{-4}\le C/h$. Indeed $g_M-g_N$ agrees with $\Delta^{-1}\epsilon_N$ near the test. In (P7) one may use the first moment just proved in place of the crude residual coefficient bound. The path derivative cost is bounded by $CH^2 R/\sqrt\beta$ since the measured paths have length $O(R)$ and both variations have sup norm at most $CH$.
+
+\pagehead{CDXCIV \quad / \quad 5}{A score supported away from all exterior data}
+Integrating the characteristic identity gives, for $t\ge0$,
+\[
+  1-\Re\E e^{itT}
+    \le C\big(t^2/h+t k^2 h^{-1/4}+t^2 k^5 h^{-3}\big).
+\]
+Here $B(a_M)+B(z_M)$ divided by $\sqrt\beta$ costs at most $C k^2 h^{-1/4}$. Use the integral formula for $\E|T|$ with integrand $(2/\pi)(1-\Re\E e^{itT})/t^2$ on the positive axis. On $[0,h^{-5}]$ use $\E T^2\le CH^2$ from the coefficient sum. On $[h^{1/4},\infty)$ use the trivial bound two for the numerator. On the remaining interval the preceding estimate gives
+\[
+                         \E|T|\le C k^2 h^{-1/4}\log h .
+\]
+
+For coordinate $i$ use the near variation $D_i$ from XIV, CDLXX, part 5 with $a_N$ as generator. It acts on $U_l$ at tail $x$ by left generators $P_x^{-1}a_N(l)P_x/\sqrt\beta$, preserving Haar infinitesimally. All affected links are strictly inside the exterior boundary. Write $S$ for the unscaled action. From XIV (P3), (P5) by pairing $z_N$ against $dX$, then (P2) here and the residual estimate,
+\[
+        \E|D_i(\beta S)-Y_i|\le C k^2 h^{-1/4}\log h .\tag{P3}
+\]
+For the true loop derivative,
+\[
+                \E|D_iY_j-Q_{ij}|\le C k^5 h^{-7/2}. \tag{P4}
+\]
+Indeed in the based loop each insertion is transported by the transformed prefix, with one more link for an inverse. Its rotation error and the differential error of the logarithm cost at most $C R^{3/2}/\sqrt\beta$ in mean by part 3. Summing over $O(R)$ insertions costs $C R^{5/2}H/\sqrt{\beta h}$. The leading term is $\langle J_j,a_N\rangle=Q_{ij}$ since the near cutoff is one around every source.
+
+\pagehead{CDXCIV \quad / \quad 6}{Total variation jointly with the exterior}
+Let $Z$ now be a centered Gaussian of covariance $Q$, independent of the field. For a test function of $(y,\mathcal O)$ bounded by one, convolve only in $y$ with a centered Gaussian of covariance $\delta^2 I$, $0<\delta<1/2$, calling the result $F$. Interpolate by $Y_t=\sqrt t\,Y+\sqrt{1-t}\,Z$. Gaussian and Haar integration by parts give
+\[
+\begin{aligned}
+ \frac{d}{dt}\E F(Y_t,\mathcal O)
+   &=\frac1{2\sqrt t}\sum_i \E[(Y_i-D_i(\beta S))F_i]\\
+   &\quad+\frac12\sum_{i,j}\E[(D_iY_j-Q_{ij})F_{ij}],
+\end{aligned}
+\]
+where subscripts are partial derivatives at $(Y_t,\mathcal O)$. This uses the true action and allows an arbitrary bounded exterior dependence. Average the derivatives over $Z$ first. By $Q\ge I/16$, their first and second order bounds are $C(1-t+\delta^2)^{-1/2}$ and $C(1-t+\delta^2)^{-1}$ respectively, from differentiating the Gaussian kernel in unit directions. Integrating using (P3)--(P4) gives the smoothed test error
+\[
+       C k^6 h^{-1/4}\log h+C k^{13}h^{-7/2}\log(2/\delta).
+\]
+
+\sub{Uniform translation control}
+To undo smoothing, cut off the law of $Y$ by a product of smooth factors in $C_e$, supported in a smaller logarithm chart and one near identity. The discarded mass is at most $C n R^3/\beta$ by the loop length bound of part 3. Each coordinate derivative of the remaining joint measure has total variation at most $C$, independently of $n$. We prove this next. Hence a translation by $z$ changes this measure in variation by at most $C\|z\|_1$, by integration along segments. For the Gaussian reference the same bound follows from $Q\ge I/16$. The total desmoothing cost is at most $C n (\delta+ R^3/\beta)$. Take $\delta=h^{-1}$.
+
+\pagehead{CDXCIV \quad / \quad 7}{Distributed translations and independent edges}
+Vary a single coarse chord of length $m$ to translate $C_e$ on the left by $\exp(t\sqrt{h/\beta}\,v)$ for a unit Lie vector $v$. For the $j$th fine step use the same generator divided by $m$, conjugated back by the tree path to the chord tail followed by its first $j-1$ steps. This is a triangular Haar-preserving flow. In fact the prefix through $j$ is multiplied on the left by $\exp(tj\sqrt{h/\beta}\,v/m)$, so recomputing the generators leaves them unchanged. It changes no other chord. For its derivative $D_v$,
+\[
+        \E\big[(D_v(\beta S))^2\big]
+                   =\E[D_v^2(\beta S)]\le C h/m .
+\]
+The equality is Haar integration by parts. No plaquette contains two varied links and its second derivative costs at most $Ch/(\beta m^2)$. On the chart a coordinate derivative in $Y_e$ is a combination of these variations with bounded smooth coefficients and bounded first variations, by the local logarithm differential. Integrating by parts against a compactly supported smooth test times the product cutoff proves the derivative bound of part 6. Only the cutoff of this chord is differentiated. This works with any exterior multiplier since the variations leave those links fixed.
+
+\sub{Replace the edge covariance}
+For the matrix $H_{\rm edge}$ in part 2, the difference from $\operatorname{diag}(\gamma m_e/h)$ costs $C\log h/h$ per entry. Indeed on the diagonal use $\mathcal G(j e_1)\le C(1+|j|)^{-2}$ to estimate the missing tails and the endpoint loss. Disjoint intervals of one line have at most $s$ pairs at distance $s$, and distinct parallel lines here have separation at least $h$. The relative Frobenius error is $O(k^4\log h/h)$. Gaussian relative entropy costs at most a constant times its square by Taylor expansion of $x-1-\log x$. Pinsker and projection by $A$ give the desired error. Exponentiating the true logarithms agrees with the actual chords except on the discarded chart tail. Reinserting the independent tree finishes (P1).
+
+\pagehead{CDXCIV \quad / \quad 8}{Which slow signals are still possible?}
+All arguments leading to (P1) used unconditional expectations. On sending the temporal period to infinity first, apply the bounds to continuous cylinder tests, then extend by regularity on the compact countable product. In particular (P1) holds for the stationary Wilson law with the entire exterior, uniformly in the admissible spatial volume. Write $\varepsilon=C k^6 h^{-1/4}\log h$ for its right side. Replacing $\nu$ by the true marginal costs at most another $\varepsilon$.
+
+If $A$ is any event read on this patch with $0<p=\Pr(A)\le1/2$, and $A'$ the same reading translated into the exterior, then
+\[
+      \boxed{\Pr((A')^c\mid A)\ \ge\ 1-p-2\varepsilon/p.} \tag{P5}
+\]
+Thus no sequence of questions of probability much larger than $\varepsilon$ on a single such patch can have vanishing exit. This includes threshold rules on all its links jointly, even those that vary with $\beta$. The comparison also applies at several well-separated locations. For $s$ such patches with each outside every other's cube, one at a time replace each patch by its independent model while keeping any common exterior. The joint error is at most $s\varepsilon$ by (P1) and marginalization. Independent auxiliary coins in a reading preserve the comparison.
+
+\sub{Physical spectral interpretation}
+Take a spatial patch on one slice and any invariant real reading $|f|\le1$ of its coarse links. Let $\sigma$ be the physical spectral measure of $f-\E f$ for $-\log K$ with $K$ the stationary normalized Wilson transfer. For integer $j>12R+2$,
+\[
+        \int e^{-jE}\,d\sigma(E)\le4\varepsilon,\qquad
+               \sigma([0,1/j])\le4e\varepsilon .
+\]
+Indeed the integral is the covariance with its translate, bounded by the product comparison. The second estimate uses positivity of the spectral measure. A probe with tiny initial variance may still put a large fraction of its variance there.
+
+\status{The remaining candidates include collective readings covering much of the lattice, rare readings of very small probability, and information in the added records. The result excludes persistent localized readings of appreciable probability on the stated scales. It does not settle the mass gap.}
+
+
+\pagehead{CDXCIV \quad / \quad 9}{A relative bound without the additive error}
+The error in (P5) invites a different test on rare events. For a patch with at least one chord put
+\[
+        T(C)=(\beta/h)\sum_e d_\rho(C_e,1)^2,\qquad a=\sqrt{\beta/h}.
+\]
+All sums here are over chords and $n$ is their total Lie dimension. Relative to product probability Haar the unconditional density $q$ of $C$ and the density given the entire exterior satisfy
+\[
+     q(y)\ge a^n\exp[-C_0(k^6+T(y))],\qquad
+     q(y\mid\mathcal O)\le (C_1 a)^n. \tag{P6}
+\]
+The second inequality follows by successive one-chord bounds (B8) in XV. One may condition also on the tree, then rotate each remaining chord by the fixed transports. Conditional tree Haar independence holds as in part 2.
+
+For the first inequality, $\E T\le C k^6$ by (B9) of XV. Each chord path is compared to the tree path by sliding one coarse edge through at most $4k$ subsequent coarse steps, with every interchange giving one coarse rectangle. Apply the $L^2$ triangle inequality, then sum the squared bounds over $O(k^4)$ chords. Comparing $q$ to the density proportional to $e^{-T}$ by nonnegativity of relative entropy gives
+\[
+           \E\log q(C)\ge n\log a-C k^6,
+\]
+since $\int e^{-T}\le(C/a)^n$ by the local Haar chart and compactness.
+
+Here is the needed curvature bound. For Lie vectors $v=(v_e)$ on the chords apply part 7 simultaneously to realize $x_e\mapsto\exp(t v_e/a)x_e$. The transports of the tree remain unchanged, so each fine link follows a constant-generator path. The second derivative of $\beta S$ is bounded in absolute value by $C\sum_e |v_e|^2$. Indeed each plaquette touches at most four varied links, its Hessian is bounded and $\beta/(a^2m_e)=h/m_e\le1$. This controls the entire path, without requiring a small logarithm of the endpoint.
+
+\pagehead{CDXCIV \quad / \quad 10}{Persistent rare events must have large loops}
+The simultaneous transformations preserve product Haar and map one fiber of the chord tuple to the next, preserving conditional Haar by disintegration. One may use as coordinates all links except the last of each chord, together with the tuple. Smoothness on the compact lattice then gives the identities for every tuple. Differentiating the log of the fiber integral twice along these paths yields the mean of minus the second action derivative plus the variance of the first derivative. Thus
+\[
+      \log q(\exp(v/a)x)\ge\log q(x)+\langle b(x),v\rangle-C|v|^2
+\]
+with $b$ the scaled gradient. Also $\E |b(C)|^2\le Cn$, by integrating the second derivative of $q$ along each scaled unit direction against Haar and using the same curvature bound. For each $x,y$ choose shortest logarithms giving $\exp(v/a)x=y$. Connectedness, compactness and faithfulness give $|v|^2\le C(T(x)+T(y))$. Bound the linear term from below by $-(|b(x)|^2+|v|^2)/2$, then average in $x$ with law $q$. This proves (P6), first on finite rings. For the cylinder the corresponding measure inequalities pass by testing against continuous functions.
+
+Consequently for an arbitrary patch question $A$ of mass $p>0$ and $t\ge0$,
+\[
+        \Pr(A,\ T\le t\mid\mathcal O)
+                        \le e^{C_2(k^6+t)}p.
+\]
+This includes dependence on the tree since its conditional and unconditional laws agree jointly with the other coordinates as in part 2. If the translated event $A'$ lies in the exterior and $\delta=\Pr((A')^c\mid A)$, intersection with $A'$ yields
+\[
+         \boxed{\Pr(T\le t\mid A)\le \delta+p\,e^{C_2(k^6+t)}.} \tag{P7}
+\]
+For example, if $\delta\to0$ and $\log(1/p)/k^6\to\infty$, the conditional mass of $T\le\log(1/p)/(2C_2)$ tends to zero. This comparison is relative even for very small $p$.
+
+
+\pagehead{CDXCIV \quad / \quad 11}{A limit on how rare a slow patch can be}
+Use time translations of the patch by a stride $b>12R+4$ in the stationary cylinder. Set $t_*=L k^6 h^3$ for a sufficiently large fixed $L$ and $B=\{T>t_*\}$. We show the transfer through $B$ is small in operator norm. Put the patch inside a slab with one private time step at each end, of length $d_0\le 2R+2$. Write $P_B$ for the stationary $d_0$-step transition density weighted by the Wilson bridge probability of $B$, as in XV, (F2).
+
+Each loop admits a filling by at most $C k h^2$ distinct fine faces by the sliding argument of part 9. Different swaps of a fine step from the final edge cross distinct pairs of coordinate ordinals. By the triangle inequality around this filling and Cauchy--Schwarz,
+\[
+        T\le C k^5 h\max_e \sum_{p\in\mathcal F_e}\beta V_p .
+\]
+Hence $B$ requires one such sum above $c L k h^2$. On a ring of $2j$ abutting slabs with alternating reflections, prescribed fillings on different slabs are disjoint since all are strictly interior. Apply (G1) of XV with parameter $1/2$ to the union, then sum the $O(k^4)$ choices per slab. The joint probability of $B$ everywhere is bounded by
+\[
+                 (C k^4 e^{-c L k h^2+C k h^2})^{2j}.
+\]
+Taking $2j$-th roots as in (F2) gives $\|P_B\|\le e^{-k h^2}$ for large $L$.
+
+For three consecutive patches, $\Pr(A_0,B_1,A_2)\le p\|P_B\|$ by integrating from the two inner cap slices. Each adjacent prediction of $A$ has norm at most $\sqrt p$ by conditional Jensen. By stationarity as in (F3) of XV, $\Pr(B\mid A)\le2\delta+e^{-kh^2}$. With (P7) this implies
+\[
+            1\le 3\delta+e^{-kh^2}+p\,e^{C_3 k^6 h^3}.
+\]
+Thus even events of mass below $\exp(-2 C_3 k^6 h^3)$ have exit bounded away from zero for large $h$. The intermediate probability range remains open.
+

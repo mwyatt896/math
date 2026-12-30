@@ -1,0 +1,125 @@
+\pagehead{DX \quad / \quad 1}{What the frozen entries can reveal}
+Take the deterministic record $W_{R_0}$ of XVI, pp. 47--48, on a mesh of spacetime cells of lengths $h$ to $2h$. Here $R_0$ denotes a time buffer. To specify local access, a cell reports its coarse edge products and the flags, freeze status and frozen values assigned to that cell. Assign shared entries to one incident cell by a fixed rule. No global list of occupied addresses is given. A reader may use all reported group values exactly.
+
+We use the following local implication from the marking construction of XV and XVI. A nonempty exceptional record in a given cell forces at least one of $O(h^4)$ prescribed faces in its $O(h)$ fringe to satisfy
+\[
+                          \beta V(U_p)\ge c K_0^2\log h .          \tag{15}
+\]
+Indeed a deviation from the reference transport is filled by $O(h^2)$ faces. Their distances sum to at least a fixed multiple of the chart radius $K_0 h^2\sqrt{\log h/\beta}$. A bad face has the same implication. Include all possible triggers within the freeze distance $6h$, allowing the extra $20h$ fringe of XVI. By (2) this costs at most $h^{-A_0}$ in weighted mass per prescribed cell, for any fixed $A_0$ after choosing $K_0$ large enough. Use the additional assumptions of XVI, in particular $\beta\ge C_1 h^{14}\log h$ with the small chart radius specified there.
+
+\sub{Adding marks inside a patch}
+For a four-dimensional patch with $k$ sufficiently large that all these tests are interior to its $11R/2$ neighborhood, compare its augmented reply to a model with empty exceptional lists. At a given exterior, coupling to the same patch with empty lists costs in squared Hellinger at most twice the conditional hit probability. The triangle inequality and (11) give $C(a_4^p+k^4 h^{-A_0})$ after averaging. Thus (12) and the moving-window proof still apply. For padded patches, impose the separation and both cap margins at the padded size. For the likelihood proof include a tiny full-support mixture as specified next.
+
+\pagehead{DX \quad / \quad 2}{Support and neighboring requests}
+A frozen value can be an exact function of other entries. Avoid any assumption that its density is smooth in a chosen encoding. At a fixed address push forward the independent interior Haar law by the actual report map, including all flags. Its image dominates every conditional physical law since the report is an interior function and the finite Wilson density is positive. Mix $h^{-4}$ of this law into the empty-list reference instead of the Haar mixture on coarse products. This suffices for DVIII.
+
+\sub{A random observation scale}
+Suppose a reader can ask for $D$ elementary cells in the record in any order, with no separation condition. Take a constant $K_{\min}$ large enough for the fringe above. Choose a hidden scale $J$ uniformly among dyadic multiples of $K_{\min}$ through $h^{1/4}/4$. Simulate the requests from cached patches. When opening a cache at a requested cell, include all cells within $J$ mesh indices in every direction, clipping to the record. Use $k=4J$ and return to the reader only what it requested. Clipping a time boundary does not obstruct the comparison if the enclosing slab has the margins below.
+
+Serve any subsequent request at sup distance less than $Jh/2$ from a previous center using that cache. If none is so close, open a new cache only if every previous center is farther than $100Jh$. Otherwise stop the simulation and record a failure. The lower corners move by at most $2Jh$ from their centers, so every cache path obeys the separation requirement. For the opening rule use a canonical choice among caches. The output freezes on failure.
+
+The comparison slab includes the whole record, its fringe and a further $10(4J_{\max}h)^2$ on each side. Use the same slab for all scales. Its length $s$ can be taken of order the record duration plus $h^{5/2}$. By DX.1 and DVIII each simulated transcript has a common comparison law, with squared error
+\[
+                     \le C D\,(h^{-p/2}+h^{1-A_0}).
+\]
+Here we used the worst scale. The estimate includes choices made using previous frozen values.
+
+\pagehead{DX \quad / \quad 3}{A spanning tree bounds failures}
+Fix the actual field and private coins. The real, unsimulated query path is independent of $J$. Up to the first failure every supplied answer is exact. Consequently a failure requires two distinct requested roots at distance in $[Jh/2,100Jh]$ on that fixed path.
+
+Form a minimum spanning tree of the distinct requested roots with periodic sup distances. For a pair at distance $l$, all edges on the tree path have length at most $l$ by the exchange property, and their lengths sum to at least $l$. Therefore
+\[
+ \mathbf1_{\{\text{failure at }J\}}
+       \le \frac{2}{Jh}\sum_{e:\,l_e\le100Jh} l_e .
+\]
+For each edge, summing its contributions over the dyadic scales costs a constant by the geometric series. There are at most $D-1$ edges. The average failure probability is $O(D/\log h)$, pointwise before introducing boundary weights.
+
+Give the hidden scale to the comparison experiment, mix over $J$ and then forget it. Coupling the actual and simulated transcripts costs at most twice the weighted failure mass in squared distance. The moving-window proof now gives
+\[
+ \boxed{\displaystyle
+     \|\E[f\mid D\ \text{adaptive cell replies}]\|_2^2
+          \le C\big(D/\log h+sE\big).}                             \tag{16}
+\]
+Take $A_0$ large and enlarge constants for the previous error. No spanning tree has to be known to the reader.
+
+\sub{Hypotheses that matter}
+The cells are from a common rectangular mesh, with periodic distance in space. Requests for a global summary, the first nonempty cell anywhere, or a complete sorted address list are different observations. The hidden scale is sampled independently by the simulator and is never an input to the actual policy. The argument works for a bounded adaptive horizon by padding with null requests.
+
+\pagehead{DX \quad / \quad 4}{How much information is left in the record?}
+Here is a conditional connection to the recovery estimate (H1) of XVI. Suppose that estimate holds with prefactor $A_*=1+o(1)$ on its compatible buffered mesh, and that one can use a repeat length $B_0=o(b)$ there. Let the target be a centered unit function on its initial slice supported in energies at most $1/b$. By (H1) and the spectral theorem,
+\[
+   \|\E[f\mid W_{R_0}]\|_2^2
+     \ge 1-A_*(1-e^{-B_0/b}).
+\]
+For example the buffer prescription is $R_0\asymp h^{5/2}\log(vh)$ for $v$ spatial sites, with a sufficiently large constant. Choose a repeat gap exceeding twice that buffer by enough for the recovery estimate. One needs the central duration, buffers and comparison margins all $o(b)$. This fits $v\asymp b^3$, $\beta\asymp\log b$, $h=\lfloor\beta^\alpha\rfloor$, $0<\alpha<1/14$, on compatible tori. These relations specify an example family, without deriving its physical scale.
+
+For any transcript $W$ from the access model of (16), include the independent seed on both sides. Nested projections then give
+\[
+ \|\E[f\mid W_{R_0}]-\E[f\mid W]\|_2^2
+       \ge 1-A_*(1-e^{-B_0/b})-C(D/\log h+s/b).                  \tag{17}
+\]
+Thus if such a signal exists, the complete record can predict it even as every $o(\log h)$ adaptive local inspection loses it. For separated fixed-size four-dimensional patches with compatible fringes, $o(h^2)$ queries lose it when $\mathfrak z(\mathfrak g)=0$.
+
+\status{This comparison supplies an access lower bound conditional on a slow mode. Existence of that mode is not assumed elsewhere. The calculation cannot exclude a mode recovered only by using most of the record.}
+
+\pagehead{DXI \quad / \quad 1}{An array of arbitrary size}
+Now take translates of the same real centered gauge-invariant reading $F$ on a spatial patch, with $\|F\|_2=1$. Use a rectangular periodic grid in $l\le3$ spatial axes. Axis $i$ has pitch $D_i>12R$, $N_i\ge2$ sites and period $N_iD_i$. The patches have width $w_i<D_i$ in that direction. Write $\tau_j$ for translation by grid index $j$. For $s$ even with the time margins of DIV, put
+\[
+  C_t(j)=\langle F,\tau_j K^t F\rangle,\quad
+  \widehat C_t(q)=\sum_j C_t(j)e^{-iq\cdot j},\qquad t=0,s.
+\]
+For $\kappa>0$ let $A_\kappa$ be the grid frequencies with $|1-e^{iq_i}|\ge\kappa$ in every active axis. Write $\varepsilon_0=a_3^p$. We claim for integers $m>l$
+\[
+ 0\le\widehat C_s(q)\le
+ C_{l,m}\kappa^{-ml}\varepsilon_0^{1-l/m},\qquad q\in A_\kappa .    \tag{18}
+\]
+The bound has no array count. The constant also depends on the fixed group and representation.
+
+\sub{The equal-time denominator}
+Suppose $|F|\le B_0$. Given the common exterior of the disjoint interiors the readings are independent. For a single patch, subtract the model mean and use the $L^1$ bound by twice Hellinger distance in (11). Centering can only reduce the squared error. Thus the variance of its exterior prediction is at most $C B_0^2\varepsilon_0$. By summing conditional variances,
+\[
+                \widehat C_0(q)\ge1-C B_0^2\varepsilon_0            \tag{19}
+\]
+at every frequency. Each conditional kernel given the common exterior is the same local kernel as before. A lower bound for all unbounded, normalized local readings has not been used.
+
+\pagehead{DXI \quad / \quad 2}{Differences in a spatial transfer direction}
+First close time into a finite ring, using bounded readings. Transfer along one grid axis with pitch $D$, period $L=ND$ and patch width $w$. Use the full positive semidefinite Wilson transfer $P$ in this direction, with half weights at insertion boundaries and link inversion under reflection. Let $A,B'$ denote the insertion kernels through $w$ steps for the two readings, with transverse and temporal shifts included in the second. For $1\le n<N$, $n=j_i$, the correlation is
+\[
+       \frac{1}{Z}\sum_{a,b} A_{ab}B'_{ba}
+             \lambda_b^{nD-w}\lambda_a^{L-nD-w},\qquad Z=\tr P^L.
+\]
+The basis diagonalizes $P$. A zero-width insertion is multiplication. Neither reading needs to be reflection invariant. For example
+\[
+ \frac{1}{Z}\sum_{a,b}|A_{ab}B'_{ba}|\lambda_a^{L-2w}
+ \le
+ \frac{\sqrt{\tr(AA^*P^{L-2w})\tr((B')^*B'P^{L-2w})}}{Z}
+ \le\E_{\rm ring}|F|^2 .
+\]
+Each trace pairs a reading with its reflected copy. Cauchy--Schwarz and reflection invariance give the last inequality. Reversing the two adjoints gives the bound with $\lambda_b^{L-2w}$.
+
+For $\lambda_b\le\lambda_a$ extract $\lambda_a^{L-2w}$ and set $x=\lambda_b/\lambda_a$. The $m$th forward difference in $n$ costs
+\[
+         x^{nD-w}(1-x^D)^m\le C_m n^{-m},\qquad n\ge2.
+\]
+This follows by maximizing $y^{n-1}(1-y)^m$. Use the reverse ratio and distance $N-n-m$ in the other ordering. At overlaps or within $m+1$ of a wrap use the trivial difference bound. Zero levels are harmless by the positive intervening lengths. Taking the temporal limit first at fixed grid and then passing to the limit from bounded truncations in $L^2$ gives
+\[
+ |\Delta_i^m C_t(j)|\le C_m(1+\operatorname{dist}(j_i,0))^{-m}.
+\]
+
+\pagehead{DXI \quad / \quad 3}{Where coherent information can remain}
+Select the axis of largest periodic distance. The other differences cost at most $2^{m(l-1)}$ since they preserve this coordinate. On the other hand $|C_s(j)|\le C\varepsilon_0$ by (14), translation invariance and Cauchy--Schwarz on $K^{s/2}F$. Thus
+\[
+ \sum_j\left|\prod_i\Delta_i^m C_s(j)\right|
+ \le C_{m,l}\sum_j\min\{\varepsilon_0,(1+|j|_\infty)^{-m}\}
+ \le C'_{m,l}\varepsilon_0^{1-l/m}.
+\]
+The product denotes successive differences. Split the sum at radius $\varepsilon_0^{-1/m}$. Fourier division proves (18). Positivity follows from the Gram matrix of the translates of $K^{s/2}F$.
+
+If $H=\sum_j c_j\tau_j F$ has coefficient transform supported on $A_\kappa$ and (19) is at least $1/2$, Parseval and the spectral theorem give
+\[
+ \frac{\|\mathbf1_{[0,E]}(-\log K) H\|^2}{\|H\|^2}
+    \le C_{l,m} e^{sE}\kappa^{-ml}\varepsilon_0^{1-l/m}.           \tag{20}
+\]
+This is uniform even when $r a_3^p$ is large. For three axes, $m=6$, $k$ fixed and zero Lie algebra center, the right side is $O(e^{sE}\kappa^{-18}/h)$. Taking $\kappa=h^{-1/36}$ gives $O(e^{sE}/\sqrt h)$ and discards at most $C(\kappa+\sum_i N_i^{-1})$ of the frequencies by counting.
+
+\status{The excluded frequencies include zero momentum and all coordinate planes. A small fraction of momenta can carry all the slow spectral weight. Arbitrary nonlinear functions of the array are also outside (20), even though the local reading itself may be nonlinear.}

@@ -1,0 +1,101 @@
+\pagehead{D \quad / \quad 1}{Censor long records without an additive gap error}
+Use the countable observation $Q$ of a slab spanning $n=d+2$ with outer complete slices $X,Y$. Use stationary probabilities throughout. The needed separation statements are
+\[
+             X\perp Y\mid Z,\qquad (X,Y)\perp Z\mid Q ,
+\]
+where $Z$ is the unquantized separator. Disintegration in the open law gives the same statements here, since the change of measure multiplies by separate endpoint factors. Denote the fitting records by $F$, their complement by $B$, and assume
+\[
+ \langle u,P_B w\rangle=\E[\overline{u(X)}\mathbf1_B(Q)w(Y)],
+ \qquad  \|P_B\|\le \tau<1 .\tag{R1}
+\]
+We need the true event kernel here. The assumptions do not say that the endpoints are independent given $Q$.
+
+Take stride $b=n+m$, $m\ge1$, and define $P u=\E[u(X)\mid Q]$, $V u=\E[u(Y)\mid Q]$. Conditional Jensen twice gives
+\[
+  \E\operatorname{Var}(u(X)\mid Q)+
+  \E\operatorname{Var}(u(Y)\mid Q)\le 2\mathcal E_n(u).
+\]
+Indeed the prediction of $u(X)$ from $Z$ is a conditional average of its prediction from $Q$, and likewise for $Y$. Given $Z$ add the two variances and compare with the conditional squared difference. For the cap average $M_u$ also use $\E\operatorname{Var}(M_u\mid Q)\le\E\operatorname{Var}(M_u\mid Z)\le\mathcal E_n(u)/2$. This gives CDXCII, (A4), with $q=1$.
+
+Define $R$ as the additive reversibilization of the actual adjacent observation law. For $J=(P+V)/2$ and $H=(P-V)/2$,
+\[
+             R=J K^m J^* - H K^m H^* .
+\]
+This is a self-adjoint Markov operator. It is compact since $m\ge1$. Its auxiliary Markov chain uses the symmetrized pair law. First returns below concern that chain, without assuming that the physical observation sequence is Markov.
+
+
+\pagehead{D \quad / \quad 2}{The killed block contracts at a uniform rate}
+The total stationary mass of $B$ is at most $\tau$ by testing constants in (R1). For $f$ supported on $B$, the adjoint predictions obey
+\[
+               \|P^* f\|^2+\|V^* f\|^2\le (1+\tau)\|f\|^2 .
+\]
+Indeed the adjoint of this pair map sends $(u,w)$ to $\mathbf1_B(Pu+Vw)$. By Jensen its squared norm is at most
+\[
+ \E[\mathbf1_B |u(X)+w(Y)|^2]
+    \le \|u\|^2+\|w\|^2+2\tau\|u\|\|w\| .
+\]
+Since $|\langle f,R f\rangle|\le\|P^*f\|\|V^*f\|$, this proves
+\[
+                     \|R_{BB}\|\le r=(1+\tau)/2<1 .\tag{R2}
+\]
+The individual predictions on $B$ need not be small.
+
+\sub{An exact finite transition}
+Use restricted stationary weights on $F$ and $B$, omitting null values. Define
+\[
+ R_{\rm ret}=R_{FF}+R_{FB}(I-R_{BB})^{-1}R_{BF}.
+\]
+The inverse is the convergent Neumann series. Each summand corresponds to an excursion before the first return. Thus $R_{\rm ret}$ is positive on nonnegative functions, self-adjoint, and preserves constants by the block equation $R1=1$. It acts on the finite space of fitting records.
+
+Let $Eg$ equal $g$ on $F$ and $(I-R_{BB})^{-1}R_{BF}g$ on $B$. Completing the square in the $B$ component shows
+\[
+ \langle g,(I-R_{\rm ret})g\rangle_F
+        =\min_{f|_F=g}\langle f,(I-R)f\rangle
+        =\langle Eg,(I-R)Eg\rangle .\tag{R3}
+\]
+The subscript $F$ means restriction without normalization. In particular $\|Eg\|\ge\|g\|_F$.
+
+
+\pagehead{D \quad / \quad 3}{Compare all spectral deficits by restriction}
+Write $\rho_i$ for the positive eigenvalues of $R_{\rm ret}$, padded by zeros and starting at $\rho_0=1$. Let $\lambda_i$ be the normalized slice eigenvalues and set $x=\lambda_i^m$, $a=1-\lambda_i^n$. Then
+\[
+  \boxed{1-x\le 1-\rho_i\le\frac{1-x+3a}{1-\tau-2a}}
+                     \qquad (1-\tau-2a>0).\tag{R4}
+\]
+The lower bound holds without the displayed condition. In fact extend the first $i+1$ positive eigenvectors by $E$ in (R3). The whole extension space has Rayleigh quotient for $I-R$ at most $1-\rho_i$. The positive levels of $R$ are bounded above by $\lambda_i^m$ by CDXCII, part 6. This proves the lower bound, automatic when $\rho_i=0$.
+
+Conversely take any unit $u$ in the first $i+1$ slice eigenvectors. The form estimates of CDXCII, parts 5--6, with $c=1$, give
+\[
+  \|Ju\|^2\ge1-a,\qquad
+  \langle Ju,(I-R)Ju\rangle\le1-x+3a .
+\]
+The mass lost by restriction has a second estimate directly from (R1):
+\[
+ \begin{aligned}
+ \|\mathbf1_B Ju\|^2
+ &\le\tfrac12\E[\mathbf1_B(|u(X)|^2+|u(Y)|^2)]\\
+ &=\Re\langle u,P_B u\rangle
+                  +\tfrac12\E[\mathbf1_B|u(X)-u(Y)|^2]\le \tau+a .
+ \end{aligned}
+\]
+Thus $u\mapsto (Ju)|_F$ is injective on the trial space for positive denominator. By (R3) the first-return energy is bounded by the trial energy, proving (R4) by the variational principle, also when the upper bound exceeds one.
+
+\status{The storage tail now enters the denominator. Even a gap much smaller than $\tau$ can be compared multiplicatively.}
+
+
+\pagehead{D \quad / \quad 4}{A relative estimate for the finite observation space}
+Assume $\tau\to0$ and $t=n/m\to0$. Then
+\[
+ \boxed{\sup_{i\ge1}
+  \left|\frac{1-\rho_i}{1-\lambda_i^b}-1\right|
+                   =O(\tau+t\log(e/t)).}\tag{R5}
+\]
+Indeed $1\le(1-\lambda_i^b)/(1-x)\le1+t$ for $x=\lambda_i^m<1$. If $x<t$, use $1-x\le1-\rho_i\le1$. If $x\ge t$, then $a\le t\log(1/x)$ gives $a/(1-x)\le 2t\log(e/t)$ by splitting at $x=1/2$. Apply (R4) with its denominator uniformly near one. The estimates are independent of the size of the first spectral deficit.
+
+\sub{Why an exact first return still matters}
+Terms with more than $j$ visits to $B$ cost at most $r^j/(1-r)$ in operator norm by (R2). This absolute estimate alone cannot justify (R5) after truncating the series. Even a rapidly contracting killed block can link different fitting states only through long excursions.
+
+For example take a finite reversible walk on $0,\ldots,N+1$ with probability $3/4$ to move left, $1/4$ right, holding whenever a step is blocked. Set $F=\{0,N+1\}$. The symmetric realization of the interior killed block has off-diagonals $\sqrt3/4$ and zero diagonal. Its norm is at most $\sqrt3/2$. Yet any return joining the two endpoints visits at least $N$ interior states. Cutting off shorter and refunding missing mass by holding gives the identity, whereas the full trace chain is irreducible. This example concerns the limitation of a killed-block norm alone.
+
+\status{The transition on fitting records is finite. Computing its entries still requires the original stationary law and the elimination of the discarded states. No uniform evaluation bound or positive physical gap is assumed or deduced.}
+

@@ -1,0 +1,9 @@
+Sections,Scope,Evidence,Remaining
+1573-1574,Sparse factorization,Paper,Uniform conditioning
+1575-1576,Bulk spin pivot,Paper,Operator proof and in-window estimates
+1577-1578,Terminal sector,Paper,Collective coordinates
+1579-1580,Weighted induction,D1584 scalar checks,Operator argument and useful widths
+1581-1582,Contrast,E1584 scalar checks,Uniform positive margin
+1583-1584,Open graphs,Check.py replay,Representation argument and truncation errors
+Supplement,Magnetic windows and compression,Window1584 scalar checks,Localization and leakage
+Supplement,Larger truncated graphs,Larger.py replay,Full-gap comparison

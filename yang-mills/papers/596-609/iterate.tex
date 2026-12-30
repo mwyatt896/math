@@ -1,0 +1,34 @@
+\pagehead{DCIV \quad / \quad 1}{Iterate the physical doubling}
+Assume $h/b\to\theta>0$. Fix a dyadic integer $N$ with $Nh$ dividing the spatial periods. Let $T_z$ be spatial translation. On $Nh$-periodic vectors write
+\[
+ R_N V=N^{-3}\sum_{j\in\{0,\ldots,N-1\}^3} T_{hj} V,\qquad
+ H_N(y)=\prod_{i=1}^3 \frac{\sin(N y_i)}{N\sin y_i}.
+\]
+The ratios use continuous extension. $R_N$ is the orthogonal projection to $h$-periodicity on this subspace, by finite group averaging. Equivalently, extend it as the usual projection onto $h$-periodicity on the whole cylinder. For $\mathcal F_h[p]=A_h(K)^{-1}Z_h[p]$, we have
+\[
+ \boxed{\begin{aligned}
+ b^{5/2}\|P_b(R_N\mathcal F_{Nh}-\mathcal F_h[H_N])\|&\to0,\\
+ b^{5/2}\left\|P_b\left(R_N Z_{Nh}-
+       \frac1N\sum_{j=0}^{N-1}K^{jh} Z_h[H_N]\right)\right\|&\to0 .
+ \end{aligned}}                                                   \tag{I1}
+\]
+Indeed $R_N$ projects to total momentum in $\Gamma_\theta$ in (S3). For $\theta(k+p)\in2\pi\mathbb Z^3$, the ratio $\sin(N y)/(N\sin y)$ has identical values on $\theta k_i$ and $\theta p_i$. Thus $D_{N\theta}=H_N(\theta k)D_\theta$ in (S2), even at zeros by continuity. The limiting norm of the difference is zero. The second identity follows from $A_{Nh}(K)=N^{-1}\sum_{j<N}K^{jh}A_h(K)$.
+
+\status{The calculation uses a fixed number of doublings in the scaling limit. Translation averaging on the left can take $N^3$ origins. A single unaveraged coarse grid generally retains additional momenta.}
+
+\pagehead{DCIV \quad / \quad 2}{Composition and the cost of the change}
+Each factor of $H_N$ is the characteristic function of a uniform variable on $\{-(N-1),-(N-3),\ldots,N-1\}$. Consequently $H_N$ has nonnegative cosine weights with sum one, and
+\[
+ H_{MN}(y)=H_N(y)H_M(Ny),\qquad
+ H_{2^j}(y)=\prod_{l=0}^{j-1}\prod_i\cos(2^l y_i).
+\]
+The time multipliers compose by the same digit rule. More generally a displaced polynomial $p$ on the coarse grid is carried to
+\[
+                 p(y)\longmapsto H_N(y)p(Ny)                     \tag{I2}
+\]
+on the finer grid after filtering and averaging. This follows by multiplying (S2) on the common reciprocal set. Its coefficient one-norm is at most that of $p$, since multiplication convolves Fourier coefficients. Applying (I2) twice gives exactly the one-step rule for $MN$. This is an identity of the limiting measurement transformations. It does not require estimating the successive nonlinear Wilson errors uniformly in $M,N$.
+
+For the single unaveraged target $\mathcal F_{Nh}$, (I1) attains the asymptotic least band error among $h$-periodic vectors. The proof of (S8) applies with $R_N$. For $N>1$ that error vanishes just when $N\theta x\le2\pi$. Above it, (S5) assigns positive mass to the first new momenta.
+
+\sub{Which direction is difficult?}
+Going to a wider measurement after averaging has coefficient price one. Recovering a finer measurement from a single fixed grid is a different approximation problem. Dividing by $H_N$ without accounting for its zeros would lose some of the possible inputs. We next determine the corresponding boundary for recovering the fine charge from relative displacements.

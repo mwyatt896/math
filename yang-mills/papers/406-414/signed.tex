@@ -1,0 +1,97 @@
+\pagehead{CDIX \quad / \quad 1}{Remove one spatial prediction error}
+On a pinned Wilson bridge take the first two interior slices $X,Y$. Split the readings at $Y$ into $A,B$ generating the whole slice. Let $P_D$ denote conditional expectation given $D$. For a real reading $g(Y)$ set
+\[
+ U g=P_X P_A g+P_{XA}(I-P_A)g,\qquad
+ Wg=P_{XB}Ug.                                                    \tag{C1}
+\]
+Here $W$ denotes one spatial update, separate from the temporal form of VII. The first expression is the two-block reveal of VII (13), in reverse orientation. The update subtracts the signed residual $Ug-P_{XB}Ug$ without changing the prediction given $X$. Indeed $P_X Wg=P_X Ug=P_Xg$.
+
+For $V=U,W,P_X$ write $c(V)=\sup_g \Var(Vg)/\Var(g)$ over nonconstant readings of $Y$. Thus $c(P_X)$ is squared maximal correlation. By orthogonality
+\[
+ \Var(Ug)-\Var(Wg)=\E\Var(Ug\mid X,B),\qquad
+ c(P_X)\le c(W)\le c(U).
+\]
+The same comparison holds as a matrix inequality on every common feature span. On each $X=x$ the remaining error is the prediction of a centered function of $A$ by $B$. If the conditional maximal correlation is bounded by $s$ there, the conditional squared error left above $P_Xg$ is at most $s^2$ times the previous one. Alternating the blocks repeats this argument. A uniform price for these steps would need control of the conditional block correlations or their action on the residuals.
+
+\sub{Return to the two squares in VII}
+For the $\Z/29$ model of VII p.~10 take $A$ to be the left plaquette. At electric coupling $2.8$, magnetic coupling $.27$, length seven and pins $(1,2),(9,4)$, the full $841$-state calculation gives
+\[
+ c(U)\simeq .160207090,\quad c(W)\simeq .143842491,\quad
+ c(P_X)\simeq .143768943.
+\]
+These are numerical values. The next two geometries admit rational certificates.
+
+\pagehead{CDIX \quad / \quad 2}{A strict gain at every long bridge length}
+Use an open spatial strip of $d=2$ or $3$ consecutive square plaquettes with $\Z/2$ links. Neighboring squares share one edge. Write $x\in\{0,1\}^d$ for the holonomies, in binary order starting at zero. The first bit is $A$, the rest $B$. At electric coupling $\beta$ and spatial coupling $\gamma$ set
+\[
+                t=\tanh\beta=49/50,\qquad m=e^{-2\gamma}=7/50.
+\]
+A transfer up to a positive scalar and diagonal similarity is
+\[
+ H(x,y)=m^{|y|}\sum_{k\in\{0,1\}^d}(-1)^{k\cdot(x+y)}t^{L(k)},\quad
+ L(k)=\sum_{j=1}^d r_jk_j+\sum_{j=1}^{d-1}|k_j-k_{j+1}|,
+\]
+where $r_1=r_d=3$ and the interior value is $2$. Indeed the normalized electric noise has first Fourier multiplier $t$. A current $k_j$ uses all private links of its square, and adjacent currents cancel on a shared edge when they agree. The open strip has precisely these independent elementary cycles. Splitting the magnetic weight into two halves gives a symmetric positive definite transfer. Similarity factors cancel after pinning.
+
+For pins $i,j$ and length $n$, use exactly the joint weights
+\[
+                  J_{xy}=H(i,x)H(x,y)H^{n-2}(y,j).
+\]
+
+\sub{Finite strip theorem}
+For every $n\ge7$ the following upper bounds hold at \emph{every} pair of pins. The lower bounds use the indicated pins and just one reading each.
+\[
+\begin{array}{c|c|c|c|l}
+ d& c(W) & c(U) &(i,j)& g\\ \hline
+ 2& <.172 & >.51 &(3,1)& (0,0,1,-4)\\
+ 3& <.253 & >.55 &(6,2)& (0,0,0,0,-1,0,2,2)
+\end{array}                                                       \tag{C2}
+\]
+The readings can be rescaled to unit supremum without changing a variance ratio.
+
+\status{The original spatial bound fails even at one half for these readings. The updated bound passes below $.448$ on the entire space. This gives zero allowance in the weighted test on these strips.}
+
+\pagehead{CDIX \quad / \quad 3}{Check the finite core by integer arithmetic}
+Here are reproducible details of the computer-assisted part of (C2). For $7\le n\le12$ run through all $6(4^2+8^2)=480$ bridge laws. The script \texttt{signed.py} multiplies $H$ by $50^{4d+1}$ to make every entry integral. This is legitimate because the strip has $3d+1$ spatial edges and $d$ magnetic factors.
+
+Write $s=2^d$, $p$ for the normalized $Y$ probabilities, $C=\operatorname{diag}(p)-pp^\top$. Apply (C1) to the column of indicators of $Y$, then subtract $p$ to give vector readings $u(X,A)$ and $w(X,B)$. These are rational and all coordinates lie in $[-2,2]$. For example, for a scalar indicator $g$, with $h(a)=\E[g\mid A=a]$, the first expression before centering is
+\[
+                \sum_{a'}\Pr(a'\mid x)h(a')+\E[g\mid x,a]-h(a).
+\]
+Average over $a$ given $x,b$ to get the second one. Both average to the same direct prediction given $x$, checked with exact arithmetic.
+
+Round each coordinate down to a multiple of $1/D$, $D=2^{64}$. For either vector $z$ and its rounded version $\widehat z$, each second moment entry changes by at most $5/D$. Thus
+\[
+  -\frac{5s}{D} I\preceq \E[zz^\top]-\E[\widehat z\widehat z^\top]
+                                       \preceq\frac{5s}{D} I.
+\]
+Use $b_2=.1715$, $b_3=.2525$. The script checks positive leading minors of
+\[
+                b_d C-\E[\widehat w\widehat w^\top]-(5s/D)I
+\]
+after deleting the first row and column. This fixes the first reading to zero, permissible by translation invariance of the original variances. Fraction-free symmetric elimination verifies the minors after clearing denominators. For the two displayed witnesses use $\E[\widehat u\widehat u^\top]-(5s/D)I$ as a lower bound. The ratios exceed $.515$ and $.554$, respectively, at all six lengths. Only the output for display is converted to decimals.
+
+\pagehead{CDIX \quad / \quad 4}{Extend the comparisons without fixing a return}
+Put $R=H^{10}$. The last integer comparison for each strip is
+\[
+ \max_{i,j}\frac{\max_y R(y,i)/R(y,j)}{\min_y R(y,i)/R(y,j)}
+                         \le K=1.00012.
+\]
+For $n\ge12$ every column of $H^{n-2}$ is a nonnegative combination of columns of $R$. Relative to any chosen column of $R$ the same ratio bound persists by summation. Hence the long joint law relative to the length-twelve reference, at identical left pin, has density with maximum divided by minimum at most $K$.
+
+Use primes for the longer law. By conditional Cauchy--Schwarz as in VII (5),
+\[
+ \|P'_D-P_D\|_{2\to2}\le (K-1)/(2\sqrt K)\le e=.00006
+\]
+in the reference norm for any conditioning record $D$. This follows by tilting by the same density on each fiber. The conditional maps fix constants, so differences also satisfy the estimate in the quotient norm $\sqrt{\Var}$. In that norm $\|U\|\le2$. Expanding $U=P_{XA}-(I-P_X)P_A$ gives
+\[
+ \|U'-U\|\le e(3+e)=e_U,\qquad
+ \|W'-W\|\le e_U+e(2+e_U)=e_W .
+\]
+Changing the norm on both sides of a ratio of standard deviations costs at most $\sqrt K$, by minimization over subtracted constants. For $d=2,3$ take respectively $h_d=.4142,.5025$ and $l_d=.717,.744$, rounding the reference upper and lower square roots outward. Thus
+\[
+ c(W')\le K(h_d+e_W)^2,\qquad c(U')\ge(l_d-e_U)^2/K
+\]
+with the latter witnessed by the same reading at the indicated pins. Substitution proves (C2).
+
+\status{The return comparison is uniform in bridge length at these fixed cross sections. Larger spatial sections can have large column ratios. The finite group, geometry and couplings here supply no volume or continuum estimate for the physical simple groups.}

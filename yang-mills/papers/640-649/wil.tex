@@ -1,0 +1,130 @@
+\pagehead{DCXLIII \quad / \quad 1}{Beyond the fixed column bound}
+The ceiling $.02095931\ldots$ in XXVIII, (I6), comes from committing to a single spacing of coupling times on each column. We remove this restriction. The key is to construct a coupling of whole paths after computing the best available estimate at each individual time.
+
+\sub{Interacting Wilson result at fixed spatial spacing}
+Use the group and normalized trace metric of DCXXX.1, with diameter $D_G$. On periodic spatial tori of periods at least four take the raw transfer $\widetilde T$ of DCXXXVI, with temporal step $a$, couplings $\beta_t=\sigma/a$, $\beta_s=ga$, $\sigma>0$, $g\ge0$, and $\ell=\sigma D_G^2/2$. Normalize by its top eigenpair to obtain $\widetilde K$. For $g\ell\le m$ and all sufficiently small $a$, independently of volume, the following rows hold. Write $n=\lceil T\ell/a\rceil$.
+\[
+\begin{array}{c|ccc|c}
+ m& h&T &\text{Upper sum below}&\text{Energy at least}\\
+ \hline
+ 1/40 & .05 &48& .9992&1/(20\ell)\\
+ 1/48 & .28 & 9& .986 &7/(25\ell)\\
+ 1/64 & .43 & 6& .971 &43/(100\ell)
+\end{array}                                                        \tag{W1}
+\]
+At this stride the two-interior-site gap on every \emph{raw} bridge exceeds $5/4$. Thus even the unaveraged test succeeds. The energy in the last column applies to both the raw and physical sectors and uses a bound over all strides. The stationary two-end variance ratio on the physical space satisfies $c_n>55/64$.
+
+The energy bound and the two-end inequality persist on the infinite spatial lattice with continuous time, with time stride $T\ell$ for the latter. We specify the inputs to the limit argument on page 6.
+
+\status{These statements concern a fixed spatial unit. The raw test has raw endpoints. The gauge-invariant energy follows by restriction, without identifying a bridge conditioned on two orbits with a bridge conditioned on two representatives.}
+
+\pagehead{DCXLIII \quad / \quad 2}{Match every time marginal at once}
+Consider two finite paths with different initial laws but identical, possibly time-dependent, transitions thereafter. Write $\mu_i,\nu_i$ for their laws at time $i$. One can couple the full paths so that
+\[
+             \Pr(X_i\ne Y_i)=\|\mu_i-\nu_i\|_{\mathrm{TV}}
+                     \qquad\text{for every }i .                   \tag{W2}
+\]
+Here total variation is the supremum over events. The construction is a finite-time form of maximal coupling, following the idea of
+\href{https://doi.org/10.1007/BF00539434}{D. Griffeath (1975)}.
+The joint process need not itself be Markov.
+
+Start with both path laws as unpaired measures. At time $i$ take the common part of their remaining time-$i$ marginals, the minimum of the densities against their sum. With this mass choose a common state at time $i$, sample the two earlier histories from the residual conditional laws at that state, and use one common future. Subtract the paired submeasures and continue. At the last time couple any leftovers arbitrarily.
+
+\sub{Why no future cost is incurred}
+The selection at step $i$ removes a fraction of each remaining path law depending only on its current state. The unpaired paths retain their prescribed transitions from that state into the future. This proves inductively that the construction uses correct marginals. Previously paired paths already coincide at time $i$, so the total matched mass through step $i$ is exactly the mass of $\mu_i\wedge\nu_i$. Residual time-$i$ marginals are mutually singular, hence no later pairing changes that agreement probability.
+
+All disintegrations here can be made measurably. The link spaces are compact metrizable, and the conditional path densities in use are finite products of positive kernels. Subtractions amount to measurable weighting with arbitrary choices on zero-mass fibers.
+
+\pagehead{DCXLIII \quad / \quad 3}{Optimize each displacement separately}
+Write $\delta=a/\ell$. For $t>0$ set
+\[
+ p(t)=\tanh(1/(2t)+4mt),\qquad p(0)=1 .
+\]
+Given all other link paths, one spatial link has a nearest-neighbor path law in time. A step of $b$ time units contracts total variation by at most $p(b\delta)$, for any fixed far end and other columns. Indeed the free $b$-fold link convolution has log oscillation at most $\beta_t D_G^2/(2b)$ by DCXXXVI.2. The interior magnetic weights contribute at most $8(b-1)\beta_s$ to this oscillation. In a row ratio both bounds are doubled, and the common far-end weight cancels. The log-ratio bound of that section gives the claim.
+
+Define $A_0=1$, $A_{-j}=A_j$, and for $j\ge1$ put
+\[
+ A_j=\min_{\substack{b_1+\cdots+b_l=j\\ b_i\ge1}}
+                   \prod_{i=1}^l p(b_i\delta).
+\]
+For unequal initial links and equal final links the discrepancy of the time-$j$ marginals is at most $A_j$ by composing transitions. Equation (W2) achieves all these bounds with the same coupling, even though different displacements may use incompatible partitions.
+
+\sub{Perturb an interior site}
+Changing one magnetic face weight at time $u$ costs at most $\tanh\beta_s$ in total variation there. Couple the two site laws maximally. Upon agreement draw identical paths. Upon disagreement, given the pair of states, apply (W2) independently in each direction from the selected pair. In each marginal the two halves have the required product law conditional on its own state. Thus the cost at time $i$ is at most $\tanh(\beta_s)A_{i-u}$. A changed end is treated by propagation in just one direction.
+
+\status{The full-path coupling is necessary for this argument. Independently optimizing the cost at each time would not justify a bound on the joint resampling of one column.}
+
+\pagehead{DCXLIII \quad / \quad 4}{Control the price of the tail}
+Put $u=12m\delta$, $s=h\delta$ and $q=u\sum_{j\in\mathbb Z}A_j e^{sj}$. Suppose $q<1$. In a raw bridge of length $N$ with two different starts and the same final end, let $D_i$ be expected Hamming distance between the two spatial slices at time $i$. For any desired interior $k$ there is a coupling with
+\[
+ D_k\le [(I-M)^{-1}v]_k,\quad
+ M_{ij}=uA_{i-j},\qquad v_i=A_iD_0,\quad 1\le i,j<N .
+\]
+Indeed minimize the sum of expected distances with weights $(I-M^\top)^{-1}e_k$. Replacing each column by a coupled conditional draw cannot decrease that sum. Apply page 3, telescoping over changes, and sum over columns as in (WC2). Each altered link affects twelve other incidences and $12\tanh(\beta_s)\le u$. The row sum of $M$ is at most $q$ by symmetry.
+
+\sub{A uniform prefactor even near the threshold}
+For $t>0$,
+\[
+  -(\log p)'(t)=\frac{1/t^2-8m}{\sinh(1/t+8mt)}\le 5/4
+\]
+by $\sinh z\ge z+z^3/6\ge4z^2/5$. Truncate an optimal partition of $i+j$ at $i$. The remaining prefix costs at least $A_i$. Integrating this derivative bound over the deleted lengths gives $A_{i+j}\ge A_i e^{-5j\delta/4}$ for $i,j\ge0$.
+
+Set $C=(5/4-h)/(12m)$ and $F_i=C e^{-si}$. The missing terms to the left of the interior imply
+\[
+ [(I-M)F]_i\ge C e^{-si}u\sum_{l\ge i}A_l e^{sl}
+     \ge\frac{Cu A_i}{1-e^{-(5/4-h)\delta}}\ge A_i .
+\]
+Consequently $D_k\le Ce^{-sk}D_0$, and reflection handles the other end. Each row uses its positive upper budget $m$ even for $g=0$.
+
+\pagehead{DCXLIII \quad / \quad 5}{Certify the sums by finite arithmetic}
+There is no need to solve the partition minimization. Define
+\[
+ B(t)=\min_{1\le l\le10}p(t/l)^l,\qquad R=B(6).
+\]
+For $6h$ as in (W1) we have $R e^{6h}<1$, and
+\[
+ \limsup_{\delta\downarrow0}q
+ \le 12m\int_0^6 B(t)
+       \left(\frac{e^{ht}}{1-R e^{6h}}
+                   +\frac{e^{-ht}}{1-R e^{-6h}}\right)\dd t.       \tag{W3}
+\]
+Indeed take $b=\lfloor6/\delta\rfloor$. For $0\le i\le b$ use $l$ integer parts as equal as possible, omitting zero parts. Each physical part in units of $\ell$ differs from $i\delta/l$ by at most $\delta$. Continuity of $p$ up to zero gives $A_i\le B(i\delta)+o(1)$ uniformly. Split $j=kb+i$ with $0\le i<b$, use $A_j\le A_b^k A_i$ and sum the geometric series for each sign, counting zero twice. The denominators stay positive and Riemann convergence proves (W3).
+
+\sub{Rational check of (W1)}
+Divide $[0,6]$ into 2,048 equal intervals. On each choose an integer $l$ from 1 through 10 and bound $p(t/l)^l$ by the larger endpoint value. This is valid by convexity of the argument of $\tanh$ on the positive half-line and the upper bound one at zero. Bound each exponential numerator at its larger endpoint. Use a single candidate at 6 to bound $R$ above.
+
+The script uses floating point only to choose valid integers $l$. For exponentials with argument between 0 and 24, it encloses Taylor terms through degree 90 with outward rounding. The remaining sum is smaller than the last term by the successive ratios. For larger arguments of the exponential defining $\tanh$, the script uses $p\le1$. The resulting strict upper bounds are in (W1).
+
+\pagehead{DCXLIII \quad / \quad 6}{Use raw bridges to bound physical energy}
+Fix the two raw ends of a three-stride bridge. Conditional on one interior slice, the other is sampled from a midpoint bridge with one end fixed. In either direction this contracts the Hamming Lipschitz seminorm by $L_n=C e^{-sn}$, by page 4. These two conditional operators are adjoints in the interior marginal laws. Their composition is positive self-adjoint and contracts that seminorm by $L_n^2$. Thus the maximal correlation is at most $L_n$. Indeed iterate on bounded centered functions, bound their second norm by the oscillation, then take roots in the spectral representation. The finite number of links disappears on taking roots. Density handles all square-integrable functions.
+
+For the indicated stride, $L_n\le C e^{-hT}<3/8$ for each row. Hence $\gamma=2(1-\rho)>5/4$ on raw bridges and $\Delta_r\ge1/4$ at every depth in (N2). The raw ring argument gives a transfer gap, which restricts to the invariant sector since the simple positive top eigenvector is invariant.
+
+\sub{Use all strides for the sharper energy}
+Taking the common far end to infinity at fixed torus gives the same seminorm bound $L_n$ for $\widetilde K^n$ by the Perron limit. Applied to a centered eigenfunction and followed by $n$th roots this gives energy at least $s/a=h/\ell$. Pairing that transition with a fixed-start midpoint bridge as in DCXXXVI.5 gives $c_n\ge1-L_n^2$ after passing to orbit readings. This step averages over endpoints.
+
+For DCXXXVII.3--9 count common faces of distinct links by $m_{el}$, zero on the diagonal. The spatial influence matrix has entries $m_{el}\tanh(\beta_s)A_{i-j}$. Page 3 gives its column inequality, (W3) bounds row sums uniformly below one, and page 4 handles the end sources uniformly. The fixed-torus argument uses the unchanged free convolution and bounded magnetic potential, with $b=\lfloor \ell/a\rfloor$ for the density comparison. The same proof thus passes both bounds and the positive plaquette variance. The spatial obstruction (I7) still applies.
+
+\pagehead{DCXLIII \quad / \quad 7}{A ceiling even on finite intervals}
+Set $m_0=.026$, $H=.6235$, $z=e^{-H\delta}$. For $g\ell\ge m_0$ and small $\delta$, even optimizing each partition using both alternatives of DCXXXVI.1 leaves $A_j\ge z^{|j|}$. Indeed $\tanh(\sigma/a)\ge z$ eventually. For the other alternative it suffices at $t=b\delta$, $y=Ht$ to show
+\[
+ \tanh(1/(2t)+4m_0(t-\delta))\ge e^{-y}.
+\]
+Equivalently, for $F(y)=y\log\coth(y/2)-y^2/3$, we require
+\[
+ F(y)\le H+(8m_0/H-1/3)y^2-8m_0\delta y .
+\]
+The quadratic coefficient is positive, so the right side exceeds $.623$ uniformly for small $\delta$. For the left side
+\[
+ F''(y)=\frac{y\coth y-2}{\sinh y}-\frac23\le-\frac16 .
+\]
+Indeed $y\coth y\le1+y$ and $2(y-1)\le y+y^3/6$. At $.55$ the script verifies $F<.6229$ and $|F'|<.003$, giving $F<.6229+3(.003)^2<.623$ throughout. Products preserve the lower bound.
+
+\sub{Even truncating the matrix cannot rescue this test}
+Write $u_0=12\tanh(m_0\delta)$. The infinite row sum is at least $u_0(1+z)/(1-z)$, tending to $24m_0/H>1$. On $1\le i<N$ take $M$ from page 4, allowing the smaller exact coefficient $12\tanh(ga)$. Then
+\[
+ [(I-M)\mathbf1]_i
+ \le 1-u_0\frac{1+z}{1-z}+\frac{u_0}{1-z}(z^i+z^{N-i})
+ \le A_i+A_{N-i},
+\]
+since $u_0/(1-z)\to12m_0/H<1$. If the finite inverse is nonnegative, the two endpoint response bounds therefore sum to at least one. By reflection each is at least $1/2$ at $N/2$ for every even $N$. This precludes the strict raw two-site test by this particular bound. It imposes no upper bound on physical energies.

@@ -1,0 +1,89 @@
+\pagehead{DXLIX \quad / \quad 1}{Absorb the error in the same box}
+Use $B=\sqrt\beta\ge t^{1.995}$ and $L_{\min}\ge C_*t$. At any fixed multiple of $t$, (R1)--(R4) apply with fixed constants provided the required boxes fit. Here $X_i=B\ell(U_i)$ in the indicated tree, where $\ell$ is a smooth equivariant logarithm equal to the true log near identity, odd under inversion and cut off away from that chart. Set $G_0=\Delta^{-1}$ on lattice forms in $\mathbb Z^4$, $\Delta=dd^*+d^*d$, and $P=dd^*G_0$. Distance will mean sup distance unless indicated otherwise.
+
+Let $S_p$ be the supremum of $\|\langle f,X\rangle\|_p$ over deterministic face tests of sup norm at most $t^{-4}$ in the radius $t$ box, all roots, tree orders and unit colors. We prove
+\[
+                   S_p\lesssim_p t^{-2}.                         \tag{C1}
+\]
+Split by orientation and into $O(A^4)$ pieces of side $\lfloor t/A\rfloor$ for fixed large $A$. Choose a spatial axis in each face plane. Place a root at a lower corner, on a plane normal to this axis so the piece lies in its closed positive half. Use that axis last. By (R3) each change of frame costs at most $C_A t^{-2-.20}$ as the test two-norm is $O(t^{-2})$. A single connector rotates the entire new reading, so bound its vector norm by summing fixed components.
+
+For one component $Z$, reflection $\Theta$ in that plane gives $\|Z\|_p\le(3/2)\|Z+\Theta Z\|_p$ by XVIII, DXIX.1. Indeed the two halves are conditionally independent copies given tangential links on both separating planes. Apply Jensen first to the sum conditional on those links, then conditional on one closed half, and use the triangle inequality.
+
+\pagehead{DXLIX \quad / \quad 2}{A zero-mass source}
+Reflection reverses the face. With the selected axis last the extra conjugation is exactly the last step to the reflected base. Thus $Z+\Theta Z$ has odd extended coefficients $f^*$ in one color $u$ as in XVIII, DXIX.2. Their mass is zero, one-norm at most $C A^{-4}$ and support radius $Ct/A$. Put $g=\chi G_0f^*$ for a smooth scaled cutoff equal to one through $t/3$ and zero past $2t/3$ about the new root. On its transition region
+\[
+ |\nabla^jG_0f^*|\lesssim A^{-5} t^{-2-j},\quad j=0,1 .
+\]
+Subtract the kernel at the root and telescope over $O(t/A)$ steps using Green difference decay. Thus $f^*-\Delta g$ has sup norm at most $CA^{-5}t^{-4}$ and lies inside the same $t$ box. Its cost over all pieces is $\le C S_p/A$, with $C$ independent of $A$.
+
+For $a=d^*g,z=dg$ we have $\|a\|_\infty+\|z\|_\infty\lesssim t^{-3}$ by summing first Green differences. For $Y=\langle f^*,X^u\rangle$, (R4) and discrete summation by parts bound $Y-D_a M$ by the defect reading plus $O_p(t^{-.20}/B)$. Here $D_a$ inserts in color $u$ in the new common frame. Its derivative of the path rotates about $u$ and disappears in that component. Hence
+\[
+ \|D_aY\|_{p}\le |\langle f^*,P f^*\rangle|+C_p t^{-3}t^{.52}/B
+             \lesssim_p t^{-4}.
+\]
+This uses the direct face derivative of DXLVIII and the equality $da=Pf^*$ on the source. Haar integration against $Y^{p-1}$ for even $p$ gives $\|Y\|_p\le\|Y-D_a M\|_p+\sqrt{(p-1)\|D_aY\|_{p/2}}$. Absorb $C S_p/A$ by fixing $A$ large. For larger fixed boxes use the same proof with their own supremum. This proves (C1).
+
+\pagehead{DXLIX \quad / \quad 3}{Separate the inner polynomial}
+Fix a face $p$ at its own root and one color $u$. In the notation of XX use the divergence-free point variation $D_p^u$ with array $d^*(\chi_t G_0\delta_p)$, cutoff one through $3t$ and zero past $5t$. Put
+\[
+ \tau_u=X_p^u-D_p^uM,\quad e_p=\delta_p-\Delta(\chi_t G_0\delta_p),
+ \qquad T_u=\langle e_p,X^u\rangle .
+\]
+The shell coefficients of $e_p$ cost $O(t^{-4})$ each. Thus $\|T_u\|_m\lesssim_m t^{-2}$ in each fixed moment. The error $\tau_u-T_u$ is the sum of the action and cube errors of (R4), up to signs. Split their arrays into dyadic shells about $p$, of size $O(s^{-3})$ on scale $s$ by the Green bounds. Take $l$ dyadic comparable to $t^{.08}$. Summing (R4) outside the shells through $l$ costs $O_m(l^{-.20}/B)$.
+
+Inside, each transformed link is the exact product of $O(l)$ signed face words of the common frame along strips as in XIX, DXXIV.3. Its linear term is the corresponding sum of scaled logs divided by $B$ with remainder $O_m(l^2/B^2)$, by the second-order product bound. The action and cube expansions of (R4) now give
+\[
+ \boxed{\tau_u=T_u+B^{-1} Q_u(X)+
+                    O_m(l^{-.20}/B+l^3/B^2).}                    \tag{C2}
+\]
+Indeed the inner arrays have one-norm $O(l)$. Their linear rotations and the pair brackets give quadratic monomials in distinct colors, with coefficient one-norm $O(l^2)$ on a box of radius $Cl$. The errors cost $O_m(l^2/B^2)$ per unweighted term. Also $\|Q_u\|_m\lesssim_m1$ by summing (R4) over the inner shells and multiplying the approximation by $B$.
+
+\pagehead{DXLIX \quad / \quad 4}{The second derivative at the central face}
+Use the correction
+\[
+ L=E_p-\tfrac12|X_p|^2+
+    \tfrac12\sum_u[2D_p^u X_p^u-(D_p^u)^2M] .
+\]
+There is a constant $c$ and a polynomial $P_0$ of degree at most four on the inner faces, of coefficient one-norm $O(1+l^2)$, with
+\[
+ L=c+B^{-2}P_0(X)+O_m(B^{-4}+l^3/B^3+l^{-.96}/B^2).            \tag{C3}
+\]
+The even potential in log coordinates gives a quartic correction at $B^{-2}$ with remainder $O_m(B^{-4})$. The same-color derivative at the root has no linear term in the transformed links. For the log differential the first correction is a bracket orthogonal to the inserted color. For the Hessian of the action the direction along its own flow stays fixed, since the path direction rotates about itself. In the real trace the linear correction contains two copies of the same skew-Hermitian color and one skew-Hermitian increment. Its real part vanishes by cyclicity. These are the fixed-frame identities of XIX, DXXVII.1 and XX, DXXXIV.3.
+
+For a face at distance $s$, derivatives through order three of its Hessian contribution in transformed links cost $C(1+s)^{-6}$ by two array factors. After the constant term, the cost on an outer dyadic shell is therefore $O_m(s^{-2}(s^{.52}/B)^2)$. Sum from $l$ onwards. Inside, replace each link in the quadratic terms by its linearized strip. The squared array is summable, so the Taylor and strip errors together cost $O_m(l^3/B^3)$, and the coefficients after substitution cost $O(l^2)$. This proves (C3). All expansions use higher fixed moments for the complements of the log charts as in DXLVIII.
+
+\pagehead{DXLIX \quad / \quad 5}{Center before charging the error}
+Let $Y$ be any exterior cylinder test of norm $\|Y\|_2\le1$, outside radius $11t/2$. For a product $X_I$ of at most four inner log components let $\gamma_I$ be its raw centered-Gaussian moment for covariance $P\otimes I_{\rm color}$. We claim uniformly over these lists that
+\[
+ \begin{split}
+ \E[Y X_I]&=\gamma_I\,\E Y+O(t^{-1}),\\
+ \E[Y T_u X_I]&=\gamma_I\,\E[Y T_u]+O(t^{-3}).
+ \end{split}                                                     \tag{C4}
+\]
+Use common-frame point variations for the inner faces, cutoff at scale $r'=\lfloor t^{.9}\rfloor$ about $p$. XX (T2) with slack $.01$ applies since $.9(4+.01)<3.99$ and $.9(1+.01)<1$. Its point error is $O_m((r')^{-3/2})$ or better at these locations. The derivative of an inner log gives the corresponding entry of $P$ times the color pairing, with error $O_m(\sqrt{r'}/B)$ by the four direct insertions and bounded path sum in XIX (B4).
+
+These variations leave $Y$ and the underlying faces of $T_u$ fixed. On the latter transports the signed path sum of the insertion coefficients is deterministic and bounded. Indeed transformed tree edges are identity and the kernel of order $-3$ is summable on each straight piece. The derivative on $T_u$ is therefore a sum of tests of sup norm $O(t^{-4}/B)$, costing $O_m(t^{-2}/B)$ by (C1).
+
+Integrating the first factor once now gives the Gaussian pairing recurrence, with all remaining terms bounded by H\"older using $\|Y\|_2\le1$. In the second line a nondifferentiated $T_u$ contributes $O_m(t^{-2})$. Induction proves (C4), including the case $Y=1$.
+
+\pagehead{DXLIX \quad / \quad 6}{A conditional shell replacement}
+The twice-integrated identity of XX (T4) against $Y$ gives
+\[
+  \E[Y E_p^\circ]=\E\left[Y\left(L+\tfrac12\sum_u\tau_u^2\right)^\circ\right].
+\]
+Indeed $D_p^u$ is supported inside the omitted region and leaves $Y$ fixed. For $B\ge t^{1.995}$ the terms of order $B^{-2}$ alone need not reach the required power. Apply (C4) before taking absolute bounds on the polynomial insertions.
+
+\begin{itemize}
+\item Squaring (C2) costs $O_m(l^{-.20}/B^2+l^3/B^3)$ in discarded terms by the bounded moments of $Q_u$ and $t^{-2}\le B^{-1}$ when $B\le t^2$. For $B>t^2$ use $(t^{-2}+B^{-1})(l^{-.20}/B+l^3/B^2)$ throughout.
+\item The Gaussian mean of $Q_u$ is zero by its distinct colors. The cross term $T_u Q_u/B$ against $Y$ costs $O(l^2t^{-3}/B)$ by the second line of (C4).
+\item For $Q_u^2$ and $P_0$, the constants cancel after centering by using the first line also at $Y=1$. Their joint cost is $O((1+l^4)t^{-1}/B^2)$.
+\end{itemize}
+All errors including (C3) are $O(t^{-4-.005})$. For example $.20(.08)+3.99=4.006$. By exterior duality and (C1), with $T$ now the shell vector,
+\[
+ \boxed{\begin{aligned}
+ \|\E[E_p^\circ-\tfrac12(|T|^2)^\circ\mid\mathcal O_t]\|_2
+                  &\lesssim t^{-4-.005},\\
+ \|\E[E_p^\circ\mid\mathcal O_t]\|_2&\lesssim t^{-4}.
+ \end{aligned}}                                                   \tag{C5}
+\]
+The first line is a pairing estimate against the exterior. It makes no assertion that the interior difference is small in its full second norm.

@@ -1,0 +1,17 @@
+\pagehead{CDLXXVIII \quad / \quad 12}{A local estimate independent of total volume}
+For a set $U$ of wall links write $R=W_{U^c}$, and $N$ for the subrecord of $R$ in factors of $Q_W$ touching $U$. For a symmetrized law take the union over grids in the average, meaning time shifts and reflections only. Then
+\[
+ I_P(W_U;R\mid N)\le
+ \E_{P_R}J(P_{W_U|R},Q_{W_U|N})
+       \le C |U|\,d h^6\sqrt\tau .\tag{M9}
+\]
+The first bound follows by expanding the forward conditional divergence around $P_{W_U|N}$.
+
+\sub{Use only the affected anchors}
+In each cell call a gap active if its closed lateral wall record enlarged in time by $d$ on both sides meets $U$. Select both endpoint anchors of active gaps. There are at most $C|U|$ selections across cells, since at most eight cells contain a given link and only boundedly many enlarged intervals can contain it. In each affected cell integrate out all unselected anchors before applying the lower estimate of part 10. This simply replaces a run of gaps by their composed Wilson kernel. In unaffected cells keep the exact integral.
+
+The resulting hybrid log weight differs from the weight in part 10 only by a function of $R$. Indeed each active gap remains intact. A merged gap contains no active constituent, so neither its kernel nor its endpoint free laws use $U$. Omitted anchor entropy terms also avoid $U$. Thus the hybrid gives exactly the desired conditional law. Its log deficit $D^I_-$ against the original unnormalized weight is nonnegative and satisfies
+$\E_P D^I_-\le C|U|\,d h^6\sqrt{\tau}$ by (M8) for the selected anchors. Even in arbitrarily long merged gaps, (M7) needs only the two end rows and the adjacent temporal faces in $S^+$, by its proof. The moment estimate is therefore unchanged. For symmetrization average these hybrid log weights and deficits.
+
+At fixed $R$ the conditional density ratio of $Q$ to $P$ is proportional to $e^{-D^I_-}$. Hence the conditional $J$ equals the difference of conditional means of $D^I_-$ under $P$ and $Q$, bounded above by the first. Averaging proves (M9).
+

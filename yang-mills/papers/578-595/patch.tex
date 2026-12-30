@@ -1,0 +1,40 @@
+\pagehead{DLXXXVII \quad / \quad 1}{A charge that genuinely fluctuates}
+Return to (T1). Write $\chi_q$ for the variance of the total divided by the number of fine four-cells in the long-time limit. This subscript denotes the geometric reading, unrelated to spatial momentum. The following lower bound is independent of the prior asymptotic expansions.
+
+Choose a nonzero homomorphism $\iota:SU(2)\to G$ given by a root. It integrates from the root algebra since the source is simply connected. Let $I_\rho>0$ be the ratio of the negative traces on $\mathfrak{su}(2)$ for $\rho\circ\iota$ and the defining two-dimensional representation. They are proportional by simplicity. For every $\epsilon>0$, for sufficiently large periods and coupling we get
+\[
+ \boxed{\quad\chi_q\ge c_\epsilon
+     \exp\!\left[-\beta\left(\frac{4\pi^2 I_\rho}{d_\rho}
+                                        +\epsilon\right)\right].\quad}  \tag{P1}
+\]
+We give the filling argument because the exponential rate changes if one charges both fillings at their worst cost. This is a lower bound for this definition at finite lattice spacing. There is no claim that the exponent is optimal.
+
+\sub{Normalization of the smooth filling}
+Identify the unit three-sphere with unit quaternions, write $g(x)=x/|x|$ and $\theta=g^{-1}dg$. Use $A=f(r)\theta$, $f=r^2/(1+r^2)$. This extends smoothly at the origin. With $r=|x|$,
+\[
+    F=f'\,dr\wedge\theta+(f^2-f)\theta^2.
+\]
+In the orthonormal sphere coframe of the three imaginary quaternion components of $\theta$, the angular coefficient in component $i$ is $2(f^2-f)$ on the complementary pair. Thus $rf'=2f(1-f)$ gives self-duality up to orientation. This is the classical one-instanton construction.
+
+\pagehead{DLXXXVII \quad / \quad 2}{Put the filling on a fixed finite grid}
+In the defining representation $|\int_{S^3}\tr(\theta^3)|=24\pi^2$, since the product of the three distinct imaginary units in cyclic order is $-I$ and the volume is $2\pi^2$. Also $2\int_0^1(u^2-u)\,du=-1/3$. Hence the absolute charge in (T1) is $I_\rho$ and the smooth action
+\[
+       -\frac1{2d_\rho}\int\tr(F\wedge *F)
+                    =\frac{4\pi^2 I_\rho}{d_\rho}.
+\]
+Here the connection has been sent through $\rho\circ\iota$. Modify $f$ to equal one past $2R$, interpolating with a fixed smooth cutoff on $[R,2R]$. The charge integral is unchanged by its endpoint formula. The action changes by $O(R^{-4})$, since $|1-f|+r|f'|\lesssim R^{-2}$ in the annulus and the original tail has that order of action. In the exterior frame the connection is zero. Glue to a trivial connection on the rest of a large four-torus using this frame.
+
+Discretize by exact parallel transports on a fixed sufficiently fine grid. Use the exterior frame at all vertices of the flat collar. Plaquette holonomy has expansion $I\pm h^2 F_{ij}+O(h^3)$ at mesh $h$ in local smooth frames. The sum of $V$ tends to the action of the modified field by the chordal distance formula. All plaquettes are admissible for small $h$.
+
+The projected bundle of (T1) is isomorphic to the smooth one. Embed a fiber at $z$ into the vertex sum by multiplying transport from $z$ to each vertex along the straight segment by $l_v$. This is an isometry. The image projection differs from $M$ by $O(h^2)$ in each cube by comparison of boundedly many paths in a smooth local frame. It differs in norm from $P$ by less than one, so projection gives a continuous fiberwise isomorphism. Hence the discrete charge has absolute value $I_\rho$. The lattice patch is now fixed, with a flat collar as wide as needed.
+
+\pagehead{DLXXXVII \quad / \quad 3}{Pay for two fillings only where they differ}
+Work first on a four-torus. Pack a fixed positive density of disjoint copies of the patch with several layers of space between them. Vary every link of each inner box, freezing a collar outside. No cell touches two variable sets. Given all remaining links the patch interiors are independent, and the total charge is a sum of their contributions plus a fixed remainder.
+
+Call a frozen boundary favorable if it can be put in a gauge in which all frozen links of cells meeting the variable set are within a small fixed tolerance of identity. Its probability is at least $1/2$ for large $\beta$. Indeed on the full fixed enlarged box the event that all plaquettes are sufficiently small has probability tending to one by XV (G1). Coordinate tree gauge on that box gives the required property. Favorability is existential in the frozen data alone. One does not condition the interior on small plaquettes.
+
+In a favorable frame compare two product neighborhoods for the variable links, around identity and around the filling of page 2. Pick the grid so its unscaled action is within $\epsilon/4$ of $S_*=4\pi^2I_\rho/d_\rho$. By continuity on this fixed patch, the two charge contributions are separated by at least $I_\rho/2$. The sums of $V$ on plaquettes meeting the variable set are at most $\epsilon/4$ and $S_*+3\epsilon/4$, respectively. This uses the flat collar of the filling, so that no varying charge is missed. Both sets have fixed positive product Haar mass. The conditional normalizing integral is at most one by $V\ge0$.
+
+The conditional variance is at least the product of the two probabilities times $(I_\rho/2)^2$ by the independent-copy formula. Sum over patches and use total variance. Dividing by four-volume gives (P1) on long rings. At fixed spatial periods this passes to the infinite-time susceptibility by the isolated transfer eigenvalue or by the trace argument of XIX, DXXVII.2 with the odd insertion sign.
+
+\status{Both fillings use the smooth region of the charge. The argument does not rely on assigning an artificial value to rough cells.}

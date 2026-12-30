@@ -1,0 +1,81 @@
+\pagehead{CDLXXIV \quad / \quad 1}{The common time segment is free}
+The test in (P12) was analyzed for fixed $n/r$. Can we control larger separations, where the very lowest energies become visible? Enlarging the box estimate (P2) would introduce $\sqrt n$ into (P5). That loss can be removed.
+
+\sub{Sharpen the frame estimate}
+Replace $R_x$ in (P2), (P3), (P5) and the first sum of (P6) by
+\[
+                         R_x^{\rm sp}=1+|\mathbf x|_\infty .
+\]
+Indeed the step appended to a coordinate path crosses only the subsequent coordinates. With time first, all such coordinates are spatial. This holds also for a time step and for negative base coordinates. The width-one rectangle argument is unchanged. Every local estimate uses only a bounded number of nearby $R_x$ values. The second sum in (P6) still has to be estimated along the entire path.
+
+Take the two profiles centered at $-r$ and $n+r$ for any integer $n\ge0$, and cut off their inverses separately at radius $R\ge r^2$ about each center. Require spatial periods at least $10R$. Embed coordinatewise, taking the time period above $4(n+2r+2R+4)$, then send it to infinity. Put
+\[
+           \eta_R=r^2(r/R)^4+r^{7/2}/\sqrt\beta .
+\]
+The weighted first-difference sums are still $O(r^{7/2})$ by (P10). On each annulus the $\ell^1$ residual is at most $C R^4r^{-2}(r/R)^8=C r^2(r/R)^4$. On the long temporal line the sum of $|h_e|$ is bounded by the sum over the two centers $t_0$ of
+\[
+             C\sum_{m\in\mathbb Z}r^{-1}(1+|m-t_0|/r)^{-8}\le C' .
+\]
+Spatial portions of test paths have length $O(r)$. Thus (P6) still costs $O(r^2/\sqrt\beta)$, uniformly in $n$.
+
+\pagehead{CDLXXIV \quad / \quad 2}{Keep the lattice Gaussian until the last step}
+Let $V_r$ and $C_r(n)$ be the per-color variance and cross covariance computed by $\Pi$ on the two discrete tests, without cutoffs. Put
+\[
+       D_r(n)=\big[(1+V_r)^2-C_r(n)^2\big]^{-D/2}-(1+V_r)^{-D}.
+\]
+For the stationary prediction of (P13) we obtain
+\[
+ \boxed{\sup_{n\ge0}\left|\langle b_r,K^n b_r\rangle-D_r(n)\right|
+                    \le C\eta_R.}\tag{P17}
+\]
+One correction to CDLXXI is essential. With two cutoff centers, the coefficient $\langle f,dh\rangle$ in (P7) need not equal the true projected variance. By (P10), the pointwise error in $dd^*g$ from either cutoff is at most $C r^{-2}(r/R)^8$ everywhere, including outside the cutoff. Multiplication by $\|f\|_1=O(r^2)$ gives $O((r/R)^8)$. Use the true nonnegative variance on the left of (P7), charging this error times $|t|$ on the right. Apply the two Gaussian integrations from (P12). The bounds on coefficient dependence still hold. This proves (P17) for each $n$ with identical constants.
+
+\sub{Exact lattice expression}
+Use $w,\omega$ of (T3) and normalized momentum Haar $dp$. Define
+\[
+ B_r(p)=r^{-3}\sum_{\mathbf x}\psi(\mathbf x/r)e^{-ip\cdot\mathbf x},
+ \quad J_r(p)=r^{-1}\sum_m \theta(m/r)e^{m\omega(p)} .
+\]
+Factoring the space and time sums in the two tests gives
+\[
+ C_r(n)=r^{20}\int_{\mathbb T^3}
+    q_3^8 |B_r(p)|^2 J_r(p)^2 w(p)e^{-(2r+n)\omega(p)}\,dp .
+\]
+Indeed each filter contributes $r^6$ and eight differences. The spatial and temporal sums supply $r^4$ per test. All time differences have the same sign by disjoint support.
+
+\pagehead{CDLXXIV \quad / \quad 3}{A bound on a shrinking energy window}
+The support of $\theta$ lies in $[-1+\tau,1-\tau]$ for some $\tau>0$. Thus $J_r\le C e^{(1-\tau)r\omega}$, $|B_r|\le C$, $w(p)\le C|p|$ and $\omega(p)\ge c|p|$. The exact integral yields
+\[
+       0\le C_r(n)\le C(1+n/r)^{-20},
+       \qquad D_r(n)\le C(1+n/r)^{-40}.
+\]
+For the second inequality use $|C_r(n)|\le V_r$ and the uniform upper bound on $V_r$. When $r\to\infty$ and $n/r\to\infty$, substituting $p=z/n$ gives
+\[
+     C_r(n)\sim a\,19!\,(r/n)^{20},\qquad
+     D_r(n)\sim A(r/n)^{40}.
+\]
+Indeed $n\omega(z/n)\to|z|$, $n w(z/n)\to(z_1^2+z_2^2)/(2|z|)$,
+$n^{16}q_3(z/n)^8\to z_3^{16}$, while $B_r,J_r$ tend to the zero-frequency integrals. The preceding bounds give integrable domination after rescaling. Constants $a,A$ are those of CDLXXIII, part 2.
+
+For the actual spectral measure of $s=rE_{\rm lat}$, choosing $n=\lfloor r/u\rfloor$ gives
+\[
+              \boxed{\mu_r([0,u])\le C(u^{40}+\eta_R),\quad 0<u\le1.}\tag{P18}
+\]
+The integrand $e^{-(n/r)s}$ is at least $e^{-1}$ on this interval. Apply (P17). This is a uniform bound on the low-energy weight of the changing source. It is compatible with arbitrarily slow modes of smaller weight.
+
+\pagehead{CDLXXIV \quad / \quad 4}{When the window asymptotic is exact}
+Suppose $r\to\infty$, $u=u_r\downarrow0$, $\eta_R=o(u^{40})$. Then
+\[
+                   \boxed{\mu_r([0,u])\sim A u^{40}/40! .}\tag{P19}
+\]
+This follows from (P17) with simultaneous limits. Define $\lambda_r$ by pushing $u^{-40}\mu_r$ forward by $s\mapsto x=s/u$. For fixed $t>0$, squeeze the integral of $e^{-tx}$ between the moments for $n=\lfloor tr/u\rfloor$ and $n+1$. Part 3 yields
+\[
+                      \int e^{-tx}d\lambda_r(x)\longrightarrow A t^{-40}.
+\]
+The finite measures $e^{-x}d\lambda_r(x)$, mapped to $e^{-x}\in[0,1]$, converge weakly by polynomial approximation using $t=1,2,\dots$. The limiting weighted measure in $x$ has density $A e^{-x}x^{39}/39!$, by direct integration. Since its endpoints at 0 and 1 in the $x$ variable carry no atoms, remove the weight on $[0,1]$ and integrate. This proves (P19).
+
+\sub{One explicit scale}
+Take $r=\lfloor\beta^{1/11}\rfloor$, $R=r^2$ and even spatial periods at least $10R$. Then $\eta_R=O(r^{-2})$. For $u=r^{-\alpha}$ with $0<\alpha<1/20$, (P19) measures the weight below energy $r^{-1-\alpha}$ in lattice units. This is a relative estimate in a moving interval, beyond weak convergence at a fixed scale.
+
+\status{At smaller energies the additive error can dominate. A bound on the weight of one chosen observation, even with an explicit power, does not furnish an interval with zero spectrum for the physical theory.}
+

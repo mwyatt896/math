@@ -1,0 +1,127 @@
+\pagehead{DXXXV \quad / \quad 1}{A local splitting of the action}
+Work at one isotropic coupling on the stationary Wilson cylinder. Use the integer scale $r$, $\beta\ge r^{4+\zeta}$ and $L_{\min}\ge C_*r^{1+\zeta}$ of XIX, DXXVII with fixed $\zeta>0$. Put $M=\beta S$, interpreted under derivatives with finite support. Use $E_p=\beta V(U_p)$ with $p$ an elementary face. Superscript $\circ$ denotes centering.
+
+Root at the corner of $p$. Use the point variation $D_p$ of XIX, DXXVII.1 in each unit basis color $u$, with $Z$ the corresponding component of the scaled log and $\tau=Z-D_pM$. Use identical translated choices for parallel faces. Write $D_p^*U=(D_pM)U-D_pU$ for the adjoint applied to a local function. This follows from zero Haar divergence. Define
+\[
+ R_p=\tfrac12\sum_u D_p^*(Z+\tau),\qquad W_p=E_p^\circ-R_p.
+\]
+These are real, centered, gauge-invariant local fields. Indeed the color components and their directions transform by the same orthogonal change of basis at the root. In the differentiated expression this rotation from a fixed gauge transformation is constant in the field. Both readings use only links within radius $6r$ at large $r$, including all tree paths.
+
+\sub{A small residual with exact locality of the other part}
+With $\mathcal O_r$ as in XIX and each $1\le j<\infty$,
+\[
+ \boxed{\E[R_p\mid\mathcal O_r]=0,\qquad \|W_p\|_j\le C_j r^{-4}.}       \tag{U1}
+\]
+The first follows by integration by parts with any exterior test. For the second expand
+\[
+ D_p^*(Z+\tau)=Z^2-\tau^2-2D_pZ+D_p^2 M.
+\]
+The last three terms after centering cost $O_{L^j}(r^{-4})$ by XIX, DXXVII.1. The derivative estimates there hold at all fixed moments by the same local Taylor bounds and (B2) of XIX at doubled orders. The exact potential differs from the half sum of squares by $O_{L^j}(\beta^{-1})$ from the fourth-order remainder and face moments. This proves (U1).
+\pagehead{DXXXV \quad / \quad 2}{The mixed susceptibility and a flat cutoff}
+Form the centered unit-cell readings $D(x),R(x),W(x)$ from $E_p^\circ,R_p,W_p$ respectively as in XIX, DXXVII.2, each included face with weight $1/4$. In particular $D=R+W$. For fine lattice frequencies $\theta$ (discrete in space and continuous in time) put
+\[
+ S_{AB}(\theta)=\sum_x e^{-i\theta\cdot x}\E[A(0)B(x)] .
+\]
+At fixed coupling and spatial volume the sums converge absolutely by the isolated top transfer level and finite support of the readings. No size-independent bound on the reduced resolvent is used. The diagonal spectra are nonnegative, by taking normalized squared Fourier sums on long temporal segments.
+
+At frequency zero we can compute one mixed quantity very accurately:
+\[
+               S_{RD}(0)=c_*+O(r^{-4}),\qquad c_*=3d/2 .            \tag{U2}
+\]
+Indeed the second cell summed over all positions counts every action once. For a face of the first cell the sum gives
+\[
+ \sum_q\E[R_p E_q^\circ]=\tfrac12\sum_u\E[(Z+\tau)D_pM]
+         =\tfrac12\sum_u\E[2D_pZ-D_p^2M]=d/4+O(r^{-4}).
+\]
+For the middle equality use integration by parts again. Only action terms meeting the varied edges matter. The last step uses the rank-three projection calculation at one face of XIX (P1). The first cell has weight six.
+
+\sub{A compactly supported difference}
+By (U1), every correlation with one $R$ and any of $D,R,W$ vanishes beyond distance $20r$ in periodic sup norm. Hence the difference of the two autocovariances of $D$ and $W$ vanishes there, since the $WW$ term cancels exactly. The latter two covariances need not vanish individually.
+
+Take an embedded box $Q$ of side $r$ and enlarge by $22r$ in each direction to $Q'$. Write
+\[
+  A_Q=r^{-2}\sum_{x\in Q}e^{-i\theta\cdot x}A(x),\qquad
+  A_{Q'}=r^{-2}\sum_{x\in Q'}e^{-i\theta\cdot x}A(x).
+\]
+Both use the same normalization. For each displacement through $20r$ all $r^4$ translates in the inner box find their partners in the outer box.
+\pagehead{DXXXV \quad / \quad 3}{Turning a box bound into a spectral estimate}
+Let $G$ be the principal covariance of the cells in XIX, DXXVII.4 and $\widehat G$ its Fourier transform on the infinite lattice. Let $\xi$ bound the operator-norm error of the elementary action covariance relative to $(d/2)|P_{pq}|^2$ on a box of side $50r$. We have $\xi\lesssim r^{-2}$ by XIX (P2), using exponent $\zeta/2$ at this fixed enlargement for sufficiently large $r$. We keep $\xi$ explicit.
+
+The weight norms for the nested boxes are bounded by absolute constants. Passing to the weights on faces costs another fixed constant by bounded incidence. Polarize the real symmetric covariance estimate and extend to complex coefficients. Since $|G(x)|\lesssim(1+|x|)^{-8}$, its absolute sum outside $20r$ is $O(r^{-4})$. Thus
+\[
+ \E[\overline{D_Q}D_{Q'}]=\widehat G(\theta)+O(\xi+r^{-4}),
+ \qquad \|D_Q\|_2+\|D_{Q'}\|_2\lesssim1 .
+\]
+The two $W$ sums have second norms $O(r^{-2})$ by (U1) and the triangle inequality. The flat cutoff therefore gives
+\[
+ S_{RD}(\theta)=\widehat G(\theta)+O(r^{-2}),                         \tag{U3}
+\]
+\[
+ |S_{RW}(\theta)|\le C r^{-2}.                                       \tag{U4}
+\]
+For the sharper result use the compactly supported difference directly. Indeed
+\[
+ S_{DD}-S_{WW}=\E[\overline{D_Q}D_{Q'}]-\E[\overline{W_Q}W_{Q'}] .
+\]
+Consequently
+\[
+ \boxed{\ S_{DD}(\theta)=\widehat G(\theta)+S_{WW}(\theta)
+                              +O(\xi+r^{-4}).\ }                    \tag{U5}
+\]
+A stronger local bound automatically improves the error here. At zero frequency this identifies the remaining pressure excess up to that error with the susceptibility of the small local residual alone. The calculation uses no sign for the mixed correlations. Estimating each mixed term separately by (U3)--(U4) would lose any gain in $\xi$ beyond $r^{-2}$.
+\pagehead{DXXXV \quad / \quad 4}{How narrow can the excess be?}
+With normalized frequency measure $\nu$ (uniform on each spatial frequency grid and $d\theta_0/(2\pi)$ in time), Parseval gives
+\[
+ \int S_{WW}\,d\nu=\E W(0)^2\lesssim r^{-8}.
+\]
+In particular the integral of $(S_{DD}-\widehat G-C(\xi+r^{-4}))_+$ is at most $C'r^{-8}$ at every fixed coupling. The remaining excess may concentrate on a very small set.
+
+\sub{The shape of the physical spectrum}
+$S_{DD}$ decreases weakly in each $|\theta_i|\in[0,\pi]$ with the other arguments fixed. To see this, first use an even finite time ring. Insert the normalized transverse Fourier sum in a width-one slab as on XIX, DXXVII.5. With other momenta fixed, the nonzero axial lags are nonnegative linear combinations of terms $x^{n-1}$ or their reversals, $1\le n<L$, $0\le x\le1$. Indeed factor out the larger of the two transfer levels to power $L-2$ in each trace summand. The real axial Fourier sum uses cosines since the cell is even under reversal. At the allowed frequencies,
+\[
+ \sum_{n=1}^{L-1}x^{n-1}\cos(n\theta)=
+ \frac1x\left(\frac{(1-x^L)(1-x\cos\theta)}{1-2x\cos\theta+x^2}-1\right)
+ \qquad(0<x<1).
+\]
+Its derivative in $\cos\theta$ is nonnegative, with the endpoints $x=0,1$ obtained by continuity. Time frequencies may approach any prescribed frequency as the time ring grows. The fixed-volume trace estimate of XIX, DXXVII.2 with phases of modulus one justifies the limit, including at zero.
+
+Since $\widehat G\le c_*$ by positivity of $G$, integrate the excess over the box of componentwise smaller frequencies. This proves, for $\theta_0\ne0$,
+\[
+ \boxed{S_{DD}(\theta)\le c_*+C(\xi+r^{-4})+
+  \frac{C r^{-8}}{|\theta_0|\prod_{i=1}^3\max(|\theta_i|,L_i^{-1})}.}  \tag{U6}
+\]
+This fixed-coupling control degenerates on the time-zero plane. A height bound at its origin still needs a width estimate or other information on $W$.
+
+\pagehead{DXXXV \quad / \quad 5}{A transport formula for the third cumulant}
+Work first on a long finite time ring, volume $n=vT$, with a fixed integer $r$ throughout differentiation. In the following formulas $R,W$ without indices are sums over all faces, and $M=\beta S$. Define a first-order differential operator and two local sums
+\[
+ \mathcal L=\tfrac12\sum_{p,u}(Z+\tau)D_p,\quad
+ V_0=\operatorname{div}_{\rm Haar}\mathcal L,\quad
+ U=M-R .
+\]
+We have $R=\mathcal LM-V_0$, $\E[R f]=\E[\mathcal L f]$, and $U^\circ=W$. Each $Z,\tau$ scales exactly as $\sqrt\beta$ and $D_p$ as $\beta^{-1/2}$. Thus $\mathcal L,V_0$ are independent of $\beta$ with this convention. Each face contribution to $V_0$ is $\tfrac12\sum_u(2D_pZ-D_p^2M)$, within $O_{L^j}(r^{-4})$ of $d/4$ by (U1)'s proof.
+
+Write $\partial=\partial_{\log\beta}$ and $\nabla_*=\partial-\mathcal L$. For any differentiable insertion $f$,
+\[
+ \partial\E f=\E[\nabla_* f]-\Cov(W,f).
+\]
+Indeed differentiation of the density inserts $-M^\circ=-R-W$. Define $J=V_0+\mathcal LU$. Then $\nabla_* U=U-J$ by the above scaling. Also $\Var M=\E[\mathcal LM]+\E[\mathcal LU]+\Var W=\E J+\Var W$. Consequently, for $\chi_T=\Var(M)/n$,
+\[
+ \boxed{\quad n\,\partial\chi_T
+     =\E[\nabla_* J]+2\Var W-3\Cov(W,J)-\E W^3 .\quad}          \tag{U7}
+\]
+Here $\partial\Var U=2\Cov(U,\nabla_* U)-\E W^3$ by the product rule. This places the third cumulant entirely on the residual. Both $J$ and $\nabla_* J$ are sums of local fields since each differentiation only involves intersecting supports. The mixed covariance can still extend through the whole cylinder. At fixed parameters each normalized cumulant passes to infinite time by the isolated transfer level for local insertions, as detailed next.
+
+\pagehead{DXXXV \quad / \quad 6}{Iterating the insertion rule}
+For bounded smooth local sums $f_1,\ldots,f_k$ let $\kappa$ denote their joint cumulant under the ring law, with $\kappa(f)=\E f$. Then
+\[
+ \partial\kappa(f_1,\ldots,f_k)
+ =\sum_j\kappa(f_1,\ldots,\nabla_* f_j,\ldots,f_k)
+                 -\kappa(f_1,\ldots,f_k,U).                       \tag{U8}
+\]
+To prove this, apply the preceding expectation identity to $\exp(\sum t_j f_j)$ and divide by its expectation. The result is the expectation of $\sum t_j\nabla_* f_j-U$ in the tilted measure, plus $\E U$. Extract the coefficient of $t_1\cdots t_k$. Every new argument in the term of highest order is now $U$. Its centered density costs $O_{L^j}(r^{-4})$ by (U1). Lower-order terms can contain new local derivatives.
+
+\sub{Taking infinite time}
+For any fixed order and scale, group consecutive times into blocks wider than the time extent of every insertion density. Use rings whose lengths are multiples of this even block length. All terms tilt either one block or two neighbors, so the tilted partition function is the trace of powers of a bounded-kernel transfer on the compact space of block fields. The unperturbed block transfer is strictly positivity improving, with simple isolated top level. Indeed the density factors into strictly positive continuous weights for complete blocks and for their interfaces. The family is analytic for sufficiently small source parameters at fixed spatial size. Separating the leading spectral projection, the other trace powers decay relatively exponentially, using two Hilbert--Schmidt factors to estimate the trace. The log partition function per site thus converges locally with all fixed derivatives. This suffices along the stated rings, since the left side of (U7) after division by $n$ has the same limit along every even period by XIX.
+
+\status{The identity isolates the unresolved connected correlations in explicit fields on the original Wilson law. A small local residual alone does not bound its spatial and temporal cumulant sums. In particular the pointwise pressure upper bound remains open.}

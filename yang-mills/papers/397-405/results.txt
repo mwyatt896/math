@@ -1,0 +1,82 @@
+--- elliptic.py ---
+k=  2  true=0.0156250  elliptic test=0.0594893  density cap=0.0317542
+k=  8  true=0.0156250  elliptic test=0.5029907  density cap=0.0317542
+k= 32  true=0.0156250  elliptic test=0.9418353  density cap=0.0317542
+k=128  true=0.0156250  elliptic test=0.9961550  density cap=0.0317542
+posterior Gram=0.0625000  dimension-free cap=0.0625000
+p=0.25 t=0.00 d=6 true=0.0625000 triangular=0.0625000 uniform=0.0625000
+posterior Gram=0.1400611  dimension-free cap=0.1875000
+p=0.25 t=0.50 d=6 true=0.1377275 triangular=0.1379970 uniform=0.2708333
+posterior Gram=0.1400611  dimension-free cap=0.1875000
+p=0.25 t=-0.50 d=6 true=0.1377275 triangular=0.1379970 uniform=0.2708333
+All 4 circle and 18 prefix-posterior checks passed.
+--- nonlinear.py ---
+Z/29 two-plaquette strip, true squared angle 0.143768943
+Exact SU(2) star checks, degree 0 through 2m+4, cutoffs m=0 to 9
+SU(2) beta=14/5, side 32, m=13, D<=1.18904539113e-06, eta<=0.000379569833622 (values rounded)
+m= 2  modes= 19  eta=9.7024e+06  visible=0.1436798495  bound=0.999999912
+m= 6  modes=127  eta=3.629  visible=0.1437689432  bound=0.815030045
+m= 9  modes=271  eta=0.046202  visible=0.1437689432  bound=0.181581888
+m=10  modes=337  eta=0.010073  visible=0.1437689432  bound=0.152308022
+m=11  modes=427  eta=0.0019355  visible=0.1437689432  bound=0.145423016
+m=12  modes=541  eta=0.0003259  visible=0.1437689432  bound=0.144047896
+Projected tail 0.0400192382   retained minimum 0.152083755
+m= 2  modes= 19  eta=0.074394  visible=0.1437686585  bound=0.203056153
+Projected tail 0.00151594338   retained minimum 0.123732434
+m= 3  modes= 37  eta=0.00015013  visible=0.1437689432  bound=0.143897469
+Projected tail 3.26077871e-05   retained minimum 0.12507068
+m= 4  modes= 61  eta=6.7972e-08  visible=0.1437689432  bound=0.143769001
+Independent link sum, 477 predictions and 1908 clipped comparisons passed.
+--- gauge.py ---
+N=3 density cap=1.23732389, mean displacement=-0.04219674
+N=5 density cap=1.38043097, mean displacement=-0.04164587
+N=7 density cap=1.50835343, mean displacement=-0.03347358
+winding beta= 5 variance=0.07412658, even=0, first odd=0.07409976
+winding beta=10 variance=0.35001115, even=0, first odd=0.34886730
+winding beta=20 variance=0.95515402, even=0, first odd=0.95222826
+--- local.py ---
+shift 0  Perron lower bounds R=0.2552481102 alpha=0.2491147269
+U10=0.4595179212
+m=11  alpha=0.2491187120 < .48*(1-.48)
+shift 1  Perron lower bounds R=0.2594313452 alpha=0.2522990710
+U11=0.4207407523  U12=0.4034577354
+m=13  second test=0.4398529161 < .45
+Product prices agree through four copies.
+Exact pin, Perron and direct enumeration checks passed.
+--- short.py ---
+L=24 W=2 R=47, dyadic H=8, peak scaled second difference 1.44088e-11
+L=51 W=3 R=111, dyadic H=16, peak scaled second difference 0
+L=120 W=5 R=301, dyadic H=32, peak scaled second difference 0
+L=24 W=2 R=47, dyadic H=8, peak scaled second difference 0.000174966
+L=51 W=3 R=111, dyadic H=16, peak scaled second difference 0.00113943
+L=120 W=5 R=301, dyadic H=32, peak scaled second difference 0.00260052
+Two-pin Hilbert, pure and mixed shift, and even-difference checks passed.
+m=  8  high arc probe Fourier error 5.217e-08
+m= 16  high arc probe Fourier error 7.231e-09
+m= 32  high arc probe Fourier error 2.952e-10
+m= 64  high arc probe Fourier error 1.8e-12
+m=128  high arc probe Fourier error 4.072e-16
+m=256  high arc probe Fourier error 2.227e-20
+High arc masks, positive cusp witness and exponential budget passed.
+--- wilson.py ---
+Rational envelope: curvature 0.198474595, prices 0.004090565 + 0.000184233 = 0.004274798
+Coupled walls k=2, b=4, s=3, n=6. Deterministic quadrature
+Residual budgets m=1..4: 0.00018423287 2.1934003e-06 1.5794479e-08 9.1981562e-11
+  covariance      explained     residual traces m=1..4
+  0.007590969  0.0001745624  7.505616e-15  5.848819e-15  2.569022e-25  2.001955e-25
+  0.007598878  0.0001748977   4.66127e-09   2.68755e-13  1.580185e-17  9.572244e-22
+  0.007516161  0.0001721019  1.484888e-08  1.643482e-12  1.832044e-16  2.055675e-20
+  0.007696405  0.0001782396  2.949258e-08  6.481854e-12  1.541512e-15  3.851309e-19
+--- spatial.py ---
+Chebyshev quotient, coefficient norm and error checks passed.
+2400 prefix comparisons with padded overlapping strings
+Row Poincare upper 186713.8364902, temporal price upper 0.18671832
+beta=2, b=5, q_t=5.39900469e-08
+beta=2, b=10, q_t=2.91492516e-15
+beta=2, b=15, q_t=1.57376946e-22
+--- compress.py ---
+348 two-step comparisons and compressed versus full quadratic forms
+--- pins.py ---
+Exact covering and compression upper bounds 0.4493132610 0.4448215004
+600 two-ended comparisons passed
+All finite checks passed.

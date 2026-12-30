@@ -1,0 +1,76 @@
+\pagehead{CDXXXV \quad / \quad 1}{Choose the direction before seeing the link}
+Use the two boundary slices $S_j$ of X, CDXXX--CDXXXII, separated by at least two fine steps in both directions around the ring. Write $H=H_j$ and $Q=I-\E[\,\cdot\mid S_j^c]$. Use the original four-dimensional Wilson density $e^{-\beta S}$ after normalization, with $\beta>0$, periods at least four and a faithful unitary action representation $\rho$ of dimension $d$ on a nontrivial compact connected matrix group. Fix a bi-invariant metric. Put
+\[
+ \lambda=\sup_{|X|=1}\tr(-d\rho(X)^2)/d.
+\]
+For the round fundamental $\mathrm{SU}(2)$ metric, $\lambda=1$.
+
+Order all spatial links on the two slices. For link $e$, let $\mathcal P_e$ reveal the exterior $S_j^c$ and all preceding links. Use Lie algebra coordinates with variation $u_e\mapsto\exp(tX)u_e$. For any smooth boundary function,
+\[
+ \boxed{\frac{1}{18\beta\lambda}
+       \sum_{e\in S_j}\E\big|\E[\nabla_e H\mid\mathcal P_e]\big|^2
+       \ \le\ \|Q H\|_2^2\ \le\ V_j-V_{j+1}.} \tag{T1}
+\]
+The upper bound uses $H=H_j$. The lower bound holds for any reading on the two slices. It needs no second derivatives of $H$. One may replace $\mathcal P_e$ by any smaller record. Separate real and imaginary parts.
+
+\sub{A test using the Wilson scores}
+For real $H$, take bounded Lie algebra vectors $Y_e$ measurable in $\mathcal P_e$. Define
+\[
+ Z_e=\beta \langle\nabla_e S,Y_e\rangle,\qquad Z=\sum_e Z_e .
+\]
+Integration by parts on $e$ gives $\E[Z_e\mid e^c]=0$ and
+$\E[Z H]=\sum_e\E\langle\nabla_e H,Y_e\rangle$. In particular $\E[Z Q H]=\E[Z H]$. When $e$ precedes $f$, integrate on $f$ to get
+$\E[Z_eZ_f]=\beta\E[\nabla^2_{ef}S(Y_e,Y_f)]$.
+Neither coefficient depends on $f$. The same formula on the diagonal follows by differentiating twice along the one-parameter subgroup.
+
+\pagehead{CDXXXV \quad / \quad 2}{The cost of combining directions}
+It follows that $\E Z^2=\beta\E[\nabla^2_{S_j}S(Y,Y)]$ with $Y$ held fixed in the Hessian. An individual face contributes in absolute value at most
+\[
+   \lambda\left(\sum_{e\in p\cap S_j}|Y_e|\right)^2.
+\]
+Indeed each differentiated factor is a unitary translate of $d\rho(Y_e)$, including for reversed orientations. Two first derivatives cost the product of their normalized Hilbert--Schmidt norms by trace Cauchy--Schwarz. A double derivative costs the corresponding square. Sum the product rule.
+
+Each boundary link lies in four spatial faces with four varying links per face, and two temporal faces with one each. Cauchy--Schwarz on each face gives
+\[
+    \E Z^2\le 18\beta\lambda\sum_e\E|Y_e|^2 .
+\]
+Take $Y_e=\E[\nabla_e H\mid\mathcal P_e]$ and apply Cauchy--Schwarz to $\E[Z QH]$ to prove (T1). In particular the square root of the left side changes by at most $\|H-\widetilde H\|_2$ for another smooth boundary reading, by linearity and (T1) for the difference. There is no derivative error in this stability estimate.
+
+\sub{Why the order matters}
+For independent angles $x,y$ of density proportional to $e^{\cos x+\cos y}$ on the torus choose $Y_x=\sin y$ and $Y_y=\sin x$. Each coefficient omits its own angle. Yet $Z=2\sin x\sin y$ has second moment $4v^2$ with $v=\E\sin^2 x=\E\cos x$, whereas the Hessian expression is only $2v^2$. The cyclic dependence breaks the cross-term identity.
+
+\sub{An explicit lower bound for the rate test}
+In X, CDXXXII, sum the left sides of (T1) over the interval of fine steps to obtain an admissible loss estimate for any bands containing the two endpoint slices. Each order of links is permissible. The order may be chosen separately at each step before the boundary variables are read. At a given step take the larger of this estimate and any other valid estimate of the same loss. Adding two estimates of that same loss would require a separate justification.
+
+The conditional gradient can be computed from the first covariance formula of X, CDXXXI. Alternatively use $\E[\nabla_e H\mid\mathcal P_e]=\beta\E[H\nabla_e S\mid\mathcal P_e]$ by integration by parts. In the latter formula $H$ cannot in general be replaced by the interior reading $G$ because $\nabla_e S$ sees inside the slab.
+
+\pagehead{CDXXXV \quad / \quad 3}{Which signals can the scores miss?}
+Take a smooth real nonconstant boundary reading $H$. Some $\nabla_e H$ is nonzero by connectedness. Place $e$ last, so that $\mathcal P_e$ observes everything else. Then $\E[\nabla_e H\mid e^c]$ is nonzero in $L^2$.
+
+To see this, suppose the prediction were zero. The numerator of its conditional integral is continuous in the other links. Positivity of the Wilson density makes it zero everywhere. Vary just the spatial link opposite $e$ across one outward temporal face. It belongs to neither boundary slice and occurs in none of the other five faces through $e$. It lets the last staple range over the entire group. For each fixed choice of all other links this gives
+\[
+ \int (\nabla_e H)(u)w(u) f_\beta(uv^{-1})\,du=0\quad\text{for every }v,
+ \qquad f_\beta(g)=\exp(\beta\Re\tr\rho(g)/d),
+\]
+where $w>0$ comes from the other five faces. The conditional prediction is on the original link variables, before quotienting by gauge transformations.
+
+\sub{Why the convolution is injective}
+The exponential series for $f_\beta$ is a positive sum of characters of tensor powers of $\rho\oplus\bar\rho$. Every irreducible occurs in some power, including the constant in power zero. Indeed the matrix coefficients of all these powers form a unital self-adjoint algebra separating points by faithfulness. Uniform density and orthogonality rule out a missing irreducible. Thus each Fourier multiplier is strictly positive. The integral forces $(\nabla_e H)w=0$, a contradiction.
+
+\sub{Why this is insufficient for a gap}
+The local kernel can have arbitrarily small multipliers. Even at fixed finite lattice and $\beta$, choose an orthonormal sequence of smooth mean-zero readings of just one link. For (T1) the terms on other links vanish. The observed link's conditional gradient given every other link is an integral operator with continuous kernel by the score formula on page 2. It is Hilbert--Schmidt relative to the link marginal and exterior law since all finite-cutoff densities are bounded above and below. Its outputs tend to zero. This example concerns arbitrary boundary functions. It gives no vanishing claim for physical fields.
+
+\pagehead{CDXXXV \quad / \quad 4}{A stress test inside the Wilson slab}
+There are actual centered slab readings for which (T1) retains a positive fraction of the boundary loss while the bound (H3) of X loses that fraction. Fix fundamental $\mathrm{SU}(2)$ at one cutoff. Let $K=MCM$ be the single-step transfer on gauge-invariant slice readings. Here $M$ is the positive spatial half weight and $C$ is independent temporal convolution by $f_\beta$ on each spatial link. Gauge averaging acts as identity on the invariant functions.
+
+On one slice write $\cos\theta=\tr U_p/2$ for a spatial plaquette. Put $h_n=\cos\theta+n^{-3/2}\cos(n\theta)$. It is a polynomial in matrix entries. The finite representation expansion and the preceding injectivity give bounded smooth invariant $a_n,b$ with $Ka_n=M h_n$ and $Kb=M$, by applying $M^{-1}C^{-1}$ to $h_n$ and to one respectively.
+
+In a three-step slab with endpoints $x,y$ and internal slices $v,w$, insert $a_n(v)b(w)/K(v,w)$ and subtract its ring mean. Use the positive gauge-averaged kernel throughout. This is a bounded reading for each $n$ by strict positivity and compactness. Integrating $v,w$ gives the centered version of
+\[
+                       \frac{M(x)M(y)}{K^3(x,y)} h_n(x).
+\]
+The return weight remains in the endpoint law. The centered predictions converge in first derivatives and values to the nonconstant prediction with $\cos\theta$ alone, since the angle is spherical distance from identity and the perturbation has gradient $O(n^{-1/2})$. By part 3 a fixed order therefore keeps (T1) positive in the limit.
+
+Along a unit-speed variation of one plaquette link moving its holonomy radially, the second derivative of the perturbation is $-n^{1/2}\cos(n\theta)$. On a compact angle interval inside $(0,\pi)$ the endpoint density dominates a positive multiple of Haar. The positive prefactor has bounded derivatives. The Hessian square integral thus grows at least linearly in $n$, while the gradient energy stays bounded. Hence (H3) on this one step tends to zero.
+
+\status{Normalizing the insertions preserves the comparison of fractions, possibly shrinking both signals. This test uses centered slab readings. It proves no uniform bound for time differences along refinement.}

@@ -1,0 +1,85 @@
+\pagehead{DLXIX \quad / \quad 10}{A growing number of integrations}
+The volume hypothesis on page 1 can be replaced by
+\[
+               \boxed{v\le \exp(r^\alpha)}                        \tag{Z5}
+\]
+for some fixed $\alpha=\alpha(\zeta)>0$. The same conclusions hold, including the distinction at the zero endpoint. We give the additional estimates because simply increasing the difference order on page 7 would amplify the local errors.
+
+Write $n=\lfloor r^\alpha\rfloor$. In the bounds below $C$ may increase but is independent of $n,r,B,\alpha$ for $0<\alpha<\zeta/100$. We choose $\alpha$ smaller at the end. Use the same $R$ as before and set $T_*=nR$. The exterior for the growing expansion begins at radius $C_0T_*$ for a fixed sufficiently large $C_0$. All fixed multiples of $T_*$ still fit and obey the pressure hypotheses with slack $\zeta/8$.
+
+\sub{A cutoff with finite derivative bounds}
+Use a cutoff equal to one through $3R$ and zero past $5R$, obtained by convolving the indicator of the radius $4R$ cube with $n+3$ copies of the uniform law on the integer cube of radius $\lfloor R/(4(n+3))\rfloor$. Any $l\le n+2$ unit differences have sup norm at most $(Cn/R)^l$ by putting each difference on a separate probability factor in one-norm.
+
+For $|x|_\infty\asymp R$ any $l\le n+2$ unit differences of $G_0$ cost at most $C^{l+1}(l+1)!R^{-2-l}$. Take a coordinate of maximal modulus as time in XX, DXXXVIII.9. Its sign is unchanged by the shifts. Each difference costs $C|k|$ inside the integral, the denominator costs $C/|k|$, and decay is at least $e^{-cR|k|}$. Radial integration gives the bound. Thus the defect satisfies
+\[
+ \|\Delta_h^l e_i\|_1\le (Cn)^{C(l+1)}(h/R)^l,\qquad 0\le l\le n .
+\]
+The array one-norms and point bound on page 2 incur at most a fixed power of $Cn$ by the same product rule.
+
+\pagehead{DLXIX \quad / \quad 11}{Degree and coefficient accounting}
+Expand the cell through degree $n+1$. In (Z3) use $K=n$, stopping when the sum of the positive orders $l$ on a branch first reaches $n$. Before stopping this sum is below $2n$. Each such step increases the degree and the active count by at most $l$. Every free step decreases the active count. Thus the degree is at most $3n+1$ and there are at most $5n+1$ integrations. Each step enlarges the coordinate radius by at most $5R+O(1)$ from the old box, including strips. This justifies a fixed $C_0$ and strip lengths $O(nR)$.
+
+On the identity charts the local coefficient functions on page 4 are real analytic. Replace the smooth logs there by the true logs. As functions of the strip and face increments they extend to a fixed complex neighborhood where the sum of the absolute increments is sufficiently small, with a uniform bound. Indeed products of matrix exponentials there remain near identity and the logarithm converges absolutely. Real traces on the unitary group can be extended using the trace of the inverse for the conjugate trace. Factoring out one log uses the integral of a first derivative on the same neighborhood.
+
+For an order $l$ monomial restrict to its at most $l$ variables with complex radii $c/l$, keeping all others zero. Cauchy's estimate and at most $(CnR)^l$ choices of variables give the coefficient bound $(Cn)^{C(l+1)} (R/B)^l$ in the scaled logs. The action and cube arrays add at most $(Cn)^C R$. Thus every positive step costs
+\[
+           (Cn)^{C(l+1)} (R^2/B)^l
+\]
+and free steps cost at most $(Cn)^C$. These are row bounds, including the sums over new labels for fixed old labels. In applying them one can keep the tensor in the full coordinate basis, summing absolute entries. Replacing a slot, or two slots for a derivative, maps each basis entry with the stated row bound. One need not pay the dimension of the entire old tensor anew at every step. The choices of slot hit and order add at most $O(n^2)$ per step.
+
+\pagehead{DLXIX \quad / \quad 12}{A uniform estimate for the remainders}
+By XVII (2), $\|B\,\operatorname{dist}(U_i,1)\|_p\le C\sqrt p$ for $p\ge2$, with tail $Ce^{-c s^2}$ at height $s$. In one local expansion all $O(nR)$ input increments lie within $c_1/(nR)$ of zero except on a set of probability
+\[
+              CnR\exp[-c B^2/(nR)^2].
+\]
+Take $c_1$ sufficiently small. On the good set the analytic Taylor remainder at degree $n-1$ for a coefficient is bounded by $(C\sum_j|X_j|/B)^n$, by Cauchy's estimate in the common scaling parameter. Its fourth norm is at most $(Cn)^{Cn}(R/B)^n$ by the moment bound. Any additional scaled face factor can be included using eighth rather than fourth norms. On the bad set both the original term and the truncated expression are bounded by $(CnRB)^{Cn}$ by compactness and the coefficient estimates. Its probability absorbs this power and the required remainder since $B^2/(nR)^2\gg n\log(nRB)$ uniformly over the stated range. The initial cell expansion has the same estimate with remainder $(Cn)^{Cn}B^{-n}$ after the prefactor $B^2$.
+
+Multiplication by untouched logs costs at most $(Cn)^{Cn}$ in fourth norm for an entire terminal product by H\"older. Thus after summing the rows on page 11, errors from stopping and truncation together cost at most
+\[
+                   (Cn)^{Cn}(R^2/B)^n .
+\]
+Here the factor $R$ from an array on a Taylor remainder is covered by $R^n$. In the retained terms apply page 6 and the growing derivative bound on page 10. There are at most $3n+1$ terminal factors, and at most $(3n+1)^n$ terms of the iterated difference rule. Combining all bounds gives
+\[
+ |\E[Y\Delta_h^n W_S(0,\tau)]|
+ \le (Cn)^{Cn}\big[(r/R)^n+(R^2/B)^n\big],\qquad 1\le h\le r .    \tag{Z6}
+\]
+This holds for $0\le\tau\le n^8 r$ with the same exterior because $(n^8+n)r=o(R)$. The binomial factor for the discarded terms is included.
+
+\pagehead{DLXIX \quad / \quad 13}{A bounded polynomial with a high order zero}
+To avoid amplifying the near part define
+\[
+ w_j=\prod_{1\le i\le n,\ i\ne j}\frac{i^8}{i^8-j^8},\qquad
+ P_n(x)=1-\sum_{j=1}^n w_j x^{j^8}.
+\]
+These are interpolation weights at zero on the nodes $j^8$. Thus $P_n$ vanishes to order at least $n$ at $1$ by exactness on falling factorials. Also $P_n(x)\ge0$ on $[0,1]$. For $0<x<1$ the interpolation remainder of $x^u$ at $u=0$ has sign $(-1)^n$ from its derivative and the same sign from the nodal product.
+
+The analogous weights on $i^2$ have magnitudes $2(n!)^2/((n-j)!(n+j)!)\le2$ by factoring $i^2-j^2$. Each additional factor in the eighth-power weights is
+\[
+       (1+(j/i)^2+(j/i)^4+(j/i)^6)^{-1}.
+\]
+Consequently $1\le w_1\le2$, and $|w_j|\le2j^{-6}4^{-(j-2)}$ for $j\ge2$ by using $i=1$ and then $2\le i<j$. Hence $\sum_{j\ge2}|w_j|\le1/24$. The coefficient one-norm of $P_n$ is below four. Moreover $P_n/(1-x)^n$ is a polynomial with coefficient one-norm at most $4\binom{n+n^8}{n}$ by the series of $(1-x)^{-n}$.
+
+Let $U_h$ translate by $h$ in time. Apply this quotient to (Z6), increasing the fixed $C$ there. Since $r/R\lesssim r^{-\zeta/8}$ and $R^2/B\lesssim r^{-\zeta/4}$, choose $0<\alpha<\zeta/100$ so small that $C\alpha<\zeta/32$. Then for some $c_\zeta>0$ and all sufficiently large $r$,
+\[
+        |\E[Y P_n(U_h) W_S(0,0)]|\le e^{-c_\zeta n\log r}.       \tag{Z7}
+\]
+This absorbs $v$ in (Z5), even after multiplication by any fixed power of $r$.
+
+\pagehead{DLXIX \quad / \quad 14}{Pass the bounded test to the transfer}
+On page 7 use $P_n(U_r)$ in the second slot. Beyond $(C_0+30)T_*$ apply (Z7). Apply the local estimates at a sufficiently large fixed multiple of $T_*$ covering the near region, using $B/T_*^{1.90}\to\infty$ and $T_*/L_{\min}\to0$. In the near part keep the original lag, with coefficient one. At every extra lag $j^8r$ the absolute spatial subtotal is $O(r^{-5})$ by the separated pair estimate, since all lags remain within $o(R)$ in addition to the original lag of order $b$. The coefficient one-norm is bounded. These extra terms vanish after scaling by $b^5$. The original near part has the same undifferenced limit as before.
+
+Thus the positive measure argument now uses $P_n(\lambda^r)$ in place of $(1-\lambda^h)^m$. This weight tends uniformly to one where $b(-\log\lambda)\ge a>0$, since
+\[
+               |P_n(\lambda^r)-1|\le 3e^{-ar/b}.
+\]
+In the moment argument the separate exponential factor is still $\lambda^{\lfloor b\rfloor}$. This proves (Z1) under (Z5).
+
+\sub{Recover the scalar zero endpoint in coupling mean}
+Take the residual of page 8 at scale $T_*$ throughout. Its high-frequency integral costs $O(T_*^{-5})$. Indeed repeat page 8 with multiplier $|P_n(e^{ih\omega})|^2$. Both coefficient sums are bounded, the near part has $O(T_*^3)$ sites, and the far part uses (Z7) once. For $|\omega|\ge2\pi/r$,
+\[
+ \frac1r\sum_{h=1}^r\Re P_n(e^{ih\omega})
+      \ge \tfrac12 w_1-2\sum_{j\ge2}|w_j|\ge 5/12 .
+\]
+Use $\sum w_j=1$ and the geometric sum estimate of page 8 on the first node. Jensen gives the required lower bound for the squared modulus. Interpolation and the pressure estimate on page 9 apply without change, with $T_*$ replacing $R$ and the low-frequency cutoff still $2\pi/r$.
+
+\status{This range still ties volume to the local scale. The small positive exponent is existential. No estimate at arbitrarily large volume for the given coupling follows.}

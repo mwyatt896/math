@@ -1,0 +1,68 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XXIX}{Which fluctuation crosses the boundary?}
+Volume XXVIII proposed letting nearby slices compensate for an exceptional pair of Wilson boundaries. The test kept one number per pair, the worst correlation of any two readings inside the bridge. Increasing the depth of that test can work, and can even be essential. But the worst reading can move from one part of space to another when the endpoints change.
+
+\sub{The decisive comparison}
+Fourteen independent copies already defeat every depth of the previous test in an example where one copy passes at depth one. Keeping the coordinate of the fluctuation gives a test that attains at least the one-copy margin at every volume. This comparison uses the same whole-slice resampling dynamics on both sides.
+
+\sub{What survives for Wilson theory}
+For interacting cubic Wilson links we give separate bounds with raw and with gauge-orbit endpoints. For the fundamental $SU(2)$ action we use its character coefficients to pass a ceiling that holds even after optimizing all time partitions in the diameter estimate. For $g\ell\le1/12$ the resulting lower bound on the physical gap is $1/(2\ell)$ at fixed spatial spacing. Conditioning on two orbits costs a separate estimate, proved in a smaller range.
+
+On the cubic lattice, pages 50--55 identify a separate obstruction to single-column contraction, even for exact link influences. On connected, high-degree $SU(2)$ cell complexes the orbit test fails at every depth even though the raw estimate gives a uniform gap. That family does not have the geometry of the cubic grid.
+
+\status{Private research draft. These are proposed proofs and explicit checks. Space stays discrete in the infinite-volume result. The nontrivial theory on four-dimensional Euclidean space and its physical mass gap remain open.}
+
+\pagehead{DCXL \quad / \quad 1}{Three different gaps}
+Fix a finite cubic spatial torus with periods at least four. Let $G$ be compact and connected with simple Lie algebra, $\rho$ a faithful unitary representation of dimension $d_\rho$ and $V(u)=1-\Re\tr\rho(u)/d_\rho$. Use product Haar probability on links and $S_s(x)=\sum_p V(U_p(x))$ over spatial plaquettes. On Lie algebra matrices use $-\tr(AB)/d_\rho$ and denote the resulting group diameter by $D_G$.
+
+The raw temporal-gauge transfer with one time step $a$ has kernel
+\[
+ \widetilde T(x,y)=e^{-\beta_s(S_s(x)+S_s(y))/2}
+    \prod_e w(x_e^{-1}y_e),\qquad
+ w(u)=\frac{e^{-\beta_t V(u)}}{\int e^{-\beta_t V(v)}\,\dd v}.
+\]
+It has nonnegative spectrum by the character expansion and a unique positive normalized top vector $\psi$ by strict kernel positivity. This vector is invariant by commutation with the vertex gauge action. Restricting to invariant functions gives the physical transfer on spatial gauge orbits. Orbit kernels use the pushforward of Haar and include the average over relative gauges.
+
+Normalize a transfer by its top eigenpair $(\Lambda,\psi)$ to get $Kf=T(\psi f)/(\Lambda\psi)$ with invariant measure $\pi=\psi^2\,\dd x$. Write $P=K^n$ for stride $n$. The physical energy gap is $-\log\|P\|_{\mathbf1^\perp}/(na)$ in the invariant sector. A lower bound for the raw gap suffices by restriction. We separately use a gap for resampling time slices and a gap for resampling on a bridge with its ends fixed.
+
+\sub{Units in the time limit}
+Take $\beta_t=\sigma/a$, $\beta_s=ga$, $\sigma>0$, $g\ge0$, $\ell=\sigma D_G^2/2$ and $\delta=a/\ell$. The symbol $m$ bounds $g\ell$. These scales keep the spatial spacing equal to one. In other sections $s$ can be an eigenvalue of a comparison chain. The symbol $\rho$ with endpoint arguments denotes maximal correlation.
+
+\pagehead{DCXL \quad / \quad 2}{What the recursion certifies}
+Use the stationary transition $P$ or the corresponding unnormalized stride kernel $T_n$. Ratios from its top eigenpair telescope out of every fixed-end bridge. Given endpoints $x,z$, let $U,V$ be the two interior points in $x,U,V,z$, with consecutive states separated by one stride. Set
+\[
+ \rho(x,z)=\sup_{f,g}|\mathrm{Corr}(f(U),g(V))|,\qquad
+ \gamma(x,z)=2(1-\rho(x,z)),
+\]
+over nonconstant square-integrable readings in this conditional law. With a separate bridge $y,Z_1,\ldots,Z_r,v$, let $h_j=I-\E_j$ where $\E_j$ averages site $j$ given all other sites. Define
+\[
+\begin{aligned}
+ \lambda_r(x;y)&=\inf_{v,\ \|u\|_2=1}
+     \left\{\E[\gamma(x,Z_1)u^2]+2\sum_{j=1}^r\|h_j u\|_2^2\right\},\\
+ \Delta_r&=\tfrac12\inf_{x,y}(\lambda_r(x;y)+\lambda_r(y;x))-1 .
+\end{aligned}                                                        \tag{N2}
+\]
+The norm and expectation refer to that bridge. At depth zero use $\lambda_0(x;y)=\inf_z\gamma(x,z)$. Conditioning on the last site and dropping its cost proves monotonicity in $r$.
+
+On a ring of length $M>2r+4$ let $H=\sum h_i$ act on functions of the whole path. The argument of XXVIII, DCXXXVIII--IX, gives $H^2\ge\Delta_r H$. Section DCXLVII below gives a proof including the scalar case. For $0<b\le\Delta_r$, $b<1$, the gap of $H$ is at least $b$, since its kernel consists of constants. The physical conclusion is
+\[
+          E_{\min}\ge(na)^{-1}\operatorname{arcosh}(1/(1-b)).       \tag{K1}
+\]
+This is a sufficient test. A negative value does not imply a vanishing physical gap.
+
+\pagehead{DCXL \quad / \quad 3}{Why a ring proves a transfer bound}
+For completeness, let $f$ be a real centered unit eigenfunction of $P$ with eigenvalue $s>0$. On a fixed torus $f$ is bounded and continuous by smoothing. Use $F=\sum_{i=1}^M f(X_i)$ on the ring with density proportional to the cyclic product of the stride kernels. Then
+\[
+ \frac{\langle F,HF\rangle}{M}\to
+    d(f)=\E\Var(f(X_1)\mid X_0,X_2),\quad
+ \frac{\Var(F)}M\to\frac{1+s}{1-s} .
+\]
+Indeed the residual at $i$ uses just a stationary triple in the limit. For the variance write $P=\Pi+R$, where $\Pi$ averages against $\pi$. Each nonzero cyclic lag $j$ has numerator $\tr(fP^jfP^{M-j})$, with multiplication by $f$. The mixed terms are $s^j+s^{M-j}$, and the term with two $R$ powers has absolute value at most $\|f\|_\infty^2\|R\|_{\rm HS}^2\|R\|^{M-2}$. The continuous positive kernel gives $\|R\|<1$ at fixed volume. The normalization $\tr(P^M)$ tends to one and the mean decays exponentially by the same estimate. Lag zero tends to one. These trace estimates also give convergence of the fixed triple.
+
+If $\langle F,HF\rangle\ge b\Var(F)$, the trial midpoint prediction $s(f(X_0)+f(X_2))/(1+s^2)$ gives
+\[
+ b\le \frac{1-s}{1+s}d(f)
+   \le\frac{(1-s)^2}{1+s^2}=1-\operatorname{sech}(-\log s).
+\]
+This proves (K1). In particular the ring can be taken upstairs on raw configurations, using invariant $f$. The orbit projection of a raw ring need not itself be the periodic physical ring.
+
+\status{The ring length goes to infinity first at each fixed volume. Rates for that auxiliary limit need no uniformity. Rates asserted for the transfer itself do.}

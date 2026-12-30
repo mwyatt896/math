@@ -1,0 +1,113 @@
+\pagehead{PERIODIC WILSON TIME \quad / \quad XVI}{Finite records and persistent Wilson modes}
+The question at the end of XV was whether a slow signal can hide in the extra information needed to describe a coarse time slab. We pursue two consequences. The first gives a finite matrix with a cost for the actual digits of the retained variables. The second limits which questions on the original coarse links could detect such a signal.
+
+\sub{The finite matrix}
+On a finite Wilson lattice write $v$ for the number of spatial sites, $\beta$ for the inverse coupling and $K$ for the transfer divided by its leading eigenvalue. For $h=\lfloor\beta^\alpha\rfloor$, $0<\alpha<1/14$, and spatial periods at least $20h$, one can use a symmetric positive matrix of size $J$ with
+\[
+   \boxed{\log J=O(v h^{-3/2}(\log h)^2)=o(v).}
+\]
+Its normalized levels approximate the powers of $K$ at a stride of order $h^{5/2}\log h$. The error bound permits repetition up to a fixed physical time in the example on page 66. It requires no prior gap estimate. There is also a relative comparison for tiny deficits at the cost of longer integrals.
+
+\sub{The observations}
+On a sufficiently large torus even a very rare event on a small patch of straight coarse links must lose memory of its answer. We extend the comparison to adaptive queries of separated patches and to normalized square-integrable readings. Neither the number nor the geometry of the patches in this estimate permits an unrestricted global reading.
+
+\status{Working proof for review. The final matrix can still be large, and evaluating it can be expensive. A uniform lower bound on the physical gap, a nontrivial continuum construction and their combination for every compact simple group remain open.}
+
+\pagehead{CDXC \quad / \quad 1}{Routes through the note}
+{\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{3--6} & CDXC--CDXCI. Wilson law, the two tests from XV, inherited estimates and conventions.\\
+\textbf{7--13} & CDXCII. Remove activation decisions. Price the lost information relative to each spectral deficit.\\
+\textbf{14--20} & CDXCIII. Bound the transport of localized corrections and test a counterexample with redundant information.\\
+\textbf{21--31} & CDXCIV. Control a growing patch against its exterior, first for common and then for very rare questions.\\
+\textbf{32--39} & CDXCV. Compute the two costs in a Gaussian Maxwell benchmark.\\
+\textbf{40--46} & CDXCVI. Recover an edge from short trace data and test the dependence on the number of levels.\\
+\textbf{47--54} & CDXCVII. Replace random marks by a longer deterministic observation window.\\
+\textbf{55--64} & CDXCVIII. Construct the positive finite expansion and control its discarded transfer in operator norm.\\
+\textbf{65--68} & CDXCIX. Recover a symmetric positive matrix from short open slabs and propagate it in time.\\
+\textbf{69--72} & D. Preserve even tiny spectral deficits by returning to the finite set of short letters.\\
+\textbf{73--80} & DI. Put the entire patch comparison inside the transfer norm by reflecting exponentials.\\
+\textbf{81--83} & DII. Exclude small spatial observations as effective detectors of a slow mode.\\
+\textbf{84--86} & DIII. Make the relative construction finite before eliminating the discarded letters.\\
+\textbf{87--90} & Verification, comparisons and next target.
+\end{tabularx}}
+
+\sub{A minimal reading path}
+For the finite matrix read pages 3--9 and 55--68. For relative error add pages 11--13, 69--72 and 84--86. For localized questions use pages 21--28 and 73--83. Each chapter restarts its local notation. The Gaussian example and the finite trace route are independent comparisons.
+
+\pagehead{CDXC \quad / \quad 2}{The physical operator and its two conventions}
+Take rectangular periodic lattices in four dimensions, with each period at least four unless a stronger restriction is stated. Let $G$ be a compact connected Lie group of dimension $D>0$, with faithful unitary representation $\rho$ of degree $d_\rho$. The link reference is product probability Haar. For each unoriented plaquette once, take its ordered product $U_p$. The isotropic Wilson law is
+\[
+ V(g)=1-\Re\tr\rho(g)/d_\rho,\qquad
+ dP=Z^{-1}\exp\left(-\beta\sum_p V(U_p)\right)\prod_e dU_e .
+\]
+Here $\beta>0$ and $d_\rho(g,h)^2=2V(gh^{-1})$ denotes squared normalized chordal distance when two arguments are given. No sector is removed.
+
+On the slice with $v$ spatial sites let $H$ be the product of electric convolutions with $e^{-\beta V}$, let $R$ multiply by $e^{-\beta\sum_{p\,{\rm spatial}}V(U_p)/2}$ and let $\mathcal P$ average over vertex gauges. Integrating temporal links gives the Haar transfer $T=RHR\mathcal P$. Both $R,H$ commute with $\mathcal P$. The character expansion gives $H\ge0$. The kernel of $T$ is continuous and strictly positive pointwise, so $T$ is compact with simple largest eigenvalue $\lambda_0(T)$ and strictly positive invariant unit vector $h_0$.
+
+We use $K=T/\lambda_0(T)$ on Haar space and its unitarily equivalent Markov realization $Kf=T(h_0f)/(\lambda_0(T)h_0)$ on $L^2(h_0^2\,dx)$. The latter describes the infinite temporal cylinder at fixed spatial volume. The unused powers converge to the ground projection in trace norm by the Hilbert--Schmidt bound and spectral separation at fixed parameters.
+
+\status{The earlier notes here are Periodic Wilson Time XIV, CDLXIII--CDLXXVI, and XV, CDLXXVII--CDLXXXIX. The next page reproduces XV, (G1). Labels are local to each note.}
+
+\pagehead{CDXCI \quad / \quad 1}{The rough-face estimate on the full ring}
+For any fixed set $S$ of distinct faces on the four-dimensional ring and $0<t<1$, the estimate from IX and X is
+\[
+ \E\exp\left(\tfrac{t\beta}{2}\sum_{p\in S}V_p\right)\le C_t^{|S|/2},
+ \quad C_t=\frac{Z_{(1-t)\beta/2}}{Z_{(2-t)\beta}},\quad Z_s=\int e^{-sV(g)}\,dg .
+ \tag{XV.G1}
+\]
+ Write $f_\beta=e^{-\beta V}$ and $\sigma=(1-t)/2$. Choose one axis as time and consider first a set of faces containing that axis. On these faces replace $f_\beta$ by
+\[
+                   f_\beta*(f_{\sigma\beta}/Z_{\sigma\beta}).
+\]
+Convolution by $f_\beta$ is positive semidefinite by the power series of the exponential of a positive definite real character average. The second convolution is also positive semidefinite and is a contraction by mass one. They commute by centrality. Thus each new link convolution lies in quadratic order between zero and the old convolution.
+
+In one layer the electric operator is a tensor product of the link convolutions, commuting with vertex gauge averaging. Sandwiching with the unchanged spatial half weights preserves order. The new layers therefore obey $0\le T_i\le T$ even when their selected links differ. For time period $n$ the continuous kernels are Hilbert--Schmidt, and Schatten H\"older and eigenvalue monotonicity give
+\[
+ |\tr(T_1\cdots T_n)|\le\prod_i(\tr T_i^n)^{1/n}\le \tr T^n .
+\]
+No order of a product of noncommuting positive operators is used.
+
+By the matrix triangle inequality $V(h^{-1}g)\le2V(h)+2V(g)$. Substitution in the convolution with $f_\beta(h)$ in the first factor bounds the changed weight below by
+\[
+        \frac{Z_{(1+2\sigma)\beta}}{Z_{\sigma\beta}}
+                  f_{2\sigma\beta}(g)=C_t^{-1} f_{(1-t)\beta}(g).
+\]
+Comparison of partition functions now gives the moment bound with $t\beta$ and $C_t^{|S|}$ for this axis. For general $S$ take the four sublists of faces containing each axis. A face occurs twice. Apply H\"older with four equal exponents to the fourth roots of the four exponentials. This proves (G1), including its factor of one half.
+
+For fixed $t$ this constant is bounded uniformly as $\beta$ grows. Faithfulness gives a unique minimum with positive definite Hessian, so $Z_s\asymp s^{-\dim G/2}$ as $s\to\infty$.
+
+
+
+\pagehead{CDXCI \quad / \quad 2}{What we import from the earlier Wilson notes}
+The finite record route uses the following specific estimate proved in XV, CDLXXIX and CDLXXXIV. Use a collar of $d\ge4h$ steps, with intervals of length $[h,2h]$ on each axis and a mesh cut at each end. At each site $x$ take its path $P_x$ from the lower corner of its half-open box in axis order $4,1,2,3$. The final spatial cap is its own time layer. The paths form a forest. Use
+\[
+              A_e=P_x U_e P_y^{-1},\qquad e=(x,y).
+\]
+Keep the original forest labels for integration, and set $A_e=1$ there. Retain straight coarse links, each of which is one transformed terminal link. Write $B_e$ for the appropriate coarse link on a crossing and identity otherwise. The retained corner data are $W_c$.
+
+Mark any nonforest, nonretained edge for which $A_eB_e^{-1}$ is outside an exponential ball of radius $\epsilon_*$. Mark faces for which the $B$-product has chordal distance above $\epsilon_*$ from identity. Record the masks and freeze all remaining transformed links within distance $6h$ of any mark. These data together with $W_c$ are $W$. Use
+\[
+     \epsilon_*=K_0 h^2\sqrt{\log h/\beta}\le c_0h^{-5}.
+\]
+At fixed $W$ the free coordinates range over a product of balls. With $\Lambda$ the log of the integrated interior weight, the estimate of XV, (A3), for disjoint cap coordinate sets $I,J$ is
+\[
+   |\Delta_I\Delta_J\Lambda|
+       \le C\beta h^5 e^{-c\,\operatorname{dist}(I,J)/h^{5/2}}
+                    \|\Delta u_I\|_2\|\Delta u_J\|_2 .
+\]
+It applies on either cap or across the two caps. A mark requires a witness face within $Ch$ with $V_f\ge c\epsilon_*^2/h^4$. These inputs use the Wilson action, including its nonlinear terms. Review XV, pages 17--27, 74--76 and 94, for the variations, prefix errors and chart dependence.
+
+\pagehead{CDXCI \quad / \quad 3}{What must a persistent question remember?}
+Write $m_{\rm lat}=-\log\lambda_1(K)$ for the first nonconstant energy at fixed spatial volume. A useful test is to repeat an observation every $b$ fine steps. The energy of its reading $f$ is $\mathcal E(f)=\tfrac12\E|f_0-f_b|^2$. For a slice reading $u$ this is $\mathcal E_b(u)=\langle u,(I-K^b)u\rangle$ on the stationary slice space. In particular an indicator of mass $a$ has energy equal to $a$ times its conditional exit probability.
+
+At the end of XV we asked for control of the loss on projecting a question onto $W_c$, and of the energy of questions already measurable on $W_c$. Together, uniform bounds of that kind would imply the desired finite-volume gap estimate under the scaling there. Conversely a physical stride contraction through the unused steps would imply both bounds by conditioning on the two facing caps. They must therefore be proved by additional properties of the action.
+
+\sub{Which observation changes?}
+CDXCII retains frozen values, with few extra cap locations. CDXCVII keeps frozen values and uses a longer window. CDXCVIII discretizes the information by inserting randomized digit depths. The result on a fixed budget in CDXCIX is an approximation of a transfer kernel. The relative result in D uses the actual two-observation law. These constructions have different costs.
+
+\sub{Independent inputs for other chapters}
+The record chain in CDXCIII and the fitting products in CDXCVI use XV, pages 91--110, with its original one-sided localization. Patch estimates use the frame, Green and Haar variation arguments in XIV, CDLXX and CDLXXVI. CDXCV uses its own Gaussian field. Symbols such as $D$, $H$, $P$, $Q$ and $R$ are local to the corresponding derivation.
+
+\status{The statement that all relevant questions can be replaced by few local readings of the straight coarse links is not a premise of any result here. It would require an additional theorem.}
+

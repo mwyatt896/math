@@ -1,0 +1,146 @@
+\pagehead{DCXXXIII \quad / \quad 1}{When both boundaries record the slow mode}
+The two-end test can fail on the very first excitation of a continuous-time reversible system. There are finite examples with product equilibrium, single-site jumps of uniformly bounded rates and exact spectral gap one, yet
+\[
+ \boxed{\quad c_t\le C(1+t)/\sqrt m,\qquad 1/m\le t\le\sqrt m .\quad}       \tag{F1}
+\]
+Here $m\to\infty$ indexes the systems. At step $K=e^{-\alpha H}$ use $t=n\alpha$, so failure persists at every fixed positive physical thickness. For stationary slices $X,Y,Z$ at $-t,0,t$, $c_t$ is the infimum of
+\[
+ \frac{\E\,\Var(f(Y)\mid X,Z)}{\E\,\Var(f(Y)\mid X)}
+\]
+over nonconstant real tests, as in XXVII, DCXXIX. We also determine the cost of observing this failure with sums of separated endpoint tests.
+
+\sub{A spin and many weak probes}
+A sign $\sigma$ flips at rate $1/2$, independently of all probes. For $m\ge2$ set
+\[
+ \delta=e^{-m^2},\quad M=\left\lceil e^{2m^2+2m^{3/2}}\right\rceil,\quad
+ \lambda_j=j/(2m),\qquad 0\le j\le2m .
+\]
+For each $j$ use $M$ probes on three states. Write $u,v$ for a real orthonormal basis of the centered functions under the uniform law on three points. At spin $s$ a probe of type $\lambda=\lambda_j$ has generator
+\[
+ Q_{\lambda,s}=-2(I-J)-\lambda vv^*+\delta s A,\qquad
+ A=uv^*+vu^* ,
+\]
+where $J$ averages and the stars use uniform inner products. Probes evolve independently given the spin path. Off-diagonal entries are at least $2/3-1/2-\delta>0$ since $|v_i v_k|/3\le1/2$ for $i\ne k$ and $\|A\|=1$. Rows sum to zero and all rates are bounded. The full generator $-H$ is the sum of the spin and probe terms. It is symmetric for the uniform product measure $\pi$. Its positive-time kernels are strictly positive by connectivity.
+
+\status{The interaction graph is a star of growing degree. Each probe sees only one spin, while one spin affects many probes. This is a test of a general inference, with no Wilson realization asserted.}
+
+\pagehead{DCXXXIII \quad / \quad 2}{The transfer changes very little}
+Let $H_0$ be $H$ at $\delta=0$, so the spin and probes evolve independently. On the single-probe centered space, $-Q_{\lambda,s}\ge (2-\delta)I$. This dominates the unit-rate conditional variance form for that probe. The sign gives its own unit-rate form. Their sum dominates full variance, by expanding in a product orthonormal basis and counting each nonconstant component at least once. Since $H\sigma=\sigma$, the gap is exactly one.
+
+For every probe the perturbation kills constants and has norm $\delta$, while the unperturbed probe energy is at least two on its centered space. Conditioning on all other sites and summing gives
+\[
+   (1-\delta/2)H_0\le H\le(1+\delta/2)H_0 .
+\]
+Writing $S_t=e^{-tH}$ and $S^0_t=e^{-tH_0}$, we obtain
+\[
+ \sup_{t>0}\|S_t-S^0_t\|_{2\to2}
+          \le \frac{\pi_{\rm circ}\delta}{4e\sqrt{1-\delta/2}},
+          \qquad \pi_{\rm circ}=3.14159\ldots .                   \tag{F2}
+\]
+Indeed the bilinear form of $H-H_0$ is bounded by $\delta/2$ times the product of $H_0^{1/2}$ norms, by conjugating on the centered space. Integrate $S_{t-r}(H-H_0)S^0_r$ up to sign. Use $\|H^{1/2}S_s\|\le(2es)^{-1/2}$ by spectral calculus, the analogous independent bound, and $\int_0^t[r(t-r)]^{-1/2}\dd r=\pi_{\rm circ}$.
+
+\sub{Even entropy controls persist}
+There is a uniform logarithmic Sobolev inequality $\operatorname{Ent}_\pi(f^2)\le12\ip f{Hf}$. Indeed on $d\le3$ uniform points, $\operatorname{Ent}(f^2)\le\Var(f^2)/\E f^2\le4d\Var(f)$ by $\log x\le x-1$ and $\|f\|_\infty^2\le d\E f^2$. For nonnegative $g$, entropy is $\E[g\log g]-\E[g]\log\E[g]$. Its decomposition into mean conditional entropy and entropy of the conditional mean, followed by convexity in $g$ from the log-sum inequality, bounds product entropy by the sum of the single-site terms. The energy comparison above finishes the proof.
+
+\pagehead{DCXXXIII \quad / \quad 3}{What one pair of probe readings measures}
+Condition on the spin trajectory $s(w)$ for $-t\le w\le t$. The initial probes are independently uniform even under this conditioning, since the initial law is product and the spin evolves autonomously. Their endpoint pairs are conditionally independent. For one probe with readings $x,z$, the conditional expectation of $u(x)v(z)$ is the matrix element from $u$ to $v$ of its time-ordered transition matrix.
+
+Put $Q_0=-2(I-J)-\lambda vv^*$. Expanding the transition to first order in $\delta$, this element is
+\[
+ \begin{aligned}
+ &\delta\int_{-t}^t
+  \ip{u}{e^{(w+t)Q_0}A e^{(t-w)Q_0}v}s(w)\,\dd w+R\\
+ &\qquad=\delta e^{-4t}\int_0^{2t}e^{-\lambda r}s(t-r)\,\dd r+R,
+ \qquad |R|\le 2t^2\delta^2 .                                   
+ \end{aligned}                                                     \tag{F3}
+\]
+In the unperturbed term the vectors are orthogonal. In the integral $u,v$ have decay rates $2,2+\lambda$ and $Av=u$. To bound the remainder apply the variation-of-constants identity twice. All unperturbed and path-dependent transitions are contractions, $\|A\|=1$, and the ordered pair of insertion times has integration area $2t^2$.
+
+\sub{From one weak correlation to an integral}
+For type $j$ put
+\[
+ I_j=\int_0^{2t} e^{-\lambda_j r}s(t-r)\,\dd r,\qquad
+ \widehat I_j=\frac{e^{4t}}{M\delta}\sum_{i=1}^M u(X_{ji})v(Z_{ji}).
+\]
+The products have absolute value at most three. Conditional variance and (F3) imply
+\[
+             \|\widehat I_j-I_j\|_2
+        \le e^{4t}\left(2t^2\delta+3/(\delta\sqrt M)\right).
+\]
+Either boundary alone has independent uniform probe values given the spin path. The information arises from correlations between the two ends. For a fixed finite list of probes these correlations would be too small.
+
+\pagehead{DCXXXIII \quad / \quad 4}{Recover the spin at the middle time}
+With $z(r)=e^{-r/(2m)}$, choose a polynomial
+\[
+ P(z)=\left(1-\left(\frac{2m}{t}(z-z(t))\right)^2\right)^m
+           =\sum_{j=0}^{2m} p_j z^j,\qquad
+ D=\int_0^{2t}P(z(r))\,\dd r .
+\]
+For $0\le r\le2t$ and $1/m\le t\le\sqrt m$,
+\[
+ e^{-1}|r-t|/t\le(2m/t)|z(r)-z(t)|\le |r-t|/t .
+\]
+The kernel is nonnegative and bounded above by $\exp(-e^{-2}m(r-t)^2/t^2)$. On $|r-t|\le t/(2\sqrt m)$ it is bounded below by $(1-1/(4m))^m\ge3/4$. Hence $D\gtrsim t/\sqrt m$ and its normalized first absolute moment about $t$ is at most $Ct/\sqrt m$.
+
+Let $W=\sum p_j I_j/D$ and $\widehat W=\sum p_j\widehat I_j/D$. By Jensen's inequality and the spin autocorrelation,
+\[
+ \|W-\sigma(Y)\|_2^2
+   \le D^{-1}\int_0^{2t}P(z(r))\,2(1-e^{-|r-t|})\,\dd r
+   \lesssim t/\sqrt m .
+\]
+The polynomial coefficient sum is at most $(1+16m^2/t^2)^m$. Thus the page 3 error, even multiplied by $\sum |p_j|/D$, is at most $\exp[-m^{3/2}+O(m\log m)]$ uniformly in the stated range. It follows that
+\[
+          \|\widehat W-\sigma(Y)\|_2^2\lesssim t/\sqrt m .
+\]
+The conditional mean is at least as accurate as this explicit estimate. The one-end residual variance of the spin is $1-e^{-2t}$, giving (F1).
+
+\status{The slow spin itself witnesses failure. The effect does not rely on an exceptionally high-energy test, rare fixed endpoints or a poor single-step spectrum. It uses the number of weak observations available to a joint predictor.}
+
+\pagehead{DCXXXIII \quad / \quad 5}{Compare against the independent law}
+For the unperturbed system the optimal constant is exactly
+\[
+                    c_t^0=\frac1{1+e^{-2t}}\qquad(t\ge1).           \tag{F4}
+\]
+For the balanced spin, $r=e^{-t}$ and direct conditioning gives
+\[
+      G(X,Z)=\frac r{1+r^2}(\sigma(X)+\sigma(Z)).
+\]
+This has residual variance $(1-r^2)/(1+r^2)$ and remains the best additive predictor in the interacting system. Indeed $\E[\sigma(Y)-G\mid X]=0$ by the spin eigenfunction identity and similarly at the other end.
+
+\sub{Check the probes and then their product}
+For a single independent probe let $k_t$ be its density against the uniform law and write $k_t=1+h$. Put $w=e^{-2t}\le1/4$ for $t\ge1$. Each row of $h$ has second norm at most $\sqrt2 w$ by contraction of the centered point density. Also $k_{2t}\ge1-2w^2$ by Cauchy--Schwarz. For centered unit $f$ the numerator of its two-end conditional expectation is
+\[
+       S^0_t f(x)+S^0_t f(z)+\int h(x,y)f(y)h(y,z)\,\dd\pi(y),
+\]
+using the single-probe operators and measure here. The three terms are orthogonal under product endpoint measure. The last term has second norm at most $2w^2$ by integrating the products of column and row norms against $|f|$. Dividing by $k_{2t}$ and integrating the square against the actual endpoint law gives at most
+\[
+             (2w^2+4w^4)/(1-2w^2)\le w/(1+w).
+\]
+Thus the probe ratio is at least $1/(1+w)$ since the one-end variance is at most one. For independent factors the best ratio is the minimum by XXVII, DCXXIX.3. This proves (F4).
+
+At each fixed $t\ge1$, (F1) and (F4) imply an order-one change in the optimal constant despite (F2). On the spin, the squared norm of the nonlinear correction to $G$ tends to the entire additive residual variance.
+
+\pagehead{DCXXXIII \quad / \quad 6}{A sharp price for seeing the failure}
+For an endpoint test $W=\sum_i a_i(X)b_i(Z)$ define its price $\mathcal P(W)$ as the infimum of $\sum_i\|a_i\|_{2,\pi}\|b_i\|_{2,\pi}$ over such sums. Write $R=\sigma(Y)-G(X,Z)$ and $D_\sigma$ for multiplication by the spin. By conditioning at the middle time, for a single product the pairing with $R$ is the bilinear form on $a,b$ of
+\[
+ L_t=S_t D_\sigma S_t
+     -\frac{r}{1+r^2}(D_\sigma S_{2t}+S_{2t}D_\sigma).
+\]
+This operator is zero for the independent system because $G$ is then the full conditional mean. Since $\|D_\sigma\|=1$, (F2) gives
+\[
+         \|L_t\|\lesssim\delta,\qquad
+         |\E[R W]|\lesssim\delta\,\mathcal P(W).
+\]
+For every fixed $t>0$ and $0<\eta<(1-r^2)/(1+r^2)$ let $P_m(\eta)$ be the minimum price of a correction $W$ with $\E[(R-W)^2]\le\E[R^2]-\eta$. Then
+\[
+          \boxed{\displaystyle\lim_{m\to\infty}
+                  m^{-2}\log P_m(\eta)=1 .}                        \tag{F5}
+\]
+Indeed any improvement by $\eta$ requires $2\E[RW]\ge\eta$, so $P_m(\eta)\gtrsim\eta/\delta$. Conversely $\widehat W-G$ from page 4 achieves the target eventually with price at most
+\[
+            1+\frac{e^{4t}}{\delta D}\sum_j |p_j|
+               \le\exp(m^2+O_t(m\log m)).
+\]
+This uses the unit single-probe norms and uniform product marginals. Equivalently the necessary price is the square root of the number of probes up to subpower factors.
+
+\status{The gap implication of XXVII (W2) still holds if admissible endpoint estimates for each unit centered test have price at most one. The eigenfunction trial there costs $2r/(1+r^2)\le1$. Equation (F5) removes the present spin obstruction at bounded price. It does not prove the restricted inequality for every test.}

@@ -1,0 +1,389 @@
+\input{style}
+\def\numtag{CCCXLVI--CCCL}
+\hypersetup{pdftitle={Wilson bridges and the zero mode}}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\pa}{\mathbb P}
+\begintext
+\pagehead{OVERVIEW \quad / \quad FIVE TRANSFORMATIONS}{Wilson bridges and the zero mode}
+A local update can forget nearly everything about a field and still leave a signal that changes with physical time. The last note isolated this possibility as a spectral atom at zero auxiliary energy. Here we give conditions under which the signal must disappear. The proof uses the physical Wilson transfer twice, first to compare the laws of different time intervals and then to read off energies.
+
+\sub{The decision}
+The first stage of the four-rectangle test from CCCXLIII fails if required uniformly in the coupling at fixed blocking. A transverse fluctuation already violates the necessary margin for every window size in that comparison. We therefore separate three questions. How much variance do the individual windows erase? Can a bit survive all those windows across a spatial torus? How concentrated is the law of two complete slices at one positive time separation?
+\medskip
+
+{\small\sffamily\renewcommand{\arraystretch}{1.30}
+\begin{tabularx}{\linewidth}{@{}p{.177\linewidth}Xp{.18\linewidth}@{}}
+\toprule
+Step & Result & Scope\\ \midrule
+CCCXLVI & A binary test characterizes bounded corrections. One spatial test suffices at fixed thickness. & Abstract lemma\\
+CCCXLVII & A single density bound compares later pair laws, permits temporal gluing and controls distant predictions. & Conditional\\
+CCCXLVIII & Corrections remove the zero atom. A signed comparison recovers the stronger physical rate. & Conditional\\
+CCCXLIX & A weak-coupling calculation rules out a scale-independent plane certificate. & Fixed lattice\\
+CCCL & Spatial copies preserve physical energies while changing the auxiliary test. A boundary approximation covers field words. & Control and extension\\
+\bottomrule
+\end{tabularx}}
+\sub{How to read this note}
+Pages 2--3 state the hypotheses and conclusion. Pages 4--10 prove the reduction. Pages 11--12 give the Wilson obstruction independently of those hypotheses. Pages 13--16 cover failure modes, continuum scope and verification.
+
+\status{Working proofs for review. The interacting scaling estimates are open. No four-dimensional Yang--Mills construction or unconditional physical mass gap is claimed.}
+
+\pagehead{SETUP \quad / \quad PHYSICAL TIME FIRST}{A fixed spatial torus and two evolutions}
+Take a compact connected simple Lie group $G$ and a faithful unitary representation $\rho$ of dimension $d$. On a four-dimensional lattice use Haar links and Wilson weight
+\[
+ \exp[-\beta\textstyle\sum_p v(U_p)],\qquad
+ v(U)=1-d^{-1}\op{Re}\tr\rho(U).
+\]
+Use one orientation per plaquette. Work in stationary infinite Euclidean time at each finite spatial lattice. The spatial torus has $Nb$ fine steps per axis, $N$ divisible by 12 and $N\ge m+4$, $m\ge16$. First take $a\downarrow0$, $b\to\infty$, $ab\to\ell>0$ at fixed $N$ along a chosen coupling trajectory. Only afterwards send $N\to\infty$. Require the same $m,g,\ell$ as $N$ varies.
+
+\sub{Physical evolution}
+Let $S$ be the one-step transfer divided by its leading eigenvalue and conjugated into stationary probability space. Its slice law is $\pi$. Write $K=S^b$ and $T$ for translation of a path observable by $b$ fine steps. Thus $\langle f,T^j f\rangle=\langle f,K^j f\rangle_\pi$ for a real spatial slice function $f$ and $j\ge0$. For $s>0$ let $k_s$ denote the density of $S^{\lfloor bs\rfloor}$ relative to $\pi$ when the exponent is positive. Integer subscripts are in coarse units.
+
+Integrating each layer of temporal links gives a stationary reversible spatial-slice chain. The transfer is positive semidefinite. Indeed the temporal convolution has a positive-definite kernel by the exponential series for the real character. Spatial weights multiply on both sides, and averaging site gauges is a commuting projection. The strictly positive kernel has a simple maximal eigenvalue. Conditional on spatial slices, the temporal connectors are independent between consecutive layers. This also specifies the bridge law used below.
+
+\sub{Auxiliary evolution}
+For a set of links $U$, let $P_U$ be prediction from the exterior and $Q_U=I-P_U$. Block $B_k$ contains positive links starting within coordinate radius $b-1$ of $bk$. Put $Q_k=Q_{B_k}$, $H=\sum_k Q_k$ and $\En(u)=\sum_k\|Q_k u\|_2^2$. A window $W_i$ is the union over $m^4$ consecutive centers, with $R_i=Q_{W_i}$. On functions with bounded time support, each fixed polynomial in $H$ uses finitely many updates. All costs below use stationary $L^2$ norms unless indicated otherwise.
+
+\pagehead{THEOREM \quad / \quad ORDERED LIMITS}{Three inputs for a physical spectral exclusion}
+Write $n=m+1$, $t=1-5/(n^2+1)$ and define the constants from CCCXLII by
+\[
+\begin{split}
+ c&=\left(\frac{5n(n+1)}{6(n^2+1)}\right)^4,\qquad
+ A=\frac{t(1+t)^3}{8},\qquad B_0=(1-t)(1+t)^3,\\
+ B&=B_0+\frac{(n-3)(n-2)(n-1)(n^2+6n+5)}{n(n^4-1)}-t^4,
+ \qquad\Gamma=\frac{cg-B}{A}.
+\end{split}
+\]
+The hypotheses below refer to each fixed $N$. All little-oh errors are taken as $a\downarrow0$. We can work throughout on real gauge-invariant observations, including the events in the spatial test.
+
+\textbf{W. Window estimate.} For $g>B/c$, require
+\[
+ g\sum_i\|R_i u\|^2\le m^4\En(u)+o(1).
+\]
+It suffices to test $u=p(H)h$ for each fixed polynomial, where $h$ is a finite zero-sum linear combination of coarse time translates of any uniformly bounded slice family $f_a$. Fix the offsets and coefficients independently of the cutoff. In particular, the estimate of CCCXLIV for all bounded local families at this fixed volume suffices.
+
+\textbf{S. Spatial test.} Take the union $V$ of all spatial translates of an $m^4$ window with the same $m$ time centers. For any events $D_a$ require
+\[
+ \sum_{W_i\text{ in this cover}}\|R_i\ind_{D_a}\|^2\longrightarrow0
+ \quad\Longrightarrow\quad\|Q_V\ind_{D_a}\|^2\longrightarrow0 .
+\]
+Use all coarse time translates. No uniform rate across spatial sizes is required.
+
+\textbf{T. Two-slice density.} For $s_0=m-2$ require
+$\lim_{L\to\infty}\limsup_a\int_{\{k_{s_0}>L\}}k_{s_0}\,d\pi^2=0$.
+Here $\pi^2=\pi\otimes\pi$. This is uniform integrability under independent endpoints.
+
+\sub{Conclusion}
+Every weak limit of the $K$-spectral measures of those bounded slice families is supported on
+\[
+ \boxed{[0,e^{-\ell M_*}]\ \cup\ \{1\},\qquad
+ M_*=\frac{2}{\ell}\arsinh\sqrt{\Gamma/108}.}
+\]
+For $m=64$ and a hypothetical $g=1/50$ this gives $\ell M_*\simeq0.005076$, compared with $0.000447$ from the earlier local filter. The improvement uses the fixed-volume ordering and its larger class of probes. The same closed support persists in subsequent weak limits as $N\to\infty$. Page 14 specifies the additional requirements for a reconstructed theory.
+
+\pagehead{CCCXLVI \quad / \quad 1}{A binary test for bounded corrections}
+Let finitely many sets $V_i$ cover $V$ exactly. Their number $J$ stays fixed along the cutoff sequence. Write $L_i=Q_{V_i}$. The following two properties are equivalent. The gauge-invariant version follows by restricting both tests and sources, since conditional expectation preserves invariance.
+
+\textbf{Bits.} If $\sum_i\|L_i\ind_D\|^2\to0$, then $\|Q_V\ind_D\|^2\to0$ for every event family. Equivalently the supremum $\omega_a(s)$ of the latter squared norm over events with first sum at most $s$ satisfies $\lim_{s\downarrow0}\limsup_a\omega_a(s)=0$. A violating subsequence can be completed by empty events.
+
+\textbf{Corrections.} For $P_Vg=0$, $|g|\le M$, and every $\varepsilon>0$, one can write
+\[
+ g=\sum_i L_i u_i+r,\qquad
+ \limsup_a\|r\|\le\varepsilon,\qquad
+ \limsup_a\max_i\|u_i\|_\infty<\infty .
+\]
+The bounds can be uniform for a given $M,\varepsilon$. Conversely it suffices even to bound the sum of squared $L^2$ costs. Apply the decomposition to $g=Q_V\ind_D$ and pair with $\ind_D$. Cauchy--Schwarz gives $\|g\|^2\le(\sum_i\|L_i\ind_D\|^2)^{1/2}(\sum_i\|u_i\|^2)^{1/2}+\|r\|$.
+
+\sub{Construct the corrections}
+Put $D_0=J^{-1}\sum_i P_{V_i}$ and $h_j=D_0^jg$. This positive contraction preserves the sup bound and $P_Vh_j=0$. Telescoping gives
+\[
+ u_i=J^{-1}\sum_{j=0}^{q-1} h_j,\qquad r=h_q,\qquad
+ \sum_i\|L_i h_q\|^2\le JM^2/(2q+1)
+\]
+by $x^{2q}(1-x)\le1/(2q+1)$ on $[0,1]$. For a uniform threshold $t\in[-M,M]$ let $D=\{h_q>t\}$. Jensen gives $\|h_q\|^2\le4M^2\E_t\|Q_V\ind_D\|^2$. Predict each bit by thresholding $P_{V_i}h_q$. The mean sum of its squared prediction errors is at most $\sum_i\|L_i h_q\|/(2M)$. Hence for $M>0$,
+\[
+ \|h_q\|^2\le4M^2\left(\omega_a(s)+\frac{J}{2s\sqrt{2q+1}}\right).
+\]
+Choose $s$ small and then $q$ large, independently of the cutoff.
+
+\pagehead{CCCXLVI \quad / \quad 2}{From a disappearing bit to a slab correction}
+For two sets $A,B$ covering a region $U$, write $X=A\setminus B$, $Y=B\setminus A$ for the two wings and $Z$ for the exterior. We use the same letters for the corresponding link variables. Integrate out the overlap. Compare the true law $P$ of $(Z,X,Y)$ with the law $C$ obtained by keeping $Z$ and drawing $X,Y$ independently from their conditional marginals.
+
+\sub{A sufficient comparison}
+Suppose $C$ is contiguous to $P$ along the sequence. This means $P(E_a)\to0$ implies $C(E_a)\to0$ for every event sequence. Then the bit test holds for this split. In fact if $Q_A\ind_D$ and $Q_B\ind_D$ tend to zero, round the two predictions at $1/2$. Their errors relative to $\ind_D$ vanish in probability. These bits depend on $(Y,Z)$ and $(X,Z)$ respectively. They agree asymptotically under $P$, hence also under $C$.
+
+Under $C$, conditional on $Z$, their mean squared difference dominates the sum of their conditional variances by independence. Each variance uses only its own marginal, unchanged from $P$. The triangle inequality and contractivity of $Q_U$ now give $\|Q_U\ind_D\|\to0$.
+
+\sub{The geometry used in the recursion}
+For integer cuts $u<v$, let $U[u,v]$ contain the entire spatial torus, with spatial links at fine times $ub<t<vb$ and all temporal links starting at $ub\le t<vb$. This convention fixes both boundary slices and includes the outgoing temporal links of the left boundary. An interval $[0,L]$ of length $L>m$ is covered by
+\[
+ [0,m]\quad\text{and}\quad[1,L].
+\]
+Its exclusive wings contain the facing slices at $1$ and $m$. Their separation is exactly $m-1$ coarse steps. Repeat on the right child until every leaf has length $m$. A leaf $U[u,u+m]$ is contained in the $V$ of hypothesis S with time centers $u,\ldots,u+m-1$. The latest allowed start is $(u+m)b-1$.
+
+If the temporal comparisons hold, page 4 applies recursively. Each child source $Q_Au$ is centered relative to its own exterior and bounded. At the leaves $P_VQ_{U[u,u+m]}=0$ by containment, so S applies. This uses finitely many operations at fixed $L,N$ and accuracy. The next pages prove the temporal comparisons from T alone.
+
+\pagehead{CCCXLVII \quad / \quad 1}{Moving a rare event between time separations}
+Write $\mu_s=k_s\,d\pi^2$. Under T, the measures $\mu_s,\mu_t$ are mutually contiguous for every pair of fixed $s,t>s_0$. The events may vary arbitrarily with the cutoff. A small probability at one such separation remains small at all the others.
+
+\sub{Positivity gives an interval}
+On $L^2(\pi^2)$ let $R=I\otimes S$. Take $f=\ind_{E_a}$ for events with $\mu_t(E_a)\to0$, $g=k_{s_0}\wedge D$ with fixed $D\ge1$, and $q=\lfloor bt\rfloor-bs_0$. We have $0\le\langle g,R^q f\rangle\le\mu_t(E_a)$. For $0\le p\le q$ put $v=R^p f$ and $w=\min(g,v)$. All three functions are nonnegative, $v\le1$ and $gv\le Dw$. Thus
+\[
+ \langle g,R^q f\rangle
+ \ge\langle w,R^{q-p} w\rangle
+ \ge\Big(\int w\,d\pi^2\Big)^2
+ \ge D^{-2}\langle g,R^p f\rangle^2 .
+\]
+The first step uses positivity preservation. The second uses the nonnegative spectrum and the constant eigenfunction. No irreducibility bound is used.
+
+\sub{Analytic continuation reaches all later times}
+For each cutoff define $F_a(z)=\langle g,R^{bz}f\rangle$, $\op{Re}z>0$, with $0^{bz}=0$. Spectral calculus makes these functions analytic and bounded by $\sqrt D$ since $\int g\le1$. At any fixed real $x>0$, replacing $bx$ by $\lfloor bx\rfloor$ changes the value by $o(1)$. Indeed $\sup_{0\le y\le1} y^j(1-y)\le1/(j+1)$.
+
+The preceding inequality implies $F_a(x)\to0$ on $0<x<t-s_0$. Every locally uniformly convergent subsequence has identically zero limit by the identity theorem. Normality gives $F_a(s-s_0)\to0$ for all $s>s_0$. Restoring $k_{s_0}$ costs at most $\int(k_{s_0}-D)_+d\pi^2$, uniformly small as $D\to\infty$ by T. This proves the claim.
+
+\sub{Why the cutoff sequence matters}
+The proof uses $b\to\infty$ to obtain a whole interval of real times from the lattice powers. Fractional powers need only be uniformly bounded and analytic in the right half-plane. Positivity preservation is used exclusively at integral fine times. In particular, we do not assume that a fractional Wilson step has a nonnegative kernel.
+
+\status{This compares two feasible pair laws. They need not dominate independent draws uniformly. Almost conserved labels may forbid transitions between sectors in the limit.}
+
+\pagehead{CCCXLVII \quad / \quad 2}{Draw the two wings independently}
+Let $A,B$ now denote the outer slice values and $X,Y$ the two facing slice values. The three successive separations in page 5 are $r=1$, $h=m-1$ and $s=L-m\ge1$. The true and resampled densities of $(A,X,Y,B)$ relative to $\pi^{\otimes4}$ are
+\[
+\begin{split}
+ p&=k_r(A,X)k_h(X,Y)k_s(Y,B),\\
+ c'&=\frac{k_r(A,X)k_{h+s}(X,B)k_{r+h}(A,Y)k_s(Y,B)}
+                {k_{r+h+s}(A,B)} .
+\end{split}
+\]
+These follow by conditioning on the endpoints and integrating the middle of a Markov bridge. Under both laws, given the four values, the remaining wings are the same independent outer bridges, including their temporal connectors. The outer past and future also have the same conditional law. A comparison of the displayed densities therefore extends to the complete wings and exterior.
+
+\sub{Control the likelihood ratio under the resampled law}
+All pair densities at separation at least $s_0$ are uniformly integrable by Jensen applied to further Markov steps, using $(x-D)_+$ and then doubling the threshold. Under $c'$, the pairs $(X,B)$ and $(A,Y)$ have their true marginals. Thus their density factors exceed $D$ with arbitrarily small probability for large $D$. The outer denominator is below $\epsilon$ with probability at most $\epsilon$ by its own marginal.
+
+It remains to exclude $k_h(X,Y)<\delta$ under $c'$. On $k_{h+s}\le D$ and $k_{r+h+s}\ge\epsilon$, integrating first in $B$ and then in $A$ bounds this probability by
+\[
+ \frac D\epsilon\int_{\{k_h<\delta\}} k_{2r+h}(X,Y)\,d\pi^2 .
+\]
+Under $\mu_h$ the same event costs at most $\delta$. Page 6, applied along any violating diagonal subsequence, makes the last display vanish as $\delta\downarrow0$ after the cutoff limit. Here $h>s_0$ is essential.
+
+Elsewhere $c'/p\le D^2/(\epsilon\delta)$. This proves the required one-way contiguity. In particular the time recursion requires no separate conditional gap estimates for long slabs.
+
+\status{The comparison uses the full spatial torus. A finite spatial rectangle has additional conditioning along its sides. Hypothesis S is precisely where spatial coverage still needs work.}
+
+\pagehead{CCCXLVII \quad / \quad 3}{What remote slices can predict}
+Take $|f|\le M$ on a full slice, $d_f=(I-T)f$. Predict $d_f$ from outside $U[-j,1+j]$ for $j\ge s_0$. With $F$ multiplication by $f$, the conditional prediction equals the ratio of the kernel
+\[
+ C_j=K^j(FK-KF)K^j
+\]
+to $k_{2j+1}$ at the endpoint slices. The bridge denominator cancels in the mean absolute prediction. The predictor is bounded by $2M$, so
+\[
+ \|P_{U[-j,1+j]}d_f\|^2\le2M\int|C_j(x,y)|\,d\pi^2 .
+\]
+All finite-cutoff denominators are positive.
+
+\sub{A quantitative bound}
+Put $\tau_a(D)=\int_{\{k_{s_0}>D\}} k_{s_0}\,d\pi^2$. Write $FK-KF=(I-K)F-F(I-K)$. In the first term truncate the rightmost $K^{s_0}$ to its kernel below $D$. In the second truncate the leftmost one. The two retained kernels each have Hilbert--Schmidt norm at most $M\sqrt D/(j+1)$, since $\|K^j(I-K)\|\le1/(j+1)$. Each discarded term has kernel $L^1$ norm at most $2M\tau_a(D)$ by positivity, stationarity and domination of $I-K$ by $I+K$ in absolute value. Consequently
+\[
+ \boxed{\|P_{U[-j,1+j]}d_f\|^2
+ \le 4M^2\sqrt D/(j+1)+8M^2\tau_a(D).}
+\]
+Take the cutoff limit superior, then $j\to\infty$, then $D\to\infty$. This also works for a fixed finite sum $h$ of translates with coefficients summing to zero. Telescope into adjacent differences and enclose every pair in a common larger slab. A larger erased region only decreases the prediction norm.
+
+\sub{The correction obtained}
+Choose such a fixed slab with small exterior prediction. Apply pages 4--7 to its centered part $Q_Uh$, dividing the error over the finite tree. For every $\varepsilon>0$ this gives
+\[
+ h=\sum_{i\in I}R_i u_i+e,\quad
+ \limsup_a\|e\|\le\varepsilon,\quad
+ \limsup_a\sum_{i\in I}\|u_i\|^2<\infty .
+\]
+The list $I$ is finite at fixed tolerance and volume. Repeated windows can be combined. The proof never prices an exact inverse on the full space.
+
+\pagehead{CCCXLVIII \quad / \quad 1}{Exclude the surviving zero atom}
+Fix a family $h$ of page 3. Its auxiliary spectral moments $\langle h,H^j h\rangle$ are unambiguous. One may take finite sums of updates over increasingly long time strips, with the same stationary measure. For any fixed power the moments stabilize by locality. Indeed in a nonzero ordered product each step adds at most 81 possible next centers to the set touching the current support. A defect has sup norm at most two. Thus
+\[
+ \|H^jh\|_\infty\le \|h\|_\infty 2^j\prod_{i=0}^{j-1}(c_h+81i)
+ \le C L^j j!
+\]
+for fixed $N,h$ support and bound, uniformly for the strips. The spectral measures on $[0,\infty)$ have a common exponential moment at a sufficiently small positive parameter. They therefore have subsequential limits realizing all these moments, first along strips and then cutoffs. Write $\nu$ for any resulting limit.
+
+\sub{An interval and its endpoint}
+The geometric square estimate from CCCXLII gives, for $u=p(H)h$,
+\[
+ m^4 c\,\En(u)^2\le
+ \Big(\sum_i\|R_i u\|^2\Big)\big(A\|Hu\|^2+B\En(u)\big).
+\]
+It is a local quadratic form comparison. An arbitrarily long compatible time period gives the same coefficients on the finitely many active centers. Combine with W and take limits. If the limiting energy is positive, divide by it. Otherwise the conclusion is immediate. Thus
+\[
+ \int x(x-\Gamma)|p(x)|^2\,d\nu(x)\ge0.
+\]
+Polynomials are dense in $L^2((1+x^2)d\nu)$ by exponential integrability and uniqueness of the Laplace transform applied to an orthogonal vector. Hence $\nu((0,\Gamma))=0$.
+
+Choose real polynomials $p_j$ converging to $\ind_{\{0\}}$ in this weighted space. For $w_j=p_j(H)h$, the iterated limits of $\|w_j\|^2$ and $\langle h,w_j\rangle$ equal $\nu\{0\}$, while that of $\En(w_j)$ is zero. W forces the sum of window losses to vanish in the same order. Pair the page 8 decomposition with $w_j$. The finite sum is bounded by Cauchy--Schwarz and goes to zero at each fixed tolerance. We obtain
+\[
+ \nu\{0\}\le\varepsilon\sqrt{\nu\{0\}},\qquad\text{hence}\quad \nu\{0\}=0.
+\]
+All cutoff limits in this argument precede the polynomial approximation limit.
+
+\pagehead{CCCXLVIII \quad / \quad 2}{Read the rate from the physical slice spectrum}
+Take $h=\sum_i c_i T^i f$ with $\sum_i c_i=0$, $z=\sum_i(-1)^i c_iT^i f$ and $J=\sum_k(-1)^{k_0}Q_k$. Only centers in time layer $i$ can act on a spatial slice at $ib$, so $Jz=Hh$. We have $\|Jy\|^2\le\|Hy\|^2+108\En(y)$. Indeed opposite signs contribute $-2\{Q_i,Q_j\}$ per pair in the difference of squares. Commuting pairs give nonpositive terms. Otherwise use $\{Q_i,Q_j\}\ge-(Q_i+Q_j)$ and at most $2\cdot3^3$ opposite neighbors.
+
+Test against $y=p(H)h$ and use page 9, passing along a subsequence with convergent physical and auxiliary moments. This gives
+\[
+ \left|\int xp\,d\nu\right|^2\le
+ \lim\|z\|^2\int x(x+108)|p|^2\,d\nu .
+\]
+Approximate $1/(x+108)$ in the same weighted space. Therefore
+\[
+ \lim\|z\|^2\ \ge\int\frac{x}{x+108}\,d\nu\ \ge\
+ \frac{\Gamma}{\Gamma+108}\lim\|h\|^2 .
+\]
+The inequality also holds when $h$ has vanishing limiting norm.
+
+\sub{Why a small spectral component cannot hide}
+Let $\mu$ be a limiting physical $K$-spectral measure of $f$, and put $A_c(x)=\sum_{i,j}c_ic_j x^{|i-j|}$. Replacing $f$ by $r(K)f$ for any fixed real polynomial preserves uniform boundedness, by the Markov property. The preceding inequality then gives
+\[
+ A_c(-x)\ge\frac{\Gamma}{\Gamma+108}A_c(x)
+ \qquad(x\in\op{supp}\mu)
+\]
+by testing against $|r|^2d\mu$ and polynomial approximation. This is where allowing the entire finite spatial torus matters.
+
+Take $q$ coefficients $+1$ followed by $q$ coefficients $-1$. For $|x|<1$, $A_c(x)/(2q)\to(1+x)/(1-x)$ by dominated convergence of the lag sums. Each normalized coefficient correlation is bounded by one and tends to one at fixed lag. Thus $((1-x)/(1+x))^2\ge\Gamma/(\Gamma+108)$ for $0\le x<1$ on the support. Solving gives page 3. The point $x=1$ remains possible.
+
+\pagehead{CCCXLIX \quad / \quad 1}{A transverse mode in the Wilson rectangle}
+The first plane test of CCCXLIII compares two consecutive time layers of blocks with $m$ centers along each spatial axis. It requires a maximal correlation bound $\eta$ for the two exclusive wings on almost every exterior. Here $m\ge16$ and $b\ge2$ are fixed. The rectangle does not wrap. Place its starts at
+\[
+ 1\le t\le T_0-1,\quad X=[1,L]^3,\quad
+ T_0=3b,\quad L=(m+1)b-1 .
+\]
+Fix all exterior links to the identity. The exclusive wings contain the spatial links at $t=b$ and $2b$ respectively.
+
+\sub{The flat minimum and the Gaussian limit}
+Use a finite ambient torus with room around the rectangle. Vertices incident to exterior links are pinned. Their exterior graph is connected, since each lower exposed face connects directly outwards and the complement of this box is connected. For $t\ge2$ inside, fix each free vertex (all spatial coordinates at least two) to the face $x_1=1$ by a tree along $-e_1$. At $t=1$ every vertex is pinned. Each tree uses only links in its own slice. Gauge fixing by successive Haar changes of variables removes the free site gauges with constant Jacobian.
+
+Faithfulness forces each plaquette of a minimizer to be the identity. The exterior carries representative loops of all torus periods, so flatness gives a pure gauge, constant on pinned sites. The gauge slice has just the identity minimum. In logarithmic coordinates, with the metric $\langle X,Y\rangle=d^{-1}\op{Re}\tr(d\rho(X)^*d\rho(Y))$, the quadratic action is half the squared lattice curl of a one-form extended by zero. Its kernel before fixing comprises gradients with potential zero on pinned vertices. Indeed the periods vanish, and path integration defines the potential. The tree removes this kernel. Taylor expansion on a small chart, Gaussian domination there and exponential suppression on the compact complement give Gaussian convergence of the $\sqrt\beta$-scaled fluctuations and their second moments for smooth cutoff coordinates.
+
+\sub{A slice reading}
+Take a unit divergence-free spatial link field $u$ supported in $X$, in one Lie direction. Write $\xi_t=\langle u,A_t\rangle$ for the spatial Gaussian fluctuation. It annihilates all spatial gradients, so the gauge choice does not change this linear functional. Applying cutoff logarithms after the same slice tree fixing gives bounded continuous readings in each wing at finite $\beta$. Their correlation tends to that of the Gaussian pair.
+
+\pagehead{CCCXLIX \quad / \quad 2}{The transverse correlation bound}
+Let $D_i$ be forward lattice differences and $D_i^*$ their adjoints. Use $\psi(x)=\prod_i a(x_i)$, where $a(j)=\sin^2(\pi j/L)$ for $1\le j<L$ and is zero elsewhere. Normalize $u\propto(D_2^*\psi,-D_1^*\psi,0)$. It is divergence-free and supported in $X$. Setting $\sigma=\sin(\pi/L)$ gives
+\[
+ \|Da\|^2/\|a\|^2=4\sigma^2/3,\qquad
+ \|D^*Da\|^2/\|Da\|^2\le4\sigma^2 .
+\]
+The first equality follows from the constant and first harmonic on the circle. Zero extension splits the cyclic endpoint Laplacian $-2\sigma^2$ into two values $-\sigma^2$, reducing its squared norm. By the lattice curl-divergence identity (expand and commute differences), $\lambda=\|\op{curl}u\|^2=\sum_i\|D_i u\|^2\le20\sigma^2/3$.
+
+Let $K_0$ be the time Dirichlet Laplacian between $0$ and $3b$ and $G_0=K_0^{-1}$. Project every temporal curl onto $u$ to bound the constrained quadratic energy below by the time difference energy of $\xi$. The trial $A_t=\xi_tu$ with zero temporal links, then transformed to the tree gauge, adds just $\lambda\sum_t\xi_t^2$. Minimizing over the other coordinates gives the Gaussian marginal precision by completing squares. Thus
+\[
+ G_0-\lambda G_0^2\ \le\ (K_0+\lambda I)^{-1}
+ \ \le\ \op{Cov}(\xi)\ \le\ G_0 .
+\]
+Since $(G_0)_{ij}=\min(i,j)-ij/(3b)$, both relevant diagonals are $2b/3$, the cross entry is $b/3$ and both squared-matrix diagonals are $(4b^3+b)/9$. The variance of the difference is at most $2b/3$. Each variance is at least $(2b/3)(1-d_n)$, where $n=m+1$ and
+\[
+ \frac{\lambda(4b^2+1)}6\le d_n=\frac{85}{18}\frac{9.88}{(n-1/2)^2}.
+\]
+Use $\pi^2<9.88$ here. The correlation is at least $1-1/[2(1-d_n)]$ by the arithmetic-geometric mean bound. Continuity at the identity exterior and full support now give
+\[
+ \liminf_{\beta\to\infty}\op{ess\,sup}_{\rm exterior}\eta
+ \ \ge\ 1-\frac{1}{2(1-d_n)} .
+\]
+At $m=64$ the lower bound exceeds $0.494$. Page 13 compares all sizes.
+
+\pagehead{CCCXLIX \quad / \quad 3}{The precise failure of the plane product}
+The four-rectangle sufficient test pays a factor $(1-2\eta_i)_+$ in each direction, using an almost-everywhere upper bound for that stage's maximal correlation. The other factors are at most one. Even allowing the more favorable first factor $(1-2\eta_1\cos(\pi/n))_+$, its limit superior at fixed $m,b$ is bounded by
+\[
+ \frac{d_n}{1-d_n}+\frac{5}{n^2}
+ \ <\ \frac{B_0}{c}\ \le\ \frac Bc,\qquad n=m+1\ge17 .
+\]
+Indeed $1-\cos(\pi/n)<5/n^2$. After multiplication by $n^2$ the left expression decreases, since $n^2/((n-1/2)^2-85\cdot9.88/18)$ decreases. On the right,
+\[
+ \frac{n^2 B_0}c=\frac{5n^2}{n^2+1}\frac{(1+t)^3}{c}
+\]
+increases since $t$ increases and $c$ decreases. At $n=17$ the unscaled comparison is $0.224113<0.224809$ after rounding. The last inequality follows from the nonnegative correction in CCCXLII.
+
+\sub{Numerical margins}
+{\sffamily\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lrrrX@{}}
+\toprule
+$m$ & Lower bound on $\eta_1$ & First factor ceiling & $B/c$ & Verdict\\
+\midrule
+16 & .396594 & .224113 & .232038 & Fails\\
+64 & .494329 & .012525 & .018646 & Fails\\
+\bottomrule
+\end{tabularx}}
+
+The columns refer to the limiting bounds and are rounded. At $m=64$ the previously proposed target was $\eta_i\le5/16=0.3125$. One long transverse fluctuation is enough to disqualify that target as a coupling-independent statement.
+
+\sub{What survives}
+This argument is for the unrestricted conditional correlation test. The slice readings use the pinned exterior frame. It supplies no bound on an independently restricted gauge-invariant correlation test. It does not disprove W, a typical-window condition, or a bound along a prescribed scaling path. The neighborhood of adverse exteriors can shrink with coupling, and the fixed-dimensional Laplace argument has no error estimate uniform in $b$.
+
+\status{Do not spend another iteration improving the other three factors of this scale-independent product. The first factor alone misses the threshold.}
+
+\pagehead{CCCL \quad / \quad 1}{Which states are covered by the spectral test?}
+For a positive-time gauge-invariant field word $F_a$ in the stationary lattice theory, let $v_a=\E[F_a\mid X_0]$ be its prediction from the spatial slice at time zero. Reflection and conditional independence at the slice give
+\[
+ \langle\theta F_a,T^j F_a\rangle
+ =\langle v_a,K^j v_a\rangle_\pi,\qquad j\ge0,
+\]
+where the inner product supplies complex conjugation. This reduces every bounded word to a bounded slice observation. Real and imaginary parts suffice by the spectral projection norm inequality.
+
+\sub{A way to allow divergent raw variances}
+At fixed $N$, it suffices that $|v_a|^2$ be uniformly integrable. Radial clipping at height $D$ then costs $o_D(1)$ in $L^2$ uniformly in the cutoff limit. The difference in any of the displayed moments is bounded by that norm error times the sum of the two $L^2$ norms, by contractivity. Extract sublimits for clipped measures. Density of polynomials on $[0,1]$ passes the closed support of page 3 to every limiting measure of the original words. A bound $\sup_a\E|v_a|^{2+\delta}<\infty$ for $\delta>0$ suffices.
+
+Alternatively put $F_a$ strictly inside a positive-time region $U$ and let $G_a=P_U F_a$. The Markov property puts $G_a$ on the exterior plaquette collar. By the tower property $\E[G_a\mid X_0]=v_a$. A moment bound on $G_a$ suffices by Jensen. For four independent conditional interiors sharing one equilibrium exterior,
+\[
+ \E[F_1\overline{F_2} F_3\overline{F_4}]=\E|G_a|^4 .
+\]
+This gives one concrete test for renormalized observables. No such uniform bound is proved here.
+
+\sub{Continuum qualification}
+Suppose the iterated limits give finite reflected moments of a theory on $\R^4$, with positive Hamiltonian $H_{\rm phys}$ and coarse transfer $e^{-\ell H_{\rm phys}}$. Suppose these vectors and their time translates span a dense subspace after centering. Closed support passes through the volume limit by moment convergence, including the zeroth moment. The spectral projection on $(0,M_*)$ then vanishes on a dense set, hence everywhere. This leaves the vacuum eigenspace, existence of finite positive energies, locality, the field axioms, nontriviality and Yang--Mills identification to be established.
+
+\pagehead{CCCL \quad / \quad 2}{A control that preserves physical energies}
+Here is a way to change the local update test without moving any nonzero transfer eigenvalue. The construction is an artificial finite-alphabet system. Its purpose is to check the logical role of S.
+
+Begin with a positive nearest-neighbor spin law with positive semidefinite time transfer $V_0$. Let the spatial period along the first axis be $L=Nb$. At each site $x$ put copies $\sigma_x^k$, $1\le k<L$, with $\sigma_x^0$ the original. Within each time slice multiply by
+\[
+ w=\prod_x\prod_{k=0}^{L-2}\left[
+ (1-\epsilon)\ind_{\{\sigma_{x+e_1}^{k+1}=\sigma_x^k\}}
+ +\epsilon/|\Sigma|\right] .
+\]
+Here $x$ ranges over the slice and $\Sigma$ is the alphabet. Each copy has a unique parent at the preceding depth. Summing backward over depths shows $w$ is a normalized conditional law. On counting-measure spaces the map $(Af)(X,Z)=\sqrt{w(Z\mid X)}f(X)$ is an isometry. The enlarged transfer is $AV_0A^*$ and has exactly the original nonzero spectrum. The original spin marginal is unchanged.
+
+\sub{A bit invisible to all small windows}
+Use one distinguished spatial site with a stationary symmetric two-state chain of one-step correlation $e^{-a\mu}$ for $0<\mu<M_*$. Use independent fair signs elsewhere. This sacrifices spatial homogeneity. Choose $\epsilon=b^{-10}$ at fixed $N$. In any fixed coarse interval there are $O_N(b^5)$ copy operations. With probability tending to one all are faithful. A bit $D$ recording that sign midway through $V$ can then be recovered outside each spatial window, because the row of copies extends all the way around the torus. Thus $\sum_{W_i}\|R_i\ind_D\|^2\to0$.
+
+Erasing $V$ itself removes all copies on those slices. The exterior reveals only the original chains outside the slab and their noisy descendants. Given the two bounding signs, the interior sign has nonzero limiting conditional variance since both physical distances stay positive. Thus $\|Q_V\ind_D\|^2$ stays bounded away from zero. In fact W alone holds for every fixed $g$ on bounded local tests by substituting exterior copies for each in-window input.
+
+\sub{The density test also passes}
+At any positive separation of $q$ fine steps the joint slice density against independent slices is exactly $1+e^{-qa\mu}\sigma\sigma'$ for the two distinguished signs. All other original signs are independent and all normalized copy factors cancel. This density is at most two. Thus T holds but the distinguished probe has limiting transfer eigenvalue $e^{-\ell\mu}$, strictly inside the interval that would be forbidden by page 3.
+
+\status{This defeats an inference from W and T alone for general local models. The control uses an enlarged alphabet and a distinguished site. It makes no claim of a Wilson counterexample.}
+
+\pagehead{RESEARCH DECISION \quad / \quad VERIFICATION}{The next estimates to seek}
+\textbf{First, test T with two periodic partition functions.} Let $Z(q)$ be the Wilson partition function on the same spatial torus and $q$ fine time steps, with consistent one-step normalization. Set $q=2bs_0$. For $U=\tr S^q=\int k_{s_0}^2 d\pi^2$,
+\[
+ U\le\frac{Z(q)^2}{Z(2q)}
+   =\frac{(\tr S^q)^2}{\tr S^{2q}}\le U^2 .
+\]
+The leading eigenvalue cancels and $1\le\tr S^{2q}\le U$. Bounded ratios as $a\downarrow0$ for each $N$ would prove T by a second moment. Bounded mutual information $\int k_{s_0}\log k_{s_0}\,d\pi^2$ would also suffice. Divergent ratios alone would leave T undecided. Neither argument presupposes a positive limiting mass.
+
+\textbf{A check without a mass gap.} Take independent standard Gaussian stationary chains indexed by nonzero integer wave vectors $k$ in a centered cube of side $Nb$. Give each chain one-step correlation $e^{-\omega_k}$ with $\omega_k=2\arsinh\sqrt{\sum_i\sin^2(\pi k_i/(Nb))}$. For a standard Gaussian pair of correlation $r$, integrating the squared density relative to independent normals gives $(1-r^2)^{-1}$. Since $\omega_k\ge2|k|/(Nb)$ by concavity of sine and $\arsinh$ on the relevant intervals,
+\[
+ \int k_{s_0}^2\,d\pi^2\ \le\
+ \prod_{k\in\mathbb Z^3\setminus\{0\}}(1-e^{-4s_0|k|/N})^{-1}<\infty
+\]
+at fixed $N$. The first energy tends to $2\pi/(N\ell)$, vanishing with volume. This checks T alone.
+
+\textbf{In parallel, test W and S separately.} For W it suffices that the supremum of $g\|R_i u\|^2-\sum_{k:B_k\subseteq W_i}\|Q_k u\|^2$ over $|u|\le1$ vanish for one window. Sum over the finitely many active windows. For S seek a lower bound on the summed losses of bits whose union loss is at least a fixed $\varepsilon>0$. A bound depending on $N,\varepsilon$ is enough. Retain both interfaces of a wrapped split.
+
+\sub{Comparison and verification}
+{\small
+The physical target is Jaffe and Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, \S4. The transfer framework follows \href{https://doi.org/10.1007/BF01614090}{L\"uscher (1977)} and \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Osterwalder and Seiler (1978)}. For positivity of a fixed semigroup compare \href{https://doi.org/10.1016/0022-1236(73)90084-0}{Simon (1973)}. Page 6 explicitly treats varying measures and events. For weighted finite-size criteria compare \href{https://arxiv.org/abs/2112.07756}{Lemm and Xiang}. The precise square comparison is imported from CCCXLII, pp. 5--6 of \emph{Wilson windows and the spectrum seen by local observables}. The source bundle includes its earlier polynomial checks.
+
+Internal rederivations checked the bridges, gluing, signed comparison and transverse mode. Code checks finite identities, inequalities and examples. The analytic arguments have no formal verification or external referee report. We make no priority claim.}
+
+\status{The program remains conditional. A continuum gap requires the three inputs plus reconstruction and a total set of controlled states. The full existence problem has additional requirements.}
+\end{document}

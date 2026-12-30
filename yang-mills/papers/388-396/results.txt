@@ -1,0 +1,116 @@
+--- angle.py ---
+Rare control p=.1 eps=.001, squared angle 0.696629044, rare return mass 0.926370337
+startup 0.151554662, variance ratio 0.082637927, allowed 0.134400000
+Scalar price in 128 factors >= 0.277469025
+Conditional recursion, endpoint decay, ring residual through N=22 passed.
+Symmetric binary transfers attain the recursion.
+Failure without startup, eps=1e-80, R6 0.090009001, eta5^2 0.908272645, endpoint corr^2 N=30 0.810000000
+--- periodic.py ---
+rare ternary
+  U3=0.69662904  U[m-1]=0.15155466  R[m]=0.082637927  x=0.16
+  3267 interior pin comparisons through length 16
+  P=26 blocks=(2,3,0)  conditional=1.0000499e-06  alpha=1e-06  cap=0.0069587909
+  P=25 blocks=(2,2,0)  conditional=1.0000504e-07  alpha=1e-07  cap=0.0030252013
+  Eight centered complex insertions, all Holder triples over 0..21
+four-state random Gram
+  U3=0.059103681  U[m-1]=0.053296779  R[m]=0.048832564  x=0.054
+  7264 interior pin comparisons through length 16
+  P=23 blocks=(2,3,0)  conditional=0.00040534852  alpha=0.00040532456  cap=0.00077910284
+  P=22 blocks=(2,2,0)  conditional=8.4994387e-05  alpha=8.4989167e-05  cap=0.00018603243
+  Eight centered complex insertions, all Holder triples over 0..18
+rank-two Gram
+  U3=0.31770967  U[m-1]=0.30769559  R[m]=0.23145305  x=0.365
+  2565 interior pin comparisons through length 16
+  P=29 blocks=(2,3,0)  conditional=0.0094748097  alpha=0.009418775  cap=0.16820371
+  P=28 blocks=(2,2,0)  conditional=0.004871107  alpha=0.0048382679  cap=0.12254016
+  Eight centered complex insertions, all Holder triples over 0..24
+--- shift.py ---
+h=1 L=4 W=3 j=2 x=0.11 max mean defect=0.070533454
+h=3 L=8 W=3 j=4 x=0.23 max mean defect=0.0016886661
+h=7 L=12 W=2 j=6 x=0.39 max mean defect=8.9804461e-17
+h=1 L=4 W=3 j=2 x=0.11 max mean defect=0.063242277
+h=3 L=8 W=3 j=4 x=0.23 max mean defect=0.0064595513
+h=7 L=12 W=2 j=6 x=0.39 max mean defect=2.5150589e-16
+Real and complex martingale comparisons and shifted Cauchy bounds passed.
+--- defect.py ---
+     b    mean d_7    flip bound   stationary second difference at 0
+     1  0.0000e+00  5.8794e-01     0.8895764009
+     2  9.2203e-02  4.2589e-01     0.6448181217
+     4  1.1086e-01  2.3395e-01     0.5389290936
+    16  1.5977e-02  2.5220e-02     0.4936707770
+    64  1.0692e-03  1.6546e-03     0.4902403605
+   256  6.7119e-05  1.0374e-04     0.4900151993
+  1024  4.1961e-06  6.4849e-06     0.4900009527
+896 pinned operator checks and 14 stationary and ring spectral tests
+--- mixed.py ---
+Torus grid 10x10, N=7, 3 splits, 30000 pinned PSD checks, 3 trace bounds
+Torus grid 12x12, N=8, 6 splits, 124416 pinned PSD checks, 4 trace bounds
+Torus grid 16x16, N=8, 6 splits, 393216 pinned PSD checks, 4 trace bounds
+Fourth moment at grid sizes 12,16: 3.7370145, 3.7371212
+Gaussian scalar equalities and weak spectator modes
+    modes      raw J     fourth moment    log Z (N=6)
+       10    0.581657       1.9618175      0.01883691
+     1000    1.709219       2.1810933      0.01890761
+   100000    2.860264       2.1835079      0.01890762
+--- tubes.py ---
+Exact Bessel coefficient and uniform rational bounds passed.
+N=6, p0=.01, C=.4, k=(Nb) floor(Nb/2)^2
+  b    beta0     beta_w        J       mean tr(E^2)   mean tr|G|^4    log Z
+  2    2.9496   2.5640    0.0522002   7.15195e-06    0.000183118  7.73437e-12
+  8   10.9076   7.6552     0.207833   1.98393e-06    5.07932e-05  1.10546e-12
+ 32   42.1891  24.2833      0.82992   6.87996e-07    1.76168e-05  1.00165e-12
+128  167.2683  81.7064      3.31824   3.63997e-07    9.32239e-06  1.00003e-12
+--- smoothing.py ---
+Midpoint score identity: 8 circle cases including nonconstant velocity
+step    b       J/N^3     captured      Fisher
+   1    2     0.0358622    0.4618740    0.0341923
+   1    4     0.0164785    0.5769459    0.0197489
+   1    8     0.0138940    0.5340085    0.0154296
+   1   16     0.0133781    0.4854593    0.0135053
+   2    2     0.0384417    0.1250000    0.0100728
+   2    4     0.0190068    0.0971937    0.0040527
+   2    8     0.0164219    0.0839160    0.0030510
+   2   16     0.0159065    0.0744894    0.0026282
+   0    2     1.1609977    0.1250000    0.3448445
+   0    4     8.9395628    0.0156250    0.3310291
+   0    8    70.8176142    0.0019531    0.3275732
+   0   16   565.1420864    0.0002441    0.3267090
+Parity vector: 12 transported energy and high frequency mass checks
+--- rough.py ---
+ b  active    bare sum    price per face / C    log Z
+ 1       1   3.48370e-04   0.178365597    0.00003052
+ 2      27   1.83585e-05   0.178243804    0.00082396
+ 4     216   2.86852e-07   0.178243566    0.00659170
+ 8    2197   5.69855e-09   0.178243566    0.06704610
+16   17576   8.90398e-11   0.178243566    0.53636877
+32  148877   1.47306e-12   0.178243566    4.54329615
+64 1191016   2.30166e-14   0.178243566    36.34636923
+--- fisher.py ---
+Spectral defect and information checks on finite laws: 440 passed
+Circle quadrature, m, Var_pi h, integral_pi |f'|^2
+  8        288.96        1.0434
+ 16          1089       0.24599
+ 32          4225      0.059651
+ 64         16641      0.014684
+128         66049     0.0036426
+--- trace.py ---
+fair sign  r=0.311804  delta=0.7820893  etaL^2=0.009298991  etaM^2=1.703134e-05
+    logZ=4.1395443e-07  I(X;Y)=8.2790857e-07  bound=5.1876096e-06  local I=0.11738506  max I=0.11742054
+signs n=10000  logZ=0.0041395443  information bound=0.051876096  near I=1176.1065  log(1+near chi^2)=1974.2645
+four-state Gram  r=0.1972086  delta=0.9215163  etaL^2=0.0003276766  etaM^2=2.470352e-08
+    logZ=1.9126256e-11  I(X;Y)=3.8254659e-11  bound=2.0746008e-09  local I=0.036134834  max I=0.036334136
+unperturbed rare path n=16  corr=0.58494298  rho=0.58594252
+unperturbed rare path n=48  corr=0.51575494  rho=0.51577354
+unperturbed rare path n=96  corr=0.50447974  rho=0.50448031
+--- return_check.py ---
+80 generator, Bochner and weight comparisons, 16 bounded defects
+d=  1  true squared cap=0.082568807   replacement squared angle=0.081959748657
+d=  4  true squared cap=0.082568807   replacement squared angle=0.268460505693
+d= 16  true squared cap=0.082568807   replacement squared angle=0.656100163499
+d= 64  true squared cap=0.082568807   replacement squared angle=0.971609846935
+d=128  true squared cap=0.082568807   replacement squared angle=0.998634651944
+d=256  true squared cap=0.082568807   replacement squared angle=0.999995963366
+--- response.py ---
+40 nonlinear response checks with rank-deficient features, peak residual 0.042663227
+9 rotated Gaussian precision checks, 156 pinned comparisons, 4 limiting rates
+All finite checks passed.

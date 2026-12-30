@@ -1,0 +1,160 @@
+\pagehead{DCVII \quad / \quad 1}{Why interpolation needs all the rows}
+We prove (T2) for any preassigned choice of distinct nonnegative integer lags in units of $h$. The rank calculation even allows fixed real nonnegative exponents using spectral calculus. On an open region with a fixed list of $n$ pairs containing a diagonal, the target column of (T4) generically raises the rank of any $n-1$ such power columns to $n$. Each nonempty full list contains a diagonal since the shorter radius is below $a$. The assertion will also apply to sublists containing some diagonal.
+
+\sub{Independence of the exponentials}
+Take a real line $y=y_0+s v$ through the region, with unit direction chosen so none of the finitely many foci lies on the line and all projections of the foci onto the line are distinct. Then
+\[
+ r_j(s)=\sqrt{s^2+2a_j s+b_j},\qquad q_j(s)=e^{-r_j(s)} .
+\]
+Each quadratic has two distinct nonreal roots, and no two quadratics have a common root since their real parts are $-a_j$. Use the positive square roots on the real line. For distinct real vectors $\nu$, the functions $e^{-\sum_j\nu_j r_j}$ are linearly independent over the field $F=\mathbb C(s,(r_j)_j)$ of meromorphic germs at an ordinary point.
+
+Indeed if there is a dependence, take one with the fewest terms. Divide by one complete term to get
+\[
+           1+\sum_{\nu} f_\nu e^{-\sum_j\nu_j r_j}=0,
+\]
+with nonzero $f_\nu\in F$ and distinct nonzero vectors $\nu$. Differentiation preserves $F$ and removes the constant. Minimality forces $f_\nu'/f_\nu=\sum_j\nu_j r'_j$ for every remaining term.
+
+Loops around the simple roots can flip any subset of square roots independently. At infinity on each sheet the nonzero $f_\nu$ is meromorphic in $1/s$, so its logarithmic derivative is $O(1/s)$. Yet the right side tends to $\sum_j \sigma_j\nu_j$ for arbitrary signs $\sigma_j$. These limits cannot all vanish. This proves the independence.
+
+\pagehead{DCVII \quad / \quad 2}{A determinant that cannot cancel}
+On the chosen list write $V_{jl,m}=\exp[-\lambda_m(r_j+r_l)]$ for the $n-1$ fixed lag exponents. Augment by the target column of (T4). Multiply its determinant by
+\[
+       \prod_i\sin y_i\ \prod_{kk\ \mathrm{listed}}(1-e^{-2r_k}).
+\]
+Expansion along the target column gives a sum over listed diagonals $jj$ of terms
+\[
+ \pm 2r_j\prod_{i=1}^3(y_i+2\pi j_i)
+   \prod_{\substack{kk\ \mathrm{listed}\\k\ne j}}(1-e^{-2r_k})
+                                      \det V_{\widehat{jj}} .       \tag{T6}
+\]
+The minor omits the indicated row. If the sum vanished identically, the previous independence, after grouping exponent vectors, would allow arbitrary real substitutions $r_k\mapsto w_k$ \emph{inside the exponentials alone}. All meromorphic prefactors would stay fixed.
+
+Choose one listed diagonal $jj$, put $w_j=0$, and make all other $w_k$ generic positive numbers. Only the chosen term survives. All remaining pair sums are distinct, since distinct unordered pairs have distinct multiplicity vectors even after dropping the $j$ coordinate. The minor is nonzero by the positive-node argument on DCVI.4, which works also for distinct real powers by the same differentiations. Its prefactor is nonzero. This contradiction proves the rank claim, including the case of a single row with empty minor.
+
+Take a region of maximum count away from the null boundaries. The determinant is real analytic there and nonzero almost everywhere. Fewer columns can be padded to $n-1$. Thus the integrated least-squares error for each fixed deficient list is positive. Sufficiency for any fixed list of the stated size follows by solving a generalized Vandermonde system and truncating as in DCVI.3. This completes (T2).
+
+\status{A fixed real exponent uses a spectral multiplier. A fixed integer exponent has the direct interpretation of waiting a whole number of measured slab widths.}
+
+\pagehead{DCVII \quad / \quad 3}{The number of time samples at high cutoff}
+The count also gives a simple large-band asymptotic. Set $R=a/\pi$. Before identifying the order of the two indices, the count is the number of points of a translated six-dimensional integer lattice inside
+\[
+     \mathcal B_R=\{(z,w):|z|+|w|<R,\quad z,w\in\mathbb R^3\}.
+\]
+The translation is $(y/(2\pi),y/(2\pi))$. The union of unit cubes around the counted points lies inside $\mathcal B_{R+\sqrt3}$ and covers $\mathcal B_{R-\sqrt3}$ for $R>\sqrt3$. Each of the two three-dimensional norms changes by at most $\sqrt3/2$. Thus the count differs from the volume by $O(R^5)$ uniformly in $y$. The volume is
+\[
+       (4\pi)^2 R^6\int_0^1\int_0^{1-r} r^2 s^2\,\dd s\,\dd r
+                          =\frac{4\pi^2}{45}R^6 .
+\]
+There are only $O(R^3)$ diagonal points. Taking half the sum of the ordered count and the diagonal count gives
+\[
+ \boxed{J_*(a)=\frac{2\pi^2}{45}(a/\pi)^6+O((a/\pi)^5).}          \tag{T7}
+\]
+This is an iterated limit, taking the band large after the fixed-band problem. It counts temporal samples. No bound on the spatial support or the size of interpolation coefficients follows from the volume computation.
+
+\sub{A quantifier worth testing}
+The preceding argument says that every deficient fixed set leaves some error. The amount can depend on the set. Suppose now the observer can select a new list of integer lags for each requested tolerance, even letting the largest lag grow without bound. The following calculation shows explicitly why this is a different experiment.
+
+\pagehead{DCVII \quad / \quad 4}{Let the time schedule move with accuracy}
+Order the active pairs at a regular $y$ so that $1>z_1>\cdots>z_n>0$, temporarily indexing the rows rather than lattice points. Let $d(y)$ be the last position occupied by a diagonal, and zero on the empty list. This $d(y)$ is unrelated to the group dimension. If the integer lags may change with tolerance and may omit lag zero, the least number of distinct samples is
+\[
+                 \boxed{J_{\rm move}(a)=\mathop{\rm ess\,sup}_y d(y).}       \tag{T8}
+\]
+The limiting error is still taken first at each fixed experiment.
+
+For sufficiency take $J=J_{\rm move}$ consecutive lags starting at a large integer $N$. On the first $D=d(y)$ rows interpolate the targets $d_i$ by
+\[
+           P_N(y,z)=\sum_{i=1}^{D} d_i
+                         (z/z_i)^N\,\ell_i(z),
+\]
+where $\ell_i$ is the Lagrange cardinal polynomial on these $D$ nodes. This uses only powers $N$ through $N+J-1$. On every later row $z<z_i$ in each term. Its target is zero, and its interpolated value tends to zero.
+
+To pass to the integrated error, discard points where the target values or cardinal coefficients exceed a fixed bound. The fine weight of the discarded set tends to zero as the bound increases. On the remaining set all later-row values are bounded uniformly in $N$, so dominated convergence applies at the finite row measure. For each chosen $N$ truncate whole coefficient lists if necessary and approximate by cosine polynomials as on DCVI.3.
+
+\status{Waiting longer can suppress unwanted faster-decaying states. The factors $z_i^{-N}$ can also amplify arbitrarily small coefficient errors. This construction has no uniform price bound.}
+
+\pagehead{DCVII \quad / \quad 5}{Where the diverging columns go}
+Suppose a sequence of schedules uses $J$ lags and has error tending to zero. Take a subsequence on which each ordered lag is fixed or tends to infinity. Let $k$ lags diverge. At a regular point with $n>J$, their columns span a space tending to the first $k$ coordinate directions.
+
+To prove this for $k>0$ arrange the diverging exponents in decreasing order $s_1>\cdots>s_k$, and pass to a further subsequence so each successive difference is fixed or tends to infinity. In the first $k$ rows divide the determinant by $\prod_{i=1}^k z_i^{s_i}$. The absolute value of the term assigning rows $\pi(i)$ to columns $i$ becomes
+\[
+ \prod_{j=1}^{k-1}
+       \left(\frac{\prod_{i\le j}z_{\pi(i)}}{\prod_{i\le j}z_i}
+       \right)^{s_j-s_{j+1}} .
+\]
+Each base is at most one. Terms not preserving the initial sets across diverging gaps vanish. The remaining sum factors into normalized determinants on consecutive blocks with fixed exponent differences. They are nonzero by the positive-node argument. Every other $k$-row minor divided by the same product tends to zero. Indeed matching the largest nodes to the largest powers maximizes the product, and replacing one of the first $k$ nodes by a smaller one loses at least a factor $(z_{k+1}/z_k)^{s_k}$. Cramer's rule proves the subspace claim.
+
+The bounded lag columns are fixed and independent when restricted to rows after $k$. The limit of the full span is therefore the sum of those columns and the first $k$ coordinate directions. If $d(y)>J$, the remaining rows include a diagonal and outnumber the fixed columns. By (T6) the target is outside this span almost everywhere on that region. Positive row weights preserve this conclusion. Fatou's lemma for the pointwise squared distances contradicts convergence to zero whenever the region has positive measure. This proves (T8).
+
+\pagehead{DCVII \quad / \quad 6}{A concrete change from seven samples to three}
+For $\pi<a\le 5\pi/4$ the moving schedule costs exactly three samples. If only the central diagonal occurs, $d(y)=1$. If an additional diagonal occurs, it is at $-e_i$ and $y_i>2\pi-a$. For $j\ne i$ the triangle inequality applied in the $i,j$ plane, reversing the $j$ component of the second vector, gives
+\[
+ r_0+r_{\pm e_j}\ge 2\sqrt{y_i^2+\pi^2}
+         > 2\sqrt{(2\pi-a)^2+\pi^2}\ge 2a .
+\]
+The opposite mixed row at $+e_i$ is excluded by DCVI.4. Thus the only rows are the two diagonals and their intermediate mixed row, in that order of energies. This occurs on a positive-measure set near a face center. Hence the maximum last-diagonal position is three.
+
+\sub{A bounded budget restores the fixed-list obstruction}
+Suppose additionally that the total Fourier one-norm of all coefficients stays bounded by $M$. Along a subsequence with some lags diverging their predictions in the limiting band vanish in norm, since their multipliers are bounded by $M z^{s}$ and $z<1$ almost everywhere. Use dominated convergence in (T5) on the coarse row measure. What remains has a fixed schedule. Thus fewer than $J_*$ samples cannot work with bounded coefficients, even with movable lags.
+
+There is a stronger price constraint when $a>\pi$. On a small patch straddling $y_1=\pi$ inside the ball in (P2), $|L(y)|\lesssim |y_1-\pi|$. All temporal multipliers have modulus at most one. In a layer of width $c/M$ the residual has modulus at least $1/2$. Its density is bounded below there. Thus even with arbitrarily many time samples a total budget $M$ leaves relative error at least $c_a M^{-1/2}$ for $M$ large. No matching upper rate is claimed.
+
+\status{Near the first threshold, seven fixed times or three increasingly late times suffice in the closure. Neither gives arbitrarily small error there with bounded amplification.}
+
+\pagehead{DCVII \quad / \quad 7}{How rapidly can a late window help?}
+Keep $\pi<a\le5\pi/4$. Take exactly the three lags $N,N+1,N+2$ and write $\epsilon_N$ for their infimal limiting relative error. At a folded point with at least four rows the only diagonal is the central one. Order the mixed partners by radii $\rho_1<\rho_2<\rho_3<\cdots$, omitting null ties. Define
+\[
+     \Delta_*=\mathop{\rm ess\,inf}_{|\mathcal I_a|\ge4}
+                                          (\rho_3-r_0).
+\]
+This region has positive measure by the calculation near zero. Then
+\[
+ \boxed{\lim_{N\to\infty}-N^{-1}\log\epsilon_N=\Delta_*,
+       \qquad \Delta_*\ge2(\sqrt2\,\pi-a)>0 .}                     \tag{T9}
+\]
+Indeed at most one nonzero radius can be below $\sqrt2\,\pi$ by the distance between any two distinct nonzero active foci. Thus $\rho_3\ge\sqrt2\,\pi$ and $r_0+\rho_3<2a$. Also $\rho_1\ge a$, so every mixed decay relative to the central one has exponent at least $\sqrt2\,\pi-a$.
+
+At points with at most three rows interpolate exactly. Else put $z_0=e^{-2r_0}$ and $z_i=e^{-r_0-\rho_i}$ on the mixed rows. The polynomial
+\[
+          d_{00}(z/z_0)^N
+                \frac{(z-z_1)(z-z_2)}{(z_0-z_1)(z_0-z_2)}
+\]
+gives the correct three leading values. On every remaining row its magnitude relative to $|d_{00}|$ is at most $C_a e^{-N\Delta_*}$ by the uniform gap from $z_0$. The integral of $|d_{00}|^2$ against the mixed weights on this region is finite. Indeed $\rho_1\ge a$ implies $y_i\le\pi-c_a$ for each coordinate on its closure, since at a face $r_{-e_i}=r_0\le2a-\sqrt2\,\pi<a$. Here even an inactive neighbor has radius at least $a$, since otherwise its diagonal would be active.
+
+\pagehead{DCVII \quad / \quad 8}{Check the exponential rate and its cost}
+For each fixed $N$ the truncation and spatial approximation of DCVI.3 attain the preceding bound in the infimum. To see the reverse inequality on the exponent, restrict to the first four rows of the same region. Every candidate has the form $P(z)=z^N Q(z)$ at this point, with $\deg Q\le2$. Interpolating $Q$ on $z_1,z_2,z_3$ gives
+\[
+          P(z_0)=\sum_{i=1}^3 \ell_i(z_0)
+                              (z_0/z_i)^N P(z_i) .
+\]
+Using the three zero targets and the central target on the left gives a weighted error in norm at least $c(y)e^{-N(\rho_3-r_0)}$, where $c(y)>0$ almost everywhere and is independent of $N$. Indeed bound each residual by the weighted norm divided by the square root of its row weight. On a positive-measure subset where $\rho_3-r_0<\Delta_*+\delta$, we can also take $c(y)$ bounded below. Integrate and let $\delta\downarrow0$ to prove (T9).
+
+\sub{The signal being inverted is itself small}
+If the total coefficient budget is $M_N$ and no lag smaller than $N$ is used, the response to the fine target in the zero-momentum sector has modulus at most $M_N e^{-2N|y|}$, by (P2) with the time factors inserted. Thus any such successful sequence must satisfy
+\[
+              \liminf_{N\to\infty}\frac{\log M_N}{N}\ge 2a .
+\]
+Otherwise a fixed outer shell of the band would have residual bounded below along a subsequence. This lower bound is independent of spatial support.
+
+\sub{Large bands with moving times}
+Finally $J_{\rm move}$ has the same leading term as (T7). For large $a$, following $j=k e_1$ from zero, consecutive radii differ by at most $2\pi$. The largest radius below $a$ is at least $a-2\pi$. Hence $|\mathcal I_{a-2\pi}(y)|\le d(y)\le|\mathcal I_a(y)|$ off ties. Use the uniform count on page 3.
+
+\pagehead{DCVII \quad / \quad 9}{The slowest separation comes from a body diagonal}
+The exponent in (T9) has a closed form throughout $\pi<a\le5\pi/4$:
+\[
+       \boxed{\displaystyle
+       \Delta_*=\frac{2(\pi^2-a\pi/\sqrt3)}{a-\pi/\sqrt3}.}        \tag{T10}
+\]
+Indeed, in the folded cube all three negative unit neighbors have smaller radii than any positive unit neighbor. Whenever there are at least three mixed rows the third radius is
+\[
+ \rho_3=\sqrt{r_0^2+4\pi^2-4\pi\min_i y_i}\ \ge\
+ f(r_0),\qquad f(r)=\sqrt{r^2+4\pi^2-4\pi r/\sqrt3}.
+\]
+Equality holds on the body diagonal. Since $|f'|<1$, $r+f(r)$ increases strictly and $f(r)-r$ decreases strictly. The cutoff $r_0+\rho_3<2a$ requires
+\[
+             r_0<r_*=\frac{a^2-\pi^2}{a-\pi/\sqrt3},
+              \qquad r_*+f(r_*)=2a.
+\]
+Here $0<r_*<a<\sqrt3\,\pi$. The lower bound $2a-2r_*$ is approached by taking radii just below $r_*$ and directions sufficiently close to the body diagonal. The strict inequalities persist on open sets with the exact ties removed. This proves the essential infimum in (T10).
+
+\sub{Example with $\theta x=2.2\pi$}
+The optimum relative norm error for three consecutive lags beginning at $N$ is $\exp[-(4.3869\ldots+o(1))N]$. For any such sequence converging to the target, $\liminf N^{-1}\log M_N$ is at least $2.2\pi=6.9115\ldots$. The first statement minimizes over spatial polynomials after fixing $N$. The second is a necessary budget. It gives no upper estimate on the coefficient size of a near minimizer.

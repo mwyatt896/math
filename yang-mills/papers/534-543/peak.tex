@@ -1,0 +1,124 @@
+\pagehead{DXLI \quad / \quad 1}{A peak with a fixed local action}
+Can one recover a pointwise upper bound from the local action moments, isotropy, positivity and the coupling mean of XIX, DXXVII? Consider the following independent field added to a four-dimensional lattice theory. Neither the law before tilting nor the action depends on the volume, the scale $r$ or the coupling $\beta$.
+
+At each vertex take a spin $\sigma_x=\pm1$ and a mark $z_x\in[0,1]$. The single-vertex reference measure, up to one common normalization for both signs, is
+\[
+ \nu(\sigma,\dd z)=\delta_0(\dd z)
+       +\big[1+\sigma\sin(\omega\log z)\big]\mathbf1_{(0,1)}(z)\,\dd z,
+                    \qquad \omega=1/2 .
+\]
+Use the product reference measure tilted by $e^{-\beta S_{\rm a}}$, where
+\[
+       S_{\rm a}=\sum_x z_x+\sum_{e=\{x,y\}}\mathbf1_{\sigma_x\ne\sigma_y}.
+\]
+All nearest-neighbor bonds count once. Share the scaled action among elementary faces by
+\[
+ H_p=\frac{\beta}{24}\sum_{x\in p}z_x+
+     \frac{\beta}{6}\sum_{e\subset p}\mathbf1_{\sigma_x\ne\sigma_y}.
+\]
+There are 24 faces incident to a vertex and six incident to a bond. Thus $\sum_p H_p=\beta S_{\rm a}$. Each face and its unit-cell average are even about their midplanes.
+
+\sub{Positive transfer in all coordinate directions}
+The transfer along any axis is the tensor product of bond kernels with diagonal one and off-diagonal $e^{-\beta}$, multiplied on both sides by the positive half-row weights for marks and spatial bonds. The bond kernel depends only on spins and is positive semidefinite also on marked states. At fixed spatial volume the transfer has finite rank and a strictly positive integral kernel. Its largest level is simple and isolated. The pressure $p_{\rm a}$ per site and the action cumulants obey the ordinary pressure derivative identities. In the stationary chain the new marks are drawn independently given the new spins.
+
+\pagehead{DXLI \quad / \quad 2}{What the local tests see}
+Integrate out the marks. The effective spin field is constant over the lattice, with single-site factors
+\[
+ A(\beta)+\sigma B(\beta),\qquad A=1+\int_0^1 e^{-\beta z}\,\dd z,
+ \qquad B=\int_0^1 e^{-\beta z}\sin(\omega\log z)\,\dd z .
+\]
+At any coupling the probability of disagreement on a bond is at most $e^{-\beta}$. To check this, delete that bond. The remaining spins have nonnegative pair expectation. Reverse all spins if necessary to give the field nonnegative sign. Expand the weight in factors $1+t\sigma_x\sigma_y$ and $1+u\sigma_x$ with nonnegative $t,u$. Summing a pair insertion keeps only nonnegative coefficients with the correct parity. Restoring the bond multiplies the odds of disagreement by $e^{-\beta}$. This proof works first on rings and then in infinite time.
+
+Given its spin, each mark satisfies $\E[(\beta z)^k\mid\sigma]\le2k!/\beta$ for $k\ge1$. Hence for $\beta\ge r^{4+\zeta}$, $\zeta>0$, the following bounds hold uniformly on the cylinder:
+\[
+ \begin{aligned}
+ 0\le-\beta p_{\rm a}'(\beta)&\lesssim\beta^{-1},\\
+ \Var\left(\sum_p w_p H_p\right)&\lesssim
+      \beta^{-1}+r^4\beta^{-2}+r^4\beta^2e^{-\beta}
+        \lesssim r^{-4}.                                      
+ \end{aligned}\tag{X1}
+\]
+Here the real weights have two-norm one on any $r$-box. The induced vertex and bond weights have bounded two-norm and one-norm $O(r^2)$. Conditional independence of the marks yields the first variance term. The conditional means yield the second by the one-norm. The bond terms yield the last by the triangle inequality in $L^2$.
+
+Write $\chi_{\rm a}=\beta^2p_{\rm a}''$. Positivity and integration of $p_{\rm a}''$ on $[\beta_0,(1+\delta)\beta_0]$, $0<\delta\le1$, give
+\[
+        0\le\mathcal A\chi_{\rm a}\lesssim 1/(\delta\beta_0).
+\]
+The mean is therefore small throughout the averaging regime of (P9).
+\pagehead{DXLI \quad / \quad 3}{Exact crossings at unbounded couplings}
+Let $I=\int_0^\infty e^{-u}u^{i\omega}\,\dd u$. This constant is nonzero because
+\[
+ |I-1|\le\omega\int_0^\infty e^{-u}|\log u|\,\dd u
+                 \le (1+e^{-1})/2<1.
+\]
+With $x=\log\beta$, substitution gives
+\[
+ \beta B(\beta)=\Im(e^{-i\omega x}I)+O(e^{-\beta}).
+\]
+The derivative of the error with respect to $x$ is $O((1+\beta)e^{-\beta})$ by the tail integral. Hence there are simple zeros $\beta_j\to\infty$ of $B$, with $|\beta_j^2 B'(\beta_j)|\asymp1$. Indeed near every sufficiently large zero of the main sinusoid the derivative has constant sign bounded away from zero and the values on the two sides have opposite signs. At each exact zero the spin field is zero. The conditional expectation of a scaled mark equals $a+b\sigma$ there, with
+\[
+                    b=-\beta_j B'(\beta_j)/A(\beta_j),
+                    \qquad |b|\asymp\beta_j^{-1}.
+\]
+
+\sub{A lower bound on the pressure peak}
+On a ring at such a coupling $\beta=\beta_j$, condition the total scaled action on all spins. Its odd part $b\sum_x\sigma_x$ is orthogonal to the even bond contribution by spin reversal. Hence its variance per site is at least $b^2$ times the spin susceptibility. Every pair expectation is nonnegative by the expansion on the preceding page. Along the time column at any vertex the probability of different spins at lag $n$ is at most $n e^{-\beta}$ by the path union bound. Retaining just the lags up to $\lfloor e^\beta/4\rfloor$ on rings longer than twice this and passing to infinite time gives
+\[
+             \boxed{\chi_{\rm a}(\beta_j)\gtrsim
+                        \beta_j^{-2}e^{\beta_j}.}                  \tag{X2}
+\]
+Thus the peaks occur in the derivative of the pressure of the very same local field used for the variance test. No change of parameters between the peaks is required.
+
+\pagehead{DXLI \quad / \quad 4}{The slow weight itself detects the peaks}
+At a crossing let the three even spatial periods grow polynomially in $\beta$, with volume $v$. Write $Z=v^{-1/2}\sum_y\sigma_y$ on a row and let $K$ denote this model's stationary transfer. The path bound gives $\|Z\|^2\ge v/2$ for large $\beta$. Also
+\[
+ \langle Z,(I-K)Z\rangle=\tfrac12\E|Z(1)-Z(0)|^2
+                            \le 2 v e^{-\beta}
+\]
+by Cauchy--Schwarz on the temporal bonds. With $s=\lfloor e^\beta/100\rfloor$, the squared weight outside $0<-\log K\le 1/s$ is at most $2v e^{-\beta}/(1-e^{-1/s})\le v/20$. Here $Z$ is centered, so the top level contributes nothing.
+
+Apply the cell weights of XIX to $H_p$. The marks in each cell have coefficient $1/16$ on each vertex. Let $g_{\rm a}$ be the prediction on row one of the centered cell sum on $[0,1]$ with uniform spatial weights $v^{-1/2}$. Project this vector onto spin-only functions odd under simultaneous spin reversal. Its projection is
+\[
+                         \tfrac b2(I+K)Z .
+\]
+Indeed each time face of the slab supplies half the vertex weights. The conditional expectation of the marks contributes its odd part and all bonds are even. The spin subspace reduces $K$ because marks are refreshed, and within it the effective transfer commutes with reversal. Therefore
+\[
+        \boxed{\|\Pi_{1/s}g_{\rm a}\|^2\gtrsim v/\beta^2 .}           \tag{X3}
+\]
+For instance take each side the next even integer above $\beta$ and $r=\lfloor\beta^{1/6}\rfloor$. These obey the size and coupling conditions at $\zeta=1$. Equation (X3) violates the desired pointwise version of (P9) for uniform weights.
+
+\sub{The third pressure derivative}
+By (X1), somewhere on $[\beta_j,\beta_j+1]$ we have $\chi_{\rm a}\lesssim1$. The mean value theorem with $x=\log\beta$ and (X2) gives a point in that interval with $\partial_x\chi_{\rm a}\le-c e^{\beta_j}/\beta_j$. Thus the third scaled cumulant per site $2\chi_{\rm a}-\partial_x\chi_{\rm a}$ is unbounded above.
+\pagehead{DXLI \quad / \quad 5}{Beyond any fixed local moment precision}
+There is a second example in which even an arbitrarily high polynomial accuracy on local moments cannot distinguish the added sector. Replace only the single-site reference measure by
+\[
+ \nu(\sigma,\dd z)=\delta_0(\dd z)+
+       \sum_{\substack{n\ge1\\(-1)^n=\sigma}}e^{-q_n}\delta_{1/q_n}(\dd z),
+                           \qquad q_n=2^n .
+\]
+The tilted site masses above the common atom are $a_n(\beta)=\exp(-q_n-\beta/q_n)$. For every fixed $k\ge1$,
+\[
+ \E[(\beta z)^k\mid\sigma]\le
+       \beta^k e^{-\sqrt{2\beta}}\sum_n e^{-q_n/2},
+\]
+because $q_n/2+\beta/q_n\ge\sqrt{2\beta}$. The same spin disagreement bound holds. Thus all fixed moments of any polynomial-size sums of the $H_p$ with polynomially bounded weights decay faster than any inverse power of $\beta$, by the triangle inequality in each moment norm. So do fixed cumulants. The mean pressure curvature on any relative interval whose length is bounded below by an inverse power has the same property.
+
+\sub{Yet the crossings persist}
+Take $q=q_n$ large and $\beta=2q^2+tq$, $|t|\le1$. The two adjacent masses at $q,2q$ are $e^{-3q-t}$ and $e^{-3q-t/2}$ with opposite signs in the field difference. Every other $q_j$ has $q_j+2q^2/q_j\ge 9q/2$. Even with the shift the sum of the remaining masses and their first $t$ derivatives is $O(e^{-4q})$. Indeed the exponent is at least $(1-1/(2q))(q_j+2q^2/q_j)$, and one may reserve $q_j/20$ to sum the tails, including the derivative factor $q/q_j$.
+
+The field difference after dividing by $(-1)^n e^{-3q}$ thus tends in $C^1$ to $e^{-t}-e^{-t/2}$. It has a root $t=o(1)$ with nonvanishing derivative. At that root $|b|\asymp q e^{-3q}$. The path bound of part 3 now gives
+\[
+                      \chi_{\rm a}(\beta)\gtrsim q^2 e^{\beta-6q}. \tag{X4}
+\]
+Here the time scale needed to detect the weak spin component can exceed every polynomial.
+
+\pagehead{DXLI \quad / \quad 6}{How far the comparison goes}
+\sub{A stand-alone example}
+For a positive limiting coefficient $c_*$, independently add a variable $u_x\in[0,1]$ at each vertex, with reference density proportional to $u_x^{c_*-1}$ and action $\sum_x u_x$. Share it among faces in the same way as the marks. The variable $\beta u_x$ has the gamma density of shape $c_*$ and rate one truncated at $\beta$. Its mean and variance equal $c_*+O(e^{-\beta/2})$ by integrating the omitted tail. The limiting unit-cell covariance is finite range and nonnegative with total sum $c_*$ by the sharing rule. This gives a local model of the pressure comparison. Its leading face covariance differs from the curl kernel.
+
+\sub{Preserving the curl comparison by a product}
+Alternatively take the independent product with the original Wilson cylinder, writing $E_p+H_p$ for the total face reading. Conditional on the estimates of XIX for the Wilson factor, (P1) and the full quadratic comparison (P2) hold for this product with the same leading coefficients, by (X1) and independence. Each additive pressure and covariance identity holds on the product. The late-correlation and spectral estimates (P3)--(P9) therefore follow by exactly the local variance, reflection and coupling-average argument in XIX. In particular the uniform estimate after averaging is compatible with (X2) and (X4). The spectral contribution in (X3) is also present since the auxiliary-only centered subspace reduces the product transfer. The pressure upper bound cannot hold at the crossings since the other factor has nonnegative curvature.
+
+At a crossing use the same finite spatial volume up to $\beta_j+1$. Even for the total pressure there is an intervening point of much smaller susceptibility by the integrated pressure estimate. Thus the third derivative obstruction also persists in the product.
+
+\status{The extra spins and marks change the action and the state space. These examples disprove an inference from the listed estimates. They say nothing against a sharper bound from Wilson-specific structure, for example an identity that controls action fluctuations outside every local test box.}

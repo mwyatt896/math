@@ -1,0 +1,43 @@
+\pagehead{DLXXXIX \quad / \quad 1}{Compare actual long links at successive scales}
+Work at a fixed origin with dyadic $s$ dividing each spatial period. The coarse links are products along straight runs of $s$ fine links. Use the parent and child rule of DLXXX. For spatial volume $v$ set
+\[
+ Y_s=(sv)^{-1/2}\sum_{c\text{ at spacing }s\text{ in }[0,s]}q(c),
+ \quad H^{(s)}=H_sY_s,\qquad g_s=\E[Y_s\mid X_s].
+\]
+In particular $\|H^{(1)}\|^2=\chi_q$. For doubling assume $2s$ divides all spatial periods, with side lengths at least $4s$. Sum (T4) with its error over the parent grid in one doubled slab. Every spatial boundary cancels. Write
+\[
+ Y_{2s}-\mathcal B_sY_s=\nabla_{2s}f_s+R_s,\qquad
+ f_s=\frac{\sum_{F\ \mathrm{spatial}}b(F)}{\sqrt{2sv}},\quad
+ R_s=\frac{\sum_C e(C)}{\sqrt{2sv}} .                              \tag{C1}
+\]
+The face sum uses one time boundary. The time orientation in (T4) gives the sign of $\nabla_{2s}$. The stationary Wilson law is unchanged.
+
+Let $p_s$ be the probability that an $s$-square plaquette of the child grid exceeds $\delta_0$ in distance, maximized over orientations. By the bounded number of child plaquettes, the support of $e$ and (T5),
+\[
+         \|R_s\|_2\lesssim s^{-2}\sqrt{p_s},\qquad
+         \|f_s\|_2\lesssim s^{-2}\|b(F)\|_2 .                       \tag{C2}
+\]
+There are $v/(2s)^3$ parent cells. This accounts for the power after division by $\sqrt{2sv}$. The constants are independent of the spatial volume.
+
+\pagehead{DLXXXIX \quad / \quad 2}{An estimate without the local expansions}
+A first useful range follows from the one-face exponential moment of XV (G1). For an $s$-square,
+\[
+ \operatorname{dist}(W,1)\le\sum_{j=1}^{s^2}\operatorname{dist}(U_j,1).
+\]
+Commute steps or use the ordered product on DXCI.1. A union bound gives $p_s\le C s^2 e^{-c\beta/s^4}$. In particular
+\[
+ \left\|H^{(h)}-\frac1{\sqrt h}\sum_{j=0}^{h-1}
+                          H^{(1)}_{[j,j+1]}\right\|_2
+        \lesssim \sum_{\substack{s<h\\ s\ \mathrm{dyadic}}}
+                          s^{-1}e^{-c'\beta/s^4}
+        \lesssim e^{-c'\beta/h^4}.                                \tag{C3}
+\]
+Here $h$ is dyadic and all the preceding period conditions hold. Apply (A3) at each step and use the isometry (A2) on the accumulated difference of residuals. At $h=1$ the sum is empty.
+
+\sub{What the bound preserves}
+By orthogonality, replacing the left side of (C3) by
+$|\|H^{(h)}\|_2-\sqrt{\chi_q}|$ preserves the estimate. This controls both the limiting variance per fine four-volume and the difference of the normalized residual random variables. Up to $h\le\beta^{1/4-\epsilon}$ the error is smaller than any fixed inverse power of the coupling.
+
+It is an absolute estimate. Even the one-instanton lower bound (P1) could be much smaller than the square of the error. Consequently a relative statement about the susceptibility cannot be deduced by dividing by that lower bound.
+
+\status{This comparison needs the cochain identity on a fixed doubled cube, reflection on the original fine cylinder and the one-face moment. It does not require the high-order expansion used for (W1).}

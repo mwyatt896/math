@@ -1,0 +1,800 @@
+\input{style}
+\def\numtag{CCCXCVII--CDV}
+\hypersetup{pdftitle={Which Wilson correlations must survive projection?}}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ac}{\operatorname{arcosh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vac}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\linespread{1.22}
+\begintext
+\setlength{\parskip}{7pt}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\newcommand{\file}[2]{\href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/#1.lean}{\texttt{#2}}}
+
+\newcommand{\mc}{\operatorname{mcorr}}
+\newcommand{\oo}{\operatorname{op}}
+\newcommand{\CC}{\mathbb C}
+
+\newcommand{\half}{\tfrac12}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\nabla^2_{\!t}}
+\pagehead{OVERVIEW \quad / \quad PERIODIC WILSON TIME, VII}{\raggedright Which Wilson correlations\\must survive projection?}
+The preceding installment split the Wilson force into a measured response and an orthogonal remainder. The audit changes the priority. Derivative energy can report an obstruction arbitrarily close to one even at small fixed correlation. The more direct object is the conditional prediction itself.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Step & Transformation & Scope\\ \midrule
+CCCXCVII & Diagnose a derivative loss & Exact counterexample\\
+CCCXCVIII & Truncate the last temporal faces & Full finite Wilson action\\
+CCCXCIX & Remove spatial center charges & Conditional transfer to local fields\\
+CD & Iterate local variances & Strict finite improvement\\
+CDI & Reveal spatial blocks in order & Conditional comparison\\
+CDII & Price the two endpoints jointly & Short-window alternative\\
+CDIII & Bound a nonlinear score by characters & Coupled Wilson walls\\
+CDIV & Allow arbitrary fixed spatial wall strength & Sparse anisotropic action\\
+CDV & Combine the admissible reductions & Open interacting estimate\\
+\bottomrule
+\end{tabularx}}
+
+\sub{Main conclusions}
+Only a finite family of spin coordinates and clipped combinations need be tested at each cutoff, with a uniform allowance for the discarded modes. The number of coordinates can still grow rapidly. For a separate Wilson action with coupled spatial squares a linear number of features per degree gives geometric decay of the nonlinear residual.
+
+\status{No uniform contraction has been proved here for the physical four-dimensional trajectory. All continuum conclusions depend on the stated construction inputs. This installment makes no claim of priority or of solving the Clay problem.}
+
+\pagehead{SETUP \quad / \quad WHAT HAS TO BE BOUNDED}{Keep the physical ring}
+Use the gauge-averaged Wilson transfer $S$ with half spatial weights, normalized by its top eigenvalue and conjugated by its positive ground state. It is a positive semidefinite reversible Markov operator on $L^2(\pi)$ [1]. Put $K=S^b$ with $b$ fine steps per physical stride. On the $N$-anchor ring the density relative to $\pi^N$ is $\prod_i K(X_i,X_{i+1})/Z$, $Z=\tr K^N$. On the selected trajectory take stride one in physical units, refine at fixed physical side $N$, then let $N$ grow. Use $\limsup_*$ for these ordered upper limits.
+
+On a bridge with $X_0=a,X_n=c$, let $X=X_1,Y=X_2$. The joint density is proportional to
+\[
+                     K(a,x)K(x,y)K^{n-2}(y,c).
+\]
+Define its maximal correlation $\rho$ by optimizing absolute correlation over nonconstant readings. For $0<u<1/2$ set
+\[
+ d_n(a,c;u)=\sup_{|g|\le1}\{\Var(\E[g(Y)\mid X])-u\Var(g(Y))\}.       \tag{1}
+\]
+Use real tests. The zero test is included. One sufficient condition from [2] is
+\[
+ \lim_{h\to\infty}\limsup_*\E_{\rm ring}d_{N-h}(X_0,X_{N-h};u)=0 .   \tag{2}
+\]
+This allows rare errors under the correct pin law. A uniform squared angle bound $u$ at all sufficiently long lengths implies (2).
+
+\sub{Target rate}
+Write $\theta=\sqrt{u/(1-u)}$ and $\lambda=-\log\theta$. The desired result for bounded reflected slab readings is exclusion of normalized spectral values in $(\theta,1)$. For stride length $\ell$ this excludes physical energies in $(0,\lambda/\ell)$. A constant component is allowed.
+
+
+\pagehead{SETUP \quad / \quad RECONSTRUCTION INPUTS}{How a bounded test reaches a field}
+Here and below the continuum implication uses the same native run, approximation and reconstruction hypotheses as [2,3]. At each fixed accuracy, separated positive-time grid words admit bounded interior replacements, with literal reflected conjugates, on the selected ordered tails. Chessboard estimates on the differences control products at distinct centers, including reflected pairs with zero extra separation. Separated difference bounds and smooth testing supply convergence at tied spatial coordinates.
+
+For a bounded insertion $A$ through $W$ strides and extra separation $j$ write
+\[
+ C_j=Z^{-1}\tr(A^*K^j A K^{N-2W-j}),\qquad |A(x,y)|\le M K^W(x,y).
+\]
+In the eigenbasis of $K$ this is a sum of nonnegative terms $|A_{uv}|^2 p_u^j p_v^{N-2W-j}/Z$. At any fixed accuracy each subsequential limit is a moment sequence on $[0,1]$. Indeed put the weights at $p_u/p_v$ using the $j=0$ masses, omitting $p_v=0$ once $N>2W+j$. Higher fixed moments are bounded by $M^2$, giving tightness, moment convergence along subsequences and support in $[0,1]$.
+
+If all such limits have support in $[0,\theta]\cup\{1\}$, then
+\[
+       0\le\gap C_j\le\theta^j\gap C_0,\qquad
+       \gap C_j=C_j-2C_{j+1}+C_{j+2}.                            \tag{3}
+\]
+Pass to the field by the product errors as accuracy tends to zero. In the mixed representation the weight $(1-e^{-E})^2$ kills differences of phase means and is strictly positive on $(0,\lambda)$. Positivity, continuity over the supported phases, totality of the positive-time word family and the spectral attachment in [3] give the claimed exclusion in each physical component.
+
+\status{This uses the bounded replacements at fixed accuracy first. Their bounds can diverge as the accuracy improves. A single probe is insufficient for totality.}
+
+\pagehead{CCCXCVII \quad / \quad 1}{Separate the loss in the test from the physics}
+For the joint law on p.~2 write $\mu_{a,y}$ for $X$ given $Y=y$, $\nu$ for the law of $X$, $S_y=\dd_x\log K(x,y)$ and $V=\Cov(S_Y\mid X)$. The force comparison (24) of [2] asks that
+\[
+ \E\langle\nabla h,V\nabla h\rangle\le u\,\E|L_Y h|^2,\qquad
+ L_y h=\Delta h+\nabla\log\mu_{a,y}\cdot\nabla h .                  \tag{4}
+\]
+Densities are relative to volume. The right side without $u$ is the left form plus $\E|Lh|^2$, where $L=\E[L_Y\mid X]$ in the operator sense. The condition implies $\rho^2\le u$ by the Poisson proof in [2].
+
+\sub{A smooth counterexample to necessity}
+Use normalized Haar on the circle, $K(x,y)=1+p\sin(kx)\sin(ky)$, $k\ge2$ integer, $0<p<1$. This strictly positive Markov kernel has eigenvalues $1,p/2,0$. For pins $a=c=0$ and any $n\ge3$ the joint density is $K$ itself. Thus $\rho^2=p^2/4$. Yet
+\[
+ V(x)=p^2 k^2\cos^2(kx)\int\frac{\sin^2(ky)}{K(x,y)}\,\dd\pi(y)
+                       \ge p^2 k^2\cos^2(kx)/2
+\]
+by pairing opposite sine values. Test $h=\sin x$. The force form is at least $p^2 k^2/8$ and $\E|Lh|^2=1/2$. Therefore
+\[
+             u_{\rm required}\ge\frac{p^2 k^2}{4+p^2 k^2}.
+\]
+At $p=1/4$ and $k=128$ the actual squared angle is $.015625$ and the required threshold exceeds $.9961$.
+
+\status{This diagnoses a genuine loss from differentiating a rapidly varying coordinate. The circle is an auxiliary control. It does not show that the interacting Wilson score has this pathology.}
+
+\pagehead{CCCXCVII \quad / \quad 2}{Replace differentiation by a density comparison}
+Let $f$ be a centered unit reading of $X$ and put $h(Y)=\E[f\mid Y]$. Suppose a positive approximation to the unnormalized conditional density of $X$ given $y$ has relative factor $w_y(x)$ in $[l,L]$, $0<l\le L$. Constants depending on $y$ may be removed first. The normalized approximant predicts
+\[
+ h_m(y)=\frac{\E[f w_y\mid y]}{\E[w_y\mid y]} .
+\]
+By conditional Cauchy--Schwarz,
+\[
+ |h-h_m|^2\le\eta\,\Var(f\mid y),\qquad
+                      \eta=\frac{(L-l)^2}{4Ll}.                   \tag{5}
+\]
+Indeed the variance of a variable in $[l,L]$ with mean $t$ is at most $(L-t)(t-l)$. Divide by $t^2$ and maximize. If the \emph{inverse} likelihood ratio has the bounds, take the reciprocal interval, with unchanged $\eta$.
+
+Assume every such $h_m$ lies in a common closed linear span $\mathcal F$ containing constants. Denote by $\rho_{\mathcal F}$ the maximal correlation with readings of $Y$ in this span. Orthogonal projection gives
+\[
+ \|h\|^2\le\rho_{\mathcal F}^2+\eta(1-\|h\|^2),\qquad
+ \boxed{\rho^2\le\frac{\rho_{\mathcal F}^2+\eta}{1+\eta}.}          \tag{6}
+\]
+Use the true joint law for all norms. The approximation supplies a competitor for the projection, without changing the measure in the estimate.
+
+\sub{What a finite span costs}
+If $F$ is a column of basis readings, the squared visible angle is the largest generalized eigenvalue of $\Cov(\E[F\mid X])$ against $\Cov(F)$ on its support. Neither conditioning nor projection requires an estimate on derivatives. The certificate still needs this matrix comparison.
+
+
+\pagehead{CCCXCVII \quad / \quad 3}{The same reduction survives clipping}
+Write $d_{\mathcal C}(u)$ for (1) with tests restricted to $\mathcal C=\{\op{clip}_{[-1,1]}v:v\in\mathcal F\}$. A uniform threshold shift, with no fixed additive error, is
+\[
+                  \boxed{d_n(u+\eta/(4u))\le d_{\mathcal C}(u).}     \tag{7}
+\]
+Here $\eta$ is the same as in (5). This matters when the defect must vanish on refinement.
+
+\sub{Proof}
+For any $|g|\le1$ put $b_0=\E g$, $f=\E[g-b_0\mid X]$ and $h=\E[f\mid Y]$. On the unit box use the quadratic
+\[
+ T(v)=2\langle v-b_0,h\rangle-\|f\|^2-u\|v-b_0\|^2.
+\]
+At $g$ this equals the defect before taking a supremum. For any $v$, completing the square in $f$ and centering $v$ shows that $T(v)$ is no larger than the defect of $v$. Replace $h$ by $h_m$ and maximize to obtain $v_*=\op{clip}(b_0+h_m/u)$. The quadratic loss from this maximum is at least $u\|g-v_*\|^2$. Thus
+\[
+ T(g)-T(v_*)\le2\langle g-v_*,h-h_m\rangle-u\|g-v_*\|^2
+                                      \le\|h-h_m\|^2/u.
+\]
+Since $\langle g-b_0,h\rangle=\|f\|^2$, with $s=\|f\|^2/\Var g$ we get $\|f\|^2-\|h\|^2\le s(1-s)\Var g\le\Var g/4$. Use (5), treating constants separately, to get (7).
+
+\status{Thus one can fix a truncation tolerance such that $u+\eta/(4u)<1/2$. It suffices for the clipped defect to vanish in (2). The clipping is essential to this proof.}
+
+\pagehead{CCCXCVIII \quad / \quad 1}{Truncate only the last fine time step}
+Use a finite Wilson lattice with normalized trace potential $\varphi(g)=e^{\beta\Re\tr U(g)/d}$, $\beta\ge0$, $U$ a $d$-dimensional unitary representation. In $\mu_{a,y}$ all ground-state factors cancel. Keep the entire left slab, intermediate spatial weights and all but the last time layer exact. The last spatial half weight depends only on $y$ and cancels.
+
+In that layer there are $D$ temporal faces indexed by the spatial links. Multiply each factor by $e^\beta$ and put $t=\beta(1+\Re\tr U(g)/d)\in[0,2\beta]$. Replace $e^t$ by $\sum_{k=0}^m t^k/k!$. The relative factor on a face is at least the probability that a Poisson variable of mean $2\beta$ is at most $m$. Positive integration therefore preserves the interval
+\[
+           [l,L]=[(1-\Pr\{{\rm Pois}(2\beta)>m\})^D,1].
+\]
+For $0<\epsilon<1$, Markov's inequality on $2^{\rm Pois}$ gives
+\[
+        (m+1)\log2\ge 2\beta+\log(D/\epsilon)
+        \quad\Longrightarrow\quad l\ge1-\epsilon.                \tag{8}
+\]
+This holds for any stride $b$ and arbitrary spatial interactions on all slices.
+
+\sub{The actual feature space}
+After integrating all earlier links, a numerator is polynomial of degree at most $m$ in the matrix entries and their conjugates on each final link. The denominator $Q_m(y)>0$ is the same integral for $f=1$. Take the gauge-averaged span divided by $Q_m$. Its members are functions on the final slice and the span depends on the left pin. The right return controls the law used to evaluate (6) or (7). One can average the numerator and denominator before division whenever the true conditional is invariant under that symmetry.
+
+\status{Degree per link is controlled. Neither the dimension of the product span nor the cost of evaluating its moments is controlled uniformly by (8).}
+
+\pagehead{CCCXCVIII \quad / \quad 2}{Use the vertex constraint before paying for a tail}
+Consider an even cubic spatial torus. Orient the links from the black to the white sublattice, reversing coordinates as needed. Condition on all white temporal connectors in the last fine layer. The black connectors can now be integrated separately. Each vertex contributes one star of $d_*=6$ incident links. Absorb the white connectors into one set of arguments by Haar translations.
+
+For a star the kernel is the product central convolution by $\varphi$ on the links followed by averaging simultaneous left gauge translations. These operations commute. Use the real normalized character of a representation with no trivial constituent, realifying by $U\oplus\bar U$ if necessary. The power series of the exponential has nonnegative character coefficients. Truncate each link to irreducibles whose first occurrence in these tensor powers has degree at most $m$. The projection commutes with both operations. The omitted kernel is positive semidefinite, and by right translation has constant diagonal $D_m$. Hence its absolute value everywhere is at most $D_m$. The original star is at least one by Jensen and the vanishing Haar average of the character.
+
+\sub{A degree constraint}
+A representation of length $j>m$ on one edge needs at least $j$ tensor factors. The other incident representations must contain its dual in their product for a singlet to survive. The generator is self-dual, so they require at least $j$ more factors. Each normalized character integral contributing to the diagonal is at most one. Thus
+\[
+     D_m\le \sum_{k\ge 2m+2}\frac{(d_*\beta)^k}{k!}
+                  \le e^{2d_*\beta}2^{-2m-2}.
+\]
+For $s$ black stars and $D_m<1$ the factors lie in $[1-D_m,1+D_m]$ relative to the true stars. Positive integration over the remaining variables gives
+\[
+                     \eta\le\sinh^2(s\,\artanh D_m).              \tag{9}
+\]
+All earlier time steps are still exact. The all-link Taylor argument remains available on nonbipartite slices.
+
+\pagehead{CCCXCVIII \quad / \quad 3}{A rational bound on a full spatial slice}
+For fundamental $\mathrm{SU}(2)$ write $j$ for the highest weight, with physical spin $j/2$. Let $a_{r,j}$ be the multiplicity of $j$ in the $r$th tensor power of the doublet. Start from $a_{0,0}=1$ and zero elsewhere. Then
+\[
+                     a_{r+1,j}=a_{r,j-1}+a_{r,j+1}
+\]
+with negative indices zero. At Taylor order $k$, mark one edge with $r$ factors. All remaining factors can be assigned to the other $d_*-1$ edges. To produce an invariant they must have the same total representation as the marked edge. A union bound over marked edges gives
+\[
+ D_m\le d_*\sum_{k=0}^{J}\frac{(\beta/2)^k}{k!}
+ \sum_{r=0}^k\binom kr(d_*-1)^{k-r}
+       \sum_{j>m} a_{r,j}a_{k-r,j}
+       +\frac{(d_*\beta)^{J+1}}{(J+1)!(1-d_*\beta/(J+2))}.
+\]
+Here $J+2>d_*\beta$. For spatial side 32, $\beta=14/5$, $J=96$ and $m=13$, exact rational summation yields
+\[
+ D_{13}<1.19\,10^{-6},\qquad s=16384,\qquad
+                              \boxed{\eta<0.00038.}               \tag{10}
+\]
+For the last step use $w=sD_m/(1-D_m^2)<.02$, then $\sinh w\le w/(1-w^2/6)$ by the series. An independent fusion calculation checks low orders in the source bundle.
+
+\sub{Interpretation}
+At $u=.45$, (7) moves the threshold by less than $.000212$. This is an error allowance for replacing tests by clipped spin functions on a full interacting spatial slice. It says nothing by itself about how large their defect is. The bound concerns every positive integer stride at this cutoff. To follow a new volume and coupling, recompute $m$ or use (8).
+
+\pagehead{CCCXCVIII \quad / \quad 4}{Compare calculations on two coupled plaquettes}
+As a finite check use two adjacent squares with a common edge and gauge group $\Z/29$. Electric coupling is $2.8$, magnetic coupling $.27$. The one-step transfer on the two holonomies is a central convolution between the magnetic half weights. If $a_i$ are the Fourier coefficients of the single-link electric weight normalized to $a_0=1$, its multipliers are
+\[
+                        a_i^3a_j^3a_{i-j}.
+\]
+There are three private links per loop. The signed difference runs through the shared link. Direct summation over the common link checks the formula.
+
+In a seven-step bridge use pins $(1,2)$ and $(9,4)$. Compute the singular values of the joint law divided by the square roots of its marginals. The squared angle is $.143768943$ to nine places. For an additional cut project the exact convolution onto the indicated currents. The removed kernel is positive semidefinite. Divide its diagonal by the minimum of the retained kernel to bound the relative error $\epsilon'$ against the latter. Use $\eta=\epsilon'^2/(1-\epsilon'^2)$ when $\epsilon'<1$.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Rule & Modes & Visible squared angle & Upper bound (6)\\ \midrule
+Taylor, degree 2 & 19 & .143680 & .999999912\\
+Projection, degree 2 & 19 & .143769 & .203056153\\
+Projection, degree 3 & 37 & .143769 & .143897469\\
+Projection, degree 4 & 61 & .143769 & .143769001\\
+\bottomrule
+\end{tabularx}}
+
+\status{These are floating-point checks on an interacting finite model. The preceding bound (10) uses rational arithmetic on a different group and geometry. The small example shows how a loose entrywise estimate can overwhelm an accurate visible angle.}
+
+
+\pagehead{CCCXCIX \quad / \quad 1}{Detect a direction missed by local loops}
+On a periodic spatial torus let $H=Z(G)^3$ act by multiplying links crossing one cut in each direction by the corresponding center element. Each spatial plaquette is unchanged. Acting on both ends also preserves the temporal orbit integral. The normalized transfer therefore commutes with the orthogonal average $P$ over $H$.
+
+On an isotropic fundamental $\mathrm{SU}(2)$ lattice take the flat slice $x(t)$ with first-direction cut links equal to $\op{diag}(e^{i\phi},e^{-i\phi})$, $t=2\cos\phi$, and the rest identity. The first center flip $z$ takes $x(t)$ to $x(-t)$ up to gauge. Set $X=c=x(0)$. Then the law of $Y$ is $z$-invariant and
+\[
+           \left.\partial_t\log K(x(t),Y)\right|_{t=0}
+\]
+is odd under $z$. Contractible loops and all their products are even.
+
+\sub{Nonvanishing at every positive coupling}
+Write the raw one-step operator as $T=M Q D M$ where $M$ is the half magnetic weight, $Q$ the site gauge projector and $D$ the product of central convolutions. On a simple fundamental winding trace $W$ one has $T(M^{-1}W)=c_1 M W$ with $c_1>0$ by the positive fundamental multiplier. The derivative on the flat path is nonzero. All the central multipliers $I_{j+1}(\beta)/I_1(\beta)$ after normalization are positive. Thus $T$ is injective on invariant functions and $T^{b-1}$ has dense range there. The derivative of evaluation after one step is a bounded functional by smoothness, so it cannot vanish on that range. Ground-state differentiation contributes zero at the symmetric point.
+
+\status{The entire directional variance is missed there. It remains positive after projecting away all even functions in a neighborhood, by continuity of the two-point orbit variance with strictly positive density. This supplies no uniform lower bound as the cutoff changes.}
+
+\pagehead{CCCXCIX \quad / \quad 2}{Change the sector before trying to fit it}
+Let $K_+=KP$, $d=|H|$, $Z_+=\tr(PK^N)$. The new kernel is strictly positive and positive semidefinite, with $Z_+\le Z$. Use only bounded local probes whose spatial supports avoid the cuts at sufficiently large volume. On every bounded time slab their readings are invariant under a simultaneous twist. Center sectors and twisted partition functions have a long history [4]. Here we compare the laws of a whole history of local readings.
+
+Insert a uniform group variable at each seam as a reference measure before weighting by the transfer density. Integrating these variables produces $K_+$. Within each slab align adjacent representatives by the accumulated twists. The values of the probes do not depend on the starting alignment. Their insertion kernels are correspondingly averaged at the boundary and are dominated by the neutral slab kernel times their supremum. Reflection gives the adjoint.
+
+\sub{Conditioning restores the original ring}
+For a fixed collection of twists, translate integration variables on successive slices. Only the net twist remains. On the event of identity net twist this change of variables gives the untwisted law, including the readings. The event has weighted probability
+\[
+                       Z/(d Z_+)\ge 1/d .
+\]
+Hence the original reading law is dominated by $d$ times the neutral reading law. The twists need not be independent under the weighted law.
+
+For a finite check take a temporal winding tube with four links, $\beta=10$, zero trace at the two pins around a segment with one incoming and five outgoing steps. Character quadrature gives directional variance $.35001115$, zero projection onto the even functions and $.34886730$ captured by the first winding trace. This illustrates the effect of the quotient in a separate anisotropic model.
+
+\status{Domination of probabilities alone would not give an ordering of signed reflected covariances. The next step is needed to pass the gap.}
+
+\pagehead{CCCXCIX \quad / \quad 3}{Pass the neutral estimate to the original fields}
+Assume (2) for $K_+$ on the selected lattices. By [2], (3) follows for all bounded, fixed-width neutral insertions, including finite products. Use blocks of width $W$ carrying the chosen probe and its reflected conjugate. Along any common subsequence take weak limits of all finite distributions of the bounded readings on integer blocks. Compactness gives the limiting processes $\mu,\mu_+$ for the original and neutral laws. Fixed finite windows fit for large $N$ without requiring divisibility. Both laws are stationary and reflection invariant, with reflection acting on the two recorded coordinates.
+
+By domination the density $R=\dd\mu/\dd\mu_+$ lies in $[0,d]$, invariant under translation and reflection almost everywhere. Approximate $\sqrt R$ in $L^2(\mu_+)$ by continuous cylinder functions $B_l$ bounded by $\sqrt d$. Translate each far enough into positive time. Invariance of $\sqrt R$ preserves the approximation. For any bounded positive-time word $A$, block shift $T$ and conjugating reflection $\Theta$,
+\[
+ \E_\mu[(\Theta A)T^j A]
+       =\lim_{l\to\infty}\E_{\mu_+}[(\Theta(AB_l))T^j(AB_l)].
+\]
+Indeed $(\Theta B_l)T^j B_l\to R$ in $L^1$ by Cauchy--Schwarz. Each approximating word is fixed before taking the lattice limits. Continuous cylinder functions can also be uniformly approximated by polynomials on the compact reading range.
+
+The second-difference inequality passes through this limit with factor $\theta^{Wj}$ for $j$ blocks. The spectral variable is now $e^{-WE}$. Excluding $(\theta^W,1)$ excludes the very same open energy interval. The field passage on p.~3 then applies.
+
+\status{This argument allows different invariant components. It does not infer a gap for charged winding states. For groups with trivial center this reduction is the identity. It requires that the bounded representatives can be placed away from the cuts.}
+
+
+\pagehead{CD \quad / \quad 1}{Keep the first anchor when measuring the loss}
+This is a separate route to (2) using the genuine transfer at a fixed number of strides. Write $U_n=\sup_{a,c}\rho^2$ at bridge length $n$. Starting at $g_1=f(X_1)$ define, for each successive interior site,
+\[
+ \begin{aligned}
+ g_{i+1}&=\E[g_i\mid X_{<i},X_{i+1}],\\
+ A_i&=\E|g_i-g_{i+1}|^2,\qquad B_i=\E\Var(g_i\mid X_{<i}).
+ \end{aligned}
+\]
+The pins are implicit. The shorter conditional kernel at $i$ depends only on the two flanking anchors. Thus $A_i$ involves at most the first $i+1$ sites. Each comparison of these $A_i$ on every bridge of length $m$ integrates to the same comparison at every $n\ge m$ by conditioning on $X_m$.
+
+\sub{The missing variance term}
+Given the prefix let $T_i$ predict from functions at $i$ onto functions at $i+1$, $P_i=T_i^*T_i$ on centered functions and $v$ the conditionally centered $g_i$. In each fiber,
+\[
+ B_i:\|v\|^2,\qquad A_i:\langle v,(I-P_i)v\rangle,\qquad
+ B_{i+1}:\langle v,P_i(I-P_i)v\rangle.                            \tag{11}
+\]
+The colon here denotes the expression to average. For the last identity subtract the squared prediction onto the enlarged prefix, $\|P_i v\|^2$, from $\|T_i v\|^2$.
+
+Consequently $\sup_f B_2/A_1=\rho^2$ by spectral calculus, since the spectrum on nonconstants is below one at each strictly positive compact cutoff. Ratios omit zero denominators.
+
+\status{A first attempt used $B_i=A_i+B_{i+1}$. This loses $\|P_i v\|^2$ because the conditioning has changed. The corrected recursion below retains that loss.}
+
+\pagehead{CD \quad / \quad 2}{A hierarchy of short tests}
+Choose $k\ge1$, $m\ge k+2$ and $0<u<1/2$. Assume $U_j\le u$ for $m-k\le j<m$ with $m-k\ge3$. Require on every length-$m$ bridge, for all $f$,
+\[
+ \boxed{\sum_{i=2}^k\frac{A_i}{(1-u)^{i-2}}
+           +\frac{A_{k+1}}{(1-u)^k}\le u A_1.}                    \tag{12}
+\]
+Then $U_n\le u$ for all $n\ge m$. Indeed, induct on $n$. For $2\le i\le k+1$ the remaining bridge length $n-i+1$ is already controlled. On $0\le t\le u$,
+\[
+       1\le(1-t)+\frac{t(1-t)}{1-u},\qquad 1\le\frac{1-t}{1-u}.
+\]
+By (11), $B_i\le A_i+B_{i+1}/(1-u)$ and $B_{k+1}\le A_{k+1}/(1-u)$. Substitute back, use (12) integrated at $X_m$, and take the supremum of $B_2/A_1$.
+
+\sub{Compare the first test with [2]}
+At $k=1$ the comparison is $A_2/A_1\le u(1-u)$. Put $Z'=X_3$, $C=\E\Var(g_2\mid Z')$ and $D=\E\Var(f\mid Z')$. Then $A_1=D-C$. The earlier test used $C/D$. Predict $g_2$ from $X_1,Z'$ by
+\[
+       \E[f\mid Z']+(C/D)(f-\E[f\mid Z']).
+\]
+Its error is $C-C^2/D$ by the reverse Markov property. Thus $A_2/A_1\le C/D$. The new comparison can pass when the earlier one fails.
+
+\pagehead{CD \quad / \quad 3}{Tensorization and finite evaluation}
+View $G_i=\E|g_i|^2$ as a positive form on the original readings of $X_1$, with its probability inner product. Then $G_1=I$, $G_i\ge G_{i+1}$ and $A_i=G_i-G_{i+1}$. For independent product systems the prediction operators tensor, hence so do the $G_i$. For any nonnegative weights $w_i$ the best constant of
+\[
+                    \sum_{i\ge2} w_i A_i\le c A_1
+\]
+is the maximum of the factor constants. Telescope each difference of products using $G_{i+1}$ on earlier factors and $G_i$ on later factors. Upper bound these by $G_2$ and $I$, respectively. Sum the component inequalities and telescope the difference between $I$ and the product of the $G_2$. Readings on one factor prove necessity.
+
+\sub{Compute the forms recursively}
+For finite state sets use ordinary coordinate matrices for the unnormalized quadratic expressions with probabilities included. Let $T_a f(y)=\E[f(X_1)\mid a,X_2=y]$. Then
+\[
+ A_{i+1}^{n,a,c}=T_a^\top
+     \left[\sum_x\Pr(X_1=x\mid a,c) A_i^{n-1,x,c}\right]T_a.
+\]
+The first form is the mean conditional covariance matrix of the indicator vector of $X_1$ given $Y$. The formula follows by conditioning on $X_1$ after the first prediction. For a fixed list of lengths only polynomially many matrices in the state count and length need be formed.
+
+\status{This avoids enumerating prefixes. The state count can itself be exponential in the spatial volume, and the compact-link law needs an additional approximation argument before finite matrices suffice.}
+
+\pagehead{CD \quad / \quad 4}{A strict improvement at a fixed stride}
+Consider the two strictly positive definite raw transfers
+\[
+ T_s=\begin{pmatrix}17/2&5/2&5\\5/2&1355/38&1\\5&1&50/3\end{pmatrix}
+                 -sI,\qquad s=0,1.
+\]
+Their positive Perron vector is $(4,38,3)^\top$ with eigenvalue $36-s$. Use its ground-state transform. One can compute all bridges directly with the raw matrix.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Comparison & $s=0$ & $s=1$\\ \midrule
+$C/D$, lower bound at every length & $.255$ & $.259$\\
+$A_2/A_1$, lower bound at every length & $.2491$ & $.2522$\\
+Startup upper bounds & $U_{10}<.45952$ & $U_{11}<.42075$, $U_{12}<.40346$\\
+Passing test & $A_2/A_1<.2496$ at $m=11$ & $(A_2+A_3/.55^2)/A_1<.43986$ at $m=13$\\
+Chosen $u$ & $.48$ & $.45$\\ \bottomrule
+\end{tabularx}}
+
+The lower bounds refer to the worst pins and readings. Use the Perron vector in place of the last pin. For every length this integrates a mixture of the fixed right pins with the same law of the first three anchors. The forms in the ratios involve only those anchors and their backward kernels. An inequality holding for all pins must hold for the mixture. The supplied rational determinant checks remove the constant direction and compare two-by-two matrices, with independent direct enumeration for the initial losses.
+
+\status{For $s=1$ even the improved one-step comparison fails at every length because $u(1-u)\le1/4$. Taking one more conditional prediction succeeds on the same transfer. This is a finite strict improvement, not a Wilson continuum estimate.}
+
+\pagehead{CD \quad / \quad 5}{Apply the same recursion to the nonlinear force}
+One can start (12) directly at the denominator in (4). Set $A_1=\E|L_Y h(X)|^2$ and $g_2=L_Y h(X)$. Then $B_2=\E\langle\nabla h,V\nabla h\rangle$. From site 2 onward use the same prediction rule. The first two losses are
+\[
+ \begin{split}
+ A_2&=\E\Var(\nabla h(X)\cdot\dd_x\log K(X,Y)\mid X,X_3),\\
+ A_3&=\E\Var(\nabla h(X)\cdot\dd_x\log K^2(X,X_3)\mid X,Y,X_4).
+ \end{split}
+\]
+For $A_3$, differentiate the convolution over $Y$ given $X,X_3$. Its log derivative is the conditional mean of the first score. Terms depending only on $X$ cancel. The second conditioning still includes $Y$ in the predictor's prefix.
+
+If (12) holds with these forms on fixed length $m$ and the same startup angle bounds, the proof using (11) gives $B_2\le u A_1$, which is (4). The Poisson argument gives the next angle bound and the induction closes.
+
+\sub{The cost of this version}
+For $k=2$ it suffices to compare $A_2+A_3/(1-u)^2$ to $u A_1$. Both variances are midpoint calculations on the actual kernel, including nonlinear interactions. The enclosing expectation uses the short bridge. This route avoids a separate spatial variance assumption when the short test succeeds.
+
+\status{The high-frequency example on p.~4 still applies to this differentiated version. Test the loss of the actual predictions first when working with a finite transfer.}
+
+
+\pagehead{CDI \quad / \quad 1}{An ordered spatial comparison}
+Return to a single pair $X,Y$. Reveal spatial blocks $X^{(i)}$ of $X$ in any fixed order. Put $\mathcal A_i=\sigma(X^{(1)},\ldots,X^{(i)})$. For a centered reading $f(X)$ set
+\[
+ f_i=\E[f\mid\mathcal A_i]-\E[f\mid\mathcal A_{i-1}],
+ \qquad H_i=\E[f_i\mid\mathcal A_{i-1},Y].
+\]
+Then $\E[\sum_i H_i\mid Y]=\E[f\mid Y]$. Thus a sufficient signed Gram comparison is
+\[
+                      \|\sum_i H_i\|^2\le u\sum_i\|f_i\|^2.        \tag{13}
+\]
+One can retain an additive error only on bounded predictors. Indeed, for $f=\E[g-\E g\mid X]$,
+\[
+ \|f\|^2-u\Var g
+    =2\langle g-\E g,\sum_i H_i\rangle-\|f\|^2-u\Var g
+    \le u^{-1}\|\sum_i H_i\|^2-\|f\|^2 .
+\]
+All quantities use the actual law. This is the distinction between the individual losses and their aggregate in Appendix I of [6]. Here the cross terms of the predicted increments need not vanish.
+
+\sub{A matrix test}
+If $\|H_i\|\le p_i\|f_i\|$ and $|\langle H_i,H_j\rangle|\le c_{ij}\|H_i\|\|H_j\|$, take $c_{ii}=1$. The top eigenvalue of $(p_i c_{ij}p_j)$ suffices for $u$. One can keep the exact Gram operator when signs matter. The direction of this reveal can be reversed. In particular one may use spatial readings of the spin features on the $Y$ side of (6).
+
+\pagehead{CDI \quad / \quad 2}{A correlated sign chain tests the dimension cost}
+Let $Y$ be a stationary fair sign chain of length $d$ with transition $(1+t y_i y_{i+1})/2$, $|t|<1$. Conditional on $Y$, draw independent $X_i$ with emission probabilities $(1+p x_i y_i)/2$, $0<p<1$. With $m_i=\E[Y_i\mid\mathcal A_{i-1}]$ any real increment has form
+\[
+ f_i=a_i(X_{<i})(X_i-pm_i),\qquad H_i=p a_i(X_{<i})(Y_i-m_i),
+\]
+where the last expression means $p$ times the prefix coefficient times the centered sign. Hence $\|H_i\|\le p\|f_i\|$.
+
+For $i<j$, conditioning on $\mathcal A_{j-1}$ inserts only one-site fields in the sign chain. Its adjacent forward regression slope is $t(1-a^2)/(1-t^2a^2)$ for some message $a\in[-1,1]$, by taking the difference of $(a+ty)/(1+aty)$ at the two signs and dividing by two. Reverse slopes obey the same bound. Multiplying along the chain in both directions and taking the geometric mean bounds the conditional correlation by $|t|^{j-i}$.
+
+Since $H_j$ has conditional mean zero and further conditioning can only reduce the earlier variance on average, Cauchy--Schwarz now gives $c_{ij}=|t|^{|i-j|}$. The row sum in (13) yields
+\[
+                         \rho^2\le p^2\frac{1+|t|}{1-|t|}.
+\]
+At $p=1/4, |t|=1/2$ this gives $3/16$ for every length. For six sites direct computation gives $\rho^2\simeq.1377275$ and a signed Gram bound $.1400611$.
+
+\status{This calculation keeps the correlations produced by the evidence. A bound on a prescribed class of Wilson posterior correlations is still needed to use the same comparison there.}
+
+\pagehead{CDI \quad / \quad 3}{A second comparison by changes of density}
+Write $\pi_i$ for the posterior law of $Y$ after revealing $i$ spatial blocks, $r_i=\dd\pi_i/\dd\pi_{i-1}$. At finite cutoff suppose these ratios are bounded away from zero. Define $Z_i=f_i/r_i$, $Z=\sum_i Z_i$. Cancellation of the conditional likelihood gives
+\[
+ \E[Z_i\mid\mathcal A_{i-1},Y]=0,\qquad
+ \E[Z_i\mid\mathcal A_i]=f_i.
+\]
+Thus the $Z_i$ are mutually orthogonal and $\E[Z\mid Y]=0$. Write $\E[Z\mid X]=(I+A)f$, where $A$ is strictly lower triangular on the martingale levels, and
+\[
+ \|Z\|^2=\|f\|^2+\langle f,B f\rangle,\qquad
+ \langle f,B f\rangle=\sum_i\E\big[f_i^2\chi^2(\pi_{i-1}\Vert\pi_i)\big].
+\]
+For $f=\E[g-\E g\mid X]$ test $f-(1-u)Z$ against $g-\E g$ and complete the square. This gives
+\[
+ \|f\|^2-u\Var g\le
+ \frac{1-u}{u}\langle f,[(1-u)B-uI-A-A^*]f\rangle .
+\]
+Only the positive excess on the bounded predictors need vanish. No triangular inverse has been charged.
+
+For a single block $A=0$. At the zero pins of p.~4 the maximum $\chi^2$ is $(1-p^2)^{-1/2}-1$, by integrating the reciprocal of $1+p\sin(kx)\sin(ky)$. The resulting squared angle bound $1-\sqrt{1-p^2}$ is independent of frequency. It is below $.032$ even at $k=128$ for $p=1/4$.
+
+\status{A reciprocal density can itself have large tails. Equations (7), (12) and (13) are alternatives that do not require these reciprocal moments.}
+
+
+\pagehead{CDII \quad / \quad 1}{A second use of the endpoint geometry}
+The short-interior counterexample of [2] shows that two pins can determine the whole intervening path while arbitrarily slow modes survive. We now put a price on that joint determination. Unlike (2), the following route fixes the interior length before either lattice limit.
+
+Take the reflected bounded pair $F,G_j$ of width $W$, each bounded by one. In a window of length $n=L+W+R$, put $F$ at $L$, $G_j$ at $L+W+j$. Write $B=(X_0,X_n)$ and $H(B)=\E[F\mid B]$. Use ordinary products with conjugation absorbed into $F$. The first hypothesis is
+\[
+        \lim_{n\to\infty}\limsup_*\E d_n(X_0,X_n;u)=0 .            \tag{14}
+\]
+The second hypothesis, for these readings, is that $H$ admits approximations
+\[
+ \widetilde H(a,c)=\langle U(a),V(c)\rangle,\qquad
+ \|U\|_\infty\|V\|_\infty\le e^{.02 L},                           \tag{15}
+\]
+with $\limsup_{L\to\infty}\limsup_{R\to\infty}\limsup_*\E|H-\widetilde H|=0$. Use Hilbert norms and actual pin probabilities. It suffices to take arbitrary finite dimension, varying at every cutoff. This is a factorization norm, often called $\gamma_2$, and differs from the mean width in [6].
+
+\sub{Claim}
+Under (14)--(15), every ordered limit of $C_j=\E[F G_j]$ satisfies (3). It suffices to prove this for each fixed accuracy with the same $u$. The proof uses the available exponential factorization budget only on the pins. The moving slab itself can have arbitrary fine internal dependence.
+
+\status{The hypothesis concerns approximation in mean under the sampled pins. Joint determination with exponentially high cost beyond the stated allowance is left unresolved.}
+
+\pagehead{CDII \quad / \quad 2}{What remains after conditioning}
+Let $t=L+W$, $k=t+j$, $j\ge1$. Predict $G_j$ successively through the anchors $X_i$ up to $k$, conditional on the pins. Set $g_i=\E[G_j\mid B,X_i]$ and $v_i=\E\Var(g_i\mid B,X_{i-1})$. The Markov property gives martingale increments with total squared size at most one. For $i<k$, (1) applied to $g_{i+1}$ gives
+\[
+ v_i\le z v_{i+1}+\frac{2}{1-u}\E d_{n-i+1}(X_{i-1},X_n;u),
+              \qquad z=u/(1-u).
+\]
+This follows because the variance of the test given $B,X_{i-1}$ averages to $v_i+v_{i+1}$. The factor two allows complex readings. Iterate $j$ times and sum for $i=1,\ldots,t$. At fixed $L,j$ there are only finitely many errors. They vanish as $R\to\infty$ after the ordered lattice limits by translation invariance and (14). Hence $\sum_{i\le t} v_i$ has upper limit at most $z^j$.
+
+Conditional independence at $X_t$ now bounds $|\E[(F-H)G_j]|$ by the square root of this sum. Take any fixed subsequential moment limit $C_j$. By diagonal extraction, keeping that limit and then increasing $R$ before $L$, the predictor terms have a bounded bilateral limit
+\[
+ b_j=\lim \E[H G_j],\qquad j\in\Z,\qquad
+              |C_j-b_j|\le\theta^j \quad(j\ge1).                 \tag{16}
+\]
+For negative shifts use the predictor alone. It does not require disjointness from the old $F$. For each fixed $L$ take the lattice sizes and $R$ large enough to control all the finitely many translations needed below. The error of replacing $H$ by (15) costs at most its mean absolute error at every simultaneous shift of both pins.
+
+\pagehead{CDII \quad / \quad 3}{Move one pin at a time}
+Keep the insertion $G$ fixed and denote by $P(i,j)$ the approximated predictor correlation with the two pins moved backwards by $i,j$ strides. Its diagonal is the translated predictor sequence. Put $\Gamma=\|U\|_\infty\|V\|_\infty$. For one moving coordinate absorb the other pin and $G$ into a single contiguous vector insertion $A$ of width $w$. The moving pin is a vector multiplication operator $D$. In component notation the correlation has form
+\[
+         Z^{-1}\sum_l\tr(D_l K^{a+s} A_l K^{c-s}),\qquad a+c+w=N.
+\]
+Reverse orientation if needed, taking $c$ on the long outside arc. We have $\|D(x)\|\le\|U\|_\infty$ and $\|A(x,y)\|\le\|V\|_\infty K^w(x,y)$, or the exchanged bounds.
+
+In a real eigenbasis expand with weights $p_v^{a+s}p_u^{c-s}$. The absolute sum is bounded by $\Gamma$ after division by $Z$. Indeed split the exponents on the two squared factors in Cauchy--Schwarz as
+\[
+ \begin{array}{c|cc}
+ & p_v & p_u\\ \hline
+ |(D_l)_{uv}|^2 & a+s & c-s+w\\
+ |(A_l)_{vu}|^2 & a+s & c-s-w .
+ \end{array}
+\]
+Each sum over $l,u,v$ is a reflected trace. Bound the inner product of the two vector readings along reflected paths by their norms. Both traces have exactly one period of transfer factors.
+
+Take $M=\lceil L/2\rceil$. With $R$ and then $N$ sufficiently large for fixed $L$, these splits are valid at $s=\pm M$ about every placement within $L/4$ of each original pin. The shorter gap is still positive. Constants are independent of the number of components.
+
+\pagehead{CDII \quad / \quad 4}{Filter out a whole frequency arc}
+For $1\le r\le M$ and $q>0$,
+\[
+ |q-1|^r\le(r/M)^r(q^M+q^{-M})
+\]
+by convexity of $q^{M/r}$ for $q\ge1$ and inversion otherwise. Apply this to the spectral ratio from the previous page. A pure $r$th forward difference in either pin costs at most $2\Gamma(r/M)^r$. Zero modes vanish in the gaps.
+
+Let $T$ be the shift of the diagonal sequence, $A=(2I-T-T^{-1})/4$. Write $\widetilde b$ for the approximated predictor at these finite parameters. The diagonal forward difference is $\Delta_1T_2+\Delta_2$ in the two pin variables. In its $2r$th power each summand has at least $r$ differences in one variable. Pay the pure bound there, and at most $2^r$ for the remaining differences. The sum of binomial coefficients cancels the normalization $4^{-r}$. Hence
+\[
+             |(A^r\widetilde b)_j|\le 2\Gamma(4r/L)^r .
+\]
+This applies also at the neighboring shifts needed for the following filter at fixed $j$. They require displacements at most $3m+|j|<L/4$ eventually, for $m=\lfloor L/20\rfloor$. Put
+\[
+       Q_m(A)=\sum_{r\ge\lceil3m/4\rceil}^{m}
+                          \binom mr A^r(I-A)^{m-r}.
+\]
+Since $I-A$ is an average, the filtered output is bounded by
+\[
+        2\exp(.02 L)\,2^m 5^{-3m/4}\ \longrightarrow\ 0 .        \tag{17}
+\]
+The allowance $.02$ lies below $(.75\log5-\log2)/20$. No optimization of this number is needed.
+
+\status{It would be incorrect to multiply the approximation error by the absolute coefficient sum of the filter. We test against smooth functions first.}
+
+\pagehead{CDII \quad / \quad 5}{From an arc to an energy interval}
+On the circle $A$ has symbol $\sin^2(t/2)$. For a smooth test $\phi$ compactly supported where this symbol exceeds $3/4$, $Q_m\phi\to\phi$ in $C^2$. Indeed the complementary binomial tail decays exponentially there. Differentiating the polynomial once or twice gives boundary binomial probabilities of orders $m-1,m-2$ times polynomial factors, also exponentially small. Two integrations by parts give convergence in Fourier $\ell^1$.
+
+Apply (17) first to the part of the pairing with $|j|\le L/40$. The estimate is uniform there. It remains to bound the contribution from the other shifts.
+
+\sub{The limit argument}
+Extend each approximant sequence periodically. On the diagonal it is bounded by $1+\E|H-\widetilde H|$ everywhere by simultaneous translation, even where the insertion crosses a pin. In the pairing move $Q_m$ onto $\phi$. Its product with $\phi$ has uniformly summable Fourier coefficients. Equivalently, to control the tail of the pairing with the filtered sequence, the convolution operator $Q_m$ has $\ell^1$ kernel norm at most $\sqrt{2m+1}$ by Parseval and $0\le Q_m\le1$. Rapid decay of the Fourier coefficients of $\phi$ makes the omitted tail negligible. Consequently the distribution with Fourier moments $b_j$ vanishes on this open arc.
+
+Write $B(z)=\sum_{j\ge0}b_j z^j$. Pairing that distribution with $(1-ze^{it})^{-1}$, using a cutoff near its support, continues $B$ off the reciprocal support on the unit circle. By (16), $\sum C_j z^j-B(z)$ is holomorphic for $|z|<1/\theta$. The moment transform $\int(1-zs)^{-1}\dd\mu(s)$ therefore continues across $(1,1/\theta)$ from both sides with identical values. The two sides connect around $-1$ through the missing arc without crossing the positive slit. Stieltjes inversion gives $\mu((\theta,1))=0$, proving (3).
+
+\pagehead{CDII \quad / \quad 6}{One way to pay the factorization cost}
+Consider one kernel insertion $F$ with $|F(x,y)|\le K^W(x,y)$ and put
+\[
+ B(a,c)=\frac{K^{L+W+R}(a,c)}
+       {\sqrt{K^{2L}(a,a)K^{2R}(c,c)}} ,\qquad
+ D(a,c)=\frac{(K^L F K^R)(a,c)}
+       {\sqrt{K^{2L}(a,a)K^{2R}(c,c)}} .
+\]
+Both admit Hilbert factorizations of cost at most one by normalized rows of $K^L,K^R$ and $\|F\|_{2\to2}\le1$. Also $|D|\le B\le1$ and $H=D/B$. Arbitrary separable Hilbert factorizations can be approximated by finite projections in mean at each cutoff.
+
+\sub{A sufficient overlap test}
+It suffices that $L^2B\to\infty$ in probability under the actual pins in the order of limits of (15). For fixed $c_0>0$ use $\tau=c_0/L^2$, $k=\lfloor L/100\rfloor$ and the Chebyshev polynomial
+\[
+ P(t)=\frac{T_k((1+\tau-2t)/(1-\tau))}
+                 {T_k((1+\tau)/(1-\tau))}.
+\]
+Approximate by $D(1-P(B))/B$, a polynomial times $D$. The error is at most one below $\tau$ and at most $2e^{-2k\sqrt\tau}$ above, by the hyperbolic cosine formula. All roots are in $[\tau,1]$ and $P(0)=1$. The absolute coefficient sum of $(1-P(t))/t$ equals $P(-1)-1\le e^{.018L}$ eventually, since $\ac(3)/100<.018$. Tensor products and direct sums give the same bound on factorization cost. Let $c_0$ grow after the limits, or diagonalize.
+
+\status{This sufficient overlap condition can fail even in simple large products. It is the conditional predictor that needs a low-cost factorization. The full denominator can include entirely unrelated degrees of freedom.}
+
+
+\pagehead{CDIII \quad / \quad 1}{Make the Wilson squares interact}
+The disjoint tubes of [2] had independent spatial factors. Here successive squares are coupled on each anchor slice, so that observing one holonomy changes the return law of its neighbors.
+
+In a four-dimensional lattice take a stack of $k$ parallel horizontal unit squares at different levels, with no repeated vertices. Retain the temporal plaquettes over their four edges at every fine time step with coupling $\beta$. At anchor times retain also the four spatial walls between successive squares, with coupling $\gamma$, and arbitrary fixed-in-time magnetic weights $e^{h_i x_i/2}$ on the squares, $x_i$ their holonomy traces. The stack is open. The walls may have $s\ge1$ spatial levels with no horizontal weights or temporal action on intermediate squares. Set all other couplings to zero. This is a sparse anisotropic Wilson action, allowing signed magnetic tilts.
+
+\sub{Exact reduction for $\mathrm{SU}(2)$}
+At each wall, integration of the four transverse links projects onto the gauge-invariant single-square space. Its orthonormal basis consists of characters $\chi_j$ of dimension $j+1$ with $\chi_1(x)=x$. As in [2], the normalized single-link multipliers are $I_{j+1}(\beta)/I_1(\beta)$. The four links and $b$ fine steps give
+\[
+ D_t(x,y)=\sum_{j\ge0}d_j\chi_j(x)\chi_j(y),\quad
+ d_j=\left(\frac{I_{j+1}(\beta)}{I_1(\beta)}\right)^{4b}.
+\]
+Write $D_s$ for the spatial version with $\gamma,s$. Transverse links of different walls are distinct. Integration of the intermediate traces composes the kernels by orthogonality. The reduced density uses semicircle measure on each trace and factors $D_t,D_s$ on the edges of the space-time rectangle, together with the magnetic tilts.
+
+\status{Given the retained traces, all remaining slice orientations and unused spatial links can be generated independently between anchor times. Thus the maximal correlation of the two full anchor slices equals that of the trace rows.}
+
+\pagehead{CDIII \quad / \quad 2}{Uniform bounds for the nonlinear remainder}
+Let $q=d_1$. The positive-series comparison in [2] gives $d_j\le q^j$. From $\sum_{j\ge0}z^j\chi_j(x)=(1-xz+z^2)^{-1}$ and $|\chi_j|\le j+1$ one obtains $|\chi'_j|\le\binom{j+2}3$ and $|\chi_j''|\le2\binom{j+3}5$ by differentiating and convolving. Thus for either wall with first multiplier at most $q$,
+\[
+ \begin{array}{ll}
+ |D-1|\le d=(1+q)/(1-q)^3-1, &
+ |D_x|\le A=2q(1+q)/(1-q)^5,\\
+ |D_{xx}|\le B=6q^2(1+q)/(1-q)^7, &
+ |D_{xy}|\le H=q(1+9q+9q^2+q^3)/(1-q)^7 .
+ \end{array}
+\]
+For $d<1$ the Hessian of $\log D$ is bounded above by $cI$ with $c=(B+H)/(1-d)$, dropping the negative square. The mixed derivative has absolute bound
+\[
+                  L(q)=H/(1-d)+A^2/(1-d)^2 .                     \tag{18}
+\]
+These are sums of nonnegative power series in $q$.
+
+\sub{The character hierarchy}
+For the temporal wall insert a variable $z$ in place of its actual $q_t$, keeping $d_j/q_t^j$ fixed. In $\partial_x\log D_t$, the order-$j$ coefficient is a polynomial of degree at most $j$ in $y$. The coefficientwise absolute bounds after differentiating in $y$ are those of $L(z)$, by expanding $1/D_t$ about one. Hence the degree-$m$ truncation gives a predictor in the first $m$ characters and a constant. The error has derivative bounded by
+\[
+       e_m=\sum_{j>m}[z^j]L(z)\,q_t^j
+                 \le L(R)(q_t/R)^{m+1},\qquad d(R)<1,\ R>q_t.    \tag{19}
+\]
+At zero coupling the force vanishes. Unlike a bound on the raw derivative of the full product, (19) concerns one scalar component.
+
+\pagehead{CDIII \quad / \quad 3}{Pay both parts under the interacting return}
+Take $q_t,q_s\le.01$. The negative log semicircle density on $(-2,2)$ has second derivative $(4+x^2)/(4-x^2)^2\ge1/4$. At most four walls meet each site. Linear tilts have zero Hessian. The negative log Hessian of every pinned interior rectangle is therefore bounded below by $\kappa I$ with
+\[
+                 \kappa=1/4-4c>.19847
+\]
+using $.01$ in the envelopes. The Brascamp--Lieb inequality [5] yields variance bounded by $1/\kappa$ times the mean squared gradient. Apply it first in interior boxes and pass to the endpoints by approximation.
+
+Fix $X=x$ and the right pin. Define $S_i=\partial_1\log D_t(x_i,Y_i)$ and use the $km$ features $\chi_j(Y_i)$, $1\le j\le m$. For their conditional mean $m_F$, covariance $\Sigma$ and Jacobian $J=\partial_x m_F$, differentiation and orthogonal projection give the earlier split
+\[
+       V=J^\top\Sigma^\dagger J+\E[R_Y R_Y^\top\mid x].           \tag{20}
+\]
+Potential terms depending only on $x$ drop out. For any unit vector $v$, apply the variance inequality on the entire pinned future to $v\cdot S$. Its gradient norm is at most $L(.01)$. For the residual use the predictor from (19), whose error has gradient norm at most $e_m$. Optimal projection is no worse. Thus
+\[
+  J^\top\Sigma^\dagger J\le\frac{L(.01)^2}{\kappa}I,\qquad
+               \E[R_YR_Y^\top\mid x]\le\frac{e_m^2}{\kappa}I.
+\]
+Apply the same variance bound to the marginal of $X$, by using a function of that row only. In (23) of [2] the two contributions before the final variance rearrangement are bounded by $L(.01)^2/\kappa^2$ and $e_m^2/\kappa^2$. These estimates are independent of stack length, bridge length and pins.
+
+\pagehead{CDIII \quad / \quad 4}{How much remains after each projection?}
+At $q_t=q_s=.01$ rational bounds on (18)--(19) give a response budget below $.004091$. The first four residual budgets are shown beside an independent numerical reading of the unscaled trace of the residual covariance.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}rXX@{}}
+\toprule
+Degree & Residual budget upper bound & Example residual trace\\ \midrule
+1 & $1.843\,10^{-4}$ & $4.661\,10^{-9}$\\
+2 & $2.194\,10^{-6}$ & $2.688\,10^{-13}$\\
+3 & $1.581\,10^{-8}$ & $1.580\,10^{-17}$\\
+4 & $9.200\,10^{-11}$ & $9.572\,10^{-22}$\\ \bottomrule
+\end{tabularx}}
+
+The example uses two squares, $b=4$, $s=3$, a six-step bridge, $x=(.3,.75)$, right pin $(-1.4,.9)$ and magnetic tilts $(1.3,-.8)$. Quadratures of orders 22 and 32 agree. The analytic upper bounds do not depend on this calculation. The total force was already bounded directly by $L(.01)^2/\kappa^2$ after the two variance comparisons. Adding features redistributes that price.
+
+\sub{The residual is genuine}
+At $x_i=0$ the score is odd in $y_i$. A zero residual with first-character features would force $\partial_1\log D_t(0,y)=a y$ by full support and independence of the expression from other coordinates. Multiply by $D_t(0,y)$ and compare the $\chi_{2j+1}$ coefficients to obtain
+\[
+                   (j+1)d_{2j+1}=a(d_{2j}-d_{2j+2}).
+\]
+The Bessel series gives $I_{n+1}(\beta)/I_n(\beta)\le\beta/(2(n+1))$. For fixed positive $\beta$ the ratio determining $a$ tends to zero as $j$ grows, whereas $j=0$ gives $a=d_1/(1-d_2)>0$. Thus the nonlinear part persists on an open set.
+
+\status{The matrix of the retained response still has to be bounded. Small residual variance alone cannot establish contraction.}
+
+
+\pagehead{CDIV \quad / \quad 1}{Let the spatial coupling be arbitrary and fixed}
+The rectangle curvature bound can fail at strong spatial walls. Work instead on a single spatial row conditioned on the two neighboring time rows. Let $R_s$ be an upper bound on $\max D_s/\min D_s$. It is finite for every fixed finite spatial wall coupling by strict positivity on a compact square. Assume $q_t\le .01$ and take $R_t=(1+d(.01))/(1-d(.01))$ for the temporal ratio.
+
+The row is an open chain. Write it as a product of single-site reference laws times nearest-neighbor factors in $[1,R_s]$, absorbing constant multipliers. Each reference law is a tilted semicircle times two temporal wall factors. Its scalar Poincar\'e constant is at most $c_0=4R_t^2$ by the tilt curvature and density comparison.
+
+\sub{A bound on a string of $r$ sites}
+For a contiguous conditional string of length $l\le r$, including possible endpoint fields from the fixed exterior, we claim the Euclidean Poincar\'e constant
+\[
+                            C_r=r c_0 R_s^8 .                      \tag{21}
+\]
+Take two independent string samples. Replace the first by the second one coordinate at a time. The squared sum of increments costs at most $r$ times the sum of their squares. Before each replacement exchange the already replaced prefixes of the samples. Only one spatial edge crosses the cut, so the density relative to two independent samples changes by at most $R_s^2$.
+
+Given both exteriors of the coordinate being replaced, its two laws each have density relative to the common reference between $R_s^{-2}$ and $R_s^2$. Comparing both to the reference costs $R_s^4$. The mean squared difference at the reference equals twice its variance. Apply the reference inequality, then pay $R_s^2$ to return the gradient integral to the first sample. The factor two cancels in the independent-copy variance formula. This proves (21), also when the string meets a fixed boundary.
+
+\pagehead{CDIV \quad / \quad 2}{Remove the row length from the bound}
+For a real row function $f$, let $v_i$ be the squared martingale increment norms under a left-to-right reveal. Pad the row deterministically on both sides. For each block of $r$ sites beginning at $i$, let $V_i=\sum_{j=i}^{i+r-1}v_j$, and let $B$ be the next site. Work conditional on the prefix before $i$.
+
+The maximal correlation between the block and $B$ is at most $\delta=1-R_s^{-2}$. Indeed, the joint law is a product of two measures times one crossing weight in $[1,R_s]$, then normalized. Its density relative to the two actual marginals is at least $R_s^{-2}$. Subtract this much product law. The remaining normalized coupling has the same marginals, proving the bound.
+
+Decompose the prediction given the block by first predicting with both block and $B$, then subtracting and adding the prediction through $B$ alone, always with the prefix included. The subtracted difference costs at most the square root of the average conditional block variance given its exterior. This follows by conditional independence of the remaining suffix and the block given $B$ and Jensen. Applying the angle to the other part gives
+\[
+ \sqrt{V_i}\le
+ \left(C_r\sum_{j=i}^{i+r-1}\E|\partial_j f|^2\right)^{1/2}
+                    +\delta\sqrt{V_i+v_{i+r}} .
+\]
+Take the $\ell^2$ norm in $i$ over all overlapping blocks. Each increment is counted $r$ times on the left and $r+1$ times in the last term. Thus a row Poincar\'e constant is
+\[
+                 C_*=\frac{r c_0 R_s^8}{(1-\delta\sqrt{1+1/r})^2},
+                   \qquad r=\lceil R_s^2\rceil .                  \tag{22}
+\]
+The denominator before squaring is positive by $\sqrt{1+t}\le1+t/2$. This bound is deliberately conservative but independent of the number of squares and the linear magnetic tilts.
+
+\pagehead{CDIV \quad / \quad 3}{Return through time to control the residual}
+Choose $q_t$ small enough that
+\[
+                        r_0=C_*L(q_t)<1/2.
+\]
+This is possible at every fixed positive finite temporal coupling by increasing the number $b$ of fine layers between magnetic slices in this sparse family. It changes the placement of the action. One cannot implement the same operation on the isotropic action by ignoring intermediate spatial terms.
+
+On a three-interval bridge both conditional rows have Poincar\'e constant $C_*$. For a centered unit canonical pair $\rho f(X)=\E[g(Y)\mid X]$, differentiation and the conditional inequality on $Y$ give
+\[
+ \rho^2\E|\nabla f|^2\le C_*L(q_t)^2(1-\rho^2).
+\]
+The conditional inequality in $X$ bounds the energy below by $(1-\rho^2)/C_*$. Thus $U_3\le r_0^2$. Smoothness of nonzero canonical functions follows from the conditional kernel. Put $u=(1-\sqrt{1-4r_0^2})/2$, treating zero coupling separately. Test (12) at $k=1,m=4$: $A_2/A_1$ is bounded by $C/D$ on p.~15 and that ratio by $U_3$ by conditioning on $X_3$. Therefore $U_n\le u$ for every $n\ge3$.
+
+For $Y$ given $X,c$ in a longer bridge, predict a reading of $Y$ from $X_3$. Its explained variance is at most $u$ times its original variance. Conditional on $X_3$ the row has constant $C_*$. Total variance yields a marginal constant $C_* /(1-u)$, also valid for length three. Applying it to the score residual in (19) gives
+\[
+              \boxed{\ \|\E[R_YR_Y^\top\mid X]\|_{\oo}
+                               \le C_* e_m^2/(1-u).\ }             \tag{23}
+\]
+\status{The spatial coupling need no longer be small in this family. The conclusion is a statement about an open stack with a sufficiently weak effective temporal wall. A cubic spatial network has many edges across a prefix cut.}
+
+
+\pagehead{CDV \quad / \quad 1}{Join spin truncation to repeated prediction}
+For the original bridge let $Tf=\E[f(X)\mid Y]$. With $A_1(f)=\E\Var(f\mid Y)$ define $W(v)$ as the left side of (12) started at $g_2=v(Y)$. This form uses every downstream conditional in the original law. Put $w_*=(1-u)^{-k}$. Telescoping the squared losses gives
+\[
+           0\le W(v)\le w_*\|v\|_{L^2(Y)}^2,\qquad
+           r=\sup_f\frac{\sqrt{W(Tf)}}{\sqrt{A_1(f)}}.
+\]
+A pass means $r^2\le u$. Let $\widetilde T$ use the finite conditional approximation (5). Define $\widetilde A_1$ by changing only $X\mid Y$ and keeping the original $Y$ marginal. Define $\widetilde r$ using $\widetilde T,\widetilde A_1$ and the \emph{same} $W$. If $\kappa=L/l$,
+\[
+ \boxed{r\le\sqrt{\kappa}\,\widetilde r+\sqrt{w_*\eta},\qquad
+       \widetilde r\le\sqrt{\kappa}\,(r+\sqrt{w_*\eta}).}           \tag{24}
+\]
+Indeed the normalized density ratio lies in $[1/\kappa,\kappa]$. Compare both conditional variances by minimization over constants. Apply the triangle inequality for $\sqrt W$ and use (5) for the difference of the two predictors. This proves both estimates even on nearly constant directions.
+
+\sub{A finite matrix at each pin}
+With adjoint relative to the modified $X$ marginal and unchanged $Y$ law,
+$\widetilde A_1(f)=\|f\|^2-\|\widetilde T f\|^2$. The orthogonal complement of $\op{ran}\widetilde T^*$ is killed by $\widetilde T$. It can only increase this denominator. Thus it suffices to test the centered finite range of the adjoint. The forms still contain exact Wilson integrals, including those for $W$.
+
+\pagehead{CDV \quad / \quad 2}{Replace all pins by a finite covering}
+For two pairs of pins remove factors depending only on them and suppose the ratio of the unnormalized bridge densities lies in $[e^{-\epsilon},e^\epsilon]$. For the Wilson action use
+\[
+        \beta\sum_e [d(a_e,a'_e)+d(c_e,c'_e)]\le\epsilon
+\]
+in a metric bounding the normalized trace variation on a single link. Only the first and last temporal faces vary. The same bound survives positive integration and common center averaging with a translation-invariant metric. Compactness gives a finite covering. At zero coupling a single pin pair suffices.
+
+For $m\ge k+3$ the downstream rules defining $W$ are independent of the external pins for a fixed $v$. Write primes for a covering point. Least squared prediction error and total variance give
+\[
+       1-\rho^2\ge e^{-2\epsilon}(1-{\rho'}^2).
+\]
+Indeed $1-\rho^2$ is the infimum of conditional to total variance ratios over one-site readings. The largest and smallest relative densities differ by a factor of at most $e^{2\epsilon}$, including after normalization.
+
+Similarly compare $W(T'f)$ and $A_1(f)$ under the two laws. The first is an expectation of the same nonnegative sum and the second is an infimum over prediction functions. Thus $\sqrt{W(T'f)/A_1(f)}\le e^\epsilon r'$. The first conditional itself differs by a relative factor of range ratio at most $e^{2\epsilon}$. Apply (5) and the triangle inequality once more to obtain
+\[
+                   r\le e^\epsilon r'+\sqrt{w_*}\sinh\epsilon .    \tag{25}
+\]
+\status{The covering is only a reduction of the all-pin quantifier at one lattice. Its cardinality and the cost of the exact matrix entries can grow severely with volume and resolution.}
+
+\pagehead{CDV \quad / \quad 3}{A concrete sufficient test for the next pass}
+At each cutoff choose a finite approximation with $\eta\le.00038$, $\sqrt{\kappa}\le 50/49$. The rational example (10) qualifies since $\sqrt\kappa\le e^{.02}\le50/49$. At any other cutoff use (8) with $\epsilon=.03$ or an adequate spin cut. Take pin nets from (25) with radius parameter $.001$. Use $k=2$, $u=.45$ and a common integer $m\ge5$.
+
+{\small\sffamily\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+Bridge length & At every covering point & Required bound\\ \midrule
+$m-2,m-1$ & Squared visible angle of (6) & $\le.448$\\
+$m$ & Compressed quotient $\widetilde r^2$ in (24) & $\le.38$\\
+\bottomrule
+\end{tabularx}}
+
+Then at arbitrary pins the startup squared angles are bounded above by
+\[
+        1-e^{-.002}\left(1-\frac{.448+.00038}{1+.00038}\right)
+                           <.44932 .
+\]
+The price at length $m$ satisfies
+\[
+ r^2\le\left[e^{.001}
+     \left(\frac{50}{49}\sqrt{.38}+\frac{\sqrt{.00038}}{.55}\right)
+                   +\frac{\sinh(.001)}{.55}\right]^2<.44483 .
+\]
+These strict margins imply (12), hence (2). For the neutral kernel apply the projection comparison on pp.~11--13. With the field inputs on p.~3 and these tests throughout the selected ordered tails, the excluded interval has endpoint
+\[
+                        \lambda=\tfrac12\log(11/9)
+                                      \simeq .100335
+\]
+per physical stride. The numbers are illustrative sufficient thresholds. They are not estimates of the Yang--Mills mass.
+
+\status{The entries in the table are hypotheses. Neither has been verified uniformly for the full interacting theory. Each compact simple group requires an appropriate stride and a compatible construction.}
+
+
+\pagehead{CDV \quad / \quad 4}{Why a long return is sufficient}
+For completeness, to obtain (3) from (2) take a bridge of length $N-h$ with a complementary arc of fixed length $h$. Place the two bounded readings as on p.~23, first at $L$ then at $L+W+j$. The martingale argument there applies with remaining length $N-h-i+1$. The defect is now at complementary width $h+i-1$. Take the ordered limits first, then $h\to\infty$ at fixed $L,j$. The conditional covariance costs at most $\theta^j$ for unit bounds.
+
+The predictor contribution can be placed on the short exterior with kernel $U(x,y)$ equal to its oriented joint predictor times $K^h(x,y)$, so $|U|\le K^h$. Let $A$ be the moving reading with $|A|\le K^W$. Its correlation is
+\[
+        T_j=Z^{-1}\tr(U K^a A K^c),\qquad
+        a=L+W+j,\quad c=N-h-W-a.
+\]
+The argument of p.~24 on the two scalar kernels uses squared exponents $(a+s,c-s+W-h)$ and $(a+s,c-s+h-W)$. For shifts $s=1\pm L$ the absolute sums are at most one. On each positive spectral ratio use
+\[
+          (q-1)^2\le q(q^L+q^{-L}-2)/L^2
+\]
+by the hyperbolic sine multiple-angle inequality. Thus $|\gap T_j|\le2/L^2$. Send $L\to\infty$ after $h$. This bounds $\gap C_j$ by $(1+\theta)^2\theta^j$ in each moment limit. Positivity excludes all mass in $(\theta,1)$ and yields (3). Restore the squared bound for a general reading.
+
+\status{The two sides of the circle have different roles. In the short-interior route they cannot simply be exchanged. The additional factorization hypothesis in (15) is a genuine cost of that alternative.}
+
+\pagehead{REVIEW \quad / \quad DECISIONS}{What is established and what is open?}
+\sub{For the physical finite lattice}
+The likelihood comparisons, clipped replacement and vertex truncation do not rely on strong coupling. They bound the loss of particular finite approximations. At one full $\mathrm{SU}(2)$ cutoff the numerical allowance is rigorous. It is possible for the retained space to contain a very slow mode even with zero truncation error.
+
+The center argument removes a genuine invisible direction when passing to local fields. It does not allow replacing a conditional return by an arbitrary distribution. The uniform neutral hypothesis remains to be proved. The short comparison has passed stronger tests on finite matrices than its predecessor. Its projection errors are charged in (24)--(25).
+
+\sub{For a modified Wilson action}
+The coupled stack has a geometric nonlinear residual bound. At arbitrary fixed spatial strength the price can be large. For example, $R_s\le2$ in (22) gives $C_*<186714$ using $\sqrt{5/4}<1.119$. If $q_t\le10^{-6}$ the resulting $r_0$ is below $.187$. The choice $\beta=2$, $b=5$, $\gamma=8/5$, $s=1$ suffices by $I_2(v)/I_1(v)\le v/4$ and the character envelope for $q_s\le.04$. The model has a one-dimensional spatial stack. Its interfaces do not grow as in the full theory.
+
+\sub{Next calculation}
+Work on the neutral retained functions from (7). Compute the signed cross terms between spatial predictions in (13) under the actual return, grouping by representation and spatial support. Test whether their largest generalized eigenvalue stays below the required threshold. Keep the two-step quadratic comparison on p.~37 as a separate all-pin route. If only rare pins obstruct it, return to the clipped defect, where their probability is retained.
+
+\status{No positive continuum gap is claimed. The main difficulty has moved to uniform control of the retained interacting predictions. Formal verification of the new implications is also outstanding.}
+
+\pagehead{SOURCES \quad / \quad VERIFICATION}{Sources and evidence}
+{\small\raggedright
+[1] M. L\"uscher, \href{https://bib-pubdb1.desy.de/record/396349?ln=en}{\emph{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}}. See also his \href{https://luscher.web.cern.ch/luscher/lectures/LesHouches88.pdf}{Les Houches lectures}. We use the Wilson transfer, including the projection onto physical states.
+
+[2] Internal installment CCCLXXXVIII--CCCXCVI, \emph{From short Wilson bridges to physical fields}, especially pp.~8--18 and 30--36. Our (2) is its (13). Our (4) and (20) correspond to its (24) and (28). Repeated local prediction builds on the earlier variance comparison. See also R. Peyre, \href{https://arxiv.org/abs/1004.1602}{\emph{Tensorizing maximal correlations}} for the broader theory of conditional correlations.
+
+[3] \href{https://mgubi.org/yang-mills-informalization/manuscript/main.html}{\emph{The construction of four-dimensional quantum Yang--Mills theory}}, informalization, Lemmas 14.29--30, 14.33--34, 15.1 and section 17. For the source comparison inherited from [2] see \file{YM/Next/UV_STRESS/Atom}{Atom}, \file{YM/MergeProof/South/FinalG}{FinalG}, \file{YM/Push/GRID_APPROXIMATION/Telescope}{Telescope}, \file{YM/FullVolume/Discrete}{Discrete} and \file{YM/EveryPhase/Pack}{EveryPhase/Pack} at revision 3456e5e. The hypotheses on p.~3 identify the construction properties used here.
+
+[4] P. de Forcrand and L. von Smekal, \href{https://arxiv.org/abs/hep-lat/0107018}{\emph{'t Hooft loops, electric flux sectors and confinement in SU(2) Yang--Mills theory}}. This gives background on twists and sectors. The bounded-reading comparison is proved separately on pp.~12--13.
+
+[5] A. Kolesnikov and E. Milman, \href{https://arxiv.org/abs/1310.2526}{\emph{Brascamp--Lieb type inequalities on weighted Riemannian manifolds with boundary}}. For the distinct strong-coupling regime of full lattice models see H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{\emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling}}.
+
+[6] M. Wyatt, \emph{A Mathematical Theory of Puzzles and Intelligence}, Draft 18, Appendices F and I. The prediction history and spatial projection arguments motivate the choice of measurements. No tensor-spectrum theorem is required by the Hilbert factorization proof.\par}
+
+\status{The accompanying scripts distinguish exact comparisons from floating-point controls. They do not verify an infinite-volume estimate. The new arguments have not been formalized in Lean.}
+\end{document}
+
