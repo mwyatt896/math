@@ -1,0 +1,2 @@
+r = 5 degree 12 Newton trace before factors -2025/7 residue sum -81/14 absolute compact period 27/14
+r = 6 degree 17 Newton trace before factors -1296/5 residue sum -81*I/10 absolute compact period 27/10

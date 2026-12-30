@@ -1,0 +1,5 @@
+First point, resultant sign and transverse derivative verified.
+Partner point, common radical and transverse derivative verified.
+Second-kind frame and both connection columns verified.
+c exact derivative verified, Betti coefficient 27/(4*pi)
+g exact derivative verified, Betti coefficient 27/(4*pi)

@@ -1,0 +1,8 @@
+Both radical-valued forms are closed
+Radical product and four Laurent divisions verified
+All eight Gauss-Manin columns checked before taking cohomology
+Entire wedge reduction verified as a polynomial identity
+RHS degrees after clearing L*D: [-1, -1, 27, 25, -1, 27, -1, 27]
+Ordinary rank 4 rows 112 augmented columns 69 rank 69
+Ordinary rank 8 rows 224 augmented columns 137 rank 137
+All 8 coordinates: 136 primitive columns, with three residues 139, with residues and trace 139 (mod prime).

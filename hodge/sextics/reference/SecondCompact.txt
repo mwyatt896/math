@@ -1,0 +1,2 @@
+Trace divided by i = -81/20
+Absolute period = 27/10

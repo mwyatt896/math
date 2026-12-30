@@ -1,0 +1,6 @@
+Quartic Hessian, dual isogeny, target equation and d(ell)/y=12 i v dr/w verified
+Contact, moving positions and resultant verified
+A=4 anti-section, dX/B=12i dr/w and dℓ/y=12iv dr/w at fixed v
+Degrees in r of Hessian and contact maps to the projective line: [12, 12]
+Same abscissa: True
+Same ordinate follows from the identical transverse derivative

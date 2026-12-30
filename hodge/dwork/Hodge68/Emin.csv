@@ -1,0 +1,7 @@
+IDs,rank,monodromy order,reflection orbit,smallest orbit,vector mod 13
+P00 P38,2,12,6,6,"(4, 0)"
+P01 P11 P13 P29,4,192,24,8,"(12, 12, 1, 1)"
+P04 P26 P32 P37,2,16,8,8,"(4, 0)"
+P05 P08 P16 P23 P24 P34,3,54,54,9,"(5, 4, 6)"
+P17 P35,2,6,6,3,"(4, 0)"
+P39,1,2,2,2,"(6,)"

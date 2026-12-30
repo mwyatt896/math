@@ -1,0 +1,9 @@
+Elliptic frame, Picard-Fuchs identity and local node model verified
+Cutoff pairing covector verified from the primitive
+u first four columns at x=4, determinant = -2148162744/561125
+u rank four, fifth row dependent, closed, regular at the moving roots, descends
+v first four columns at x=4, determinant = 43757710554096/62278380125
+v rank four, fifth row dependent, closed, regular at the moving roots, descends
+A=4 first four columns at x=4, determinant = -267246/275
+A=4 rank four, fifth row dependent, closed, regular at the moving roots, descends
+A=4 explicit coefficients verified

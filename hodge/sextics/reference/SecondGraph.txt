@@ -1,0 +1,1 @@
+Quartic Hessian, dual isogeny, target equation and d(ell)/y=12 i v dr/w verified

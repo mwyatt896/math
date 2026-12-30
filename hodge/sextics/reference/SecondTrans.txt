@@ -1,0 +1,4 @@
+Oriented resultant and completed square verified. lambda = +12i.
+Coordinate change, cover, branch discriminant and generic smoothness verified.
+Partner closedness, last coefficient and transverse exact derivative verified.
+Partner Betti factor 9*I*lambda/(16*pi) and normalized compact coefficient -24*lambda

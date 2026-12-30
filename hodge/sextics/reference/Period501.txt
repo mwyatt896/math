@@ -1,0 +1,3 @@
+Compact trace -1/7776 transported square 57/32
+Under the signed hypothesis, quotient intersection 6 full 7776 R 27/2
+Fallback: |n| <= 29369021054862110704533504 and R^2 agrees with 729/4 within 10^-150.

@@ -1,0 +1,8 @@
+Laurent reductions and connection flatness verified
+k,m 462 1301
+size 25499 3456*a**4*b**4*(a - 1)**2*(a - b)**4*(b - 1)**2
+Connection columns agree with the Taylor computation
+Face infty 4*(p - 1)**2 variation 0
+Face ordinary -2592*a**8*p**2*(a - 1)**4 variation 0
+Lone endpoint, ordinary and nodal companion jets checked
+Local conditions at 0 and 3 checked

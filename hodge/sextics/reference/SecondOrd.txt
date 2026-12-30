@@ -1,0 +1,40 @@
+Cubic determinant 4*x**2/6561 and Picard-Fuchs primitive verified
+Triple, isogeny, product and sum Jacobians verified
+Differential constraint pivots [1, 2, 0, 3]
+Last component (2*s**3 - 24*s**2 + 89*s - 70)/((s - 10)**2*(s - 5)*(s - 2)**3*(s - 1))
+Differential constraint pivots [1, 2, 0, 3]
+Last component (2*s + 1)/((s - 10)**2*(s - 1))
+Wedge Laurent powers [-2, -1, 0]
+Relative spectrum {-1/3: 1, -2/3: 1, 2/3: 1, 1/3: 1}
+Relative spectrum {2/3: 1, 1/3: 1, -1/3: 1, -2/3: 1}
+Coefficient solve (24, 24) (24, 23) unscaled H_0 [0, 0, 9/2, 0, 0, 9/2, 0, -9/2]
+Support R [2, 3, 5, 7]
+Finite spectra {2: 4, 1: 4} {0: 8}
+Eigenvalues at infinity {-6: 4, 0: 4}
+L = (s - 11)*(s - 10)*(s - 5)*(s - 2)*(s - 1)*(s**4 - 24*s**3 + 193*s**2 - 588*s + 661) D0 = (s - 10)**4*(s - 5)*(s - 2)**2*(s - 1)**2
+Growth bounds, target and primitive 2 3
+Dimensions (168, 108)
+Primitive columns with R
+mod 101 rank 105 of 105 minor determinant 74
+Primitive columns with H
+mod 101 rank 107 of 107 minor determinant 78
+Combined
+mod 101 rank 107 of 108 minor determinant 78
+Exact solve over QQ dimensions (168, 107)
+Ambient coefficients [-4/6561, -104/2187, -1930/6561] ratios [1, 78, 965/2]
+Y 2 (36*s**12 - 1305*s**11 + 10332*s**10 + 225189*s**9 - 6012028*s**8 + 64536189*s**7 - 403138901*s**6 + 1602799614*s**5 - 4163202150*s**4 + 7007301180*s**3 - 7313834840*s**2 + 4254704112*s - 1035592960)/(2916*(s - 10)**4*(s - 5)*(s - 2)**2*(s - 1)**2)
+Y 3 (s**10 - 52*s**9 + 1150*s**8 - 14167*s**7 + 107456*s**6 - 519784*s**5 + 1601406*s**4 - 3069696*s**3 + 3459024*s**2 - 1986624*s + 381920)/(12*(s - 10)**4*(s - 5)*(s - 2)**2*(s - 1)**2)
+Y 5 (36*s**11 - 1395*s**10 + 12750*s**9 + 217727*s**8 - 6354318*s**7 + 68281563*s**6 - 407494741*s**5 + 1467806932*s**4 - 3232821742*s**3 + 4213641872*s**2 - 2937123928*s + 810451840)/(8748*(s - 10)**4*(s - 5)*(s - 2)*(s - 1)**2)
+Y 7 -(36*s**11 - 1233*s**10 + 7758*s**9 + 245997*s**8 - 5628682*s**7 + 54498793*s**6 - 302373183*s**5 + 1033231548*s**4 - 2197376910*s**3 + 2815648272*s**2 - 1977065528*s + 572435840)/(2916*(s - 10)**4*(s - 5)*(s - 2)*(s - 1)**2)
+Ambient coefficients for actual c derivatives [-4*I/6561, 104/2187, 1930*I/6561]
+Relative ratios [1, 78*I, -965/2]
+mod 31 rank 107 of 107 minor determinant 15
+Dual 0 on H0,H1,H2,R [1, 0, 0, 6]
+2jto0tjs9bhlck1h00000elf7soft6h0000000000054f461o48q092anum9l24qqd1rheo14p6thl4ebkm03rrrt0r3m7e9ejd000000dhasiqajj5n68e2000000nbaje00000000000000003qu740000000000000000
+Dual 1 on H0,H1,H2,R [0, 1, 0, 3]
+5rekji582s607ul6000001a2gk2685400000000000578hgggkmt0583mnakhu9q6p552fh2oult1lqp3n30i5gqeigh0dii13f000000qqebfu9f1fosj1l000000i6g2e0000000000000000r18fb0000000000000000
+Dual 2 on H0,H1,H2,R [0, 0, 1, 12]
+8a7j0ablmsqogde300000dokeop1lfp00000000000a6hpipiu0i0g9rcdd14l27idkcq6icgbh2235u9230pciolli4u5ie46e00000032nkdtlno24741h000000odl440000000000000000jpqfo0000000000000000
+Indices of rows for minor [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 126, 127, 128, 129, 130, 147, 148, 149, 150, 151]
+Enlarged space (248, 179)
+mod 101 rank 179 of 179 minor determinant 14

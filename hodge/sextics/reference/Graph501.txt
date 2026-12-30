@@ -1,0 +1,6 @@
+First point, completed square and transverse derivative verified
+Partner, common radical, completed square and transverse derivative verified
+Five-coordinate Jacobians and ordered residue sign verified
+Frame differential equation, pairing coefficient and [2]*e=2e verified
+Transverse primitives, two section scalars and the class coefficient 144 verified
+Oriented intersection is between 7775.998936009192 and 7776.000350540945 (checked over rationals)

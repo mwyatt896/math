@@ -1,0 +1,2 @@
+Pairing -579/128 primitive square 375192
+Under the signed hypothesis, n = 7776 quotient 6, pi^2 S = 384

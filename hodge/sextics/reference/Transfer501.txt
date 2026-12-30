@@ -1,0 +1,9 @@
+family, X, degree, gcd degree 0 4 27 27
+family, X, degree, gcd degree 0 5 27 2
+(b - 1)*(b + 1)
+family, X, degree, gcd degree 1 4 7 7
+family, X, degree, gcd degree 1 5 7 1
+b
+family, X, degree, gcd degree 2 4 7 7
+family, X, degree, gcd degree 2 5 7 1
+b

@@ -1,0 +1,5 @@
+Transverse coefficient 32
+Transverse coefficient -8
+Second-kind coefficient U/9
+Conditional scale, primitive square, absolute period test 576 590976 27/14
+Only integer in the conditional exterior interval: 7776
